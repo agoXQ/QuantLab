@@ -24,7 +24,9 @@ func NewGetProfileLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetPro
 }
 
 func (l *GetProfileLogic) GetProfile(in *pb.GetProfileRequest) (*pb.GetProfileResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.GetProfileResponse{}, nil
+	profile, err := l.svcCtx.CommunitySvc.GetProfile(l.ctx, in.UserId)
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.GetProfileResponse{Profile: profileToProto(profile)}, nil
 }

@@ -12,6 +12,11 @@ func TestParsePeriod(t *testing.T) {
 		"day":   valueobject.PeriodDay,
 		"WEEK":  valueobject.PeriodWeek,
 		"month": valueobject.PeriodMonth,
+		"min":   valueobject.PeriodMinute,
+		"5m":    valueobject.Period5Min,
+		"30m":   valueobject.Period30Min,
+		"60m":   valueobject.Period60Min,
+		"120m":  valueobject.Period120Min,
 	}
 	for in, want := range cases {
 		got, err := valueobject.ParsePeriod(in)

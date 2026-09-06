@@ -19,13 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BacktestService_CreateBacktest_FullMethodName = "/backtest.BacktestService/CreateBacktest"
-	BacktestService_GetBacktest_FullMethodName    = "/backtest.BacktestService/GetBacktest"
-	BacktestService_CancelBacktest_FullMethodName = "/backtest.BacktestService/CancelBacktest"
-	BacktestService_GetReport_FullMethodName      = "/backtest.BacktestService/GetReport"
-	BacktestService_GetTrades_FullMethodName      = "/backtest.BacktestService/GetTrades"
-	BacktestService_GetPositions_FullMethodName   = "/backtest.BacktestService/GetPositions"
-	BacktestService_ListBacktests_FullMethodName  = "/backtest.BacktestService/ListBacktests"
+	BacktestService_CreateBacktest_FullMethodName  = "/backtest.BacktestService/CreateBacktest"
+	BacktestService_GetBacktest_FullMethodName     = "/backtest.BacktestService/GetBacktest"
+	BacktestService_CancelBacktest_FullMethodName  = "/backtest.BacktestService/CancelBacktest"
+	BacktestService_RetryBacktest_FullMethodName   = "/backtest.BacktestService/RetryBacktest"
+	BacktestService_GetReport_FullMethodName       = "/backtest.BacktestService/GetReport"
+	BacktestService_GetOrders_FullMethodName       = "/backtest.BacktestService/GetOrders"
+	BacktestService_GetTrades_FullMethodName       = "/backtest.BacktestService/GetTrades"
+	BacktestService_GetPositions_FullMethodName    = "/backtest.BacktestService/GetPositions"
+	BacktestService_GetExplanations_FullMethodName = "/backtest.BacktestService/GetExplanations"
+	BacktestService_ListBacktests_FullMethodName   = "/backtest.BacktestService/ListBacktests"
 )
 
 // BacktestServiceClient is the client API for BacktestService service.
@@ -35,9 +38,12 @@ type BacktestServiceClient interface {
 	CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error)
 	GetBacktest(ctx context.Context, in *GetBacktestRequest, opts ...grpc.CallOption) (*GetBacktestResponse, error)
 	CancelBacktest(ctx context.Context, in *CancelBacktestRequest, opts ...grpc.CallOption) (*CancelBacktestResponse, error)
+	RetryBacktest(ctx context.Context, in *RetryBacktestRequest, opts ...grpc.CallOption) (*RetryBacktestResponse, error)
 	GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error)
+	GetOrders(ctx context.Context, in *GetOrdersRequest, opts ...grpc.CallOption) (*GetOrdersResponse, error)
 	GetTrades(ctx context.Context, in *GetTradesRequest, opts ...grpc.CallOption) (*GetTradesResponse, error)
 	GetPositions(ctx context.Context, in *GetPositionsRequest, opts ...grpc.CallOption) (*GetPositionsResponse, error)
+	GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error)
 	ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error)
 }
 
@@ -79,10 +85,30 @@ func (c *backtestServiceClient) CancelBacktest(ctx context.Context, in *CancelBa
 	return out, nil
 }
 
+func (c *backtestServiceClient) RetryBacktest(ctx context.Context, in *RetryBacktestRequest, opts ...grpc.CallOption) (*RetryBacktestResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RetryBacktestResponse)
+	err := c.cc.Invoke(ctx, BacktestService_RetryBacktest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *backtestServiceClient) GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetReportResponse)
 	err := c.cc.Invoke(ctx, BacktestService_GetReport_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) GetOrders(ctx context.Context, in *GetOrdersRequest, opts ...grpc.CallOption) (*GetOrdersResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetOrdersResponse)
+	err := c.cc.Invoke(ctx, BacktestService_GetOrders_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -109,6 +135,16 @@ func (c *backtestServiceClient) GetPositions(ctx context.Context, in *GetPositio
 	return out, nil
 }
 
+func (c *backtestServiceClient) GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetExplanationsResponse)
+	err := c.cc.Invoke(ctx, BacktestService_GetExplanations_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *backtestServiceClient) ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListBacktestsResponse)
@@ -126,9 +162,12 @@ type BacktestServiceServer interface {
 	CreateBacktest(context.Context, *CreateBacktestRequest) (*CreateBacktestResponse, error)
 	GetBacktest(context.Context, *GetBacktestRequest) (*GetBacktestResponse, error)
 	CancelBacktest(context.Context, *CancelBacktestRequest) (*CancelBacktestResponse, error)
+	RetryBacktest(context.Context, *RetryBacktestRequest) (*RetryBacktestResponse, error)
 	GetReport(context.Context, *GetReportRequest) (*GetReportResponse, error)
+	GetOrders(context.Context, *GetOrdersRequest) (*GetOrdersResponse, error)
 	GetTrades(context.Context, *GetTradesRequest) (*GetTradesResponse, error)
 	GetPositions(context.Context, *GetPositionsRequest) (*GetPositionsResponse, error)
+	GetExplanations(context.Context, *GetExplanationsRequest) (*GetExplanationsResponse, error)
 	ListBacktests(context.Context, *ListBacktestsRequest) (*ListBacktestsResponse, error)
 	mustEmbedUnimplementedBacktestServiceServer()
 }
@@ -149,14 +188,23 @@ func (UnimplementedBacktestServiceServer) GetBacktest(context.Context, *GetBackt
 func (UnimplementedBacktestServiceServer) CancelBacktest(context.Context, *CancelBacktestRequest) (*CancelBacktestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelBacktest not implemented")
 }
+func (UnimplementedBacktestServiceServer) RetryBacktest(context.Context, *RetryBacktestRequest) (*RetryBacktestResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryBacktest not implemented")
+}
 func (UnimplementedBacktestServiceServer) GetReport(context.Context, *GetReportRequest) (*GetReportResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetReport not implemented")
+}
+func (UnimplementedBacktestServiceServer) GetOrders(context.Context, *GetOrdersRequest) (*GetOrdersResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetOrders not implemented")
 }
 func (UnimplementedBacktestServiceServer) GetTrades(context.Context, *GetTradesRequest) (*GetTradesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTrades not implemented")
 }
 func (UnimplementedBacktestServiceServer) GetPositions(context.Context, *GetPositionsRequest) (*GetPositionsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPositions not implemented")
+}
+func (UnimplementedBacktestServiceServer) GetExplanations(context.Context, *GetExplanationsRequest) (*GetExplanationsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetExplanations not implemented")
 }
 func (UnimplementedBacktestServiceServer) ListBacktests(context.Context, *ListBacktestsRequest) (*ListBacktestsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBacktests not implemented")
@@ -236,6 +284,24 @@ func _BacktestService_CancelBacktest_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BacktestService_RetryBacktest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetryBacktestRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).RetryBacktest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_RetryBacktest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).RetryBacktest(ctx, req.(*RetryBacktestRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BacktestService_GetReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetReportRequest)
 	if err := dec(in); err != nil {
@@ -250,6 +316,24 @@ func _BacktestService_GetReport_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BacktestServiceServer).GetReport(ctx, req.(*GetReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_GetOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetOrdersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).GetOrders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_GetOrders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).GetOrders(ctx, req.(*GetOrdersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -286,6 +370,24 @@ func _BacktestService_GetPositions_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BacktestServiceServer).GetPositions(ctx, req.(*GetPositionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_GetExplanations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetExplanationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).GetExplanations(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_GetExplanations_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).GetExplanations(ctx, req.(*GetExplanationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -328,8 +430,16 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BacktestService_CancelBacktest_Handler,
 		},
 		{
+			MethodName: "RetryBacktest",
+			Handler:    _BacktestService_RetryBacktest_Handler,
+		},
+		{
 			MethodName: "GetReport",
 			Handler:    _BacktestService_GetReport_Handler,
+		},
+		{
+			MethodName: "GetOrders",
+			Handler:    _BacktestService_GetOrders_Handler,
 		},
 		{
 			MethodName: "GetTrades",
@@ -338,6 +448,10 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPositions",
 			Handler:    _BacktestService_GetPositions_Handler,
+		},
+		{
+			MethodName: "GetExplanations",
+			Handler:    _BacktestService_GetExplanations_Handler,
 		},
 		{
 			MethodName: "ListBacktests",

@@ -43,24 +43,26 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup) {
 	rg.POST(":id/cancel", h.Cancel)
 	rg.GET(":id/status", h.GetStatus)
 	rg.GET(":id/report", h.GetReport)
+	rg.GET(":id/orders", h.GetOrders)
 	rg.GET(":id/trades", h.GetTrades)
 	rg.GET(":id/positions", h.GetPositions)
+	rg.GET(":id/explanations", h.GetExplanations)
 }
 
 // --- request / response shapes ---
 
 type createBacktestRequest struct {
-	UserID         int64    `json:"user_id"`
-	StrategyID     int64    `json:"strategy_id"`
-	VersionID      int64    `json:"version_id"`
-	Name           string   `json:"name"`
-	Formula        string   `json:"formula" binding:"required"`
-	Universe       []string `json:"universe" binding:"required"`
-	Benchmark      string   `json:"benchmark"`
-	DataVersion    string   `json:"data_version"`
-	InitialCapital float64  `json:"initial_capital" binding:"required"`
-	StartDate      string   `json:"start_date" binding:"required"`
-	EndDate        string   `json:"end_date" binding:"required"`
+	UserID         int64         `json:"user_id"`
+	StrategyID     int64         `json:"strategy_id"`
+	VersionID      int64         `json:"version_id"`
+	Name           string        `json:"name"`
+	Formula        string        `json:"formula" binding:"required"`
+	Universe       []string      `json:"universe" binding:"required"`
+	Benchmark      string        `json:"benchmark"`
+	DataVersion    string        `json:"data_version"`
+	InitialCapital float64       `json:"initial_capital" binding:"required"`
+	StartDate      string        `json:"start_date" binding:"required"`
+	EndDate        string        `json:"end_date" binding:"required"`
 	Config         configPayload `json:"config"`
 }
 
@@ -72,6 +74,7 @@ type configPayload struct {
 	MaxPositionCount   int     `json:"max_position_count"`
 	RebalanceFrequency string  `json:"rebalance_frequency"`
 	LookbackBars       int     `json:"lookback_bars"`
+	ExecutionMode      string  `json:"execution_mode"`
 }
 
 type runResponse struct {
@@ -118,6 +121,11 @@ func (h *Handler) Create(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.New(errors.ErrInvalidFormat.Code, "invalid rebalance_frequency"))
 		return
 	}
+	mode, err := valueobject.ParseExecutionMode(req.Config.ExecutionMode)
+	if err != nil {
+		response.Error(c, http.StatusBadRequest, errors.New(errors.ErrInvalidFormat.Code, "invalid execution_mode"))
+		return
+	}
 
 	createReq := appBacktest.CreateBacktestRequest{
 		UserID:         req.UserID,
@@ -138,6 +146,7 @@ func (h *Handler) Create(c *gin.Context) {
 			MaxPositionCount:   req.Config.MaxPositionCount,
 			RebalanceFrequency: freq,
 			LookbackBars:       req.Config.LookbackBars,
+			ExecutionMode:      mode,
 		},
 	}
 	created, err := h.svc.Create(c.Request.Context(), createReq)
@@ -317,6 +326,20 @@ func (h *Handler) GetReport(c *gin.Context) {
 }
 
 // GetTrades handles GET /api/v1/backtests/:id/trades.
+func (h *Handler) GetOrders(c *gin.Context) {
+	id, ok := parseID(c)
+	if !ok {
+		return
+	}
+	orders, err := h.svc.GetOrders(c.Request.Context(), id)
+	if err != nil {
+		writeMappedErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{"items": orders})
+}
+
+// GetTrades handles GET /api/v1/backtests/:id/trades.
 func (h *Handler) GetTrades(c *gin.Context) {
 	id, ok := parseID(c)
 	if !ok {
@@ -349,6 +372,20 @@ func (h *Handler) GetPositions(c *gin.Context) {
 	response.OK(c, gin.H{"items": snapshots})
 }
 
+// GetExplanations handles GET /api/v1/backtests/:id/explanations.
+func (h *Handler) GetExplanations(c *gin.Context) {
+	id, ok := parseID(c)
+	if !ok {
+		return
+	}
+	logs, err := h.svc.GetExplanations(c.Request.Context(), id, int(parseInt64(c.Query("limit"))))
+	if err != nil {
+		writeMappedErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{"items": logs})
+}
+
 // parseID parses :id into int64 and writes a 400 on failure.
 func parseID(c *gin.Context) (int64, bool) {
 	raw := c.Param("id")
@@ -367,4 +404,3 @@ func parseInt64(s string) int64 {
 	v, _ := strconv.ParseInt(s, 10, 64)
 	return v
 }
-

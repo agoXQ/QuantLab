@@ -25,6 +25,9 @@ func NewGetTradesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetTrad
 
 // GetTrades returns the trade list for a job.
 func (l *GetTradesLogic) GetTrades(in *pb.GetTradesRequest) (*pb.GetTradesResponse, error) {
+	if _, err := ensureJobOwner(l.ctx, l.svcCtx.BacktestSvc, in.JobId); err != nil {
+		return nil, err
+	}
 	trades, err := l.svcCtx.BacktestSvc.GetTrades(l.ctx, in.JobId)
 	if err != nil {
 		return nil, err

@@ -14,33 +14,48 @@ import (
 )
 
 type (
-	BacktestConfig         = pb.BacktestConfig
-	BacktestJob            = pb.BacktestJob
-	CancelBacktestRequest  = pb.CancelBacktestRequest
-	CancelBacktestResponse = pb.CancelBacktestResponse
-	CreateBacktestRequest  = pb.CreateBacktestRequest
-	CreateBacktestResponse = pb.CreateBacktestResponse
-	GetBacktestRequest     = pb.GetBacktestRequest
-	GetBacktestResponse    = pb.GetBacktestResponse
-	GetPositionsRequest    = pb.GetPositionsRequest
-	GetPositionsResponse   = pb.GetPositionsResponse
-	GetReportRequest       = pb.GetReportRequest
-	GetReportResponse      = pb.GetReportResponse
-	GetTradesRequest       = pb.GetTradesRequest
-	GetTradesResponse      = pb.GetTradesResponse
-	ListBacktestsRequest   = pb.ListBacktestsRequest
-	ListBacktestsResponse  = pb.ListBacktestsResponse
-	PerformanceReport      = pb.PerformanceReport
-	Position               = pb.Position
-	Trade                  = pb.Trade
+	BacktestConfig          = pb.BacktestConfig
+	BacktestJob             = pb.BacktestJob
+	CancelBacktestRequest   = pb.CancelBacktestRequest
+	CancelBacktestResponse  = pb.CancelBacktestResponse
+	CreateBacktestRequest   = pb.CreateBacktestRequest
+	CreateBacktestResponse  = pb.CreateBacktestResponse
+	BacktestExplanation     = pb.BacktestExplanation
+	ExplanationOrder        = pb.ExplanationOrder
+	ExplanationPortfolio    = pb.ExplanationPortfolio
+	ExplanationSignal       = pb.ExplanationSignal
+	ExplanationTrade        = pb.ExplanationTrade
+	GetBacktestRequest      = pb.GetBacktestRequest
+	GetBacktestResponse     = pb.GetBacktestResponse
+	GetExplanationsRequest  = pb.GetExplanationsRequest
+	GetExplanationsResponse = pb.GetExplanationsResponse
+	GetOrdersRequest        = pb.GetOrdersRequest
+	GetOrdersResponse       = pb.GetOrdersResponse
+	GetPositionsRequest     = pb.GetPositionsRequest
+	GetPositionsResponse    = pb.GetPositionsResponse
+	GetReportRequest        = pb.GetReportRequest
+	GetReportResponse       = pb.GetReportResponse
+	GetTradesRequest        = pb.GetTradesRequest
+	GetTradesResponse       = pb.GetTradesResponse
+	ListBacktestsRequest    = pb.ListBacktestsRequest
+	ListBacktestsResponse   = pb.ListBacktestsResponse
+	Order                   = pb.Order
+	PerformanceReport       = pb.PerformanceReport
+	Position                = pb.Position
+	RetryBacktestRequest    = pb.RetryBacktestRequest
+	RetryBacktestResponse   = pb.RetryBacktestResponse
+	Trade                   = pb.Trade
 
 	BacktestService interface {
 		CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error)
 		GetBacktest(ctx context.Context, in *GetBacktestRequest, opts ...grpc.CallOption) (*GetBacktestResponse, error)
 		CancelBacktest(ctx context.Context, in *CancelBacktestRequest, opts ...grpc.CallOption) (*CancelBacktestResponse, error)
+		RetryBacktest(ctx context.Context, in *RetryBacktestRequest, opts ...grpc.CallOption) (*RetryBacktestResponse, error)
 		GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error)
+		GetOrders(ctx context.Context, in *GetOrdersRequest, opts ...grpc.CallOption) (*GetOrdersResponse, error)
 		GetTrades(ctx context.Context, in *GetTradesRequest, opts ...grpc.CallOption) (*GetTradesResponse, error)
 		GetPositions(ctx context.Context, in *GetPositionsRequest, opts ...grpc.CallOption) (*GetPositionsResponse, error)
+		GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error)
 		ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error)
 	}
 
@@ -70,9 +85,19 @@ func (m *defaultBacktestService) CancelBacktest(ctx context.Context, in *CancelB
 	return client.CancelBacktest(ctx, in, opts...)
 }
 
+func (m *defaultBacktestService) RetryBacktest(ctx context.Context, in *RetryBacktestRequest, opts ...grpc.CallOption) (*RetryBacktestResponse, error) {
+	client := pb.NewBacktestServiceClient(m.cli.Conn())
+	return client.RetryBacktest(ctx, in, opts...)
+}
+
 func (m *defaultBacktestService) GetReport(ctx context.Context, in *GetReportRequest, opts ...grpc.CallOption) (*GetReportResponse, error) {
 	client := pb.NewBacktestServiceClient(m.cli.Conn())
 	return client.GetReport(ctx, in, opts...)
+}
+
+func (m *defaultBacktestService) GetOrders(ctx context.Context, in *GetOrdersRequest, opts ...grpc.CallOption) (*GetOrdersResponse, error) {
+	client := pb.NewBacktestServiceClient(m.cli.Conn())
+	return client.GetOrders(ctx, in, opts...)
 }
 
 func (m *defaultBacktestService) GetTrades(ctx context.Context, in *GetTradesRequest, opts ...grpc.CallOption) (*GetTradesResponse, error) {
@@ -83,6 +108,11 @@ func (m *defaultBacktestService) GetTrades(ctx context.Context, in *GetTradesReq
 func (m *defaultBacktestService) GetPositions(ctx context.Context, in *GetPositionsRequest, opts ...grpc.CallOption) (*GetPositionsResponse, error) {
 	client := pb.NewBacktestServiceClient(m.cli.Conn())
 	return client.GetPositions(ctx, in, opts...)
+}
+
+func (m *defaultBacktestService) GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error) {
+	client := pb.NewBacktestServiceClient(m.cli.Conn())
+	return client.GetExplanations(ctx, in, opts...)
 }
 
 func (m *defaultBacktestService) ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error) {

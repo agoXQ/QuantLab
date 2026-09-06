@@ -45,6 +45,7 @@ func TestPostgres_EndToEndRun(t *testing.T) {
 	mem.formula.SetFinancials("000001", map[string]float64{"ROE": 25})
 
 	created, err := svc.Create(context.Background(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100_000,

@@ -7,6 +7,7 @@ import (
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	communitypb "github.com/agoXQ/QuantLab/app/community/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -29,6 +30,9 @@ func (h *Handler) registerCommunity(rg *gin.RouterGroup) {
 }
 
 func (h *Handler) communityCreateContent(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		ContentType string `json:"content_type" binding:"required"`
 		ObjectID    int64  `json:"object_id"`
@@ -39,7 +43,7 @@ func (h *Handler) communityCreateContent(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Community.CreateContent(c.Request.Context(), &communitypb.CreateContentRequest{
+	out, err := h.svc.Community.CreateContent(middleware.Outgoing(c), &communitypb.CreateContentRequest{
 		ContentType: req.ContentType, ObjectId: req.ObjectID, Title: req.Title, Summary: req.Summary,
 	})
 	if err != nil {
@@ -74,11 +78,14 @@ func (h *Handler) communityFeed(c *gin.Context) {
 }
 
 func (h *Handler) communityLike(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Community.LikeContent(c.Request.Context(), &communitypb.LikeContentRequest{ContentId: id}); err != nil {
+	if _, err := h.svc.Community.LikeContent(middleware.Outgoing(c), &communitypb.LikeContentRequest{ContentId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -86,11 +93,14 @@ func (h *Handler) communityLike(c *gin.Context) {
 }
 
 func (h *Handler) communityUnlike(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Community.UnlikeContent(c.Request.Context(), &communitypb.UnlikeContentRequest{ContentId: id}); err != nil {
+	if _, err := h.svc.Community.UnlikeContent(middleware.Outgoing(c), &communitypb.UnlikeContentRequest{ContentId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -98,11 +108,14 @@ func (h *Handler) communityUnlike(c *gin.Context) {
 }
 
 func (h *Handler) communityFavorite(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Community.FavoriteContent(c.Request.Context(), &communitypb.FavoriteContentRequest{ContentId: id}); err != nil {
+	if _, err := h.svc.Community.FavoriteContent(middleware.Outgoing(c), &communitypb.FavoriteContentRequest{ContentId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -110,11 +123,14 @@ func (h *Handler) communityFavorite(c *gin.Context) {
 }
 
 func (h *Handler) communityUnfavorite(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Community.UnfavoriteContent(c.Request.Context(), &communitypb.UnfavoriteContentRequest{ContentId: id}); err != nil {
+	if _, err := h.svc.Community.UnfavoriteContent(middleware.Outgoing(c), &communitypb.UnfavoriteContentRequest{ContentId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -122,6 +138,9 @@ func (h *Handler) communityUnfavorite(c *gin.Context) {
 }
 
 func (h *Handler) communityCreateComment(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -134,7 +153,7 @@ func (h *Handler) communityCreateComment(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Community.CreateComment(c.Request.Context(), &communitypb.CreateCommentRequest{
+	out, err := h.svc.Community.CreateComment(middleware.Outgoing(c), &communitypb.CreateCommentRequest{
 		ContentId: id, ParentId: req.ParentID, Body: req.Body,
 	})
 	if err != nil {
@@ -160,11 +179,14 @@ func (h *Handler) communityListComments(c *gin.Context) {
 }
 
 func (h *Handler) communityDeleteComment(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Community.DeleteComment(c.Request.Context(), &communitypb.DeleteCommentRequest{CommentId: id}); err != nil {
+	if _, err := h.svc.Community.DeleteComment(middleware.Outgoing(c), &communitypb.DeleteCommentRequest{CommentId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}

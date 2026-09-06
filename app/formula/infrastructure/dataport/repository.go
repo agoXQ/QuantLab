@@ -3,7 +3,6 @@ package dataport
 import (
 	"context"
 	"fmt"
-	"sync"
 	"time"
 
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
@@ -41,6 +40,10 @@ type RepositoryDataPort struct {
 	// repository, so the rolling-window indicators inside the evaluator have
 	// room to warm up. 30 trading days covers the majority of MVP MAs.
 	lookbackPadding int
+}
+
+type batchBarRepository interface {
+	RangeBatch(ctx context.Context, query marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error)
 }
 
 // RepositoryConfig configures a RepositoryDataPort.
@@ -93,61 +96,87 @@ func NewRepository(c RepositoryConfig) (*RepositoryDataPort, error) {
 
 // LoadBars implements domainEval.DataPort.
 //
-// We issue one Range query per stock. The market repository already enforces
-// per-stock indexing; batching across stocks would require schema-level
-// changes, which the MVP does not justify. Concurrency is bounded so a
-// thousand-stock universe does not flood the connection pool.
+// LoadBars reads one cross-section worth of history. When the backing bar
+// repository supports RangeBatch, it uses a single set-based SQL query for the
+// whole universe; this is critical for backtests where thousands of stocks are
+// evaluated on every trading day.
 func (p *RepositoryDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
 	if len(req.StockCodes) == 0 {
 		return map[string][]series.Bar{}, nil
 	}
 
+	period, err := valueobject.ParsePeriod(req.Timeframe)
+	if err != nil {
+		return nil, err
+	}
 	rng := p.barsRange(req)
 	limit := req.LookbackBars + p.lookbackPadding
 	if limit < 60 {
 		limit = 60
 	}
 
-	out := make(map[string][]series.Bar, len(req.StockCodes))
-	var (
-		mu    sync.Mutex
-		wg    sync.WaitGroup
-		errCh = make(chan error, 1)
-		sem   = make(chan struct{}, loadConcurrency)
-	)
-
-	for _, code := range req.StockCodes {
-		select {
-		case <-ctx.Done():
-			return nil, ctx.Err()
-		default:
-		}
-		stockCode := code
-		wg.Add(1)
-		sem <- struct{}{}
-		go func() {
-			defer wg.Done()
-			defer func() { <-sem }()
-
-			bars, err := p.loadStockBars(ctx, stockCode, rng, limit, req.DataVersion)
-			if err != nil {
-				select {
-				case errCh <- fmt.Errorf("load bars for %s: %w", stockCode, err):
-				default:
-				}
-				return
-			}
-			mu.Lock()
-			out[stockCode] = bars
-			mu.Unlock()
-		}()
+	if batch, ok := p.bars.(batchBarRepository); ok {
+		return p.loadBatchBars(ctx, batch, req.StockCodes, period, rng, limit, req.DataVersion)
 	}
-	wg.Wait()
+	return p.loadBarsIndividually(ctx, req.StockCodes, period, rng, limit, req.DataVersion)
+}
 
-	select {
-	case err := <-errCh:
+func (p *RepositoryDataPort) loadBatchBars(
+	ctx context.Context,
+	repo batchBarRepository,
+	stockCodes []string,
+	period valueobject.Period,
+	rng valueobject.DateRange,
+	limit int,
+	version string,
+) (map[string][]series.Bar, error) {
+	raw, err := repo.RangeBatch(ctx, marketbar.BatchRangeQuery{
+		StockCodes:  stockCodes,
+		Period:      period,
+		Range:       rng,
+		DataVersion: version,
+		Limit:       limit,
+	})
+	if err != nil {
 		return nil, err
-	default:
+	}
+	out := make(map[string][]series.Bar, len(stockCodes))
+	for _, code := range stockCodes {
+		bars := raw[code]
+		if len(bars) == 0 {
+			out[code] = nil
+			continue
+		}
+		if p.adjuster != nil && p.adjustment != valueobject.AdjustmentNone {
+			adjusted, err := p.adjuster.Apply(ctx, bars, p.adjustment)
+			if err != nil {
+				return nil, fmt.Errorf("apply adjustment for %s: %w", code, err)
+			}
+			bars = adjusted
+		}
+		out[code] = marketBarsToSeries(bars)
+	}
+	return out, nil
+}
+
+func (p *RepositoryDataPort) loadBarsIndividually(
+	ctx context.Context,
+	stockCodes []string,
+	period valueobject.Period,
+	rng valueobject.DateRange,
+	limit int,
+	version string,
+) (map[string][]series.Bar, error) {
+	out := make(map[string][]series.Bar, len(stockCodes))
+	for _, stockCode := range stockCodes {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		bars, err := p.loadStockBars(ctx, stockCode, period, rng, limit, version)
+		if err != nil {
+			return nil, fmt.Errorf("load bars for %s: %w", stockCode, err)
+		}
+		out[stockCode] = bars
 	}
 	return out, nil
 }
@@ -155,13 +184,14 @@ func (p *RepositoryDataPort) LoadBars(ctx context.Context, req domainEval.BarsRe
 func (p *RepositoryDataPort) loadStockBars(
 	ctx context.Context,
 	stockCode string,
+	period valueobject.Period,
 	rng valueobject.DateRange,
 	limit int,
 	version string,
 ) ([]series.Bar, error) {
 	rawBars, err := p.bars.Range(ctx, marketbar.RangeQuery{
 		StockCode:   stockCode,
-		Period:      valueobject.PeriodDay,
+		Period:      period,
 		Range:       rng,
 		DataVersion: version,
 		Limit:       limit,
@@ -181,6 +211,10 @@ func (p *RepositoryDataPort) loadStockBars(
 		rawBars = adjusted
 	}
 
+	return marketBarsToSeries(rawBars), nil
+}
+
+func marketBarsToSeries(rawBars []*marketbar.MarketBar) []series.Bar {
 	out := make([]series.Bar, len(rawBars))
 	for i, b := range rawBars {
 		out[i] = series.Bar{
@@ -193,7 +227,7 @@ func (p *RepositoryDataPort) loadStockBars(
 			Amount:    b.Amount,
 		}
 	}
-	return out, nil
+	return out
 }
 
 func (p *RepositoryDataPort) barsRange(req domainEval.BarsRequest) valueobject.DateRange {
@@ -213,8 +247,9 @@ func (p *RepositoryDataPort) barsRange(req domainEval.BarsRequest) valueobject.D
 }
 
 // loadConcurrency caps the number of parallel repository requests we issue.
-// The default value matches the MaxOpenConns budget for a single service.
-const loadConcurrency = 8
+// Formula screening can evaluate thousands of stocks; keep this below the
+// market DB connection pool while avoiding serial per-stock bar loads.
+const loadConcurrency = 16
 
 func (p *RepositoryDataPort) ListSecurities(ctx context.Context, q security.ListQuery) ([]*security.Security, string, error) {
 	if p.securities == nil {

@@ -11,9 +11,9 @@ import (
 func TestFunctionRegistry_BuiltinsCount(t *testing.T) {
 	r := infraFunc.NewRegistry()
 	fns := r.ListFunctions()
-	// We expect 22 built-in functions
-	if len(fns) != 22 {
-		t.Errorf("expected 22 built-in functions, got %d", len(fns))
+	// We expect 36 built-in functions
+	if len(fns) != 36 {
+		t.Errorf("expected 36 built-in functions, got %d", len(fns))
 	}
 }
 
@@ -127,6 +127,41 @@ func TestFunctionRegistry_AllFunctionsHaveArgs(t *testing.T) {
 		if fn.ReturnType == "" {
 			t.Errorf("function %s has empty return type", fn.Name)
 		}
+	}
+}
+
+func TestFunctionRegistry_ListFunctionsStableOrder(t *testing.T) {
+	r := infraFunc.NewRegistry()
+	first := r.ListFunctions()
+	second := r.ListFunctions()
+
+	if len(first) != len(second) {
+		t.Fatalf("expected same function count, got %d and %d", len(first), len(second))
+	}
+	for i := range first {
+		if first[i].Name != second[i].Name {
+			t.Fatalf("expected stable order at index %d, got %s then %s", i, first[i].Name, second[i].Name)
+		}
+	}
+
+	lastCategoryRank := -1
+	lastCategory := ""
+	lastName := ""
+	for _, fn := range first {
+		rank := domainFunc.CategoryRank(fn.Category)
+		if rank < lastCategoryRank {
+			t.Fatalf("category %s appeared after category rank %d", fn.Category, lastCategoryRank)
+		}
+		if rank == lastCategoryRank && fn.Category == lastCategory && fn.Name < lastName {
+			t.Fatalf("function %s appeared after %s within category %s", fn.Name, lastName, fn.Category)
+		}
+		lastCategoryRank = rank
+		lastCategory = fn.Category
+		lastName = fn.Name
+	}
+
+	if len(first) < 2 || first[0].Category != domainFunc.CategoryTimeframe {
+		t.Fatalf("expected Timeframe category first, got %+v", first[0])
 	}
 }
 

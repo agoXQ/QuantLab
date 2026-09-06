@@ -4,9 +4,11 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 
+	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
@@ -20,13 +22,21 @@ func (h *Handler) registerFormulas(rg *gin.RouterGroup) {
 	f.POST("/validate", h.formulaValidate)
 	f.POST("/compile", h.formulaCompile)
 	f.POST("/ast", h.formulaAST)
+	f.POST("/explain", h.formulaExplain)
 	f.GET("/functions", h.formulaListFunctions)
 	f.GET("/functions/:name", h.formulaGetFunction)
+	f.GET("/examples", h.formulaExamples)
 	// Evaluate is proxied to the formula service's own HTTP server
 	// because Evaluate is not in the gRPC proto. When FormulaHTTPAddr
 	// is empty the route returns 503.
 	f.POST("/evaluate", h.formulaEvaluate)
 	f.POST("/screen", h.formulaScreen)
+	f.GET("/library", h.formulaLibraryList)
+	f.POST("/library", h.formulaLibraryCreate)
+	f.GET("/library/:id", h.formulaLibraryGet)
+	f.PUT("/library/:id", h.formulaLibraryUpdate)
+	f.POST("/library/:id/publish", h.formulaLibraryPublish)
+	f.DELETE("/library/:id", h.formulaLibraryDelete)
 }
 
 func (h *Handler) formulaValidate(c *gin.Context) {
@@ -100,6 +110,10 @@ func (h *Handler) formulaGetFunction(c *gin.Context) {
 	response.OK(c, gin.H{"function": out.Function})
 }
 
+func (h *Handler) formulaExamples(c *gin.Context) {
+	response.OK(c, gin.H{"items": domainFunc.ListExamples()})
+}
+
 // formulaEvaluate reverse-proxies POST /api/v1/formulas/evaluate to the
 // formula service's HTTP server. The formula service owns the evaluator
 // (AST + data port); the gateway just forwards the JSON body and passes
@@ -110,6 +124,61 @@ func (h *Handler) formulaEvaluate(c *gin.Context) {
 
 func (h *Handler) formulaScreen(c *gin.Context) {
 	h.proxyFormulaHTTP(c, "/api/v1/formula/screen")
+}
+
+func (h *Handler) formulaExplain(c *gin.Context) {
+	h.proxyFormulaHTTP(c, "/api/v1/formula/explain")
+}
+
+func (h *Handler) formulaLibraryList(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library")
+}
+
+func (h *Handler) formulaLibraryCreate(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library")
+}
+
+func (h *Handler) formulaLibraryGet(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library/"+c.Param("id"))
+}
+
+func (h *Handler) formulaLibraryUpdate(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library/"+c.Param("id"))
+}
+
+func (h *Handler) formulaLibraryPublish(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library/"+c.Param("id")+"/publish")
+}
+
+func (h *Handler) formulaLibraryDelete(c *gin.Context) {
+	if !h.requireFormulaLibraryLogin(c) {
+		return
+	}
+	h.proxyFormulaHTTP(c, "/api/v1/formula/library/"+c.Param("id"))
+}
+
+func (h *Handler) requireFormulaLibraryLogin(c *gin.Context) bool {
+	userID, ok := requireLogin(c)
+	if !ok {
+		return false
+	}
+	c.Request.Header.Set("X-User-Id", strconv.FormatInt(userID, 10))
+	return true
 }
 
 func (h *Handler) proxyFormulaHTTP(c *gin.Context, targetPath string) {

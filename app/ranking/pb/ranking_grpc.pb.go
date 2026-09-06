@@ -19,11 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	RankingService_GetRanking_FullMethodName        = "/ranking.RankingService/GetRanking"
-	RankingService_GetStrategyRank_FullMethodName   = "/ranking.RankingService/GetStrategyRank"
-	RankingService_GetAuthorRank_FullMethodName     = "/ranking.RankingService/GetAuthorRank"
-	RankingService_GetHistoryRanking_FullMethodName = "/ranking.RankingService/GetHistoryRanking"
-	RankingService_ListSnapshots_FullMethodName     = "/ranking.RankingService/ListSnapshots"
+	RankingService_GetRanking_FullMethodName            = "/ranking.RankingService/GetRanking"
+	RankingService_GetTrainingRanking_FullMethodName    = "/ranking.RankingService/GetTrainingRanking"
+	RankingService_GetStrategyRank_FullMethodName       = "/ranking.RankingService/GetStrategyRank"
+	RankingService_GetAuthorRank_FullMethodName         = "/ranking.RankingService/GetAuthorRank"
+	RankingService_GetHistoryRanking_FullMethodName     = "/ranking.RankingService/GetHistoryRanking"
+	RankingService_ListSnapshots_FullMethodName         = "/ranking.RankingService/ListSnapshots"
+	RankingService_ListTrainingSnapshots_FullMethodName = "/ranking.RankingService/ListTrainingSnapshots"
 )
 
 // RankingServiceClient is the client API for RankingService service.
@@ -31,10 +33,12 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RankingServiceClient interface {
 	GetRanking(ctx context.Context, in *GetRankingRequest, opts ...grpc.CallOption) (*GetRankingResponse, error)
+	GetTrainingRanking(ctx context.Context, in *GetTrainingRankingRequest, opts ...grpc.CallOption) (*GetTrainingRankingResponse, error)
 	GetStrategyRank(ctx context.Context, in *GetStrategyRankRequest, opts ...grpc.CallOption) (*GetStrategyRankResponse, error)
 	GetAuthorRank(ctx context.Context, in *GetAuthorRankRequest, opts ...grpc.CallOption) (*GetAuthorRankResponse, error)
 	GetHistoryRanking(ctx context.Context, in *GetHistoryRankingRequest, opts ...grpc.CallOption) (*GetHistoryRankingResponse, error)
 	ListSnapshots(ctx context.Context, in *ListSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error)
+	ListTrainingSnapshots(ctx context.Context, in *ListTrainingSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error)
 }
 
 type rankingServiceClient struct {
@@ -49,6 +53,16 @@ func (c *rankingServiceClient) GetRanking(ctx context.Context, in *GetRankingReq
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetRankingResponse)
 	err := c.cc.Invoke(ctx, RankingService_GetRanking_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *rankingServiceClient) GetTrainingRanking(ctx context.Context, in *GetTrainingRankingRequest, opts ...grpc.CallOption) (*GetTrainingRankingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetTrainingRankingResponse)
+	err := c.cc.Invoke(ctx, RankingService_GetTrainingRanking_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -95,15 +109,27 @@ func (c *rankingServiceClient) ListSnapshots(ctx context.Context, in *ListSnapsh
 	return out, nil
 }
 
+func (c *rankingServiceClient) ListTrainingSnapshots(ctx context.Context, in *ListTrainingSnapshotsRequest, opts ...grpc.CallOption) (*ListSnapshotsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListSnapshotsResponse)
+	err := c.cc.Invoke(ctx, RankingService_ListTrainingSnapshots_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // RankingServiceServer is the server API for RankingService service.
 // All implementations must embed UnimplementedRankingServiceServer
 // for forward compatibility.
 type RankingServiceServer interface {
 	GetRanking(context.Context, *GetRankingRequest) (*GetRankingResponse, error)
+	GetTrainingRanking(context.Context, *GetTrainingRankingRequest) (*GetTrainingRankingResponse, error)
 	GetStrategyRank(context.Context, *GetStrategyRankRequest) (*GetStrategyRankResponse, error)
 	GetAuthorRank(context.Context, *GetAuthorRankRequest) (*GetAuthorRankResponse, error)
 	GetHistoryRanking(context.Context, *GetHistoryRankingRequest) (*GetHistoryRankingResponse, error)
 	ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error)
+	ListTrainingSnapshots(context.Context, *ListTrainingSnapshotsRequest) (*ListSnapshotsResponse, error)
 	mustEmbedUnimplementedRankingServiceServer()
 }
 
@@ -117,6 +143,9 @@ type UnimplementedRankingServiceServer struct{}
 func (UnimplementedRankingServiceServer) GetRanking(context.Context, *GetRankingRequest) (*GetRankingResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetRanking not implemented")
 }
+func (UnimplementedRankingServiceServer) GetTrainingRanking(context.Context, *GetTrainingRankingRequest) (*GetTrainingRankingResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTrainingRanking not implemented")
+}
 func (UnimplementedRankingServiceServer) GetStrategyRank(context.Context, *GetStrategyRankRequest) (*GetStrategyRankResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStrategyRank not implemented")
 }
@@ -128,6 +157,9 @@ func (UnimplementedRankingServiceServer) GetHistoryRanking(context.Context, *Get
 }
 func (UnimplementedRankingServiceServer) ListSnapshots(context.Context, *ListSnapshotsRequest) (*ListSnapshotsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSnapshots not implemented")
+}
+func (UnimplementedRankingServiceServer) ListTrainingSnapshots(context.Context, *ListTrainingSnapshotsRequest) (*ListSnapshotsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTrainingSnapshots not implemented")
 }
 func (UnimplementedRankingServiceServer) mustEmbedUnimplementedRankingServiceServer() {}
 func (UnimplementedRankingServiceServer) testEmbeddedByValue()                        {}
@@ -164,6 +196,24 @@ func _RankingService_GetRanking_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(RankingServiceServer).GetRanking(ctx, req.(*GetRankingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _RankingService_GetTrainingRanking_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTrainingRankingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RankingServiceServer).GetTrainingRanking(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RankingService_GetTrainingRanking_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RankingServiceServer).GetTrainingRanking(ctx, req.(*GetTrainingRankingRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -240,6 +290,24 @@ func _RankingService_ListSnapshots_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _RankingService_ListTrainingSnapshots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTrainingSnapshotsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(RankingServiceServer).ListTrainingSnapshots(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: RankingService_ListTrainingSnapshots_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(RankingServiceServer).ListTrainingSnapshots(ctx, req.(*ListTrainingSnapshotsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // RankingService_ServiceDesc is the grpc.ServiceDesc for RankingService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -250,6 +318,10 @@ var RankingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRanking",
 			Handler:    _RankingService_GetRanking_Handler,
+		},
+		{
+			MethodName: "GetTrainingRanking",
+			Handler:    _RankingService_GetTrainingRanking_Handler,
 		},
 		{
 			MethodName: "GetStrategyRank",
@@ -266,6 +338,10 @@ var RankingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSnapshots",
 			Handler:    _RankingService_ListSnapshots_Handler,
+		},
+		{
+			MethodName: "ListTrainingSnapshots",
+			Handler:    _RankingService_ListTrainingSnapshots_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

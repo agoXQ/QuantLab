@@ -1,11 +1,21 @@
 package evaluator
 
 import (
+	"context"
 	"strings"
+	"sync"
 	"time"
 
+	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
+
+type runtimeContext struct {
+	ctx           context.Context
+	dataPort      domainEval.DataPort
+	request       domainEval.Request
+	functionCache *sharedFunctionCache
+}
 
 // stockContext bundles all per-stock data the evaluator needs to walk an AST
 // without going back to the data port mid-traversal.
@@ -19,14 +29,25 @@ type stockContext struct {
 	financials map[string]float64
 	// Local user-defined identifiers produced by Assignment statements.
 	locals map[string]value
+	// fnCache stores pure function results during this stock/formula walk.
+	// localsVersion is part of the cache key so reassignment cannot leak stale
+	// values into later expressions.
+	fnCache       map[string]value
+	localsVersion int
+	cacheScope    string
+	// Runtime dependencies needed by AST-level special forms such as TF.
+	runtime *runtimeContext
 }
 
-func newStockContext(code string, bars []series.Bar, fins map[string]float64) *stockContext {
+func newStockContext(code string, bars []series.Bar, fins map[string]float64, runtime *runtimeContext) *stockContext {
 	c := &stockContext{
 		stockCode:  code,
 		bars:       bars,
 		financials: fins,
 		locals:     make(map[string]value),
+		fnCache:    make(map[string]value),
+		cacheScope: "day",
+		runtime:    runtime,
 	}
 	if fins == nil {
 		c.financials = map[string]float64{}
@@ -38,6 +59,47 @@ func newStockContext(code string, bars []series.Bar, fins map[string]float64) *s
 	c.vol = series.FromBars(bars, func(b series.Bar) float64 { return b.Volume })
 	c.amount = series.FromBars(bars, func(b series.Bar) float64 { return b.Amount })
 	return c
+}
+
+const evaluatorRuntimeFunctionCacheKey = "quantlab.formula_evaluator.function_cache"
+
+type sharedFunctionCache struct {
+	mu     sync.RWMutex
+	values map[string]value
+}
+
+func newRuntimeContext(ctx context.Context, dataPort domainEval.DataPort, req domainEval.Request) *runtimeContext {
+	return &runtimeContext{
+		ctx:           ctx,
+		dataPort:      dataPort,
+		request:       req,
+		functionCache: sharedFunctionCacheFromRuntime(req.RuntimeCache),
+	}
+}
+
+func sharedFunctionCacheFromRuntime(runtime map[string]any) *sharedFunctionCache {
+	if runtime == nil {
+		return nil
+	}
+	if cached, ok := runtime[evaluatorRuntimeFunctionCacheKey].(*sharedFunctionCache); ok {
+		return cached
+	}
+	cache := &sharedFunctionCache{values: make(map[string]value)}
+	runtime[evaluatorRuntimeFunctionCacheKey] = cache
+	return cache
+}
+
+func (c *sharedFunctionCache) load(key string) (value, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	v, ok := c.values[key]
+	return v, ok
+}
+
+func (c *sharedFunctionCache) store(key string, v value) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.values[key] = v
 }
 
 // timestamps returns the bar timestamp axis. Used to broadcast scalar

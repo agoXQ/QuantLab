@@ -26,6 +26,9 @@ func NewCancelBacktestLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ca
 // CancelBacktest delegates to the application Service so the gRPC and
 // HTTP surfaces share one cancellation contract.
 func (l *CancelBacktestLogic) CancelBacktest(in *pb.CancelBacktestRequest) (*pb.CancelBacktestResponse, error) {
+	if _, err := ensureJobOwner(l.ctx, l.svcCtx.BacktestSvc, in.JobId); err != nil {
+		return nil, err
+	}
 	if _, err := l.svcCtx.BacktestSvc.Cancel(l.ctx, in.JobId, ""); err != nil {
 		return nil, err
 	}

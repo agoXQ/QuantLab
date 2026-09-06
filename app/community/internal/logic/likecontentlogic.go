@@ -24,7 +24,8 @@ func NewLikeContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LikeC
 }
 
 func (l *LikeContentLogic) LikeContent(in *pb.LikeContentRequest) (*pb.LikeContentResponse, error) {
-	// todo: add your logic here and delete this line
-
+	if err := l.svcCtx.CommunitySvc.LikeContent(l.ctx, userIDFromContext(l.ctx), in.ContentId); err != nil {
+		return nil, rpcError(err)
+	}
 	return &pb.LikeContentResponse{}, nil
 }

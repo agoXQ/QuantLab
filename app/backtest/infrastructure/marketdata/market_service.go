@@ -7,8 +7,13 @@ import (
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	appMarket "github.com/agoXQ/QuantLab/app/market/application/market"
+	marketbar "github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	marketVO "github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
+
+type batchBarRepository interface {
+	RangeBatch(ctx context.Context, query marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error)
+}
 
 // FromMarketService is a marketdata.Provider backed by the in-process
 // Market Data application service. It is the default wiring when the
@@ -20,6 +25,7 @@ import (
 // hitting Backtest carry the same adjustment basis.
 type FromMarketService struct {
 	svc        appMarket.Service
+	bars       batchBarRepository
 	period     marketVO.Period
 	adjustment marketVO.Adjustment
 }
@@ -28,11 +34,17 @@ type FromMarketService struct {
 // adjustment mode. Empty / invalid adjustment falls back to the platform
 // default ("pre", forward-adjusted).
 func NewFromMarketService(svc appMarket.Service, adjustment marketVO.Adjustment) *FromMarketService {
+	return NewFromMarketServiceWithBars(svc, nil, adjustment)
+}
+
+// NewFromMarketServiceWithBars wires the adapter with an optional batch bar repository.
+func NewFromMarketServiceWithBars(svc appMarket.Service, bars batchBarRepository, adjustment marketVO.Adjustment) *FromMarketService {
 	if !adjustment.IsValid() {
 		adjustment = marketVO.AdjustmentPre
 	}
 	return &FromMarketService{
 		svc:        svc,
+		bars:       bars,
 		period:     marketVO.PeriodDay,
 		adjustment: adjustment,
 	}
@@ -40,6 +52,9 @@ func NewFromMarketService(svc appMarket.Service, adjustment marketVO.Adjustment)
 
 // LoadBars implements marketdata.Provider.
 func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
+	if a.bars != nil {
+		return a.loadBarsBatch(ctx, req)
+	}
 	out := make(map[string][]dommarket.Bar, len(req.StockCodes))
 	rng := toMarketRange(req.Range)
 	for _, code := range req.StockCodes {
@@ -70,6 +85,41 @@ func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequ
 		out[code] = converted
 	}
 	return out, nil
+}
+
+func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
+	raw, err := a.bars.RangeBatch(ctx, marketbar.BatchRangeQuery{
+		StockCodes:  req.StockCodes,
+		Period:      a.period,
+		Range:       toMarketRange(req.Range),
+		DataVersion: req.DataVersion,
+		Limit:       10000,
+	})
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[string][]dommarket.Bar, len(req.StockCodes))
+	for _, code := range req.StockCodes {
+		out[code] = convertBars(raw[code])
+	}
+	return out, nil
+}
+
+func convertBars(bars []*marketbar.MarketBar) []dommarket.Bar {
+	out := make([]dommarket.Bar, len(bars))
+	for i, b := range bars {
+		out[i] = dommarket.Bar{
+			StockCode: b.StockCode,
+			TradeDate: b.TradeDate,
+			Open:      b.Open,
+			High:      b.High,
+			Low:       b.Low,
+			Close:     b.Close,
+			Volume:    b.Volume,
+			Amount:    b.Amount,
+		}
+	}
+	return out
 }
 
 // TradingDays implements marketdata.Provider.

@@ -4,3 +4,15 @@ Etcd:
   Hosts:
   - 127.0.0.1:2379
   Key: ranking.rpc
+
+# Rankings are read-only projections from completed backtest reports.
+Postgres:
+  DSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_backtest?sslmode=disable"
+  MaxOpenConns: 10
+  MaxIdleConns: 2
+
+# Training rankings are read-only projections from completed K-line training results.
+TrainingPostgres:
+  DSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_training?sslmode=disable"
+  MaxOpenConns: 10
+  MaxIdleConns: 2

@@ -24,7 +24,9 @@ func NewGetStrategyRankLogic(ctx context.Context, svcCtx *svc.ServiceContext) *G
 }
 
 func (l *GetStrategyRankLogic) GetStrategyRank(in *pb.GetStrategyRankRequest) (*pb.GetStrategyRankResponse, error) {
-	// todo: add your logic here and delete this line
+	if l.svcCtx.Repository == nil {
+		return &pb.GetStrategyRankResponse{Type: in.GetType(), Period: pb.RankingPeriod_ALL_TIME}, nil
+	}
 
-	return &pb.GetStrategyRankResponse{}, nil
+	return l.svcCtx.Repository.StrategyRank(l.ctx, in.GetStrategyId(), in.GetType())
 }

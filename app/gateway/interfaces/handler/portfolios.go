@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	portfoliopb "github.com/agoXQ/QuantLab/app/portfolio/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
@@ -28,6 +29,9 @@ func (h *Handler) registerPortfolios(rg *gin.RouterGroup) {
 }
 
 func (h *Handler) portfolioCreate(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Name        string `json:"name" binding:"required"`
 		Description string `json:"description"`
@@ -37,7 +41,7 @@ func (h *Handler) portfolioCreate(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Portfolio.CreatePortfolio(c.Request.Context(), &portfoliopb.CreatePortfolioRequest{
+	out, err := h.svc.Portfolio.CreatePortfolio(middleware.Outgoing(c), &portfoliopb.CreatePortfolioRequest{
 		Name: req.Name, Description: req.Description, Visibility: parseVisibility(req.Visibility),
 	})
 	if err != nil {
@@ -74,6 +78,9 @@ func (h *Handler) portfolioGet(c *gin.Context) {
 }
 
 func (h *Handler) portfolioUpdate(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -97,7 +104,7 @@ func (h *Handler) portfolioUpdate(c *gin.Context) {
 	if req.Visibility != nil {
 		r.Visibility = parseVisibility(*req.Visibility)
 	}
-	if _, err := h.svc.Portfolio.UpdatePortfolio(c.Request.Context(), r); err != nil {
+	if _, err := h.svc.Portfolio.UpdatePortfolio(middleware.Outgoing(c), r); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -105,11 +112,14 @@ func (h *Handler) portfolioUpdate(c *gin.Context) {
 }
 
 func (h *Handler) portfolioDelete(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Portfolio.DeletePortfolio(c.Request.Context(), &portfoliopb.DeletePortfolioRequest{PortfolioId: id}); err != nil {
+	if _, err := h.svc.Portfolio.DeletePortfolio(middleware.Outgoing(c), &portfoliopb.DeletePortfolioRequest{PortfolioId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -117,6 +127,9 @@ func (h *Handler) portfolioDelete(c *gin.Context) {
 }
 
 func (h *Handler) portfolioAddItem(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -129,7 +142,7 @@ func (h *Handler) portfolioAddItem(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Portfolio.AddItem(c.Request.Context(), &portfoliopb.AddItemRequest{
+	out, err := h.svc.Portfolio.AddItem(middleware.Outgoing(c), &portfoliopb.AddItemRequest{
 		PortfolioId: id, StrategyId: req.StrategyID, Weight: req.Weight,
 	})
 	if err != nil {
@@ -140,6 +153,9 @@ func (h *Handler) portfolioAddItem(c *gin.Context) {
 }
 
 func (h *Handler) portfolioRemoveItem(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -148,7 +164,7 @@ func (h *Handler) portfolioRemoveItem(c *gin.Context) {
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Portfolio.RemoveItem(c.Request.Context(), &portfoliopb.RemoveItemRequest{
+	if _, err := h.svc.Portfolio.RemoveItem(middleware.Outgoing(c), &portfoliopb.RemoveItemRequest{
 		PortfolioId: id, ItemId: itemID,
 	}); err != nil {
 		grpcErr(c, err)
@@ -158,6 +174,9 @@ func (h *Handler) portfolioRemoveItem(c *gin.Context) {
 }
 
 func (h *Handler) portfolioUpdateWeights(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -176,7 +195,7 @@ func (h *Handler) portfolioUpdateWeights(c *gin.Context) {
 	for _, it := range req.Items {
 		items = append(items, &portfoliopb.WeightItem{StrategyId: it.StrategyID, Weight: it.Weight})
 	}
-	if _, err := h.svc.Portfolio.UpdateWeights(c.Request.Context(), &portfoliopb.UpdateWeightsRequest{
+	if _, err := h.svc.Portfolio.UpdateWeights(middleware.Outgoing(c), &portfoliopb.UpdateWeightsRequest{
 		PortfolioId: id, Items: items,
 	}); err != nil {
 		grpcErr(c, err)
@@ -186,11 +205,14 @@ func (h *Handler) portfolioUpdateWeights(c *gin.Context) {
 }
 
 func (h *Handler) portfolioPublish(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Portfolio.PublishPortfolio(c.Request.Context(), &portfoliopb.PublishPortfolioRequest{PortfolioId: id}); err != nil {
+	if _, err := h.svc.Portfolio.PublishPortfolio(middleware.Outgoing(c), &portfoliopb.PublishPortfolioRequest{PortfolioId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}

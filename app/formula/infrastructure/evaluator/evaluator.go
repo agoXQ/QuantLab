@@ -20,8 +20,8 @@ import (
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
-	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
 
 // evaluator implements the domain Evaluator interface.
@@ -65,6 +65,7 @@ func (e *evaluator) Evaluate(
 		AsOfDate:     req.AsOfDate,
 		LookbackBars: req.LookbackBars,
 		DataVersion:  req.DataVersion,
+		Timeframe:    "day",
 	})
 	if err != nil {
 		return nil, fmt.Errorf("evaluator: load bars: %w", err)
@@ -95,7 +96,7 @@ func (e *evaluator) Evaluate(
 		// and the reducer drops them. This keeps a single missing security
 		// from killing a 5000-stock universe.
 		stockFins := fins[code]
-		ctxStock := newStockContext(code, stockBars, stockFins)
+		ctxStock := newStockContext(code, stockBars, stockFins, newRuntimeContext(ctx, deps, req))
 		v, evalErr := e.evalNode(ctxStock, plan.Root)
 		if evalErr != nil {
 			return nil, evalErr
@@ -160,6 +161,7 @@ func (e *evaluator) evalAssignment(c *stockContext, a *domainAST.Assignment) (va
 		return value{}, err
 	}
 	c.locals[strings.ToLower(a.Name)] = v
+	c.localsVersion++
 	return v, nil
 }
 

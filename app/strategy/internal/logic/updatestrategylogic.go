@@ -31,6 +31,7 @@ func (l *UpdateStrategyLogic) UpdateStrategy(in *pb.UpdateStrategyRequest) (*pb.
 	tags := append([]string(nil), in.Tags...)
 	req := appStrategy.UpdateRequest{
 		StrategyID:  in.StrategyId,
+		CallerID:    userIDFromContext(l.ctx),
 		Title:       &title,
 		Description: &desc,
 		Category:    &cat,

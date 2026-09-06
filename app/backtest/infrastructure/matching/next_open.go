@@ -70,10 +70,11 @@ func NewNextOpenEngine(cfg EngineConfig) *NextOpenEngine {
 }
 
 // Match implements matching.Engine.
-func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.BarSnapshot) ([]*trade.Trade, []*order.Order) {
+func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.BarSnapshot, costs dommatch.CostConfig) ([]*trade.Trade, []*order.Order) {
 	trades := make([]*trade.Trade, 0, len(orders))
 	rejects := make([]*order.Order, 0)
 	now := e.now()
+	costs = e.resolveCosts(costs)
 
 	for _, ord := range orders {
 		if ord == nil {
@@ -108,16 +109,16 @@ func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.B
 		fillPrice := bar.Open
 		switch ord.Side {
 		case valueobject.OrderSideBuy:
-			fillPrice = bar.Open * (1 + e.slippageRate)
+			fillPrice = bar.Open * (1 + costs.SlippageRate)
 		case valueobject.OrderSideSell:
-			fillPrice = bar.Open * (1 - e.slippageRate)
+			fillPrice = bar.Open * (1 - costs.SlippageRate)
 		}
 
 		gross := fillPrice * float64(ord.Quantity)
-		commission := math.Max(gross*e.commissionRate, e.minCommission)
+		commission := math.Max(gross*costs.CommissionRate, costs.MinCommission)
 		stampDuty := 0.0
 		if ord.Side == valueobject.OrderSideSell {
-			stampDuty = gross * e.stampDutyRate
+			stampDuty = gross * costs.StampDutyRate
 		}
 		slippageCost := math.Abs(fillPrice-bar.Open) * float64(ord.Quantity)
 
@@ -142,4 +143,28 @@ func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.B
 	}
 
 	return trades, rejects
+}
+
+func (e *NextOpenEngine) resolveCosts(costs dommatch.CostConfig) dommatch.CostConfig {
+	if costs == (dommatch.CostConfig{}) {
+		costs = dommatch.CostConfig{
+			CommissionRate: e.commissionRate,
+			StampDutyRate:  e.stampDutyRate,
+			MinCommission:  e.minCommission,
+			SlippageRate:   e.slippageRate,
+		}
+	}
+	if costs.CommissionRate < 0 {
+		costs.CommissionRate = 0
+	}
+	if costs.StampDutyRate < 0 {
+		costs.StampDutyRate = 0
+	}
+	if costs.MinCommission < 0 {
+		costs.MinCommission = 0
+	}
+	if costs.SlippageRate < 0 {
+		costs.SlippageRate = 0
+	}
+	return costs
 }

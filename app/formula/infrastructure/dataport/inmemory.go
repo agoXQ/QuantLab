@@ -21,30 +21,48 @@ import (
 // InMemory holds bars and financials in process memory. Bars are indexed by
 // stock code; for each stock they must be sorted by timestamp ascending.
 type InMemory struct {
-	mu         sync.RWMutex
-	bars       map[string][]series.Bar
-	financials map[string]map[string]float64
+	mu            sync.RWMutex
+	bars          map[string][]series.Bar
+	timeframeBars map[string]map[string][]series.Bar
+	financials    map[string]map[string]float64
 }
 
 // NewInMemory builds an empty in-memory data port.
 func NewInMemory() *InMemory {
 	return &InMemory{
-		bars:       make(map[string][]series.Bar),
-		financials: make(map[string]map[string]float64),
+		bars:          make(map[string][]series.Bar),
+		timeframeBars: make(map[string]map[string][]series.Bar),
+		financials:    make(map[string]map[string]float64),
 	}
 }
 
 // SetBars replaces the bars associated with stockCode. Bars are copied so
 // later mutations on the caller side do not leak in.
 func (m *InMemory) SetBars(stockCode string, bars []series.Bar) {
+	m.SetBarsForTimeframe(stockCode, "day", bars)
+}
+
+// SetBarsForTimeframe replaces bars for stockCode on a specific K-line
+// timeframe, e.g. day, 1m, 5m, 30m, 60m, 120m.
+func (m *InMemory) SetBarsForTimeframe(stockCode, timeframe string, bars []series.Bar) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	m.setBarsLocked(stockCode, normalizeTimeframeKey(timeframe), bars)
+}
+
+func (m *InMemory) setBarsLocked(stockCode, timeframe string, bars []series.Bar) {
 	cp := make([]series.Bar, len(bars))
 	copy(cp, bars)
 	sort.SliceStable(cp, func(i, j int) bool {
 		return cp[i].Timestamp.Before(cp[j].Timestamp)
 	})
-	m.bars[stockCode] = cp
+	if timeframe == "day" {
+		m.bars[stockCode] = cp
+	}
+	if _, ok := m.timeframeBars[timeframe]; !ok {
+		m.timeframeBars[timeframe] = make(map[string][]series.Bar)
+	}
+	m.timeframeBars[timeframe][stockCode] = cp
 }
 
 // SetFinancials replaces the financial metric snapshot for stockCode.
@@ -64,8 +82,13 @@ func (m *InMemory) LoadBars(_ context.Context, req domainEval.BarsRequest) (map[
 	defer m.mu.RUnlock()
 	cutoff := req.AsOfDate
 	out := make(map[string][]series.Bar, len(req.StockCodes))
+	timeframe := normalizeTimeframeKey(req.Timeframe)
+	store := m.timeframeBars[timeframe]
 	for _, code := range req.StockCodes {
-		bars, ok := m.bars[code]
+		bars, ok := store[code]
+		if !ok && timeframe == "day" {
+			bars, ok = m.bars[code]
+		}
 		if !ok {
 			out[code] = nil
 			continue
@@ -79,6 +102,21 @@ func (m *InMemory) LoadBars(_ context.Context, req domainEval.BarsRequest) (map[
 		out[code] = cp
 	}
 	return out, nil
+}
+
+func normalizeTimeframeKey(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "", "d", "day", "daily":
+		return "day"
+	case "w", "week", "weekly":
+		return "week"
+	case "mon", "month", "monthly":
+		return "month"
+	case "m", "min", "mins", "minute", "minutes", "1min", "1m":
+		return "1m"
+	default:
+		return strings.ToLower(strings.TrimSpace(raw))
+	}
 }
 
 // LoadFinancialsLatest implements domainEval.DataPort.

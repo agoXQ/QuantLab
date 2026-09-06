@@ -3,6 +3,7 @@ package evaluator
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
@@ -17,6 +18,29 @@ import (
 // minimal coercion needed (Number stays Number, Bool stays Bool, Series stays
 // Series). Indicators broadcast scalars internally where it makes sense.
 func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCall) (value, error) {
+	cacheKey := functionCacheKey(c, call)
+	if cached, ok := c.fnCache[cacheKey]; ok {
+		return cached, nil
+	}
+	sharedKey, canShare := sharedFunctionCacheKey(c, call)
+	if canShare {
+		if cached, ok := c.runtime.functionCache.load(sharedKey); ok {
+			c.fnCache[cacheKey] = cached
+			return cached, nil
+		}
+	}
+
+	if isTimeframeFunction(call.Name) {
+		v, err := e.evalTimeframeCall(c, call)
+		if err == nil {
+			c.fnCache[cacheKey] = v
+			if canShare {
+				c.runtime.functionCache.store(sharedKey, v)
+			}
+		}
+		return v, err
+	}
+
 	fn, ok := e.indicators.Get(call.Name)
 	if !ok {
 		return value{}, domainErrors.NewError(domainErrors.ErrUnknownFunction,
@@ -50,5 +74,38 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 		return value{}, domainErrors.NewError(domainErrors.ErrInvalidArgCount,
 			fmt.Sprintf("evaluator: %s: %s", strings.ToUpper(call.Name), err.Error()))
 	}
-	return seriesValue(out), nil
+	v := seriesValue(out)
+	c.fnCache[cacheKey] = v
+	if canShare {
+		c.runtime.functionCache.store(sharedKey, v)
+	}
+	return v, nil
+}
+
+func functionCacheKey(c *stockContext, call *domainAST.FunctionCall) string {
+	return fmt.Sprintf("%s|%d|%s", c.cacheScope, c.localsVersion, call.String())
+}
+
+func sharedFunctionCacheKey(c *stockContext, call *domainAST.FunctionCall) (string, bool) {
+	if c.runtime == nil || c.runtime.functionCache == nil || c.localsVersion != 0 {
+		return "", false
+	}
+	req := c.runtime.request
+	parts := []string{
+		"fn",
+		"stock=" + c.stockCode,
+		"scope=" + c.cacheScope,
+		"asof=" + cacheTime(req.AsOfDate),
+		fmt.Sprintf("lookback=%d", req.LookbackBars),
+		"version=" + req.DataVersion,
+		"call=" + call.String(),
+	}
+	return strings.Join(parts, "|"), true
+}
+
+func cacheTime(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.UTC().Format(time.RFC3339Nano)
 }

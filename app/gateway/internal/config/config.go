@@ -18,15 +18,16 @@ type Config struct {
 	// targets; the gateway dials them directly (no Etcd in the MVP).
 	// Missing / empty endpoints leave the corresponding gRPC client
 	// nil so the gateway boots even when a service is not running yet.
-	User         ServiceConfig `json:",optional"`
-	Strategy     ServiceConfig `json:",optional"`
-	Formula      ServiceConfig `json:",optional"`
+	User     ServiceConfig `json:",optional"`
+	Strategy ServiceConfig `json:",optional"`
+	Formula  ServiceConfig `json:",optional"`
 	// FormulaHTTP is the formula service's own HTTP address (separate
 	// from its gRPC port). The gateway proxies /formulas/evaluate here
 	// because Evaluate is not in the gRPC proto — it lives only on the
 	// formula service's HTTP surface.
 	FormulaHTTP  string        `json:",optional"`
 	Backtest     ServiceConfig `json:",optional"`
+	Training     ServiceConfig `json:",optional"`
 	Market       ServiceConfig `json:",optional"`
 	Ranking      ServiceConfig `json:",optional"`
 	Portfolio    ServiceConfig `json:",optional"`

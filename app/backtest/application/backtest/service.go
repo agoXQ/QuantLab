@@ -18,12 +18,14 @@ import (
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
 	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
-	dommatch "github.com/agoXQ/QuantLab/app/backtest/domain/matching"
+	domexplain "github.com/agoXQ/QuantLab/app/backtest/domain/explain"
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	dommatch "github.com/agoXQ/QuantLab/app/backtest/domain/matching"
 	domorder "github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	domportfolio "github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 	domreport "github.com/agoXQ/QuantLab/app/backtest/domain/report"
+	domsecurity "github.com/agoXQ/QuantLab/app/backtest/domain/security"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 )
@@ -44,6 +46,7 @@ type Service interface {
 	// running are flipped to CANCELLED in the repository; the worker
 	// observes that on its next status read and stops.
 	Cancel(ctx context.Context, jobID int64, reason string) (*backtestjob.BacktestJob, error)
+	Retry(ctx context.Context, jobID int64) (*backtestjob.BacktestJob, error)
 	// RunQueued is the worker callback. It mirrors Run but does not
 	// surface a RunResult (the worker has nowhere to send it) and writes
 	// the failure reason back to ErrorMessage on the job row.
@@ -51,8 +54,10 @@ type Service interface {
 	Get(ctx context.Context, jobID int64) (*backtestjob.BacktestJob, error)
 	List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.BacktestJob, error)
 	GetReport(ctx context.Context, jobID int64) (*domreport.PerformanceReport, error)
+	GetOrders(ctx context.Context, jobID int64) ([]*domorder.Order, error)
 	GetTrades(ctx context.Context, jobID int64) ([]*domtrade.Trade, error)
 	GetSnapshots(ctx context.Context, jobID int64) ([]domportfolio.Snapshot, error)
+	GetExplanations(ctx context.Context, jobID int64, limit int) ([]domexplain.DailyLog, error)
 	// Reconcile recovers from an ungraceful shutdown. See reconcile.go
 	// for the precise behaviour.
 	Reconcile(ctx context.Context) (ReconcileResult, error)
@@ -65,9 +70,11 @@ type Dependencies struct {
 	Trades     domtrade.Repository
 	Portfolios domportfolio.Repository
 	Reports    domreport.Repository
+	Explains   domexplain.Repository
 	Executor   domexec.StrategyExecutor
 	Matching   dommatch.Engine
 	MarketData dommarket.Provider
+	Securities domsecurity.Source
 	Publisher  domevent.Publisher
 	// Queue is the asynchronous transport for queued jobs. It is
 	// optional; when nil, Submit returns ErrQueueUnavailable so callers
@@ -95,7 +102,13 @@ func NewService(deps Dependencies) Service {
 
 // Create persists a new BacktestJob in the CREATED state.
 func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*CreateBacktestResult, error) {
-	universe := normaliseUniverse(req.Universe)
+	if req.UserID <= 0 {
+		return nil, bterr.ErrInvalidJob
+	}
+	universe, err := s.resolveUniverse(ctx, req.Universe)
+	if err != nil {
+		return nil, err
+	}
 	cfg := req.Config
 	cfg.Normalize()
 
@@ -129,6 +142,35 @@ func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*Creat
 	return &CreateBacktestResult{Job: job}, nil
 }
 
+func (s *service) resolveUniverse(ctx context.Context, requested []string) ([]string, error) {
+	if universe := normaliseUniverse(requested); len(universe) > 0 {
+		return universe, nil
+	}
+	if s.deps.Securities == nil {
+		return nil, bterr.ErrInvalidJob
+	}
+	const pageSize = 500
+	query := domsecurity.Query{
+		Market:    "CN",
+		AssetType: "STOCK",
+		Status:    "LISTED",
+		Limit:     pageSize,
+	}
+	universe := make([]string, 0, pageSize)
+	for {
+		codes, next, err := s.deps.Securities.ListCodes(ctx, query)
+		if err != nil {
+			return nil, fmt.Errorf("load default universe: %w", err)
+		}
+		universe = append(universe, codes...)
+		if next == "" {
+			break
+		}
+		query.Cursor = next
+	}
+	return normaliseUniverse(universe), nil
+}
+
 // Get returns the job by ID.
 func (s *service) Get(ctx context.Context, jobID int64) (*backtestjob.BacktestJob, error) {
 	if jobID <= 0 {
@@ -146,6 +188,7 @@ func (s *service) List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.Bac
 	return s.deps.Jobs.List(ctx, backtestjob.ListQuery{
 		UserID:     q.UserID,
 		StrategyID: q.StrategyID,
+		VersionID:  q.VersionID,
 		Status:     q.Status,
 		Limit:      limit,
 	})
@@ -157,6 +200,14 @@ func (s *service) GetReport(ctx context.Context, jobID int64) (*domreport.Perfor
 		return nil, bterr.ErrInvalidJob
 	}
 	return s.deps.Reports.Get(ctx, jobID)
+}
+
+// GetTrades returns the trades produced by a job.
+func (s *service) GetOrders(ctx context.Context, jobID int64) ([]*domorder.Order, error) {
+	if jobID <= 0 {
+		return nil, bterr.ErrInvalidJob
+	}
+	return s.deps.Orders.ListByJob(ctx, jobID)
 }
 
 // GetTrades returns the trades produced by a job.
@@ -173,6 +224,16 @@ func (s *service) GetSnapshots(ctx context.Context, jobID int64) ([]domportfolio
 		return nil, bterr.ErrInvalidJob
 	}
 	return s.deps.Portfolios.ListSnapshots(ctx, jobID)
+}
+
+func (s *service) GetExplanations(ctx context.Context, jobID int64, limit int) ([]domexplain.DailyLog, error) {
+	if jobID <= 0 {
+		return nil, bterr.ErrInvalidJob
+	}
+	if s.deps.Explains == nil {
+		return []domexplain.DailyLog{}, nil
+	}
+	return s.deps.Explains.ListByJob(ctx, jobID, limit)
 }
 
 // publish is a forgiving wrapper around the event publisher: missing

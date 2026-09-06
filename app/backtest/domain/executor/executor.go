@@ -10,6 +10,8 @@ package executor
 import (
 	"context"
 	"time"
+
+	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 )
 
 // SignalAction describes the desired position change for a stock.
@@ -39,6 +41,12 @@ type Request struct {
 	AsOfDate     time.Time
 	LookbackBars int
 	DataVersion  string
+	Bars         map[string][]dommarket.Bar
+	// RuntimeCache is an optional request-scope scratchpad shared by multiple
+	// strategy executions on the same replay step. Infrastructure adapters may
+	// use it to avoid repeated data conversion / loading without changing
+	// strategy semantics.
+	RuntimeCache map[string]any
 }
 
 // Result is the discriminated outcome of a single execution. Selection is

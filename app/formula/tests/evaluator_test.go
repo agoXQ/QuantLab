@@ -193,3 +193,107 @@ func TestEvaluator_CrossSignal(t *testing.T) {
 		t.Errorf("expected X selected on cross, got %v", res.Result.Selection.StockCodes)
 	}
 }
+
+func TestEvaluator_NewP0FunctionsComposeInFormula(t *testing.T) {
+	svc, port := newEvaluatorService(t)
+
+	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	port.SetBars("X", mkBars(start, []float64{1, 2, 3, 4}))
+	port.SetBars("Y", mkBars(start, []float64{4, 3, 2, 1}))
+
+	res, err := svc.Evaluate(context.Background(), appFormula.EvaluateRequest{
+		Formula:      "WMA(CLOSE, 3) > MA(CLOSE, 3) AND ROC(CLOSE, 2) > 50 AND CCI(HIGH, LOW, CLOSE, 3) > 0 AND WR(HIGH, LOW, CLOSE, 3) < 20 AND OBV(CLOSE, VOL) > 0",
+		Universe:     []string{"X", "Y"},
+		AsOfDate:     start.AddDate(0, 0, 3),
+		LookbackBars: 4,
+		DataPort:     port,
+	})
+	if err != nil {
+		t.Fatalf("Evaluate err: %v", err)
+	}
+	got := res.Result.Selection.StockCodes
+	if len(got) != 1 || got[0] != "X" {
+		t.Errorf("expected [X], got %v", got)
+	}
+}
+
+func TestEvaluator_TimeframeUsesSubLevelBars(t *testing.T) {
+	svc, port := newEvaluatorService(t)
+
+	day := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
+	port.SetBars("X", mkBars(day.AddDate(0, 0, -4), []float64{10, 10, 10, 10, 10}))
+	port.SetBars("Y", mkBars(day.AddDate(0, 0, -4), []float64{10, 10, 10, 10, 10}))
+	port.SetBarsForTimeframe("X", "5m", []series.Bar{
+		{Timestamp: day.Add(9*time.Hour + 30*time.Minute), Open: 10, High: 10, Low: 10, Close: 10, Volume: 1, Amount: 10},
+		{Timestamp: day.Add(9*time.Hour + 35*time.Minute), Open: 11, High: 11, Low: 11, Close: 11, Volume: 1, Amount: 11},
+		{Timestamp: day.Add(9*time.Hour + 40*time.Minute), Open: 12, High: 12, Low: 12, Close: 12, Volume: 1, Amount: 12},
+	})
+	port.SetBarsForTimeframe("Y", "5m", []series.Bar{
+		{Timestamp: day.Add(9*time.Hour + 30*time.Minute), Open: 12, High: 12, Low: 12, Close: 12, Volume: 1, Amount: 12},
+		{Timestamp: day.Add(9*time.Hour + 35*time.Minute), Open: 11, High: 11, Low: 11, Close: 11, Volume: 1, Amount: 11},
+		{Timestamp: day.Add(9*time.Hour + 40*time.Minute), Open: 10, High: 10, Low: 10, Close: 10, Volume: 1, Amount: 10},
+	})
+
+	res, err := svc.Evaluate(context.Background(), appFormula.EvaluateRequest{
+		Formula:      `TF("5m", CLOSE > MA(CLOSE, 2))`,
+		Universe:     []string{"X", "Y"},
+		AsOfDate:     day,
+		LookbackBars: 5,
+		DataPort:     port,
+	})
+	if err != nil {
+		t.Fatalf("Evaluate err: %v", err)
+	}
+	got := res.Result.Selection.StockCodes
+	if len(got) != 1 || got[0] != "X" {
+		t.Errorf("expected [X], got %v", got)
+	}
+}
+
+func TestEvaluator_TimeframeAggregators(t *testing.T) {
+	svc, port := newEvaluatorService(t)
+
+	day := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
+	port.SetBars("X", mkBars(day.AddDate(0, 0, -2), []float64{10, 10, 10}))
+	port.SetBars("Y", mkBars(day.AddDate(0, 0, -2), []float64{10, 10, 10}))
+	port.SetBarsForTimeframe("X", "5m", []series.Bar{
+		{Timestamp: day.AddDate(0, 0, -1).Add(14 * time.Hour), Open: 100, High: 100, Low: 100, Close: 100, Volume: 1, Amount: 100},
+		{Timestamp: day.Add(9*time.Hour + 30*time.Minute), Open: 10, High: 10, Low: 10, Close: 10, Volume: 1, Amount: 10},
+		{Timestamp: day.Add(9*time.Hour + 35*time.Minute), Open: 11, High: 11, Low: 11, Close: 11, Volume: 1, Amount: 11},
+		{Timestamp: day.Add(9*time.Hour + 40*time.Minute), Open: 12, High: 12, Low: 12, Close: 12, Volume: 1, Amount: 12},
+	})
+	port.SetBarsForTimeframe("Y", "5m", []series.Bar{
+		{Timestamp: day.AddDate(0, 0, -1).Add(14 * time.Hour), Open: 100, High: 100, Low: 100, Close: 100, Volume: 1, Amount: 100},
+		{Timestamp: day.Add(9*time.Hour + 30*time.Minute), Open: 10, High: 10, Low: 10, Close: 10, Volume: 1, Amount: 10},
+		{Timestamp: day.Add(9*time.Hour + 35*time.Minute), Open: 9, High: 9, Low: 9, Close: 9, Volume: 1, Amount: 9},
+		{Timestamp: day.Add(9*time.Hour + 40*time.Minute), Open: 8, High: 8, Low: 8, Close: 8, Volume: 1, Amount: 8},
+	})
+
+	cases := []struct {
+		name    string
+		formula string
+		want    string
+	}{
+		{name: "any ignores previous day", formula: `ANY_TF("5m", CLOSE > 11)`, want: "X"},
+		{name: "every requires all current-day bars", formula: `EVERY_TF("5m", CLOSE >= 10)`, want: "X"},
+		{name: "last projects latest sub-bar value", formula: `LAST_TF("5m", CLOSE) > CLOSE`, want: "X"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			res, err := svc.Evaluate(context.Background(), appFormula.EvaluateRequest{
+				Formula:      tc.formula,
+				Universe:     []string{"X", "Y"},
+				AsOfDate:     day,
+				LookbackBars: 10,
+				DataPort:     port,
+			})
+			if err != nil {
+				t.Fatalf("Evaluate err: %v", err)
+			}
+			got := res.Result.Selection.StockCodes
+			if len(got) != 1 || got[0] != tc.want {
+				t.Errorf("expected [%s], got %v", tc.want, got)
+			}
+		})
+	}
+}

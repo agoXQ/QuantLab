@@ -49,7 +49,7 @@ Queue:
   Enabled: true
   Workers: 2
   Buffer: 256
-  JobTimeoutSeconds: 120
+  JobTimeoutSeconds: 600
 
 Engine:
   AnnualisationDays: 252

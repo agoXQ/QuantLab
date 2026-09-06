@@ -70,6 +70,39 @@ func rsi(args []domainInd.Arg) (series.Series, error) {
 	return rsiSeries(s, n), nil
 }
 
+// roc implements ROC(series, n): rate of change over n bars, expressed in
+// percent.
+func roc(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("ROC", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	s, err := asSeries("ROC", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("ROC", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	out := make([]float64, s.Len())
+	for i := 0; i < s.Len(); i++ {
+		if i < n {
+			out[i] = math.NaN()
+			continue
+		}
+		base := s.At(i - n)
+		cur := s.At(i)
+		if math.IsNaN(base) || math.IsNaN(cur) || base == 0 {
+			out[i] = math.NaN()
+			continue
+		}
+		out[i] = (cur - base) / base * 100
+	}
+	r, _ := series.NewSeries(s.Timestamps(), out)
+	return r, nil
+}
+
 // macdDIF implements MACD(series, fast, slow, signal) returning the DIF line.
 func macdDIF(args []domainInd.Arg) (series.Series, error) {
 	dif, _, _, err := macdLines(args)
@@ -167,6 +200,159 @@ func atr(args []domainInd.Arg) (series.Series, error) {
 	}
 	trSeries, _ := series.NewSeries(s.Timestamps(), tr)
 	return rollingMean(trSeries, n), nil
+}
+
+// cci implements CCI(high, low, close, n): commodity channel index.
+func cci(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("CCI", len(args), 4); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	high, err := asSeries("CCI", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	low, err := asSeries("CCI", 1, args[1], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	close, err := asSeries("CCI", 2, args[2], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("CCI", 3, args[3])
+	if err != nil {
+		return series.Series{}, err
+	}
+	if high.Len() != low.Len() || high.Len() != close.Len() {
+		return series.Series{}, fmtAlignError("CCI")
+	}
+	tp := make([]float64, close.Len())
+	for i := 0; i < close.Len(); i++ {
+		h, l, c := high.At(i), low.At(i), close.At(i)
+		if math.IsNaN(h) || math.IsNaN(l) || math.IsNaN(c) {
+			tp[i] = math.NaN()
+			continue
+		}
+		tp[i] = (h + l + c) / 3
+	}
+	tpSeries, _ := series.NewSeries(close.Timestamps(), tp)
+	ma := rollingMean(tpSeries, n)
+	out := make([]float64, close.Len())
+	for i := 0; i < close.Len(); i++ {
+		if i+1 < n || math.IsNaN(ma.At(i)) || math.IsNaN(tp[i]) {
+			out[i] = math.NaN()
+			continue
+		}
+		var dev float64
+		valid := true
+		for j := i - n + 1; j <= i; j++ {
+			if math.IsNaN(tp[j]) {
+				valid = false
+				break
+			}
+			dev += math.Abs(tp[j] - ma.At(i))
+		}
+		if !valid {
+			out[i] = math.NaN()
+			continue
+		}
+		meanDev := dev / float64(n)
+		if meanDev == 0 {
+			out[i] = math.NaN()
+			continue
+		}
+		out[i] = (tp[i] - ma.At(i)) / (0.015 * meanDev)
+	}
+	r, _ := series.NewSeries(close.Timestamps(), out)
+	return r, nil
+}
+
+// wr implements WR(high, low, close, n): Williams %R in the common positive
+// 0-100 range used by Chinese trading formula systems.
+func wr(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("WR", len(args), 4); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	high, err := asSeries("WR", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	low, err := asSeries("WR", 1, args[1], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	close, err := asSeries("WR", 2, args[2], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("WR", 3, args[3])
+	if err != nil {
+		return series.Series{}, err
+	}
+	if high.Len() != low.Len() || high.Len() != close.Len() {
+		return series.Series{}, fmtAlignError("WR")
+	}
+	hhv := rollingExtreme(high, n, true)
+	llv := rollingExtreme(low, n, false)
+	out := make([]float64, close.Len())
+	for i := 0; i < close.Len(); i++ {
+		h, l, c := hhv.At(i), llv.At(i), close.At(i)
+		if math.IsNaN(h) || math.IsNaN(l) || math.IsNaN(c) || h == l {
+			out[i] = math.NaN()
+			continue
+		}
+		out[i] = (h - c) / (h - l) * 100
+	}
+	r, _ := series.NewSeries(close.Timestamps(), out)
+	return r, nil
+}
+
+// obv implements OBV(close, volume): on-balance volume, seeded at 0.
+func obv(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("OBV", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	close, err := asSeries("OBV", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	vol, err := asSeries("OBV", 1, args[1], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	if close.Len() != vol.Len() {
+		return series.Series{}, fmtAlignError("OBV")
+	}
+	out := make([]float64, close.Len())
+	if close.Len() == 0 {
+		r, _ := series.NewSeries(close.Timestamps(), out)
+		return r, nil
+	}
+	out[0] = 0
+	for i := 1; i < close.Len(); i++ {
+		cur, prev, volume := close.At(i), close.At(i-1), vol.At(i)
+		if math.IsNaN(cur) || math.IsNaN(prev) || math.IsNaN(volume) {
+			out[i] = math.NaN()
+			continue
+		}
+		base := out[i-1]
+		if math.IsNaN(base) {
+			base = 0
+		}
+		switch {
+		case cur > prev:
+			out[i] = base + volume
+		case cur < prev:
+			out[i] = base - volume
+		default:
+			out[i] = base
+		}
+	}
+	r, _ := series.NewSeries(close.Timestamps(), out)
+	return r, nil
 }
 
 // --- shared helpers ---

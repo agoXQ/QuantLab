@@ -7,6 +7,7 @@ import (
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	billingpb "github.com/agoXQ/QuantLab/app/billing/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -35,8 +36,16 @@ func (h *Handler) registerBilling(rg *gin.RouterGroup) {
 }
 
 func (h *Handler) billingGetMembership(c *gin.Context) {
-	out, err := h.svc.Billing.GetMembership(c.Request.Context(), &billingpb.GetMembershipRequest{
-		UserId: queryInt64(c, "user_id"),
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	userID := queryInt64(c, "user_id")
+	if userID <= 0 {
+		userID = caller
+	}
+	out, err := h.svc.Billing.GetMembership(middleware.Outgoing(c), &billingpb.GetMembershipRequest{
+		UserId: userID,
 	})
 	if err != nil {
 		grpcErr(c, err)
@@ -46,6 +55,9 @@ func (h *Handler) billingGetMembership(c *gin.Context) {
 }
 
 func (h *Handler) billingPurchaseMembership(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Tier         string `json:"tier" binding:"required"`
 		BillingCycle string `json:"billing_cycle" binding:"required"`
@@ -54,7 +66,7 @@ func (h *Handler) billingPurchaseMembership(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Billing.PurchaseMembership(c.Request.Context(), &billingpb.PurchaseMembershipRequest{
+	out, err := h.svc.Billing.PurchaseMembership(middleware.Outgoing(c), &billingpb.PurchaseMembershipRequest{
 		Tier: req.Tier, BillingCycle: req.BillingCycle,
 	})
 	if err != nil {
@@ -65,7 +77,10 @@ func (h *Handler) billingPurchaseMembership(c *gin.Context) {
 }
 
 func (h *Handler) billingCancelMembership(c *gin.Context) {
-	if _, err := h.svc.Billing.CancelMembership(c.Request.Context(), &billingpb.CancelMembershipRequest{}); err != nil {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
+	if _, err := h.svc.Billing.CancelMembership(middleware.Outgoing(c), &billingpb.CancelMembershipRequest{}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -73,6 +88,9 @@ func (h *Handler) billingCancelMembership(c *gin.Context) {
 }
 
 func (h *Handler) billingCreateSubscription(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		ResourceType string `json:"resource_type" binding:"required"`
 		ResourceID   string `json:"resource_id" binding:"required"`
@@ -81,7 +99,7 @@ func (h *Handler) billingCreateSubscription(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Billing.CreateSubscription(c.Request.Context(), &billingpb.CreateSubscriptionRequest{
+	out, err := h.svc.Billing.CreateSubscription(middleware.Outgoing(c), &billingpb.CreateSubscriptionRequest{
 		ResourceType: req.ResourceType, ResourceId: req.ResourceID,
 	})
 	if err != nil {
@@ -92,8 +110,11 @@ func (h *Handler) billingCreateSubscription(c *gin.Context) {
 }
 
 func (h *Handler) billingCancelSubscription(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	sid := c.Param("id")
-	if _, err := h.svc.Billing.CancelSubscription(c.Request.Context(), &billingpb.CancelSubscriptionRequest{SubscriptionId: sid}); err != nil {
+	if _, err := h.svc.Billing.CancelSubscription(middleware.Outgoing(c), &billingpb.CancelSubscriptionRequest{SubscriptionId: sid}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -101,8 +122,16 @@ func (h *Handler) billingCancelSubscription(c *gin.Context) {
 }
 
 func (h *Handler) billingListSubscriptions(c *gin.Context) {
-	out, err := h.svc.Billing.ListSubscriptions(c.Request.Context(), &billingpb.ListSubscriptionsRequest{
-		UserId: queryInt64(c, "user_id"),
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	userID := queryInt64(c, "user_id")
+	if userID <= 0 {
+		userID = caller
+	}
+	out, err := h.svc.Billing.ListSubscriptions(middleware.Outgoing(c), &billingpb.ListSubscriptionsRequest{
+		UserId: userID,
 		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)},
 		Limit:  queryLimit(c),
 	})
@@ -114,6 +143,9 @@ func (h *Handler) billingListSubscriptions(c *gin.Context) {
 }
 
 func (h *Handler) billingCreateOrder(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		OrderType  string  `json:"order_type" binding:"required"`
 		ResourceID string  `json:"resource_id"`
@@ -124,7 +156,7 @@ func (h *Handler) billingCreateOrder(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Billing.CreateOrder(c.Request.Context(), &billingpb.CreateOrderRequest{
+	out, err := h.svc.Billing.CreateOrder(middleware.Outgoing(c), &billingpb.CreateOrderRequest{
 		OrderType: req.OrderType, ResourceId: req.ResourceID, Amount: req.Amount, Currency: req.Currency,
 	})
 	if err != nil {
@@ -135,8 +167,11 @@ func (h *Handler) billingCreateOrder(c *gin.Context) {
 }
 
 func (h *Handler) billingGetOrder(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	oid := c.Param("id")
-	out, err := h.svc.Billing.GetOrder(c.Request.Context(), &billingpb.GetOrderRequest{OrderId: oid})
+	out, err := h.svc.Billing.GetOrder(middleware.Outgoing(c), &billingpb.GetOrderRequest{OrderId: oid})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -145,8 +180,16 @@ func (h *Handler) billingGetOrder(c *gin.Context) {
 }
 
 func (h *Handler) billingListOrders(c *gin.Context) {
-	out, err := h.svc.Billing.ListOrders(c.Request.Context(), &billingpb.ListOrdersRequest{
-		UserId: queryInt64(c, "user_id"),
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	userID := queryInt64(c, "user_id")
+	if userID <= 0 {
+		userID = caller
+	}
+	out, err := h.svc.Billing.ListOrders(middleware.Outgoing(c), &billingpb.ListOrdersRequest{
+		UserId: userID,
 		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)},
 		Limit:  queryLimit(c),
 	})
@@ -158,6 +201,9 @@ func (h *Handler) billingListOrders(c *gin.Context) {
 }
 
 func (h *Handler) billingCreatePayment(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		OrderID string `json:"order_id" binding:"required"`
 		Channel string `json:"channel" binding:"required"`
@@ -166,7 +212,7 @@ func (h *Handler) billingCreatePayment(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Billing.CreatePayment(c.Request.Context(), &billingpb.CreatePaymentRequest{
+	out, err := h.svc.Billing.CreatePayment(middleware.Outgoing(c), &billingpb.CreatePaymentRequest{
 		OrderId: req.OrderID, Channel: req.Channel,
 	})
 	if err != nil {
@@ -188,11 +234,14 @@ func (h *Handler) billingPaymentWebhook(c *gin.Context) {
 }
 
 func (h *Handler) billingCreatorRevenue(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Billing.GetCreatorRevenue(c.Request.Context(), &billingpb.GetCreatorRevenueRequest{CreatorId: id})
+	out, err := h.svc.Billing.GetCreatorRevenue(middleware.Outgoing(c), &billingpb.GetCreatorRevenueRequest{CreatorId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -201,6 +250,9 @@ func (h *Handler) billingCreatorRevenue(c *gin.Context) {
 }
 
 func (h *Handler) billingRequestSettlement(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Amount   float64 `json:"amount" binding:"required"`
 		Currency string  `json:"currency"`
@@ -209,7 +261,7 @@ func (h *Handler) billingRequestSettlement(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Billing.RequestSettlement(c.Request.Context(), &billingpb.RequestSettlementRequest{
+	out, err := h.svc.Billing.RequestSettlement(middleware.Outgoing(c), &billingpb.RequestSettlementRequest{
 		Amount: req.Amount, Currency: req.Currency,
 	})
 	if err != nil {
@@ -220,8 +272,16 @@ func (h *Handler) billingRequestSettlement(c *gin.Context) {
 }
 
 func (h *Handler) billingListSettlements(c *gin.Context) {
-	out, err := h.svc.Billing.ListSettlements(c.Request.Context(), &billingpb.ListSettlementsRequest{
-		CreatorId: queryInt64(c, "creator_id"),
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	creatorID := queryInt64(c, "creator_id")
+	if creatorID <= 0 {
+		creatorID = caller
+	}
+	out, err := h.svc.Billing.ListSettlements(middleware.Outgoing(c), &billingpb.ListSettlementsRequest{
+		CreatorId: creatorID,
 		Cursor:    &commonpb.Cursor{NextCursor: queryCursor(c)},
 		Limit:     queryLimit(c),
 	})

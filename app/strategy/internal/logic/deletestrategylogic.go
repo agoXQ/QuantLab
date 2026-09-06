@@ -24,7 +24,7 @@ func NewDeleteStrategyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *De
 }
 
 func (l *DeleteStrategyLogic) DeleteStrategy(in *pb.DeleteStrategyRequest) (*pb.DeleteStrategyResponse, error) {
-	if err := l.svcCtx.StrategySvc.Delete(l.ctx, in.StrategyId, 0); err != nil {
+	if err := l.svcCtx.StrategySvc.Delete(l.ctx, in.StrategyId, userIDFromContext(l.ctx)); err != nil {
 		return nil, err
 	}
 	return &pb.DeleteStrategyResponse{}, nil

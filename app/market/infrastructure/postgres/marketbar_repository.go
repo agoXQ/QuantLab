@@ -7,6 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/lib/pq"
+
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
@@ -97,6 +99,82 @@ func (r *MarketBarRepository) Range(ctx context.Context, q marketbar.RangeQuery)
 	return out, rows.Err()
 }
 
+// RangeBatch returns up to Limit bars per stock, ordered by stock_code and trade_date ascending.
+func (r *MarketBarRepository) RangeBatch(ctx context.Context, q marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error) {
+	codes := normalizeStockCodes(q.StockCodes)
+	out := make(map[string][]*marketbar.MarketBar, len(codes))
+	for _, code := range codes {
+		out[code] = nil
+	}
+	if len(codes) == 0 {
+		return out, nil
+	}
+	period := q.Period
+	if period == "" {
+		period = valueobject.PeriodDay
+	}
+	limit := q.Limit
+	if limit <= 0 {
+		limit = 1000
+	}
+
+	args := []any{pq.Array(codes), string(period)}
+	conditions := []string{"stock_code = ANY($1)", "period = $2"}
+	if !q.Range.Start.IsZero() {
+		args = append(args, q.Range.Start)
+		conditions = append(conditions, fmt.Sprintf("trade_date >= $%d", len(args)))
+	}
+	if !q.Range.End.IsZero() {
+		args = append(args, q.Range.End)
+		conditions = append(conditions, fmt.Sprintf("trade_date <= $%d", len(args)))
+	}
+	if q.DataVersion != "" {
+		args = append(args, q.DataVersion)
+		conditions = append(conditions, fmt.Sprintf("data_version = $%d", len(args)))
+	}
+	args = append(args, limit)
+	limitArg := len(args)
+
+	query := fmt.Sprintf(`
+		SELECT stock_code, trade_date, period,
+		       COALESCE(open_price, 0), COALESCE(high_price, 0),
+		       COALESCE(low_price, 0), COALESCE(close_price, 0),
+		       COALESCE(volume, 0), COALESCE(amount, 0),
+		       COALESCE(adj_factor, 1), COALESCE(data_version, '')
+		FROM (
+			SELECT stock_code, trade_date, period, open_price, high_price,
+			       low_price, close_price, volume, amount, adj_factor, data_version,
+			       ROW_NUMBER() OVER (PARTITION BY stock_code ORDER BY trade_date DESC) AS rn
+			FROM market_bar
+			WHERE %s
+		) recent_bars
+		WHERE rn <= $%d
+		ORDER BY stock_code ASC, trade_date ASC`, strings.Join(conditions, " AND "), limitArg)
+
+	rows, err := r.db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("query market_bar batch: %w", err)
+	}
+	defer rows.Close()
+
+	for rows.Next() {
+		var (
+			b      marketbar.MarketBar
+			period string
+		)
+		if err := rows.Scan(
+			&b.StockCode, &b.TradeDate, &period,
+			&b.Open, &b.High, &b.Low, &b.Close,
+			&b.Volume, &b.Amount, &b.AdjFactor, &b.DataVersion,
+		); err != nil {
+			return nil, fmt.Errorf("scan market_bar batch: %w", err)
+		}
+		b.Period = valueobject.Period(period)
+		out[b.StockCode] = append(out[b.StockCode], &b)
+	}
+	return out, rows.Err()
+}
+
 // Latest implements marketbar.Repository.
 func (r *MarketBarRepository) Latest(ctx context.Context, stockCode string, period valueobject.Period, cutoff time.Time) (*marketbar.MarketBar, error) {
 	const q = `
@@ -169,4 +247,21 @@ func (r *MarketBarRepository) BulkUpsert(ctx context.Context, bars []*marketbar.
 		}
 	}
 	return tx.Commit()
+}
+
+func normalizeStockCodes(in []string) []string {
+	seen := make(map[string]struct{}, len(in))
+	out := make([]string, 0, len(in))
+	for _, raw := range in {
+		code := strings.ToUpper(strings.TrimSpace(raw))
+		if code == "" {
+			continue
+		}
+		if _, ok := seen[code]; ok {
+			continue
+		}
+		seen[code] = struct{}{}
+		out = append(out, code)
+	}
+	return out
 }

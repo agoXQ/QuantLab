@@ -1,0 +1,412 @@
+syntax = "proto3";
+
+package training;
+
+option go_package = "github.com/agoXQ/QuantLab/app/training/pb";
+
+import "api/common/v1/common.proto";
+
+service TrainingService {
+  rpc CreateTraining(CreateTrainingRequest) returns (CreateTrainingResponse);
+  rpc ListOpportunities(ListOpportunitiesRequest) returns (ListOpportunitiesResponse);
+  rpc StartSession(StartSessionRequest) returns (StartSessionResponse);
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  rpc ListSessionBars(ListSessionBarsRequest) returns (ListSessionBarsResponse);
+  rpc AdvanceStage(AdvanceStageRequest) returns (AdvanceStageResponse);
+  rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+  rpc CompleteSession(CompleteSessionRequest) returns (CompleteSessionResponse);
+  rpc GetResult(GetResultRequest) returns (GetResultResponse);
+  rpc GetReplay(GetReplayRequest) returns (GetReplayResponse);
+  rpc GetTrainingAccount(GetTrainingAccountRequest) returns (GetTrainingAccountResponse);
+  rpc ResetTrainingAccount(ResetTrainingAccountRequest) returns (ResetTrainingAccountResponse);
+  rpc ListTrainingRecords(ListTrainingRecordsRequest) returns (ListTrainingRecordsResponse);
+  rpc GetTrainingHeatmap(GetTrainingHeatmapRequest) returns (GetTrainingHeatmapResponse);
+}
+
+enum TrainingMode {
+  TRAINING_MODE_UNSPECIFIED = 0;
+  BLIND_RANDOM = 1;
+  SPECIFIED_DATE = 2;
+}
+
+enum OpportunityStatus {
+  OPPORTUNITY_STATUS_UNSPECIFIED = 0;
+  LOCKED = 1;
+  UNLOCKED = 2;
+  IN_PROGRESS = 3;
+  OPPORTUNITY_COMPLETED = 4;
+}
+
+enum SessionStatus {
+  SESSION_STATUS_UNSPECIFIED = 0;
+  CREATED = 1;
+  RUNNING = 2;
+  COMPLETING = 3;
+  COMPLETED = 4;
+  CANCELLED = 5;
+  FAILED = 6;
+  BANKRUPT_SETTLED = 7;
+}
+
+enum KLineStage {
+  K_LINE_STAGE_UNSPECIFIED = 0;
+  OPEN_STAGE = 1;
+  CLOSE_STAGE = 2;
+}
+
+enum OrderSide {
+  ORDER_SIDE_UNSPECIFIED = 0;
+  BUY = 1;
+  SELL = 2;
+}
+
+enum OrderType {
+  ORDER_TYPE_UNSPECIFIED = 0;
+  MARKET = 1;
+  LIMIT = 2;
+  TAKE_PROFIT = 3;
+  STOP_LOSS = 4;
+  MARGIN_BUY = 5;
+  SHORT_SELL = 6;
+}
+
+enum TimeInForce {
+  TIME_IN_FORCE_UNSPECIFIED = 0;
+  STAGE = 1;
+  DAY = 2;
+  GTC = 3;
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  PENDING = 1;
+  FILLED = 2;
+  CANCELLED_ORDER = 3;
+  EXPIRED = 4;
+  REJECTED = 5;
+}
+
+message FeeConfig {
+  double buy_commission_rate = 1;
+  double sell_commission_rate = 2;
+  double stamp_tax_rate = 3;
+  double transfer_fee_rate = 4;
+  double min_commission = 5;
+}
+
+message FilterConfig {
+  bool exclude_suspended = 1;
+  bool exclude_st = 2;
+  bool exclude_delisted = 3;
+  int32 min_listing_days = 4;
+  bool exclude_illiquid = 5;
+  bool exclude_limit_untradable = 6;
+}
+
+message OrderConfig {
+  bool enable_limit_order = 1;
+  TimeInForce default_time_in_force = 2;
+  bool enable_take_profit_stop_loss = 3;
+}
+
+message MarginConfig {
+  bool margin_enabled = 1;
+  bool short_enabled = 2;
+  double max_leverage = 3;
+  double margin_interest_rate = 4;
+  double short_fee_rate = 5;
+  double maintenance_margin_ratio = 6;
+  double warning_margin_ratio = 7;
+}
+
+message CreateTrainingRequest {
+  TrainingMode mode = 1;
+  string formula_id = 2;
+  string formula_text = 3;
+  string market = 4;
+  string exchange = 5;
+  string selected_date = 6;
+  string adjustment_type = 7;
+  int32 bar_count = 8;
+  FilterConfig filter_config = 9;
+  FeeConfig fee_config = 10;
+  OrderConfig order_config = 11;
+  MarginConfig margin_config = 12;
+  string client_request_id = 13;
+  int64 source_strategy_id = 14;
+  int64 source_version_id = 15;
+}
+
+message CreateTrainingResponse {
+  string batch_id = 1;
+  repeated TrainingOpportunity opportunities = 2;
+}
+
+message TrainingOpportunity {
+  string opportunity_id = 1;
+  string batch_id = 2;
+  string display_name = 3;
+  string symbol = 4;
+  string security_name = 5;
+  string market = 6;
+  string exchange = 7;
+  string start_trade_date = 8;
+  string end_trade_date = 9;
+  int32 bar_count = 10;
+  int32 sequence_no = 11;
+  bool blind_mode = 12;
+  OpportunityStatus status = 13;
+  string session_id = 14;
+}
+
+message ListOpportunitiesRequest { string batch_id = 1; }
+message ListOpportunitiesResponse { repeated TrainingOpportunity opportunities = 1; }
+
+message StartSessionRequest { string opportunity_id = 1; }
+message StartSessionResponse { TrainingSession session = 1; }
+
+message GetSessionRequest { string session_id = 1; }
+message GetSessionResponse { TrainingSession session = 1; }
+
+message ListSessionBarsRequest {
+  string session_id = 1;
+  int32 before_bar_index = 2;
+  int32 limit = 3;
+}
+message ListSessionBarsResponse {
+  repeated KLineBar bars = 1;
+  bool has_more = 2;
+}
+
+message AdvanceStageRequest { string session_id = 1; }
+message AdvanceStageResponse {
+  TrainingSession session = 1;
+  TrainingResult result = 2;
+}
+
+message PlaceOrderRequest {
+  string session_id = 1;
+  OrderSide side = 2;
+  OrderType order_type = 3;
+  double price = 4;
+  int64 hand_count = 5;
+  TimeInForce time_in_force = 6;
+  string client_order_id = 7;
+}
+message PlaceOrderResponse {
+  TrainingOrder order = 1;
+  TrainingTrade trade = 2;
+  TrainingSession session = 3;
+}
+
+message CancelOrderRequest {
+  string session_id = 1;
+  string order_id = 2;
+}
+message CancelOrderResponse {
+  TrainingOrder order = 1;
+  TrainingSession session = 2;
+}
+
+message CompleteSessionRequest { string session_id = 1; }
+message CompleteSessionResponse { TrainingResult result = 1; }
+
+message GetResultRequest { string session_id = 1; }
+message GetResultResponse { TrainingResult result = 1; }
+
+message GetReplayRequest { string session_id = 1; }
+message GetReplayResponse {
+  repeated KLineBar bars = 1;
+  repeated TrainingOrder orders = 2;
+  repeated TrainingTrade trades = 3;
+  repeated AccountSnapshot snapshots = 4;
+  TrainingResult result = 5;
+  TrainingSession session = 6;
+}
+
+message GetTrainingAccountRequest {}
+message GetTrainingAccountResponse { TrainingAccount account = 1; }
+
+message ResetTrainingAccountRequest {}
+message ResetTrainingAccountResponse { TrainingAccount account = 1; }
+
+message ListTrainingRecordsRequest {
+  common.PageRequest page = 1;
+  string symbol = 2;
+  string start_date = 3;
+  string end_date = 4;
+  bool only_win = 5;
+  int64 source_strategy_id = 6;
+  int64 source_version_id = 7;
+}
+message ListTrainingRecordsResponse {
+  repeated TrainingResult records = 1;
+  common.PageResponse page = 2;
+}
+
+message GetTrainingHeatmapRequest { int32 limit = 1; }
+message GetTrainingHeatmapResponse { repeated TrainingHeatmapItem items = 1; }
+
+message TrainingSession {
+  string session_id = 1;
+  string opportunity_id = 2;
+  string display_name = 3;
+  string symbol = 4;
+  string security_name = 5;
+  SessionStatus status = 6;
+  TrainingMode mode = 7;
+  bool blind_mode = 8;
+  int32 current_bar_index = 9;
+  KLineStage current_stage = 10;
+  double initial_asset = 11;
+  double current_cash = 12;
+  double frozen_cash = 13;
+  double current_asset = 14;
+  TrainingPosition position = 15;
+  repeated KLineBar revealed_bars = 16;
+  repeated TrainingOrder orders = 17;
+  repeated TrainingTrade trades = 18;
+  AccountSnapshot account_snapshot = 19;
+  int64 source_strategy_id = 20;
+  int64 source_version_id = 21;
+  string start_trade_date = 22;
+  string end_trade_date = 23;
+  int32 bar_count = 24;
+  FeeConfig fee_config = 25;
+  OrderConfig order_config = 26;
+  MarginConfig margin_config = 27;
+}
+
+message KLineBar {
+  int32 bar_index = 1;
+  string trade_date = 2;
+  double open = 3;
+  double close = 4;
+  double high = 5;
+  double low = 6;
+  double volume = 7;
+  double amount = 8;
+  double pct_change = 9;
+  double limit_up = 10;
+  double limit_down = 11;
+  string limit_status = 12;
+  bool tradable = 13;
+  bool partial = 14;
+}
+
+message TrainingPosition {
+  string symbol = 1;
+  int64 total_quantity = 2;
+  int64 available_quantity = 3;
+  int64 frozen_quantity = 4;
+  int64 today_buy_quantity = 5;
+  double avg_cost_price = 6;
+  double market_value = 7;
+  double unrealized_pnl = 8;
+  double realized_pnl = 9;
+}
+
+message TrainingOrder {
+  string order_id = 1;
+  string session_id = 2;
+  OrderSide side = 3;
+  OrderType order_type = 4;
+  double price = 5;
+  int64 quantity = 6;
+  int64 hand_count = 7;
+  KLineStage stage = 8;
+  int32 bar_index = 9;
+  string trade_date = 10;
+  TimeInForce time_in_force = 11;
+  OrderStatus status = 12;
+  double frozen_cash = 13;
+  int64 frozen_quantity = 14;
+  string reject_reason = 15;
+  int64 created_at = 16;
+}
+
+message TrainingTrade {
+  string trade_id = 1;
+  string order_id = 2;
+  string session_id = 3;
+  OrderSide side = 4;
+  double price = 5;
+  int64 quantity = 6;
+  double amount = 7;
+  double commission = 8;
+  double stamp_tax = 9;
+  double transfer_fee = 10;
+  double total_fee = 11;
+  KLineStage stage = 12;
+  int32 bar_index = 13;
+  string trade_date = 14;
+  int64 created_at = 15;
+}
+
+message AccountSnapshot {
+  string snapshot_id = 1;
+  int32 bar_index = 2;
+  KLineStage stage = 3;
+  string trade_date = 4;
+  double cash = 5;
+  double frozen_cash = 6;
+  int64 position_quantity = 7;
+  int64 available_quantity = 8;
+  int64 frozen_quantity = 9;
+  double market_value = 10;
+  double total_asset = 11;
+  double drawdown = 12;
+  int64 created_at = 13;
+}
+
+message TrainingResult {
+  string result_id = 1;
+  string session_id = 2;
+  string symbol = 3;
+  string security_name = 4;
+  string start_trade_date = 5;
+  string end_trade_date = 6;
+  double initial_asset = 7;
+  double final_asset = 8;
+  double profit_amount = 9;
+  double return_rate = 10;
+  bool is_win = 11;
+  double max_drawdown = 12;
+  int64 trade_count = 13;
+  int64 holding_days = 14;
+  double profit_loss_ratio = 15;
+  double success_rate = 16;
+  double total_fee = 17;
+  bool forced_liquidation = 18;
+  bool bankrupt_after_completed = 19;
+  int64 completed_at = 20;
+  int64 source_strategy_id = 21;
+  int64 source_version_id = 22;
+}
+
+message TrainingAccount {
+  double cash = 1;
+  double frozen_cash = 2;
+  double total_asset = 3;
+  double cumulative_profit = 4;
+  double cumulative_return = 5;
+  int64 training_count = 6;
+  int64 win_count = 7;
+  double win_rate = 8;
+  int64 bankrupt_count = 9;
+  double max_drawdown = 10;
+  int64 total_trade_count = 11;
+  double avg_holding_days = 12;
+  double profit_loss_ratio = 13;
+  string status = 14;
+}
+
+message TrainingHeatmapItem {
+  string unique_key = 1;
+  string symbol = 2;
+  string security_name = 3;
+  string start_trade_date = 4;
+  double profit_amount = 5;
+  double return_rate = 6;
+}

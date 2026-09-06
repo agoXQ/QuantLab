@@ -10,9 +10,12 @@ service BacktestService {
   rpc CreateBacktest(CreateBacktestRequest) returns (CreateBacktestResponse);
   rpc GetBacktest(GetBacktestRequest) returns (GetBacktestResponse);
   rpc CancelBacktest(CancelBacktestRequest) returns (CancelBacktestResponse);
+  rpc RetryBacktest(RetryBacktestRequest) returns (RetryBacktestResponse);
   rpc GetReport(GetReportRequest) returns (GetReportResponse);
+  rpc GetOrders(GetOrdersRequest) returns (GetOrdersResponse);
   rpc GetTrades(GetTradesRequest) returns (GetTradesResponse);
   rpc GetPositions(GetPositionsRequest) returns (GetPositionsResponse);
+  rpc GetExplanations(GetExplanationsRequest) returns (GetExplanationsResponse);
   rpc ListBacktests(ListBacktestsRequest) returns (ListBacktestsResponse);
 }
 
@@ -41,6 +44,7 @@ message BacktestConfig {
   double tax_rate = 4;
   string rebalance_period = 5;
   int32 max_position_count = 6;
+  string execution_mode = 7;
 }
 
 message PerformanceReport {
@@ -53,6 +57,14 @@ message PerformanceReport {
   double volatility = 7;
   double beta = 8;
   double alpha = 9;
+  repeated EquityPoint equity_curve = 10;
+}
+
+message EquityPoint {
+  string trade_date = 1;
+  double total_asset = 2;
+  double drawdown = 3;
+  double return = 4;
 }
 
 message Trade {
@@ -63,6 +75,21 @@ message Trade {
   double price = 5;
   double commission = 6;
   int64 trade_time = 7;
+}
+
+message Order {
+  int64 id = 1;
+  int64 job_id = 2;
+  string stock_code = 3;
+  string side = 4;
+  int64 quantity = 5;
+  double limit_price = 6;
+  string status = 7;
+  string reason = 8;
+  int64 submitted_at = 9;
+  int64 filled_at = 10;
+  double filled_price = 11;
+  int64 filled_qty = 12;
 }
 
 message Position {
@@ -81,6 +108,8 @@ message CreateBacktestRequest {
   int64 version_id = 2;
   string start_date = 3;
   string end_date = 4;
+  string execution_mode = 5;
+  string rebalance_period = 6;
 }
 
 message CreateBacktestResponse {
@@ -102,6 +131,14 @@ message CancelBacktestRequest {
 
 message CancelBacktestResponse {}
 
+message RetryBacktestRequest {
+  int64 job_id = 1;
+}
+
+message RetryBacktestResponse {
+  BacktestJob job = 1;
+}
+
 message GetReportRequest {
   int64 job_id = 1;
 }
@@ -114,6 +151,17 @@ message GetTradesRequest {
   int64 job_id = 1;
   common.Cursor cursor = 2;
   int32 limit = 3;
+}
+
+message GetOrdersRequest {
+  int64 job_id = 1;
+  common.Cursor cursor = 2;
+  int32 limit = 3;
+}
+
+message GetOrdersResponse {
+  repeated Order orders = 1;
+  common.Cursor cursor = 2;
 }
 
 message GetTradesResponse {
@@ -130,10 +178,68 @@ message GetPositionsResponse {
   repeated Position positions = 1;
 }
 
+message ExplanationSignal {
+  string stock_code = 1;
+  string action = 2;
+  double score = 3;
+  string reason = 4;
+}
+
+message ExplanationOrder {
+  string stock_code = 1;
+  string side = 2;
+  int64 quantity = 3;
+  double price = 4;
+  string status = 5;
+  string reason = 6;
+}
+
+message ExplanationTrade {
+  string stock_code = 1;
+  string side = 2;
+  int64 quantity = 3;
+  double price = 4;
+  double commission = 5;
+}
+
+message ExplanationPortfolio {
+  double cash = 1;
+  double market_value = 2;
+  double total_asset = 3;
+  int32 position_count = 4;
+}
+
+message BacktestExplanation {
+  int64 job_id = 1;
+  string trade_date = 2;
+  int32 universe_size = 3;
+  bool evaluated = 4;
+  string execution_mode = 5;
+  string rebalance_reason = 6;
+  repeated ExplanationSignal buy_signals = 7;
+  repeated ExplanationSignal sell_signals = 8;
+  repeated ExplanationSignal ranking_signals = 9;
+  repeated ExplanationOrder submitted_orders = 10;
+  repeated ExplanationOrder matched_orders = 11;
+  repeated ExplanationTrade trades = 12;
+  ExplanationPortfolio portfolio_snapshot = 13;
+}
+
+message GetExplanationsRequest {
+  int64 job_id = 1;
+  int32 limit = 2;
+}
+
+message GetExplanationsResponse {
+  repeated BacktestExplanation items = 1;
+}
+
 message ListBacktestsRequest {
   int64 user_id = 1;
   common.Cursor cursor = 2;
   int32 limit = 3;
+  int64 strategy_id = 4;
+  int64 version_id = 5;
 }
 
 message ListBacktestsResponse {

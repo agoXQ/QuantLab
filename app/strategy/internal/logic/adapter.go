@@ -7,9 +7,11 @@ package logic
 
 import (
 	"context"
+	"strconv"
 	"strings"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"google.golang.org/grpc/metadata"
 
 	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
@@ -72,6 +74,7 @@ func versionToProto(v *domversion.StrategyVersion) *pb.StrategyVersion {
 		RiskRule:      v.RiskRule,
 		PositionRule:  v.PositionRule,
 		RebalanceRule: v.RebalanceRule,
+		RankingRule:   v.RankingRule,
 		ChangeLog:     v.ChangeLog,
 		CreatedBy:     v.CreatedBy,
 		CreatedAt:     v.CreatedAt.Unix(),
@@ -136,6 +139,24 @@ func listProtoFromDomain(in []*domstrategy.Strategy) []*pb.Strategy {
 // gRPC clients tend to send whitespace-padded strings; trimming once
 // in the adapter keeps the application layer free of the concern.
 func trimSpaces(s string) string { return strings.TrimSpace(s) }
+
+// userIDFromContext reads the caller id forwarded by the gateway as
+// gRPC metadata. A zero value means an internal or anonymous caller.
+func userIDFromContext(ctx context.Context) int64 {
+	md, ok := metadata.FromIncomingContext(ctx)
+	if !ok {
+		return 0
+	}
+	values := md.Get("x-user-id")
+	if len(values) == 0 {
+		return 0
+	}
+	id, err := strconv.ParseInt(strings.TrimSpace(values[0]), 10, 64)
+	if err != nil || id <= 0 {
+		return 0
+	}
+	return id
+}
 
 // silence: keep the appStrategy import referenced even when this file
 // is read in isolation.

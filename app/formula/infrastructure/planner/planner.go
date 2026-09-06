@@ -41,8 +41,20 @@ func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 		}
 	case *domainAST.FunctionCall:
 		upper := strings.ToUpper(n.Name)
-		if upper == "CROSS" || upper == "LONGCROSS" || upper == "FILTER" {
+		if upper == "CROSS" || upper == "CROSSDOWN" || upper == "LONGCROSS" || upper == "FILTER" || upper == "EVERY" || upper == "EXIST" {
 			return domainCompiler.PlanTypeSignal
+		}
+		if (upper == "TF" || upper == "LAST_TF") && len(n.Args) == 2 {
+			if p.isSignalExpression(n.Args[1]) {
+				return domainCompiler.PlanTypeSignal
+			}
+			if typ, ok := p.inferReturnType(n.Args[1]); ok && typ == "Boolean" {
+				return domainCompiler.PlanTypeFilter
+			}
+			return domainCompiler.PlanTypeValue
+		}
+		if upper == "ANY_TF" || upper == "EVERY_TF" {
+			return domainCompiler.PlanTypeFilter
 		}
 		if def, ok := p.getReturnType(n); ok && def == "Boolean" {
 			return domainCompiler.PlanTypeFilter
@@ -70,7 +82,10 @@ func (p *planner) isSignalExpression(node domainAST.Node) bool {
 	switch n := node.(type) {
 	case *domainAST.FunctionCall:
 		upper := strings.ToUpper(n.Name)
-		return upper == "CROSS" || upper == "LONGCROSS" || upper == "FILTER"
+		if (upper == "TF" || upper == "LAST_TF") && len(n.Args) == 2 {
+			return p.isSignalExpression(n.Args[1])
+		}
+		return upper == "CROSS" || upper == "CROSSDOWN" || upper == "LONGCROSS" || upper == "FILTER" || upper == "EVERY" || upper == "EXIST"
 	case *domainAST.BinaryExpression:
 		return p.isSignalExpression(n.Left) || p.isSignalExpression(n.Right)
 	case *domainAST.Assignment:
@@ -87,16 +102,66 @@ func (p *planner) isSignalExpression(node domainAST.Node) bool {
 
 func (p *planner) getReturnType(call *domainAST.FunctionCall) (string, bool) {
 	switch strings.ToUpper(call.Name) {
-	case "CROSS", "LONGCROSS", "FILTER":
+	case "CROSS", "CROSSDOWN", "LONGCROSS", "FILTER", "EVERY", "EXIST":
 		return "Signal", true
-	case "MA", "EMA", "SMA", "STD", "MACD", "RSI", "KDJ", "BOLL", "ATR":
+	case "MA", "EMA", "SMA", "WMA", "STD", "MACD", "RSI", "KDJ", "BOLL", "ATR", "ROC", "CCI", "WR", "OBV":
 		return "Series", true
 	case "SUM", "AVG", "ABS", "MAX", "MIN":
 		return "Series", true
-	case "COUNT", "BARSLAST":
+	case "COUNT", "BARSLAST", "HHVBARS", "LLVBARS":
 		return "Number", true
 	case "REF", "HHV", "LLV":
 		return "Series", true
+	case "ANY_TF", "EVERY_TF":
+		return "Boolean", true
+	default:
+		return "", false
+	}
+}
+
+func (p *planner) inferReturnType(node domainAST.Node) (string, bool) {
+	switch n := node.(type) {
+	case *domainAST.FunctionCall:
+		upper := strings.ToUpper(n.Name)
+		if (upper == "TF" || upper == "LAST_TF") && len(n.Args) == 2 {
+			if inner, ok := p.inferReturnType(n.Args[1]); ok {
+				if inner == "Boolean" || inner == "Signal" {
+					return "Boolean", true
+				}
+				if inner == "Series" || inner == "Number" {
+					return "Number", true
+				}
+			}
+			return "", false
+		}
+		if upper == "ANY_TF" || upper == "EVERY_TF" {
+			return "Boolean", true
+		}
+		return p.getReturnType(n)
+	case *domainAST.BinaryExpression:
+		op := strings.ToUpper(n.Operator)
+		if op == "AND" || op == "OR" || op == ">" || op == "<" || op == ">=" || op == "<=" || op == "==" || op == "!=" {
+			return "Boolean", true
+		}
+		left, _ := p.inferReturnType(n.Left)
+		right, _ := p.inferReturnType(n.Right)
+		if left == "Series" || right == "Series" {
+			return "Series", true
+		}
+		return "Number", true
+	case *domainAST.BoolLiteral:
+		return "Boolean", true
+	case *domainAST.NumberLiteral:
+		return "Number", true
+	case *domainAST.Identifier:
+		return "Series", true
+	case *domainAST.Assignment:
+		return p.inferReturnType(n.Value)
+	case *domainAST.Program:
+		if len(n.Statements) == 0 {
+			return "", false
+		}
+		return p.inferReturnType(n.Statements[len(n.Statements)-1])
 	default:
 		return "", false
 	}

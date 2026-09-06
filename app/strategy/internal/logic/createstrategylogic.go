@@ -28,6 +28,7 @@ func NewCreateStrategyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Cr
 // share the same business rules.
 func (l *CreateStrategyLogic) CreateStrategy(in *pb.CreateStrategyRequest) (*pb.CreateStrategyResponse, error) {
 	res, err := l.svcCtx.StrategySvc.Create(l.ctx, appStrategy.CreateRequest{
+		AuthorID:    userIDFromContext(l.ctx),
 		Title:       trimSpaces(in.Title),
 		Description: trimSpaces(in.Description),
 		Category:    trimSpaces(in.Category),

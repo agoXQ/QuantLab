@@ -6,6 +6,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -28,10 +30,23 @@ func NewListBacktestsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Lis
 // carries a repeated Jobs field; the cursor is passed through from the
 // application layer's list result.
 func (l *ListBacktestsLogic) ListBacktests(in *pb.ListBacktestsRequest) (*pb.ListBacktestsResponse, error) {
+	callerID := userIDFromContext(l.ctx)
+	if callerID <= 0 {
+		return nil, status.Error(codes.Unauthenticated, "unauthenticated")
+	}
+	userID := in.UserId
+	if userID <= 0 {
+		userID = callerID
+	}
+	if userID != callerID {
+		return nil, status.Error(codes.PermissionDenied, "permission denied")
+	}
 	limit := int(in.Limit)
 	jobs, err := l.svcCtx.BacktestSvc.List(l.ctx, backtest.ListJobsQuery{
-		UserID: in.UserId,
-		Limit:  limit,
+		UserID:     userID,
+		StrategyID: in.StrategyId,
+		VersionID:  in.VersionId,
+		Limit:      limit,
 	})
 	if err != nil {
 		return nil, err

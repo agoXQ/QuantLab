@@ -48,6 +48,7 @@ type RunResult struct {
 type ListJobsQuery struct {
 	UserID     int64
 	StrategyID int64
+	VersionID  int64
 	Status     valueobject.JobStatus
 	Limit      int
 }

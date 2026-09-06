@@ -3,6 +3,8 @@ package http
 import (
 	"encoding/json"
 	"net/http"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -10,6 +12,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/application/formula"
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
+	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
+	domainLibrary "github.com/agoXQ/QuantLab/app/formula/domain/library"
 )
 
 // Handler exposes the Formula Service over HTTP.
@@ -21,6 +25,7 @@ type Handler struct {
 	svc       formula.Service
 	evaluator formula.EvaluatorService
 	screener  formula.ScreenService
+	library   formula.LibraryService
 	dataPort  domainEval.DataPort
 }
 
@@ -45,9 +50,10 @@ func NewHandlerWithScreen(
 	svc formula.Service,
 	evaluator formula.EvaluatorService,
 	screener formula.ScreenService,
+	library formula.LibraryService,
 	dataPort domainEval.DataPort,
 ) *Handler {
-	return &Handler{svc: svc, evaluator: evaluator, screener: screener, dataPort: dataPort}
+	return &Handler{svc: svc, evaluator: evaluator, screener: screener, library: library, dataPort: dataPort}
 }
 
 // RegisterRoutes registers all formula API routes on the given gin engine.
@@ -55,12 +61,20 @@ func (h *Handler) RegisterRoutes(rg *gin.RouterGroup) {
 	rg.POST("/validate", h.Validate)
 	rg.POST("/compile", h.Compile)
 	rg.POST("/ast", h.GetAST)
+	rg.POST("/explain", h.Explain)
 	rg.GET("/functions", h.ListFunctions)
 	rg.GET("/functions/:name", h.GetFunction)
+	rg.GET("/examples", h.ListExamples)
 	if h.evaluator != nil && h.dataPort != nil {
 		rg.POST("/evaluate", h.Evaluate)
 	}
 	rg.POST("/screen", h.Screen)
+	rg.GET("/library", h.ListSavedFormulas)
+	rg.POST("/library", h.CreateSavedFormula)
+	rg.GET("/library/:id", h.GetSavedFormula)
+	rg.PUT("/library/:id", h.UpdateSavedFormula)
+	rg.POST("/library/:id/publish", h.PublishSavedFormula)
+	rg.DELETE("/library/:id", h.DeleteSavedFormula)
 }
 
 // --- Request / Response types ---
@@ -108,6 +122,10 @@ type getFunctionResponse struct {
 	Function *functionDefinition `json:"function,omitempty"`
 }
 
+type listExamplesResponse struct {
+	Items []domainFunc.FormulaExample `json:"items"`
+}
+
 type evaluateRequest struct {
 	Formula      string   `json:"formula" binding:"required"`
 	Universe     []string `json:"universe"`
@@ -132,6 +150,14 @@ type screenRequest struct {
 	DataVersion    string                `json:"data_version"`
 	Limit          int                   `json:"limit"`
 	UniverseFilter universeFilterRequest `json:"universe_filter"`
+}
+
+type savedFormulaRequest struct {
+	Name        string `json:"name" binding:"required"`
+	RuleType    string `json:"rule_type" binding:"required"`
+	Expression  string `json:"expression" binding:"required"`
+	Description string `json:"description"`
+	Visibility  int    `json:"visibility"`
 }
 
 type rankingItem struct {
@@ -300,6 +326,11 @@ func (h *Handler) GetFunction(c *gin.Context) {
 	})
 }
 
+// ListExamples handles GET /api/v1/formula/examples
+func (h *Handler) ListExamples(c *gin.Context) {
+	c.JSON(http.StatusOK, listExamplesResponse{Items: domainFunc.ListExamples()})
+}
+
 // Evaluate handles POST /api/v1/formula/evaluate.
 //
 // The request runs through the same Compile pipeline (cache / log / event /
@@ -453,5 +484,147 @@ func buildScreenResponse(res *formula.ScreenResult) screenResponse {
 		DataVersion:  res.DataVersion,
 		UniverseSize: res.UniverseSize,
 		Items:        items,
+	}
+}
+
+func (h *Handler) ListSavedFormulas(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	if h.library == nil {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "formula library not configured"})
+		return
+	}
+	items, err := h.library.ListFormulas(c.Request.Context(), formulaLibraryListQuery(ownerID, c))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": items})
+}
+
+func (h *Handler) CreateSavedFormula(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	var req savedFormulaRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
+		return
+	}
+	item, err := h.library.CreateFormula(c.Request.Context(), formula.SaveFormulaRequest{
+		OwnerID: ownerID, Name: req.Name, RuleType: req.RuleType, Expression: req.Expression, Description: req.Description, Visibility: req.Visibility,
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusCreated, gin.H{"formula": item})
+}
+
+func (h *Handler) GetSavedFormula(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	id, ok := parseIntParam(c, "id")
+	if !ok {
+		return
+	}
+	item, err := h.library.GetFormula(c.Request.Context(), ownerID, id)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"formula": item})
+}
+
+func (h *Handler) UpdateSavedFormula(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	id, ok := parseIntParam(c, "id")
+	if !ok {
+		return
+	}
+	var req savedFormulaRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
+		return
+	}
+	item, err := h.library.UpdateFormula(c.Request.Context(), formula.SaveFormulaRequest{
+		ID: id, OwnerID: ownerID, Name: req.Name, RuleType: req.RuleType, Expression: req.Expression, Description: req.Description, Visibility: req.Visibility,
+	})
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"formula": item})
+}
+
+func (h *Handler) PublishSavedFormula(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	id, ok := parseIntParam(c, "id")
+	if !ok {
+		return
+	}
+	item, err := h.library.PublishFormula(c.Request.Context(), ownerID, id)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"formula": item})
+}
+
+func (h *Handler) DeleteSavedFormula(c *gin.Context) {
+	ownerID, ok := requireOwner(c)
+	if !ok {
+		return
+	}
+	id, ok := parseIntParam(c, "id")
+	if !ok {
+		return
+	}
+	if err := h.library.DeleteFormula(c.Request.Context(), ownerID, id); err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+func requireOwner(c *gin.Context) (int64, bool) {
+	raw := strings.TrimSpace(c.GetHeader("X-User-Id"))
+	id, err := strconv.ParseInt(raw, 10, 64)
+	if err != nil || id <= 0 {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "authentication required"})
+		return 0, false
+	}
+	return id, true
+}
+
+func parseIntParam(c *gin.Context, name string) (int64, bool) {
+	id, err := strconv.ParseInt(strings.TrimSpace(c.Param(name)), 10, 64)
+	if err != nil || id <= 0 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid " + name})
+		return 0, false
+	}
+	return id, true
+}
+
+func formulaLibraryListQuery(ownerID int64, c *gin.Context) domainLibrary.ListQuery {
+	limit, _ := strconv.Atoi(c.Query("limit"))
+	offset, _ := strconv.Atoi(c.Query("offset"))
+	return domainLibrary.ListQuery{
+		OwnerID:    ownerID,
+		RuleType:   c.Query("rule_type"),
+		PublicOnly: strings.EqualFold(c.Query("scope"), "public"),
+		Limit:      limit,
+		Offset:     offset,
 	}
 }

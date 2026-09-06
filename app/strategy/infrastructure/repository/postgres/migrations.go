@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS strategy_version (
     risk_rule       TEXT,
     position_rule   TEXT,
     rebalance_rule  TEXT,
+    ranking_rule    TEXT,
     change_log      TEXT,
     created_by      BIGINT,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -59,6 +60,9 @@ CREATE TABLE IF NOT EXISTS strategy_version (
 
 CREATE INDEX IF NOT EXISTS idx_strategy_version_strategy
     ON strategy_version (strategy_id, id DESC);
+
+ALTER TABLE strategy_version
+    ADD COLUMN IF NOT EXISTS ranking_rule TEXT;
 
 CREATE TABLE IF NOT EXISTS strategy_fork (
     id                  BIGSERIAL PRIMARY KEY,

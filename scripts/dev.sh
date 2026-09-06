@@ -8,6 +8,7 @@
 #   ./scripts/dev.sh restart  # stop && start
 #   ./scripts/dev.sh status   # 查看各进程存活状态
 #   ./scripts/dev.sh logs [svc]  # 查看全部日志, 或指定服务: market/user/...
+#   ./scripts/dev.sh refresh-training-rankings  # 刷新训练排行榜快照
 #   ./scripts/dev.sh down     # 停止服务并关闭 Docker 基础设施
 #
 # 选项 (仅对 start/restart 生效):
@@ -42,6 +43,7 @@ SERVICES=(
   "formula|./app/formula|app/formula/etc/formula.yaml"
   "strategy|./app/strategy|app/strategy/etc/strategy.yaml"
   "backtest|./app/backtest|app/backtest/etc/backtest.yaml"
+  "training|./app/training|app/training/etc/training.yaml"
   "ranking|./app/ranking|app/ranking/etc/ranking.yaml"
   "portfolio|./app/portfolio|app/portfolio/etc/portfolio.yaml"
   "community|./app/community|app/community/etc/community.yaml"
@@ -69,13 +71,24 @@ err()  { echo "${C_RED}[err]${C_RESET} $*" >&2; }
 DO_BUILD=1
 DO_INFRA=1
 ACTION="${1:-start}"; shift || true
+ACTION_ARGS=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --no-build) DO_BUILD=0; shift;;
     --no-infra) DO_INFRA=0; shift;;
-    *) err "未知参数: $1"; exit 2;;
-  esac
+    *) ACTION_ARGS+=("$1"); shift;;
+esac
 done
+
+case "$ACTION" in
+  logs|refresh-training-rankings|training-rankings-refresh) ;;
+  *)
+    if [[ "${#ACTION_ARGS[@]}" -gt 0 ]]; then
+      err "未知参数: ${ACTION_ARGS[*]}"
+      exit 2
+    fi
+    ;;
+esac
 
 # ---------- 工具函数 ----------
 pid_file() { echo "$PID_DIR/$1.pid"; }
@@ -176,7 +189,8 @@ start_all() {
   log "等待服务绑定端口 ..."
   local checks=(
     "market:127.0.0.1:8082" "formula:127.0.0.1:8098" "strategy:127.0.0.1:8084"
-    "backtest:127.0.0.1:8092" "user:127.0.0.1:8086" "notification:127.0.0.1:8088"
+    "backtest:127.0.0.1:8092" "training:127.0.0.1:8104" "ranking:127.0.0.1:8102"
+    "user:127.0.0.1:8086" "notification:127.0.0.1:8088"
   )
   for c in "${checks[@]}"; do
     local n="${c%%:*}" p="${c##*:}"
@@ -251,13 +265,31 @@ show_logs() {
   fi
 }
 
+refresh_training_rankings() {
+  local gateway="${ACTION_ARGS[0]:-${QUANTLAB_GATEWAY:-http://127.0.0.1:8000}}"
+  local limit="${ACTION_ARGS[1]:-${QUANTLAB_RANKING_SNAPSHOT_LIMIT:-100}}"
+  local hostport="${gateway#http://}"
+  hostport="${hostport#https://}"
+  hostport="${hostport%%/*}"
+  if [[ "$hostport" != *:* ]]; then
+    hostport="$hostport:80"
+  fi
+  if ! wait_port "$hostport" 3 2>/dev/null; then
+    warn "无法确认 gateway 端口就绪，将仍然尝试刷新: $gateway"
+  fi
+  log "刷新训练排行榜快照 (gateway=$gateway, limit=$limit) ..."
+  QUANTLAB_GATEWAY="$gateway" QUANTLAB_RANKING_SNAPSHOT_LIMIT="$limit" python3 "$ROOT/scripts/refresh_training_ranking_snapshots.py"
+  ok "训练排行榜快照刷新完成"
+}
+
 # ---------- 分发 ----------
 case "$ACTION" in
   start)   start_all;;
   stop)    stop_all;;
   restart) stop_all; start_all;;
   status)  status_all;;
-  logs)    show_logs "${1:-}";;
+  logs)    show_logs "${ACTION_ARGS[0]:-}";;
+  refresh-training-rankings|training-rankings-refresh) refresh_training_rankings;;
   down)    down_all;;
-  *) err "未知命令: $ACTION"; echo "用法: $0 {start|stop|restart|status|logs [svc]|down} [--no-build] [--no-infra]"; exit 2;;
+  *) err "未知命令: $ACTION"; echo "用法: $0 {start|stop|restart|status|logs [svc]|refresh-training-rankings [gateway] [limit]|down} [--no-build] [--no-infra]"; exit 2;;
 esac

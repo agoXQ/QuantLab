@@ -1,0 +1,35 @@
+Name: training.rpc
+ListenOn: 0.0.0.0:8104
+Timeout: 60000
+HttpPort: 8103
+Etcd:
+  Hosts:
+  - 127.0.0.1:2379
+  Key: training.rpc
+
+Postgres:
+  DSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_training?sslmode=disable"
+  MaxOpenConns: 10
+  MaxIdleConns: 2
+  AutoMigrate: true
+  Required: true
+
+MarketData:
+  Mode: postgres
+  DSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_market_data?sslmode=disable"
+  Endpoint: ""
+
+Formula:
+  Mode: http
+  Endpoint: ""
+  HTTPAddr: "http://127.0.0.1:8081"
+  HTTPTimeoutMS: 60000
+
+Strategy:
+  Endpoints:
+  - 127.0.0.1:8084
+  Timeout: 2000
+  NonBlock: true
+
+Kafka:
+  Brokers: []

@@ -48,9 +48,10 @@ message StrategyVersion {
   string risk_rule = 7;
   string position_rule = 8;
   string rebalance_rule = 9;
-  string change_log = 10;
-  int64 created_by = 11;
-  int64 created_at = 12;
+  string ranking_rule = 10;
+  string change_log = 11;
+  int64 created_by = 12;
+  int64 created_at = 13;
 }
 
 message CreateStrategyRequest {
@@ -96,7 +97,8 @@ message CreateVersionRequest {
   string risk_rule = 5;
   string position_rule = 6;
   string rebalance_rule = 7;
-  string change_log = 8;
+  string ranking_rule = 8;
+  string change_log = 9;
 }
 message CreateVersionResponse { int64 version_id = 1; }
 

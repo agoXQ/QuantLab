@@ -18,16 +18,41 @@ type FunctionDefinition struct {
 
 // Function categories.
 const (
-	CategoryTechnical    = "Technical"
-	CategoryFinancial    = "Financial"
-	CategoryLogical      = "Logical"
-	CategoryMath         = "Math"
-	CategoryTimeSeries   = "TimeSeries"
-	CategorySignal       = "Signal"
-	CategoryGrowth       = "Growth"
-	CategoryMarketCap    = "MarketCap"
-	CategoryMarketData   = "MarketData"
+	CategoryTechnical  = "Technical"
+	CategoryFinancial  = "Financial"
+	CategoryLogical    = "Logical"
+	CategoryMath       = "Math"
+	CategoryTimeSeries = "TimeSeries"
+	CategorySignal     = "Signal"
+	CategoryTimeframe  = "Timeframe"
+	CategoryGrowth     = "Growth"
+	CategoryMarketCap  = "MarketCap"
+	CategoryMarketData = "MarketData"
 )
+
+// CategoryOrder defines the stable display order for function categories.
+var CategoryOrder = []string{
+	CategoryTimeframe,
+	CategorySignal,
+	CategoryTechnical,
+	CategoryTimeSeries,
+	CategoryMath,
+	CategoryFinancial,
+	CategoryLogical,
+	CategoryGrowth,
+	CategoryMarketCap,
+	CategoryMarketData,
+}
+
+// CategoryRank returns the stable display rank for a category.
+func CategoryRank(category string) int {
+	for i, known := range CategoryOrder {
+		if category == known {
+			return i
+		}
+	}
+	return len(CategoryOrder)
+}
 
 // Return types.
 const (
@@ -35,4 +60,5 @@ const (
 	TypeBoolean = "Boolean"
 	TypeSeries  = "Series"
 	TypeSignal  = "Signal"
+	TypeAny     = "Any"
 )

@@ -62,6 +62,7 @@ func main() {
 			ctx.FormulaService,
 			ctx.EvaluatorService,
 			ctx.ScreenService,
+			ctx.LibraryService,
 			ctx.DataPort,
 		)
 		handler.RegisterRoutes(apiGroup)

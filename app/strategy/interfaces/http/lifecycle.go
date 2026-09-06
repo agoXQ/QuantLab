@@ -29,6 +29,7 @@ func (h *Handler) CreateVersion(c *gin.Context) {
 		RiskRule:      req.RiskRule,
 		PositionRule:  req.PositionRule,
 		RebalanceRule: req.RebalanceRule,
+		RankingRule:   req.RankingRule,
 		ChangeLog:     req.ChangeLog,
 	})
 	if err != nil {

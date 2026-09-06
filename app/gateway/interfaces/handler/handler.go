@@ -12,6 +12,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
@@ -25,6 +26,27 @@ type Handler struct {
 
 func NewHandler(s *svc.ServiceContext) *Handler {
 	return &Handler{svc: s}
+}
+
+func requireLogin(c *gin.Context) (int64, bool) {
+	caller := middleware.CallerID(c)
+	if caller <= 0 {
+		response.Error(c, http.StatusUnauthorized, errors.ErrUnauthorized)
+		return 0, false
+	}
+	return caller, true
+}
+
+func requireSelf(c *gin.Context, userID int64) bool {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return false
+	}
+	if caller != userID {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+		return false
+	}
+	return true
 }
 
 // parseID reads an int64 path param, writing a 400 envelope on failure.

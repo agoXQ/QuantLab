@@ -6,7 +6,9 @@ import (
 	"github.com/gin-gonic/gin"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
+	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -30,6 +32,9 @@ func (h *Handler) registerStrategies(rg *gin.RouterGroup) {
 }
 
 func (h *Handler) strategyCreate(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Title       string   `json:"title" binding:"required"`
 		Description string   `json:"description"`
@@ -40,7 +45,7 @@ func (h *Handler) strategyCreate(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Strategy.CreateStrategy(c.Request.Context(), &strategypb.CreateStrategyRequest{
+	out, err := h.svc.Strategy.CreateStrategy(middleware.Outgoing(c), &strategypb.CreateStrategyRequest{
 		Title: req.Title, Description: req.Description, Category: req.Category, Tags: req.Tags,
 	})
 	if err != nil {
@@ -56,14 +61,17 @@ func (h *Handler) strategyList(c *gin.Context) {
 	keyword := c.Query("keyword")
 	tag := c.Query("tag")
 	category := c.Query("category")
+	authorID := queryInt64(c, "author_id")
+	callerID := middleware.CallerID(c)
 	if keyword != "" || tag != "" || category != "" || c.Query("sort") != "" {
 		tags := []string{}
 		if tag != "" {
 			tags = append(tags, tag)
 		}
-		out, err := h.svc.Strategy.SearchStrategies(c.Request.Context(), &strategypb.SearchStrategiesRequest{
+		out, err := h.svc.Strategy.SearchStrategies(middleware.Outgoing(c), &strategypb.SearchStrategiesRequest{
 			Keyword:  keyword,
 			Tags:     tags,
+			AuthorId: authorID,
 			Category: category,
 			Sort:     c.Query("sort"),
 			Cursor:   &commonpb.Cursor{NextCursor: queryCursor(c)},
@@ -73,11 +81,11 @@ func (h *Handler) strategyList(c *gin.Context) {
 			grpcErr(c, err)
 			return
 		}
-		response.OKWithMeta(c, gin.H{"items": out.Strategies}, out.Cursor)
+		response.OKWithMeta(c, gin.H{"items": h.strategyVisibleListPayload(c, out.Strategies, callerID, authorID)}, out.Cursor)
 		return
 	}
-	out, err := h.svc.Strategy.ListStrategies(c.Request.Context(), &strategypb.ListStrategiesRequest{
-		AuthorId: queryInt64(c, "author_id"),
+	out, err := h.svc.Strategy.ListStrategies(middleware.Outgoing(c), &strategypb.ListStrategiesRequest{
+		AuthorId: authorID,
 		Cursor:   &commonpb.Cursor{NextCursor: queryCursor(c)},
 		Limit:    queryLimit(c),
 	})
@@ -85,7 +93,56 @@ func (h *Handler) strategyList(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Strategies}, out.Cursor)
+	response.OKWithMeta(c, gin.H{"items": h.strategyVisibleListPayload(c, out.Strategies, callerID, authorID)}, out.Cursor)
+}
+
+func (h *Handler) strategyVisibleListPayload(c *gin.Context, items []*strategypb.Strategy, callerID, authorID int64) []gin.H {
+	visible := make([]*strategypb.Strategy, 0, len(items))
+	for _, item := range items {
+		if item == nil {
+			continue
+		}
+		if authorID > 0 && callerID == authorID {
+			visible = append(visible, item)
+			continue
+		}
+		if isPublicStrategy(item) {
+			visible = append(visible, item)
+		}
+	}
+	return h.strategyListPayload(c, visible)
+}
+
+func (h *Handler) strategyListPayload(c *gin.Context, items []*strategypb.Strategy) []gin.H {
+	out := make([]gin.H, 0, len(items))
+	userCache := make(map[int64]*userpb.User)
+	for _, item := range items {
+		if item == nil {
+			continue
+		}
+		authorName := ""
+		if u := h.lookupUser(c, item.GetAuthorId(), userCache); u != nil {
+			authorName = u.GetUsername()
+		}
+		out = append(out, gin.H{
+			"id":                 item.GetId(),
+			"author_id":          item.GetAuthorId(),
+			"author_name":        authorName,
+			"title":              item.GetTitle(),
+			"description":        item.GetDescription(),
+			"status":             item.GetStatus(),
+			"visibility":         item.GetVisibility(),
+			"category":           item.GetCategory(),
+			"tags":               item.GetTags(),
+			"current_version_id": item.GetCurrentVersionId(),
+			"view_count":         item.GetViewCount(),
+			"favorite_count":     item.GetFavoriteCount(),
+			"fork_count":         item.GetForkCount(),
+			"created_at":         item.GetCreatedAt(),
+			"updated_at":         item.GetUpdatedAt(),
+		})
+	}
+	return out
 }
 
 func (h *Handler) strategyGet(c *gin.Context) {
@@ -93,15 +150,96 @@ func (h *Handler) strategyGet(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Strategy.GetStrategy(c.Request.Context(), &strategypb.GetStrategyRequest{StrategyId: id})
+	out, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
+		return
+	}
+	if !canReadStrategy(c, out.GetStrategy()) {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
 		return
 	}
 	response.OK(c, gin.H{"strategy": out.Strategy})
 }
 
+func canReadStrategy(c *gin.Context, st *strategypb.Strategy) bool {
+	if st == nil {
+		return false
+	}
+	if isPublicStrategy(st) || st.GetVisibility() == commonpb.Visibility_UNLISTED {
+		return true
+	}
+	return middleware.CallerID(c) > 0 && middleware.CallerID(c) == st.GetAuthorId()
+}
+
+func isPublicStrategy(st *strategypb.Strategy) bool {
+	if st == nil {
+		return false
+	}
+	return st.GetVisibility() == commonpb.Visibility_PUBLIC && st.GetStatus() == commonpb.Status_PUBLISHED
+}
+
+func canViewStrategyFormula(c *gin.Context, st *strategypb.Strategy) bool {
+	if st == nil {
+		return false
+	}
+	if isPublicStrategy(st) || st.GetVisibility() == commonpb.Visibility_UNLISTED {
+		return true
+	}
+	return middleware.CallerID(c) > 0 && middleware.CallerID(c) == st.GetAuthorId()
+}
+
+func strategyVersionsPayload(items []*strategypb.StrategyVersion, canViewFormula bool) []gin.H {
+	out := make([]gin.H, 0, len(items))
+	for _, item := range items {
+		out = append(out, strategyVersionPayload(item, canViewFormula))
+	}
+	return out
+}
+
+func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) gin.H {
+	if v == nil {
+		return gin.H{}
+	}
+	formulaText := v.GetFormulaText()
+	buyRule := v.GetBuyRule()
+	sellRule := v.GetSellRule()
+	riskRule := v.GetRiskRule()
+	positionRule := v.GetPositionRule()
+	rebalanceRule := v.GetRebalanceRule()
+	rankingRule := v.GetRankingRule()
+	if !canViewFormula {
+		formulaText = ""
+		buyRule = ""
+		sellRule = ""
+		riskRule = ""
+		positionRule = ""
+		rebalanceRule = ""
+		rankingRule = ""
+	}
+	return gin.H{
+		"id":                   v.GetId(),
+		"strategy_id":          v.GetStrategyId(),
+		"version_no":           v.GetVersionNo(),
+		"formula_text":         formulaText,
+		"buy_rule":             buyRule,
+		"sell_rule":            sellRule,
+		"risk_rule":            riskRule,
+		"position_rule":        positionRule,
+		"rebalance_rule":       rebalanceRule,
+		"ranking_rule":         rankingRule,
+		"change_log":           v.GetChangeLog(),
+		"created_by":           v.GetCreatedBy(),
+		"created_at":           v.GetCreatedAt(),
+		"can_view_formula":     canViewFormula,
+		"can_execute_strategy": true,
+	}
+}
+
 func (h *Handler) strategyUpdate(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -129,7 +267,7 @@ func (h *Handler) strategyUpdate(c *gin.Context) {
 	if req.Tags != nil {
 		r.Tags = *req.Tags
 	}
-	_, err := h.svc.Strategy.UpdateStrategy(c.Request.Context(), r)
+	_, err := h.svc.Strategy.UpdateStrategy(middleware.Outgoing(c), r)
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -138,11 +276,14 @@ func (h *Handler) strategyUpdate(c *gin.Context) {
 }
 
 func (h *Handler) strategyDelete(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Strategy.DeleteStrategy(c.Request.Context(), &strategypb.DeleteStrategyRequest{StrategyId: id}); err != nil {
+	if _, err := h.svc.Strategy.DeleteStrategy(middleware.Outgoing(c), &strategypb.DeleteStrategyRequest{StrategyId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -150,6 +291,9 @@ func (h *Handler) strategyDelete(c *gin.Context) {
 }
 
 func (h *Handler) strategyCreateVersion(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -161,13 +305,14 @@ func (h *Handler) strategyCreateVersion(c *gin.Context) {
 		RiskRule      string `json:"risk_rule"`
 		PositionRule  string `json:"position_rule"`
 		RebalanceRule string `json:"rebalance_rule"`
+		RankingRule   string `json:"ranking_rule"`
 		ChangeLog     string `json:"change_log"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Strategy.CreateVersion(c.Request.Context(), &strategypb.CreateVersionRequest{
+	out, err := h.svc.Strategy.CreateVersion(middleware.Outgoing(c), &strategypb.CreateVersionRequest{
 		StrategyId:    id,
 		FormulaText:   req.FormulaText,
 		BuyRule:       req.BuyRule,
@@ -175,6 +320,7 @@ func (h *Handler) strategyCreateVersion(c *gin.Context) {
 		RiskRule:      req.RiskRule,
 		PositionRule:  req.PositionRule,
 		RebalanceRule: req.RebalanceRule,
+		RankingRule:   req.RankingRule,
 		ChangeLog:     req.ChangeLog,
 	})
 	if err != nil {
@@ -189,12 +335,21 @@ func (h *Handler) strategyListVersions(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Strategy.ListVersions(c.Request.Context(), &strategypb.ListVersionsRequest{StrategyId: id})
+	strategy, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"items": out.Versions})
+	if !canReadStrategy(c, strategy.GetStrategy()) {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+		return
+	}
+	out, err := h.svc.Strategy.ListVersions(middleware.Outgoing(c), &strategypb.ListVersionsRequest{StrategyId: id})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{"items": strategyVersionsPayload(out.Versions, canViewStrategyFormula(c, strategy.GetStrategy()))})
 }
 
 func (h *Handler) strategyGetVersion(c *gin.Context) {
@@ -202,15 +357,27 @@ func (h *Handler) strategyGetVersion(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Strategy.GetVersion(c.Request.Context(), &strategypb.GetVersionRequest{VersionId: vid})
+	out, err := h.svc.Strategy.GetVersion(middleware.Outgoing(c), &strategypb.GetVersionRequest{VersionId: vid})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"version": out.Version})
+	strategy, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: out.GetVersion().GetStrategyId()})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	if !canReadStrategy(c, strategy.GetStrategy()) {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+		return
+	}
+	response.OK(c, gin.H{"version": strategyVersionPayload(out.Version, canViewStrategyFormula(c, strategy.GetStrategy()))})
 }
 
 func (h *Handler) strategyPublish(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
@@ -219,7 +386,7 @@ func (h *Handler) strategyPublish(c *gin.Context) {
 		VersionID int64 `json:"version_id"`
 	}
 	_ = c.ShouldBindJSON(&req)
-	if _, err := h.svc.Strategy.PublishStrategy(c.Request.Context(), &strategypb.PublishStrategyRequest{
+	if _, err := h.svc.Strategy.PublishStrategy(middleware.Outgoing(c), &strategypb.PublishStrategyRequest{
 		StrategyId: id, VersionId: req.VersionID,
 	}); err != nil {
 		grpcErr(c, err)
@@ -229,11 +396,14 @@ func (h *Handler) strategyPublish(c *gin.Context) {
 }
 
 func (h *Handler) strategyArchive(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Strategy.ArchiveStrategy(c.Request.Context(), &strategypb.ArchiveStrategyRequest{StrategyId: id}); err != nil {
+	if _, err := h.svc.Strategy.ArchiveStrategy(middleware.Outgoing(c), &strategypb.ArchiveStrategyRequest{StrategyId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -241,14 +411,17 @@ func (h *Handler) strategyArchive(c *gin.Context) {
 }
 
 func (h *Handler) strategyFork(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Strategy.ForkStrategy(c.Request.Context(), &strategypb.ForkStrategyRequest{SourceStrategyId: id})
+	out, err := h.svc.Strategy.ForkStrategy(middleware.Outgoing(c), &strategypb.ForkStrategyRequest{SourceStrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.Created(c, gin.H{"strategy_id": out.NewStrategyId})
+	response.Created(c, gin.H{"strategy_id": out.NewStrategyId, "new_strategy_id": out.NewStrategyId})
 }

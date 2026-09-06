@@ -38,9 +38,19 @@ func (s *BacktestServiceServer) CancelBacktest(ctx context.Context, in *pb.Cance
 	return l.CancelBacktest(in)
 }
 
+func (s *BacktestServiceServer) RetryBacktest(ctx context.Context, in *pb.RetryBacktestRequest) (*pb.RetryBacktestResponse, error) {
+	l := logic.NewRetryBacktestLogic(ctx, s.svcCtx)
+	return l.RetryBacktest(in)
+}
+
 func (s *BacktestServiceServer) GetReport(ctx context.Context, in *pb.GetReportRequest) (*pb.GetReportResponse, error) {
 	l := logic.NewGetReportLogic(ctx, s.svcCtx)
 	return l.GetReport(in)
+}
+
+func (s *BacktestServiceServer) GetOrders(ctx context.Context, in *pb.GetOrdersRequest) (*pb.GetOrdersResponse, error) {
+	l := logic.NewGetOrdersLogic(ctx, s.svcCtx)
+	return l.GetOrders(in)
 }
 
 func (s *BacktestServiceServer) GetTrades(ctx context.Context, in *pb.GetTradesRequest) (*pb.GetTradesResponse, error) {
@@ -51,6 +61,11 @@ func (s *BacktestServiceServer) GetTrades(ctx context.Context, in *pb.GetTradesR
 func (s *BacktestServiceServer) GetPositions(ctx context.Context, in *pb.GetPositionsRequest) (*pb.GetPositionsResponse, error) {
 	l := logic.NewGetPositionsLogic(ctx, s.svcCtx)
 	return l.GetPositions(in)
+}
+
+func (s *BacktestServiceServer) GetExplanations(ctx context.Context, in *pb.GetExplanationsRequest) (*pb.GetExplanationsResponse, error) {
+	l := logic.NewGetExplanationsLogic(ctx, s.svcCtx)
+	return l.GetExplanations(in)
 }
 
 func (s *BacktestServiceServer) ListBacktests(ctx context.Context, in *pb.ListBacktestsRequest) (*pb.ListBacktestsResponse, error) {

@@ -72,12 +72,18 @@ type Handler interface {
 // baseline run. The Resolver below returns one of these so the handler
 // stays independent of the Strategy service's protobuf types.
 type StrategySnapshot struct {
-	StrategyID  int64
-	VersionID   int64
-	VersionNo   string
-	AuthorID    int64
-	Title       string
-	FormulaText string
+	StrategyID    int64
+	VersionID     int64
+	VersionNo     string
+	AuthorID      int64
+	Title         string
+	FormulaText   string
+	BuyRule       string
+	SellRule      string
+	RiskRule      string
+	PositionRule  string
+	RebalanceRule string
+	RankingRule   string
 }
 
 // Resolver loads a StrategySnapshot for a given (strategy, version)

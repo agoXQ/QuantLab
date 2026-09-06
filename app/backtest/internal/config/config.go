@@ -11,14 +11,14 @@ import "github.com/zeromicro/go-zero/zrpc"
 type Config struct {
 	zrpc.RpcServerConf
 
-	HttpPort   int              `json:",default=8082"`
-	Postgres   PostgresConfig   `json:",optional"`
-	RedisCache RedisCacheConfig `json:",optional"`
-	Kafka      KafkaConfig      `json:",optional"`
-	MarketData MarketDataConfig `json:",optional"`
-	Formula    FormulaConfig    `json:",optional"`
-	Engine     EngineConfig     `json:",optional"`
-	Queue      QueueConfig         `json:",optional"`
+	HttpPort     int                `json:",default=8082"`
+	Postgres     PostgresConfig     `json:",optional"`
+	RedisCache   RedisCacheConfig   `json:",optional"`
+	Kafka        KafkaConfig        `json:",optional"`
+	MarketData   MarketDataConfig   `json:",optional"`
+	Formula      FormulaConfig      `json:",optional"`
+	Engine       EngineConfig       `json:",optional"`
+	Queue        QueueConfig        `json:",optional"`
 	StrategySync StrategySyncConfig `json:",optional"`
 }
 
@@ -32,7 +32,7 @@ type PostgresConfig struct {
 	// deployments should keep this false and apply migrations through a
 	// dedicated tool, but for the MVP it lets a fresh database come up
 	// without manual SQL.
-	AutoMigrate  bool   `json:",default=true"`
+	AutoMigrate bool `json:",default=true"`
 }
 
 // RedisCacheConfig configures the Redis client used for short-lived caches
@@ -94,9 +94,9 @@ type QueueConfig struct {
 	// this with a durable backend.
 	Buffer int `json:",default=256"`
 	// JobTimeoutSeconds caps the runtime of a single job. Zero disables
-	// the timeout; that is the safer default for the MVP because
-	// backtests can legitimately take several minutes.
-	JobTimeoutSeconds int `json:",default=0"`
+	// the timeout; production/dev defaults to 10 minutes so stuck jobs do
+	// not remain RUNNING forever.
+	JobTimeoutSeconds int `json:",default=600"`
 }
 
 // StrategySync configures the Strategy events consumer.  When Enabled is
@@ -107,10 +107,10 @@ type QueueConfig struct {
 // broker list. Strategy.Endpoints points the gRPC resolver at the
 // Strategy service so the consumer can materialise the version body.
 type StrategySyncConfig struct {
-	Enabled  bool     `json:",default=false"`
-	Brokers  []string `json:",optional"`
-	Topic    string   `json:",default=strategy-events"`
-	GroupID  string   `json:",default=backtest-strategy-sync"`
+	Enabled  bool                 `json:",default=false"`
+	Brokers  []string             `json:",optional"`
+	Topic    string               `json:",default=strategy-events"`
+	GroupID  string               `json:",default=backtest-strategy-sync"`
 	Strategy StrategyClientConfig `json:",optional"`
 	Baseline BaselineConfig       `json:",optional"`
 }

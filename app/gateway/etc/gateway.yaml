@@ -35,6 +35,10 @@ Backtest:
   Endpoints:
     - 127.0.0.1:8092
   Timeout: 10000
+Training:
+  Endpoints:
+    - 127.0.0.1:8104
+  Timeout: 60000
 Market:
   Endpoints:
     - 127.0.0.1:8082

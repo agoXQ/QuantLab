@@ -24,7 +24,8 @@ func NewUnlikeContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Unl
 }
 
 func (l *UnlikeContentLogic) UnlikeContent(in *pb.UnlikeContentRequest) (*pb.UnlikeContentResponse, error) {
-	// todo: add your logic here and delete this line
-
+	if err := l.svcCtx.CommunitySvc.UnlikeContent(l.ctx, userIDFromContext(l.ctx), in.ContentId); err != nil {
+		return nil, rpcError(err)
+	}
 	return &pb.UnlikeContentResponse{}, nil
 }

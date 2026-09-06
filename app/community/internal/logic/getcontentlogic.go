@@ -24,7 +24,9 @@ func NewGetContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetCon
 }
 
 func (l *GetContentLogic) GetContent(in *pb.GetContentRequest) (*pb.GetContentResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.GetContentResponse{}, nil
+	content, err := l.svcCtx.CommunitySvc.GetContent(l.ctx, in.ContentId)
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.GetContentResponse{Content: contentToProto(content)}, nil
 }

@@ -137,11 +137,15 @@ func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*b
 	args := []any{}
 	if q.UserID != 0 {
 		args = append(args, q.UserID)
-		conditions = append(conditions, fmt.Sprintf("user_id = $%d", len(args)))
+		conditions = append(conditions, fmt.Sprintf("(user_id = $%d OR user_id IS NULL)", len(args)))
 	}
 	if q.StrategyID != 0 {
 		args = append(args, q.StrategyID)
 		conditions = append(conditions, fmt.Sprintf("strategy_id = $%d", len(args)))
+	}
+	if q.VersionID != 0 {
+		args = append(args, q.VersionID)
+		conditions = append(conditions, fmt.Sprintf("version_id = $%d", len(args)))
 	}
 	if q.Status != "" {
 		args = append(args, string(q.Status))

@@ -19,17 +19,25 @@ func (h *Handler) registerBacktests(rg *gin.RouterGroup) {
 	b.GET("", h.backtestList)
 	b.GET("/:id", h.backtestGet)
 	b.DELETE("/:id", h.backtestCancel)
+	b.POST("/:id/retry", h.backtestRetry)
 	b.GET("/:id/report", h.backtestReport)
+	b.GET("/:id/orders", h.backtestOrders)
 	b.GET("/:id/trades", h.backtestTrades)
 	b.GET("/:id/positions", h.backtestPositions)
+	b.GET("/:id/explanations", h.backtestExplanations)
 }
 
 func (h *Handler) backtestCreate(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
-		StrategyID int64  `json:"strategy_id" binding:"required"`
-		VersionID  int64  `json:"version_id"`
-		StartDate  string `json:"start_date" binding:"required"`
-		EndDate    string `json:"end_date" binding:"required"`
+		StrategyID      int64  `json:"strategy_id" binding:"required"`
+		VersionID       int64  `json:"version_id"`
+		StartDate       string `json:"start_date" binding:"required"`
+		EndDate         string `json:"end_date" binding:"required"`
+		ExecutionMode   string `json:"execution_mode"`
+		RebalancePeriod string `json:"rebalance_period"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
@@ -40,6 +48,7 @@ func (h *Handler) backtestCreate(c *gin.Context) {
 	out, err := h.svc.Backtest.CreateBacktest(middleware.Outgoing(c), &backtestpb.CreateBacktestRequest{
 		StrategyId: req.StrategyID, VersionId: req.VersionID,
 		StartDate: req.StartDate, EndDate: req.EndDate,
+		ExecutionMode: req.ExecutionMode, RebalancePeriod: req.RebalancePeriod,
 	})
 	if err != nil {
 		grpcErr(c, err)
@@ -49,17 +58,27 @@ func (h *Handler) backtestCreate(c *gin.Context) {
 }
 
 func (h *Handler) backtestList(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	// Prefer the explicit user_id query param (the frontend sends it);
 	// fall back to the caller id resolved from the JWT so a request
 	// without the param still returns the caller's own jobs.
 	uid := queryInt64(c, "user_id")
 	if uid <= 0 {
-		uid = middleware.CallerID(c)
+		uid = caller
+	}
+	if uid != caller {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+		return
 	}
 	out, err := h.svc.Backtest.ListBacktests(middleware.Outgoing(c), &backtestpb.ListBacktestsRequest{
-		UserId: uid,
-		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)},
-		Limit:  queryLimit(c),
+		UserId:     uid,
+		StrategyId: queryInt64(c, "strategy_id"),
+		VersionId:  queryInt64(c, "version_id"),
+		Cursor:     &commonpb.Cursor{NextCursor: queryCursor(c)},
+		Limit:      queryLimit(c),
 	})
 	if err != nil {
 		grpcErr(c, err)
@@ -69,69 +88,258 @@ func (h *Handler) backtestList(c *gin.Context) {
 }
 
 func (h *Handler) backtestGet(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Backtest.GetBacktest(c.Request.Context(), &backtestpb.GetBacktestRequest{JobId: id})
+	out, err := h.svc.Backtest.GetBacktest(middleware.Outgoing(c), &backtestpb.GetBacktestRequest{JobId: id})
 	if err != nil {
 		grpcErr(c, err)
+		return
+	}
+	if !ensureBacktestOwner(c, caller, out.GetJob()) {
 		return
 	}
 	response.OK(c, gin.H{"job": out.Job, "config": out.Config})
 }
 
 func (h *Handler) backtestCancel(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Backtest.CancelBacktest(c.Request.Context(), &backtestpb.CancelBacktestRequest{JobId: id}); err != nil {
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	if _, err := h.svc.Backtest.CancelBacktest(middleware.Outgoing(c), &backtestpb.CancelBacktestRequest{JobId: id}); err != nil {
 		grpcErr(c, err)
 		return
 	}
 	response.NoContent(c)
 }
 
-func (h *Handler) backtestReport(c *gin.Context) {
+func (h *Handler) backtestRetry(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Backtest.GetReport(c.Request.Context(), &backtestpb.GetReportRequest{JobId: id})
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.RetryBacktest(middleware.Outgoing(c), &backtestpb.RetryBacktestRequest{JobId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"report": out.Report})
+	response.OK(c, gin.H{"job": out.Job})
 }
 
-func (h *Handler) backtestTrades(c *gin.Context) {
+func (h *Handler) backtestReport(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Backtest.GetTrades(c.Request.Context(), &backtestpb.GetTradesRequest{
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.GetReport(middleware.Outgoing(c), &backtestpb.GetReportRequest{JobId: id})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{"report": backtestReportPayload(id, out.Report)})
+}
+
+func (h *Handler) backtestTrades(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	id, ok := parseID(c, "id")
+	if !ok {
+		return
+	}
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.GetTrades(middleware.Outgoing(c), &backtestpb.GetTradesRequest{
 		JobId: id, Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c),
 	})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Trades}, out.Cursor)
+	response.OKWithMeta(c, gin.H{"items": ensureBacktestTrades(out.Trades)}, out.Cursor)
 }
 
-func (h *Handler) backtestPositions(c *gin.Context) {
+func (h *Handler) backtestOrders(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.Backtest.GetPositions(c.Request.Context(), &backtestpb.GetPositionsRequest{
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.GetOrders(middleware.Outgoing(c), &backtestpb.GetOrdersRequest{
+		JobId: id, Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c),
+	})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.OKWithMeta(c, gin.H{"items": ensureBacktestOrders(out.Orders)}, out.Cursor)
+}
+
+func (h *Handler) backtestPositions(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	id, ok := parseID(c, "id")
+	if !ok {
+		return
+	}
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.GetPositions(middleware.Outgoing(c), &backtestpb.GetPositionsRequest{
 		JobId: id, TradeDate: c.Query("trade_date"),
 	})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"items": out.Positions})
+	positions := ensureBacktestPositions(out.Positions)
+	response.OK(c, gin.H{"items": positions, "positions": positions})
+}
+
+func (h *Handler) backtestExplanations(c *gin.Context) {
+	caller, ok := requireLogin(c)
+	if !ok {
+		return
+	}
+	id, ok := parseID(c, "id")
+	if !ok {
+		return
+	}
+	if !h.ensureBacktestOwnerByID(c, caller, id) {
+		return
+	}
+	out, err := h.svc.Backtest.GetExplanations(middleware.Outgoing(c), &backtestpb.GetExplanationsRequest{
+		JobId: id,
+		Limit: queryLimit(c),
+	})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{"items": ensureBacktestExplanations(out.Items)})
+}
+
+func (h *Handler) ensureBacktestOwnerByID(c *gin.Context, callerID, jobID int64) bool {
+	out, err := h.svc.Backtest.GetBacktest(middleware.Outgoing(c), &backtestpb.GetBacktestRequest{JobId: jobID})
+	if err != nil {
+		grpcErr(c, err)
+		return false
+	}
+	return ensureBacktestOwner(c, callerID, out.GetJob())
+}
+
+func ensureBacktestOwner(c *gin.Context, callerID int64, job *backtestpb.BacktestJob) bool {
+	if job == nil {
+		response.Error(c, http.StatusNotFound, errors.ErrNotFound)
+		return false
+	}
+	if job.GetUserId() > 0 && job.GetUserId() != callerID {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+		return false
+	}
+	return true
+}
+
+func backtestReportPayload(jobID int64, report *backtestpb.PerformanceReport) gin.H {
+	payload := gin.H{
+		"job_id":        jobID,
+		"annual_return": float64(0),
+		"total_return":  float64(0),
+		"sharpe_ratio":  float64(0),
+		"max_drawdown":  float64(0),
+		"win_rate":      float64(0),
+		"volatility":    float64(0),
+		"beta":          float64(0),
+		"alpha":         float64(0),
+		"equity_curve":  []gin.H{},
+	}
+	if report == nil {
+		return payload
+	}
+	payload["job_id"] = report.JobId
+	payload["annual_return"] = report.AnnualReturn
+	payload["total_return"] = report.TotalReturn
+	payload["sharpe_ratio"] = report.SharpeRatio
+	payload["max_drawdown"] = report.MaxDrawdown
+	payload["win_rate"] = report.WinRate
+	payload["volatility"] = report.Volatility
+	payload["beta"] = report.Beta
+	payload["alpha"] = report.Alpha
+	curve := make([]gin.H, 0, len(report.EquityCurve))
+	for _, point := range report.EquityCurve {
+		curve = append(curve, gin.H{
+			"trade_date":  point.TradeDate,
+			"total_asset": point.TotalAsset,
+			"nav":         1 + point.Return,
+			"drawdown":    point.Drawdown,
+			"return_rate": point.Return,
+		})
+	}
+	payload["equity_curve"] = curve
+	return payload
+}
+
+func ensureBacktestTrades(trades []*backtestpb.Trade) []*backtestpb.Trade {
+	if trades == nil {
+		return []*backtestpb.Trade{}
+	}
+	return trades
+}
+
+func ensureBacktestOrders(orders []*backtestpb.Order) []*backtestpb.Order {
+	if orders == nil {
+		return []*backtestpb.Order{}
+	}
+	return orders
+}
+
+func ensureBacktestPositions(positions []*backtestpb.Position) []*backtestpb.Position {
+	if positions == nil {
+		return []*backtestpb.Position{}
+	}
+	return positions
+}
+
+func ensureBacktestExplanations(items []*backtestpb.BacktestExplanation) []*backtestpb.BacktestExplanation {
+	if items == nil {
+		return []*backtestpb.BacktestExplanation{}
+	}
+	return items
 }

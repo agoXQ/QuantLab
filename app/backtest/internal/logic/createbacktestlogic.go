@@ -53,34 +53,57 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 	}
 
 	// Resolve the formula from the strategy version.
-	var formula string
+	var snapFormula, buyRule, sellRule, riskRule, positionRule, rebalanceRule, rankingRule string
 	if l.svcCtx.StrategyResolver != nil {
 		snap, err := l.svcCtx.StrategyResolver.Resolve(l.ctx, in.StrategyId, in.VersionId)
 		if err != nil {
 			l.Errorf("resolve strategy %d version %d: %v", in.StrategyId, in.VersionId, err)
 			return nil, fmt.Errorf("resolve strategy version: %w", err)
 		}
-		formula = snap.FormulaText
+		snapFormula = snap.FormulaText
+		buyRule = snap.BuyRule
+		sellRule = snap.SellRule
+		riskRule = snap.RiskRule
+		positionRule = snap.PositionRule
+		rebalanceRule = snap.RebalanceRule
+		rankingRule = snap.RankingRule
 	}
-	if formula == "" {
+	if snapFormula == "" {
 		return nil, fmt.Errorf("strategy version %d has no formula", in.VersionId)
 	}
 
-	// MVP defaults: single-stock universe, 1M initial capital, A-share
-	// config. The universe will be broadened once the Market Data
-	// service exposes a list-securities API the gateway can call.
-	universe := []string{"000001"}
+	// MVP defaults: A-share listed-stock universe, 1M initial capital,
+	// and platform A-share trading config. The application service loads
+	// the default universe through the Market Data security source when
+	// Universe is omitted.
 	benchmark := "000300"
 	initialCapital := 1_000_000.0
 
 	cfg := backtestjob.DefaultConfig()
+	mode, err := valueobject.ParseExecutionMode(in.ExecutionMode)
+	if err != nil {
+		return nil, err
+	}
+	cfg.ExecutionMode = mode
+	if in.RebalancePeriod != "" {
+		freq, err := valueobject.ParseRebalanceFrequency(in.RebalancePeriod)
+		if err != nil {
+			return nil, err
+		}
+		cfg.RebalanceFrequency = freq
+	}
+	cfg.BuyRule = buyRule
+	cfg.SellRule = sellRule
+	cfg.RiskRule = riskRule
+	cfg.PositionRule = positionRule
+	cfg.RebalanceRule = rebalanceRule
+	cfg.RankingRule = rankingRule
 
 	created, err := l.svcCtx.BacktestSvc.Create(l.ctx, backtest.CreateBacktestRequest{
-		UserID:         userIDFromMetadata(l.ctx),
+		UserID:         userIDFromContext(l.ctx),
 		StrategyID:     in.StrategyId,
 		VersionID:      in.VersionId,
-		Formula:        formula,
-		Universe:       universe,
+		Formula:        snapFormula,
 		Benchmark:      benchmark,
 		InitialCapital: initialCapital,
 		Range:          valueobject.DateRange{Start: start, End: end},
@@ -104,11 +127,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 	return &pb.CreateBacktestResponse{JobId: jobID}, nil
 }
 
-// userIDFromMetadata extracts the caller id forwarded by the gateway as
-// the "x-user-id" gRPC metadata key. Returns 0 when absent so the job
-// is still created (the list endpoint can match on user_id=0 as a
-// fallback, or the gateway can pass the caller id explicitly).
-func userIDFromMetadata(ctx context.Context) int64 {
+func userIDFromContext(ctx context.Context) int64 {
 	if ctx == nil {
 		return 0
 	}

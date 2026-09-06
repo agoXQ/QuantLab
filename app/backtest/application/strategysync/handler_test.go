@@ -7,7 +7,9 @@ import (
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	domexplain "github.com/agoXQ/QuantLab/app/backtest/domain/explain"
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	domorder "github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	domportfolio "github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 	domreport "github.com/agoXQ/QuantLab/app/backtest/domain/report"
 	domsync "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
@@ -57,6 +59,9 @@ func (f *fakeBacktestService) Run(context.Context, int64) (*appBacktest.RunResul
 func (f *fakeBacktestService) Cancel(context.Context, int64, string) (*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+func (f *fakeBacktestService) Retry(context.Context, int64) (*backtestjob.BacktestJob, error) {
+	return nil, nil
+}
 func (f *fakeBacktestService) RunQueued(context.Context, int64) error { return nil }
 func (f *fakeBacktestService) Get(context.Context, int64) (*backtestjob.BacktestJob, error) {
 	return nil, nil
@@ -67,10 +72,16 @@ func (f *fakeBacktestService) List(context.Context, appBacktest.ListJobsQuery) (
 func (f *fakeBacktestService) GetReport(context.Context, int64) (*domreport.PerformanceReport, error) {
 	return nil, nil
 }
+func (f *fakeBacktestService) GetOrders(context.Context, int64) ([]*domorder.Order, error) {
+	return nil, nil
+}
 func (f *fakeBacktestService) GetTrades(context.Context, int64) ([]*domtrade.Trade, error) {
 	return nil, nil
 }
 func (f *fakeBacktestService) GetSnapshots(context.Context, int64) ([]domportfolio.Snapshot, error) {
+	return nil, nil
+}
+func (f *fakeBacktestService) GetExplanations(context.Context, int64, int) ([]domexplain.DailyLog, error) {
 	return nil, nil
 }
 func (f *fakeBacktestService) Reconcile(context.Context) (appBacktest.ReconcileResult, error) {

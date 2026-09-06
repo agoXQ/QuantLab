@@ -41,6 +41,7 @@ func TestAsync_SubmitDrivesWorkerToCompletion(t *testing.T) {
 	fx.formula.SetFinancials("000001", map[string]float64{"ROE": 30})
 
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100000,
@@ -81,6 +82,7 @@ func TestAsync_SubmitDrivesWorkerToCompletion(t *testing.T) {
 func TestAsync_SubmitWithoutQueueErrors(t *testing.T) {
 	fx := newFixture(t)
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100000,
@@ -114,6 +116,7 @@ func TestAsync_CancelStopsRunningJob(t *testing.T) {
 	fx.formula.SetFinancials("000001", map[string]float64{"ROE": 30})
 
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100000,
@@ -150,6 +153,7 @@ func TestAsync_HTTPRunReturns202(t *testing.T) {
 
 	start, end := seedSimpleUniverse(fx)
 	body := map[string]any{
+		"user_id":         1,
 		"formula":         "ROE > 0",
 		"universe":        []string{"000001"},
 		"initial_capital": 100000,

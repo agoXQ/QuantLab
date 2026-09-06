@@ -108,6 +108,34 @@ func ParseRebalanceFrequency(s string) (RebalanceFrequency, error) {
 	return r, nil
 }
 
+// ExecutionMode selects the backtest execution model.
+type ExecutionMode string
+
+const (
+	ExecutionModeTrading   ExecutionMode = "trading"
+	ExecutionModeRebalance ExecutionMode = "rebalance"
+)
+
+func (m ExecutionMode) IsValid() bool {
+	switch m {
+	case ExecutionModeTrading, ExecutionModeRebalance:
+		return true
+	default:
+		return false
+	}
+}
+
+func ParseExecutionMode(s string) (ExecutionMode, error) {
+	if s == "" {
+		return ExecutionModeTrading, nil
+	}
+	m := ExecutionMode(strings.ToLower(s))
+	if !m.IsValid() {
+		return "", fmt.Errorf("invalid execution mode: %s", s)
+	}
+	return m, nil
+}
+
 // DateRange is an inclusive [Start, End] trade-date window.
 //
 // Mirrors the value object used by Market Data so we can pass ranges across

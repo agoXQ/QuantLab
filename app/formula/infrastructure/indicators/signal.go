@@ -49,6 +49,47 @@ func cross(args []domainInd.Arg) (series.Series, error) {
 	return r, nil
 }
 
+// crossdown implements CROSSDOWN(a, b): 1 on the bar where a transitions
+// from >= b to < b, 0 otherwise.
+func crossdown(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("CROSSDOWN", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	a, err := asSeries("CROSSDOWN", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	b, err := asSeries("CROSSDOWN", 1, args[1], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	if a.Len() != b.Len() {
+		return series.Series{}, fmtAlignError("CROSSDOWN")
+	}
+
+	out := make([]float64, a.Len())
+	for i := 0; i < a.Len(); i++ {
+		if i == 0 {
+			out[i] = math.NaN()
+			continue
+		}
+		av, bv := a.At(i), b.At(i)
+		ap, bp := a.At(i-1), b.At(i-1)
+		if math.IsNaN(av) || math.IsNaN(bv) || math.IsNaN(ap) || math.IsNaN(bp) {
+			out[i] = math.NaN()
+			continue
+		}
+		if ap >= bp && av < bv {
+			out[i] = 1
+		} else {
+			out[i] = 0
+		}
+	}
+	r, _ := series.NewSeries(a.Timestamps(), out)
+	return r, nil
+}
+
 // longcross implements LONGCROSS(a, b, n): a CROSS where a has stayed strictly
 // above b for the n previous bars before the cross point.
 func longcross(args []domainInd.Arg) (series.Series, error) {
@@ -137,4 +178,76 @@ func filterSignal(args []domainInd.Arg) (series.Series, error) {
 	}
 	r, _ := series.NewSeries(s.Timestamps(), out)
 	return r, nil
+}
+
+// every implements EVERY(condition, n): true when condition has been true for
+// every bar in the trailing n-bar window.
+func every(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("EVERY", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	cond, err := asSeries("EVERY", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("EVERY", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return windowBool(cond, n, true), nil
+}
+
+// exist implements EXIST(condition, n): true when condition was true at least
+// once in the trailing n-bar window.
+func exist(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("EXIST", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	cond, err := asSeries("EXIST", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("EXIST", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return windowBool(cond, n, false), nil
+}
+
+func windowBool(cond series.Series, n int, requireAll bool) series.Series {
+	out := make([]float64, cond.Len())
+	for i := 0; i < cond.Len(); i++ {
+		if i+1 < n {
+			out[i] = math.NaN()
+			continue
+		}
+		hit := false
+		all := true
+		for j := i - n + 1; j <= i; j++ {
+			v := cond.At(j)
+			truthy := !math.IsNaN(v) && v != 0
+			if truthy {
+				hit = true
+			} else {
+				all = false
+			}
+		}
+		if requireAll {
+			if all {
+				out[i] = 1
+			} else {
+				out[i] = 0
+			}
+			continue
+		}
+		if hit {
+			out[i] = 1
+		} else {
+			out[i] = 0
+		}
+	}
+	r, _ := series.NewSeries(cond.Timestamps(), out)
+	return r
 }

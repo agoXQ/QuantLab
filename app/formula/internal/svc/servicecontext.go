@@ -19,6 +19,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
 	infraIndicators "github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
+	infraLibraryMemory "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/memory"
+	infraLibraryPg "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/postgres"
 	infraMetrics "github.com/agoXQ/QuantLab/app/formula/infrastructure/metrics"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
@@ -37,6 +39,7 @@ type ServiceContext struct {
 	FormulaService   formula.Service
 	EvaluatorService formula.EvaluatorService
 	ScreenService    formula.ScreenService
+	LibraryService   formula.LibraryService
 	// DataPort is the read-side adapter used by the evaluator. It is the
 	// RepositoryDataPort when MarketData.DSN is configured, otherwise the
 	// InMemory adapter used for tests.
@@ -74,6 +77,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	svc = wrapWithEventing(c, svc)
 	var db *sql.DB
 	svc = wrapWithCompileLog(c, svc, &db)
+	librarySvc := buildLibraryService(c, db)
 
 	// Build the evaluator pipeline. We pick the data port lazily based
 	// on configuration: when MarketData.DSN is set we wire a
@@ -110,11 +114,35 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		FormulaService:   svc,
 		EvaluatorService: evalSvc,
 		ScreenService:    screenSvc,
+		LibraryService:   librarySvc,
 		DataPort:         port,
 		InMemoryPort:     inMemoryPort,
 		DB:               db,
 		Metrics:          metrics,
 	}
+}
+
+func buildLibraryService(c config.Config, db *sql.DB) formula.LibraryService {
+	if c.Postgres.DSN == "" {
+		return formula.NewLibraryService(infraLibraryMemory.NewRepository(), time.Now)
+	}
+	if db == nil {
+		opened, err := sql.Open("postgres", c.Postgres.DSN)
+		if err != nil {
+			fmt.Printf("warning: failed to open postgres for formula library: %v\n", err)
+			return formula.NewLibraryService(infraLibraryMemory.NewRepository(), time.Now)
+		}
+		db = opened
+	}
+	if c.Postgres.AutoMigrate {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := infraLibraryPg.EnsureSchema(ctx, db); err != nil {
+			fmt.Printf("warning: failed to ensure formula library schema: %v\n", err)
+			return formula.NewLibraryService(infraLibraryMemory.NewRepository(), time.Now)
+		}
+	}
+	return formula.NewLibraryService(infraLibraryPg.NewRepository(db), time.Now)
 }
 
 func portAsSecuritySource(port domainEval.DataPort) formula.SecuritySource {

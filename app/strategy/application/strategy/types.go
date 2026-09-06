@@ -46,6 +46,7 @@ type CreateVersionRequest struct {
 	RiskRule      string
 	PositionRule  string
 	RebalanceRule string
+	RankingRule   string
 	ChangeLog     string
 }
 

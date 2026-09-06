@@ -24,7 +24,8 @@ func NewUnfavoriteContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) 
 }
 
 func (l *UnfavoriteContentLogic) UnfavoriteContent(in *pb.UnfavoriteContentRequest) (*pb.UnfavoriteContentResponse, error) {
-	// todo: add your logic here and delete this line
-
+	if err := l.svcCtx.CommunitySvc.UnfavoriteContent(l.ctx, userIDFromContext(l.ctx), in.ContentId); err != nil {
+		return nil, rpcError(err)
+	}
 	return &pb.UnfavoriteContentResponse{}, nil
 }

@@ -29,6 +29,7 @@ func NewForkStrategyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Fork
 func (l *ForkStrategyLogic) ForkStrategy(in *pb.ForkStrategyRequest) (*pb.ForkStrategyResponse, error) {
 	res, err := l.svcCtx.StrategySvc.Fork(l.ctx, appStrategy.ForkRequest{
 		SourceStrategyID: in.SourceStrategyId,
+		CallerID:         userIDFromContext(l.ctx),
 	})
 	if err != nil {
 		return nil, err

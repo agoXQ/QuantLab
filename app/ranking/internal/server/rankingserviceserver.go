@@ -28,6 +28,11 @@ func (s *RankingServiceServer) GetRanking(ctx context.Context, in *pb.GetRanking
 	return l.GetRanking(in)
 }
 
+func (s *RankingServiceServer) GetTrainingRanking(ctx context.Context, in *pb.GetTrainingRankingRequest) (*pb.GetTrainingRankingResponse, error) {
+	l := logic.NewGetTrainingRankingLogic(ctx, s.svcCtx)
+	return l.GetTrainingRanking(in)
+}
+
 func (s *RankingServiceServer) GetStrategyRank(ctx context.Context, in *pb.GetStrategyRankRequest) (*pb.GetStrategyRankResponse, error) {
 	l := logic.NewGetStrategyRankLogic(ctx, s.svcCtx)
 	return l.GetStrategyRank(in)
@@ -46,4 +51,9 @@ func (s *RankingServiceServer) GetHistoryRanking(ctx context.Context, in *pb.Get
 func (s *RankingServiceServer) ListSnapshots(ctx context.Context, in *pb.ListSnapshotsRequest) (*pb.ListSnapshotsResponse, error) {
 	l := logic.NewListSnapshotsLogic(ctx, s.svcCtx)
 	return l.ListSnapshots(in)
+}
+
+func (s *RankingServiceServer) ListTrainingSnapshots(ctx context.Context, in *pb.ListTrainingSnapshotsRequest) (*pb.ListSnapshotsResponse, error) {
+	l := logic.NewListSnapshotsLogic(ctx, s.svcCtx)
+	return l.ListTrainingSnapshots(in)
 }

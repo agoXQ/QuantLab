@@ -24,7 +24,9 @@ func NewListCommentsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *List
 }
 
 func (l *ListCommentsLogic) ListComments(in *pb.ListCommentsRequest) (*pb.ListCommentsResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.ListCommentsResponse{}, nil
+	result, err := l.svcCtx.CommunitySvc.ListComments(l.ctx, in.ContentId, pageRequest(in.Cursor, in.Limit))
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.ListCommentsResponse{Comments: commentsToProto(result.Comments), Cursor: cursorToProto(result.Cursor)}, nil
 }

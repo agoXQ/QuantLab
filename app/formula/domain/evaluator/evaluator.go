@@ -3,9 +3,9 @@
 //
 // The evaluator turns an ExecutionPlan into one of three shapes:
 //
-//   FILTER  -> Selection of stock codes (used for stock screening)
-//   SORT    -> ranked list of (stock, score) pairs (used for ranking strategies)
-//   VALUE   -> per-stock numeric or boolean value (used for ad-hoc inspection)
+//	FILTER  -> Selection of stock codes (used for stock screening)
+//	SORT    -> ranked list of (stock, score) pairs (used for ranking strategies)
+//	VALUE   -> per-stock numeric or boolean value (used for ad-hoc inspection)
 //
 // Implementations must be safe for concurrent use; the package keeps no
 // shared state of its own. The data dependency is satisfied through the
@@ -42,6 +42,10 @@ type Request struct {
 	AsOfDate     time.Time
 	LookbackBars int
 	DataVersion  string
+	// RuntimeCache is an optional request-scope scratchpad shared by callers
+	// that execute multiple formulas against the same cross-section. Evaluator
+	// implementations may store pure intermediate results in it.
+	RuntimeCache map[string]any
 }
 
 // Result is the discriminated outcome of an evaluation.
@@ -107,6 +111,9 @@ type BarsRequest struct {
 	AsOfDate     time.Time
 	LookbackBars int
 	DataVersion  string
+	// Timeframe selects the K-line period to load. Empty means "day".
+	// Examples: day, 1m, 5m, 30m, 60m, 120m.
+	Timeframe string
 }
 
 // FinancialsRequest describes a batched financial metric request.

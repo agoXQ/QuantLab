@@ -29,6 +29,7 @@ func NewArchiveStrategyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *A
 func (l *ArchiveStrategyLogic) ArchiveStrategy(in *pb.ArchiveStrategyRequest) (*pb.ArchiveStrategyResponse, error) {
 	if _, err := l.svcCtx.StrategySvc.Archive(l.ctx, appStrategy.ArchiveRequest{
 		StrategyID: in.StrategyId,
+		CallerID:   userIDFromContext(l.ctx),
 	}); err != nil {
 		return nil, err
 	}

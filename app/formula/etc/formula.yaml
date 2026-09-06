@@ -1,5 +1,6 @@
 Name: formula.rpc
 ListenOn: 0.0.0.0:8098
+Timeout: 60000
 HttpPort: 8081
 Etcd:
   Hosts:

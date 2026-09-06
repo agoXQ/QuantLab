@@ -2,6 +2,7 @@ package function
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 
@@ -10,7 +11,7 @@ import (
 
 // registry implements the domain function.Registry interface.
 type registry struct {
-	mu       sync.RWMutex
+	mu        sync.RWMutex
 	functions map[string]domainFunc.FunctionDefinition
 	byLower   map[string]string // lowercase name -> canonical name
 }
@@ -45,6 +46,17 @@ func (r *registry) ListFunctions() []domainFunc.FunctionDefinition {
 	for _, def := range r.functions {
 		defs = append(defs, def)
 	}
+	sort.SliceStable(defs, func(i, j int) bool {
+		leftRank := domainFunc.CategoryRank(defs[i].Category)
+		rightRank := domainFunc.CategoryRank(defs[j].Category)
+		if leftRank != rightRank {
+			return leftRank < rightRank
+		}
+		if defs[i].Category != defs[j].Category {
+			return defs[i].Category < defs[j].Category
+		}
+		return defs[i].Name < defs[j].Name
+	})
 	return defs
 }
 
@@ -106,6 +118,14 @@ func (r *registry) registerBuiltins() {
 			},
 		},
 		{
+			Name: "WMA", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+			Description: "Weighted moving average: WMA(series, period)",
+			Args: []domainFunc.ArgDef{
+				{Name: "series", ArgType: "Series", Required: true},
+				{Name: "period", ArgType: "Number", Required: true},
+			},
+		},
+		{
 			Name: "STD", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
 			Description: "Standard deviation: STD(series, period)",
 			Args: []domainFunc.ArgDef{
@@ -126,6 +146,14 @@ func (r *registry) registerBuiltins() {
 		{
 			Name: "RSI", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
 			Description: "Relative Strength Index: RSI(series, period)",
+			Args: []domainFunc.ArgDef{
+				{Name: "series", ArgType: "Series", Required: true},
+				{Name: "period", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "ROC", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+			Description: "Rate of change: ROC(series, period)",
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},
@@ -156,6 +184,34 @@ func (r *registry) registerBuiltins() {
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "CCI", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+			Description: "Commodity Channel Index: CCI(high, low, close, period)",
+			Args: []domainFunc.ArgDef{
+				{Name: "high", ArgType: "Series", Required: true},
+				{Name: "low", ArgType: "Series", Required: true},
+				{Name: "close", ArgType: "Series", Required: true},
+				{Name: "period", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "WR", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+			Description: "Williams %R: WR(high, low, close, period)",
+			Args: []domainFunc.ArgDef{
+				{Name: "high", ArgType: "Series", Required: true},
+				{Name: "low", ArgType: "Series", Required: true},
+				{Name: "close", ArgType: "Series", Required: true},
+				{Name: "period", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "OBV", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+			Description: "On-balance volume: OBV(close, volume)",
+			Args: []domainFunc.ArgDef{
+				{Name: "close", ArgType: "Series", Required: true},
+				{Name: "volume", ArgType: "Series", Required: true},
 			},
 		},
 
@@ -236,10 +292,58 @@ func (r *registry) registerBuiltins() {
 			},
 		},
 		{
+			Name: "HHVBARS", Category: domainFunc.CategoryTimeSeries, ReturnType: domainFunc.TypeNumber,
+			Description: "Bars since highest value in window: HHVBARS(series, n)",
+			Args: []domainFunc.ArgDef{
+				{Name: "series", ArgType: "Series", Required: true},
+				{Name: "n", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "LLVBARS", Category: domainFunc.CategoryTimeSeries, ReturnType: domainFunc.TypeNumber,
+			Description: "Bars since lowest value in window: LLVBARS(series, n)",
+			Args: []domainFunc.ArgDef{
+				{Name: "series", ArgType: "Series", Required: true},
+				{Name: "n", ArgType: "Number", Required: true},
+			},
+		},
+		{
 			Name: "BARSLAST", Category: domainFunc.CategoryTimeSeries, ReturnType: domainFunc.TypeNumber,
 			Description: "Bars since condition was true: BARSLAST(condition)",
 			Args: []domainFunc.ArgDef{
 				{Name: "condition", ArgType: "Boolean", Required: true},
+			},
+		},
+		{
+			Name: "TF", Category: domainFunc.CategoryTimeframe, ReturnType: domainFunc.TypeAny,
+			Description: `Evaluate expression on another timeframe and project its latest value: TF("5m", expr)`,
+			Args: []domainFunc.ArgDef{
+				{Name: "timeframe", ArgType: "String", Required: true},
+				{Name: "expr", ArgType: "Any", Required: true},
+			},
+		},
+		{
+			Name: "LAST_TF", Category: domainFunc.CategoryTimeframe, ReturnType: domainFunc.TypeAny,
+			Description: `Evaluate expression on another timeframe and project its latest value: LAST_TF("5m", expr)`,
+			Args: []domainFunc.ArgDef{
+				{Name: "timeframe", ArgType: "String", Required: true},
+				{Name: "expr", ArgType: "Any", Required: true},
+			},
+		},
+		{
+			Name: "ANY_TF", Category: domainFunc.CategoryTimeframe, ReturnType: domainFunc.TypeBoolean,
+			Description: `True when any sub-bar in the parent bar satisfies condition: ANY_TF("5m", condition)`,
+			Args: []domainFunc.ArgDef{
+				{Name: "timeframe", ArgType: "String", Required: true},
+				{Name: "condition", ArgType: "Any", Required: true},
+			},
+		},
+		{
+			Name: "EVERY_TF", Category: domainFunc.CategoryTimeframe, ReturnType: domainFunc.TypeBoolean,
+			Description: `True when every sub-bar in the parent bar satisfies condition: EVERY_TF("5m", condition)`,
+			Args: []domainFunc.ArgDef{
+				{Name: "timeframe", ArgType: "String", Required: true},
+				{Name: "condition", ArgType: "Any", Required: true},
 			},
 		},
 
@@ -253,11 +357,35 @@ func (r *registry) registerBuiltins() {
 			},
 		},
 		{
+			Name: "CROSSDOWN", Category: domainFunc.CategorySignal, ReturnType: domainFunc.TypeSignal,
+			Description: "Cross below: CROSSDOWN(a, b) - true when a crosses below b",
+			Args: []domainFunc.ArgDef{
+				{Name: "a", ArgType: "Series", Required: true},
+				{Name: "b", ArgType: "Series", Required: true},
+			},
+		},
+		{
 			Name: "LONGCROSS", Category: domainFunc.CategorySignal, ReturnType: domainFunc.TypeSignal,
 			Description: "Long cross: LONGCROSS(a, b, n) - a stays above b for n periods",
 			Args: []domainFunc.ArgDef{
 				{Name: "a", ArgType: "Series", Required: true},
 				{Name: "b", ArgType: "Series", Required: true},
+				{Name: "n", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "EVERY", Category: domainFunc.CategorySignal, ReturnType: domainFunc.TypeSignal,
+			Description: "Every bar true: EVERY(condition, n)",
+			Args: []domainFunc.ArgDef{
+				{Name: "condition", ArgType: "Boolean", Required: true},
+				{Name: "n", ArgType: "Number", Required: true},
+			},
+		},
+		{
+			Name: "EXIST", Category: domainFunc.CategorySignal, ReturnType: domainFunc.TypeSignal,
+			Description: "Condition exists in window: EXIST(condition, n)",
+			Args: []domainFunc.ArgDef{
+				{Name: "condition", ArgType: "Boolean", Required: true},
 				{Name: "n", ArgType: "Number", Required: true},
 			},
 		},

@@ -53,18 +53,30 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 		// A missing strategy is not fatal: we still know the version
 		// body. We log and fall through with a synthetic snapshot.
 		return &domsync.StrategySnapshot{
-			StrategyID:  strategyID,
-			VersionID:   versionID,
-			VersionNo:   v.VersionNo,
-			FormulaText: formula,
+			StrategyID:    strategyID,
+			VersionID:     versionID,
+			VersionNo:     v.VersionNo,
+			FormulaText:   formula,
+			BuyRule:       strings.TrimSpace(v.BuyRule),
+			SellRule:      strings.TrimSpace(v.SellRule),
+			RiskRule:      strings.TrimSpace(v.RiskRule),
+			PositionRule:  strings.TrimSpace(v.PositionRule),
+			RebalanceRule: strings.TrimSpace(v.RebalanceRule),
+			RankingRule:   strings.TrimSpace(v.RankingRule),
 		}, nil
 	}
 	st := stResp.Strategy
 	snap := &domsync.StrategySnapshot{
-		StrategyID:  strategyID,
-		VersionID:   versionID,
-		VersionNo:   v.VersionNo,
-		FormulaText: formula,
+		StrategyID:    strategyID,
+		VersionID:     versionID,
+		VersionNo:     v.VersionNo,
+		FormulaText:   formula,
+		BuyRule:       strings.TrimSpace(v.BuyRule),
+		SellRule:      strings.TrimSpace(v.SellRule),
+		RiskRule:      strings.TrimSpace(v.RiskRule),
+		PositionRule:  strings.TrimSpace(v.PositionRule),
+		RebalanceRule: strings.TrimSpace(v.RebalanceRule),
+		RankingRule:   strings.TrimSpace(v.RankingRule),
 	}
 	if st != nil {
 		snap.AuthorID = st.AuthorId

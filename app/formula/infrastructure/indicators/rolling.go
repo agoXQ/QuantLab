@@ -24,6 +24,24 @@ func ma(args []domainInd.Arg) (series.Series, error) {
 	return rollingMean(s, n), nil
 }
 
+// wma implements WMA(series, period): linearly weighted moving average with
+// larger weights assigned to more recent bars.
+func wma(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("WMA", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	s, err := asSeries("WMA", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("WMA", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return rollingWeightedMean(s, n), nil
+}
+
 // avg is an alias for MA. Kept as a separate registration so future versions
 // can diverge if the DSL semantics change.
 func avg(args []domainInd.Arg) (series.Series, error) {
@@ -101,6 +119,42 @@ func llv(args []domainInd.Arg) (series.Series, error) {
 	return rollingExtreme(s, n, false), nil
 }
 
+// hhvbars implements HHVBARS(series, n): bars since the highest value in the
+// trailing n-bar window. The current bar is 0.
+func hhvbars(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("HHVBARS", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	s, err := asSeries("HHVBARS", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("HHVBARS", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return rollingExtremeBars(s, n, true), nil
+}
+
+// llvbars implements LLVBARS(series, n): bars since the lowest value in the
+// trailing n-bar window. The current bar is 0.
+func llvbars(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("LLVBARS", len(args), 2); err != nil {
+		return series.Series{}, err
+	}
+	anchor, _ := firstSeries(args)
+	s, err := asSeries("LLVBARS", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("LLVBARS", 1, args[1])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return rollingExtremeBars(s, n, false), nil
+}
+
 // count implements COUNT(condition, n): number of true samples in the
 // trailing window of length n.
 func count(args []domainInd.Arg) (series.Series, error) {
@@ -161,6 +215,35 @@ func rollingMean(s series.Series, n int) series.Series {
 			continue
 		}
 		out[i] = acc / float64(k)
+	}
+	r, _ := series.NewSeries(s.Timestamps(), out)
+	return r
+}
+
+func rollingWeightedMean(s series.Series, n int) series.Series {
+	out := make([]float64, s.Len())
+	denom := float64(n * (n + 1) / 2)
+	for i := 0; i < s.Len(); i++ {
+		if i+1 < n {
+			out[i] = math.NaN()
+			continue
+		}
+		var acc float64
+		valid := true
+		for j := i - n + 1; j <= i; j++ {
+			v := s.At(j)
+			if math.IsNaN(v) {
+				valid = false
+				break
+			}
+			weight := float64(j - (i - n + 1) + 1)
+			acc += v * weight
+		}
+		if !valid {
+			out[i] = math.NaN()
+			continue
+		}
+		out[i] = acc / denom
 	}
 	r, _ := series.NewSeries(s.Timestamps(), out)
 	return r
@@ -252,6 +335,47 @@ func rollingExtreme(s series.Series, n int, max bool) series.Series {
 			}
 		}
 		out[i] = ext
+	}
+	r, _ := series.NewSeries(s.Timestamps(), out)
+	return r
+}
+
+func rollingExtremeBars(s series.Series, n int, max bool) series.Series {
+	out := make([]float64, s.Len())
+	for i := 0; i < s.Len(); i++ {
+		if i+1 < n {
+			out[i] = math.NaN()
+			continue
+		}
+		extIdx := -1
+		ext := math.NaN()
+		for j := i - n + 1; j <= i; j++ {
+			v := s.At(j)
+			if math.IsNaN(v) {
+				extIdx = -1
+				break
+			}
+			if extIdx == -1 {
+				ext = v
+				extIdx = j
+				continue
+			}
+			// TDX-style tie handling: the most recent extreme wins, so
+			// HHVBARS/LLVBARS can return 0 on repeated highs/lows.
+			if max && v >= ext {
+				ext = v
+				extIdx = j
+			}
+			if !max && v <= ext {
+				ext = v
+				extIdx = j
+			}
+		}
+		if extIdx == -1 {
+			out[i] = math.NaN()
+			continue
+		}
+		out[i] = float64(i - extIdx)
 	}
 	r, _ := series.NewSeries(s.Timestamps(), out)
 	return r

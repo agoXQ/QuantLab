@@ -14,13 +14,14 @@ import (
 	backtestpb "github.com/agoXQ/QuantLab/app/backtest/pb"
 	billingpb "github.com/agoXQ/QuantLab/app/billing/pb"
 	communitypb "github.com/agoXQ/QuantLab/app/community/pb"
-	"github.com/agoXQ/QuantLab/app/gateway/internal/config"
 	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/config"
 	marketpb "github.com/agoXQ/QuantLab/app/market/pb"
 	notificationpb "github.com/agoXQ/QuantLab/app/notification/pb"
 	portfoliopb "github.com/agoXQ/QuantLab/app/portfolio/pb"
 	rankingpb "github.com/agoXQ/QuantLab/app/ranking/pb"
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
+	trainingpb "github.com/agoXQ/QuantLab/app/training/pb"
 	"github.com/agoXQ/QuantLab/app/user/infrastructure/token"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 )
@@ -32,20 +33,21 @@ import (
 type ServiceContext struct {
 	TokenVerifier *token.JWTIssuer
 
-	User         userpb.UserServiceClient
-	Strategy     strategypb.StrategyServiceClient
-	Formula      formulapb.FormulaServiceClient
+	User     userpb.UserServiceClient
+	Strategy strategypb.StrategyServiceClient
+	Formula  formulapb.FormulaServiceClient
 	// FormulaHTTPAddr is the formula service HTTP address for the
 	// evaluate proxy (Evaluate is not on gRPC).
 	FormulaHTTPAddr string
-	Backtest     backtestpb.BacktestServiceClient
-	Market       marketpb.MarketDataServiceClient
-	Ranking      rankingpb.RankingServiceClient
-	Portfolio    portfoliopb.PortfolioServiceClient
-	Community    communitypb.CommunityServiceClient
-	AI           pb.AIServiceClient
-	Billing      billingpb.BillingServiceClient
-	Notification notificationpb.NotificationServiceClient
+	Backtest        backtestpb.BacktestServiceClient
+	Training        trainingpb.TrainingServiceClient
+	Market          marketpb.MarketDataServiceClient
+	Ranking         rankingpb.RankingServiceClient
+	Portfolio       portfoliopb.PortfolioServiceClient
+	Community       communitypb.CommunityServiceClient
+	AI              pb.AIServiceClient
+	Billing         billingpb.BillingServiceClient
+	Notification    notificationpb.NotificationServiceClient
 }
 
 // NewServiceContext dials every configured service and builds the
@@ -59,6 +61,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sc.Formula = dial(c.Formula, formulapb.NewFormulaServiceClient)
 	sc.FormulaHTTPAddr = c.FormulaHTTP
 	sc.Backtest = dial(c.Backtest, backtestpb.NewBacktestServiceClient)
+	sc.Training = dial(c.Training, trainingpb.NewTrainingServiceClient)
 	sc.Market = dial(c.Market, marketpb.NewMarketDataServiceClient)
 	sc.Ranking = dial(c.Ranking, rankingpb.NewRankingServiceClient)
 	sc.Portfolio = dial(c.Portfolio, portfoliopb.NewPortfolioServiceClient)
@@ -123,8 +126,8 @@ func buildClient(sc config.ServiceConfig) (zrpc.Client, bool) {
 // Summary is a startup log helper.
 func (sc *ServiceContext) Summary() string {
 	return fmt.Sprintf(
-		"gateway ready: user=%v strategy=%v formula=%v backtest=%v market=%v ranking=%v portfolio=%v community=%v ai=%v billing=%v notification=%v",
-		sc.User != nil, sc.Strategy != nil, sc.Formula != nil, sc.Backtest != nil,
+		"gateway ready: user=%v strategy=%v formula=%v backtest=%v training=%v market=%v ranking=%v portfolio=%v community=%v ai=%v billing=%v notification=%v",
+		sc.User != nil, sc.Strategy != nil, sc.Formula != nil, sc.Backtest != nil, sc.Training != nil,
 		sc.Market != nil, sc.Ranking != nil, sc.Portfolio != nil, sc.Community != nil,
 		sc.AI != nil, sc.Billing != nil, sc.Notification != nil,
 	)

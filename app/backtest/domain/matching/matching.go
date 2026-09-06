@@ -27,11 +27,20 @@ type BarSnapshot struct {
 	LimitDown bool
 }
 
+// CostConfig carries job-specific transaction-cost settings into a pure
+// matching call.
+type CostConfig struct {
+	CommissionRate float64
+	StampDutyRate  float64
+	MinCommission  float64
+	SlippageRate   float64
+}
+
 // Engine matches a batch of orders against per-stock BarSnapshots.
 //
 // The map is indexed by stock code. Orders for missing or halted stocks
 // must be returned as rejected orders (ord.Status == REJECTED) rather
 // than dropped silently so the API trades view can surface them.
 type Engine interface {
-	Match(orders []*order.Order, bars map[string]BarSnapshot) ([]*trade.Trade, []*order.Order)
+	Match(orders []*order.Order, bars map[string]BarSnapshot, costs CostConfig) ([]*trade.Trade, []*order.Order)
 }

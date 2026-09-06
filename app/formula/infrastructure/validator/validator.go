@@ -8,8 +8,8 @@ import (
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
-	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
+	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
 
 type validator struct {
@@ -164,6 +164,10 @@ func (v *validator) validateUnaryExpr(expr *domainAST.UnaryExpression) []domainV
 func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainValidator.ValidationError {
 	var errs []domainValidator.ValidationError
 
+	if isTimeframeFunction(call.Name) {
+		return v.validateTimeframeCall(call)
+	}
+
 	def, exists := v.funcRegistry.GetFunction(call.Name)
 	if !exists {
 		errs = append(errs, domainValidator.ValidationError{
@@ -197,16 +201,13 @@ func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainV
 		if i < len(def.Args) {
 			argType := v.inferType(arg)
 			expectedType := def.Args[i].ArgType
-			if argType != "" && argType != expectedType {
-				// Allow Series where Number is expected for compatible functions (ABS, MAX, MIN)
-				if !(expectedType == "Number" && argType == "Series" && (call.Name == "ABS" || call.Name == "MAX" || call.Name == "MIN")) {
-					errs = append(errs, domainValidator.ValidationError{
-						Code:     domainErrors.ErrTypeError,
-						CodeStr:  "TYPE_ERROR",
-						Message:  fmt.Sprintf("argument %d of %s expects %s, got %s", i+1, call.Name, expectedType, argType),
-						Severity: domainValidator.SeverityError,
-					})
-				}
+			if argType != "" && argType != expectedType && !compatibleArgType(expectedType, argType, call.Name) {
+				errs = append(errs, domainValidator.ValidationError{
+					Code:     domainErrors.ErrTypeError,
+					CodeStr:  "TYPE_ERROR",
+					Message:  fmt.Sprintf("argument %d of %s expects %s, got %s", i+1, call.Name, expectedType, argType),
+					Severity: domainValidator.SeverityError,
+				})
 			}
 		}
 	}
@@ -223,6 +224,64 @@ func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainV
 	}
 
 	return errs
+}
+
+func compatibleArgType(expectedType, argType, fnName string) bool {
+	if expectedType == "Any" {
+		return true
+	}
+	if expectedType == "Number" && argType == "Series" {
+		switch strings.ToUpper(fnName) {
+		case "ABS", "MAX", "MIN":
+			return true
+		}
+	}
+	if expectedType == "Signal" && argType == "Boolean" {
+		return true
+	}
+	if expectedType == "Boolean" && argType == "Signal" {
+		return true
+	}
+	return false
+}
+
+func (v *validator) validateTimeframeCall(call *domainAST.FunctionCall) []domainValidator.ValidationError {
+	var errs []domainValidator.ValidationError
+	if len(call.Args) != 2 {
+		return []domainValidator.ValidationError{{
+			Code:     domainErrors.ErrInvalidArgCount,
+			CodeStr:  "INVALID_ARG_COUNT",
+			Message:  fmt.Sprintf("function %s expects 2 arguments, got %d", call.Name, len(call.Args)),
+			Severity: domainValidator.SeverityError,
+		}}
+	}
+	lit, ok := call.Args[0].(*domainAST.StringLiteral)
+	if !ok {
+		errs = append(errs, domainValidator.ValidationError{
+			Code:     domainErrors.ErrTypeError,
+			CodeStr:  "TYPE_ERROR",
+			Message:  fmt.Sprintf("argument 1 of %s expects String", call.Name),
+			Severity: domainValidator.SeverityError,
+		})
+	} else if strings.TrimSpace(lit.Value) == "" {
+		errs = append(errs, domainValidator.ValidationError{
+			Code:     domainErrors.ErrTypeError,
+			CodeStr:  "TYPE_ERROR",
+			Message:  fmt.Sprintf("argument 1 of %s cannot be empty", call.Name),
+			Severity: domainValidator.SeverityError,
+		})
+	}
+	errs = append(errs, v.validateNode(call.Args[1], "")...)
+	return errs
+}
+
+func isTimeframeFunction(name string) bool {
+	switch strings.ToUpper(name) {
+	case "TF", "LAST_TF", "ANY_TF", "EVERY_TF":
+		return true
+	default:
+		return false
+	}
 }
 
 func (v *validator) validateIdentifier(ident *domainAST.Identifier) []domainValidator.ValidationError {
@@ -273,6 +332,15 @@ func (v *validator) inferType(node domainAST.Node) string {
 		}
 		return ""
 	case *domainAST.FunctionCall:
+		switch strings.ToUpper(n.Name) {
+		case "ANY_TF", "EVERY_TF":
+			return "Boolean"
+		case "TF", "LAST_TF":
+			if len(n.Args) != 2 {
+				return ""
+			}
+			return timeframeReturnType(v.inferType(n.Args[1]))
+		}
 		if def, ok := v.funcRegistry.GetFunction(n.Name); ok {
 			return def.ReturnType
 		}
@@ -302,5 +370,16 @@ func (v *validator) inferType(node domainAST.Node) string {
 		return v.inferType(n.Operand)
 	default:
 		return ""
+	}
+}
+
+func timeframeReturnType(inner string) string {
+	switch inner {
+	case "Boolean", "Signal":
+		return "Boolean"
+	case "Series", "Number":
+		return "Number"
+	default:
+		return inner
 	}
 }

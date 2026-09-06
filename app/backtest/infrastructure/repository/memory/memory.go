@@ -8,9 +8,11 @@ import (
 	"context"
 	"sort"
 	"sync"
+	"time"
 
-	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/explain"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/report"
@@ -78,9 +80,14 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 	out := make([]*backtestjob.BacktestJob, 0, len(r.data))
 	for _, j := range r.data {
 		if q.UserID != 0 && j.UserID != q.UserID {
-			continue
+			if j.UserID != 0 {
+				continue
+			}
 		}
 		if q.StrategyID != 0 && j.StrategyID != q.StrategyID {
+			continue
+		}
+		if q.VersionID != 0 && j.VersionID != q.VersionID {
 			continue
 		}
 		if q.Status != "" && j.Status != q.Status {
@@ -98,9 +105,9 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 
 // OrderRepository is an in-memory order.Repository.
 type OrderRepository struct {
-	mu     sync.RWMutex
-	seq    int64
-	byJob  map[int64][]*order.Order
+	mu    sync.RWMutex
+	seq   int64
+	byJob map[int64][]*order.Order
 }
 
 // NewOrderRepository returns an empty OrderRepository.
@@ -123,6 +130,31 @@ func (r *OrderRepository) BulkInsert(_ context.Context, orders []*order.Order) e
 		o.ID = r.seq
 		cp := *o
 		r.byJob[cp.JobID] = append(r.byJob[cp.JobID], &cp)
+	}
+	return nil
+}
+
+// BulkUpdateStatus writes final matching statuses back to stored orders.
+func (r *OrderRepository) BulkUpdateStatus(_ context.Context, orders []*order.Order) error {
+	if len(orders) == 0 {
+		return nil
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	for _, updated := range orders {
+		if updated == nil || updated.ID <= 0 {
+			continue
+		}
+		items := r.byJob[updated.JobID]
+		for i, stored := range items {
+			if stored.ID != updated.ID {
+				continue
+			}
+			cp := *updated
+			items[i] = &cp
+			break
+		}
+		r.byJob[updated.JobID] = items
 	}
 	return nil
 }
@@ -272,3 +304,73 @@ func (r *ReportRepository) Get(_ context.Context, jobID int64) (*report.Performa
 	return &cp, nil
 }
 
+// ExplainRepository is an in-memory explain.Repository keyed by JobID.
+type ExplainRepository struct {
+	mu    sync.RWMutex
+	byJob map[int64][]explain.DailyLog
+}
+
+// NewExplainRepository returns an empty ExplainRepository.
+func NewExplainRepository() *ExplainRepository {
+	return &ExplainRepository{byJob: make(map[int64][]explain.DailyLog)}
+}
+
+// BulkInsert upserts copies of daily explanation logs.
+func (r *ExplainRepository) BulkInsert(_ context.Context, logs []explain.DailyLog) error {
+	if len(logs) == 0 {
+		return nil
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	for _, log := range logs {
+		cp := cloneExplainLog(log)
+		items := r.byJob[cp.JobID]
+		replaced := false
+		for i := range items {
+			if sameDate(items[i].TradeDate, cp.TradeDate) {
+				items[i] = cp
+				replaced = true
+				break
+			}
+		}
+		if !replaced {
+			items = append(items, cp)
+		}
+		r.byJob[cp.JobID] = items
+	}
+	return nil
+}
+
+// ListByJob returns explanation logs ordered by trade date.
+func (r *ExplainRepository) ListByJob(_ context.Context, jobID int64, limit int) ([]explain.DailyLog, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	src := r.byJob[jobID]
+	out := make([]explain.DailyLog, len(src))
+	for i, log := range src {
+		out[i] = cloneExplainLog(log)
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		return out[i].TradeDate.Before(out[j].TradeDate)
+	})
+	if limit > 0 && len(out) > limit {
+		out = out[:limit]
+	}
+	return out, nil
+}
+
+func cloneExplainLog(log explain.DailyLog) explain.DailyLog {
+	log.BuySignals = append([]explain.Signal{}, log.BuySignals...)
+	log.SellSignals = append([]explain.Signal{}, log.SellSignals...)
+	log.RankingSignals = append([]explain.Signal{}, log.RankingSignals...)
+	log.SubmittedOrders = append([]explain.OrderEvent{}, log.SubmittedOrders...)
+	log.MatchedOrders = append([]explain.OrderEvent{}, log.MatchedOrders...)
+	log.Trades = append([]explain.TradeEvent{}, log.Trades...)
+	return log
+}
+
+func sameDate(left, right time.Time) bool {
+	ly, lm, ld := left.Date()
+	ry, rm, rd := right.Date()
+	return ly == ry && lm == rm && ld == rd
+}

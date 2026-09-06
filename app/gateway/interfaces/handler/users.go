@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
@@ -111,6 +112,9 @@ func (h *Handler) userUpdateProfile(c *gin.Context) {
 	if !ok {
 		return
 	}
+	if !requireSelf(c, id) {
+		return
+	}
 	var req struct {
 		Nickname *string `json:"nickname"`
 		Avatar   *string `json:"avatar"`
@@ -121,9 +125,6 @@ func (h *Handler) userUpdateProfile(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	// UpdateProfileRequest carries no user_id in the proto; the caller
-	// id is resolved server-side via the gRPC auth interceptor.
-	_ = id
 	r := &userpb.UpdateProfileRequest{}
 	if req.Nickname != nil {
 		r.Nickname = *req.Nickname
@@ -137,7 +138,7 @@ func (h *Handler) userUpdateProfile(c *gin.Context) {
 	if req.Location != nil {
 		r.Location = *req.Location
 	}
-	if _, err := h.svc.User.UpdateProfile(c.Request.Context(), r); err != nil {
+	if _, err := h.svc.User.UpdateProfile(middleware.Outgoing(c), r); err != nil {
 		grpcErr(c, err)
 		return
 	}
@@ -145,13 +146,16 @@ func (h *Handler) userUpdateProfile(c *gin.Context) {
 }
 
 func (h *Handler) userFollow(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	followeeID, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
 	// FollowRequest carries only followee_id; the follower is the
 	// authenticated caller resolved by the downstream gRPC interceptor.
-	if _, err := h.svc.User.Follow(c.Request.Context(), &userpb.FollowRequest{
+	if _, err := h.svc.User.Follow(middleware.Outgoing(c), &userpb.FollowRequest{
 		FolloweeId: followeeID,
 	}); err != nil {
 		grpcErr(c, err)
@@ -161,11 +165,14 @@ func (h *Handler) userFollow(c *gin.Context) {
 }
 
 func (h *Handler) userUnfollow(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	followeeID, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	if _, err := h.svc.User.Unfollow(c.Request.Context(), &userpb.UnfollowRequest{
+	if _, err := h.svc.User.Unfollow(middleware.Outgoing(c), &userpb.UnfollowRequest{
 		FolloweeId: followeeID,
 	}); err != nil {
 		grpcErr(c, err)
@@ -232,6 +239,9 @@ func (h *Handler) userChangePassword(c *gin.Context) {
 	if !ok {
 		return
 	}
+	if !requireSelf(c, id) {
+		return
+	}
 	var req struct {
 		CurrentPassword string `json:"current_password" binding:"required"`
 		NewPassword     string `json:"new_password" binding:"required"`
@@ -240,12 +250,7 @@ func (h *Handler) userChangePassword(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	// The proto carries no user_id; the caller id is resolved from
-	// gRPC metadata by the downstream interceptor. We still validate
-	// the path id matches the caller so a token cannot rotate another
-	// user's credential.
-	_ = id
-	if _, err := h.svc.User.ChangePassword(c.Request.Context(), &userpb.ChangePasswordRequest{
+	if _, err := h.svc.User.ChangePassword(middleware.Outgoing(c), &userpb.ChangePasswordRequest{
 		CurrentPassword: req.CurrentPassword,
 		NewPassword:     req.NewPassword,
 	}); err != nil {
@@ -258,6 +263,9 @@ func (h *Handler) userChangePassword(c *gin.Context) {
 func (h *Handler) userUpdateAccount(c *gin.Context) {
 	id, ok := parseID(c, "id")
 	if !ok {
+		return
+	}
+	if !requireSelf(c, id) {
 		return
 	}
 	var req struct {
@@ -283,11 +291,10 @@ func (h *Handler) userUpdateAccount(c *gin.Context) {
 	if req.MembershipTier != nil {
 		r.MembershipTier = *req.MembershipTier
 	}
-	out, err := h.svc.User.UpdateAccount(c.Request.Context(), r)
+	out, err := h.svc.User.UpdateAccount(middleware.Outgoing(c), r)
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
 	response.OK(c, gin.H{"user": out.User})
 }
-

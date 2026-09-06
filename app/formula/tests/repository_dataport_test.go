@@ -2,8 +2,8 @@ package tests
 
 import (
 	"context"
-	"strings"
 	"sort"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -43,6 +43,9 @@ func (r *stubBarRepo) Range(_ context.Context, q marketbar.RangeQuery) ([]*marke
 	bars := r.data[strings.ToUpper(q.StockCode)]
 	out := make([]*marketbar.MarketBar, 0, len(bars))
 	for _, b := range bars {
+		if q.Period != "" && b.Period != q.Period {
+			continue
+		}
 		if !q.Range.Start.IsZero() && b.TradeDate.Before(q.Range.Start) {
 			continue
 		}

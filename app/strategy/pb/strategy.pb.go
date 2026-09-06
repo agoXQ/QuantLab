@@ -181,9 +181,10 @@ type StrategyVersion struct {
 	RiskRule      string                 `protobuf:"bytes,7,opt,name=risk_rule,json=riskRule,proto3" json:"risk_rule,omitempty"`
 	PositionRule  string                 `protobuf:"bytes,8,opt,name=position_rule,json=positionRule,proto3" json:"position_rule,omitempty"`
 	RebalanceRule string                 `protobuf:"bytes,9,opt,name=rebalance_rule,json=rebalanceRule,proto3" json:"rebalance_rule,omitempty"`
-	ChangeLog     string                 `protobuf:"bytes,10,opt,name=change_log,json=changeLog,proto3" json:"change_log,omitempty"`
-	CreatedBy     int64                  `protobuf:"varint,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
-	CreatedAt     int64                  `protobuf:"varint,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	RankingRule   string                 `protobuf:"bytes,10,opt,name=ranking_rule,json=rankingRule,proto3" json:"ranking_rule,omitempty"`
+	ChangeLog     string                 `protobuf:"bytes,11,opt,name=change_log,json=changeLog,proto3" json:"change_log,omitempty"`
+	CreatedBy     int64                  `protobuf:"varint,12,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -277,6 +278,13 @@ func (x *StrategyVersion) GetPositionRule() string {
 func (x *StrategyVersion) GetRebalanceRule() string {
 	if x != nil {
 		return x.RebalanceRule
+	}
+	return ""
+}
+
+func (x *StrategyVersion) GetRankingRule() string {
+	if x != nil {
+		return x.RankingRule
 	}
 	return ""
 }
@@ -959,7 +967,8 @@ type CreateVersionRequest struct {
 	RiskRule      string                 `protobuf:"bytes,5,opt,name=risk_rule,json=riskRule,proto3" json:"risk_rule,omitempty"`
 	PositionRule  string                 `protobuf:"bytes,6,opt,name=position_rule,json=positionRule,proto3" json:"position_rule,omitempty"`
 	RebalanceRule string                 `protobuf:"bytes,7,opt,name=rebalance_rule,json=rebalanceRule,proto3" json:"rebalance_rule,omitempty"`
-	ChangeLog     string                 `protobuf:"bytes,8,opt,name=change_log,json=changeLog,proto3" json:"change_log,omitempty"`
+	RankingRule   string                 `protobuf:"bytes,8,opt,name=ranking_rule,json=rankingRule,proto3" json:"ranking_rule,omitempty"`
+	ChangeLog     string                 `protobuf:"bytes,9,opt,name=change_log,json=changeLog,proto3" json:"change_log,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1039,6 +1048,13 @@ func (x *CreateVersionRequest) GetPositionRule() string {
 func (x *CreateVersionRequest) GetRebalanceRule() string {
 	if x != nil {
 		return x.RebalanceRule
+	}
+	return ""
+}
+
+func (x *CreateVersionRequest) GetRankingRule() string {
+	if x != nil {
+		return x.RankingRule
 	}
 	return ""
 }
@@ -1560,7 +1576,7 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\r \x01(\x03R\tcreatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\x0e \x01(\x03R\tupdatedAt\"\x82\x03\n" +
+	"updated_at\x18\x0e \x01(\x03R\tupdatedAt\"\xa5\x03\n" +
 	"\x0fStrategyVersion\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
@@ -1572,14 +1588,15 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\tsell_rule\x18\x06 \x01(\tR\bsellRule\x12\x1b\n" +
 	"\trisk_rule\x18\a \x01(\tR\briskRule\x12#\n" +
 	"\rposition_rule\x18\b \x01(\tR\fpositionRule\x12%\n" +
-	"\x0erebalance_rule\x18\t \x01(\tR\rrebalanceRule\x12\x1d\n" +
+	"\x0erebalance_rule\x18\t \x01(\tR\rrebalanceRule\x12!\n" +
+	"\franking_rule\x18\n" +
+	" \x01(\tR\vrankingRule\x12\x1d\n" +
 	"\n" +
-	"change_log\x18\n" +
-	" \x01(\tR\tchangeLog\x12\x1d\n" +
+	"change_log\x18\v \x01(\tR\tchangeLog\x12\x1d\n" +
 	"\n" +
-	"created_by\x18\v \x01(\x03R\tcreatedBy\x12\x1d\n" +
+	"created_by\x18\f \x01(\x03R\tcreatedBy\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\f \x01(\x03R\tcreatedAt\"\x7f\n" +
+	"created_at\x18\r \x01(\x03R\tcreatedAt\"\x7f\n" +
 	"\x15CreateStrategyRequest\x12\x14\n" +
 	"\x05title\x18\x01 \x01(\tR\x05title\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1a\n" +
@@ -1618,7 +1635,7 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\x13ForkStrategyRequest\x12,\n" +
 	"\x12source_strategy_id\x18\x01 \x01(\x03R\x10sourceStrategyId\">\n" +
 	"\x14ForkStrategyResponse\x12&\n" +
-	"\x0fnew_strategy_id\x18\x01 \x01(\x03R\rnewStrategyId\"\x9a\x02\n" +
+	"\x0fnew_strategy_id\x18\x01 \x01(\x03R\rnewStrategyId\"\xbd\x02\n" +
 	"\x14CreateVersionRequest\x12\x1f\n" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\x12!\n" +
@@ -1627,9 +1644,10 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\tsell_rule\x18\x04 \x01(\tR\bsellRule\x12\x1b\n" +
 	"\trisk_rule\x18\x05 \x01(\tR\briskRule\x12#\n" +
 	"\rposition_rule\x18\x06 \x01(\tR\fpositionRule\x12%\n" +
-	"\x0erebalance_rule\x18\a \x01(\tR\rrebalanceRule\x12\x1d\n" +
+	"\x0erebalance_rule\x18\a \x01(\tR\rrebalanceRule\x12!\n" +
+	"\franking_rule\x18\b \x01(\tR\vrankingRule\x12\x1d\n" +
 	"\n" +
-	"change_log\x18\b \x01(\tR\tchangeLog\"6\n" +
+	"change_log\x18\t \x01(\tR\tchangeLog\"6\n" +
 	"\x15CreateVersionResponse\x12\x1d\n" +
 	"\n" +
 	"version_id\x18\x01 \x01(\x03R\tversionId\"6\n" +

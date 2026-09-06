@@ -24,7 +24,8 @@ func NewDeleteCommentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Del
 }
 
 func (l *DeleteCommentLogic) DeleteComment(in *pb.DeleteCommentRequest) (*pb.DeleteCommentResponse, error) {
-	// todo: add your logic here and delete this line
-
+	if err := l.svcCtx.CommunitySvc.DeleteComment(l.ctx, userIDFromContext(l.ctx), in.CommentId); err != nil {
+		return nil, rpcError(err)
+	}
 	return &pb.DeleteCommentResponse{}, nil
 }

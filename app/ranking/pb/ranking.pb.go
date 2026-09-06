@@ -150,6 +150,70 @@ func (RankingPeriod) EnumDescriptor() ([]byte, []int) {
 	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{1}
 }
 
+type TrainingRankingType int32
+
+const (
+	TrainingRankingType_TRAINING_RANKING_TYPE_UNSPECIFIED TrainingRankingType = 0
+	TrainingRankingType_TRAINING_TOTAL_PROFIT             TrainingRankingType = 1
+	TrainingRankingType_TRAINING_RETURN_RATE              TrainingRankingType = 2
+	TrainingRankingType_TRAINING_WIN_RATE                 TrainingRankingType = 3
+	TrainingRankingType_TRAINING_BEST_SINGLE              TrainingRankingType = 4
+	TrainingRankingType_TRAINING_DRAWDOWN                 TrainingRankingType = 5
+	TrainingRankingType_TRAINING_ACTIVITY                 TrainingRankingType = 6
+	TrainingRankingType_TRAINING_OVERALL                  TrainingRankingType = 7
+)
+
+// Enum value maps for TrainingRankingType.
+var (
+	TrainingRankingType_name = map[int32]string{
+		0: "TRAINING_RANKING_TYPE_UNSPECIFIED",
+		1: "TRAINING_TOTAL_PROFIT",
+		2: "TRAINING_RETURN_RATE",
+		3: "TRAINING_WIN_RATE",
+		4: "TRAINING_BEST_SINGLE",
+		5: "TRAINING_DRAWDOWN",
+		6: "TRAINING_ACTIVITY",
+		7: "TRAINING_OVERALL",
+	}
+	TrainingRankingType_value = map[string]int32{
+		"TRAINING_RANKING_TYPE_UNSPECIFIED": 0,
+		"TRAINING_TOTAL_PROFIT":             1,
+		"TRAINING_RETURN_RATE":              2,
+		"TRAINING_WIN_RATE":                 3,
+		"TRAINING_BEST_SINGLE":              4,
+		"TRAINING_DRAWDOWN":                 5,
+		"TRAINING_ACTIVITY":                 6,
+		"TRAINING_OVERALL":                  7,
+	}
+)
+
+func (x TrainingRankingType) Enum() *TrainingRankingType {
+	p := new(TrainingRankingType)
+	*p = x
+	return p
+}
+
+func (x TrainingRankingType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TrainingRankingType) Descriptor() protoreflect.EnumDescriptor {
+	return file_api_ranking_v1_ranking_proto_enumTypes[2].Descriptor()
+}
+
+func (TrainingRankingType) Type() protoreflect.EnumType {
+	return &file_api_ranking_v1_ranking_proto_enumTypes[2]
+}
+
+func (x TrainingRankingType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TrainingRankingType.Descriptor instead.
+func (TrainingRankingType) EnumDescriptor() ([]byte, []int) {
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{2}
+}
+
 type RankingItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Rank          int32                  `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`
@@ -282,6 +346,146 @@ func (x *RankingItem) GetRankChange() int32 {
 	return 0
 }
 
+type TrainingRankingItem struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Rank             int32                  `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`
+	UserId           int64                  `protobuf:"varint,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Username         string                 `protobuf:"bytes,3,opt,name=username,proto3" json:"username,omitempty"`
+	Score            float64                `protobuf:"fixed64,4,opt,name=score,proto3" json:"score,omitempty"`
+	TrainingCount    int64                  `protobuf:"varint,5,opt,name=training_count,json=trainingCount,proto3" json:"training_count,omitempty"`
+	WinCount         int64                  `protobuf:"varint,6,opt,name=win_count,json=winCount,proto3" json:"win_count,omitempty"`
+	WinRate          float64                `protobuf:"fixed64,7,opt,name=win_rate,json=winRate,proto3" json:"win_rate,omitempty"`
+	TotalProfit      float64                `protobuf:"fixed64,8,opt,name=total_profit,json=totalProfit,proto3" json:"total_profit,omitempty"`
+	AvgReturnRate    float64                `protobuf:"fixed64,9,opt,name=avg_return_rate,json=avgReturnRate,proto3" json:"avg_return_rate,omitempty"`
+	MaxDrawdown      float64                `protobuf:"fixed64,10,opt,name=max_drawdown,json=maxDrawdown,proto3" json:"max_drawdown,omitempty"`
+	BestSingleProfit float64                `protobuf:"fixed64,11,opt,name=best_single_profit,json=bestSingleProfit,proto3" json:"best_single_profit,omitempty"`
+	BankruptCount    int64                  `protobuf:"varint,12,opt,name=bankrupt_count,json=bankruptCount,proto3" json:"bankrupt_count,omitempty"`
+	RankChange       int64                  `protobuf:"varint,13,opt,name=rank_change,json=rankChange,proto3" json:"rank_change,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *TrainingRankingItem) Reset() {
+	*x = TrainingRankingItem{}
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrainingRankingItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrainingRankingItem) ProtoMessage() {}
+
+func (x *TrainingRankingItem) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrainingRankingItem.ProtoReflect.Descriptor instead.
+func (*TrainingRankingItem) Descriptor() ([]byte, []int) {
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *TrainingRankingItem) GetRank() int32 {
+	if x != nil {
+		return x.Rank
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *TrainingRankingItem) GetScore() float64 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetTrainingCount() int64 {
+	if x != nil {
+		return x.TrainingCount
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetWinCount() int64 {
+	if x != nil {
+		return x.WinCount
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetWinRate() float64 {
+	if x != nil {
+		return x.WinRate
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetTotalProfit() float64 {
+	if x != nil {
+		return x.TotalProfit
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetAvgReturnRate() float64 {
+	if x != nil {
+		return x.AvgReturnRate
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetMaxDrawdown() float64 {
+	if x != nil {
+		return x.MaxDrawdown
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetBestSingleProfit() float64 {
+	if x != nil {
+		return x.BestSingleProfit
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetBankruptCount() int64 {
+	if x != nil {
+		return x.BankruptCount
+	}
+	return 0
+}
+
+func (x *TrainingRankingItem) GetRankChange() int64 {
+	if x != nil {
+		return x.RankChange
+	}
+	return 0
+}
+
 type AuthorRankingItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Rank          int32                  `protobuf:"varint,1,opt,name=rank,proto3" json:"rank,omitempty"`
@@ -298,7 +502,7 @@ type AuthorRankingItem struct {
 
 func (x *AuthorRankingItem) Reset() {
 	*x = AuthorRankingItem{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[1]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -310,7 +514,7 @@ func (x *AuthorRankingItem) String() string {
 func (*AuthorRankingItem) ProtoMessage() {}
 
 func (x *AuthorRankingItem) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[1]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -323,7 +527,7 @@ func (x *AuthorRankingItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AuthorRankingItem.ProtoReflect.Descriptor instead.
 func (*AuthorRankingItem) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{1}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *AuthorRankingItem) GetRank() int32 {
@@ -394,7 +598,7 @@ type RankingSnapshot struct {
 
 func (x *RankingSnapshot) Reset() {
 	*x = RankingSnapshot{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[2]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -406,7 +610,7 @@ func (x *RankingSnapshot) String() string {
 func (*RankingSnapshot) ProtoMessage() {}
 
 func (x *RankingSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[2]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -419,7 +623,7 @@ func (x *RankingSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RankingSnapshot.ProtoReflect.Descriptor instead.
 func (*RankingSnapshot) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{2}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *RankingSnapshot) GetId() int64 {
@@ -462,7 +666,7 @@ type GetRankingRequest struct {
 
 func (x *GetRankingRequest) Reset() {
 	*x = GetRankingRequest{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[3]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -474,7 +678,7 @@ func (x *GetRankingRequest) String() string {
 func (*GetRankingRequest) ProtoMessage() {}
 
 func (x *GetRankingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[3]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -487,7 +691,7 @@ func (x *GetRankingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRankingRequest.ProtoReflect.Descriptor instead.
 func (*GetRankingRequest) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{3}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetRankingRequest) GetType() RankingType {
@@ -528,7 +732,7 @@ type GetRankingResponse struct {
 
 func (x *GetRankingResponse) Reset() {
 	*x = GetRankingResponse{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[4]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -540,7 +744,7 @@ func (x *GetRankingResponse) String() string {
 func (*GetRankingResponse) ProtoMessage() {}
 
 func (x *GetRankingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[4]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -553,7 +757,7 @@ func (x *GetRankingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRankingResponse.ProtoReflect.Descriptor instead.
 func (*GetRankingResponse) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{4}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetRankingResponse) GetItems() []*RankingItem {
@@ -570,6 +774,126 @@ func (x *GetRankingResponse) GetCursor() *v1.Cursor {
 	return nil
 }
 
+type GetTrainingRankingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          TrainingRankingType    `protobuf:"varint,1,opt,name=type,proto3,enum=ranking.TrainingRankingType" json:"type,omitempty"`
+	Period        RankingPeriod          `protobuf:"varint,2,opt,name=period,proto3,enum=ranking.RankingPeriod" json:"period,omitempty"`
+	Cursor        *v1.Cursor             `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTrainingRankingRequest) Reset() {
+	*x = GetTrainingRankingRequest{}
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTrainingRankingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTrainingRankingRequest) ProtoMessage() {}
+
+func (x *GetTrainingRankingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTrainingRankingRequest.ProtoReflect.Descriptor instead.
+func (*GetTrainingRankingRequest) Descriptor() ([]byte, []int) {
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetTrainingRankingRequest) GetType() TrainingRankingType {
+	if x != nil {
+		return x.Type
+	}
+	return TrainingRankingType_TRAINING_RANKING_TYPE_UNSPECIFIED
+}
+
+func (x *GetTrainingRankingRequest) GetPeriod() RankingPeriod {
+	if x != nil {
+		return x.Period
+	}
+	return RankingPeriod_RANKING_PERIOD_UNSPECIFIED
+}
+
+func (x *GetTrainingRankingRequest) GetCursor() *v1.Cursor {
+	if x != nil {
+		return x.Cursor
+	}
+	return nil
+}
+
+func (x *GetTrainingRankingRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GetTrainingRankingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*TrainingRankingItem `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTrainingRankingResponse) Reset() {
+	*x = GetTrainingRankingResponse{}
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTrainingRankingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTrainingRankingResponse) ProtoMessage() {}
+
+func (x *GetTrainingRankingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTrainingRankingResponse.ProtoReflect.Descriptor instead.
+func (*GetTrainingRankingResponse) Descriptor() ([]byte, []int) {
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetTrainingRankingResponse) GetItems() []*TrainingRankingItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *GetTrainingRankingResponse) GetCursor() *v1.Cursor {
+	if x != nil {
+		return x.Cursor
+	}
+	return nil
+}
+
 type GetStrategyRankRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StrategyId    int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
@@ -580,7 +904,7 @@ type GetStrategyRankRequest struct {
 
 func (x *GetStrategyRankRequest) Reset() {
 	*x = GetStrategyRankRequest{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[5]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -592,7 +916,7 @@ func (x *GetStrategyRankRequest) String() string {
 func (*GetStrategyRankRequest) ProtoMessage() {}
 
 func (x *GetStrategyRankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[5]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -605,7 +929,7 @@ func (x *GetStrategyRankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStrategyRankRequest.ProtoReflect.Descriptor instead.
 func (*GetStrategyRankRequest) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{5}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetStrategyRankRequest) GetStrategyId() int64 {
@@ -635,7 +959,7 @@ type GetStrategyRankResponse struct {
 
 func (x *GetStrategyRankResponse) Reset() {
 	*x = GetStrategyRankResponse{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[6]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -647,7 +971,7 @@ func (x *GetStrategyRankResponse) String() string {
 func (*GetStrategyRankResponse) ProtoMessage() {}
 
 func (x *GetStrategyRankResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[6]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -660,7 +984,7 @@ func (x *GetStrategyRankResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStrategyRankResponse.ProtoReflect.Descriptor instead.
 func (*GetStrategyRankResponse) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{6}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetStrategyRankResponse) GetRank() int32 {
@@ -707,7 +1031,7 @@ type GetAuthorRankRequest struct {
 
 func (x *GetAuthorRankRequest) Reset() {
 	*x = GetAuthorRankRequest{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[7]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -719,7 +1043,7 @@ func (x *GetAuthorRankRequest) String() string {
 func (*GetAuthorRankRequest) ProtoMessage() {}
 
 func (x *GetAuthorRankRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[7]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -732,7 +1056,7 @@ func (x *GetAuthorRankRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorRankRequest.ProtoReflect.Descriptor instead.
 func (*GetAuthorRankRequest) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{7}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetAuthorRankRequest) GetAuthorId() int64 {
@@ -752,7 +1076,7 @@ type GetAuthorRankResponse struct {
 
 func (x *GetAuthorRankResponse) Reset() {
 	*x = GetAuthorRankResponse{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[8]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -764,7 +1088,7 @@ func (x *GetAuthorRankResponse) String() string {
 func (*GetAuthorRankResponse) ProtoMessage() {}
 
 func (x *GetAuthorRankResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[8]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -777,7 +1101,7 @@ func (x *GetAuthorRankResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAuthorRankResponse.ProtoReflect.Descriptor instead.
 func (*GetAuthorRankResponse) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{8}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetAuthorRankResponse) GetRank() int32 {
@@ -806,7 +1130,7 @@ type GetHistoryRankingRequest struct {
 
 func (x *GetHistoryRankingRequest) Reset() {
 	*x = GetHistoryRankingRequest{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[9]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -818,7 +1142,7 @@ func (x *GetHistoryRankingRequest) String() string {
 func (*GetHistoryRankingRequest) ProtoMessage() {}
 
 func (x *GetHistoryRankingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[9]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -831,7 +1155,7 @@ func (x *GetHistoryRankingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHistoryRankingRequest.ProtoReflect.Descriptor instead.
 func (*GetHistoryRankingRequest) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{9}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetHistoryRankingRequest) GetStrategyId() int64 {
@@ -873,7 +1197,7 @@ type HistoryPoint struct {
 
 func (x *HistoryPoint) Reset() {
 	*x = HistoryPoint{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[10]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -885,7 +1209,7 @@ func (x *HistoryPoint) String() string {
 func (*HistoryPoint) ProtoMessage() {}
 
 func (x *HistoryPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[10]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -898,7 +1222,7 @@ func (x *HistoryPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HistoryPoint.ProtoReflect.Descriptor instead.
 func (*HistoryPoint) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{10}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *HistoryPoint) GetSnapshotTime() int64 {
@@ -931,7 +1255,7 @@ type GetHistoryRankingResponse struct {
 
 func (x *GetHistoryRankingResponse) Reset() {
 	*x = GetHistoryRankingResponse{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[11]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -943,7 +1267,7 @@ func (x *GetHistoryRankingResponse) String() string {
 func (*GetHistoryRankingResponse) ProtoMessage() {}
 
 func (x *GetHistoryRankingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[11]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -956,7 +1280,7 @@ func (x *GetHistoryRankingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHistoryRankingResponse.ProtoReflect.Descriptor instead.
 func (*GetHistoryRankingResponse) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{11}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetHistoryRankingResponse) GetHistory() []*HistoryPoint {
@@ -978,7 +1302,7 @@ type ListSnapshotsRequest struct {
 
 func (x *ListSnapshotsRequest) Reset() {
 	*x = ListSnapshotsRequest{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[12]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -990,7 +1314,7 @@ func (x *ListSnapshotsRequest) String() string {
 func (*ListSnapshotsRequest) ProtoMessage() {}
 
 func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[12]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1003,7 +1327,7 @@ func (x *ListSnapshotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsRequest.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsRequest) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{12}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListSnapshotsRequest) GetType() RankingType {
@@ -1034,6 +1358,74 @@ func (x *ListSnapshotsRequest) GetLimit() int32 {
 	return 0
 }
 
+type ListTrainingSnapshotsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Type          TrainingRankingType    `protobuf:"varint,1,opt,name=type,proto3,enum=ranking.TrainingRankingType" json:"type,omitempty"`
+	Period        RankingPeriod          `protobuf:"varint,2,opt,name=period,proto3,enum=ranking.RankingPeriod" json:"period,omitempty"`
+	Cursor        *v1.Cursor             `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTrainingSnapshotsRequest) Reset() {
+	*x = ListTrainingSnapshotsRequest{}
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTrainingSnapshotsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTrainingSnapshotsRequest) ProtoMessage() {}
+
+func (x *ListTrainingSnapshotsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTrainingSnapshotsRequest.ProtoReflect.Descriptor instead.
+func (*ListTrainingSnapshotsRequest) Descriptor() ([]byte, []int) {
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ListTrainingSnapshotsRequest) GetType() TrainingRankingType {
+	if x != nil {
+		return x.Type
+	}
+	return TrainingRankingType_TRAINING_RANKING_TYPE_UNSPECIFIED
+}
+
+func (x *ListTrainingSnapshotsRequest) GetPeriod() RankingPeriod {
+	if x != nil {
+		return x.Period
+	}
+	return RankingPeriod_RANKING_PERIOD_UNSPECIFIED
+}
+
+func (x *ListTrainingSnapshotsRequest) GetCursor() *v1.Cursor {
+	if x != nil {
+		return x.Cursor
+	}
+	return nil
+}
+
+func (x *ListTrainingSnapshotsRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
 type ListSnapshotsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Snapshots     []*RankingSnapshot     `protobuf:"bytes,1,rep,name=snapshots,proto3" json:"snapshots,omitempty"`
@@ -1044,7 +1436,7 @@ type ListSnapshotsResponse struct {
 
 func (x *ListSnapshotsResponse) Reset() {
 	*x = ListSnapshotsResponse{}
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[13]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1056,7 +1448,7 @@ func (x *ListSnapshotsResponse) String() string {
 func (*ListSnapshotsResponse) ProtoMessage() {}
 
 func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_ranking_v1_ranking_proto_msgTypes[13]
+	mi := &file_api_ranking_v1_ranking_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1069,7 +1461,7 @@ func (x *ListSnapshotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSnapshotsResponse.ProtoReflect.Descriptor instead.
 func (*ListSnapshotsResponse) Descriptor() ([]byte, []int) {
-	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{13}
+	return file_api_ranking_v1_ranking_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListSnapshotsResponse) GetSnapshots() []*RankingSnapshot {
@@ -1108,6 +1500,22 @@ const file_api_ranking_v1_ranking_proto_rawDesc = "" +
 	" \x01(\x01R\vmaxDrawdown\x12\x19\n" +
 	"\bwin_rate\x18\v \x01(\x01R\awinRate\x12\x1f\n" +
 	"\vrank_change\x18\f \x01(\x05R\n" +
+	"rankChange\"\xb7\x03\n" +
+	"\x13TrainingRankingItem\x12\x12\n" +
+	"\x04rank\x18\x01 \x01(\x05R\x04rank\x12\x17\n" +
+	"\auser_id\x18\x02 \x01(\x03R\x06userId\x12\x1a\n" +
+	"\busername\x18\x03 \x01(\tR\busername\x12\x14\n" +
+	"\x05score\x18\x04 \x01(\x01R\x05score\x12%\n" +
+	"\x0etraining_count\x18\x05 \x01(\x03R\rtrainingCount\x12\x1b\n" +
+	"\twin_count\x18\x06 \x01(\x03R\bwinCount\x12\x19\n" +
+	"\bwin_rate\x18\a \x01(\x01R\awinRate\x12!\n" +
+	"\ftotal_profit\x18\b \x01(\x01R\vtotalProfit\x12&\n" +
+	"\x0favg_return_rate\x18\t \x01(\x01R\ravgReturnRate\x12!\n" +
+	"\fmax_drawdown\x18\n" +
+	" \x01(\x01R\vmaxDrawdown\x12,\n" +
+	"\x12best_single_profit\x18\v \x01(\x01R\x10bestSingleProfit\x12%\n" +
+	"\x0ebankrupt_count\x18\f \x01(\x03R\rbankruptCount\x12\x1f\n" +
+	"\vrank_change\x18\r \x01(\x03R\n" +
 	"rankChange\"\x94\x02\n" +
 	"\x11AuthorRankingItem\x12\x12\n" +
 	"\x04rank\x18\x01 \x01(\x05R\x04rank\x12\x1b\n" +
@@ -1133,6 +1541,14 @@ const file_api_ranking_v1_ranking_proto_rawDesc = "" +
 	"\x05limit\x18\x04 \x01(\x05R\x05limit\"h\n" +
 	"\x12GetRankingResponse\x12*\n" +
 	"\x05items\x18\x01 \x03(\v2\x14.ranking.RankingItemR\x05items\x12&\n" +
+	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\"\xbb\x01\n" +
+	"\x19GetTrainingRankingRequest\x120\n" +
+	"\x04type\x18\x01 \x01(\x0e2\x1c.ranking.TrainingRankingTypeR\x04type\x12.\n" +
+	"\x06period\x18\x02 \x01(\x0e2\x16.ranking.RankingPeriodR\x06period\x12&\n" +
+	"\x06cursor\x18\x03 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"x\n" +
+	"\x1aGetTrainingRankingResponse\x122\n" +
+	"\x05items\x18\x01 \x03(\v2\x1c.ranking.TrainingRankingItemR\x05items\x12&\n" +
 	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\"c\n" +
 	"\x16GetStrategyRankRequest\x12\x1f\n" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
@@ -1167,6 +1583,11 @@ const file_api_ranking_v1_ranking_proto_rawDesc = "" +
 	"\x04type\x18\x01 \x01(\x0e2\x14.ranking.RankingTypeR\x04type\x12.\n" +
 	"\x06period\x18\x02 \x01(\x0e2\x16.ranking.RankingPeriodR\x06period\x12&\n" +
 	"\x06cursor\x18\x03 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"\xbe\x01\n" +
+	"\x1cListTrainingSnapshotsRequest\x120\n" +
+	"\x04type\x18\x01 \x01(\x0e2\x1c.ranking.TrainingRankingTypeR\x04type\x12.\n" +
+	"\x06period\x18\x02 \x01(\x0e2\x16.ranking.RankingPeriodR\x06period\x12&\n" +
+	"\x06cursor\x18\x03 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\x04 \x01(\x05R\x05limit\"w\n" +
 	"\x15ListSnapshotsResponse\x126\n" +
 	"\tsnapshots\x18\x01 \x03(\v2\x18.ranking.RankingSnapshotR\tsnapshots\x12&\n" +
@@ -1194,14 +1615,25 @@ const file_api_ranking_v1_ranking_proto_rawDesc = "" +
 	"\tQUARTERLY\x10\x04\x12\n" +
 	"\n" +
 	"\x06YEARLY\x10\x05\x12\f\n" +
-	"\bALL_TIME\x10\x062\xa9\x03\n" +
+	"\bALL_TIME\x10\x06*\xe6\x01\n" +
+	"\x13TrainingRankingType\x12%\n" +
+	"!TRAINING_RANKING_TYPE_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15TRAINING_TOTAL_PROFIT\x10\x01\x12\x18\n" +
+	"\x14TRAINING_RETURN_RATE\x10\x02\x12\x15\n" +
+	"\x11TRAINING_WIN_RATE\x10\x03\x12\x18\n" +
+	"\x14TRAINING_BEST_SINGLE\x10\x04\x12\x15\n" +
+	"\x11TRAINING_DRAWDOWN\x10\x05\x12\x15\n" +
+	"\x11TRAINING_ACTIVITY\x10\x06\x12\x14\n" +
+	"\x10TRAINING_OVERALL\x10\a2\xe8\x04\n" +
 	"\x0eRankingService\x12E\n" +
 	"\n" +
-	"GetRanking\x12\x1a.ranking.GetRankingRequest\x1a\x1b.ranking.GetRankingResponse\x12T\n" +
+	"GetRanking\x12\x1a.ranking.GetRankingRequest\x1a\x1b.ranking.GetRankingResponse\x12]\n" +
+	"\x12GetTrainingRanking\x12\".ranking.GetTrainingRankingRequest\x1a#.ranking.GetTrainingRankingResponse\x12T\n" +
 	"\x0fGetStrategyRank\x12\x1f.ranking.GetStrategyRankRequest\x1a .ranking.GetStrategyRankResponse\x12N\n" +
 	"\rGetAuthorRank\x12\x1d.ranking.GetAuthorRankRequest\x1a\x1e.ranking.GetAuthorRankResponse\x12Z\n" +
 	"\x11GetHistoryRanking\x12!.ranking.GetHistoryRankingRequest\x1a\".ranking.GetHistoryRankingResponse\x12N\n" +
-	"\rListSnapshots\x12\x1d.ranking.ListSnapshotsRequest\x1a\x1e.ranking.ListSnapshotsResponseB*Z(github.com/agoXQ/QuantLab/app/ranking/pbb\x06proto3"
+	"\rListSnapshots\x12\x1d.ranking.ListSnapshotsRequest\x1a\x1e.ranking.ListSnapshotsResponse\x12^\n" +
+	"\x15ListTrainingSnapshots\x12%.ranking.ListTrainingSnapshotsRequest\x1a\x1e.ranking.ListSnapshotsResponseB*Z(github.com/agoXQ/QuantLab/app/ranking/pbb\x06proto3"
 
 var (
 	file_api_ranking_v1_ranking_proto_rawDescOnce sync.Once
@@ -1215,60 +1647,77 @@ func file_api_ranking_v1_ranking_proto_rawDescGZIP() []byte {
 	return file_api_ranking_v1_ranking_proto_rawDescData
 }
 
-var file_api_ranking_v1_ranking_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_api_ranking_v1_ranking_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_api_ranking_v1_ranking_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_api_ranking_v1_ranking_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_api_ranking_v1_ranking_proto_goTypes = []any{
-	(RankingType)(0),                  // 0: ranking.RankingType
-	(RankingPeriod)(0),                // 1: ranking.RankingPeriod
-	(*RankingItem)(nil),               // 2: ranking.RankingItem
-	(*AuthorRankingItem)(nil),         // 3: ranking.AuthorRankingItem
-	(*RankingSnapshot)(nil),           // 4: ranking.RankingSnapshot
-	(*GetRankingRequest)(nil),         // 5: ranking.GetRankingRequest
-	(*GetRankingResponse)(nil),        // 6: ranking.GetRankingResponse
-	(*GetStrategyRankRequest)(nil),    // 7: ranking.GetStrategyRankRequest
-	(*GetStrategyRankResponse)(nil),   // 8: ranking.GetStrategyRankResponse
-	(*GetAuthorRankRequest)(nil),      // 9: ranking.GetAuthorRankRequest
-	(*GetAuthorRankResponse)(nil),     // 10: ranking.GetAuthorRankResponse
-	(*GetHistoryRankingRequest)(nil),  // 11: ranking.GetHistoryRankingRequest
-	(*HistoryPoint)(nil),              // 12: ranking.HistoryPoint
-	(*GetHistoryRankingResponse)(nil), // 13: ranking.GetHistoryRankingResponse
-	(*ListSnapshotsRequest)(nil),      // 14: ranking.ListSnapshotsRequest
-	(*ListSnapshotsResponse)(nil),     // 15: ranking.ListSnapshotsResponse
-	(*v1.Cursor)(nil),                 // 16: common.Cursor
+	(RankingType)(0),                     // 0: ranking.RankingType
+	(RankingPeriod)(0),                   // 1: ranking.RankingPeriod
+	(TrainingRankingType)(0),             // 2: ranking.TrainingRankingType
+	(*RankingItem)(nil),                  // 3: ranking.RankingItem
+	(*TrainingRankingItem)(nil),          // 4: ranking.TrainingRankingItem
+	(*AuthorRankingItem)(nil),            // 5: ranking.AuthorRankingItem
+	(*RankingSnapshot)(nil),              // 6: ranking.RankingSnapshot
+	(*GetRankingRequest)(nil),            // 7: ranking.GetRankingRequest
+	(*GetRankingResponse)(nil),           // 8: ranking.GetRankingResponse
+	(*GetTrainingRankingRequest)(nil),    // 9: ranking.GetTrainingRankingRequest
+	(*GetTrainingRankingResponse)(nil),   // 10: ranking.GetTrainingRankingResponse
+	(*GetStrategyRankRequest)(nil),       // 11: ranking.GetStrategyRankRequest
+	(*GetStrategyRankResponse)(nil),      // 12: ranking.GetStrategyRankResponse
+	(*GetAuthorRankRequest)(nil),         // 13: ranking.GetAuthorRankRequest
+	(*GetAuthorRankResponse)(nil),        // 14: ranking.GetAuthorRankResponse
+	(*GetHistoryRankingRequest)(nil),     // 15: ranking.GetHistoryRankingRequest
+	(*HistoryPoint)(nil),                 // 16: ranking.HistoryPoint
+	(*GetHistoryRankingResponse)(nil),    // 17: ranking.GetHistoryRankingResponse
+	(*ListSnapshotsRequest)(nil),         // 18: ranking.ListSnapshotsRequest
+	(*ListTrainingSnapshotsRequest)(nil), // 19: ranking.ListTrainingSnapshotsRequest
+	(*ListSnapshotsResponse)(nil),        // 20: ranking.ListSnapshotsResponse
+	(*v1.Cursor)(nil),                    // 21: common.Cursor
 }
 var file_api_ranking_v1_ranking_proto_depIdxs = []int32{
 	0,  // 0: ranking.RankingSnapshot.ranking_type:type_name -> ranking.RankingType
 	1,  // 1: ranking.RankingSnapshot.ranking_period:type_name -> ranking.RankingPeriod
 	0,  // 2: ranking.GetRankingRequest.type:type_name -> ranking.RankingType
 	1,  // 3: ranking.GetRankingRequest.period:type_name -> ranking.RankingPeriod
-	16, // 4: ranking.GetRankingRequest.cursor:type_name -> common.Cursor
-	2,  // 5: ranking.GetRankingResponse.items:type_name -> ranking.RankingItem
-	16, // 6: ranking.GetRankingResponse.cursor:type_name -> common.Cursor
-	0,  // 7: ranking.GetStrategyRankRequest.type:type_name -> ranking.RankingType
-	0,  // 8: ranking.GetStrategyRankResponse.type:type_name -> ranking.RankingType
-	1,  // 9: ranking.GetStrategyRankResponse.period:type_name -> ranking.RankingPeriod
-	0,  // 10: ranking.GetHistoryRankingRequest.type:type_name -> ranking.RankingType
-	12, // 11: ranking.GetHistoryRankingResponse.history:type_name -> ranking.HistoryPoint
-	0,  // 12: ranking.ListSnapshotsRequest.type:type_name -> ranking.RankingType
-	1,  // 13: ranking.ListSnapshotsRequest.period:type_name -> ranking.RankingPeriod
-	16, // 14: ranking.ListSnapshotsRequest.cursor:type_name -> common.Cursor
-	4,  // 15: ranking.ListSnapshotsResponse.snapshots:type_name -> ranking.RankingSnapshot
-	16, // 16: ranking.ListSnapshotsResponse.cursor:type_name -> common.Cursor
-	5,  // 17: ranking.RankingService.GetRanking:input_type -> ranking.GetRankingRequest
-	7,  // 18: ranking.RankingService.GetStrategyRank:input_type -> ranking.GetStrategyRankRequest
-	9,  // 19: ranking.RankingService.GetAuthorRank:input_type -> ranking.GetAuthorRankRequest
-	11, // 20: ranking.RankingService.GetHistoryRanking:input_type -> ranking.GetHistoryRankingRequest
-	14, // 21: ranking.RankingService.ListSnapshots:input_type -> ranking.ListSnapshotsRequest
-	6,  // 22: ranking.RankingService.GetRanking:output_type -> ranking.GetRankingResponse
-	8,  // 23: ranking.RankingService.GetStrategyRank:output_type -> ranking.GetStrategyRankResponse
-	10, // 24: ranking.RankingService.GetAuthorRank:output_type -> ranking.GetAuthorRankResponse
-	13, // 25: ranking.RankingService.GetHistoryRanking:output_type -> ranking.GetHistoryRankingResponse
-	15, // 26: ranking.RankingService.ListSnapshots:output_type -> ranking.ListSnapshotsResponse
-	22, // [22:27] is the sub-list for method output_type
-	17, // [17:22] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	21, // 4: ranking.GetRankingRequest.cursor:type_name -> common.Cursor
+	3,  // 5: ranking.GetRankingResponse.items:type_name -> ranking.RankingItem
+	21, // 6: ranking.GetRankingResponse.cursor:type_name -> common.Cursor
+	2,  // 7: ranking.GetTrainingRankingRequest.type:type_name -> ranking.TrainingRankingType
+	1,  // 8: ranking.GetTrainingRankingRequest.period:type_name -> ranking.RankingPeriod
+	21, // 9: ranking.GetTrainingRankingRequest.cursor:type_name -> common.Cursor
+	4,  // 10: ranking.GetTrainingRankingResponse.items:type_name -> ranking.TrainingRankingItem
+	21, // 11: ranking.GetTrainingRankingResponse.cursor:type_name -> common.Cursor
+	0,  // 12: ranking.GetStrategyRankRequest.type:type_name -> ranking.RankingType
+	0,  // 13: ranking.GetStrategyRankResponse.type:type_name -> ranking.RankingType
+	1,  // 14: ranking.GetStrategyRankResponse.period:type_name -> ranking.RankingPeriod
+	0,  // 15: ranking.GetHistoryRankingRequest.type:type_name -> ranking.RankingType
+	16, // 16: ranking.GetHistoryRankingResponse.history:type_name -> ranking.HistoryPoint
+	0,  // 17: ranking.ListSnapshotsRequest.type:type_name -> ranking.RankingType
+	1,  // 18: ranking.ListSnapshotsRequest.period:type_name -> ranking.RankingPeriod
+	21, // 19: ranking.ListSnapshotsRequest.cursor:type_name -> common.Cursor
+	2,  // 20: ranking.ListTrainingSnapshotsRequest.type:type_name -> ranking.TrainingRankingType
+	1,  // 21: ranking.ListTrainingSnapshotsRequest.period:type_name -> ranking.RankingPeriod
+	21, // 22: ranking.ListTrainingSnapshotsRequest.cursor:type_name -> common.Cursor
+	6,  // 23: ranking.ListSnapshotsResponse.snapshots:type_name -> ranking.RankingSnapshot
+	21, // 24: ranking.ListSnapshotsResponse.cursor:type_name -> common.Cursor
+	7,  // 25: ranking.RankingService.GetRanking:input_type -> ranking.GetRankingRequest
+	9,  // 26: ranking.RankingService.GetTrainingRanking:input_type -> ranking.GetTrainingRankingRequest
+	11, // 27: ranking.RankingService.GetStrategyRank:input_type -> ranking.GetStrategyRankRequest
+	13, // 28: ranking.RankingService.GetAuthorRank:input_type -> ranking.GetAuthorRankRequest
+	15, // 29: ranking.RankingService.GetHistoryRanking:input_type -> ranking.GetHistoryRankingRequest
+	18, // 30: ranking.RankingService.ListSnapshots:input_type -> ranking.ListSnapshotsRequest
+	19, // 31: ranking.RankingService.ListTrainingSnapshots:input_type -> ranking.ListTrainingSnapshotsRequest
+	8,  // 32: ranking.RankingService.GetRanking:output_type -> ranking.GetRankingResponse
+	10, // 33: ranking.RankingService.GetTrainingRanking:output_type -> ranking.GetTrainingRankingResponse
+	12, // 34: ranking.RankingService.GetStrategyRank:output_type -> ranking.GetStrategyRankResponse
+	14, // 35: ranking.RankingService.GetAuthorRank:output_type -> ranking.GetAuthorRankResponse
+	17, // 36: ranking.RankingService.GetHistoryRanking:output_type -> ranking.GetHistoryRankingResponse
+	20, // 37: ranking.RankingService.ListSnapshots:output_type -> ranking.ListSnapshotsResponse
+	20, // 38: ranking.RankingService.ListTrainingSnapshots:output_type -> ranking.ListSnapshotsResponse
+	32, // [32:39] is the sub-list for method output_type
+	25, // [25:32] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_api_ranking_v1_ranking_proto_init() }
@@ -1281,8 +1730,8 @@ func file_api_ranking_v1_ranking_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_ranking_v1_ranking_proto_rawDesc), len(file_api_ranking_v1_ranking_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   14,
+			NumEnums:      3,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

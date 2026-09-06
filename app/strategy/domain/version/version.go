@@ -26,6 +26,7 @@ type StrategyVersion struct {
 	RiskRule      string    `json:"risk_rule,omitempty"`
 	PositionRule  string    `json:"position_rule,omitempty"`
 	RebalanceRule string    `json:"rebalance_rule,omitempty"`
+	RankingRule   string    `json:"ranking_rule,omitempty"`
 	ChangeLog     string    `json:"change_log,omitempty"`
 	CreatedBy     int64     `json:"created_by,omitempty"`
 	CreatedAt     time.Time `json:"created_at"`

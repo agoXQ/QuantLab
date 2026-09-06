@@ -24,7 +24,8 @@ func NewFavoriteContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *F
 }
 
 func (l *FavoriteContentLogic) FavoriteContent(in *pb.FavoriteContentRequest) (*pb.FavoriteContentResponse, error) {
-	// todo: add your logic here and delete this line
-
+	if err := l.svcCtx.CommunitySvc.FavoriteContent(l.ctx, userIDFromContext(l.ctx), in.ContentId); err != nil {
+		return nil, rpcError(err)
+	}
 	return &pb.FavoriteContentResponse{}, nil
 }

@@ -4,6 +4,7 @@ import (
 	"context"
 
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
+	"github.com/agoXQ/QuantLab/app/strategy/domain/valueobject"
 	"github.com/agoXQ/QuantLab/app/strategy/internal/svc"
 	"github.com/agoXQ/QuantLab/app/strategy/pb"
 
@@ -38,6 +39,10 @@ func (l *SearchStrategiesLogic) SearchStrategies(in *pb.SearchStrategiesRequest)
 	}
 	if len(in.Tags) > 0 {
 		q.Tag = trimSpaces(in.Tags[0])
+	}
+	if q.AuthorID == 0 || q.AuthorID != userIDFromContext(l.ctx) {
+		q.Status = valueobject.LifecycleStatusPublished
+		q.Visibility = valueobject.VisibilityPublic
 	}
 	items, err := l.svcCtx.StrategySvc.List(l.ctx, q)
 	if err != nil {

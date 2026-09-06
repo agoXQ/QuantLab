@@ -56,6 +56,7 @@ func TestHTTP_CreateAndRun(t *testing.T) {
 	router := setupHTTPRouter(t, fx)
 
 	body := map[string]any{
+		"user_id":         1,
 		"formula":         "ROE > 0",
 		"universe":        []string{"000001"},
 		"initial_capital": 100000,

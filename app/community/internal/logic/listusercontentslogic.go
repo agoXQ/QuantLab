@@ -24,7 +24,9 @@ func NewListUserContentsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *ListUserContentsLogic) ListUserContents(in *pb.ListUserContentsRequest) (*pb.ListUserContentsResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.ListUserContentsResponse{}, nil
+	result, err := l.svcCtx.CommunitySvc.ListUserContents(l.ctx, in.UserId, pageRequest(in.Cursor, in.Limit))
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.ListUserContentsResponse{Contents: contentsToProto(result.Contents), Cursor: cursorToProto(result.Cursor)}, nil
 }

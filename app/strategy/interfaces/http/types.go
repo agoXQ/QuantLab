@@ -70,6 +70,7 @@ type createVersionRequest struct {
 	RiskRule      string `json:"risk_rule"`
 	PositionRule  string `json:"position_rule"`
 	RebalanceRule string `json:"rebalance_rule"`
+	RankingRule   string `json:"ranking_rule"`
 	ChangeLog     string `json:"change_log"`
 }
 

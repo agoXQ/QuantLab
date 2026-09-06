@@ -19,12 +19,18 @@ DATABASES=(
   quantlab_notification
   quantlab_ai
   quantlab_backtest
+  quantlab_training
   quantlab_formula
   quantlab_market_data
 )
 
 for db in "${DATABASES[@]}"; do
-  echo "Creating database: $db"
+  echo "Ensuring database: $db"
+  DB_EXISTS=$(psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" -tAc "SELECT 1 FROM pg_database WHERE datname = '$db'")
+  if [[ "$DB_EXISTS" == "1" ]]; then
+    echo "Database already exists: $db"
+    continue
+  fi
   psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
     CREATE DATABASE "$db"
       WITH ENCODING 'UTF8'

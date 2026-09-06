@@ -11,15 +11,21 @@ import (
 type Period string
 
 const (
-	PeriodDay   Period = "day"
-	PeriodWeek  Period = "week"
-	PeriodMonth Period = "month"
+	PeriodDay    Period = "day"
+	PeriodWeek   Period = "week"
+	PeriodMonth  Period = "month"
+	PeriodMinute Period = "1m"
+	Period5Min   Period = "5m"
+	Period15Min  Period = "15m"
+	Period30Min  Period = "30m"
+	Period60Min  Period = "60m"
+	Period120Min Period = "120m"
 )
 
 // IsValid reports whether the period is supported.
 func (p Period) IsValid() bool {
 	switch p {
-	case PeriodDay, PeriodWeek, PeriodMonth:
+	case PeriodDay, PeriodWeek, PeriodMonth, PeriodMinute, Period5Min, Period15Min, Period30Min, Period60Min, Period120Min:
 		return true
 	default:
 		return false
@@ -34,7 +40,18 @@ func ParsePeriod(s string) (Period, error) {
 	if s == "" {
 		return PeriodDay, nil
 	}
-	p := Period(strings.ToLower(s))
+	normalized := strings.ToLower(strings.TrimSpace(s))
+	switch normalized {
+	case "d", "daily":
+		normalized = string(PeriodDay)
+	case "w", "weekly":
+		normalized = string(PeriodWeek)
+	case "mon", "monthly":
+		normalized = string(PeriodMonth)
+	case "m", "min", "mins", "minute", "minutes", "1min":
+		normalized = string(PeriodMinute)
+	}
+	p := Period(normalized)
 	if !p.IsValid() {
 		return "", fmt.Errorf("invalid period: %s", s)
 	}
@@ -109,11 +126,11 @@ const (
 type ReportType string
 
 const (
-	ReportAnnual    ReportType = "annual"
-	ReportInterim   ReportType = "interim"  // 半年报
-	ReportQ1        ReportType = "q1"
-	ReportQ3        ReportType = "q3"
-	ReportTTM       ReportType = "ttm"
+	ReportAnnual  ReportType = "annual"
+	ReportInterim ReportType = "interim" // 半年报
+	ReportQ1      ReportType = "q1"
+	ReportQ3      ReportType = "q3"
+	ReportTTM     ReportType = "ttm"
 )
 
 // IsValid reports whether the report type is supported.
@@ -131,9 +148,9 @@ type CorporateActionType string
 
 const (
 	ActionDividend CorporateActionType = "DIVIDEND"
-	ActionBonus    CorporateActionType = "BONUS"     // 送股
-	ActionRights   CorporateActionType = "RIGHTS"    // 配股
-	ActionTransfer CorporateActionType = "TRANSFER"  // 转增
+	ActionBonus    CorporateActionType = "BONUS"    // 送股
+	ActionRights   CorporateActionType = "RIGHTS"   // 配股
+	ActionTransfer CorporateActionType = "TRANSFER" // 转增
 	ActionSplit    CorporateActionType = "SPLIT"
 	ActionMerge    CorporateActionType = "MERGE"
 )

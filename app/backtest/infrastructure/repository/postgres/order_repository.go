@@ -55,6 +55,39 @@ func (r *OrderRepository) BulkInsert(ctx context.Context, orders []*order.Order)
 	return tx.Commit()
 }
 
+// BulkUpdateStatus writes the final matching status back to existing rows.
+func (r *OrderRepository) BulkUpdateStatus(ctx context.Context, orders []*order.Order) error {
+	if len(orders) == 0 {
+		return nil
+	}
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("begin tx: %w", err)
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	const stmt = `
+		UPDATE backtest_order
+		SET status = $2,
+		    reason = $3,
+		    filled_at = $4,
+		    filled_price = $5,
+		    filled_qty = $6
+		WHERE id = $1`
+	for _, o := range orders {
+		if o == nil || o.ID <= 0 {
+			continue
+		}
+		if _, err := tx.ExecContext(ctx, stmt,
+			o.ID, string(o.Status), nullableString(o.Reason), o.FilledAt,
+			nullableFloat(o.FilledPrice), nullableInt64(o.FilledQty),
+		); err != nil {
+			return fmt.Errorf("update backtest_order status: %w", err)
+		}
+	}
+	return tx.Commit()
+}
+
 // ListByJob returns all orders attached to a job ordered by submission time.
 func (r *OrderRepository) ListByJob(ctx context.Context, jobID int64) ([]*order.Order, error) {
 	const q = `

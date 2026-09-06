@@ -25,7 +25,7 @@ func NewGetBacktestLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetBa
 
 // GetBacktest returns the job aggregate and its config.
 func (l *GetBacktestLogic) GetBacktest(in *pb.GetBacktestRequest) (*pb.GetBacktestResponse, error) {
-	job, err := l.svcCtx.BacktestSvc.Get(l.ctx, in.JobId)
+	job, err := ensureJobOwner(l.ctx, l.svcCtx.BacktestSvc, in.JobId)
 	if err != nil {
 		return nil, err
 	}
@@ -38,6 +38,7 @@ func (l *GetBacktestLogic) GetBacktest(in *pb.GetBacktestRequest) (*pb.GetBackte
 			TaxRate:          job.Config.StampDutyRate,
 			RebalancePeriod:  string(job.Config.RebalanceFrequency),
 			MaxPositionCount: int32(job.Config.MaxPositionCount),
+			ExecutionMode:    string(job.Config.ExecutionMode),
 		},
 	}, nil
 }

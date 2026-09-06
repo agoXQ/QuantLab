@@ -22,11 +22,12 @@ type library struct {
 
 // NewLibrary builds a Library populated with the MVP indicator set:
 //
-//   Math/series:    ABS, MAX, MIN, SUM, AVG, COUNT
-//   Technical:      MA, EMA, SMA, STD, RSI, MACD_DIF, MACD_DEA, MACD,
-//                   KDJ_K, KDJ_D, KDJ_J, BOLL_MID, BOLL_UP, BOLL_DOWN, ATR
-//   Time-series:    REF, HHV, LLV, BARSLAST
-//   Signals:        CROSS, LONGCROSS, FILTER
+//	Math/series:    ABS, MAX, MIN, SUM, AVG, COUNT
+//	Technical:      MA, EMA, SMA, WMA, STD, RSI, ROC, MACD_DIF, MACD_DEA,
+//	                MACD, KDJ_K, KDJ_D, KDJ_J, BOLL_MID, BOLL_UP,
+//	                BOLL_DOWN, ATR, CCI, WR, OBV
+//	Time-series:    REF, HHV, LLV, HHVBARS, LLVBARS, BARSLAST
+//	Signals:        CROSS, CROSSDOWN, LONGCROSS, EVERY, EXIST, FILTER
 //
 // MACD/KDJ/BOLL also expose a primary alias (MACD, KDJ, BOLL) that returns
 // the principal line so callers can write MACD(CLOSE, 12, 26, 9) > 0.
@@ -62,6 +63,7 @@ func (l *library) registerBuiltins() {
 	l.register("MA", ma)
 	l.register("EMA", ema)
 	l.register("SMA", sma)
+	l.register("WMA", wma)
 	l.register("STD", std)
 
 	// Range stats
@@ -70,6 +72,7 @@ func (l *library) registerBuiltins() {
 
 	// Momentum / oscillators
 	l.register("RSI", rsi)
+	l.register("ROC", roc)
 	l.register("MACD", macdDIF)
 	l.register("MACD_DIF", macdDIF)
 	l.register("MACD_DEA", macdDEA)
@@ -83,13 +86,21 @@ func (l *library) registerBuiltins() {
 	l.register("BOLL_UP", bollUp)
 	l.register("BOLL_DOWN", bollDown)
 	l.register("ATR", atr)
+	l.register("CCI", cci)
+	l.register("WR", wr)
+	l.register("OBV", obv)
 
 	// Time series
 	l.register("REF", ref)
+	l.register("HHVBARS", hhvbars)
+	l.register("LLVBARS", llvbars)
 	l.register("BARSLAST", barslast)
 
 	// Signals
 	l.register("CROSS", cross)
+	l.register("CROSSDOWN", crossdown)
 	l.register("LONGCROSS", longcross)
+	l.register("EVERY", every)
+	l.register("EXIST", exist)
 	l.register("FILTER", filterSignal)
 }

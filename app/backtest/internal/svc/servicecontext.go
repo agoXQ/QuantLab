@@ -13,26 +13,29 @@ import (
 	_ "github.com/lib/pq"
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	appStrategySync "github.com/agoXQ/QuantLab/app/backtest/application/strategysync"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
 	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	domexplain "github.com/agoXQ/QuantLab/app/backtest/domain/explain"
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	domorder "github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	domportfolio "github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 	domreport "github.com/agoXQ/QuantLab/app/backtest/domain/report"
+	domsecurity "github.com/agoXQ/QuantLab/app/backtest/domain/security"
+	domsync "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
-	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
 	infraEvent "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event"
 	infraMarketData "github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata"
 	infraMatching "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
 	infraMemQueue "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory"
 	infraMemory "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory"
 	infraPg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
+	infraSecurity "github.com/agoXQ/QuantLab/app/backtest/infrastructure/security"
 	infraStrategy "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy"
 	infraStrategySync "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync"
-	appStrategySync "github.com/agoXQ/QuantLab/app/backtest/application/strategysync"
-	domsync "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
 	infraWorker "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
 
 	"github.com/zeromicro/go-zero/core/discov"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -115,24 +118,27 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	var (
 		marketProvider  dommarket.Provider
+		securitySource  domsecurity.Source
 		formulaDataPort domainEval.DataPort
 		inMemMarket     *infraMarketData.InMemory
 		inMemFormula    *formulaDataport.InMemory
 	)
 	if stack.provider != nil && stack.dataPort != nil {
 		marketProvider = stack.provider
+		securitySource = infraSecurity.NewMarketSource(stack.dataPort)
 		formulaDataPort = stack.dataPort
 	} else {
 		inMemMarket = infraMarketData.NewInMemory()
 		inMemFormula = formulaDataport.NewInMemory()
 		marketProvider = inMemMarket
+		securitySource = domsecurity.StaticSource{Codes: []string{"000001"}}
 		formulaDataPort = inMemFormula
 	}
 
 	_, evaluatorSvc := buildFormulaStack()
 	executor := infraStrategy.NewFormulaExecutor(evaluatorSvc, formulaDataPort)
 
-	jobs, orders, trades, portfolios, reports, db := buildRepositories(c)
+	jobs, orders, trades, portfolios, reports, explains, db := buildRepositories(c)
 
 	var (
 		queueImpl domqueue.Queue
@@ -148,9 +154,11 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Trades:     trades,
 		Portfolios: portfolios,
 		Reports:    reports,
+		Explains:   explains,
 		Executor:   executor,
 		Matching:   matching,
 		MarketData: marketProvider,
+		Securities: securitySource,
 		Publisher:  publisher,
 		Queue:      queueImpl,
 		Clock:      time.Now,
@@ -206,7 +214,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		strategySyncDone:   syncDone,
 		strategySyncCloser: syncCloser,
 		strategyClient:     strategyClient,
-		StrategyResolver: strategyResolver,
+		StrategyResolver:   strategyResolver,
 	}
 	if startStrategySync != nil {
 		startStrategySync()
@@ -256,7 +264,6 @@ func (r runnerAdapter) RunQueued(ctx context.Context, jobID int64) error {
 	return r.svc.RunQueued(ctx, jobID)
 }
 
-
 // buildRepositories returns the repository set and the underlying *sql.DB
 // (nil when running in-memory). The function never panics: any Postgres
 // failure logs a warning and falls back to in-memory so a temporary DB
@@ -267,6 +274,7 @@ func buildRepositories(c config.Config) (
 	domtrade.Repository,
 	domportfolio.Repository,
 	domreport.Repository,
+	domexplain.Repository,
 	*sql.DB,
 ) {
 	if c.Postgres.DSN == "" {
@@ -276,6 +284,7 @@ func buildRepositories(c config.Config) (
 			infraMemory.NewTradeRepository(),
 			infraMemory.NewPortfolioRepository(),
 			infraMemory.NewReportRepository(),
+			infraMemory.NewExplainRepository(),
 			nil
 	}
 
@@ -287,6 +296,7 @@ func buildRepositories(c config.Config) (
 			infraMemory.NewTradeRepository(),
 			infraMemory.NewPortfolioRepository(),
 			infraMemory.NewReportRepository(),
+			infraMemory.NewExplainRepository(),
 			nil
 	}
 	if c.Postgres.AutoMigrate {
@@ -302,6 +312,7 @@ func buildRepositories(c config.Config) (
 		infraPg.NewTradeRepository(db),
 		infraPg.NewPortfolioRepository(db),
 		infraPg.NewReportRepository(db),
+		infraPg.NewExplainRepository(db),
 		db
 }
 
@@ -357,7 +368,6 @@ func buildFormulaStack() (appFormula.Service, appFormula.EvaluatorService) {
 	evalSvc := appFormula.NewEvaluatorService(formulaSvc, evaluator)
 	return formulaSvc, evalSvc
 }
-
 
 // buildStrategySync wires the Strategy events consumer + baseline
 // handler. The function is forgiving: any configuration error is logged
@@ -441,7 +451,6 @@ func buildStrategyClientConf(cfg config.StrategyClientConfig) (zrpc.RpcClientCon
 	}
 	return out, nil
 }
-
 
 // buildStandaloneResolver wires a gRPC strategy resolver when
 // StrategySync is disabled but Strategy endpoints are still configured.

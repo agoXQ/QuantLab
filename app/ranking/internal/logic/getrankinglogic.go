@@ -3,6 +3,8 @@ package logic
 import (
 	"context"
 
+	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	pgrepo "github.com/agoXQ/QuantLab/app/ranking/infrastructure/repository/postgres"
 	"github.com/agoXQ/QuantLab/app/ranking/internal/svc"
 	"github.com/agoXQ/QuantLab/app/ranking/pb"
 
@@ -24,7 +26,25 @@ func NewGetRankingLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetRan
 }
 
 func (l *GetRankingLogic) GetRanking(in *pb.GetRankingRequest) (*pb.GetRankingResponse, error) {
-	// todo: add your logic here and delete this line
+	if l.svcCtx.Repository == nil {
+		return &pb.GetRankingResponse{Items: []*pb.RankingItem{}, Cursor: &commonpb.Cursor{}}, nil
+	}
+	items, cursor, err := l.svcCtx.Repository.List(l.ctx, pgrepo.ListQuery{
+		Type:   in.GetType(),
+		Period: in.GetPeriod(),
+		Limit:  in.GetLimit(),
+		Cursor: cursorValue(in.GetCursor()),
+	})
+	if err != nil {
+		return nil, err
+	}
 
-	return &pb.GetRankingResponse{}, nil
+	return &pb.GetRankingResponse{Items: items, Cursor: cursor}, nil
+}
+
+func cursorValue(cursor *commonpb.Cursor) string {
+	if cursor == nil {
+		return ""
+	}
+	return cursor.GetNextCursor()
 }

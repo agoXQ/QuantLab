@@ -2,6 +2,7 @@ package tests
 
 import (
 	"context"
+	"math"
 	"testing"
 	"time"
 
@@ -10,6 +11,7 @@ import (
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
 	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	infraEvent "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event"
 	infraMarketData "github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata"
@@ -18,9 +20,9 @@ import (
 	infraMemory "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory"
 	infraStrategy "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy"
 	infraWorker "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker"
-	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	formulaSeries "github.com/agoXQ/QuantLab/app/formula/domain/series"
 	formulaDataport "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 	formulaInfraEval "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
 	formulaInfraFunc "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
@@ -31,7 +33,6 @@ import (
 	formulaInfraPlanner "github.com/agoXQ/QuantLab/app/formula/infrastructure/planner"
 	formulaInfraVal "github.com/agoXQ/QuantLab/app/formula/infrastructure/validator"
 	formulaInfraVar "github.com/agoXQ/QuantLab/app/formula/infrastructure/variable"
-	formulaSeries "github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
 
 // fixture wires the same dependency graph the production servicecontext
@@ -203,6 +204,7 @@ func TestService_FullRun_FilterFinancials(t *testing.T) {
 	fx.formula.SetFinancials("000002", map[string]float64{"ROE": 6, "PE": 35})
 
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 15 AND PE < 20",
 		Universe:       []string{"000001", "000002"},
 		InitialCapital: 1_000_000,
@@ -254,6 +256,149 @@ func TestService_FullRun_FilterFinancials(t *testing.T) {
 	}
 }
 
+func TestService_CompletesCalendarFromBars(t *testing.T) {
+	fx := newFixture(t)
+
+	start := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
+	calendar := daily(start, 3)
+	barDays := daily(start, 6)
+	bars := linearBars(barDays, 10, 0.1)
+
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(calendar)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
+		Formula:        "CLOSE > 0",
+		Universe:       []string{"000001"},
+		InitialCapital: 100_000,
+		Range: valueobject.DateRange{
+			Start: barDays[0],
+			End:   barDays[len(barDays)-1],
+		},
+		Config: backtestjob.Config{RebalanceFrequency: valueobject.RebalanceDaily, MaxPositionCount: 1},
+	})
+	if err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	res, err := fx.svc.Run(ctxBg(), created.Job.ID)
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	if got := len(res.Snapshots); got != len(barDays) {
+		t.Fatalf("expected snapshots from all bar days, got %d want %d", got, len(barDays))
+	}
+}
+
+func TestService_TradingModeKeepsHoldingsWithoutSellSignal(t *testing.T) {
+	fx := newFixture(t)
+
+	start := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
+	calendar := daily(start, 5)
+	bars := linearBars(calendar, 10, 0.1)
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(calendar)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
+		Formula:        "CLOSE > 0",
+		Universe:       []string{"000001"},
+		InitialCapital: 100_000,
+		Range:          valueobject.DateRange{Start: calendar[0], End: calendar[len(calendar)-1]},
+		Config: backtestjob.Config{
+			ExecutionMode:    valueobject.ExecutionModeTrading,
+			MaxPositionCount: 1,
+			LookbackBars:     5,
+		},
+	})
+	if err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	res, err := fx.svc.Run(ctxBg(), created.Job.ID)
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+
+	buyCount := 0
+	sellCount := 0
+	for _, tr := range res.Trades {
+		switch tr.Side {
+		case valueobject.OrderSideBuy:
+			buyCount++
+		case valueobject.OrderSideSell:
+			sellCount++
+		}
+	}
+	if buyCount != 1 {
+		t.Fatalf("expected one initial BUY, got %d", buyCount)
+	}
+	if sellCount != 0 {
+		t.Fatalf("expected no SELL without sell_rule, got %d", sellCount)
+	}
+	last := res.Snapshots[len(res.Snapshots)-1]
+	if len(last.Positions) != 1 || last.Positions[0].StockCode != "000001" {
+		t.Fatalf("expected holding to remain, got %+v", last.Positions)
+	}
+}
+
+func TestService_UsesJobCostConfigForMatching(t *testing.T) {
+	fx := newFixture(t)
+
+	start := time.Date(2024, 1, 2, 0, 0, 0, 0, time.UTC)
+	calendar := daily(start, 3)
+	bars := linearBars(calendar, 10, 0)
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(calendar)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
+		Formula:        "CLOSE > 0",
+		Universe:       []string{"000001"},
+		InitialCapital: 100_000,
+		Range:          valueobject.DateRange{Start: calendar[0], End: calendar[len(calendar)-1]},
+		Config: backtestjob.Config{
+			CommissionRate:     0.01,
+			SlippageRate:       0.02,
+			StampDutyRate:      0.03,
+			MinCommission:      7,
+			MaxPositionCount:   1,
+			RebalanceFrequency: valueobject.RebalanceDaily,
+			ExecutionMode:      valueobject.ExecutionModeTrading,
+			LookbackBars:       3,
+		},
+	})
+	if err != nil {
+		t.Fatalf("create: %v", err)
+	}
+	res, err := fx.svc.Run(ctxBg(), created.Job.ID)
+	if err != nil {
+		t.Fatalf("run: %v", err)
+	}
+	if len(res.Trades) == 0 {
+		t.Fatal("expected at least one trade")
+	}
+	first := res.Trades[0]
+	if first.Side != valueobject.OrderSideBuy {
+		t.Fatalf("expected first trade BUY, got %s", first.Side)
+	}
+	if diff := math.Abs(first.Price - 10.2); diff > 1e-9 {
+		t.Fatalf("expected slippage-adjusted price 10.2, got %.6f", first.Price)
+	}
+	expectedCommission := math.Max(first.GrossAmount()*0.01, 7)
+	if diff := math.Abs(first.Commission - expectedCommission); diff > 1e-9 {
+		t.Fatalf("expected commission %.6f, got %.6f", expectedCommission, first.Commission)
+	}
+	if diff := math.Abs(first.Slippage - 0.2*float64(first.Quantity)); diff > 1e-9 {
+		t.Fatalf("expected slippage cost from job config, got %.6f", first.Slippage)
+	}
+	if first.StampDuty != 0 {
+		t.Fatalf("expected no stamp duty on BUY, got %.6f", first.StampDuty)
+	}
+}
+
 func TestService_RunIdempotent(t *testing.T) {
 	fx := newFixture(t)
 
@@ -266,6 +411,7 @@ func TestService_RunIdempotent(t *testing.T) {
 	fx.formula.SetFinancials("000300", map[string]float64{"ROE": 30})
 
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 10",
 		Universe:       []string{"000300"},
 		InitialCapital: 100_000,
@@ -299,13 +445,13 @@ func TestService_ValidationErrors(t *testing.T) {
 		req  appBacktest.CreateBacktestRequest
 	}{
 		{name: "missing formula", req: appBacktest.CreateBacktestRequest{
-			Universe: []string{"000001"}, InitialCapital: 1, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
+			UserID: 1, Universe: []string{"000001"}, InitialCapital: 1, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
 		}},
 		{name: "missing universe", req: appBacktest.CreateBacktestRequest{
-			Formula: "ROE > 0", InitialCapital: 1, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
+			UserID: 1, Formula: "ROE > 0", InitialCapital: 1, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
 		}},
 		{name: "zero capital", req: appBacktest.CreateBacktestRequest{
-			Formula: "ROE > 0", Universe: []string{"000001"}, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
+			UserID: 1, Formula: "ROE > 0", Universe: []string{"000001"}, Range: valueobject.DateRange{Start: time.Now(), End: time.Now()},
 		}},
 	}
 	for _, tc := range cases {
@@ -346,6 +492,7 @@ func TestService_PublishesLifecycleEvents(t *testing.T) {
 	})
 
 	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "ROE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100_000,

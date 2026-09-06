@@ -14,8 +14,8 @@ import (
 
 	infraDataport "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 
-	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
 	infraMarketData "github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
 )
 
 // marketStack groups the optional data-access pieces that depend on the
@@ -28,16 +28,16 @@ import (
 // one Market application service and one RepositoryDataPort and let each
 // consumer pick the surface it cares about:
 //
-//   * Backtest's MarketData.Provider goes through FromMarketService so
+//   - Backtest's MarketData.Provider goes through FromMarketService so
 //     the engine reuses the calendar / adjustment plumbing inside
 //     market.Service.
-//   * Formula's evaluator.DataPort goes through RepositoryDataPort so the
+//   - Formula's evaluator.DataPort goes through RepositoryDataPort so the
 //     in-process formula stack reads the same bars without taking a
 //     dependency on the application package.
 type marketStack struct {
-	db        *sql.DB
-	provider  *infraMarketData.FromMarketService
-	dataPort  *infraDataport.RepositoryDataPort
+	db       *sql.DB
+	provider *infraMarketData.FromMarketService
+	dataPort *infraDataport.RepositoryDataPort
 }
 
 // buildMarketStack opens the Market Data database, wires the seven
@@ -55,9 +55,10 @@ func buildMarketStack(c config.MarketDataConfig) (marketStack, error) {
 		return marketStack{}, err
 	}
 
+	barRepo := infraMarketPg.NewMarketBarRepository(db)
 	deps := appMarket.Dependencies{
 		Securities:   infraMarketPg.NewSecurityRepository(db),
-		Bars:         infraMarketPg.NewMarketBarRepository(db),
+		Bars:         barRepo,
 		Financials:   infraMarketPg.NewFinancialRepository(db),
 		Factors:      infraMarketPg.NewFactorRepository(db),
 		Indexes:      infraMarketPg.NewIndexBarRepository(db),
@@ -72,12 +73,14 @@ func buildMarketStack(c config.MarketDataConfig) (marketStack, error) {
 	}
 
 	svc := appMarket.NewService(deps)
-	provider := infraMarketData.NewFromMarketService(svc, adjustment)
+	provider := infraMarketData.NewFromMarketServiceWithBars(svc, barRepo, adjustment)
 
 	dataPort, err := infraDataport.NewRepository(infraDataport.RepositoryConfig{
 		Bars:       deps.Bars,
+		Securities: deps.Securities,
 		Financials: deps.Financials,
 		Factors:    deps.Factors,
+		Versions:   deps.DataVersions,
 		Adjuster:   deps.Adjuster,
 		Adjustment: adjustment,
 	})

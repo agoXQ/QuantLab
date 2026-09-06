@@ -78,10 +78,44 @@ func TestStateMachine(t *testing.T) {
 		}
 	})
 
-	t.Run("re-queue terminal job is rejected", func(t *testing.T) {
-		j := &BacktestJob{Status: valueobject.JobStatusFailed}
+	t.Run("failed job can be re-queued for retry", func(t *testing.T) {
+		ts := now
+		j := &BacktestJob{
+			Status:       valueobject.JobStatusFailed,
+			ErrorMessage: "timeout",
+			StartedAt:    &ts,
+			FinishedAt:   &ts,
+			Progress:     0.42,
+		}
+		if err := j.MarkQueued(now); err != nil {
+			t.Fatalf("MarkQueued retry: %v", err)
+		}
+		if j.Status != valueobject.JobStatusQueued || j.ErrorMessage != "" || j.StartedAt != nil || j.FinishedAt != nil || j.Progress != 0 {
+			t.Fatalf("expected retry state reset, got %+v", j)
+		}
+	})
+
+	t.Run("completed job re-queue is rejected", func(t *testing.T) {
+		j := &BacktestJob{Status: valueobject.JobStatusCompleted}
 		if err := j.MarkQueued(now); err != bterr.ErrInvalidStateTransition {
 			t.Fatalf("expected ErrInvalidStateTransition, got %v", err)
 		}
 	})
+
+	t.Run("running job re-queue is rejected", func(t *testing.T) {
+		j := &BacktestJob{Status: valueobject.JobStatusRunning}
+		if err := j.MarkQueued(now); err != bterr.ErrInvalidStateTransition {
+			t.Fatalf("expected ErrInvalidStateTransition, got %v", err)
+		}
+	})
+}
+
+func TestDefaultConfigUsesTradingMode(t *testing.T) {
+	cfg := DefaultConfig()
+	if cfg.ExecutionMode != valueobject.ExecutionModeTrading {
+		t.Fatalf("expected trading mode by default, got %s", cfg.ExecutionMode)
+	}
+	if cfg.RebalanceFrequency != valueobject.RebalanceDaily {
+		t.Fatalf("expected daily rebalance frequency retained, got %s", cfg.RebalanceFrequency)
+	}
 }

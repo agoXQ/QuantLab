@@ -13,6 +13,9 @@ import (
 
 // Create persists a new Strategy in DRAFT.
 func (s *service) Create(ctx context.Context, req CreateRequest) (*CreateResult, error) {
+	if req.AuthorID <= 0 {
+		return nil, stratErr.ErrNotOwner
+	}
 	now := s.deps.Clock()
 	visibility := req.Visibility
 	if visibility == "" {

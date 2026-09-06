@@ -29,6 +29,7 @@ func NewPublishStrategyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *P
 func (l *PublishStrategyLogic) PublishStrategy(in *pb.PublishStrategyRequest) (*pb.PublishStrategyResponse, error) {
 	if _, err := l.svcCtx.StrategySvc.Publish(l.ctx, appStrategy.PublishRequest{
 		StrategyID: in.StrategyId,
+		CallerID:   userIDFromContext(l.ctx),
 		VersionID:  in.VersionId,
 	}); err != nil {
 		return nil, err

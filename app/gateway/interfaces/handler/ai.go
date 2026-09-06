@@ -6,6 +6,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	aipb "github.com/agoXQ/QuantLab/app/ai/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -26,6 +27,9 @@ func (h *Handler) registerAI(rg *gin.RouterGroup) {
 }
 
 func (h *Handler) aiGenerateStrategy(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Prompt string `json:"prompt" binding:"required"`
 	}
@@ -33,7 +37,7 @@ func (h *Handler) aiGenerateStrategy(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.AI.GenerateStrategy(c.Request.Context(), &aipb.GenerateStrategyRequest{Prompt: req.Prompt})
+	out, err := h.svc.AI.GenerateStrategy(middleware.Outgoing(c), &aipb.GenerateStrategyRequest{Prompt: req.Prompt})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -42,11 +46,14 @@ func (h *Handler) aiGenerateStrategy(c *gin.Context) {
 }
 
 func (h *Handler) aiExplainStrategy(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.AI.ExplainStrategy(c.Request.Context(), &aipb.ExplainStrategyRequest{StrategyId: id})
+	out, err := h.svc.AI.ExplainStrategy(middleware.Outgoing(c), &aipb.ExplainStrategyRequest{StrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -55,11 +62,14 @@ func (h *Handler) aiExplainStrategy(c *gin.Context) {
 }
 
 func (h *Handler) aiOptimizeStrategy(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.AI.OptimizeStrategy(c.Request.Context(), &aipb.OptimizeStrategyRequest{StrategyId: id})
+	out, err := h.svc.AI.OptimizeStrategy(middleware.Outgoing(c), &aipb.OptimizeStrategyRequest{StrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -68,6 +78,9 @@ func (h *Handler) aiOptimizeStrategy(c *gin.Context) {
 }
 
 func (h *Handler) aiGeneratePortfolio(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Prompt string `json:"prompt" binding:"required"`
 	}
@@ -75,7 +88,7 @@ func (h *Handler) aiGeneratePortfolio(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.AI.GeneratePortfolio(c.Request.Context(), &aipb.GeneratePortfolioRequest{Prompt: req.Prompt})
+	out, err := h.svc.AI.GeneratePortfolio(middleware.Outgoing(c), &aipb.GeneratePortfolioRequest{Prompt: req.Prompt})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -84,11 +97,14 @@ func (h *Handler) aiGeneratePortfolio(c *gin.Context) {
 }
 
 func (h *Handler) aiOptimizePortfolio(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.AI.OptimizePortfolio(c.Request.Context(), &aipb.OptimizePortfolioRequest{PortfolioId: id})
+	out, err := h.svc.AI.OptimizePortfolio(middleware.Outgoing(c), &aipb.OptimizePortfolioRequest{PortfolioId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -97,11 +113,14 @@ func (h *Handler) aiOptimizePortfolio(c *gin.Context) {
 }
 
 func (h *Handler) aiAnalyzeBacktest(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.AI.AnalyzeBacktest(c.Request.Context(), &aipb.AnalyzeBacktestRequest{BacktestId: id})
+	out, err := h.svc.AI.AnalyzeBacktest(middleware.Outgoing(c), &aipb.AnalyzeBacktestRequest{BacktestId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -110,6 +129,9 @@ func (h *Handler) aiAnalyzeBacktest(c *gin.Context) {
 }
 
 func (h *Handler) aiChat(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	var req struct {
 		Message        string `json:"message" binding:"required"`
 		ConversationID int64  `json:"conversation_id"`
@@ -118,7 +140,7 @@ func (h *Handler) aiChat(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.AI.Chat(c.Request.Context(), &aipb.ChatRequest{
+	out, err := h.svc.AI.Chat(middleware.Outgoing(c), &aipb.ChatRequest{
 		Message: req.Message, ConversationId: req.ConversationID,
 	})
 	if err != nil {
@@ -129,11 +151,14 @@ func (h *Handler) aiChat(c *gin.Context) {
 }
 
 func (h *Handler) aiGetTask(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
 	id, ok := parseID(c, "id")
 	if !ok {
 		return
 	}
-	out, err := h.svc.AI.GetTask(c.Request.Context(), &aipb.GetTaskRequest{TaskId: id})
+	out, err := h.svc.AI.GetTask(middleware.Outgoing(c), &aipb.GetTaskRequest{TaskId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -142,7 +167,10 @@ func (h *Handler) aiGetTask(c *gin.Context) {
 }
 
 func (h *Handler) aiGetReport(c *gin.Context) {
-	out, err := h.svc.AI.GetReport(c.Request.Context(), &aipb.GetReportRequest{
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
+	out, err := h.svc.AI.GetReport(middleware.Outgoing(c), &aipb.GetReportRequest{
 		ObjectType: c.Query("object_type"), ObjectId: queryInt64(c, "object_id"),
 	})
 	if err != nil {

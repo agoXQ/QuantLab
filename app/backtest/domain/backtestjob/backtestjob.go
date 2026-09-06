@@ -17,29 +17,29 @@ import (
 
 // BacktestJob is the aggregate root for one configured backtest run.
 type BacktestJob struct {
-	ID             int64                  `json:"id"`
-	UserID         int64                  `json:"user_id,omitempty"`
-	StrategyID     int64                  `json:"strategy_id,omitempty"`
-	VersionID      int64                  `json:"version_id,omitempty"`
-	Name           string                 `json:"name,omitempty"`
-	Formula        string                 `json:"formula"`
-	Universe       []string               `json:"universe"`
-	Benchmark      string                 `json:"benchmark,omitempty"`
-	DataVersion    string                 `json:"data_version,omitempty"`
-	InitialCapital float64                `json:"initial_capital"`
-	Range          valueobject.DateRange  `json:"range"`
-	Config         Config                 `json:"config"`
-	Status         valueobject.JobStatus  `json:"status"`
-	ErrorMessage   string                 `json:"error_message,omitempty"`
+	ID             int64                 `json:"id"`
+	UserID         int64                 `json:"user_id,omitempty"`
+	StrategyID     int64                 `json:"strategy_id,omitempty"`
+	VersionID      int64                 `json:"version_id,omitempty"`
+	Name           string                `json:"name,omitempty"`
+	Formula        string                `json:"formula"`
+	Universe       []string              `json:"universe"`
+	Benchmark      string                `json:"benchmark,omitempty"`
+	DataVersion    string                `json:"data_version,omitempty"`
+	InitialCapital float64               `json:"initial_capital"`
+	Range          valueobject.DateRange `json:"range"`
+	Config         Config                `json:"config"`
+	Status         valueobject.JobStatus `json:"status"`
+	ErrorMessage   string                `json:"error_message,omitempty"`
 	// Progress is a coarse 0.0-1.0 indicator of replay completion. The
 	// engine writes it periodically while iterating the calendar so the
 	// HTTP /:id/status endpoint can show a progress bar without forcing
 	// the runner into a per-bar I/O loop. Values outside [0,1] are
 	// clamped on read so a stale row never breaks the projection.
-	Progress       float64                `json:"progress"`
-	CreatedAt      time.Time              `json:"created_at"`
-	StartedAt      *time.Time             `json:"started_at,omitempty"`
-	FinishedAt     *time.Time             `json:"finished_at,omitempty"`
+	Progress   float64    `json:"progress"`
+	CreatedAt  time.Time  `json:"created_at"`
+	StartedAt  *time.Time `json:"started_at,omitempty"`
+	FinishedAt *time.Time `json:"finished_at,omitempty"`
 }
 
 // Config bundles the parameters that determine the execution environment.
@@ -48,13 +48,20 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
-	CommissionRate     float64                       `json:"commission_rate"`
-	SlippageRate       float64                       `json:"slippage_rate"`
-	StampDutyRate      float64                       `json:"stamp_duty_rate"`
-	MinCommission      float64                       `json:"min_commission"`
-	MaxPositionCount   int                           `json:"max_position_count"`
+	CommissionRate     float64                        `json:"commission_rate"`
+	SlippageRate       float64                        `json:"slippage_rate"`
+	StampDutyRate      float64                        `json:"stamp_duty_rate"`
+	MinCommission      float64                        `json:"min_commission"`
+	MaxPositionCount   int                            `json:"max_position_count"`
 	RebalanceFrequency valueobject.RebalanceFrequency `json:"rebalance_frequency"`
 	LookbackBars       int                            `json:"lookback_bars"`
+	ExecutionMode      valueobject.ExecutionMode      `json:"execution_mode"`
+	BuyRule            string                         `json:"buy_rule,omitempty"`
+	SellRule           string                         `json:"sell_rule,omitempty"`
+	RiskRule           string                         `json:"risk_rule,omitempty"`
+	PositionRule       string                         `json:"position_rule,omitempty"`
+	RebalanceRule      string                         `json:"rebalance_rule,omitempty"`
+	RankingRule        string                         `json:"ranking_rule,omitempty"`
 }
 
 // DefaultConfig returns a sensible A-share defaults bundle. Callers may
@@ -66,8 +73,9 @@ func DefaultConfig() Config {
 		StampDutyRate:      0.001,  // 千一，仅卖出
 		MinCommission:      5.0,
 		MaxPositionCount:   20,
-		RebalanceFrequency: valueobject.RebalanceMonthly,
+		RebalanceFrequency: valueobject.RebalanceDaily,
 		LookbackBars:       60,
+		ExecutionMode:      valueobject.ExecutionModeTrading,
 	}
 }
 
@@ -92,6 +100,9 @@ func (c *Config) Normalize() {
 	}
 	if !c.RebalanceFrequency.IsValid() {
 		c.RebalanceFrequency = def.RebalanceFrequency
+	}
+	if !c.ExecutionMode.IsValid() {
+		c.ExecutionMode = def.ExecutionMode
 	}
 	if c.LookbackBars <= 0 {
 		c.LookbackBars = def.LookbackBars
@@ -118,16 +129,20 @@ func (j *BacktestJob) Validate() error {
 	if j.Config.RebalanceFrequency != "" && !j.Config.RebalanceFrequency.IsValid() {
 		return bterr.ErrInvalidRebalanceFreq
 	}
+	if j.Config.ExecutionMode != "" && !j.Config.ExecutionMode.IsValid() {
+		return bterr.ErrInvalidConfig
+	}
 	return nil
 }
 
-// MarkQueued transitions the job into QUEUED. The transition is only valid
-// from CREATED (a freshly persisted job) or QUEUED itself (idempotent
-// re-submit). Terminal jobs cannot be re-queued; the API layer must
-// surface a 409 in that case so callers know to clone the job instead.
+// MarkQueued transitions the job into QUEUED. The transition is valid from
+// CREATED (fresh job), QUEUED (idempotent submit), FAILED, or CANCELLED
+// (manual retry). COMPLETED jobs stay immutable; callers should create a
+// fresh backtest when comparing against a successful historical run.
 func (j *BacktestJob) MarkQueued(now time.Time) error {
 	switch j.Status {
-	case valueobject.JobStatusCreated, valueobject.JobStatusQueued:
+	case valueobject.JobStatusCreated, valueobject.JobStatusQueued,
+		valueobject.JobStatusFailed, valueobject.JobStatusCancelled:
 		j.Status = valueobject.JobStatusQueued
 		j.ErrorMessage = ""
 		// StartedAt / FinishedAt are reset so a re-queued job does not
@@ -208,6 +223,7 @@ type Repository interface {
 type ListQuery struct {
 	UserID     int64
 	StrategyID int64
+	VersionID  int64
 	Status     valueobject.JobStatus
 	Limit      int
 }

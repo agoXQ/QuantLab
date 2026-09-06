@@ -24,7 +24,9 @@ func NewGetFeedLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetFeedLo
 }
 
 func (l *GetFeedLogic) GetFeed(in *pb.GetFeedRequest) (*pb.GetFeedResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.GetFeedResponse{}, nil
+	result, err := l.svcCtx.CommunitySvc.GetFeed(l.ctx, pageRequest(in.Cursor, in.Limit))
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.GetFeedResponse{Items: feedItemsToProto(result.Items), Cursor: cursorToProto(result.Cursor)}, nil
 }

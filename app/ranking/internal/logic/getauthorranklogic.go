@@ -24,7 +24,13 @@ func NewGetAuthorRankLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Get
 }
 
 func (l *GetAuthorRankLogic) GetAuthorRank(in *pb.GetAuthorRankRequest) (*pb.GetAuthorRankResponse, error) {
-	// todo: add your logic here and delete this line
+	if l.svcCtx.Repository == nil {
+		return &pb.GetAuthorRankResponse{}, nil
+	}
+	rank, err := l.svcCtx.Repository.AuthorRank(l.ctx, in.GetAuthorId())
+	if err != nil {
+		return nil, err
+	}
 
-	return &pb.GetAuthorRankResponse{}, nil
+	return &pb.GetAuthorRankResponse{Rank: rank.Rank, AuthorScore: rank.Score}, nil
 }

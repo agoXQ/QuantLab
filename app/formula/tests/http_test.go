@@ -9,7 +9,6 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	httpHandler "github.com/agoXQ/QuantLab/app/formula/interfaces/http"
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
 	infraFunc "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
 	infraLexer "github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
@@ -18,6 +17,7 @@ import (
 	infraPlanner "github.com/agoXQ/QuantLab/app/formula/infrastructure/planner"
 	infraValidator "github.com/agoXQ/QuantLab/app/formula/infrastructure/validator"
 	infraVar "github.com/agoXQ/QuantLab/app/formula/infrastructure/variable"
+	httpHandler "github.com/agoXQ/QuantLab/app/formula/interfaces/http"
 )
 
 func newHTTPService() appFormula.Service {
@@ -177,6 +177,46 @@ func TestHTTP_GetAST(t *testing.T) {
 	}
 }
 
+func TestHTTP_ExplainFormula(t *testing.T) {
+	router := setupHTTPRouter()
+	w := executeRequest(router, "POST", "/api/v1/formula/explain", `{"formula":"ANY_TF(\"5m\", CLOSE > MA(CLOSE, 20))"}`)
+
+	if w.Code != http.StatusOK {
+		t.Errorf("expected 200, got %d", w.Code)
+	}
+
+	var resp struct {
+		Valid     bool     `json:"valid"`
+		PlanType  string   `json:"plan_type"`
+		Variables []string `json:"variables"`
+		Functions []struct {
+			Name string `json:"name"`
+		} `json:"functions"`
+		Timeframes []struct {
+			Function  string `json:"function"`
+			Timeframe string `json:"timeframe"`
+		} `json:"timeframes"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("unmarshal error: %v", err)
+	}
+	if !resp.Valid {
+		t.Fatal("expected valid explanation")
+	}
+	if resp.PlanType == "" {
+		t.Error("expected plan_type")
+	}
+	if len(resp.Variables) == 0 {
+		t.Error("expected variables")
+	}
+	if len(resp.Functions) == 0 {
+		t.Error("expected functions")
+	}
+	if len(resp.Timeframes) != 1 || resp.Timeframes[0].Function != "ANY_TF" || resp.Timeframes[0].Timeframe != "5m" {
+		t.Errorf("unexpected timeframes: %+v", resp.Timeframes)
+	}
+}
+
 func TestHTTP_ListFunctions(t *testing.T) {
 	router := setupHTTPRouter()
 	w := executeRequest(router, "GET", "/api/v1/formula/functions", "")
@@ -228,5 +268,37 @@ func TestHTTP_GetFunction_NotFound(t *testing.T) {
 
 	if w.Code != http.StatusNotFound {
 		t.Errorf("expected 404, got %d", w.Code)
+	}
+}
+
+func TestHTTP_ListExamples(t *testing.T) {
+	router := setupHTTPRouter()
+	w := executeRequest(router, "GET", "/api/v1/formula/examples", "")
+
+	if w.Code != http.StatusOK {
+		t.Errorf("expected 200, got %d", w.Code)
+	}
+
+	var resp struct {
+		Items []struct {
+			ID         string `json:"id"`
+			Expression string `json:"expression"`
+		} `json:"items"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("unmarshal error: %v", err)
+	}
+	if len(resp.Items) == 0 {
+		t.Fatal("expected non-empty examples list")
+	}
+	found := false
+	for _, item := range resp.Items {
+		if strings.Contains(item.Expression, "ANY_TF") {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Errorf("expected an ANY_TF example, got %+v", resp.Items)
 	}
 }

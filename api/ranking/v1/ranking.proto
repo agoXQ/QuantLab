@@ -8,10 +8,12 @@ import "api/common/v1/common.proto";
 
 service RankingService {
   rpc GetRanking(GetRankingRequest) returns (GetRankingResponse);
+  rpc GetTrainingRanking(GetTrainingRankingRequest) returns (GetTrainingRankingResponse);
   rpc GetStrategyRank(GetStrategyRankRequest) returns (GetStrategyRankResponse);
   rpc GetAuthorRank(GetAuthorRankRequest) returns (GetAuthorRankResponse);
   rpc GetHistoryRanking(GetHistoryRankingRequest) returns (GetHistoryRankingResponse);
   rpc ListSnapshots(ListSnapshotsRequest) returns (ListSnapshotsResponse);
+  rpc ListTrainingSnapshots(ListTrainingSnapshotsRequest) returns (ListSnapshotsResponse);
 }
 
 enum RankingType {
@@ -51,6 +53,33 @@ message RankingItem {
   int32 rank_change = 12;
 }
 
+enum TrainingRankingType {
+  TRAINING_RANKING_TYPE_UNSPECIFIED = 0;
+  TRAINING_TOTAL_PROFIT = 1;
+  TRAINING_RETURN_RATE = 2;
+  TRAINING_WIN_RATE = 3;
+  TRAINING_BEST_SINGLE = 4;
+  TRAINING_DRAWDOWN = 5;
+  TRAINING_ACTIVITY = 6;
+  TRAINING_OVERALL = 7;
+}
+
+message TrainingRankingItem {
+  int32 rank = 1;
+  int64 user_id = 2;
+  string username = 3;
+  double score = 4;
+  int64 training_count = 5;
+  int64 win_count = 6;
+  double win_rate = 7;
+  double total_profit = 8;
+  double avg_return_rate = 9;
+  double max_drawdown = 10;
+  double best_single_profit = 11;
+  int64 bankrupt_count = 12;
+  int64 rank_change = 13;
+}
+
 message AuthorRankingItem {
   int32 rank = 1;
   int64 author_id = 2;
@@ -77,6 +106,17 @@ message GetRankingRequest {
 }
 message GetRankingResponse {
   repeated RankingItem items = 1;
+  common.Cursor cursor = 2;
+}
+
+message GetTrainingRankingRequest {
+  TrainingRankingType type = 1;
+  RankingPeriod period = 2;
+  common.Cursor cursor = 3;
+  int32 limit = 4;
+}
+message GetTrainingRankingResponse {
+  repeated TrainingRankingItem items = 1;
   common.Cursor cursor = 2;
 }
 
@@ -113,6 +153,12 @@ message GetHistoryRankingResponse { repeated HistoryPoint history = 1; }
 
 message ListSnapshotsRequest {
   RankingType type = 1;
+  RankingPeriod period = 2;
+  common.Cursor cursor = 3;
+  int32 limit = 4;
+}
+message ListTrainingSnapshotsRequest {
+  TrainingRankingType type = 1;
   RankingPeriod period = 2;
   common.Cursor cursor = 3;
   int32 limit = 4;

@@ -50,6 +50,16 @@ type RangeQuery struct {
 	Limit       int
 }
 
+// BatchRangeQuery describes a batched K-line lookup across multiple stocks.
+// Limit applies per stock, not to the whole result set.
+type BatchRangeQuery struct {
+	StockCodes  []string
+	Period      valueobject.Period
+	Range       valueobject.DateRange
+	DataVersion string
+	Limit       int
+}
+
 // Validate ensures the query has the required fields populated.
 func (q RangeQuery) Validate() error {
 	if q.StockCode == "" {

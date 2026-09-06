@@ -51,7 +51,7 @@ import (
 // MARKET_TEST_DSN gates the run so CI machines without docker keep
 // skipping. Use the same DSN the Market Data service writes to:
 //
-//   MARKET_TEST_DSN=postgres://quantlab:quantlab_dev@localhost:5432/quantlab_market_data?sslmode=disable
+//	MARKET_TEST_DSN=postgres://quantlab:quantlab_dev@localhost:5432/quantlab_market_data?sslmode=disable
 func TestMarketData_EndToEndRun(t *testing.T) {
 	dsn := strings.TrimSpace(os.Getenv("MARKET_TEST_DSN"))
 	if dsn == "" {
@@ -172,6 +172,7 @@ func TestMarketData_EndToEndRun(t *testing.T) {
 	// CLOSE > 0 selects every bar; the engine should pick up 000001 and
 	// generate at least one trade against the seeded prices.
 	created, err := svc.Create(context.Background(), appBacktest.CreateBacktestRequest{
+		UserID:         1,
 		Formula:        "CLOSE > 0",
 		Universe:       []string{"000001"},
 		InitialCapital: 100_000,

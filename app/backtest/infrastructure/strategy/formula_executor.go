@@ -7,11 +7,17 @@ package strategy
 import (
 	"context"
 	"fmt"
+	"sort"
+	"strings"
+	"sync"
+	"time"
 
 	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
+	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
 
 // FormulaExecutor wraps formula.EvaluatorService and a DataPort. The
@@ -33,18 +39,247 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 	if f.svc == nil || f.dataPort == nil {
 		return nil, fmt.Errorf("strategy: formula executor not configured")
 	}
+	dataPort := f.dataPort
+	cache := formulaRuntimeCache(req.RuntimeCache)
+	if len(req.Bars) > 0 {
+		dataPort = replayDataPort{bars: req.Bars, fallback: f.dataPort, cache: cache}
+	} else if cache != nil {
+		dataPort = cachingDataPort{inner: f.dataPort, cache: cache}
+	}
 	res, err := f.svc.Evaluate(ctx, appFormula.EvaluateRequest{
 		Formula:      req.Formula,
 		Universe:     req.Universe,
 		AsOfDate:     req.AsOfDate,
 		LookbackBars: req.LookbackBars,
 		DataVersion:  req.DataVersion,
-		DataPort:     f.dataPort,
+		DataPort:     dataPort,
+		RuntimeCache: req.RuntimeCache,
 	})
 	if err != nil {
 		return nil, err
 	}
 	return mapResult(res.Result), nil
+}
+
+type replayDataPort struct {
+	bars     map[string][]dommarket.Bar
+	fallback domainEval.DataPort
+	cache    *executionCache
+}
+
+func (p replayDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	if req.Timeframe != "" && req.Timeframe != "day" {
+		if p.fallback != nil {
+			return p.cachedFallback().LoadBars(ctx, req)
+		}
+		return emptyFormulaBars(req.StockCodes), nil
+	}
+	if p.cache != nil {
+		key := barsCacheKey(req)
+		if cached, ok := p.cache.loadBars(key); ok {
+			return cached, nil
+		}
+		out := p.loadReplayBars(req)
+		p.cache.storeBars(key, out)
+		return out, nil
+	}
+	return p.loadReplayBars(req), nil
+}
+
+func (p replayDataPort) loadReplayBars(req domainEval.BarsRequest) map[string][]series.Bar {
+	out := make(map[string][]series.Bar, len(req.StockCodes))
+	for _, code := range req.StockCodes {
+		bars := p.bars[code]
+		if len(bars) == 0 {
+			out[code] = nil
+			continue
+		}
+		end := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.After(req.AsOfDate) })
+		if end <= 0 {
+			out[code] = nil
+			continue
+		}
+		start := 0
+		if req.LookbackBars > 0 && end > req.LookbackBars+1 {
+			start = end - (req.LookbackBars + 1)
+		}
+		out[code] = marketBarsToSeries(bars[start:end])
+	}
+	return out
+}
+
+func emptyFormulaBars(stockCodes []string) map[string][]series.Bar {
+	out := make(map[string][]series.Bar, len(stockCodes))
+	for _, code := range stockCodes {
+		out[code] = nil
+	}
+	return out
+}
+
+func (p replayDataPort) LoadFinancialsLatest(ctx context.Context, req domainEval.FinancialsRequest) (map[string]map[string]float64, error) {
+	if p.fallback == nil {
+		return map[string]map[string]float64{}, nil
+	}
+	return p.cachedFallback().LoadFinancialsLatest(ctx, req)
+}
+
+func (p replayDataPort) cachedFallback() domainEval.DataPort {
+	if p.cache == nil {
+		return p.fallback
+	}
+	return cachingDataPort{inner: p.fallback, cache: p.cache}
+}
+
+type cachingDataPort struct {
+	inner domainEval.DataPort
+	cache *executionCache
+}
+
+func (p cachingDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	if p.inner == nil {
+		return emptyFormulaBars(req.StockCodes), nil
+	}
+	key := barsCacheKey(req)
+	if cached, ok := p.cache.loadBars(key); ok {
+		return cached, nil
+	}
+	out, err := p.inner.LoadBars(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	p.cache.storeBars(key, out)
+	return out, nil
+}
+
+func (p cachingDataPort) LoadFinancialsLatest(ctx context.Context, req domainEval.FinancialsRequest) (map[string]map[string]float64, error) {
+	if p.inner == nil {
+		return map[string]map[string]float64{}, nil
+	}
+	key := financialsCacheKey(req)
+	if cached, ok := p.cache.loadFinancials(key); ok {
+		return cached, nil
+	}
+	out, err := p.inner.LoadFinancialsLatest(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	p.cache.storeFinancials(key, out)
+	return out, nil
+}
+
+func marketBarsToSeries(bars []dommarket.Bar) []series.Bar {
+	out := make([]series.Bar, len(bars))
+	for i, bar := range bars {
+		out[i] = series.Bar{
+			Timestamp: bar.TradeDate,
+			Open:      bar.Open,
+			High:      bar.High,
+			Low:       bar.Low,
+			Close:     bar.Close,
+			Volume:    float64(bar.Volume),
+			Amount:    bar.Amount,
+		}
+	}
+	return out
+}
+
+const runtimeCacheKey = "quantlab.formula_executor.execution_cache"
+
+type executionCache struct {
+	mu         sync.RWMutex
+	bars       map[string]map[string][]series.Bar
+	financials map[string]map[string]map[string]float64
+}
+
+func newExecutionCache() *executionCache {
+	return &executionCache{
+		bars:       make(map[string]map[string][]series.Bar),
+		financials: make(map[string]map[string]map[string]float64),
+	}
+}
+
+func formulaRuntimeCache(runtime map[string]any) *executionCache {
+	if runtime == nil {
+		return nil
+	}
+	if cached, ok := runtime[runtimeCacheKey].(*executionCache); ok {
+		return cached
+	}
+	cache := newExecutionCache()
+	runtime[runtimeCacheKey] = cache
+	return cache
+}
+
+func (c *executionCache) loadBars(key string) (map[string][]series.Bar, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	out, ok := c.bars[key]
+	return out, ok
+}
+
+func (c *executionCache) storeBars(key string, value map[string][]series.Bar) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.bars[key] = value
+}
+
+func (c *executionCache) loadFinancials(key string) (map[string]map[string]float64, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+	out, ok := c.financials[key]
+	return out, ok
+}
+
+func (c *executionCache) storeFinancials(key string, value map[string]map[string]float64) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.financials[key] = value
+}
+
+func barsCacheKey(req domainEval.BarsRequest) string {
+	parts := []string{
+		"bars",
+		normalizeCacheTimeframe(req.Timeframe),
+		cacheTime(req.AsOfDate),
+		fmt.Sprintf("lookback=%d", req.LookbackBars),
+		"version=" + req.DataVersion,
+		"stocks=" + sortedJoin(req.StockCodes),
+	}
+	return strings.Join(parts, "|")
+}
+
+func financialsCacheKey(req domainEval.FinancialsRequest) string {
+	parts := []string{
+		"financials",
+		cacheTime(req.AsOfDate),
+		"version=" + req.DataVersion,
+		"stocks=" + sortedJoin(req.StockCodes),
+		"metrics=" + sortedJoin(req.Metrics),
+	}
+	return strings.Join(parts, "|")
+}
+
+func normalizeCacheTimeframe(raw string) string {
+	if strings.TrimSpace(raw) == "" {
+		return "day"
+	}
+	return strings.ToLower(strings.TrimSpace(raw))
+}
+
+func cacheTime(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.UTC().Format(time.RFC3339Nano)
+}
+
+func sortedJoin(values []string) string {
+	if len(values) == 0 {
+		return ""
+	}
+	cp := append([]string(nil), values...)
+	sort.Strings(cp)
+	return strings.Join(cp, ",")
 }
 
 // mapResult flattens a formula.Result into a stream of executor.Signals.

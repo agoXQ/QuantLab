@@ -21,7 +21,8 @@ type RedisCacheConfig struct {
 }
 
 type PostgresConfig struct {
-	DSN string `json:",optional"`
+	DSN         string `json:",optional"`
+	AutoMigrate bool   `json:",default=true"`
 }
 
 // MarketDataConfig configures the in-process Market Data adapter consumed by

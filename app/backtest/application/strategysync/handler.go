@@ -161,6 +161,13 @@ func (h *BaselineHandler) runBaseline(ctx context.Context, strategyID, versionID
 	}
 
 	name := fmt.Sprintf("%s/%s/v%d", h.cfg.Tag, snapshotTitle(snap), versionID)
+	cfg := backtestjob.DefaultConfig()
+	cfg.BuyRule = snap.BuyRule
+	cfg.SellRule = snap.SellRule
+	cfg.RiskRule = snap.RiskRule
+	cfg.PositionRule = snap.PositionRule
+	cfg.RebalanceRule = snap.RebalanceRule
+	cfg.RankingRule = snap.RankingRule
 
 	created, err := h.backtests.Create(ctx, appBacktest.CreateBacktestRequest{
 		UserID:         authorID,
@@ -172,7 +179,7 @@ func (h *BaselineHandler) runBaseline(ctx context.Context, strategyID, versionID
 		Benchmark:      h.cfg.Benchmark,
 		InitialCapital: h.cfg.InitialCapital,
 		Range:          rng,
-		Config:         backtestjob.DefaultConfig(),
+		Config:         cfg,
 	})
 	if err != nil {
 		return fmt.Errorf("strategysync: create backtest: %w", err)

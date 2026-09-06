@@ -107,6 +107,29 @@ CREATE TABLE IF NOT EXISTS backtest_report (
     equity_curve    JSONB NOT NULL DEFAULT '[]'::jsonb,
     generated_at    TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS backtest_explain_log (
+    job_id            BIGINT NOT NULL REFERENCES backtest_job(id) ON DELETE CASCADE,
+    trade_date        DATE NOT NULL,
+    universe_size     INT NOT NULL DEFAULT 0,
+    evaluated         BOOLEAN NOT NULL DEFAULT FALSE,
+    execution_mode    VARCHAR(32) NOT NULL,
+    rebalance_reason  VARCHAR(64),
+    buy_signals       JSONB NOT NULL DEFAULT '[]'::jsonb,
+    sell_signals      JSONB NOT NULL DEFAULT '[]'::jsonb,
+    ranking_signals   JSONB NOT NULL DEFAULT '[]'::jsonb,
+    submitted_orders  JSONB NOT NULL DEFAULT '[]'::jsonb,
+    matched_orders    JSONB NOT NULL DEFAULT '[]'::jsonb,
+    trades            JSONB NOT NULL DEFAULT '[]'::jsonb,
+    cash              NUMERIC(20,2) NOT NULL DEFAULT 0,
+    market_value      NUMERIC(20,2) NOT NULL DEFAULT 0,
+    total_asset       NUMERIC(20,2) NOT NULL DEFAULT 0,
+    position_count    INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (job_id, trade_date)
+);
+
+CREATE INDEX IF NOT EXISTS idx_backtest_explain_log_job_date
+    ON backtest_explain_log (job_id, trade_date);
 `
 
 // EnsureSchema creates the backtest schema if missing. It is safe to call
