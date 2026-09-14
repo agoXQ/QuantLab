@@ -1,6 +1,7 @@
 package backtest
 
 import (
+	"container/heap"
 	"context"
 	"errors"
 	"fmt"
@@ -252,10 +253,27 @@ func (s *service) collectRunResult(ctx context.Context, job *backtestjob.Backtes
 // executeJob and never surfaces to API callers verbatim.
 var errJobCancelled = errors.New("backtest job cancelled")
 
+const replayWindowDays = 60
+
+func countBars(bars map[string][]dommarket.Bar) int {
+	total := 0
+	for _, stockBars := range bars {
+		total += len(stockBars)
+	}
+	return total
+}
+
+func minInt(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
+
 // runJob is the actual day-by-day replay loop.
 //
 // The structure mirrors the TD's "Market Replay Engine" section: load
-// market data once, iterate the trading calendar, evaluate the formula at
+// market data in windows, iterate the trading calendar, evaluate the formula at
 // the close of every rebalance day, queue orders, fill them at the next
 // open, and snapshot the portfolio at every close. The work is split into
 // small helper methods so each step is independently testable and easy to
@@ -268,124 +286,196 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	if err != nil {
 		return nil, err
 	}
-	bars, err := s.deps.MarketData.LoadBars(ctx, dommarket.BarsRequest{
-		StockCodes:  job.Universe,
-		Range:       job.Range,
-		DataVersion: job.DataVersion,
-	})
-	if err != nil {
-		return nil, err
+	calendar = completeCalendarFromBars(calendar, nil, job.Range)
+	// A provider normally has an authoritative trading calendar, allowing the
+	// replay to load only a small rolling market-data window. Keep the legacy
+	// full-range fallback when no calendar is available: it is needed by
+	// lightweight providers that derive their calendar from the bars.
+	var preloadedBars map[string][]dommarket.Bar
+	if len(calendar) == 0 {
+		preloadedBars, err = s.deps.MarketData.LoadBars(ctx, dommarket.BarsRequest{
+			StockCodes:  job.Universe,
+			Range:       job.Range,
+			DataVersion: job.DataVersion,
+		})
+		if err != nil {
+			return nil, err
+		}
+		if countBars(preloadedBars) == 0 {
+			return nil, bterr.ErrMarketDataMissing
+		}
+		calendar = completeCalendarFromBars(nil, preloadedBars, job.Range)
 	}
-	// LoadBars always returns a map entry per requested stock code (even
-	// when the underlying query found no rows), so checking the map size
-	// is not enough — we need to count actual bars across all stocks.
-	totalBars := 0
-	for _, bs := range bars {
-		totalBars += len(bs)
-	}
-	if totalBars == 0 {
-		return nil, bterr.ErrMarketDataMissing
-	}
-	calendar = completeCalendarFromBars(calendar, bars, job.Range)
 	if len(calendar) == 0 {
 		return nil, bterr.ErrMarketDataMissing
 	}
-	barIndex := indexBars(bars)
 
 	port := domportfolio.New(job.ID, job.InitialCapital)
 	pendingOrders := make([]*domorder.Order, 0)
 	allOrders := make([]*domorder.Order, 0)
 	allTrades := make([]*domtrade.Trade, 0)
 	snapshots := make([]domportfolio.Snapshot, 0, len(calendar))
-	explainLogs := make([]domexplain.DailyLog, 0, len(calendar))
+	// Explanation payloads can be orders of magnitude larger than the rest of
+	// a run: a full-market formula may produce thousands of signals per day.
+	// Keep the buffer bounded and flush it during the replay instead of making
+	// it live for the whole job.
+	explainLogs := make([]domexplain.DailyLog, 0, explainLogBatchSize)
+	explainLimit := explainSignalLimit(job)
+	closePrices := make(map[string]float64, len(job.Universe))
 
 	rebalanceTriggered := newRebalanceTrigger(job.Config.RebalanceFrequency)
 	lastProgressWrite := time.Time{}
 
-	for i, day := range calendar {
-		if err := ctx.Err(); err != nil {
-			return nil, err
-		}
-		if i > 0 && s.shouldPollJob(i, lastProgressWrite) {
-			if err := s.pollJobState(ctx, job, float64(i)/float64(len(calendar))); err != nil {
-				return nil, err
+	hasBars := false
+	var history map[string][]dommarket.Bar
+	for windowStart := 0; windowStart < len(calendar); {
+		windowEnd := minInt(windowStart+replayWindowDays, len(calendar))
+		bars := preloadedBars
+		if bars == nil {
+			loadStart, loadEnd := calendar[windowStart], calendar[windowEnd-1]
+			if windowStart == 0 && !job.Range.Start.IsZero() {
+				loadStart = job.Range.Start
+			} else if windowStart > 0 {
+				loadStart = calendar[windowStart-1].AddDate(0, 0, 1)
 			}
-			lastProgressWrite = s.deps.Clock()
-		}
-		matchedOrders := []domexplain.OrderEvent{}
-		tradeEvents := []domexplain.TradeEvent{}
-
-		// Step 1: match orders queued the previous day at this day's open.
-		if len(pendingOrders) > 0 {
-			barSnapshot := buildBarSnapshot(barIndex, day)
-			fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, matchingCosts(job.Config))
-			for _, t := range fills {
-				port.ApplyTrade(t)
+			if windowEnd == len(calendar) && !job.Range.End.IsZero() {
+				loadEnd = job.Range.End
 			}
-			if err := s.deps.Orders.BulkUpdateStatus(ctx, pendingOrders); err != nil {
-				return nil, err
-			}
-			allTrades = append(allTrades, fills...)
-			allOrders = append(allOrders, rejects...)
-			matchedOrders = ordersToExplain(pendingOrders)
-			tradeEvents = tradesToExplain(fills)
-			pendingOrders = pendingOrders[:0]
-		}
-		// Step 2: mark to market using close prices.
-		closePrices := closesAt(barIndex, day)
-		port.MarkToMarket(closePrices)
-		snapshot := port.Snapshot(day)
-		snapshots = append(snapshots, snapshot)
-
-		// Step 3: evaluate strategy. Trading mode is signal-driven and runs
-		// every day so sell rules / risk exits can fire promptly. Rebalance
-		// mode keeps the original scheduled target-portfolio behaviour.
-		evaluated := shouldEvaluateStrategy(job, i, day, rebalanceTriggered)
-		rebalanceReason := explainRebalanceReason(job, i, evaluated)
-		var buySignals, sellSignals, rankingSignals []domexec.Signal
-		submittedOrders := []domexplain.OrderEvent{}
-		if evaluated {
-			runtimeCache := make(map[string]any)
-			buySignals, err = s.executeStrategy(ctx, job, job.Formula, day, bars, runtimeCache)
+			bars, err = s.deps.MarketData.LoadBars(ctx, dommarket.BarsRequest{
+				StockCodes: job.Universe,
+				Range: valueobject.DateRange{
+					Start: loadStart,
+					End:   loadEnd,
+				},
+				DataVersion: job.DataVersion,
+			})
 			if err != nil {
 				return nil, err
 			}
-			if job.Config.RankingRule != "" && len(buySignals) > 0 {
-				rankingSignals, err = s.executeStrategy(ctx, job, job.Config.RankingRule, day, bars, runtimeCache)
+			// Preserve bar-derived dates when a provider's calendar is partial,
+			// including the leading/trailing edges of the requested range.
+			calendar = completeCalendarFromBars(calendar, bars, job.Range)
+			lastDay := normalizeDate(loadEnd)
+			windowEnd = sort.Search(len(calendar), func(i int) bool { return calendar[i].After(lastDay) })
+			if bars == nil {
+				bars = make(map[string][]dommarket.Bar, len(history))
+			}
+			for code, previous := range history {
+				bars[code] = append(previous, bars[code]...)
+				delete(history, code)
+			}
+		}
+		if countBars(bars) > 0 {
+			hasBars = true
+		}
+		barIndex := indexBars(bars)
+
+		for i := windowStart; i < windowEnd; i++ {
+			day := calendar[i]
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+			if i > 0 && s.shouldPollJob(i, lastProgressWrite) {
+				if err := s.pollJobState(ctx, job, float64(i)/float64(len(calendar))); err != nil {
+					return nil, err
+				}
+				lastProgressWrite = s.deps.Clock()
+			}
+			matchedOrders := []domexplain.OrderEvent{}
+			tradeEvents := []domexplain.TradeEvent{}
+
+			// Step 1: match orders queued the previous day at this day's open.
+			if len(pendingOrders) > 0 {
+				barSnapshot := buildBarSnapshot(barIndex, bars, day, pendingOrders)
+				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, matchingCosts(job.Config))
+				for _, t := range fills {
+					port.ApplyTrade(t)
+				}
+				if err := s.deps.Orders.BulkUpdateStatus(ctx, pendingOrders); err != nil {
+					return nil, err
+				}
+				allTrades = append(allTrades, fills...)
+				allOrders = append(allOrders, rejects...)
+				if s.deps.Explains != nil {
+					matchedOrders = ordersToExplain(pendingOrders)
+					tradeEvents = tradesToExplain(fills)
+				}
+				clear(pendingOrders)
+				pendingOrders = pendingOrders[:0]
+			}
+			// Step 2: mark to market using close prices.
+			closesAt(barIndex, bars, day, closePrices)
+			port.MarkToMarket(closePrices)
+			snapshot := port.Snapshot(day)
+			snapshots = append(snapshots, snapshot)
+
+			// Step 3: evaluate strategy. Trading mode is signal-driven and runs
+			// every day so sell rules / risk exits can fire promptly. Rebalance
+			// mode keeps the original scheduled target-portfolio behaviour.
+			evaluated := shouldEvaluateStrategy(job, i, day, rebalanceTriggered)
+			rebalanceReason := explainRebalanceReason(job, i, evaluated)
+			var buySignals, sellSignals, rankingSignals []domexec.Signal
+			submittedOrders := []domexplain.OrderEvent{}
+			if evaluated {
+				runtimeCache := make(map[string]any)
+				buySignals, err = s.executeStrategy(ctx, job, job.Formula, day, bars, runtimeCache)
 				if err != nil {
 					return nil, err
 				}
-				buySignals = applyRankingScores(buySignals, rankingSignals)
-			}
-			sellSignals, err = s.executeSellStrategy(ctx, job, day, bars, runtimeCache)
-			if err != nil {
-				return nil, err
-			}
-			orders := s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
-			if len(orders) > 0 {
-				if err := s.deps.Orders.BulkInsert(ctx, orders); err != nil {
+				if job.Config.RankingRule != "" && len(buySignals) > 0 {
+					rankingSignals, err = s.executeStrategy(ctx, job, job.Config.RankingRule, day, bars, runtimeCache)
+					if err != nil {
+						return nil, err
+					}
+					buySignals = applyRankingScores(buySignals, rankingSignals)
+				}
+				sellSignals, err = s.executeSellStrategy(ctx, job, day, bars, runtimeCache)
+				if err != nil {
 					return nil, err
 				}
-				pendingOrders = append(pendingOrders, orders...)
-				allOrders = append(allOrders, orders...)
-				submittedOrders = ordersToExplain(orders)
+				orders := s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
+				if len(orders) > 0 {
+					if err := s.deps.Orders.BulkInsert(ctx, orders); err != nil {
+						return nil, err
+					}
+					pendingOrders = append(pendingOrders, orders...)
+					allOrders = append(allOrders, orders...)
+					if s.deps.Explains != nil {
+						submittedOrders = ordersToExplain(orders)
+					}
+				}
+			}
+			if s.deps.Explains != nil {
+				explainLogs = append(explainLogs, domexplain.DailyLog{
+					JobID:             job.ID,
+					TradeDate:         normalizeDate(day),
+					UniverseSize:      len(job.Universe),
+					Evaluated:         evaluated,
+					ExecutionMode:     string(job.Config.ExecutionMode),
+					RebalanceReason:   rebalanceReason,
+					BuySignals:        signalsToExplain(buySignals, "buy_rule", explainLimit),
+					SellSignals:       signalsToExplain(sellSignals, "sell_rule", explainLimit),
+					RankingSignals:    signalsToExplain(rankingSignals, "ranking_rule", explainLimit),
+					SubmittedOrders:   submittedOrders,
+					MatchedOrders:     matchedOrders,
+					Trades:            tradeEvents,
+					PortfolioSnapshot: portfolioToExplain(snapshot),
+				})
+				if len(explainLogs) == cap(explainLogs) {
+					if err := s.flushExplainLogs(ctx, explainLogs); err != nil {
+						return nil, err
+					}
+					explainLogs = explainLogs[:0]
+				}
 			}
 		}
-		explainLogs = append(explainLogs, domexplain.DailyLog{
-			JobID:             job.ID,
-			TradeDate:         normalizeDate(day),
-			UniverseSize:      len(job.Universe),
-			Evaluated:         evaluated,
-			ExecutionMode:     string(job.Config.ExecutionMode),
-			RebalanceReason:   rebalanceReason,
-			BuySignals:        signalsToExplain(buySignals, "buy_rule"),
-			SellSignals:       signalsToExplain(sellSignals, "sell_rule"),
-			RankingSignals:    signalsToExplain(rankingSignals, "ranking_rule"),
-			SubmittedOrders:   submittedOrders,
-			MatchedOrders:     matchedOrders,
-			Trades:            tradeEvents,
-			PortfolioSnapshot: portfolioToExplain(snapshot),
-		})
+		if preloadedBars == nil && windowEnd < len(calendar) {
+			history = retainReplayHistory(bars, job.Config.LookbackBars)
+		}
+		windowStart = windowEnd
+	}
+	if !hasBars {
+		return nil, bterr.ErrMarketDataMissing
 	}
 
 	// All bars processed; pin progress to 1.0 so the status endpoint
@@ -399,10 +489,8 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	if err := s.deps.Portfolios.BulkInsertSnapshots(ctx, snapshots); err != nil {
 		return nil, err
 	}
-	if s.deps.Explains != nil {
-		if err := s.deps.Explains.BulkInsert(ctx, explainLogs); err != nil {
-			return nil, err
-		}
+	if err := s.flushExplainLogs(ctx, explainLogs); err != nil {
+		return nil, err
 	}
 
 	rep := buildReport(metricsConfig{
@@ -423,6 +511,23 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		Orders:    allOrders,
 		Snapshots: snapshots,
 	}, nil
+}
+
+// Keep actual per-stock bars across windows: calendar-day lookbacks lose
+// indicator history when a stock is suspended. Copy the suffix so retaining
+// a small history does not keep the entire prior window's backing array alive.
+func retainReplayHistory(bars map[string][]dommarket.Bar, lookback int) map[string][]dommarket.Bar {
+	out := make(map[string][]dommarket.Bar, len(bars))
+	for code, stockBars := range bars {
+		start := 0
+		if lookback > 0 && len(stockBars) > lookback+1 {
+			start = len(stockBars) - lookback - 1
+		}
+		if start < len(stockBars) {
+			out[code] = append([]dommarket.Bar(nil), stockBars[start:]...)
+		}
+	}
+	return out
 }
 
 // executeStrategy delegates to the configured StrategyExecutor. The
@@ -692,6 +797,19 @@ func (s *service) generateTradingOrders(
 }
 
 func rankedBuySignals(signals []domexec.Signal, limit int) []domexec.Signal {
+	if limit > 0 && limit < len(signals) {
+		// Preserve the legacy stable-sort behavior for unordered NaN scores.
+		orderedScores := true
+		for _, sig := range signals {
+			if sig.Action == domexec.SignalBuy && math.IsNaN(sig.Score) {
+				orderedScores = false
+				break
+			}
+		}
+		if orderedScores {
+			return topBuySignals(signals, limit)
+		}
+	}
 	buys := make([]domexec.Signal, 0, len(signals))
 	for _, sig := range signals {
 		if sig.Action != domexec.SignalBuy {
@@ -709,6 +827,61 @@ func rankedBuySignals(signals []domexec.Signal, limit int) []domexec.Signal {
 		return buys[:limit]
 	}
 	return buys
+}
+
+// Keep only the best K indices, with the weakest candidate at the heap root.
+// Original indices break exact ties to match the stable full-sort behavior.
+type buySignalHeap struct {
+	signals []domexec.Signal
+	indices []int
+}
+
+func (h buySignalHeap) Len() int { return len(h.indices) }
+func (h buySignalHeap) Less(i, j int) bool {
+	a, b := h.indices[i], h.indices[j]
+	left, right := h.signals[a], h.signals[b]
+	if left.Score != right.Score {
+		return left.Score < right.Score
+	}
+	if left.StockCode != right.StockCode {
+		return left.StockCode > right.StockCode
+	}
+	return a > b
+}
+func (h buySignalHeap) Swap(i, j int) { h.indices[i], h.indices[j] = h.indices[j], h.indices[i] }
+func (h *buySignalHeap) Push(x any)   { h.indices = append(h.indices, x.(int)) }
+func (h *buySignalHeap) Pop() any {
+	n := len(h.indices) - 1
+	x := h.indices[n]
+	h.indices = h.indices[:n]
+	return x
+}
+
+func topBuySignals(signals []domexec.Signal, limit int) []domexec.Signal {
+	h := buySignalHeap{signals: signals, indices: make([]int, 0, limit)}
+	for i, sig := range signals {
+		if sig.Action != domexec.SignalBuy {
+			continue
+		}
+		if len(h.indices) < limit {
+			h.indices = append(h.indices, i)
+			if len(h.indices) == limit {
+				heap.Init(&h)
+			}
+			continue
+		}
+		worst := signals[h.indices[0]]
+		if sig.Score > worst.Score || (sig.Score == worst.Score && sig.StockCode < worst.StockCode) {
+			h.indices[0] = i
+			heap.Fix(&h, 0)
+		}
+	}
+	sort.Slice(h.indices, func(i, j int) bool { return h.Less(j, i) })
+	out := make([]domexec.Signal, len(h.indices))
+	for i, index := range h.indices {
+		out[i] = signals[index]
+	}
+	return out
 }
 
 func signalSet(signals []domexec.Signal) map[string]struct{} {
@@ -765,9 +938,46 @@ func matchingCosts(cfg backtestjob.Config) dommatch.CostConfig {
 	}
 }
 
-func signalsToExplain(signals []domexec.Signal, reason string) []domexplain.Signal {
-	out := make([]domexplain.Signal, 0, len(signals))
-	for _, sig := range signals {
+const (
+	explainLogBatchSize = 20
+	maxExplainSignals   = 100
+)
+
+// explainSignalLimit bounds diagnostic payload size. The execution path
+// still receives every signal; this applies only to data displayed to users.
+func explainSignalLimit(job *backtestjob.BacktestJob) int {
+	limit := job.Config.MaxPositionCount * 5
+	if limit < 20 {
+		limit = 20
+	}
+	if limit > maxExplainSignals {
+		return maxExplainSignals
+	}
+	return limit
+}
+
+func (s *service) flushExplainLogs(ctx context.Context, logs []domexplain.DailyLog) error {
+	if s.deps.Explains == nil || len(logs) == 0 {
+		return nil
+	}
+	if err := s.deps.Explains.BulkInsert(ctx, logs); err != nil {
+		return err
+	}
+	// Reslicing alone keeps nested signal/order payloads reachable until
+	// every slot is overwritten by the next batch.
+	clear(logs)
+	return nil
+}
+
+func signalsToExplain(signals []domexec.Signal, reason string, limit int) []domexplain.Signal {
+	if limit <= 0 || len(signals) == 0 {
+		return nil
+	}
+	if limit > len(signals) {
+		limit = len(signals)
+	}
+	out := make([]domexplain.Signal, 0, limit)
+	for _, sig := range signals[:limit] {
 		out = append(out, domexplain.Signal{
 			StockCode: sig.StockCode,
 			Action:    string(sig.Action),
@@ -854,15 +1064,15 @@ func (s *service) loadCalendar(ctx context.Context, job *backtestjob.BacktestJob
 	return days, nil
 }
 
-// indexBars produces a per-day, per-stock lookup keyed by the trade-date
-// midnight (UTC) so day equality checks line up regardless of the source
-// timezone.
-func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]dommarket.Bar {
-	out := make(map[string]map[time.Time]dommarket.Bar, len(in))
+// indexBars produces a per-day offset lookup keyed by the trade-date midnight
+// (UTC). Offsets refer back to the original bars slice, avoiding a second copy
+// of every OHLCV record for the lifetime of a run.
+func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]int {
+	out := make(map[string]map[time.Time]int, len(in))
 	for code, bars := range in {
-		m := make(map[time.Time]dommarket.Bar, len(bars))
-		for _, b := range bars {
-			m[normalizeDate(b.TradeDate)] = b
+		m := make(map[time.Time]int, len(bars))
+		for i, b := range bars {
+			m[normalizeDate(b.TradeDate)] = i
 		}
 		out[code] = m
 	}
@@ -899,9 +1109,6 @@ func completeCalendarFromBars(calendar []time.Time, bars map[string][]dommarket.
 	if len(calendar) == 0 {
 		return fromBars
 	}
-	if len(fromBars) == 0 {
-		return calendar
-	}
 	seen := make(map[time.Time]struct{}, len(calendar)+len(fromBars))
 	out := make([]time.Time, 0, len(calendar)+len(fromBars))
 	for _, day := range calendar {
@@ -937,17 +1144,21 @@ func inRange(day time.Time, rng valueobject.DateRange) bool {
 	return true
 }
 
-// buildBarSnapshot returns a per-stock snapshot map keyed by stock code at
-// the given trade date. The returned map is the input the matching engine
-// expects.
-func buildBarSnapshot(idx map[string]map[time.Time]dommarket.Bar, day time.Time) map[string]dommatch.BarSnapshot {
-	out := make(map[string]dommatch.BarSnapshot, len(idx))
+// buildBarSnapshot loads only the stocks referenced by pending orders at the
+// given trade date. Missing bars remain absent for matching to reject them.
+func buildBarSnapshot(idx map[string]map[time.Time]int, bars map[string][]dommarket.Bar, day time.Time, orders []*domorder.Order) map[string]dommatch.BarSnapshot {
+	out := make(map[string]dommatch.BarSnapshot, len(orders))
 	d := normalizeDate(day)
-	for code, days := range idx {
-		bar, ok := days[d]
+	for _, order := range orders {
+		if order == nil {
+			continue
+		}
+		code := order.StockCode
+		barOffset, ok := idx[code][d]
 		if !ok {
 			continue
 		}
+		bar := bars[code][barOffset]
 		out[code] = dommatch.BarSnapshot{
 			Open:   bar.Open,
 			High:   bar.High,
@@ -959,21 +1170,20 @@ func buildBarSnapshot(idx map[string]map[time.Time]dommarket.Bar, day time.Time)
 	return out
 }
 
-// closesAt returns a stock-code -> close-price map for the given day.
+// closesAt refreshes a reusable stock-code -> close-price map for the given day.
 // Missing bars surface as NaN, which Portfolio.MarkToMarket interprets as
 // "no update".
-func closesAt(idx map[string]map[time.Time]dommarket.Bar, day time.Time) map[string]float64 {
-	out := make(map[string]float64, len(idx))
+func closesAt(idx map[string]map[time.Time]int, bars map[string][]dommarket.Bar, day time.Time, out map[string]float64) {
+	clear(out)
 	d := normalizeDate(day)
 	for code, days := range idx {
-		bar, ok := days[d]
+		barOffset, ok := days[d]
 		if !ok {
 			out[code] = math.NaN()
 			continue
 		}
-		out[code] = bar.Close
+		out[code] = bars[code][barOffset].Close
 	}
-	return out
 }
 
 // normalizeDate truncates t to UTC midnight so map lookups are stable.

@@ -23,7 +23,7 @@ type stockContext struct {
 	stockCode string
 	bars      []series.Bar
 	// Cached series lazily derived from bars.
-	open, high, low, close, vol, amount series.Series
+	open, high, low, close, vol, amount barProjection
 	// Latest financial scalars (PE, PB, ROE, ...). Missing keys fall back to
 	// NaN at lookup time.
 	financials map[string]float64
@@ -52,13 +52,21 @@ func newStockContext(code string, bars []series.Bar, fins map[string]float64, ru
 	if fins == nil {
 		c.financials = map[string]float64{}
 	}
-	c.open = series.FromBars(bars, func(b series.Bar) float64 { return b.Open })
-	c.high = series.FromBars(bars, func(b series.Bar) float64 { return b.High })
-	c.low = series.FromBars(bars, func(b series.Bar) float64 { return b.Low })
-	c.close = series.FromBars(bars, func(b series.Bar) float64 { return b.Close })
-	c.vol = series.FromBars(bars, func(b series.Bar) float64 { return b.Volume })
-	c.amount = series.FromBars(bars, func(b series.Bar) float64 { return b.Amount })
 	return c
+}
+
+type barProjection struct {
+	value series.Series
+	// Empty histories are valid cached projections too.
+	initialized bool
+}
+
+func (p *barProjection) resolve(bars []series.Bar, field func(series.Bar) float64) series.Series {
+	if !p.initialized {
+		p.value = series.FromBars(bars, field)
+		p.initialized = true
+	}
+	return p.value
 }
 
 const evaluatorRuntimeFunctionCacheKey = "quantlab.formula_evaluator.function_cache"
@@ -118,17 +126,17 @@ func (c *stockContext) timestamps() []time.Time {
 func (c *stockContext) resolveBuiltinSeries(name string) (series.Series, bool) {
 	switch strings.ToUpper(name) {
 	case "OPEN", "O":
-		return c.open, true
+		return c.open.resolve(c.bars, func(b series.Bar) float64 { return b.Open }), true
 	case "HIGH", "H":
-		return c.high, true
+		return c.high.resolve(c.bars, func(b series.Bar) float64 { return b.High }), true
 	case "LOW", "L":
-		return c.low, true
+		return c.low.resolve(c.bars, func(b series.Bar) float64 { return b.Low }), true
 	case "CLOSE", "C":
-		return c.close, true
+		return c.close.resolve(c.bars, func(b series.Bar) float64 { return b.Close }), true
 	case "VOL", "VOLUME", "V":
-		return c.vol, true
+		return c.vol.resolve(c.bars, func(b series.Bar) float64 { return b.Volume }), true
 	case "AMOUNT":
-		return c.amount, true
+		return c.amount.resolve(c.bars, func(b series.Bar) float64 { return b.Amount }), true
 	default:
 		return series.Series{}, false
 	}

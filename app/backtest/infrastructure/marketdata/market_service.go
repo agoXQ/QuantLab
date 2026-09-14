@@ -15,6 +15,8 @@ type batchBarRepository interface {
 	RangeBatch(ctx context.Context, query marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error)
 }
 
+const stockCodeBatchSize = 128
+
 // FromMarketService is a marketdata.Provider backed by the in-process
 // Market Data application service. It is the default wiring when the
 // monolith deploys Backtest and Market in the same binary; a gRPC adapter
@@ -88,21 +90,29 @@ func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequ
 }
 
 func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
-	raw, err := a.bars.RangeBatch(ctx, marketbar.BatchRangeQuery{
-		StockCodes:  req.StockCodes,
-		Period:      a.period,
-		Range:       toMarketRange(req.Range),
-		DataVersion: req.DataVersion,
-		Limit:       10000,
-	})
-	if err != nil {
-		return nil, err
-	}
 	out := make(map[string][]dommarket.Bar, len(req.StockCodes))
-	for _, code := range req.StockCodes {
-		out[code] = convertBars(raw[code])
+	// Convert one batch at a time so raw bars for the entire universe do not
+	// remain live alongside the converted bars. Still query once for empty input.
+	for start := 0; ; start += stockCodeBatchSize {
+		end := min(start+stockCodeBatchSize, len(req.StockCodes))
+		codes := req.StockCodes[start:end]
+		raw, err := a.bars.RangeBatch(ctx, marketbar.BatchRangeQuery{
+			StockCodes:  codes,
+			Period:      a.period,
+			Range:       toMarketRange(req.Range),
+			DataVersion: req.DataVersion,
+			Limit:       10000,
+		})
+		if err != nil {
+			return nil, err
+		}
+		for _, code := range codes {
+			out[code] = convertBars(raw[code])
+		}
+		if end == len(req.StockCodes) {
+			return out, nil
+		}
 	}
-	return out, nil
 }
 
 func convertBars(bars []*marketbar.MarketBar) []dommarket.Bar {
