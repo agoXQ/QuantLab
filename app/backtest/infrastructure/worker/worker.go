@@ -33,7 +33,8 @@ type Runner interface {
 // Config controls the pool sizing and timing knobs.
 type Config struct {
 	// Workers is the number of concurrent goroutines draining the queue.
-	// Defaults to 2 when the supplied value is non-positive.
+	// Defaults to 1 when the supplied value is non-positive, keeping replay
+	// memory bounded to one job on small shared hosts.
 	Workers int
 	// JobTimeout caps the runtime of a single job. Zero disables the
 	// timeout, which is the safer default for the MVP because backtests
@@ -58,7 +59,7 @@ type Pool struct {
 // New returns a Pool ready to be started.
 func New(queue domqueue.Queue, runner Runner, cfg Config) *Pool {
 	if cfg.Workers <= 0 {
-		cfg.Workers = 2
+		cfg.Workers = 1
 	}
 	if cfg.Logger == nil {
 		cfg.Logger = log.Default()

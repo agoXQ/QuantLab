@@ -93,15 +93,15 @@ func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookb
 			return unknownLookback()
 		}
 		return knownLookback(base.bars + maxInt(n, 1) - 1)
-	case "BARSLAST":
+	case "BARSLAST", "EMA", "SMA", "RSI", "MACD", "MACD_DIF", "MACD_DEA", "MACD_HIST":
+		// Recursive state extends beyond the initialization period. Preserve
+		// caller history, including through nested calls and assignments.
 		return unknownLookback()
 	case "TF", "LAST_TF", "ANY_TF", "EVERY_TF":
 		if len(args) < 2 {
 			return base
 		}
 		return args[1]
-	case "MACD", "MACD_DIF", "MACD_DEA", "MACD_HIST":
-		return sumPeriodLookback(args, call.Args, 1, len(call.Args))
 	case "KDJ", "KDJ_K", "KDJ_D", "KDJ_J":
 		return sumPeriodLookback(args, call.Args, 1, len(call.Args))
 	case "BOLL", "BOLL_MID", "BOLL_UP", "BOLL_DOWN":

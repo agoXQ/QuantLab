@@ -293,12 +293,12 @@ func TestHTTP_ListExamples(t *testing.T) {
 	}
 	found := false
 	for _, item := range resp.Items {
-		if strings.Contains(item.Expression, "ANY_TF") {
+		if strings.Contains(item.Expression, "CROSS(") {
 			found = true
 			break
 		}
 	}
 	if !found {
-		t.Errorf("expected an ANY_TF example, got %+v", resp.Items)
+		t.Errorf("expected a CROSS example, got %+v", resp.Items)
 	}
 }

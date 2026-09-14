@@ -3,6 +3,7 @@ package formula
 import (
 	"context"
 	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -290,6 +291,10 @@ func buildScreenItems(eval *EvaluateResult, meta map[string]*security.Security) 
 }
 
 func screenItem(code string, meta map[string]*security.Security, score *float64, selected bool) ScreenItem {
+	if score != nil && (math.IsNaN(*score) || math.IsInf(*score, 0)) {
+		score = nil
+		selected = false
+	}
 	sec := meta[code]
 	item := ScreenItem{StockCode: code, Score: score, Selected: selected}
 	if sec != nil {

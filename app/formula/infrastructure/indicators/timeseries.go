@@ -39,7 +39,7 @@ func ref(args []domainInd.Arg) (series.Series, error) {
 		}
 		out[i] = s.At(i - n)
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r, nil
 }
 
@@ -78,6 +78,6 @@ func barslast(args []domainInd.Arg) (series.Series, error) {
 			out[i] = float64(i - last)
 		}
 	}
-	r, _ := series.NewSeries(cond.Timestamps(), out)
+	r, _ := cond.WithValues(out)
 	return r, nil
 }

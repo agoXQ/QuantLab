@@ -71,7 +71,7 @@ func kdjLines(args []domainInd.Arg) (series.Series, series.Series, series.Series
 		}
 		rsv[i] = (c - lo) / (hi - lo) * 100
 	}
-	rsvSeries, _ := series.NewSeries(s.Timestamps(), rsv)
+	rsvSeries, _ := s.WithValues(rsv)
 	k := smaSeries(rsvSeries, m1, 1)
 	d := smaSeries(k, m2, 1)
 	j := make([]float64, s.Len())
@@ -82,7 +82,7 @@ func kdjLines(args []domainInd.Arg) (series.Series, series.Series, series.Series
 		}
 		j[i] = 3*k.At(i) - 2*d.At(i)
 	}
-	jSeries, _ := series.NewSeries(s.Timestamps(), j)
+	jSeries, _ := s.WithValues(j)
 	return k, d, jSeries, nil
 }
 
@@ -146,7 +146,7 @@ func bollLines(args []domainInd.Arg) (series.Series, series.Series, series.Serie
 		up[i] = m + k*sd
 		lo[i] = m - k*sd
 	}
-	upSeries, _ := series.NewSeries(s.Timestamps(), up)
-	loSeries, _ := series.NewSeries(s.Timestamps(), lo)
+	upSeries, _ := s.WithValues(up)
+	loSeries, _ := s.WithValues(lo)
 	return mid, upSeries, loSeries, nil
 }

@@ -172,21 +172,26 @@ func count(args []domainInd.Arg) (series.Series, error) {
 	}
 
 	out := make([]float64, cond.Len())
+	// Maintain the true count as the window slides; NaN remains false.
+	truth := func(v float64) int {
+		if !math.IsNaN(v) && v != 0 {
+			return 1
+		}
+		return 0
+	}
+	c := 0
 	for i := 0; i < cond.Len(); i++ {
+		c += truth(cond.At(i))
+		if i >= n {
+			c -= truth(cond.At(i - n))
+		}
 		if i+1 < n {
 			out[i] = math.NaN()
-			continue
+		} else {
+			out[i] = float64(c)
 		}
-		c := 0
-		for j := i - n + 1; j <= i; j++ {
-			v := cond.At(j)
-			if !math.IsNaN(v) && v != 0 {
-				c++
-			}
-		}
-		out[i] = float64(c)
 	}
-	return series.NewSeries(cond.Timestamps(), out)
+	return cond.WithValues(out)
 }
 
 // --- shared helpers ---
@@ -216,7 +221,7 @@ func rollingMean(s series.Series, n int) series.Series {
 		}
 		out[i] = acc / float64(k)
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
@@ -245,7 +250,7 @@ func rollingWeightedMean(s series.Series, n int) series.Series {
 		}
 		out[i] = acc / denom
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
@@ -272,7 +277,7 @@ func rollingSum(s series.Series, n int) series.Series {
 		}
 		out[i] = acc
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
@@ -305,78 +310,86 @@ func rollingStd(s series.Series, n int) series.Series {
 		}
 		out[i] = math.Sqrt(variance)
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
 func rollingExtreme(s series.Series, n int, max bool) series.Series {
-	out := make([]float64, s.Len())
-	for i := 0; i < s.Len(); i++ {
-		if i+1 < n {
-			out[i] = math.NaN()
-			continue
-		}
-		ext := math.NaN()
-		for j := i - n + 1; j <= i; j++ {
-			v := s.At(j)
-			if math.IsNaN(v) {
-				ext = math.NaN()
-				break
-			}
-			if math.IsNaN(ext) {
-				ext = v
-				continue
-			}
-			if max && v > ext {
-				ext = v
-			}
-			if !max && v < ext {
-				ext = v
-			}
-		}
-		out[i] = ext
-	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
-	return r
+	return rollingExtrema(s, n, max, false)
 }
 
 func rollingExtremeBars(s series.Series, n int, max bool) series.Series {
+	return rollingExtrema(s, n, max, true)
+}
+
+// A monotonic ring queue visits each index at most twice: O(bars) time
+// and O(min(period, bars)) scratch space. Values preserve the oldest tie
+// (including signed zero); bar distances preserve the most recent tie.
+func rollingExtrema(s series.Series, n int, max, distance bool) series.Series {
 	out := make([]float64, s.Len())
-	for i := 0; i < s.Len(); i++ {
-		if i+1 < n {
+	// The planner often requests just period+1 bars. With only a handful
+	// of complete windows, direct scanning is cheaper than building a queue.
+	if s.Len()-n < 8 {
+		for i := range out {
 			out[i] = math.NaN()
-			continue
-		}
-		extIdx := -1
-		ext := math.NaN()
-		for j := i - n + 1; j <= i; j++ {
-			v := s.At(j)
-			if math.IsNaN(v) {
-				extIdx = -1
-				break
-			}
-			if extIdx == -1 {
-				ext = v
-				extIdx = j
+			if i+1 < n {
 				continue
 			}
-			// TDX-style tie handling: the most recent extreme wins, so
-			// HHVBARS/LLVBARS can return 0 on repeated highs/lows.
-			if max && v >= ext {
-				ext = v
-				extIdx = j
+			best := i - n + 1
+			valid := true
+			for j := best; j <= i; j++ {
+				v := s.At(j)
+				if math.IsNaN(v) {
+					valid = false
+					break
+				}
+				previous := s.At(best)
+				if (max && v > previous) || (!max && v < previous) || (distance && v == previous) {
+					best = j
+				}
 			}
-			if !max && v <= ext {
-				ext = v
-				extIdx = j
+			if valid {
+				if distance {
+					out[i] = float64(i - best)
+				} else {
+					out[i] = s.At(best)
+				}
 			}
 		}
-		if extIdx == -1 {
-			out[i] = math.NaN()
-			continue
-		}
-		out[i] = float64(i - extIdx)
+		r, _ := s.WithValues(out)
+		return r
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	queue := make([]int, min(n, s.Len()))
+	head, size, lastNaN := 0, 0, -1
+	for i := 0; i < s.Len(); i++ {
+		start := i - n + 1
+		if size > 0 && queue[head] < start {
+			head = (head + 1) % len(queue)
+			size--
+		}
+		v := s.At(i)
+		if math.IsNaN(v) {
+			lastNaN = i
+		} else {
+			for size > 0 {
+				previous := s.At(queue[(head+size-1)%len(queue)])
+				better := (max && v > previous) || (!max && v < previous)
+				if !better && !(distance && v == previous) {
+					break
+				}
+				size--
+			}
+			queue[(head+size)%len(queue)] = i
+			size++
+		}
+		if start < 0 || lastNaN >= start {
+			out[i] = math.NaN()
+		} else if distance {
+			out[i] = float64(i - queue[head])
+		} else {
+			out[i] = s.At(queue[head])
+		}
+	}
+	r, _ := s.WithValues(out)
 	return r
 }

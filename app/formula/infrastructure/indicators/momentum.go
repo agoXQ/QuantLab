@@ -1,6 +1,7 @@
 package indicators
 
 import (
+	"fmt"
 	"math"
 
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
@@ -49,6 +50,9 @@ func sma(args []domainInd.Arg) (series.Series, error) {
 		if err != nil {
 			return series.Series{}, err
 		}
+	}
+	if m > n {
+		return series.Series{}, fmt.Errorf("SMA: weight must not exceed period")
 	}
 	return smaSeries(s, n, m), nil
 }
@@ -99,7 +103,7 @@ func roc(args []domainInd.Arg) (series.Series, error) {
 		}
 		out[i] = (cur - base) / base * 100
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r, nil
 }
 
@@ -159,13 +163,13 @@ func macdLines(args []domainInd.Arg) (series.Series, series.Series, series.Serie
 	for i := 0; i < s.Len(); i++ {
 		dif[i] = emaFast.At(i) - emaSlow.At(i)
 	}
-	difSeries, _ := series.NewSeries(s.Timestamps(), dif)
+	difSeries, _ := s.WithValues(dif)
 	deaSeries := emaSeries(difSeries, signal)
 	hist := make([]float64, s.Len())
 	for i := 0; i < s.Len(); i++ {
 		hist[i] = (difSeries.At(i) - deaSeries.At(i)) * 2
 	}
-	histSeries, _ := series.NewSeries(s.Timestamps(), hist)
+	histSeries, _ := s.WithValues(hist)
 	return difSeries, deaSeries, histSeries, nil
 }
 
@@ -198,7 +202,7 @@ func atr(args []domainInd.Arg) (series.Series, error) {
 		}
 		tr[i] = math.Abs(s.At(i) - s.At(i-1))
 	}
-	trSeries, _ := series.NewSeries(s.Timestamps(), tr)
+	trSeries, _ := s.WithValues(tr)
 	return rollingMean(trSeries, n), nil
 }
 
@@ -236,7 +240,7 @@ func cci(args []domainInd.Arg) (series.Series, error) {
 		}
 		tp[i] = (h + l + c) / 3
 	}
-	tpSeries, _ := series.NewSeries(close.Timestamps(), tp)
+	tpSeries, _ := close.WithValues(tp)
 	ma := rollingMean(tpSeries, n)
 	out := make([]float64, close.Len())
 	for i := 0; i < close.Len(); i++ {
@@ -264,7 +268,7 @@ func cci(args []domainInd.Arg) (series.Series, error) {
 		}
 		out[i] = (tp[i] - ma.At(i)) / (0.015 * meanDev)
 	}
-	r, _ := series.NewSeries(close.Timestamps(), out)
+	r, _ := close.WithValues(out)
 	return r, nil
 }
 
@@ -305,7 +309,7 @@ func wr(args []domainInd.Arg) (series.Series, error) {
 		}
 		out[i] = (h - c) / (h - l) * 100
 	}
-	r, _ := series.NewSeries(close.Timestamps(), out)
+	r, _ := close.WithValues(out)
 	return r, nil
 }
 
@@ -328,7 +332,7 @@ func obv(args []domainInd.Arg) (series.Series, error) {
 	}
 	out := make([]float64, close.Len())
 	if close.Len() == 0 {
-		r, _ := series.NewSeries(close.Timestamps(), out)
+		r, _ := close.WithValues(out)
 		return r, nil
 	}
 	out[0] = 0
@@ -351,71 +355,54 @@ func obv(args []domainInd.Arg) (series.Series, error) {
 			out[i] = base
 		}
 	}
-	r, _ := series.NewSeries(close.Timestamps(), out)
+	r, _ := close.WithValues(out)
 	return r, nil
 }
 
 // --- shared helpers ---
 
+// EMA seeds from n consecutive finite samples. Leading warmup NaNs from
+// nested indicators are skipped; a missing sample resets the segment.
 func emaSeries(s series.Series, n int) series.Series {
 	out := make([]float64, s.Len())
-	if n <= 0 || s.Len() == 0 {
-		for i := range out {
-			out[i] = math.NaN()
-		}
-		r, _ := series.NewSeries(s.Timestamps(), out)
-		return r
-	}
 	alpha := 2.0 / float64(n+1)
-
-	// Seed with the simple mean of the first n samples; earlier slots are NaN.
-	if s.Len() < n {
-		for i := range out {
-			out[i] = math.NaN()
-		}
-		r, _ := series.NewSeries(s.Timestamps(), out)
-		return r
-	}
-	var seed float64
-	for i := 0; i < n; i++ {
-		v := s.At(i)
-		if math.IsNaN(v) {
-			// Without a clean seed window we cannot bootstrap; return all NaN.
-			for j := range out {
-				out[j] = math.NaN()
-			}
-			r, _ := series.NewSeries(s.Timestamps(), out)
-			return r
-		}
-		seed += v
+	count, sum, previous := 0, 0.0, math.NaN()
+	for i := range out {
 		out[i] = math.NaN()
-	}
-	out[n-1] = seed / float64(n)
-	for i := n; i < s.Len(); i++ {
 		v := s.At(i)
-		if math.IsNaN(v) || math.IsNaN(out[i-1]) {
-			out[i] = math.NaN()
+		if n <= 0 || math.IsNaN(v) || math.IsInf(v, 0) {
+			count, sum, previous = 0, 0, math.NaN()
 			continue
 		}
-		out[i] = alpha*v + (1-alpha)*out[i-1]
+		if count < n {
+			sum += v
+			count++
+			if count < n {
+				continue
+			}
+			previous = sum / float64(n)
+		} else {
+			previous = alpha*v + (1-alpha)*previous
+		}
+		out[i] = previous
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
 func smaSeries(s series.Series, n, m int) series.Series {
 	out := make([]float64, s.Len())
-	if n <= 0 || m <= 0 || s.Len() == 0 {
+	if n <= 0 || m <= 0 || m > n || s.Len() == 0 {
 		for i := range out {
 			out[i] = math.NaN()
 		}
-		r, _ := series.NewSeries(s.Timestamps(), out)
+		r, _ := s.WithValues(out)
 		return r
 	}
 	prev := math.NaN()
 	for i := 0; i < s.Len(); i++ {
 		v := s.At(i)
-		if math.IsNaN(v) {
+		if math.IsNaN(v) || math.IsInf(v, 0) {
 			out[i] = math.NaN()
 			prev = math.NaN()
 			continue
@@ -428,49 +415,45 @@ func smaSeries(s series.Series, n, m int) series.Series {
 		prev = (float64(m)*v + float64(n-m)*prev) / float64(n)
 		out[i] = prev
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 
+// Wilder RSI seeds from n consecutive finite differences and restarts
+// after a data gap; unavailable history remains NaN rather than false zero.
 func rsiSeries(s series.Series, n int) series.Series {
 	out := make([]float64, s.Len())
-	if n <= 0 || s.Len() < n+1 {
-		for i := range out {
-			out[i] = math.NaN()
-		}
-		r, _ := series.NewSeries(s.Timestamps(), out)
-		return r
-	}
-	for i := 0; i < n; i++ {
+	previous, gains, losses, count := math.NaN(), 0.0, 0.0, 0
+	for i := range out {
 		out[i] = math.NaN()
-	}
-
-	var gains, losses float64
-	for i := 1; i <= n; i++ {
-		d := s.At(i) - s.At(i-1)
-		if d >= 0 {
-			gains += d
-		} else {
-			losses -= d
+		v := s.At(i)
+		if n <= 0 || math.IsNaN(v) || math.IsInf(v, 0) {
+			previous, gains, losses, count = math.NaN(), 0, 0, 0
+			continue
 		}
-	}
-	gains /= float64(n)
-	losses /= float64(n)
-	out[n] = rsiValue(gains, losses)
-
-	for i := n + 1; i < s.Len(); i++ {
-		d := s.At(i) - s.At(i-1)
-		gain, loss := 0.0, 0.0
-		if d >= 0 {
-			gain = d
-		} else {
-			loss = -d
+		if math.IsNaN(previous) {
+			previous = v
+			continue
 		}
-		gains = (gains*float64(n-1) + gain) / float64(n)
-		losses = (losses*float64(n-1) + loss) / float64(n)
+		difference := v - previous
+		previous = v
+		gain, loss := math.Max(difference, 0), math.Max(-difference, 0)
+		if count < n {
+			gains += gain
+			losses += loss
+			count++
+			if count < n {
+				continue
+			}
+			gains /= float64(n)
+			losses /= float64(n)
+		} else {
+			gains = (gains*float64(n-1) + gain) / float64(n)
+			losses = (losses*float64(n-1) + loss) / float64(n)
+		}
 		out[i] = rsiValue(gains, losses)
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r
 }
 

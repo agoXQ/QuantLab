@@ -45,7 +45,7 @@ func cross(args []domainInd.Arg) (series.Series, error) {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(a.Timestamps(), out)
+	r, _ := a.WithValues(out)
 	return r, nil
 }
 
@@ -86,7 +86,7 @@ func crossdown(args []domainInd.Arg) (series.Series, error) {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(a.Timestamps(), out)
+	r, _ := a.WithValues(out)
 	return r, nil
 }
 
@@ -136,7 +136,7 @@ func longcross(args []domainInd.Arg) (series.Series, error) {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(a.Timestamps(), out)
+	r, _ := a.WithValues(out)
 	return r, nil
 }
 
@@ -176,7 +176,7 @@ func filterSignal(args []domainInd.Arg) (series.Series, error) {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(s.Timestamps(), out)
+	r, _ := s.WithValues(out)
 	return r, nil
 }
 
@@ -248,6 +248,6 @@ func windowBool(cond series.Series, n int, requireAll bool) series.Series {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(cond.Timestamps(), out)
+	r, _ := cond.WithValues(out)
 	return r
 }

@@ -35,6 +35,18 @@ func NewSeries(timestamps []time.Time, values []float64) (Series, error) {
 	return Series{timestamps: ts, values: vs}, nil
 }
 
+// WithValues constructs a new series on the same immutable time axis.
+// Values are copied so callers cannot mutate the result through their input.
+// Sharing the private timestamps avoids copying the axis twice per indicator.
+func (s Series) WithValues(values []float64) (Series, error) {
+	if len(s.timestamps) != len(values) {
+		return Series{}, errors.New("series: timestamps and values length mismatch")
+	}
+	vs := make([]float64, len(values))
+	copy(vs, values)
+	return Series{timestamps: s.timestamps, values: vs}, nil
+}
+
 // MustNewSeries panics on length mismatch. Useful for tests and constants.
 func MustNewSeries(timestamps []time.Time, values []float64) Series {
 	s, err := NewSeries(timestamps, values)

@@ -2,6 +2,7 @@ package http
 
 import (
 	"encoding/json"
+	"math"
 	"net/http"
 	"strconv"
 	"strings"
@@ -166,8 +167,8 @@ type rankingItem struct {
 }
 
 type valueItem struct {
-	StockCode string  `json:"stock_code"`
-	Value     float64 `json:"value"`
+	StockCode string   `json:"stock_code"`
+	Value     *float64 `json:"value"`
 }
 
 type evaluateResponse struct {
@@ -455,7 +456,11 @@ func buildEvaluateResponse(res *formula.EvaluateResult) evaluateResponse {
 		if res.Result.Values != nil {
 			items := make([]valueItem, len(res.Result.Values.StockCodes))
 			for i, code := range res.Result.Values.StockCodes {
-				items[i] = valueItem{StockCode: code, Value: res.Result.Values.Values[i]}
+				items[i] = valueItem{StockCode: code}
+				value := res.Result.Values.Values[i]
+				if !math.IsNaN(value) && !math.IsInf(value, 0) {
+					items[i].Value = &value
+				}
 			}
 			resp.Values = items
 		}

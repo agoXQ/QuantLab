@@ -364,6 +364,7 @@ func buildFormulaStack() (appFormula.Service, appFormula.EvaluatorService) {
 		formulaInfraPlanner.NewPlanner(),
 		funcReg,
 	)
+	formulaSvc = appFormula.WithOHLCVCapabilities(formulaSvc)
 	evaluator := formulaInfraEval.New(formulaInfraInd.NewLibrary(), varReg)
 	evalSvc := appFormula.NewEvaluatorService(formulaSvc, evaluator)
 	return formulaSvc, evalSvc

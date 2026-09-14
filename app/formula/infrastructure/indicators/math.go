@@ -36,7 +36,7 @@ func pairwise(name string, a, b series.Series, fn func(x, y float64) float64) (s
 			for i := 0; i < a.Len(); i++ {
 				out[i] = applyPair(a.At(i), b.At(i), fn)
 			}
-			return series.NewSeries(a.Timestamps(), out)
+			return a.WithValues(out)
 		}
 		return series.Series{}, fmtAlignError(name)
 	}
@@ -44,7 +44,7 @@ func pairwise(name string, a, b series.Series, fn func(x, y float64) float64) (s
 	for i := 0; i < a.Len(); i++ {
 		out[i] = applyPair(a.At(i), b.At(i), fn)
 	}
-	return series.NewSeries(a.Timestamps(), out)
+	return a.WithValues(out)
 }
 
 func applyPair(x, y float64, fn func(x, y float64) float64) float64 {

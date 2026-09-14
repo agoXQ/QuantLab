@@ -106,7 +106,7 @@ func compareSeries(a, b value, op string) series.Series {
 			out[i] = 0
 		}
 	}
-	r, _ := series.NewSeries(left.Timestamps(), out)
+	r, _ := left.WithValues(out)
 	return r
 }
 
@@ -143,7 +143,7 @@ func arithmeticCombine(a, b value, op string) (value, error) {
 			}
 			out[i] = r
 		}
-		r, _ := series.NewSeries(left.Timestamps(), out)
+		r, _ := left.WithValues(out)
 		return seriesValue(r), nil
 	}
 	r, err := scalarArithmetic(a.asNumber(), b.asNumber(), op)

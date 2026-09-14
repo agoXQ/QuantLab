@@ -103,7 +103,7 @@ func (r *registry) registerBuiltins() {
 		},
 		{
 			Name: "EMA", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
-			Description: "Exponential moving average: EMA(series, period)",
+			Description: "EMA(series, period): seed with the mean of period consecutive valid bars, then alpha=2/(period+1); preserves requested history",
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},
@@ -111,10 +111,11 @@ func (r *registry) registerBuiltins() {
 		},
 		{
 			Name: "SMA", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
-			Description: "Smoothed moving average: SMA(series, period)",
+			Description: "SMA(series, period, weight=1): seed with first valid value; 1 <= weight <= period; preserves requested history",
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},
+				{Name: "weight", ArgType: "Number", Required: false},
 			},
 		},
 		{
@@ -135,7 +136,7 @@ func (r *registry) registerBuiltins() {
 		},
 		{
 			Name: "MACD", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
-			Description: "MACD indicator: MACD(series, fast, slow, signal)",
+			Description: "MACD(series, fast, slow, signal) returns DIF = EMA(fast)-EMA(slow), not the histogram; preserves requested history",
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "fast", ArgType: "Number", Required: true},
@@ -145,7 +146,7 @@ func (r *registry) registerBuiltins() {
 		},
 		{
 			Name: "RSI", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
-			Description: "Relative Strength Index: RSI(series, period)",
+			Description: "RSI(series, period): Wilder smoothing, seeded from period consecutive price changes; flat=50, rising=100, falling=0",
 			Args: []domainFunc.ArgDef{
 				{Name: "series", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},

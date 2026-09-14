@@ -88,7 +88,7 @@ type QueueConfig struct {
 	// Workers is the number of goroutines draining the queue. Each
 	// worker runs one backtest at a time; tune this against the host's
 	// CPU and the typical job runtime.
-	Workers int `json:",default=2"`
+	Workers int `json:",default=1"`
 	// Buffer caps the number of queued jobs in memory; Submit blocks
 	// when the queue is saturated. Production deployments will replace
 	// this with a durable backend.

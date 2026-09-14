@@ -77,7 +77,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	svc = wrapWithEventing(c, svc)
 	var db *sql.DB
 	svc = wrapWithCompileLog(c, svc, &db)
-	librarySvc := buildLibraryService(c, db)
+	svc = formula.WithOHLCVCapabilities(svc)
+	librarySvc := formula.WithOHLCVLibrary(buildLibraryService(c, db), svc)
 
 	// Build the evaluator pipeline. We pick the data port lazily based
 	// on configuration: when MarketData.DSN is set we wire a

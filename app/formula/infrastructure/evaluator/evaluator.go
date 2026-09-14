@@ -92,6 +92,10 @@ func (e *evaluator) Evaluate(
 			return nil, err
 		}
 		stockBars := bars[code]
+		// Repository padding must not change recursive seeds relative to replay.
+		if req.LookbackBars > 0 && req.LookbackBars < len(stockBars)-1 {
+			stockBars = stockBars[len(stockBars)-req.LookbackBars-1:]
+		}
 		// We accept stocks with insufficient history; indicators surface NaN
 		// and the reducer drops them. This keeps a single missing security
 		// from killing a 5000-stock universe.

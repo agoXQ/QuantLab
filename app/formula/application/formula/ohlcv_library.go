@@ -1,0 +1,89 @@
+package formula
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/agoXQ/QuantLab/app/formula/domain/library"
+)
+
+type ohlcvLibrary struct {
+	LibraryService
+	compiler Service
+}
+
+// Keep saved expressions in storage so their owner can retrieve and repair
+// them, but withdraw unavailable entries from usable lists and publication.
+func WithOHLCVLibrary(inner LibraryService, compiler Service) LibraryService {
+	if inner == nil {
+		return nil
+	}
+	return &ohlcvLibrary{inner, compiler}
+}
+
+func (s *ohlcvLibrary) validate(ctx context.Context, expression string) error {
+	r, err := s.compiler.Validate(ctx, expression)
+	if err != nil {
+		return err
+	}
+	if !r.Valid {
+		if len(r.Errors) > 0 {
+			return fmt.Errorf("公式不可用：%s", r.Errors[0].Message)
+		}
+		return fmt.Errorf("公式不可用")
+	}
+	return nil
+}
+
+func (s *ohlcvLibrary) CreateFormula(ctx context.Context, req SaveFormulaRequest) (*library.SavedFormula, error) {
+	if err := s.validate(ctx, req.Expression); err != nil {
+		return nil, err
+	}
+	return s.LibraryService.CreateFormula(ctx, req)
+}
+
+func (s *ohlcvLibrary) UpdateFormula(ctx context.Context, req SaveFormulaRequest) (*library.SavedFormula, error) {
+	if err := s.validate(ctx, req.Expression); err != nil {
+		return nil, err
+	}
+	return s.LibraryService.UpdateFormula(ctx, req)
+}
+
+func (s *ohlcvLibrary) PublishFormula(ctx context.Context, ownerID, id int64) (*library.SavedFormula, error) {
+	f, err := s.LibraryService.GetFormula(ctx, ownerID, id)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.validate(ctx, f.Expression); err != nil {
+		return nil, err
+	}
+	return s.LibraryService.PublishFormula(ctx, ownerID, id)
+}
+
+func (s *ohlcvLibrary) GetFormula(ctx context.Context, ownerID, id int64) (*library.SavedFormula, error) {
+	f, err := s.LibraryService.GetFormula(ctx, ownerID, id)
+	if err != nil {
+		return nil, err
+	}
+	if f.OwnerID != ownerID {
+		if err := checkOHLCV(ctx, f.Expression); err != nil {
+			return nil, fmt.Errorf("该公式已下架")
+		}
+	}
+	return f, nil
+}
+
+func (s *ohlcvLibrary) ListFormulas(ctx context.Context, q library.ListQuery) ([]*library.SavedFormula, error) {
+	items, err := s.LibraryService.ListFormulas(ctx, q)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]*library.SavedFormula, 0, len(items))
+	for _, item := range items {
+		// A dependency failure must not masquerade as an empty catalog.
+		if err := checkOHLCV(ctx, item.Expression); err == nil {
+			out = append(out, item)
+		}
+	}
+	return out, nil
+}

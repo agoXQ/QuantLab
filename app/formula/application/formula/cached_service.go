@@ -13,9 +13,9 @@ import (
 )
 
 const (
-	cacheKeyPrefixAST  = "formula:ast:"
-	cacheKeyPrefixPlan = "formula:plan:"
-	cacheKeyPrefixVal  = "formula:validate:"
+	cacheKeyPrefixAST  = "formula:v2:ast:"
+	cacheKeyPrefixPlan = "formula:v2:plan:"
+	cacheKeyPrefixVal  = "formula:v2:validate:"
 
 	defaultCacheTTL = 24 * time.Hour
 )
@@ -190,11 +190,11 @@ func unmarshalNodeByType(typeName string, data []byte) domainAST.Node {
 // noopMetricsCollector is the default no-op metrics collector.
 type noopMetricsCollector struct{}
 
-func (m *noopMetricsCollector) IncValidate()              {}
-func (m *noopMetricsCollector) IncCompile()               {}
-func (m *noopMetricsCollector) IncCompileFail()            {}
-func (m *noopMetricsCollector) IncCacheHit()               {}
-func (m *noopMetricsCollector) IncCacheMiss()              {}
+func (m *noopMetricsCollector) IncValidate()                   {}
+func (m *noopMetricsCollector) IncCompile()                    {}
+func (m *noopMetricsCollector) IncCompileFail()                {}
+func (m *noopMetricsCollector) IncCacheHit()                   {}
+func (m *noopMetricsCollector) IncCacheMiss()                  {}
 func (m *noopMetricsCollector) ObserveValidateLatency(float64) {}
 func (m *noopMetricsCollector) ObserveCompileLatency(float64)  {}
 
