@@ -50,7 +50,10 @@ func (e *evaluator) evalUnary(c *stockContext, expr *domainAST.UnaryExpression) 
 	op := strings.ToUpper(expr.Operator)
 	switch op {
 	case "NOT":
-		return boolValue(!v.asBool()), nil
+		if v.kind == valueKindSeries {
+			return seriesValue(v.ser.Map(logicalNot)), nil
+		}
+		return logicalValue(logicalNot(v.asNumber())), nil
 	case "-":
 		switch v.kind {
 		case valueKindNumber:
@@ -72,14 +75,50 @@ func (e *evaluator) evalUnary(c *stockContext, expr *domainAST.UnaryExpression) 
 
 // --- combinators ---
 
+// Boolean series retain one value per bar. Unknown values use three-valued
+// logic: false AND unknown is false; true OR unknown is true; NOT unknown
+// remains unknown and cannot become an entry signal.
 func logicalCombine(a, b value, op string) value {
-	switch op {
-	case "AND":
-		return boolValue(a.asBool() && b.asBool())
-	case "OR":
-		return boolValue(a.asBool() || b.asBool())
+	if a.kind != valueKindSeries && b.kind != valueKindSeries {
+		return logicalValue(logicalScalar(a.asNumber(), b.asNumber(), op))
 	}
-	return boolValue(false)
+	left, right := toSeries(a, b), toSeries(b, a)
+	out := make([]float64, left.Len())
+	for i := range out {
+		out[i] = logicalScalar(left.At(i), right.At(i), op)
+	}
+	result, _ := left.WithValues(out)
+	return seriesValue(result)
+}
+
+func logicalScalar(a, b float64, op string) float64 {
+	unknownA, unknownB := math.IsNaN(a) || math.IsInf(a, 0), math.IsNaN(b) || math.IsInf(b, 0)
+	if op == "AND" {
+		if (!unknownA && a == 0) || (!unknownB && b == 0) {
+			return 0
+		}
+	} else {
+		if (!unknownA && a != 0) || (!unknownB && b != 0) {
+			return 1
+		}
+	}
+	if unknownA || unknownB {
+		return math.NaN()
+	}
+	if op == "AND" {
+		return 1
+	}
+	return 0
+}
+
+func logicalNot(v float64) float64 {
+	if math.IsNaN(v) || math.IsInf(v, 0) {
+		return math.NaN()
+	}
+	if v == 0 {
+		return 1
+	}
+	return 0
 }
 
 func compareCombine(a, b value, op string) value {
@@ -191,4 +230,11 @@ func toSeries(v, anchor value) series.Series {
 		ts = anchor.ser.Timestamps()
 	}
 	return series.Repeat(ts, v.asNumber())
+}
+
+func logicalValue(v float64) value {
+	if math.IsNaN(v) {
+		return numberValue(v)
+	}
+	return boolValue(v != 0)
 }

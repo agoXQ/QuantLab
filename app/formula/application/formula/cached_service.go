@@ -13,9 +13,9 @@ import (
 )
 
 const (
-	cacheKeyPrefixAST  = "formula:v3:ast:"
-	cacheKeyPrefixPlan = "formula:v3:plan:"
-	cacheKeyPrefixVal  = "formula:v3:validate:"
+	cacheKeyPrefixAST  = "formula:v4:ast:"
+	cacheKeyPrefixPlan = "formula:v4:plan:"
+	cacheKeyPrefixVal  = "formula:v4:validate:"
 
 	defaultCacheTTL = 24 * time.Hour
 )

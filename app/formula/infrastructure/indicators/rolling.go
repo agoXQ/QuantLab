@@ -172,25 +172,27 @@ func count(args []domainInd.Arg) (series.Series, error) {
 	}
 
 	out := make([]float64, cond.Len())
-	// Maintain the true count as the window slides; NaN remains false.
-	truth := func(v float64) int {
-		if !math.IsNaN(v) && v != 0 {
-			return 1
+	// Exact counts require a full window of known observations.
+	c, missing := 0, 0
+	update := func(v float64, delta int) {
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			missing += delta
+		} else if v != 0 {
+			c += delta
 		}
-		return 0
 	}
-	c := 0
 	for i := 0; i < cond.Len(); i++ {
-		c += truth(cond.At(i))
+		update(cond.At(i), 1)
 		if i >= n {
-			c -= truth(cond.At(i - n))
+			update(cond.At(i-n), -1)
 		}
-		if i+1 < n {
+		if i+1 < n || missing > 0 {
 			out[i] = math.NaN()
 		} else {
 			out[i] = float64(c)
 		}
 	}
+
 	return cond.WithValues(out)
 }
 

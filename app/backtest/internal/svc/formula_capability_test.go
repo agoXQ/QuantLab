@@ -6,6 +6,7 @@ import (
 	"time"
 
 	f "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 )
 
@@ -31,5 +32,31 @@ func TestBacktestFormulaStackEnforcesPublicCapabilities(t *testing.T) {
 	compiled, err := compiler.Compile(ctx, "C > MA(C,20) AND VOL > 0 AND AMOUNT > 100")
 	if err != nil || !compiled.Valid {
 		t.Fatalf("OHLCV expression rejected: %+v %v", compiled, err)
+	}
+}
+
+func TestBacktestStackEvaluatesHistoricalCombinations(t *testing.T) {
+	_, evaluator := buildFormulaStack()
+	port := dataport.NewInMemory()
+	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+	bars := make([]series.Bar, 5)
+	for i, c := range []float64{1, 4, 2, 5, 3} {
+		bars[i] = series.Bar{Timestamp: start.AddDate(0, 0, i), Open: 2, High: c, Low: c, Close: c, Volume: float64([]int{0, 2, 2, 0, 2}[i])}
+	}
+	port.SetBars("S", bars)
+	for expression, want := range map[string]bool{
+		"COUNT(C>O AND V>0,5)>=2":         true,
+		"x := C>O AND V>0; COUNT(x,5)>=3": false,
+		"EVERY(C>O OR V>0,5)":             false,
+		"EXIST(C>O AND V>0,5)":            true,
+		"NOT (C>MA(C,20))":                false,
+	} {
+		result, err := evaluator.Evaluate(context.Background(), f.EvaluateRequest{Formula: expression, Universe: []string{"S"}, AsOfDate: bars[4].Timestamp, LookbackBars: 60, DataPort: port})
+		if err != nil {
+			t.Fatalf("%s: %v", expression, err)
+		}
+		if result.Result.Selection == nil || (len(result.Result.Selection.StockCodes) > 0) != want {
+			t.Fatalf("%s result=%+v want selected=%v", expression, result.Result, want)
+		}
 	}
 }

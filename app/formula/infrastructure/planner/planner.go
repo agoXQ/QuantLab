@@ -26,6 +26,11 @@ func (p *planner) Plan(_ context.Context, node domainAST.Node) (*domainCompiler.
 
 func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 	switch n := node.(type) {
+	case *domainAST.UnaryExpression:
+		if strings.EqualFold(n.Operator, "NOT") {
+			return domainCompiler.PlanTypeFilter
+		}
+		return domainCompiler.PlanTypeValue
 	case *domainAST.BinaryExpression:
 		op := strings.ToUpper(n.Operator)
 		switch op {

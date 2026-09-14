@@ -40,9 +40,7 @@ func unavailableVariable(name string) bool {
 	return false
 }
 
-// Parse the original expression before optimization and cache lookup. Parser
-// state is per request; user variables carry logical-expression provenance so
-// assignments cannot bypass the restriction on historical Boolean expressions.
+// Validate original capabilities before optimization and cache lookup.
 func checkOHLCV(ctx context.Context, expression string) error {
 	tokens, err := lexer.NewLexer().Tokenize(ctx, expression)
 	if err != nil {
@@ -52,60 +50,44 @@ func checkOHLCV(ctx context.Context, expression string) error {
 	if err != nil {
 		return err
 	}
-	_, err = checkOHLCVNode(node, make(map[string]bool))
-	return err
+	return checkOHLCVNode(node)
 }
 
-func checkOHLCVNode(node ast.Node, locals map[string]bool) (bool, error) {
+func checkOHLCVNode(node ast.Node) error {
 	switch n := node.(type) {
 	case *ast.Identifier:
 		if unavailableVariable(n.Name) {
-			return false, fmt.Errorf("变量 %s 已下架：当前仅提供开高低收、成交量和成交额", n.Name)
+			return fmt.Errorf("变量 %s 已下架：当前仅提供开高低收、成交量和成交额", n.Name)
 		}
-		return locals[strings.ToUpper(n.Name)], nil
 	case *ast.Assignment:
 		if unavailableVariable(n.Name) {
-			return false, fmt.Errorf("变量 %s 已下架，不能重新定义", n.Name)
+			return fmt.Errorf("变量 %s 已下架，不能重新定义", n.Name)
 		}
-		logical, err := checkOHLCVNode(n.Value, locals)
-		locals[strings.ToUpper(n.Name)] = logical
-		return logical, err
+		return checkOHLCVNode(n.Value)
 	case *ast.Program:
-		var logical bool
 		for _, stmt := range n.Statements {
-			var err error
-			logical, err = checkOHLCVNode(stmt, locals)
-			if err != nil {
-				return false, err
+			if err := checkOHLCVNode(stmt); err != nil {
+				return err
 			}
 		}
-		return logical, nil
 	case *ast.BinaryExpression:
-		left, err := checkOHLCVNode(n.Left, locals)
-		if err != nil {
-			return false, err
+		if err := checkOHLCVNode(n.Left); err != nil {
+			return err
 		}
-		right, err := checkOHLCVNode(n.Right, locals)
-		op := strings.ToUpper(n.Operator)
-		return left || right || op == "AND" || op == "OR", err
+		return checkOHLCVNode(n.Right)
 	case *ast.UnaryExpression:
-		logical, err := checkOHLCVNode(n.Operand, locals)
-		return logical || strings.EqualFold(n.Operator, "NOT"), err
+		return checkOHLCVNode(n.Operand)
 	case *ast.FunctionCall:
 		if !availableFunction(n.Name) {
-			return false, fmt.Errorf("函数 %s 已下架：数据支持或算法验证尚未完成", n.Name)
+			return fmt.Errorf("函数 %s 已下架：数据支持或算法验证尚未完成", n.Name)
 		}
 		for _, arg := range n.Args {
-			logical, err := checkOHLCVNode(arg, locals)
-			if err != nil {
-				return false, err
-			}
-			if logical {
-				return false, fmt.Errorf("函数 %s 内暂不支持 AND/OR/NOT 组合条件，请将逻辑组合放在公式最外层", n.Name)
+			if err := checkOHLCVNode(arg); err != nil {
+				return err
 			}
 		}
 	}
-	return false, nil
+	return nil
 }
 
 func (s *ohlcvService) Validate(ctx context.Context, expression string) (*validator.ValidationResult, error) {

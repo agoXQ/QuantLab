@@ -218,36 +218,39 @@ func exist(args []domainInd.Arg) (series.Series, error) {
 
 func windowBool(cond series.Series, n int, requireAll bool) series.Series {
 	out := make([]float64, cond.Len())
-	for i := 0; i < cond.Len(); i++ {
-		if i+1 < n {
-			out[i] = math.NaN()
-			continue
-		}
-		hit := false
-		all := true
-		for j := i - n + 1; j <= i; j++ {
-			v := cond.At(j)
-			truthy := !math.IsNaN(v) && v != 0
-			if truthy {
-				hit = true
-			} else {
-				all = false
-			}
-		}
-		if requireAll {
-			if all {
-				out[i] = 1
-			} else {
-				out[i] = 0
-			}
-			continue
-		}
-		if hit {
-			out[i] = 1
+	hits, misses, unknown := 0, 0, 0
+	update := func(v float64, delta int) {
+		if math.IsNaN(v) || math.IsInf(v, 0) {
+			unknown += delta
+		} else if v != 0 {
+			hits += delta
 		} else {
-			out[i] = 0
+			misses += delta
 		}
 	}
-	r, _ := cond.WithValues(out)
-	return r
+	for i := range out {
+		update(cond.At(i), 1)
+		if i >= n {
+			update(cond.At(i-n), -1)
+		}
+		out[i] = math.NaN()
+		if i+1 < n {
+			continue
+		}
+		if requireAll {
+			if misses > 0 {
+				out[i] = 0
+			} else if unknown == 0 {
+				out[i] = 1
+			}
+		} else {
+			if hits > 0 {
+				out[i] = 1
+			} else if unknown == 0 {
+				out[i] = 0
+			}
+		}
+	}
+	result, _ := cond.WithValues(out)
+	return result
 }

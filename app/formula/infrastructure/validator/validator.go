@@ -227,6 +227,12 @@ func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainV
 }
 
 func compatibleArgType(expectedType, argType, fnName string) bool {
+	if expectedType == "Series" && (argType == "Boolean" || argType == "Signal") {
+		return true
+	}
+	if (expectedType == "Boolean" || expectedType == "Signal") && argType == "Series" {
+		return true
+	}
 	if expectedType == "Any" {
 		return true
 	}

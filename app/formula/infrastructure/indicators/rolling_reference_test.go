@@ -100,13 +100,20 @@ func referenceCount(args []domainInd.Arg) (series.Series, error) {
 			continue
 		}
 		c := 0
+		missing := false
 		for j := i - n + 1; j <= i; j++ {
 			v := cond.At(j)
-			if !math.IsNaN(v) && v != 0 {
+			if math.IsNaN(v) || math.IsInf(v, 0) {
+				missing = true
+			} else if v != 0 {
 				c++
 			}
 		}
-		out[i] = float64(c)
+		if missing {
+			out[i] = math.NaN()
+		} else {
+			out[i] = float64(c)
+		}
 	}
 	return series.NewSeries(cond.Timestamps(), out)
 }

@@ -8,6 +8,7 @@ import (
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
+	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
 
 // evalFunctionCall resolves the function in the indicator library, evaluates
@@ -57,7 +58,12 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 		case valueKindNumber:
 			args[i] = domainInd.NumberArg(v.num)
 		case valueKindBool:
-			args[i] = domainInd.BoolArg(v.bul)
+			// A constant condition still has one observation per loaded bar.
+			numeric := 0.0
+			if v.bul {
+				numeric = 1
+			}
+			args[i] = domainInd.SeriesArg(series.Repeat(c.timestamps(), numeric))
 		case valueKindSeries:
 			args[i] = domainInd.SeriesArg(v.ser)
 		default:

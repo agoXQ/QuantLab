@@ -23,7 +23,7 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 	ctx := context.Background()
 	legacy := f.NewCachedService(newService(), cache.NewMemory(time.Hour), time.Hour)
 	public := f.WithOHLCVCapabilities(legacy)
-	retired := []string{"KDJ(C,9,3,3)", "ATR(C,14)", "OBV(C,V)", "FILTER(C>O,3)", `TF("5m",C)`, `LAST_TF("5m",C)`, `ANY_TF("5m",C>O)`, `EVERY_TF("5m",C>O)`, "PE", "PB", "PS", "ROE", "ROA", "EPS", "RevenueGrowth", "ProfitGrowth", "MarketCap", "FloatMarketCap", "COUNT(C>O AND V>0,3)", "x := C>O AND V>0; COUNT(x,3)", "COUNT(NOT (C>O),3)"}
+	retired := []string{"KDJ(C,9,3,3)", "ATR(C,14)", "OBV(C,V)", "FILTER(C>O,3)", `TF("5m",C)`, `LAST_TF("5m",C)`, `ANY_TF("5m",C>O)`, `EVERY_TF("5m",C>O)`, "PE", "PB", "PS", "ROE", "ROA", "EPS", "RevenueGrowth", "ProfitGrowth", "MarketCap", "FloatMarketCap"}
 	for _, expression := range retired {
 		t.Run(expression, func(t *testing.T) {
 			// Simulate a previous release populating the persistent cache.
@@ -46,7 +46,7 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 	if def, err := public.GetFunction(ctx, "kdj"); err != nil || def != nil {
 		t.Fatal("retired function details exposed")
 	}
-	for _, expression := range []string{"EMA(C,20)", "SMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "MA(C,20)>MA(C,5) AND V>0", "COUNT(C>O,3)", "AMOUNT > 1000", "CCI(H,L,C,14)", "WR(H,L,C,14)"} {
+	for _, expression := range []string{"COUNT(C>O AND V>0,3)", "x := C>O AND V>0; COUNT(x,3)", "COUNT(NOT (C>O),3)", "EMA(C,20)", "SMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "MA(C,20)>MA(C,5) AND V>0", "COUNT(C>O,3)", "AMOUNT > 1000", "CCI(H,L,C,14)", "WR(H,L,C,14)"} {
 		r, err := public.Validate(ctx, expression)
 		if err != nil || !r.Valid {
 			t.Fatalf("supported expression rejected: %s %+v %v", expression, r, err)
@@ -79,7 +79,7 @@ func TestOHLCVPublicHTTPExecution(t *testing.T) {
 		expression string
 		missing    bool
 	}{
-		{"EMA(C,3)", false}, {"SMA(C,3,2)", false}, {"MACD(C,2,3,2)", false}, {"RSI(C,2)", false},
+		{"COUNT(C>0 AND V>0,3)", false}, {"COUNT(NOT (C>10),3)", false}, {"COUNT(TRUE,3)", false}, {"EMA(C,3)", false}, {"SMA(C,3,2)", false}, {"MACD(C,2,3,2)", false}, {"RSI(C,2)", false},
 		{"EMA(C,20)", true}, {"MACD(C,12,26,9)", true}, {"RSI(C,14)", true},
 	} {
 		body, _ := json.Marshal(map[string]any{"formula": tc.expression, "universe": []string{"S"}, "as_of_date": "2024-01-04"})
