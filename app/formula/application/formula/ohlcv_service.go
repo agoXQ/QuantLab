@@ -24,7 +24,7 @@ func WithOHLCVCapabilities(inner Service) Service { return &ohlcvService{inner} 
 
 func availableFunction(name string) bool {
 	switch strings.ToUpper(name) {
-	case "EMA", "SMA", "MACD", "RSI", "MA", "WMA", "STD", "ROC", "BOLL", "CCI", "WR",
+	case "MACD_DIF", "MACD_DEA", "MACD_HIST", "BOLL_MID", "BOLL_UP", "BOLL_DOWN", "TR", "ATR", "EMA", "SMA", "MACD", "RSI", "MA", "WMA", "STD", "ROC", "BOLL", "CCI", "WR",
 		"ABS", "MAX", "MIN", "SUM", "AVG", "COUNT", "REF", "HHV", "LLV",
 		"HHVBARS", "LLVBARS", "BARSLAST", "CROSS", "CROSSDOWN", "LONGCROSS", "EVERY", "EXIST":
 		return true

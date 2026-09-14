@@ -14,6 +14,9 @@ type FormulaExample struct {
 }
 
 var builtinExamples = []FormulaExample{
+	{ID: "macd-lines-cross", Title: "MACD 双线金叉", Category: CategorySignal, RuleType: "buy_rule", ReturnType: TypeSignal, Expression: "CROSS(MACD_DIF(C,12,26,9), MACD_DEA(C,12,26,9))", Description: "DIF 上穿 DEA；MACD_HIST 返回两者差值的两倍。", Tags: []string{"MACD", "信号"}},
+	{ID: "boll-upper-breakout", Title: "突破布林上轨", Category: CategorySignal, RuleType: "buy_rule", ReturnType: TypeSignal, Expression: "CROSS(C, BOLL_UP(C,20,2))", Description: "收盘价上穿布林上轨；上下轨沿用样本标准差。", Tags: []string{"布林带", "突破"}},
+	{ID: "atr-volatility", Title: "相对真实波幅", Category: CategoryTechnical, RuleType: "stock_score", ReturnType: TypeSeries, Expression: "ATR(H,L,C,14) / C", Description: "14 周期 Wilder ATR 相对收盘价的比值。", Tags: []string{"ATR", "波动率"}},
 	{
 		ID:          "signal-golden-cross",
 		Title:       "均线金叉信号",

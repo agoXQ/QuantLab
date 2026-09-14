@@ -85,6 +85,7 @@ func (l *library) registerBuiltins() {
 	l.register("BOLL_MID", bollMid)
 	l.register("BOLL_UP", bollUp)
 	l.register("BOLL_DOWN", bollDown)
+	l.register("TR", trueRange)
 	l.register("ATR", atr)
 	l.register("CCI", cci)
 	l.register("WR", wr)

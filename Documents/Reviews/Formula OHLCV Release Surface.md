@@ -6,13 +6,13 @@
 
 基础变量：OPEN、HIGH、LOW、CLOSE、VOL、AMOUNT，以及 O/H/L/C/V 缩写。
 
-28 个函数：EMA、SMA、MACD、RSI、MA、WMA、STD、ROC、BOLL、CCI、WR、ABS、MAX、MIN、SUM、AVG、COUNT、REF、HHV、LLV、HHVBARS、LLVBARS、BARSLAST、CROSS、CROSSDOWN、LONGCROSS、EVERY、EXIST。
+36 个函数：MACD_DIF、MACD_DEA、MACD_HIST、BOLL_MID、BOLL_UP、BOLL_DOWN、TR、ATR、EMA、SMA、MACD、RSI、MA、WMA、STD、ROC、BOLL、CCI、WR、ABS、MAX、MIN、SUM、AVG、COUNT、REF、HHV、LLV、HHVBARS、LLVBARS、BARSLAST、CROSS、CROSSDOWN、LONGCROSS、EVERY、EXIST。
 
 BOLL 仍按现有实现返回中轨。LONGCROSS 保留项目当前定义。基础功能的字段覆盖不等于价格已复权，当前改动不改变复权口径。
 
 ## 暂时下架
 
-- 尚待算法或历史初始化验证：KDJ、ATR、OBV、FILTER。
+- 尚待算法或历史初始化验证：KDJ、OBV、FILTER。
 - 周期数据尚未确认且当前采集链未覆盖分钟数据：TF、LAST_TF、ANY_TF、EVERY_TF。
 - 缺少数据支持：PE、PB、PS、ROE、ROA、EPS、RevenueGrowth、ProfitGrowth、MarketCap、FloatMarketCap。
 - 函数内部的 AND/OR/NOT 组合，包括先赋给局部变量再传入函数的间接用法。暂时保守限制全部函数参数内的逻辑组合，避免历史布尔序列被压成当前值。最外层组合仍可用。
@@ -25,7 +25,7 @@ EMA、SMA、MACD、RSI 已恢复。递推计算保留调用方指定的历史窗
 
 - EMA：连续 period 个有效值的均值作为种子，随后按 2/(period+1) 递推。
 - SMA(series, period, weight=1)：首个有效值作为种子，支持第三个权重参数，要求 1 <= weight <= period。
-- MACD：沿用公开接口返回 DIF（快 EMA 减慢 EMA），不是柱状图。内部 DEA/HIST 的前置预热也已修复，但未新增公开函数。
+- MACD：沿用公开接口返回 DIF（快 EMA 减慢 EMA），不是柱状图。内部 DEA/HIST 的前置预热也已修复，现已开放 MACD_DIF、MACD_DEA、MACD_HIST，其中 HIST = 2 × (DIF − DEA)。
 - RSI：用 period 个有效价格变化初始化，随后使用 Wilder 平滑；平盘为 50，仅上涨为 100，仅下跌为 0。
 - 缺失或非有限输入重置递推状态，之后重新预热；HTTP 数值结果无效时返回 null，前端显示“数据不足”。
 - 持久编译及校验缓存升级为 v2，避免旧参数校验缓存影响 SMA 第三个参数。
@@ -52,3 +52,11 @@ EMA、SMA、MACD、RSI 已恢复。递推计算保留调用方指定的历史窗
 部署时需要更新 **formula、backtest、gateway 和前端静态产物**。gateway 的内置示例也随编译更新。没有执行生产数据库删除、迁移或线上重启；纯内部注册表测试仍验证完整语法，不能据此判断某函数已经重新对外开放。
 
 主要实现：`app/formula/application/formula/ohlcv_service.go`、`ohlcv_library.go`，两个服务的 `internal/svc/servicecontext.go`，以及前端 `src/dsl/availability.ts`。恢复能力时同步调整后端开放表、前端展示过滤、示例及回归用例。
+
+## 新增技术指标
+
+- BOLL_MID/BOLL_UP/BOLL_DOWN(series,n,k)：沿用样本标准差（分母 n−1），上/下轨为均值 ± k × 标准差；原 BOLL 保持返回中轨。
+- TR(H,L,C)：max(H−L, abs(H−前收盘), abs(L−前收盘))，第一根缺少前收盘时返回未知。
+- ATR(H,L,C,n)：前 n 个连续有效 TR 均值初始化，其后按 Wilder 系数 1/n 平滑；缺失后重新预热。旧 ATR(C,n) 近似写法不再接受。
+- ATR 保留调用方的历史窗口，TR 显式计入前一根行情；缓存命名空间升级 v3。
+- 回归覆盖三线数值、跳空、ATR 初始化与 Wilder 递推、预取窗口一致性、公开编译与回测入口。

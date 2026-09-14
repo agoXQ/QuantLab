@@ -22,7 +22,7 @@ func TestBacktestFormulaStackEnforcesPublicCapabilities(t *testing.T) {
 			t.Fatalf("backtest evaluated retired formula %s", expression)
 		}
 	}
-	for _, expression := range []string{"EMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)"} {
+	for _, expression := range []string{"EMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "ATR(H,L,C,14)", "TR(H,L,C)", "MACD_DIF(C,12,26,9)", "MACD_DEA(C,12,26,9)", "MACD_HIST(C,12,26,9)", "BOLL_UP(C,20,2)", "BOLL_MID(C,20,2)", "BOLL_DOWN(C,20,2)"} {
 		compiled, err := compiler.Compile(ctx, expression)
 		if err != nil || !compiled.Valid {
 			t.Fatalf("restored expression rejected: %s %+v %v", expression, compiled, err)

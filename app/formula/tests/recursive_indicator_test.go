@@ -41,7 +41,7 @@ func TestRecursiveIndicatorsPreserveRequestedHistory(t *testing.T) {
 	bars := mkBars(time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC), closes)
 	port := dp.NewInMemory()
 	port.SetBars("S", bars)
-	for _, expression := range []string{"EMA(C,20)", "SMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "MA(EMA(C,20),5)", "x := EMA(C,20); MA(x,5)"} {
+	for _, expression := range []string{"EMA(C,20)", "SMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "MACD_DEA(C,12,26,9)", "MACD_HIST(C,12,26,9)", "ATR(H,L,C,14)", "MA(EMA(C,20),5)", "x := EMA(C,20); MA(x,5)"} {
 		t.Run(expression, func(t *testing.T) {
 			plan, err := compiler.Compile(ctx, expression)
 			if err != nil || !plan.Valid {

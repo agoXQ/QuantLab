@@ -40,10 +40,10 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 		})
 	}
 	defs, err := public.ListFunctions(ctx)
-	if err != nil || len(defs) != 28 {
+	if err != nil || len(defs) != 36 {
 		t.Fatalf("catalog: %d %v", len(defs), err)
 	}
-	if def, err := public.GetFunction(ctx, "atr"); err != nil || def != nil {
+	if def, err := public.GetFunction(ctx, "kdj"); err != nil || def != nil {
 		t.Fatal("retired function details exposed")
 	}
 	for _, expression := range []string{"EMA(C,20)", "SMA(C,20)", "SMA(C,20,2)", "MACD(C,12,26,9)", "RSI(C,14)", "MA(C,20)>MA(C,5) AND V>0", "COUNT(C>O,3)", "AMOUNT > 1000", "CCI(H,L,C,14)", "WR(H,L,C,14)"} {

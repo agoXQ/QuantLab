@@ -173,37 +173,57 @@ func macdLines(args []domainInd.Arg) (series.Series, series.Series, series.Serie
 	return difSeries, deaSeries, histSeries, nil
 }
 
-// atr implements ATR(period). It is a special case because it requires
-// access to the OHLC vector rather than a single price series. The evaluator
-// dispatches it via a dedicated TR series passed as the first argument:
-// callers should write ATR(TR, n) where TR is computed by the evaluator on
-// demand. For now we accept a single price series and approximate TR as
-// |delta close|, which matches the behaviour expected by simple test cases.
-// The Backtest engine, when wired in, will pass a real TR series.
-func atr(args []domainInd.Arg) (series.Series, error) {
-	if err := requireArgs("ATR", len(args), 2); err != nil {
+// trueRange requires the previous close; the first bar and gaps remain unknown.
+func trueRange(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("TR", len(args), 3); err != nil {
 		return series.Series{}, err
 	}
 	anchor, _ := firstSeries(args)
-	s, err := asSeries("ATR", 0, args[0], anchor)
+	high, err := asSeries("TR", 0, args[0], anchor)
 	if err != nil {
 		return series.Series{}, err
 	}
-	n, err := asInt("ATR", 1, args[1])
+	low, err := asSeries("TR", 1, args[1], anchor)
 	if err != nil {
 		return series.Series{}, err
 	}
-
-	tr := make([]float64, s.Len())
-	for i := 0; i < s.Len(); i++ {
+	close, err := asSeries("TR", 2, args[2], anchor)
+	if err != nil {
+		return series.Series{}, err
+	}
+	if high.Len() != low.Len() || high.Len() != close.Len() {
+		return series.Series{}, fmtAlignError("TR")
+	}
+	out := make([]float64, high.Len())
+	for i := range out {
+		out[i] = math.NaN()
 		if i == 0 {
-			tr[i] = math.NaN()
 			continue
 		}
-		tr[i] = math.Abs(s.At(i) - s.At(i-1))
+		h, l, p := high.At(i), low.At(i), close.At(i-1)
+		if math.IsNaN(h) || math.IsNaN(l) || math.IsNaN(p) || math.IsInf(h, 0) || math.IsInf(l, 0) || math.IsInf(p, 0) || h < l {
+			continue
+		}
+		out[i] = math.Max(h-l, math.Max(math.Abs(h-p), math.Abs(l-p)))
 	}
-	trSeries, _ := s.WithValues(tr)
-	return rollingMean(trSeries, n), nil
+	result, _ := high.WithValues(out)
+	return result, nil
+}
+
+// atr uses Wilder smoothing, seeded by the mean of n consecutive true ranges.
+func atr(args []domainInd.Arg) (series.Series, error) {
+	if err := requireArgs("ATR", len(args), 4); err != nil {
+		return series.Series{}, err
+	}
+	n, err := asInt("ATR", 3, args[3])
+	if err != nil {
+		return series.Series{}, err
+	}
+	tr, err := trueRange(args[:3])
+	if err != nil {
+		return series.Series{}, err
+	}
+	return seededSmoothing(tr, n, 1/float64(n)), nil
 }
 
 // cci implements CCI(high, low, close, n): commodity channel index.
@@ -364,8 +384,11 @@ func obv(args []domainInd.Arg) (series.Series, error) {
 // EMA seeds from n consecutive finite samples. Leading warmup NaNs from
 // nested indicators are skipped; a missing sample resets the segment.
 func emaSeries(s series.Series, n int) series.Series {
+	return seededSmoothing(s, n, 2/(float64(n)+1))
+}
+
+func seededSmoothing(s series.Series, n int, alpha float64) series.Series {
 	out := make([]float64, s.Len())
-	alpha := 2.0 / float64(n+1)
 	count, sum, previous := 0, 0.0, math.NaN()
 	for i := range out {
 		out[i] = math.NaN()

@@ -181,9 +181,11 @@ func (r *registry) registerBuiltins() {
 		},
 		{
 			Name: "ATR", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
-			Description: "Average True Range: ATR(series, period)",
+			Description: "ATR(high, low, close, period): Wilder smoothing seeded by the mean of period true ranges; first bar requires previous close",
 			Args: []domainFunc.ArgDef{
-				{Name: "series", ArgType: "Series", Required: true},
+				{Name: "high", ArgType: "Series", Required: true},
+				{Name: "low", ArgType: "Series", Required: true},
+				{Name: "close", ArgType: "Series", Required: true},
 				{Name: "period", ArgType: "Number", Required: true},
 			},
 		},
@@ -400,6 +402,27 @@ func (r *registry) registerBuiltins() {
 		},
 	}
 
+	// Expose individual lines with the same parameter contract as their aliases.
+	for _, base := range builtins {
+		var descriptions map[string]string
+		switch base.Name {
+		case "MACD":
+			descriptions = map[string]string{"MACD_DIF": "Fast EMA minus slow EMA", "MACD_DEA": "EMA of DIF using the signal period", "MACD_HIST": "Histogram: 2 * (DIF - DEA)"}
+		case "BOLL":
+			descriptions = map[string]string{"BOLL_MID": "Middle band: period mean", "BOLL_UP": "Upper band: mean + k * sample standard deviation", "BOLL_DOWN": "Lower band: mean - k * sample standard deviation"}
+		}
+		for name, description := range descriptions {
+			line := base
+			line.Name = name
+			line.Description = description
+			builtins = append(builtins, line)
+		}
+	}
+	builtins = append(builtins, domainFunc.FunctionDefinition{
+		Name: "TR", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
+		Description: "TR(high, low, close): max(high-low, abs(high-previous close), abs(low-previous close)); first bar is unknown",
+		Args:        []domainFunc.ArgDef{{Name: "high", ArgType: "Series", Required: true}, {Name: "low", ArgType: "Series", Required: true}, {Name: "close", ArgType: "Series", Required: true}},
+	})
 	for _, def := range builtins {
 		r.functions[def.Name] = def
 		r.byLower[strings.ToLower(def.Name)] = def.Name
