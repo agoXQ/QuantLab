@@ -39,7 +39,7 @@ func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 				return domainCompiler.PlanTypeSignal
 			}
 			return domainCompiler.PlanTypeFilter
-		case ">", "<", ">=", "<=", "==", "!=":
+		case ">", "<", ">=", "<=", "=", "==", "!=":
 			return domainCompiler.PlanTypeFilter
 		default:
 			return domainCompiler.PlanTypeSort
@@ -74,13 +74,51 @@ func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 	case *domainAST.Assignment:
 		return p.inferPlanType(n.Value)
 	case *domainAST.Program:
-		if len(n.Statements) > 0 {
-			return p.inferPlanType(n.Statements[len(n.Statements)-1])
-		}
-		return domainCompiler.PlanTypeValue
+		return p.inferProgramPlanType(n)
 	default:
 		return domainCompiler.PlanTypeValue
 	}
+}
+
+func (p *planner) inferProgramPlanType(program *domainAST.Program) domainCompiler.PlanType {
+	locals := make(map[string]domainCompiler.PlanType)
+	last := domainCompiler.PlanTypeValue
+	for _, stmt := range program.Statements {
+		if assignment, ok := stmt.(*domainAST.Assignment); ok {
+			last = p.inferPlanTypeWithLocals(assignment.Value, locals)
+			locals[strings.ToLower(assignment.Name)] = last
+			continue
+		}
+		last = p.inferPlanTypeWithLocals(stmt, locals)
+	}
+	return last
+}
+
+func (p *planner) inferPlanTypeWithLocals(node domainAST.Node, locals map[string]domainCompiler.PlanType) domainCompiler.PlanType {
+	switch n := node.(type) {
+	case *domainAST.Identifier:
+		if planType, ok := locals[strings.ToLower(n.Name)]; ok {
+			return planType
+		}
+	case *domainAST.Assignment:
+		return p.inferPlanTypeWithLocals(n.Value, locals)
+	case *domainAST.BinaryExpression:
+		op := strings.ToUpper(n.Operator)
+		if op == "AND" || op == "OR" {
+			if p.inferPlanTypeWithLocals(n.Left, locals) == domainCompiler.PlanTypeSignal ||
+				p.inferPlanTypeWithLocals(n.Right, locals) == domainCompiler.PlanTypeSignal {
+				return domainCompiler.PlanTypeSignal
+			}
+			return domainCompiler.PlanTypeFilter
+		}
+		if op == ">" || op == "<" || op == ">=" || op == "<=" || op == "=" || op == "==" || op == "!=" {
+			return domainCompiler.PlanTypeFilter
+		}
+		return domainCompiler.PlanTypeSort
+	case *domainAST.Program:
+		return p.inferProgramPlanType(n)
+	}
+	return p.inferPlanType(node)
 }
 
 func (p *planner) isSignalExpression(node domainAST.Node) bool {
@@ -145,7 +183,7 @@ func (p *planner) inferReturnType(node domainAST.Node) (string, bool) {
 		return p.getReturnType(n)
 	case *domainAST.BinaryExpression:
 		op := strings.ToUpper(n.Operator)
-		if op == "AND" || op == "OR" || op == ">" || op == "<" || op == ">=" || op == "<=" || op == "==" || op == "!=" {
+		if op == "AND" || op == "OR" || op == ">" || op == "<" || op == ">=" || op == "<=" || op == "=" || op == "==" || op == "!=" {
 			return "Boolean", true
 		}
 		left, _ := p.inferReturnType(n.Left)

@@ -31,7 +31,7 @@ func (e *evaluator) evalBinary(c *stockContext, expr *domainAST.BinaryExpression
 	switch op {
 	case "AND", "OR":
 		return logicalCombine(left, right, op), nil
-	case ">", "<", ">=", "<=", "==", "!=":
+	case ">", "<", ">=", "<=", "=", "==", "!=":
 		return compareCombine(left, right, op), nil
 	case "+", "-", "*", "/", "%":
 		return arithmeticCombine(left, right, op)
@@ -162,7 +162,7 @@ func compareScalar(x, y float64, op string) bool {
 		return x >= y
 	case "<=":
 		return x <= y
-	case "==":
+	case "=", "==":
 		return x == y
 	case "!=":
 		return x != y

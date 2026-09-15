@@ -103,7 +103,7 @@ func (v *validator) validateBinaryExpr(expr *domainAST.BinaryExpression) []domai
 	case "AND", "OR":
 		leftType := v.inferType(expr.Left)
 		rightType := v.inferType(expr.Right)
-		if leftType != "" && leftType != "Boolean" && leftType != "Signal" {
+		if leftType != "" && leftType != "Boolean" && leftType != "Signal" && leftType != "Series" {
 			errs = append(errs, domainValidator.ValidationError{
 				Code:     domainErrors.ErrTypeError,
 				CodeStr:  "TYPE_ERROR",
@@ -111,7 +111,7 @@ func (v *validator) validateBinaryExpr(expr *domainAST.BinaryExpression) []domai
 				Severity: domainValidator.SeverityError,
 			})
 		}
-		if rightType != "" && rightType != "Boolean" && rightType != "Signal" {
+		if rightType != "" && rightType != "Boolean" && rightType != "Signal" && rightType != "Series" {
 			errs = append(errs, domainValidator.ValidationError{
 				Code:     domainErrors.ErrTypeError,
 				CodeStr:  "TYPE_ERROR",
@@ -119,7 +119,7 @@ func (v *validator) validateBinaryExpr(expr *domainAST.BinaryExpression) []domai
 				Severity: domainValidator.SeverityError,
 			})
 		}
-	case ">", "<", ">=", "<=", "==", "!=":
+	case ">", "<", ">=", "<=", "=", "==", "!=":
 		leftType := v.inferType(expr.Left)
 		rightType := v.inferType(expr.Right)
 		if leftType != "" && rightType != "" && leftType != rightType {
@@ -238,7 +238,7 @@ func compatibleArgType(expectedType, argType, fnName string) bool {
 	}
 	if expectedType == "Number" && argType == "Series" {
 		switch strings.ToUpper(fnName) {
-		case "ABS", "MAX", "MIN":
+		case "ABS", "MAX", "MIN", "REF":
 			return true
 		}
 	}
@@ -356,7 +356,7 @@ func (v *validator) inferType(node domainAST.Node) string {
 		switch op {
 		case "AND", "OR":
 			return "Boolean"
-		case ">", "<", ">=", "<=", "==", "!=":
+		case ">", "<", ">=", "<=", "=", "==", "!=":
 			return "Boolean"
 		default:
 			// Arithmetic: if either operand is Series, the result is Series.

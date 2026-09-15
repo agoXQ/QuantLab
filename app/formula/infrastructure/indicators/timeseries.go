@@ -1,6 +1,7 @@
 package indicators
 
 import (
+	"fmt"
 	"math"
 
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
@@ -8,7 +9,8 @@ import (
 )
 
 // ref implements REF(series, n): the value of `series` n bars earlier.
-// REF(s, 0) returns s. Negative n is rejected by the validator.
+// n may be a scalar or a per-bar series, which supports formulas such as
+// REF(condition, BARSLAST(condition)+1). REF(s, 0) returns s.
 func ref(args []domainInd.Arg) (series.Series, error) {
 	if err := requireArgs("REF", len(args), 2); err != nil {
 		return series.Series{}, err
@@ -18,21 +20,20 @@ func ref(args []domainInd.Arg) (series.Series, error) {
 	if err != nil {
 		return series.Series{}, err
 	}
-	n, err := asInt("REF", 1, args[1])
-	if err != nil {
-		// REF(x, 0) is a legal usage so allow zero through asInt's positive
-		// guard by upgrading the message instead of bailing here.
-		// Implementation note: asInt returns an error for n=0 because most
-		// indicators require a positive period. REF treats 0 as identity.
-		if n0, ok := tryZeroPeriod(args[1]); ok {
-			n = n0
-		} else {
-			return series.Series{}, err
-		}
+	if args[1].Kind == domainInd.ArgKindSeries && !s.AlignedWith(args[1].Series) {
+		return series.Series{}, fmt.Errorf("REF arg 2: offset series is not aligned with input")
 	}
 
 	out := make([]float64, s.Len())
 	for i := 0; i < s.Len(); i++ {
+		n, defined, err := refOffsetAt(args[1], i)
+		if err != nil {
+			return series.Series{}, err
+		}
+		if !defined {
+			out[i] = math.NaN()
+			continue
+		}
 		if i-n < 0 || i-n >= s.Len() {
 			out[i] = math.NaN()
 			continue
@@ -43,14 +44,33 @@ func ref(args []domainInd.Arg) (series.Series, error) {
 	return r, nil
 }
 
-func tryZeroPeriod(a domainInd.Arg) (int, bool) {
-	if a.Kind != domainInd.ArgKindNumber {
-		return 0, false
+func refOffsetAt(arg domainInd.Arg, index int) (int, bool, error) {
+	var raw float64
+	switch arg.Kind {
+	case domainInd.ArgKindNumber:
+		raw = arg.Number
+	case domainInd.ArgKindSeries:
+		raw = arg.Series.At(index)
+	default:
+		return 0, false, fmt.Errorf("REF arg 2: expected Number or Series offset")
 	}
-	if a.Number == 0 {
-		return 0, true
+
+	// An undefined dynamic offset yields an undefined sample, rather than
+	// failing the entire stock. This is expected before BARSLAST has a seed.
+	if math.IsNaN(raw) {
+		return 0, false, nil
 	}
-	return 0, false
+	if math.IsInf(raw, 0) {
+		return 0, false, fmt.Errorf("REF arg 2: offset must be finite")
+	}
+	n := int(raw)
+	if float64(n) != raw {
+		return 0, false, fmt.Errorf("REF arg 2: offset must be an integer, got %v", raw)
+	}
+	if n < 0 {
+		return 0, false, fmt.Errorf("REF arg 2: future offset is not allowed, got %d", n)
+	}
+	return n, true, nil
 }
 
 // barslast implements BARSLAST(condition): number of bars since condition was

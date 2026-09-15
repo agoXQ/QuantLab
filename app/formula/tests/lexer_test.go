@@ -58,6 +58,7 @@ func TestLexer_ComparisonOperators(t *testing.T) {
 		{"<", "<", domainLexer.TOKEN_LT},
 		{">=", ">=", domainLexer.TOKEN_GTE},
 		{"<=", "<=", domainLexer.TOKEN_LTE},
+		{"=", "=", domainLexer.TOKEN_EQ},
 		{"==", "==", domainLexer.TOKEN_EQ},
 		{"!=", "!=", domainLexer.TOKEN_NEQ},
 	}

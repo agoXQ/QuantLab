@@ -90,6 +90,9 @@ func TestEvaluator_FilterByMA(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Evaluate err: %v", err)
 	}
+	if res.Result.Selection == nil {
+		t.Fatalf("expected selection result, got %+v", res.Result)
+	}
 	got := res.Result.Selection.StockCodes
 	if len(got) != 1 || got[0] != "UP" {
 		t.Errorf("expected [UP], got %v", got)
@@ -191,6 +194,43 @@ func TestEvaluator_CrossSignal(t *testing.T) {
 	}
 	if len(res.Result.Selection.StockCodes) != 1 {
 		t.Errorf("expected X selected on cross, got %v", res.Result.Selection.StockCodes)
+	}
+}
+
+func TestEvaluator_ChineseAssignmentsAndDynamicRef(t *testing.T) {
+	svc, port := newEvaluatorService(t)
+	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
+
+	completeWave := mkBars(start, []float64{10, 11, 12, 13})
+	completeWave[0].High = 11 // false, then two true bars, then false
+	completeWave[3].High = 14
+	port.SetBars("COMPLETE", completeWave)
+
+	truncatedWave := mkBars(start, []float64{10, 11, 12, 13})
+	truncatedWave[3].High = 14 // starts with true, so the pre-wave bar is unknown
+	port.SetBars("TRUNCATED", truncatedWave)
+
+	const formula = `ZT:=C=H;
+连板计数:=BARSLAST(NOT(ZT));
+连板结束:=NOT(ZT) AND REF(ZT,1);
+完整波:=连板结束 AND REF(NOT(ZT),REF(连板计数,1)+1);
+选股:完整波;`
+	res, err := svc.Evaluate(context.Background(), appFormula.EvaluateRequest{
+		Formula:      formula,
+		Universe:     []string{"COMPLETE", "TRUNCATED"},
+		AsOfDate:     start.AddDate(0, 0, 3),
+		LookbackBars: 4,
+		DataPort:     port,
+	})
+	if err != nil {
+		t.Fatalf("Evaluate err: %v", err)
+	}
+	if res.Result.Selection == nil {
+		t.Fatalf("expected selection result, got %+v", res.Result)
+	}
+	got := res.Result.Selection.StockCodes
+	if len(got) != 1 || got[0] != "COMPLETE" {
+		t.Fatalf("expected [COMPLETE], got %v", got)
 	}
 }
 

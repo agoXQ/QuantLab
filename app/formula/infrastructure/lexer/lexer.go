@@ -119,7 +119,9 @@ func (l *lexer) Tokenize(_ context.Context, input string) ([]domainLexer.Token, 
 				l.readChar()
 				l.readChar()
 			} else {
-				tokens = append(tokens, l.makeToken(domainLexer.TOKEN_ILLEGAL, "=", pos, col))
+				// Formula languages such as TongdaXin use a single '=' for
+				// equality. Keep accepting '==' as well for existing formulas.
+				tokens = append(tokens, l.makeToken(domainLexer.TOKEN_EQ, "=", pos, col))
 				l.readChar()
 			}
 		case l.ch == '!':

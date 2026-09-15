@@ -231,3 +231,33 @@ func TestService_EmptyFormula(t *testing.T) {
 		t.Fatal("expected error for empty formula")
 	}
 }
+
+func TestService_CompileTongdaXinFormulaWithChineseAssignments(t *testing.T) {
+	const formula = `{2~3连板断板后，5日线持续向上选股}
+ZT:=C/REF(C,1)>=1.098 AND C=H;
+连板计数:=BARSLAST(NOT(ZT));
+连板结束:=NOT(ZT) AND REF(ZT,1);
+本波连板高度:=REF(连板计数,1);
+本波2至3板:=连板结束
+   AND (本波连板高度=2 OR 本波连板高度=3)
+   AND REF(NOT(ZT), REF(连板计数,1)+1);
+筛选周期:=17;
+曾出现2_3板:=EXIST(本波2至3板,筛选周期);
+板结束天数:=BARSLAST(本波2至3板);
+时间过滤:=板结束天数>=2 AND 板结束天数<=18;
+MA5:=MA(C,5);
+MA5持续向上:=MA5>REF(MA5,1)
+ AND REF(MA5,1)>REF(MA5,2)
+ AND REF(MA5,2)>REF(MA5,3)
+ AND REF(MA5,3)>REF(MA5,4);
+价沿5线:=C>MA5*0.995;
+选股:曾出现2_3板 AND 时间过滤 AND MA5持续向上 AND 价沿5线;`
+
+	result, err := newService().Compile(context.Background(), formula)
+	if err != nil {
+		t.Fatalf("Compile failed: %v", err)
+	}
+	if !result.Valid {
+		t.Fatalf("expected valid compile, got error %d: %s", result.ErrorCode, result.ErrorMsg)
+	}
+}
