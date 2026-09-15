@@ -19,6 +19,7 @@ service StrategyService {
   rpc GetVersion(GetVersionRequest) returns (GetVersionResponse);
   rpc SearchStrategies(SearchStrategiesRequest) returns (SearchStrategiesResponse);
   rpc ListStrategies(ListStrategiesRequest) returns (ListStrategiesResponse);
+  rpc CountStrategies(CountStrategiesRequest) returns (CountStrategiesResponse);
 }
 
 message Strategy {
@@ -132,3 +133,6 @@ message ListStrategiesResponse {
   repeated Strategy strategies = 1;
   common.Cursor cursor = 2;
 }
+
+message CountStrategiesRequest { int64 author_id = 1; }
+message CountStrategiesResponse { int64 count = 1; }

@@ -217,6 +217,7 @@ type Repository interface {
 	Update(ctx context.Context, job *BacktestJob) error
 	Get(ctx context.Context, id int64) (*BacktestJob, error)
 	List(ctx context.Context, q ListQuery) ([]*BacktestJob, error)
+	Count(ctx context.Context, q ListQuery) (int64, error)
 }
 
 // ListQuery is a coarse filter used by the API list endpoint.

@@ -53,6 +53,7 @@ type Service interface {
 	RunQueued(ctx context.Context, jobID int64) error
 	Get(ctx context.Context, jobID int64) (*backtestjob.BacktestJob, error)
 	List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.BacktestJob, error)
+	Count(ctx context.Context, q ListJobsQuery) (int64, error)
 	GetReport(ctx context.Context, jobID int64) (*domreport.PerformanceReport, error)
 	GetOrders(ctx context.Context, jobID int64) ([]*domorder.Order, error)
 	GetTrades(ctx context.Context, jobID int64) ([]*domtrade.Trade, error)
@@ -191,6 +192,17 @@ func (s *service) List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.Bac
 		VersionID:  q.VersionID,
 		Status:     q.Status,
 		Limit:      limit,
+	})
+}
+
+// Count returns an exact source-of-truth total for a filtered job set.
+// Unlike List it is not capped by the API page size.
+func (s *service) Count(ctx context.Context, q ListJobsQuery) (int64, error) {
+	return s.deps.Jobs.Count(ctx, backtestjob.ListQuery{
+		UserID:     q.UserID,
+		StrategyID: q.StrategyID,
+		VersionID:  q.VersionID,
+		Status:     q.Status,
 	})
 }
 

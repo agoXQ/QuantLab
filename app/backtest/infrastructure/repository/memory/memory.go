@@ -103,6 +103,28 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 	return out, nil
 }
 
+func (r *JobRepository) Count(_ context.Context, q backtestjob.ListQuery) (int64, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	var count int64
+	for _, j := range r.data {
+		if q.UserID != 0 && j.UserID != q.UserID {
+			continue
+		}
+		if q.StrategyID != 0 && j.StrategyID != q.StrategyID {
+			continue
+		}
+		if q.VersionID != 0 && j.VersionID != q.VersionID {
+			continue
+		}
+		if q.Status != "" && j.Status != q.Status {
+			continue
+		}
+		count++
+	}
+	return count, nil
+}
+
 // OrderRepository is an in-memory order.Repository.
 type OrderRepository struct {
 	mu    sync.RWMutex

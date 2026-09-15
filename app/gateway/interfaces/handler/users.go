@@ -1,12 +1,16 @@
 package handler
 
 import (
+	"log"
 	"net/http"
+	"sync"
 
 	"github.com/gin-gonic/gin"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	backtestpb "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
+	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
@@ -98,12 +102,46 @@ func (h *Handler) userProfile(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
+
+	// Strategy/backtest counters stored on the user row are event-driven
+	// materialized values. They can be stale when Kafka was disabled or
+	// when historical events have expired, so prefer exact counts from
+	// each owning service and retain the materialized values only as a
+	// graceful fallback while a dependency is unavailable.
+	strategyCount, backtestCount := out.StrategyCount, out.BacktestCount
+	outgoingCtx := middleware.Outgoing(c)
+	var wg sync.WaitGroup
+	if h.svc.Strategy != nil {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			count, countErr := h.svc.Strategy.CountStrategies(outgoingCtx, &strategypb.CountStrategiesRequest{AuthorId: id})
+			if countErr != nil {
+				log.Printf("[gateway] profile strategy count user=%d: %v", id, countErr)
+				return
+			}
+			strategyCount = count.GetCount()
+		}()
+	}
+	if h.svc.Backtest != nil {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			count, countErr := h.svc.Backtest.CountBacktests(outgoingCtx, &backtestpb.CountBacktestsRequest{UserId: id})
+			if countErr != nil {
+				log.Printf("[gateway] profile backtest count user=%d: %v", id, countErr)
+				return
+			}
+			backtestCount = count.GetCount()
+		}()
+	}
+	wg.Wait()
 	response.OK(c, gin.H{
 		"user":            out.User,
 		"follower_count":  out.FollowerCount,
 		"following_count": out.FollowingCount,
-		"strategy_count":  out.StrategyCount,
-		"backtest_count":  out.BacktestCount,
+		"strategy_count":  strategyCount,
+		"backtest_count":  backtestCount,
 	})
 }
 

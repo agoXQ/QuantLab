@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
-	stratErr "github.com/agoXQ/QuantLab/app/strategy/domain/errors"
 	domsync "github.com/agoXQ/QuantLab/app/strategy/domain/backtestsync"
+	stratErr "github.com/agoXQ/QuantLab/app/strategy/domain/errors"
 	domstrategy "github.com/agoXQ/QuantLab/app/strategy/domain/strategy"
 	domversion "github.com/agoXQ/QuantLab/app/strategy/domain/version"
 )
@@ -15,7 +15,7 @@ import (
 // fakeStrategyService is the minimal stub the handler needs. We only
 // care about MarkBacktested; everything else returns zero values.
 type fakeStrategyService struct {
-	calls   []int64
+	calls    []int64
 	failNext error
 }
 
@@ -39,6 +39,9 @@ func (f *fakeStrategyService) Get(context.Context, int64) (*domstrategy.Strategy
 }
 func (f *fakeStrategyService) List(context.Context, appStrategy.ListQuery) ([]*domstrategy.Strategy, error) {
 	return nil, nil
+}
+func (f *fakeStrategyService) Count(context.Context, appStrategy.ListQuery) (int64, error) {
+	return 0, nil
 }
 func (f *fakeStrategyService) Delete(context.Context, int64, int64) error { return nil }
 func (f *fakeStrategyService) CreateVersion(context.Context, appStrategy.CreateVersionRequest) (*appStrategy.CreateVersionResult, error) {

@@ -17,6 +17,7 @@ service BacktestService {
   rpc GetPositions(GetPositionsRequest) returns (GetPositionsResponse);
   rpc GetExplanations(GetExplanationsRequest) returns (GetExplanationsResponse);
   rpc ListBacktests(ListBacktestsRequest) returns (ListBacktestsResponse);
+  rpc CountBacktests(CountBacktestsRequest) returns (CountBacktestsResponse);
 }
 
 message BacktestJob {
@@ -246,3 +247,6 @@ message ListBacktestsResponse {
   repeated BacktestJob jobs = 1;
   common.Cursor cursor = 2;
 }
+
+message CountBacktestsRequest { int64 user_id = 1; }
+message CountBacktestsResponse { int64 count = 1; }

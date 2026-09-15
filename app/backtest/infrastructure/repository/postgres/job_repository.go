@@ -184,6 +184,36 @@ func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*b
 	return out, rows.Err()
 }
 
+// Count returns an exact ownership-scoped total without the List page
+// limit. Legacy rows with a NULL user_id are deliberately excluded from
+// user profile totals because they cannot be attributed to any account.
+func (r *JobRepository) Count(ctx context.Context, q backtestjob.ListQuery) (int64, error) {
+	conditions := []string{"1 = 1"}
+	args := []any{}
+	if q.UserID != 0 {
+		args = append(args, q.UserID)
+		conditions = append(conditions, fmt.Sprintf("user_id = $%d", len(args)))
+	}
+	if q.StrategyID != 0 {
+		args = append(args, q.StrategyID)
+		conditions = append(conditions, fmt.Sprintf("strategy_id = $%d", len(args)))
+	}
+	if q.VersionID != 0 {
+		args = append(args, q.VersionID)
+		conditions = append(conditions, fmt.Sprintf("version_id = $%d", len(args)))
+	}
+	if q.Status != "" {
+		args = append(args, string(q.Status))
+		conditions = append(conditions, fmt.Sprintf("status = $%d", len(args)))
+	}
+	query := fmt.Sprintf(`SELECT COUNT(*) FROM backtest_job WHERE %s`, strings.Join(conditions, " AND "))
+	var count int64
+	if err := r.db.QueryRowContext(ctx, query, args...).Scan(&count); err != nil {
+		return 0, fmt.Errorf("count backtest_job: %w", err)
+	}
+	return count, nil
+}
+
 // scannable lets scanJob accept both *sql.Row and *sql.Rows.
 type scannable interface {
 	Scan(dest ...any) error

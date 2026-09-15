@@ -198,6 +198,47 @@ func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) 
 	return out, rows.Err()
 }
 
+// Count returns an exact total using the same filters as List without
+// applying pagination.
+func (r *StrategyRepository) Count(ctx context.Context, q domstrategy.ListQuery) (int64, error) {
+	conditions := []string{"1 = 1"}
+	args := []any{}
+	if q.AuthorID != 0 {
+		args = append(args, q.AuthorID)
+		conditions = append(conditions, fmt.Sprintf("author_id = $%d", len(args)))
+	}
+	if q.Status != "" {
+		args = append(args, string(q.Status))
+		conditions = append(conditions, fmt.Sprintf("status = $%d", len(args)))
+	}
+	if q.ExcludeArchived {
+		args = append(args, string(valueobject.LifecycleStatusArchived))
+		conditions = append(conditions, fmt.Sprintf("status <> $%d", len(args)))
+	}
+	if q.Visibility != "" {
+		args = append(args, string(q.Visibility))
+		conditions = append(conditions, fmt.Sprintf("visibility = $%d", len(args)))
+	}
+	if q.Category != "" {
+		args = append(args, q.Category)
+		conditions = append(conditions, fmt.Sprintf("category = $%d", len(args)))
+	}
+	if q.Tag != "" {
+		args = append(args, strings.ToLower(strings.TrimSpace(q.Tag)))
+		conditions = append(conditions, fmt.Sprintf("$%d = ANY(tags)", len(args)))
+	}
+	if q.Keyword != "" {
+		args = append(args, "%"+strings.ToLower(q.Keyword)+"%")
+		conditions = append(conditions, fmt.Sprintf("(LOWER(title) LIKE $%d OR LOWER(COALESCE(description, '')) LIKE $%d)", len(args), len(args)))
+	}
+	query := fmt.Sprintf(`SELECT COUNT(*) FROM strategy WHERE %s`, strings.Join(conditions, " AND "))
+	var count int64
+	if err := r.db.QueryRowContext(ctx, query, args...).Scan(&count); err != nil {
+		return 0, fmt.Errorf("count strategy: %w", err)
+	}
+	return count, nil
+}
+
 // IncrementForkCount bumps the source strategy's fork counter.
 func (r *StrategyRepository) IncrementForkCount(ctx context.Context, id int64) error {
 	const stmt = `UPDATE strategy SET fork_count = fork_count + 1, updated_at = NOW() WHERE id = $1`
@@ -218,12 +259,12 @@ type scannable interface {
 
 func scanStrategy(row scannable) (*domstrategy.Strategy, error) {
 	var (
-		s            domstrategy.Strategy
-		tags         pq.StringArray
-		statusStr    string
-		visibility   string
-		publishedAt  sql.NullTime
-		archivedAt   sql.NullTime
+		s           domstrategy.Strategy
+		tags        pq.StringArray
+		statusStr   string
+		visibility  string
+		publishedAt sql.NullTime
+		archivedAt  sql.NullTime
 	)
 	err := row.Scan(
 		&s.ID, &s.AuthorID, &s.Title, &s.Description,

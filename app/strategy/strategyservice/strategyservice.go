@@ -18,6 +18,8 @@ type (
 	ArchiveStrategyResponse  = pb.ArchiveStrategyResponse
 	CreateStrategyRequest    = pb.CreateStrategyRequest
 	CreateStrategyResponse   = pb.CreateStrategyResponse
+	CountStrategiesRequest   = pb.CountStrategiesRequest
+	CountStrategiesResponse  = pb.CountStrategiesResponse
 	CreateVersionRequest     = pb.CreateVersionRequest
 	CreateVersionResponse    = pb.CreateVersionResponse
 	DeleteStrategyRequest    = pb.DeleteStrategyRequest
@@ -54,6 +56,7 @@ type (
 		GetVersion(ctx context.Context, in *GetVersionRequest, opts ...grpc.CallOption) (*GetVersionResponse, error)
 		SearchStrategies(ctx context.Context, in *SearchStrategiesRequest, opts ...grpc.CallOption) (*SearchStrategiesResponse, error)
 		ListStrategies(ctx context.Context, in *ListStrategiesRequest, opts ...grpc.CallOption) (*ListStrategiesResponse, error)
+		CountStrategies(ctx context.Context, in *CountStrategiesRequest, opts ...grpc.CallOption) (*CountStrategiesResponse, error)
 	}
 
 	defaultStrategyService struct {
@@ -125,4 +128,9 @@ func (m *defaultStrategyService) SearchStrategies(ctx context.Context, in *Searc
 func (m *defaultStrategyService) ListStrategies(ctx context.Context, in *ListStrategiesRequest, opts ...grpc.CallOption) (*ListStrategiesResponse, error) {
 	client := pb.NewStrategyServiceClient(m.cli.Conn())
 	return client.ListStrategies(ctx, in, opts...)
+}
+
+func (m *defaultStrategyService) CountStrategies(ctx context.Context, in *CountStrategiesRequest, opts ...grpc.CallOption) (*CountStrategiesResponse, error) {
+	client := pb.NewStrategyServiceClient(m.cli.Conn())
+	return client.CountStrategies(ctx, in, opts...)
 }

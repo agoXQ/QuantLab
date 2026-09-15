@@ -31,6 +31,7 @@ const (
 	StrategyService_GetVersion_FullMethodName       = "/strategy.StrategyService/GetVersion"
 	StrategyService_SearchStrategies_FullMethodName = "/strategy.StrategyService/SearchStrategies"
 	StrategyService_ListStrategies_FullMethodName   = "/strategy.StrategyService/ListStrategies"
+	StrategyService_CountStrategies_FullMethodName  = "/strategy.StrategyService/CountStrategies"
 )
 
 // StrategyServiceClient is the client API for StrategyService service.
@@ -49,6 +50,7 @@ type StrategyServiceClient interface {
 	GetVersion(ctx context.Context, in *GetVersionRequest, opts ...grpc.CallOption) (*GetVersionResponse, error)
 	SearchStrategies(ctx context.Context, in *SearchStrategiesRequest, opts ...grpc.CallOption) (*SearchStrategiesResponse, error)
 	ListStrategies(ctx context.Context, in *ListStrategiesRequest, opts ...grpc.CallOption) (*ListStrategiesResponse, error)
+	CountStrategies(ctx context.Context, in *CountStrategiesRequest, opts ...grpc.CallOption) (*CountStrategiesResponse, error)
 }
 
 type strategyServiceClient struct {
@@ -179,6 +181,16 @@ func (c *strategyServiceClient) ListStrategies(ctx context.Context, in *ListStra
 	return out, nil
 }
 
+func (c *strategyServiceClient) CountStrategies(ctx context.Context, in *CountStrategiesRequest, opts ...grpc.CallOption) (*CountStrategiesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CountStrategiesResponse)
+	err := c.cc.Invoke(ctx, StrategyService_CountStrategies_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // StrategyServiceServer is the server API for StrategyService service.
 // All implementations must embed UnimplementedStrategyServiceServer
 // for forward compatibility.
@@ -195,6 +207,7 @@ type StrategyServiceServer interface {
 	GetVersion(context.Context, *GetVersionRequest) (*GetVersionResponse, error)
 	SearchStrategies(context.Context, *SearchStrategiesRequest) (*SearchStrategiesResponse, error)
 	ListStrategies(context.Context, *ListStrategiesRequest) (*ListStrategiesResponse, error)
+	CountStrategies(context.Context, *CountStrategiesRequest) (*CountStrategiesResponse, error)
 	mustEmbedUnimplementedStrategyServiceServer()
 }
 
@@ -240,6 +253,9 @@ func (UnimplementedStrategyServiceServer) SearchStrategies(context.Context, *Sea
 }
 func (UnimplementedStrategyServiceServer) ListStrategies(context.Context, *ListStrategiesRequest) (*ListStrategiesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListStrategies not implemented")
+}
+func (UnimplementedStrategyServiceServer) CountStrategies(context.Context, *CountStrategiesRequest) (*CountStrategiesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountStrategies not implemented")
 }
 func (UnimplementedStrategyServiceServer) mustEmbedUnimplementedStrategyServiceServer() {}
 func (UnimplementedStrategyServiceServer) testEmbeddedByValue()                         {}
@@ -478,6 +494,24 @@ func _StrategyService_ListStrategies_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _StrategyService_CountStrategies_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CountStrategiesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StrategyServiceServer).CountStrategies(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StrategyService_CountStrategies_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StrategyServiceServer).CountStrategies(ctx, req.(*CountStrategiesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // StrategyService_ServiceDesc is the grpc.ServiceDesc for StrategyService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -532,6 +566,10 @@ var StrategyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListStrategies",
 			Handler:    _StrategyService_ListStrategies_Handler,
+		},
+		{
+			MethodName: "CountStrategies",
+			Handler:    _StrategyService_CountStrategies_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

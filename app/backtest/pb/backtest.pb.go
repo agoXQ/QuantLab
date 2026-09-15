@@ -2238,6 +2238,94 @@ func (x *ListBacktestsResponse) GetCursor() *v1.Cursor {
 	return nil
 }
 
+type CountBacktestsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountBacktestsRequest) Reset() {
+	*x = CountBacktestsRequest{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountBacktestsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountBacktestsRequest) ProtoMessage() {}
+
+func (x *CountBacktestsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountBacktestsRequest.ProtoReflect.Descriptor instead.
+func (*CountBacktestsRequest) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *CountBacktestsRequest) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type CountBacktestsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Count         int64                  `protobuf:"varint,1,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CountBacktestsResponse) Reset() {
+	*x = CountBacktestsResponse{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CountBacktestsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CountBacktestsResponse) ProtoMessage() {}
+
+func (x *CountBacktestsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CountBacktestsResponse.ProtoReflect.Descriptor instead.
+func (*CountBacktestsResponse) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *CountBacktestsResponse) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
 var File_api_backtest_v1_backtest_proto protoreflect.FileDescriptor
 
 const file_api_backtest_v1_backtest_proto_rawDesc = "" +
@@ -2444,7 +2532,11 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"version_id\x18\x05 \x01(\x03R\tversionId\"j\n" +
 	"\x15ListBacktestsResponse\x12)\n" +
 	"\x04jobs\x18\x01 \x03(\v2\x15.backtest.BacktestJobR\x04jobs\x12&\n" +
-	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor2\xa4\x06\n" +
+	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\"0\n" +
+	"\x15CountBacktestsRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\".\n" +
+	"\x16CountBacktestsResponse\x12\x14\n" +
+	"\x05count\x18\x01 \x01(\x03R\x05count2\xf9\x06\n" +
 	"\x0fBacktestService\x12S\n" +
 	"\x0eCreateBacktest\x12\x1f.backtest.CreateBacktestRequest\x1a .backtest.CreateBacktestResponse\x12J\n" +
 	"\vGetBacktest\x12\x1c.backtest.GetBacktestRequest\x1a\x1d.backtest.GetBacktestResponse\x12S\n" +
@@ -2455,7 +2547,8 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\tGetTrades\x12\x1a.backtest.GetTradesRequest\x1a\x1b.backtest.GetTradesResponse\x12M\n" +
 	"\fGetPositions\x12\x1d.backtest.GetPositionsRequest\x1a\x1e.backtest.GetPositionsResponse\x12V\n" +
 	"\x0fGetExplanations\x12 .backtest.GetExplanationsRequest\x1a!.backtest.GetExplanationsResponse\x12P\n" +
-	"\rListBacktests\x12\x1e.backtest.ListBacktestsRequest\x1a\x1f.backtest.ListBacktestsResponseB+Z)github.com/agoXQ/QuantLab/app/backtest/pbb\x06proto3"
+	"\rListBacktests\x12\x1e.backtest.ListBacktestsRequest\x1a\x1f.backtest.ListBacktestsResponse\x12S\n" +
+	"\x0eCountBacktests\x12\x1f.backtest.CountBacktestsRequest\x1a .backtest.CountBacktestsResponseB+Z)github.com/agoXQ/QuantLab/app/backtest/pbb\x06proto3"
 
 var (
 	file_api_backtest_v1_backtest_proto_rawDescOnce sync.Once
@@ -2469,7 +2562,7 @@ func file_api_backtest_v1_backtest_proto_rawDescGZIP() []byte {
 	return file_api_backtest_v1_backtest_proto_rawDescData
 }
 
-var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*BacktestJob)(nil),             // 0: backtest.BacktestJob
 	(*BacktestConfig)(nil),          // 1: backtest.BacktestConfig
@@ -2503,7 +2596,9 @@ var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*GetExplanationsResponse)(nil), // 29: backtest.GetExplanationsResponse
 	(*ListBacktestsRequest)(nil),    // 30: backtest.ListBacktestsRequest
 	(*ListBacktestsResponse)(nil),   // 31: backtest.ListBacktestsResponse
-	(*v1.Cursor)(nil),               // 32: common.Cursor
+	(*CountBacktestsRequest)(nil),   // 32: backtest.CountBacktestsRequest
+	(*CountBacktestsResponse)(nil),  // 33: backtest.CountBacktestsResponse
+	(*v1.Cursor)(nil),               // 34: common.Cursor
 }
 var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	3,  // 0: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
@@ -2511,12 +2606,12 @@ var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	1,  // 2: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
 	0,  // 3: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
 	2,  // 4: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
-	32, // 5: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
-	32, // 6: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
+	34, // 5: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
+	34, // 6: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
 	5,  // 7: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
-	32, // 8: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
+	34, // 8: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
 	4,  // 9: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
-	32, // 10: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
+	34, // 10: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
 	6,  // 11: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
 	23, // 12: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
 	23, // 13: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
@@ -2526,9 +2621,9 @@ var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	25, // 17: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
 	26, // 18: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
 	27, // 19: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
-	32, // 20: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
+	34, // 20: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
 	0,  // 21: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
-	32, // 22: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
+	34, // 22: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
 	7,  // 23: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
 	9,  // 24: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
 	11, // 25: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
@@ -2539,18 +2634,20 @@ var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	21, // 30: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
 	28, // 31: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
 	30, // 32: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
-	8,  // 33: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
-	10, // 34: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
-	12, // 35: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
-	14, // 36: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
-	16, // 37: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
-	19, // 38: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
-	20, // 39: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
-	22, // 40: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
-	29, // 41: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
-	31, // 42: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
-	33, // [33:43] is the sub-list for method output_type
-	23, // [23:33] is the sub-list for method input_type
+	32, // 33: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
+	8,  // 34: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
+	10, // 35: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
+	12, // 36: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
+	14, // 37: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
+	16, // 38: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
+	19, // 39: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
+	20, // 40: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
+	22, // 41: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
+	29, // 42: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
+	31, // 43: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
+	33, // 44: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
+	34, // [34:45] is the sub-list for method output_type
+	23, // [23:34] is the sub-list for method input_type
 	23, // [23:23] is the sub-list for extension type_name
 	23, // [23:23] is the sub-list for extension extendee
 	0,  // [0:23] is the sub-list for field type_name
@@ -2567,7 +2664,7 @@ func file_api_backtest_v1_backtest_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_backtest_v1_backtest_proto_rawDesc), len(file_api_backtest_v1_backtest_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

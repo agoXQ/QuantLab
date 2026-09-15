@@ -19,24 +19,24 @@ import (
 
 // Strategy is the aggregate root.
 type Strategy struct {
-	ID               int64                    `json:"id"`
-	AuthorID         int64                    `json:"author_id"`
-	Title            string                   `json:"title"`
-	Description      string                   `json:"description,omitempty"`
-	Category         string                   `json:"category,omitempty"`
-	Tags             []string                 `json:"tags,omitempty"`
-	CurrentVersionID int64                    `json:"current_version_id,omitempty"`
+	ID               int64                       `json:"id"`
+	AuthorID         int64                       `json:"author_id"`
+	Title            string                      `json:"title"`
+	Description      string                      `json:"description,omitempty"`
+	Category         string                      `json:"category,omitempty"`
+	Tags             []string                    `json:"tags,omitempty"`
+	CurrentVersionID int64                       `json:"current_version_id,omitempty"`
 	Status           valueobject.LifecycleStatus `json:"status"`
-	Visibility       valueobject.Visibility    `json:"visibility"`
+	Visibility       valueobject.Visibility      `json:"visibility"`
 	// Source records the strategy this one was forked from (zero when
 	// the strategy is original). Forwarded into events so Ranking can
 	// build the lineage tree.
-	SourceStrategyID int64     `json:"source_strategy_id,omitempty"`
-	ViewCount        int64     `json:"view_count"`
-	FavoriteCount    int64     `json:"favorite_count"`
-	ForkCount        int64     `json:"fork_count"`
-	CreatedAt        time.Time `json:"created_at"`
-	UpdatedAt        time.Time `json:"updated_at"`
+	SourceStrategyID int64      `json:"source_strategy_id,omitempty"`
+	ViewCount        int64      `json:"view_count"`
+	FavoriteCount    int64      `json:"favorite_count"`
+	ForkCount        int64      `json:"fork_count"`
+	CreatedAt        time.Time  `json:"created_at"`
+	UpdatedAt        time.Time  `json:"updated_at"`
 	PublishedAt      *time.Time `json:"published_at,omitempty"`
 	ArchivedAt       *time.Time `json:"archived_at,omitempty"`
 }
@@ -229,6 +229,7 @@ type Repository interface {
 	Update(ctx context.Context, s *Strategy) error
 	Get(ctx context.Context, id int64) (*Strategy, error)
 	List(ctx context.Context, q ListQuery) ([]*Strategy, error)
+	Count(ctx context.Context, q ListQuery) (int64, error)
 	IncrementForkCount(ctx context.Context, id int64) error
 }
 
@@ -248,4 +249,7 @@ type ListQuery struct {
 	Sort   string
 	Limit  int
 	Offset int
+	// ExcludeArchived keeps profile totals aligned with the lifecycle
+	// counter semantics: archived strategies are no longer active.
+	ExcludeArchived bool
 }

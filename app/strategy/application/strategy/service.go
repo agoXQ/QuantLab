@@ -21,6 +21,7 @@ type Service interface {
 	Update(ctx context.Context, req UpdateRequest) (*domstrategy.Strategy, error)
 	Get(ctx context.Context, id int64) (*domstrategy.Strategy, error)
 	List(ctx context.Context, q ListQuery) ([]*domstrategy.Strategy, error)
+	Count(ctx context.Context, q ListQuery) (int64, error)
 	Delete(ctx context.Context, id int64, callerID int64) error
 
 	CreateVersion(ctx context.Context, req CreateVersionRequest) (*CreateVersionResult, error)

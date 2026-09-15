@@ -69,6 +69,9 @@ func (f *fakeBacktestService) Get(context.Context, int64) (*backtestjob.Backtest
 func (f *fakeBacktestService) List(context.Context, appBacktest.ListJobsQuery) ([]*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+func (f *fakeBacktestService) Count(context.Context, appBacktest.ListJobsQuery) (int64, error) {
+	return 0, nil
+}
 func (f *fakeBacktestService) GetReport(context.Context, int64) (*domreport.PerformanceReport, error) {
 	return nil, nil
 }

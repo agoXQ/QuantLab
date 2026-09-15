@@ -72,3 +72,8 @@ func (s *BacktestServiceServer) ListBacktests(ctx context.Context, in *pb.ListBa
 	l := logic.NewListBacktestsLogic(ctx, s.svcCtx)
 	return l.ListBacktests(in)
 }
+
+func (s *BacktestServiceServer) CountBacktests(ctx context.Context, in *pb.CountBacktestsRequest) (*pb.CountBacktestsResponse, error) {
+	l := logic.NewCountBacktestsLogic(ctx, s.svcCtx)
+	return l.CountBacktests(in)
+}

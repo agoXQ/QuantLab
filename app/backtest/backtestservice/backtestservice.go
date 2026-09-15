@@ -20,6 +20,8 @@ type (
 	CancelBacktestResponse  = pb.CancelBacktestResponse
 	CreateBacktestRequest   = pb.CreateBacktestRequest
 	CreateBacktestResponse  = pb.CreateBacktestResponse
+	CountBacktestsRequest   = pb.CountBacktestsRequest
+	CountBacktestsResponse  = pb.CountBacktestsResponse
 	BacktestExplanation     = pb.BacktestExplanation
 	ExplanationOrder        = pb.ExplanationOrder
 	ExplanationPortfolio    = pb.ExplanationPortfolio
@@ -57,6 +59,7 @@ type (
 		GetPositions(ctx context.Context, in *GetPositionsRequest, opts ...grpc.CallOption) (*GetPositionsResponse, error)
 		GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error)
 		ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error)
+		CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error)
 	}
 
 	defaultBacktestService struct {
@@ -118,4 +121,9 @@ func (m *defaultBacktestService) GetExplanations(ctx context.Context, in *GetExp
 func (m *defaultBacktestService) ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error) {
 	client := pb.NewBacktestServiceClient(m.cli.Conn())
 	return client.ListBacktests(ctx, in, opts...)
+}
+
+func (m *defaultBacktestService) CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error) {
+	client := pb.NewBacktestServiceClient(m.cli.Conn())
+	return client.CountBacktests(ctx, in, opts...)
 }

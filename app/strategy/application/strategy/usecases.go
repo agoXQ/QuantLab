@@ -103,6 +103,20 @@ func (s *service) List(ctx context.Context, q ListQuery) ([]*domstrategy.Strateg
 	})
 }
 
+// Count returns the exact total matching the same visibility filters as
+// List without inheriting its page-size limit.
+func (s *service) Count(ctx context.Context, q ListQuery) (int64, error) {
+	return s.deps.Strategies.Count(ctx, domstrategy.ListQuery{
+		AuthorID:        q.AuthorID,
+		Status:          q.Status,
+		Visibility:      q.Visibility,
+		Category:        q.Category,
+		Tag:             q.Tag,
+		Keyword:         q.Keyword,
+		ExcludeArchived: true,
+	})
+}
+
 // Delete archives the strategy. The MVP keeps the row around (no hard
 // delete) so downstream Ranking / Notification consumers see the
 // archive event and stop publishing the strategy.

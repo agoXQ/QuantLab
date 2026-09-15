@@ -90,6 +90,18 @@ func (r *StrategyRepository) List(_ context.Context, q domstrategy.ListQuery) ([
 	return out, nil
 }
 
+func (r *StrategyRepository) Count(_ context.Context, q domstrategy.ListQuery) (int64, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	var count int64
+	for _, s := range r.data {
+		if matches(s, q) {
+			count++
+		}
+	}
+	return count, nil
+}
+
 func (r *StrategyRepository) IncrementForkCount(_ context.Context, id int64) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -106,6 +118,9 @@ func matches(s *domstrategy.Strategy, q domstrategy.ListQuery) bool {
 		return false
 	}
 	if q.Status != "" && s.Status != q.Status {
+		return false
+	}
+	if q.ExcludeArchived && s.Status == valueobject.LifecycleStatusArchived {
 		return false
 	}
 	if q.Visibility != "" && s.Visibility != q.Visibility {

@@ -82,3 +82,8 @@ func (s *StrategyServiceServer) ListStrategies(ctx context.Context, in *pb.ListS
 	l := logic.NewListStrategiesLogic(ctx, s.svcCtx)
 	return l.ListStrategies(in)
 }
+
+func (s *StrategyServiceServer) CountStrategies(ctx context.Context, in *pb.CountStrategiesRequest) (*pb.CountStrategiesResponse, error) {
+	l := logic.NewCountStrategiesLogic(ctx, s.svcCtx)
+	return l.CountStrategies(in)
+}

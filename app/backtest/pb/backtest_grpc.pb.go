@@ -29,6 +29,7 @@ const (
 	BacktestService_GetPositions_FullMethodName    = "/backtest.BacktestService/GetPositions"
 	BacktestService_GetExplanations_FullMethodName = "/backtest.BacktestService/GetExplanations"
 	BacktestService_ListBacktests_FullMethodName   = "/backtest.BacktestService/ListBacktests"
+	BacktestService_CountBacktests_FullMethodName  = "/backtest.BacktestService/CountBacktests"
 )
 
 // BacktestServiceClient is the client API for BacktestService service.
@@ -45,6 +46,7 @@ type BacktestServiceClient interface {
 	GetPositions(ctx context.Context, in *GetPositionsRequest, opts ...grpc.CallOption) (*GetPositionsResponse, error)
 	GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error)
 	ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error)
+	CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error)
 }
 
 type backtestServiceClient struct {
@@ -155,6 +157,16 @@ func (c *backtestServiceClient) ListBacktests(ctx context.Context, in *ListBackt
 	return out, nil
 }
 
+func (c *backtestServiceClient) CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CountBacktestsResponse)
+	err := c.cc.Invoke(ctx, BacktestService_CountBacktests_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BacktestServiceServer is the server API for BacktestService service.
 // All implementations must embed UnimplementedBacktestServiceServer
 // for forward compatibility.
@@ -169,6 +181,7 @@ type BacktestServiceServer interface {
 	GetPositions(context.Context, *GetPositionsRequest) (*GetPositionsResponse, error)
 	GetExplanations(context.Context, *GetExplanationsRequest) (*GetExplanationsResponse, error)
 	ListBacktests(context.Context, *ListBacktestsRequest) (*ListBacktestsResponse, error)
+	CountBacktests(context.Context, *CountBacktestsRequest) (*CountBacktestsResponse, error)
 	mustEmbedUnimplementedBacktestServiceServer()
 }
 
@@ -208,6 +221,9 @@ func (UnimplementedBacktestServiceServer) GetExplanations(context.Context, *GetE
 }
 func (UnimplementedBacktestServiceServer) ListBacktests(context.Context, *ListBacktestsRequest) (*ListBacktestsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListBacktests not implemented")
+}
+func (UnimplementedBacktestServiceServer) CountBacktests(context.Context, *CountBacktestsRequest) (*CountBacktestsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountBacktests not implemented")
 }
 func (UnimplementedBacktestServiceServer) mustEmbedUnimplementedBacktestServiceServer() {}
 func (UnimplementedBacktestServiceServer) testEmbeddedByValue()                         {}
@@ -410,6 +426,24 @@ func _BacktestService_ListBacktests_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BacktestService_CountBacktests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CountBacktestsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).CountBacktests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_CountBacktests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).CountBacktests(ctx, req.(*CountBacktestsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BacktestService_ServiceDesc is the grpc.ServiceDesc for BacktestService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -456,6 +490,10 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListBacktests",
 			Handler:    _BacktestService_ListBacktests_Handler,
+		},
+		{
+			MethodName: "CountBacktests",
+			Handler:    _BacktestService_CountBacktests_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
