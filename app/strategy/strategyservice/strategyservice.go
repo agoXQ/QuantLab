@@ -14,38 +14,41 @@ import (
 )
 
 type (
-	ArchiveStrategyRequest   = pb.ArchiveStrategyRequest
-	ArchiveStrategyResponse  = pb.ArchiveStrategyResponse
-	CreateStrategyRequest    = pb.CreateStrategyRequest
-	CreateStrategyResponse   = pb.CreateStrategyResponse
-	CountStrategiesRequest   = pb.CountStrategiesRequest
-	CountStrategiesResponse  = pb.CountStrategiesResponse
-	CreateVersionRequest     = pb.CreateVersionRequest
-	CreateVersionResponse    = pb.CreateVersionResponse
-	DeleteStrategyRequest    = pb.DeleteStrategyRequest
-	DeleteStrategyResponse   = pb.DeleteStrategyResponse
-	ForkStrategyRequest      = pb.ForkStrategyRequest
-	ForkStrategyResponse     = pb.ForkStrategyResponse
-	GetStrategyRequest       = pb.GetStrategyRequest
-	GetStrategyResponse      = pb.GetStrategyResponse
-	GetVersionRequest        = pb.GetVersionRequest
-	GetVersionResponse       = pb.GetVersionResponse
-	ListStrategiesRequest    = pb.ListStrategiesRequest
-	ListStrategiesResponse   = pb.ListStrategiesResponse
-	ListVersionsRequest      = pb.ListVersionsRequest
-	ListVersionsResponse     = pb.ListVersionsResponse
-	PublishStrategyRequest   = pb.PublishStrategyRequest
-	PublishStrategyResponse  = pb.PublishStrategyResponse
-	SearchStrategiesRequest  = pb.SearchStrategiesRequest
-	SearchStrategiesResponse = pb.SearchStrategiesResponse
-	Strategy                 = pb.Strategy
-	StrategyVersion          = pb.StrategyVersion
-	UpdateStrategyRequest    = pb.UpdateStrategyRequest
-	UpdateStrategyResponse   = pb.UpdateStrategyResponse
+	ArchiveStrategyRequest     = pb.ArchiveStrategyRequest
+	ArchiveStrategyResponse    = pb.ArchiveStrategyResponse
+	CreateStrategyRequest      = pb.CreateStrategyRequest
+	CreateStrategyResponse     = pb.CreateStrategyResponse
+	CountStrategiesRequest     = pb.CountStrategiesRequest
+	CountStrategiesResponse    = pb.CountStrategiesResponse
+	CreateVersionRequest       = pb.CreateVersionRequest
+	CreateVersionResponse      = pb.CreateVersionResponse
+	DeleteStrategyRequest      = pb.DeleteStrategyRequest
+	DeleteStrategyResponse     = pb.DeleteStrategyResponse
+	ForkStrategyRequest        = pb.ForkStrategyRequest
+	ForkStrategyResponse       = pb.ForkStrategyResponse
+	GetStrategyRequest         = pb.GetStrategyRequest
+	GetStrategyResponse        = pb.GetStrategyResponse
+	RecordStrategyViewRequest  = pb.RecordStrategyViewRequest
+	RecordStrategyViewResponse = pb.RecordStrategyViewResponse
+	GetVersionRequest          = pb.GetVersionRequest
+	GetVersionResponse         = pb.GetVersionResponse
+	ListStrategiesRequest      = pb.ListStrategiesRequest
+	ListStrategiesResponse     = pb.ListStrategiesResponse
+	ListVersionsRequest        = pb.ListVersionsRequest
+	ListVersionsResponse       = pb.ListVersionsResponse
+	PublishStrategyRequest     = pb.PublishStrategyRequest
+	PublishStrategyResponse    = pb.PublishStrategyResponse
+	SearchStrategiesRequest    = pb.SearchStrategiesRequest
+	SearchStrategiesResponse   = pb.SearchStrategiesResponse
+	Strategy                   = pb.Strategy
+	StrategyVersion            = pb.StrategyVersion
+	UpdateStrategyRequest      = pb.UpdateStrategyRequest
+	UpdateStrategyResponse     = pb.UpdateStrategyResponse
 
 	StrategyService interface {
 		CreateStrategy(ctx context.Context, in *CreateStrategyRequest, opts ...grpc.CallOption) (*CreateStrategyResponse, error)
 		GetStrategy(ctx context.Context, in *GetStrategyRequest, opts ...grpc.CallOption) (*GetStrategyResponse, error)
+		RecordStrategyView(ctx context.Context, in *RecordStrategyViewRequest, opts ...grpc.CallOption) (*RecordStrategyViewResponse, error)
 		UpdateStrategy(ctx context.Context, in *UpdateStrategyRequest, opts ...grpc.CallOption) (*UpdateStrategyResponse, error)
 		DeleteStrategy(ctx context.Context, in *DeleteStrategyRequest, opts ...grpc.CallOption) (*DeleteStrategyResponse, error)
 		PublishStrategy(ctx context.Context, in *PublishStrategyRequest, opts ...grpc.CallOption) (*PublishStrategyResponse, error)
@@ -78,6 +81,11 @@ func (m *defaultStrategyService) CreateStrategy(ctx context.Context, in *CreateS
 func (m *defaultStrategyService) GetStrategy(ctx context.Context, in *GetStrategyRequest, opts ...grpc.CallOption) (*GetStrategyResponse, error) {
 	client := pb.NewStrategyServiceClient(m.cli.Conn())
 	return client.GetStrategy(ctx, in, opts...)
+}
+
+func (m *defaultStrategyService) RecordStrategyView(ctx context.Context, in *RecordStrategyViewRequest, opts ...grpc.CallOption) (*RecordStrategyViewResponse, error) {
+	client := pb.NewStrategyServiceClient(m.cli.Conn())
+	return client.RecordStrategyView(ctx, in, opts...)
 }
 
 func (m *defaultStrategyService) UpdateStrategy(ctx context.Context, in *UpdateStrategyRequest, opts ...grpc.CallOption) (*UpdateStrategyResponse, error) {

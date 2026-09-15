@@ -18,9 +18,9 @@ func TestEndToEnd(t *testing.T) {
 	ctx := context.Background()
 
 	created, err := fx.svc.Create(ctx, appStrategy.CreateRequest{
-		AuthorID: 7,
-		Title:    "Mean reversion",
-		Tags:     []string{"meanrev", " factor "},
+		AuthorID:   7,
+		Title:      "Mean reversion",
+		Tags:       []string{"meanrev", " factor "},
 		Visibility: valueobject.VisibilityPrivate,
 	})
 	if err != nil {
@@ -139,6 +139,33 @@ func TestPrivateForkRejected(t *testing.T) {
 	})
 	if !errors.Is(err, stratErr.ErrNotOwner) {
 		t.Fatalf("expected ErrNotOwner forking private strategy, got %v", err)
+	}
+}
+
+func TestRecordViewIncrementsAndReturnsLatestCount(t *testing.T) {
+	fx := newFixture(t)
+	ctx := context.Background()
+	created, err := fx.svc.Create(ctx, appStrategy.CreateRequest{AuthorID: 1, Title: "viewed"})
+	if err != nil {
+		t.Fatalf("Create: %v", err)
+	}
+
+	for want := int64(1); want <= 3; want++ {
+		got, err := fx.svc.RecordView(ctx, created.Strategy.ID)
+		if err != nil {
+			t.Fatalf("RecordView %d: %v", want, err)
+		}
+		if got != want {
+			t.Fatalf("RecordView %d returned %d, want %d", want, got, want)
+		}
+	}
+
+	stored, err := fx.svc.Get(ctx, created.Strategy.ID)
+	if err != nil {
+		t.Fatalf("Get: %v", err)
+	}
+	if stored.ViewCount != 3 {
+		t.Fatalf("stored ViewCount = %d, want 3", stored.ViewCount)
 	}
 }
 

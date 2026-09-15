@@ -159,6 +159,12 @@ func (h *Handler) strategyGet(c *gin.Context) {
 		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
 		return
 	}
+	view, err := h.svc.Strategy.RecordStrategyView(middleware.Outgoing(c), &strategypb.RecordStrategyViewRequest{StrategyId: id})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	out.Strategy.ViewCount = view.GetViewCount()
 	response.OK(c, gin.H{"strategy": out.Strategy})
 }
 

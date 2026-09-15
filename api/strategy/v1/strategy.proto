@@ -9,6 +9,7 @@ import "api/common/v1/common.proto";
 service StrategyService {
   rpc CreateStrategy(CreateStrategyRequest) returns (CreateStrategyResponse);
   rpc GetStrategy(GetStrategyRequest) returns (GetStrategyResponse);
+  rpc RecordStrategyView(RecordStrategyViewRequest) returns (RecordStrategyViewResponse);
   rpc UpdateStrategy(UpdateStrategyRequest) returns (UpdateStrategyResponse);
   rpc DeleteStrategy(DeleteStrategyRequest) returns (DeleteStrategyResponse);
   rpc PublishStrategy(PublishStrategyRequest) returns (PublishStrategyResponse);
@@ -65,6 +66,11 @@ message CreateStrategyResponse { int64 strategy_id = 1; }
 
 message GetStrategyRequest { int64 strategy_id = 1; }
 message GetStrategyResponse { Strategy strategy = 1; }
+
+// RecordStrategyView is deliberately separate from GetStrategy: internal
+// service lookups must not inflate the public detail-page view counter.
+message RecordStrategyViewRequest { int64 strategy_id = 1; }
+message RecordStrategyViewResponse { int64 view_count = 1; }
 
 message UpdateStrategyRequest {
   int64 strategy_id = 1;

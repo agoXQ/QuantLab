@@ -77,12 +77,9 @@ func (r *StrategyRepository) Update(ctx context.Context, s *domstrategy.Strategy
 			status             = $7,
 			visibility         = $8,
 			source_strategy_id = NULLIF($9, 0),
-			view_count         = $10,
-			favorite_count     = $11,
-			fork_count         = $12,
-			updated_at         = $13,
-			published_at       = $14,
-			archived_at        = $15
+			updated_at         = $10,
+			published_at       = $11,
+			archived_at        = $12
 		WHERE id = $1`
 	res, err := r.db.ExecContext(ctx, stmt,
 		s.ID,
@@ -94,7 +91,6 @@ func (r *StrategyRepository) Update(ctx context.Context, s *domstrategy.Strategy
 		string(s.Status),
 		string(s.Visibility),
 		s.SourceStrategyID,
-		s.ViewCount, s.FavoriteCount, s.ForkCount,
 		s.UpdatedAt, s.PublishedAt, s.ArchivedAt,
 	)
 	if err != nil {
@@ -122,6 +118,20 @@ func (r *StrategyRepository) Get(ctx context.Context, id int64) (*domstrategy.St
 		return nil, stratErr.ErrStrategyNotFound
 	}
 	return s, err
+}
+
+// IncrementViewCount atomically bumps and returns the strategy's view count.
+// The single UPDATE is safe under concurrent detail-page requests.
+func (r *StrategyRepository) IncrementViewCount(ctx context.Context, id int64) (int64, error) {
+	const stmt = `UPDATE strategy SET view_count = view_count + 1 WHERE id = $1 RETURNING view_count`
+	var count int64
+	if err := r.db.QueryRowContext(ctx, stmt, id).Scan(&count); err != nil {
+		if err == sql.ErrNoRows {
+			return 0, stratErr.ErrStrategyNotFound
+		}
+		return 0, fmt.Errorf("increment strategy view count: %w", err)
+	}
+	return count, nil
 }
 
 // List returns strategies filtered by the supplied query.

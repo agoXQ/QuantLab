@@ -101,6 +101,18 @@ func TestPostgres_StrategyCRUDAndIncrement(t *testing.T) {
 		t.Errorf("expected PUBLIC, got %s", again.Visibility)
 	}
 
+	// View count uses an atomic UPDATE ... RETURNING and reports the latest
+	// persisted value to the caller.
+	for want := int64(1); want <= 2; want++ {
+		got, err := repo.IncrementViewCount(ctx, st.ID)
+		if err != nil {
+			t.Fatalf("increment view %d: %v", want, err)
+		}
+		if got != want {
+			t.Fatalf("increment view %d returned %d, want %d", want, got, want)
+		}
+	}
+
 	// IncrementForkCount
 	if err := repo.IncrementForkCount(ctx, st.ID); err != nil {
 		t.Fatalf("increment: %v", err)
@@ -114,6 +126,9 @@ func TestPostgres_StrategyCRUDAndIncrement(t *testing.T) {
 	}
 	if final.ForkCount != 2 {
 		t.Errorf("expected ForkCount=2, got %d", final.ForkCount)
+	}
+	if final.ViewCount != 2 {
+		t.Errorf("expected ViewCount=2, got %d", final.ViewCount)
 	}
 
 	listed, err := repo.List(ctx, domstrategy.ListQuery{AuthorID: 42, Limit: 10})

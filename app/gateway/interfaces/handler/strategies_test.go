@@ -1,13 +1,25 @@
 package handler
 
 import (
+	"context"
+	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"testing"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc"
 )
+
+type strategyViewClient struct {
+	strategypb.StrategyServiceClient
+	strategy    *strategypb.Strategy
+	viewCount   int64
+	recordCalls int
+}
 
 func TestStrategyVersionPayloadHidesFormulaForNonOwner(t *testing.T) {
 	version := &strategypb.StrategyVersion{
@@ -76,5 +88,82 @@ func TestCanViewStrategyFormulaAllowsPublicAndOwner(t *testing.T) {
 	ctx.Set("gateway_caller_id", int64(7))
 	if !canViewStrategyFormula(ctx, privateStrategy) {
 		t.Fatal("owner should view formula")
+	}
+}
+
+func (c *strategyViewClient) GetStrategy(context.Context, *strategypb.GetStrategyRequest, ...grpc.CallOption) (*strategypb.GetStrategyResponse, error) {
+	return &strategypb.GetStrategyResponse{Strategy: c.strategy}, nil
+}
+
+func (c *strategyViewClient) RecordStrategyView(context.Context, *strategypb.RecordStrategyViewRequest, ...grpc.CallOption) (*strategypb.RecordStrategyViewResponse, error) {
+	c.recordCalls++
+	c.viewCount++
+	return &strategypb.RecordStrategyViewResponse{ViewCount: c.viewCount}, nil
+}
+
+func setupStrategyGateway(t *testing.T, client strategypb.StrategyServiceClient) *gin.Engine {
+	t.Helper()
+	gin.SetMode(gin.TestMode)
+	router := gin.New()
+	NewHandler(&svc.ServiceContext{Strategy: client}).registerStrategies(router.Group("/api/v1"))
+	return router
+}
+
+func TestStrategyGetRecordsAuthorizedPublicView(t *testing.T) {
+	client := &strategyViewClient{
+		strategy: &strategypb.Strategy{
+			Id:         7,
+			Title:      "public",
+			Status:     commonpb.Status_PUBLISHED,
+			Visibility: commonpb.Visibility_PUBLIC,
+		},
+		viewCount: 4,
+	}
+	router := setupStrategyGateway(t, client)
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/strategies/7", nil)
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+
+	if w.Code != http.StatusOK {
+		t.Fatalf("status=%d body=%s", w.Code, w.Body.String())
+	}
+	if client.recordCalls != 1 {
+		t.Fatalf("record calls=%d, want 1", client.recordCalls)
+	}
+	var envelope struct {
+		Data struct {
+			Strategy struct {
+				ViewCount int64 `json:"view_count"`
+			} `json:"strategy"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &envelope); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	if got := envelope.Data.Strategy.ViewCount; got != 5 {
+		t.Fatalf("view_count=%d, want 5", got)
+	}
+}
+
+func TestStrategyGetDoesNotRecordForbiddenView(t *testing.T) {
+	client := &strategyViewClient{
+		strategy: &strategypb.Strategy{
+			Id:         7,
+			AuthorId:   99,
+			Title:      "private",
+			Status:     commonpb.Status_DRAFT,
+			Visibility: commonpb.Visibility_PRIVATE,
+		},
+	}
+	router := setupStrategyGateway(t, client)
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/strategies/7", nil)
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+
+	if w.Code != http.StatusForbidden {
+		t.Fatalf("status=%d, want 403 body=%s", w.Code, w.Body.String())
+	}
+	if client.recordCalls != 0 {
+		t.Fatalf("record calls=%d, want 0", client.recordCalls)
 	}
 }

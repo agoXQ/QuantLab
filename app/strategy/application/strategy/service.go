@@ -20,6 +20,7 @@ type Service interface {
 	Create(ctx context.Context, req CreateRequest) (*CreateResult, error)
 	Update(ctx context.Context, req UpdateRequest) (*domstrategy.Strategy, error)
 	Get(ctx context.Context, id int64) (*domstrategy.Strategy, error)
+	RecordView(ctx context.Context, id int64) (int64, error)
 	List(ctx context.Context, q ListQuery) ([]*domstrategy.Strategy, error)
 	Count(ctx context.Context, q ListQuery) (int64, error)
 	Delete(ctx context.Context, id int64, callerID int64) error

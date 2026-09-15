@@ -19,19 +19,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	StrategyService_CreateStrategy_FullMethodName   = "/strategy.StrategyService/CreateStrategy"
-	StrategyService_GetStrategy_FullMethodName      = "/strategy.StrategyService/GetStrategy"
-	StrategyService_UpdateStrategy_FullMethodName   = "/strategy.StrategyService/UpdateStrategy"
-	StrategyService_DeleteStrategy_FullMethodName   = "/strategy.StrategyService/DeleteStrategy"
-	StrategyService_PublishStrategy_FullMethodName  = "/strategy.StrategyService/PublishStrategy"
-	StrategyService_ArchiveStrategy_FullMethodName  = "/strategy.StrategyService/ArchiveStrategy"
-	StrategyService_ForkStrategy_FullMethodName     = "/strategy.StrategyService/ForkStrategy"
-	StrategyService_CreateVersion_FullMethodName    = "/strategy.StrategyService/CreateVersion"
-	StrategyService_ListVersions_FullMethodName     = "/strategy.StrategyService/ListVersions"
-	StrategyService_GetVersion_FullMethodName       = "/strategy.StrategyService/GetVersion"
-	StrategyService_SearchStrategies_FullMethodName = "/strategy.StrategyService/SearchStrategies"
-	StrategyService_ListStrategies_FullMethodName   = "/strategy.StrategyService/ListStrategies"
-	StrategyService_CountStrategies_FullMethodName  = "/strategy.StrategyService/CountStrategies"
+	StrategyService_CreateStrategy_FullMethodName     = "/strategy.StrategyService/CreateStrategy"
+	StrategyService_GetStrategy_FullMethodName        = "/strategy.StrategyService/GetStrategy"
+	StrategyService_RecordStrategyView_FullMethodName = "/strategy.StrategyService/RecordStrategyView"
+	StrategyService_UpdateStrategy_FullMethodName     = "/strategy.StrategyService/UpdateStrategy"
+	StrategyService_DeleteStrategy_FullMethodName     = "/strategy.StrategyService/DeleteStrategy"
+	StrategyService_PublishStrategy_FullMethodName    = "/strategy.StrategyService/PublishStrategy"
+	StrategyService_ArchiveStrategy_FullMethodName    = "/strategy.StrategyService/ArchiveStrategy"
+	StrategyService_ForkStrategy_FullMethodName       = "/strategy.StrategyService/ForkStrategy"
+	StrategyService_CreateVersion_FullMethodName      = "/strategy.StrategyService/CreateVersion"
+	StrategyService_ListVersions_FullMethodName       = "/strategy.StrategyService/ListVersions"
+	StrategyService_GetVersion_FullMethodName         = "/strategy.StrategyService/GetVersion"
+	StrategyService_SearchStrategies_FullMethodName   = "/strategy.StrategyService/SearchStrategies"
+	StrategyService_ListStrategies_FullMethodName     = "/strategy.StrategyService/ListStrategies"
+	StrategyService_CountStrategies_FullMethodName    = "/strategy.StrategyService/CountStrategies"
 )
 
 // StrategyServiceClient is the client API for StrategyService service.
@@ -40,6 +41,7 @@ const (
 type StrategyServiceClient interface {
 	CreateStrategy(ctx context.Context, in *CreateStrategyRequest, opts ...grpc.CallOption) (*CreateStrategyResponse, error)
 	GetStrategy(ctx context.Context, in *GetStrategyRequest, opts ...grpc.CallOption) (*GetStrategyResponse, error)
+	RecordStrategyView(ctx context.Context, in *RecordStrategyViewRequest, opts ...grpc.CallOption) (*RecordStrategyViewResponse, error)
 	UpdateStrategy(ctx context.Context, in *UpdateStrategyRequest, opts ...grpc.CallOption) (*UpdateStrategyResponse, error)
 	DeleteStrategy(ctx context.Context, in *DeleteStrategyRequest, opts ...grpc.CallOption) (*DeleteStrategyResponse, error)
 	PublishStrategy(ctx context.Context, in *PublishStrategyRequest, opts ...grpc.CallOption) (*PublishStrategyResponse, error)
@@ -75,6 +77,16 @@ func (c *strategyServiceClient) GetStrategy(ctx context.Context, in *GetStrategy
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetStrategyResponse)
 	err := c.cc.Invoke(ctx, StrategyService_GetStrategy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *strategyServiceClient) RecordStrategyView(ctx context.Context, in *RecordStrategyViewRequest, opts ...grpc.CallOption) (*RecordStrategyViewResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecordStrategyViewResponse)
+	err := c.cc.Invoke(ctx, StrategyService_RecordStrategyView_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -197,6 +209,7 @@ func (c *strategyServiceClient) CountStrategies(ctx context.Context, in *CountSt
 type StrategyServiceServer interface {
 	CreateStrategy(context.Context, *CreateStrategyRequest) (*CreateStrategyResponse, error)
 	GetStrategy(context.Context, *GetStrategyRequest) (*GetStrategyResponse, error)
+	RecordStrategyView(context.Context, *RecordStrategyViewRequest) (*RecordStrategyViewResponse, error)
 	UpdateStrategy(context.Context, *UpdateStrategyRequest) (*UpdateStrategyResponse, error)
 	DeleteStrategy(context.Context, *DeleteStrategyRequest) (*DeleteStrategyResponse, error)
 	PublishStrategy(context.Context, *PublishStrategyRequest) (*PublishStrategyResponse, error)
@@ -223,6 +236,9 @@ func (UnimplementedStrategyServiceServer) CreateStrategy(context.Context, *Creat
 }
 func (UnimplementedStrategyServiceServer) GetStrategy(context.Context, *GetStrategyRequest) (*GetStrategyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStrategy not implemented")
+}
+func (UnimplementedStrategyServiceServer) RecordStrategyView(context.Context, *RecordStrategyViewRequest) (*RecordStrategyViewResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordStrategyView not implemented")
 }
 func (UnimplementedStrategyServiceServer) UpdateStrategy(context.Context, *UpdateStrategyRequest) (*UpdateStrategyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateStrategy not implemented")
@@ -310,6 +326,24 @@ func _StrategyService_GetStrategy_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(StrategyServiceServer).GetStrategy(ctx, req.(*GetStrategyRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StrategyService_RecordStrategyView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordStrategyViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StrategyServiceServer).RecordStrategyView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StrategyService_RecordStrategyView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StrategyServiceServer).RecordStrategyView(ctx, req.(*RecordStrategyViewRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -526,6 +560,10 @@ var StrategyService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetStrategy",
 			Handler:    _StrategyService_GetStrategy_Handler,
+		},
+		{
+			MethodName: "RecordStrategyView",
+			Handler:    _StrategyService_RecordStrategyView_Handler,
 		},
 		{
 			MethodName: "UpdateStrategy",

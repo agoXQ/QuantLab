@@ -510,6 +510,96 @@ func (x *GetStrategyResponse) GetStrategy() *Strategy {
 	return nil
 }
 
+// RecordStrategyView is deliberately separate from GetStrategy: internal
+// service lookups must not inflate the public detail-page view counter.
+type RecordStrategyViewRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StrategyId    int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordStrategyViewRequest) Reset() {
+	*x = RecordStrategyViewRequest{}
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordStrategyViewRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordStrategyViewRequest) ProtoMessage() {}
+
+func (x *RecordStrategyViewRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordStrategyViewRequest.ProtoReflect.Descriptor instead.
+func (*RecordStrategyViewRequest) Descriptor() ([]byte, []int) {
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *RecordStrategyViewRequest) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+type RecordStrategyViewResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ViewCount     int64                  `protobuf:"varint,1,opt,name=view_count,json=viewCount,proto3" json:"view_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecordStrategyViewResponse) Reset() {
+	*x = RecordStrategyViewResponse{}
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordStrategyViewResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordStrategyViewResponse) ProtoMessage() {}
+
+func (x *RecordStrategyViewResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordStrategyViewResponse.ProtoReflect.Descriptor instead.
+func (*RecordStrategyViewResponse) Descriptor() ([]byte, []int) {
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *RecordStrategyViewResponse) GetViewCount() int64 {
+	if x != nil {
+		return x.ViewCount
+	}
+	return 0
+}
+
 type UpdateStrategyRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	StrategyId    int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
@@ -523,7 +613,7 @@ type UpdateStrategyRequest struct {
 
 func (x *UpdateStrategyRequest) Reset() {
 	*x = UpdateStrategyRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[6]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -535,7 +625,7 @@ func (x *UpdateStrategyRequest) String() string {
 func (*UpdateStrategyRequest) ProtoMessage() {}
 
 func (x *UpdateStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[6]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -548,7 +638,7 @@ func (x *UpdateStrategyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStrategyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{6}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpdateStrategyRequest) GetStrategyId() int64 {
@@ -594,7 +684,7 @@ type UpdateStrategyResponse struct {
 
 func (x *UpdateStrategyResponse) Reset() {
 	*x = UpdateStrategyResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[7]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -606,7 +696,7 @@ func (x *UpdateStrategyResponse) String() string {
 func (*UpdateStrategyResponse) ProtoMessage() {}
 
 func (x *UpdateStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[7]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -619,7 +709,7 @@ func (x *UpdateStrategyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStrategyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{7}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{9}
 }
 
 type DeleteStrategyRequest struct {
@@ -631,7 +721,7 @@ type DeleteStrategyRequest struct {
 
 func (x *DeleteStrategyRequest) Reset() {
 	*x = DeleteStrategyRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[8]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -643,7 +733,7 @@ func (x *DeleteStrategyRequest) String() string {
 func (*DeleteStrategyRequest) ProtoMessage() {}
 
 func (x *DeleteStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[8]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -656,7 +746,7 @@ func (x *DeleteStrategyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStrategyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{8}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteStrategyRequest) GetStrategyId() int64 {
@@ -674,7 +764,7 @@ type DeleteStrategyResponse struct {
 
 func (x *DeleteStrategyResponse) Reset() {
 	*x = DeleteStrategyResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[9]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -686,7 +776,7 @@ func (x *DeleteStrategyResponse) String() string {
 func (*DeleteStrategyResponse) ProtoMessage() {}
 
 func (x *DeleteStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[9]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -699,7 +789,7 @@ func (x *DeleteStrategyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStrategyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{9}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{11}
 }
 
 type PublishStrategyRequest struct {
@@ -712,7 +802,7 @@ type PublishStrategyRequest struct {
 
 func (x *PublishStrategyRequest) Reset() {
 	*x = PublishStrategyRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[10]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -724,7 +814,7 @@ func (x *PublishStrategyRequest) String() string {
 func (*PublishStrategyRequest) ProtoMessage() {}
 
 func (x *PublishStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[10]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -737,7 +827,7 @@ func (x *PublishStrategyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishStrategyRequest.ProtoReflect.Descriptor instead.
 func (*PublishStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{10}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *PublishStrategyRequest) GetStrategyId() int64 {
@@ -762,7 +852,7 @@ type PublishStrategyResponse struct {
 
 func (x *PublishStrategyResponse) Reset() {
 	*x = PublishStrategyResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[11]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -774,7 +864,7 @@ func (x *PublishStrategyResponse) String() string {
 func (*PublishStrategyResponse) ProtoMessage() {}
 
 func (x *PublishStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[11]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -787,7 +877,7 @@ func (x *PublishStrategyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishStrategyResponse.ProtoReflect.Descriptor instead.
 func (*PublishStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{11}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{13}
 }
 
 type ArchiveStrategyRequest struct {
@@ -799,7 +889,7 @@ type ArchiveStrategyRequest struct {
 
 func (x *ArchiveStrategyRequest) Reset() {
 	*x = ArchiveStrategyRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[12]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -811,7 +901,7 @@ func (x *ArchiveStrategyRequest) String() string {
 func (*ArchiveStrategyRequest) ProtoMessage() {}
 
 func (x *ArchiveStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[12]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -824,7 +914,7 @@ func (x *ArchiveStrategyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveStrategyRequest.ProtoReflect.Descriptor instead.
 func (*ArchiveStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{12}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ArchiveStrategyRequest) GetStrategyId() int64 {
@@ -842,7 +932,7 @@ type ArchiveStrategyResponse struct {
 
 func (x *ArchiveStrategyResponse) Reset() {
 	*x = ArchiveStrategyResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[13]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -854,7 +944,7 @@ func (x *ArchiveStrategyResponse) String() string {
 func (*ArchiveStrategyResponse) ProtoMessage() {}
 
 func (x *ArchiveStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[13]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -867,7 +957,7 @@ func (x *ArchiveStrategyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArchiveStrategyResponse.ProtoReflect.Descriptor instead.
 func (*ArchiveStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{13}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{15}
 }
 
 type ForkStrategyRequest struct {
@@ -879,7 +969,7 @@ type ForkStrategyRequest struct {
 
 func (x *ForkStrategyRequest) Reset() {
 	*x = ForkStrategyRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[14]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -891,7 +981,7 @@ func (x *ForkStrategyRequest) String() string {
 func (*ForkStrategyRequest) ProtoMessage() {}
 
 func (x *ForkStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[14]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -904,7 +994,7 @@ func (x *ForkStrategyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForkStrategyRequest.ProtoReflect.Descriptor instead.
 func (*ForkStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{14}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ForkStrategyRequest) GetSourceStrategyId() int64 {
@@ -923,7 +1013,7 @@ type ForkStrategyResponse struct {
 
 func (x *ForkStrategyResponse) Reset() {
 	*x = ForkStrategyResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[15]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -935,7 +1025,7 @@ func (x *ForkStrategyResponse) String() string {
 func (*ForkStrategyResponse) ProtoMessage() {}
 
 func (x *ForkStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[15]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -948,7 +1038,7 @@ func (x *ForkStrategyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ForkStrategyResponse.ProtoReflect.Descriptor instead.
 func (*ForkStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{15}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ForkStrategyResponse) GetNewStrategyId() int64 {
@@ -975,7 +1065,7 @@ type CreateVersionRequest struct {
 
 func (x *CreateVersionRequest) Reset() {
 	*x = CreateVersionRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[16]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -987,7 +1077,7 @@ func (x *CreateVersionRequest) String() string {
 func (*CreateVersionRequest) ProtoMessage() {}
 
 func (x *CreateVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[16]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1000,7 +1090,7 @@ func (x *CreateVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVersionRequest.ProtoReflect.Descriptor instead.
 func (*CreateVersionRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{16}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CreateVersionRequest) GetStrategyId() int64 {
@@ -1075,7 +1165,7 @@ type CreateVersionResponse struct {
 
 func (x *CreateVersionResponse) Reset() {
 	*x = CreateVersionResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[17]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1087,7 +1177,7 @@ func (x *CreateVersionResponse) String() string {
 func (*CreateVersionResponse) ProtoMessage() {}
 
 func (x *CreateVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[17]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1100,7 +1190,7 @@ func (x *CreateVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateVersionResponse.ProtoReflect.Descriptor instead.
 func (*CreateVersionResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{17}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateVersionResponse) GetVersionId() int64 {
@@ -1119,7 +1209,7 @@ type ListVersionsRequest struct {
 
 func (x *ListVersionsRequest) Reset() {
 	*x = ListVersionsRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[18]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1131,7 +1221,7 @@ func (x *ListVersionsRequest) String() string {
 func (*ListVersionsRequest) ProtoMessage() {}
 
 func (x *ListVersionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[18]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1144,7 +1234,7 @@ func (x *ListVersionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVersionsRequest.ProtoReflect.Descriptor instead.
 func (*ListVersionsRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{18}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListVersionsRequest) GetStrategyId() int64 {
@@ -1163,7 +1253,7 @@ type ListVersionsResponse struct {
 
 func (x *ListVersionsResponse) Reset() {
 	*x = ListVersionsResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[19]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1175,7 +1265,7 @@ func (x *ListVersionsResponse) String() string {
 func (*ListVersionsResponse) ProtoMessage() {}
 
 func (x *ListVersionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[19]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1188,7 +1278,7 @@ func (x *ListVersionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVersionsResponse.ProtoReflect.Descriptor instead.
 func (*ListVersionsResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{19}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListVersionsResponse) GetVersions() []*StrategyVersion {
@@ -1207,7 +1297,7 @@ type GetVersionRequest struct {
 
 func (x *GetVersionRequest) Reset() {
 	*x = GetVersionRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[20]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1219,7 +1309,7 @@ func (x *GetVersionRequest) String() string {
 func (*GetVersionRequest) ProtoMessage() {}
 
 func (x *GetVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[20]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1232,7 +1322,7 @@ func (x *GetVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetVersionRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{20}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetVersionRequest) GetVersionId() int64 {
@@ -1251,7 +1341,7 @@ type GetVersionResponse struct {
 
 func (x *GetVersionResponse) Reset() {
 	*x = GetVersionResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[21]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1263,7 +1353,7 @@ func (x *GetVersionResponse) String() string {
 func (*GetVersionResponse) ProtoMessage() {}
 
 func (x *GetVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[21]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1276,7 +1366,7 @@ func (x *GetVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVersionResponse.ProtoReflect.Descriptor instead.
 func (*GetVersionResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{21}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetVersionResponse) GetVersion() *StrategyVersion {
@@ -1301,7 +1391,7 @@ type SearchStrategiesRequest struct {
 
 func (x *SearchStrategiesRequest) Reset() {
 	*x = SearchStrategiesRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[22]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1313,7 +1403,7 @@ func (x *SearchStrategiesRequest) String() string {
 func (*SearchStrategiesRequest) ProtoMessage() {}
 
 func (x *SearchStrategiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[22]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1326,7 +1416,7 @@ func (x *SearchStrategiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchStrategiesRequest.ProtoReflect.Descriptor instead.
 func (*SearchStrategiesRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{22}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SearchStrategiesRequest) GetKeyword() string {
@@ -1388,7 +1478,7 @@ type SearchStrategiesResponse struct {
 
 func (x *SearchStrategiesResponse) Reset() {
 	*x = SearchStrategiesResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[23]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1490,7 @@ func (x *SearchStrategiesResponse) String() string {
 func (*SearchStrategiesResponse) ProtoMessage() {}
 
 func (x *SearchStrategiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[23]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1413,7 +1503,7 @@ func (x *SearchStrategiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchStrategiesResponse.ProtoReflect.Descriptor instead.
 func (*SearchStrategiesResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{23}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SearchStrategiesResponse) GetStrategies() []*Strategy {
@@ -1442,7 +1532,7 @@ type ListStrategiesRequest struct {
 
 func (x *ListStrategiesRequest) Reset() {
 	*x = ListStrategiesRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[24]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1454,7 +1544,7 @@ func (x *ListStrategiesRequest) String() string {
 func (*ListStrategiesRequest) ProtoMessage() {}
 
 func (x *ListStrategiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[24]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1467,7 +1557,7 @@ func (x *ListStrategiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStrategiesRequest.ProtoReflect.Descriptor instead.
 func (*ListStrategiesRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{24}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListStrategiesRequest) GetAuthorId() int64 {
@@ -1508,7 +1598,7 @@ type ListStrategiesResponse struct {
 
 func (x *ListStrategiesResponse) Reset() {
 	*x = ListStrategiesResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[25]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1520,7 +1610,7 @@ func (x *ListStrategiesResponse) String() string {
 func (*ListStrategiesResponse) ProtoMessage() {}
 
 func (x *ListStrategiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[25]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1533,7 +1623,7 @@ func (x *ListStrategiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStrategiesResponse.ProtoReflect.Descriptor instead.
 func (*ListStrategiesResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{25}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListStrategiesResponse) GetStrategies() []*Strategy {
@@ -1559,7 +1649,7 @@ type CountStrategiesRequest struct {
 
 func (x *CountStrategiesRequest) Reset() {
 	*x = CountStrategiesRequest{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[26]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1571,7 +1661,7 @@ func (x *CountStrategiesRequest) String() string {
 func (*CountStrategiesRequest) ProtoMessage() {}
 
 func (x *CountStrategiesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[26]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1584,7 +1674,7 @@ func (x *CountStrategiesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountStrategiesRequest.ProtoReflect.Descriptor instead.
 func (*CountStrategiesRequest) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{26}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CountStrategiesRequest) GetAuthorId() int64 {
@@ -1603,7 +1693,7 @@ type CountStrategiesResponse struct {
 
 func (x *CountStrategiesResponse) Reset() {
 	*x = CountStrategiesResponse{}
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[27]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1615,7 +1705,7 @@ func (x *CountStrategiesResponse) String() string {
 func (*CountStrategiesResponse) ProtoMessage() {}
 
 func (x *CountStrategiesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_strategy_v1_strategy_proto_msgTypes[27]
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1628,7 +1718,7 @@ func (x *CountStrategiesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountStrategiesResponse.ProtoReflect.Descriptor instead.
 func (*CountStrategiesResponse) Descriptor() ([]byte, []int) {
-	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{27}
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CountStrategiesResponse) GetCount() int64 {
@@ -1697,7 +1787,13 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\"E\n" +
 	"\x13GetStrategyResponse\x12.\n" +
-	"\bstrategy\x18\x01 \x01(\v2\x12.strategy.StrategyR\bstrategy\"\xa0\x01\n" +
+	"\bstrategy\x18\x01 \x01(\v2\x12.strategy.StrategyR\bstrategy\"<\n" +
+	"\x19RecordStrategyViewRequest\x12\x1f\n" +
+	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
+	"strategyId\";\n" +
+	"\x1aRecordStrategyViewResponse\x12\x1d\n" +
+	"\n" +
+	"view_count\x18\x01 \x01(\x03R\tviewCount\"\xa0\x01\n" +
 	"\x15UpdateStrategyRequest\x12\x1f\n" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\x12\x14\n" +
@@ -1775,10 +1871,11 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\x16CountStrategiesRequest\x12\x1b\n" +
 	"\tauthor_id\x18\x01 \x01(\x03R\bauthorId\"/\n" +
 	"\x17CountStrategiesResponse\x12\x14\n" +
-	"\x05count\x18\x01 \x01(\x03R\x05count2\xcd\b\n" +
+	"\x05count\x18\x01 \x01(\x03R\x05count2\xae\t\n" +
 	"\x0fStrategyService\x12S\n" +
 	"\x0eCreateStrategy\x12\x1f.strategy.CreateStrategyRequest\x1a .strategy.CreateStrategyResponse\x12J\n" +
-	"\vGetStrategy\x12\x1c.strategy.GetStrategyRequest\x1a\x1d.strategy.GetStrategyResponse\x12S\n" +
+	"\vGetStrategy\x12\x1c.strategy.GetStrategyRequest\x1a\x1d.strategy.GetStrategyResponse\x12_\n" +
+	"\x12RecordStrategyView\x12#.strategy.RecordStrategyViewRequest\x1a$.strategy.RecordStrategyViewResponse\x12S\n" +
 	"\x0eUpdateStrategy\x12\x1f.strategy.UpdateStrategyRequest\x1a .strategy.UpdateStrategyResponse\x12S\n" +
 	"\x0eDeleteStrategy\x12\x1f.strategy.DeleteStrategyRequest\x1a .strategy.DeleteStrategyResponse\x12V\n" +
 	"\x0fPublishStrategy\x12 .strategy.PublishStrategyRequest\x1a!.strategy.PublishStrategyResponse\x12V\n" +
@@ -1804,81 +1901,85 @@ func file_api_strategy_v1_strategy_proto_rawDescGZIP() []byte {
 	return file_api_strategy_v1_strategy_proto_rawDescData
 }
 
-var file_api_strategy_v1_strategy_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_api_strategy_v1_strategy_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_api_strategy_v1_strategy_proto_goTypes = []any{
-	(*Strategy)(nil),                 // 0: strategy.Strategy
-	(*StrategyVersion)(nil),          // 1: strategy.StrategyVersion
-	(*CreateStrategyRequest)(nil),    // 2: strategy.CreateStrategyRequest
-	(*CreateStrategyResponse)(nil),   // 3: strategy.CreateStrategyResponse
-	(*GetStrategyRequest)(nil),       // 4: strategy.GetStrategyRequest
-	(*GetStrategyResponse)(nil),      // 5: strategy.GetStrategyResponse
-	(*UpdateStrategyRequest)(nil),    // 6: strategy.UpdateStrategyRequest
-	(*UpdateStrategyResponse)(nil),   // 7: strategy.UpdateStrategyResponse
-	(*DeleteStrategyRequest)(nil),    // 8: strategy.DeleteStrategyRequest
-	(*DeleteStrategyResponse)(nil),   // 9: strategy.DeleteStrategyResponse
-	(*PublishStrategyRequest)(nil),   // 10: strategy.PublishStrategyRequest
-	(*PublishStrategyResponse)(nil),  // 11: strategy.PublishStrategyResponse
-	(*ArchiveStrategyRequest)(nil),   // 12: strategy.ArchiveStrategyRequest
-	(*ArchiveStrategyResponse)(nil),  // 13: strategy.ArchiveStrategyResponse
-	(*ForkStrategyRequest)(nil),      // 14: strategy.ForkStrategyRequest
-	(*ForkStrategyResponse)(nil),     // 15: strategy.ForkStrategyResponse
-	(*CreateVersionRequest)(nil),     // 16: strategy.CreateVersionRequest
-	(*CreateVersionResponse)(nil),    // 17: strategy.CreateVersionResponse
-	(*ListVersionsRequest)(nil),      // 18: strategy.ListVersionsRequest
-	(*ListVersionsResponse)(nil),     // 19: strategy.ListVersionsResponse
-	(*GetVersionRequest)(nil),        // 20: strategy.GetVersionRequest
-	(*GetVersionResponse)(nil),       // 21: strategy.GetVersionResponse
-	(*SearchStrategiesRequest)(nil),  // 22: strategy.SearchStrategiesRequest
-	(*SearchStrategiesResponse)(nil), // 23: strategy.SearchStrategiesResponse
-	(*ListStrategiesRequest)(nil),    // 24: strategy.ListStrategiesRequest
-	(*ListStrategiesResponse)(nil),   // 25: strategy.ListStrategiesResponse
-	(*CountStrategiesRequest)(nil),   // 26: strategy.CountStrategiesRequest
-	(*CountStrategiesResponse)(nil),  // 27: strategy.CountStrategiesResponse
-	(v1.Status)(0),                   // 28: common.Status
-	(v1.Visibility)(0),               // 29: common.Visibility
-	(*v1.Cursor)(nil),                // 30: common.Cursor
+	(*Strategy)(nil),                   // 0: strategy.Strategy
+	(*StrategyVersion)(nil),            // 1: strategy.StrategyVersion
+	(*CreateStrategyRequest)(nil),      // 2: strategy.CreateStrategyRequest
+	(*CreateStrategyResponse)(nil),     // 3: strategy.CreateStrategyResponse
+	(*GetStrategyRequest)(nil),         // 4: strategy.GetStrategyRequest
+	(*GetStrategyResponse)(nil),        // 5: strategy.GetStrategyResponse
+	(*RecordStrategyViewRequest)(nil),  // 6: strategy.RecordStrategyViewRequest
+	(*RecordStrategyViewResponse)(nil), // 7: strategy.RecordStrategyViewResponse
+	(*UpdateStrategyRequest)(nil),      // 8: strategy.UpdateStrategyRequest
+	(*UpdateStrategyResponse)(nil),     // 9: strategy.UpdateStrategyResponse
+	(*DeleteStrategyRequest)(nil),      // 10: strategy.DeleteStrategyRequest
+	(*DeleteStrategyResponse)(nil),     // 11: strategy.DeleteStrategyResponse
+	(*PublishStrategyRequest)(nil),     // 12: strategy.PublishStrategyRequest
+	(*PublishStrategyResponse)(nil),    // 13: strategy.PublishStrategyResponse
+	(*ArchiveStrategyRequest)(nil),     // 14: strategy.ArchiveStrategyRequest
+	(*ArchiveStrategyResponse)(nil),    // 15: strategy.ArchiveStrategyResponse
+	(*ForkStrategyRequest)(nil),        // 16: strategy.ForkStrategyRequest
+	(*ForkStrategyResponse)(nil),       // 17: strategy.ForkStrategyResponse
+	(*CreateVersionRequest)(nil),       // 18: strategy.CreateVersionRequest
+	(*CreateVersionResponse)(nil),      // 19: strategy.CreateVersionResponse
+	(*ListVersionsRequest)(nil),        // 20: strategy.ListVersionsRequest
+	(*ListVersionsResponse)(nil),       // 21: strategy.ListVersionsResponse
+	(*GetVersionRequest)(nil),          // 22: strategy.GetVersionRequest
+	(*GetVersionResponse)(nil),         // 23: strategy.GetVersionResponse
+	(*SearchStrategiesRequest)(nil),    // 24: strategy.SearchStrategiesRequest
+	(*SearchStrategiesResponse)(nil),   // 25: strategy.SearchStrategiesResponse
+	(*ListStrategiesRequest)(nil),      // 26: strategy.ListStrategiesRequest
+	(*ListStrategiesResponse)(nil),     // 27: strategy.ListStrategiesResponse
+	(*CountStrategiesRequest)(nil),     // 28: strategy.CountStrategiesRequest
+	(*CountStrategiesResponse)(nil),    // 29: strategy.CountStrategiesResponse
+	(v1.Status)(0),                     // 30: common.Status
+	(v1.Visibility)(0),                 // 31: common.Visibility
+	(*v1.Cursor)(nil),                  // 32: common.Cursor
 }
 var file_api_strategy_v1_strategy_proto_depIdxs = []int32{
-	28, // 0: strategy.Strategy.status:type_name -> common.Status
-	29, // 1: strategy.Strategy.visibility:type_name -> common.Visibility
+	30, // 0: strategy.Strategy.status:type_name -> common.Status
+	31, // 1: strategy.Strategy.visibility:type_name -> common.Visibility
 	0,  // 2: strategy.GetStrategyResponse.strategy:type_name -> strategy.Strategy
 	1,  // 3: strategy.ListVersionsResponse.versions:type_name -> strategy.StrategyVersion
 	1,  // 4: strategy.GetVersionResponse.version:type_name -> strategy.StrategyVersion
-	30, // 5: strategy.SearchStrategiesRequest.cursor:type_name -> common.Cursor
+	32, // 5: strategy.SearchStrategiesRequest.cursor:type_name -> common.Cursor
 	0,  // 6: strategy.SearchStrategiesResponse.strategies:type_name -> strategy.Strategy
-	30, // 7: strategy.SearchStrategiesResponse.cursor:type_name -> common.Cursor
-	28, // 8: strategy.ListStrategiesRequest.status:type_name -> common.Status
-	30, // 9: strategy.ListStrategiesRequest.cursor:type_name -> common.Cursor
+	32, // 7: strategy.SearchStrategiesResponse.cursor:type_name -> common.Cursor
+	30, // 8: strategy.ListStrategiesRequest.status:type_name -> common.Status
+	32, // 9: strategy.ListStrategiesRequest.cursor:type_name -> common.Cursor
 	0,  // 10: strategy.ListStrategiesResponse.strategies:type_name -> strategy.Strategy
-	30, // 11: strategy.ListStrategiesResponse.cursor:type_name -> common.Cursor
+	32, // 11: strategy.ListStrategiesResponse.cursor:type_name -> common.Cursor
 	2,  // 12: strategy.StrategyService.CreateStrategy:input_type -> strategy.CreateStrategyRequest
 	4,  // 13: strategy.StrategyService.GetStrategy:input_type -> strategy.GetStrategyRequest
-	6,  // 14: strategy.StrategyService.UpdateStrategy:input_type -> strategy.UpdateStrategyRequest
-	8,  // 15: strategy.StrategyService.DeleteStrategy:input_type -> strategy.DeleteStrategyRequest
-	10, // 16: strategy.StrategyService.PublishStrategy:input_type -> strategy.PublishStrategyRequest
-	12, // 17: strategy.StrategyService.ArchiveStrategy:input_type -> strategy.ArchiveStrategyRequest
-	14, // 18: strategy.StrategyService.ForkStrategy:input_type -> strategy.ForkStrategyRequest
-	16, // 19: strategy.StrategyService.CreateVersion:input_type -> strategy.CreateVersionRequest
-	18, // 20: strategy.StrategyService.ListVersions:input_type -> strategy.ListVersionsRequest
-	20, // 21: strategy.StrategyService.GetVersion:input_type -> strategy.GetVersionRequest
-	22, // 22: strategy.StrategyService.SearchStrategies:input_type -> strategy.SearchStrategiesRequest
-	24, // 23: strategy.StrategyService.ListStrategies:input_type -> strategy.ListStrategiesRequest
-	26, // 24: strategy.StrategyService.CountStrategies:input_type -> strategy.CountStrategiesRequest
-	3,  // 25: strategy.StrategyService.CreateStrategy:output_type -> strategy.CreateStrategyResponse
-	5,  // 26: strategy.StrategyService.GetStrategy:output_type -> strategy.GetStrategyResponse
-	7,  // 27: strategy.StrategyService.UpdateStrategy:output_type -> strategy.UpdateStrategyResponse
-	9,  // 28: strategy.StrategyService.DeleteStrategy:output_type -> strategy.DeleteStrategyResponse
-	11, // 29: strategy.StrategyService.PublishStrategy:output_type -> strategy.PublishStrategyResponse
-	13, // 30: strategy.StrategyService.ArchiveStrategy:output_type -> strategy.ArchiveStrategyResponse
-	15, // 31: strategy.StrategyService.ForkStrategy:output_type -> strategy.ForkStrategyResponse
-	17, // 32: strategy.StrategyService.CreateVersion:output_type -> strategy.CreateVersionResponse
-	19, // 33: strategy.StrategyService.ListVersions:output_type -> strategy.ListVersionsResponse
-	21, // 34: strategy.StrategyService.GetVersion:output_type -> strategy.GetVersionResponse
-	23, // 35: strategy.StrategyService.SearchStrategies:output_type -> strategy.SearchStrategiesResponse
-	25, // 36: strategy.StrategyService.ListStrategies:output_type -> strategy.ListStrategiesResponse
-	27, // 37: strategy.StrategyService.CountStrategies:output_type -> strategy.CountStrategiesResponse
-	25, // [25:38] is the sub-list for method output_type
-	12, // [12:25] is the sub-list for method input_type
+	6,  // 14: strategy.StrategyService.RecordStrategyView:input_type -> strategy.RecordStrategyViewRequest
+	8,  // 15: strategy.StrategyService.UpdateStrategy:input_type -> strategy.UpdateStrategyRequest
+	10, // 16: strategy.StrategyService.DeleteStrategy:input_type -> strategy.DeleteStrategyRequest
+	12, // 17: strategy.StrategyService.PublishStrategy:input_type -> strategy.PublishStrategyRequest
+	14, // 18: strategy.StrategyService.ArchiveStrategy:input_type -> strategy.ArchiveStrategyRequest
+	16, // 19: strategy.StrategyService.ForkStrategy:input_type -> strategy.ForkStrategyRequest
+	18, // 20: strategy.StrategyService.CreateVersion:input_type -> strategy.CreateVersionRequest
+	20, // 21: strategy.StrategyService.ListVersions:input_type -> strategy.ListVersionsRequest
+	22, // 22: strategy.StrategyService.GetVersion:input_type -> strategy.GetVersionRequest
+	24, // 23: strategy.StrategyService.SearchStrategies:input_type -> strategy.SearchStrategiesRequest
+	26, // 24: strategy.StrategyService.ListStrategies:input_type -> strategy.ListStrategiesRequest
+	28, // 25: strategy.StrategyService.CountStrategies:input_type -> strategy.CountStrategiesRequest
+	3,  // 26: strategy.StrategyService.CreateStrategy:output_type -> strategy.CreateStrategyResponse
+	5,  // 27: strategy.StrategyService.GetStrategy:output_type -> strategy.GetStrategyResponse
+	7,  // 28: strategy.StrategyService.RecordStrategyView:output_type -> strategy.RecordStrategyViewResponse
+	9,  // 29: strategy.StrategyService.UpdateStrategy:output_type -> strategy.UpdateStrategyResponse
+	11, // 30: strategy.StrategyService.DeleteStrategy:output_type -> strategy.DeleteStrategyResponse
+	13, // 31: strategy.StrategyService.PublishStrategy:output_type -> strategy.PublishStrategyResponse
+	15, // 32: strategy.StrategyService.ArchiveStrategy:output_type -> strategy.ArchiveStrategyResponse
+	17, // 33: strategy.StrategyService.ForkStrategy:output_type -> strategy.ForkStrategyResponse
+	19, // 34: strategy.StrategyService.CreateVersion:output_type -> strategy.CreateVersionResponse
+	21, // 35: strategy.StrategyService.ListVersions:output_type -> strategy.ListVersionsResponse
+	23, // 36: strategy.StrategyService.GetVersion:output_type -> strategy.GetVersionResponse
+	25, // 37: strategy.StrategyService.SearchStrategies:output_type -> strategy.SearchStrategiesResponse
+	27, // 38: strategy.StrategyService.ListStrategies:output_type -> strategy.ListStrategiesResponse
+	29, // 39: strategy.StrategyService.CountStrategies:output_type -> strategy.CountStrategiesResponse
+	26, // [26:40] is the sub-list for method output_type
+	12, // [12:26] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
 	12, // [12:12] is the sub-list for extension extendee
 	0,  // [0:12] is the sub-list for field type_name
@@ -1895,7 +1996,7 @@ func file_api_strategy_v1_strategy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_strategy_v1_strategy_proto_rawDesc), len(file_api_strategy_v1_strategy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

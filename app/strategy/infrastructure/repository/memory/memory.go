@@ -48,10 +48,16 @@ func (r *StrategyRepository) Update(_ context.Context, s *domstrategy.Strategy) 
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if _, ok := r.data[s.ID]; !ok {
+	current, ok := r.data[s.ID]
+	if !ok {
 		return stratErr.ErrStrategyNotFound
 	}
 	cp := *s
+	// Engagement counters have dedicated atomic mutations. Preserve them when
+	// a metadata/lifecycle update writes an older aggregate snapshot.
+	cp.ViewCount = current.ViewCount
+	cp.FavoriteCount = current.FavoriteCount
+	cp.ForkCount = current.ForkCount
 	r.data[s.ID] = &cp
 	return nil
 }
@@ -100,6 +106,17 @@ func (r *StrategyRepository) Count(_ context.Context, q domstrategy.ListQuery) (
 		}
 	}
 	return count, nil
+}
+
+func (r *StrategyRepository) IncrementViewCount(_ context.Context, id int64) (int64, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	s, ok := r.data[id]
+	if !ok {
+		return 0, stratErr.ErrStrategyNotFound
+	}
+	s.ViewCount++
+	return s.ViewCount, nil
 }
 
 func (r *StrategyRepository) IncrementForkCount(_ context.Context, id int64) error {

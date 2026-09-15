@@ -33,6 +33,11 @@ func (s *StrategyServiceServer) GetStrategy(ctx context.Context, in *pb.GetStrat
 	return l.GetStrategy(in)
 }
 
+func (s *StrategyServiceServer) RecordStrategyView(ctx context.Context, in *pb.RecordStrategyViewRequest) (*pb.RecordStrategyViewResponse, error) {
+	l := logic.NewRecordStrategyViewLogic(ctx, s.svcCtx)
+	return l.RecordStrategyView(in)
+}
+
 func (s *StrategyServiceServer) UpdateStrategy(ctx context.Context, in *pb.UpdateStrategyRequest) (*pb.UpdateStrategyResponse, error) {
 	l := logic.NewUpdateStrategyLogic(ctx, s.svcCtx)
 	return l.UpdateStrategy(in)

@@ -134,3 +134,36 @@ func TestHTTP_NotFoundMappedTo404(t *testing.T) {
 		t.Fatalf("expected 404 for unknown id, got %d body=%s", w.Code, w.Body.String())
 	}
 }
+
+func TestHTTP_GetRecordsViewAndReturnsNewCount(t *testing.T) {
+	fx := newFixture(t)
+	router := setupHTTPRouter(t, fx)
+
+	w := executeJSON(router, "POST", "/api/v1/strategies", map[string]any{
+		"author_id": 1,
+		"title":     "view counter",
+	})
+	if w.Code != http.StatusCreated {
+		t.Fatalf("create: expected 201, got %d body=%s", w.Code, w.Body.String())
+	}
+
+	for want := int64(1); want <= 2; want++ {
+		w = executeJSON(router, "GET", "/api/v1/strategies/1", nil)
+		if w.Code != http.StatusOK {
+			t.Fatalf("get %d: expected 200, got %d body=%s", want, w.Code, w.Body.String())
+		}
+		var envelope struct {
+			Data struct {
+				Strategy struct {
+					ViewCount int64 `json:"view_count"`
+				} `json:"strategy"`
+			} `json:"data"`
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &envelope); err != nil {
+			t.Fatalf("decode get %d: %v", want, err)
+		}
+		if got := envelope.Data.Strategy.ViewCount; got != want {
+			t.Fatalf("get %d returned view_count=%d, want %d", want, got, want)
+		}
+	}
+}

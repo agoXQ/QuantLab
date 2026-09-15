@@ -230,6 +230,7 @@ type Repository interface {
 	Get(ctx context.Context, id int64) (*Strategy, error)
 	List(ctx context.Context, q ListQuery) ([]*Strategy, error)
 	Count(ctx context.Context, q ListQuery) (int64, error)
+	IncrementViewCount(ctx context.Context, id int64) (int64, error)
 	IncrementForkCount(ctx context.Context, id int64) error
 }
 

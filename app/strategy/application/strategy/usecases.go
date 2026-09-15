@@ -84,6 +84,16 @@ func (s *service) Get(ctx context.Context, id int64) (*domstrategy.Strategy, err
 	return s.deps.Strategies.Get(ctx, id)
 }
 
+// RecordView atomically records one successful external detail-page view and
+// returns the new total. Keeping this separate from Get prevents internal
+// service lookups from inflating user-facing popularity metrics.
+func (s *service) RecordView(ctx context.Context, id int64) (int64, error) {
+	if id <= 0 {
+		return 0, stratErr.ErrInvalidStrategy
+	}
+	return s.deps.Strategies.IncrementViewCount(ctx, id)
+}
+
 // List returns strategies filtered by the supplied query.
 func (s *service) List(ctx context.Context, q ListQuery) ([]*domstrategy.Strategy, error) {
 	limit := q.Limit

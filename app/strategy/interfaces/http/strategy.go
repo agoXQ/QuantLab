@@ -49,6 +49,12 @@ func (h *Handler) Get(c *gin.Context) {
 		writeMappedErr(c, err)
 		return
 	}
+	viewCount, err := h.svc.RecordView(c.Request.Context(), id)
+	if err != nil {
+		writeMappedErr(c, err)
+		return
+	}
+	st.ViewCount = viewCount
 	response.OK(c, gin.H{"strategy": st})
 }
 
@@ -104,13 +110,13 @@ func (h *Handler) Delete(c *gin.Context) {
 // List handles GET /api/v1/strategies.
 func (h *Handler) List(c *gin.Context) {
 	q := appStrategy.ListQuery{
-		AuthorID:   parseInt64(c.Query("author_id")),
-		Category:   c.Query("category"),
-		Tag:        c.Query("tag"),
-		Keyword:    c.Query("keyword"),
-		Sort:       c.Query("sort"),
-		Limit:      int(parseInt64(c.Query("limit"))),
-		Offset:     int(parseInt64(c.Query("offset"))),
+		AuthorID: parseInt64(c.Query("author_id")),
+		Category: c.Query("category"),
+		Tag:      c.Query("tag"),
+		Keyword:  c.Query("keyword"),
+		Sort:     c.Query("sort"),
+		Limit:    int(parseInt64(c.Query("limit"))),
+		Offset:   int(parseInt64(c.Query("offset"))),
 	}
 	if status := c.Query("status"); status != "" {
 		s, err := valueobject.ParseLifecycleStatus(status)

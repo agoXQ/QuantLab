@@ -37,6 +37,9 @@ func (f *fakeStrategyService) Update(context.Context, appStrategy.UpdateRequest)
 func (f *fakeStrategyService) Get(context.Context, int64) (*domstrategy.Strategy, error) {
 	return nil, nil
 }
+func (f *fakeStrategyService) RecordView(context.Context, int64) (int64, error) {
+	return 0, nil
+}
 func (f *fakeStrategyService) List(context.Context, appStrategy.ListQuery) ([]*domstrategy.Strategy, error) {
 	return nil, nil
 }
