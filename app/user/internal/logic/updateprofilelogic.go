@@ -2,12 +2,16 @@ package logic
 
 import (
 	"context"
+	"errors"
 
 	appUser "github.com/agoXQ/QuantLab/app/user/application/user"
+	userErr "github.com/agoXQ/QuantLab/app/user/domain/errors"
 	"github.com/agoXQ/QuantLab/app/user/internal/svc"
 	"github.com/agoXQ/QuantLab/app/user/pb"
 
 	"github.com/zeromicro/go-zero/core/logx"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type UpdateProfileLogic struct {
@@ -38,6 +42,9 @@ func (l *UpdateProfileLogic) UpdateProfile(in *pb.UpdateProfileRequest) (*pb.Upd
 		Nickname: optionalString(in.Nickname),
 		Location: optionalString(in.Location),
 	}); err != nil {
+		if errors.Is(err, userErr.ErrAvatarURLInvalid) {
+			return nil, status.Error(codes.InvalidArgument, err.Error())
+		}
 		return nil, err
 	}
 	return &pb.UpdateProfileResponse{}, nil

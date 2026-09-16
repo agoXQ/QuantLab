@@ -153,6 +153,7 @@ func (h *Handler) userUpdateProfile(c *gin.Context) {
 	if !requireSelf(c, id) {
 		return
 	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 64<<10)
 	var req struct {
 		Nickname *string `json:"nickname"`
 		Avatar   *string `json:"avatar"`

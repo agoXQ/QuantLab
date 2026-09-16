@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/gin-gonic/gin"
@@ -163,6 +164,30 @@ func TestHTTP_DuplicateRegisterConflicts(t *testing.T) {
 	w = executeJSON(router, "POST", "/api/v1/users/register", body)
 	if w.Code != http.StatusConflict {
 		t.Fatalf("duplicate register: expected 409, got %d body=%s", w.Code, w.Body.String())
+	}
+}
+
+func TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody(t *testing.T) {
+	fx := newFixture(t)
+	router := setupHTTPRouter(t, fx)
+	id := registerHelper(t, fx, "alice", "alice@example.com")
+	path := "/api/v1/users/" + itoa(id) + "/profile"
+
+	for _, tc := range []struct {
+		name   string
+		avatar string
+	}{
+		{"private address", "https://127.0.0.1/avatar.png"},
+		{"numeric host", "https://0x7f.1/avatar.png"},
+		{"oversized URL", "https://cdn.example.com/" + strings.Repeat("a", 2048)},
+		{"oversized request body", "https://cdn.example.com/" + strings.Repeat("a", 65<<10)},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			w := executeJSON(router, http.MethodPut, path, map[string]string{"avatar": tc.avatar})
+			if w.Code != http.StatusBadRequest {
+				t.Fatalf("expected 400, got %d body=%s", w.Code, w.Body.String())
+			}
+		})
 	}
 }
 

@@ -74,6 +74,27 @@ func TestRegisterLoginUpdate(t *testing.T) {
 	}
 }
 
+func TestUpdateProfileRejectsUnsafeAvatarURL(t *testing.T) {
+	fx := newFixture(t)
+	ctx := context.Background()
+	res, err := fx.svc.Register(ctx, appUser.RegisterRequest{
+		Username: "alice",
+		Email:    "alice@example.com",
+		Password: "hunter2hunter",
+	})
+	if err != nil {
+		t.Fatalf("Register: %v", err)
+	}
+
+	avatar := "https://127.0.0.1/admin"
+	if _, err := fx.svc.UpdateProfile(ctx, appUser.UpdateProfileRequest{
+		UserID: res.User.ID,
+		Avatar: &avatar,
+	}); !errors.Is(err, userErr.ErrAvatarURLInvalid) {
+		t.Fatalf("expected ErrAvatarURLInvalid, got %v", err)
+	}
+}
+
 // TestRegisterRejectsDuplicates guards the email / username uniqueness
 // check.
 func TestRegisterRejectsDuplicates(t *testing.T) {

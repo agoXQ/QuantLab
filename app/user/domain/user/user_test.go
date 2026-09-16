@@ -1,6 +1,7 @@
 package user
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -38,6 +39,40 @@ func TestValidateEmail(t *testing.T) {
 	}
 	if err := ValidateEmail(""); err == nil {
 		t.Fatalf("empty email accepted")
+	}
+}
+
+func TestValidateAvatarURL(t *testing.T) {
+	cases := []struct {
+		name string
+		in   string
+		ok   bool
+	}{
+		{"empty clears avatar", "", true},
+		{"public HTTPS", "https://cdn.example.com/avatar/alice.png?v=2", true},
+		{"explicit HTTPS port", "https://cdn.example.com:443/a.png", true},
+		{"HTTP", "http://cdn.example.com/a.png", false},
+		{"credentials", "https://user:secret@cdn.example.com/a.png", false},
+		{"localhost", "https://localhost/a.png", false},
+		{"localhost subdomain", "https://images.localhost/a.png", false},
+		{"single-label intranet", "https://router/a.png", false},
+		{"local domain", "https://router.local/a.png", false},
+		{"IPv4 literal", "https://127.0.0.1/a.png", false},
+		{"IPv6 literal", "https://[::1]/a.png", false},
+		{"short IPv4 literal", "https://127.1/a.png", false},
+		{"hex IPv4 literal", "https://0x7f.1/a.png", false},
+		{"nonstandard port", "https://cdn.example.com:8443/a.png", false},
+		{"relative URL", "/avatar/a.png", false},
+		{"too long", "https://cdn.example.com/" + strings.Repeat("a", MaxAvatarURLLength), false},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := ValidateAvatarURL(tc.in)
+			if (err == nil) != tc.ok {
+				t.Fatalf("ValidateAvatarURL(%q): want ok=%v, got err=%v", tc.in, tc.ok, err)
+			}
+		})
 	}
 }
 

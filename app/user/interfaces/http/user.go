@@ -106,6 +106,7 @@ func (h *Handler) UpdateProfile(c *gin.Context) {
 		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
 		return
 	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 64<<10)
 	var req updateProfileRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)

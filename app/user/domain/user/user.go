@@ -9,9 +9,12 @@ package user
 
 import (
 	"context"
+	"net"
 	"net/mail"
+	"net/url"
 	"strings"
 	"time"
+	"unicode"
 
 	userErr "github.com/agoXQ/QuantLab/app/user/domain/errors"
 	"github.com/agoXQ/QuantLab/app/user/domain/valueobject"
@@ -25,25 +28,28 @@ const MaxUsernameLength = 64
 // reduce the surface area for unique identifiers.
 const MinUsernameLength = 3
 
+// MaxAvatarURLLength bounds the value stored and reflected by profile APIs.
+const MaxAvatarURLLength = 2048
+
 // User is the aggregate root.
 type User struct {
-	ID             int64                       `json:"id"`
-	Username       string                      `json:"username"`
-	Email          string                      `json:"email"`
-	PasswordHash   string                      `json:"-"`
-	Avatar         string                      `json:"avatar,omitempty"`
-	Bio            string                      `json:"bio,omitempty"`
-	Nickname       string                      `json:"nickname,omitempty"`
-	Location       string                      `json:"location,omitempty"`
-	Status         valueobject.AccountStatus   `json:"status"`
-	CreatorStatus  valueobject.CreatorStatus   `json:"creator_status"`
-	VerifiedStatus valueobject.VerifiedStatus  `json:"verified_status"`
-	MembershipTier valueobject.MembershipTier  `json:"membership_tier"`
-	CreatedAt      time.Time                   `json:"created_at"`
-	UpdatedAt      time.Time                   `json:"updated_at"`
-	LastLoginAt    *time.Time                  `json:"last_login_at,omitempty"`
-	StrategyCount  int64                       `json:"strategy_count"`
-	BacktestCount  int64                       `json:"backtest_count"`
+	ID             int64                      `json:"id"`
+	Username       string                     `json:"username"`
+	Email          string                     `json:"email"`
+	PasswordHash   string                     `json:"-"`
+	Avatar         string                     `json:"avatar,omitempty"`
+	Bio            string                     `json:"bio,omitempty"`
+	Nickname       string                     `json:"nickname,omitempty"`
+	Location       string                     `json:"location,omitempty"`
+	Status         valueobject.AccountStatus  `json:"status"`
+	CreatorStatus  valueobject.CreatorStatus  `json:"creator_status"`
+	VerifiedStatus valueobject.VerifiedStatus `json:"verified_status"`
+	MembershipTier valueobject.MembershipTier `json:"membership_tier"`
+	CreatedAt      time.Time                  `json:"created_at"`
+	UpdatedAt      time.Time                  `json:"updated_at"`
+	LastLoginAt    *time.Time                 `json:"last_login_at,omitempty"`
+	StrategyCount  int64                      `json:"strategy_count"`
+	BacktestCount  int64                      `json:"backtest_count"`
 }
 
 // Validate runs structural checks. The aggregate refuses to persist
@@ -98,6 +104,41 @@ func (u *User) ApplyProfilePatch(p ProfilePatch, now time.Time) {
 		u.Location = strings.TrimSpace(*p.Location)
 	}
 	u.UpdatedAt = now
+}
+
+// ValidateAvatarURL accepts an empty value for clearing an avatar, otherwise
+// requires a public-looking HTTPS hostname. The service never resolves or
+// fetches the hostname; this is deliberately a structural validation only.
+func ValidateAvatarURL(raw string) error {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	if len(raw) > MaxAvatarURLLength {
+		return userErr.ErrAvatarURLInvalid
+	}
+
+	u, err := url.ParseRequestURI(raw)
+	if err != nil || !strings.EqualFold(u.Scheme, "https") || u.Host == "" || u.User != nil {
+		return userErr.ErrAvatarURLInvalid
+	}
+	if port := u.Port(); port != "" && port != "443" {
+		return userErr.ErrAvatarURLInvalid
+	}
+
+	host := strings.TrimSuffix(strings.ToLower(u.Hostname()), ".")
+	if host == "" || net.ParseIP(host) != nil || !strings.Contains(host, ".") ||
+		host == "localhost" || strings.HasSuffix(host, ".localhost") ||
+		strings.HasSuffix(host, ".local") {
+		return userErr.ErrAvatarURLInvalid
+	}
+	// Browsers interpret numeric final labels (for example 127.1 or
+	// 0x7f.1) as alternative IP spellings, even when net.ParseIP does not.
+	tld := host[strings.LastIndexByte(host, '.')+1:]
+	if !strings.ContainsFunc(tld, unicode.IsLetter) {
+		return userErr.ErrAvatarURLInvalid
+	}
+	return nil
 }
 
 // MarkLoggedIn stamps the last login timestamp.

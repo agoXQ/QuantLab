@@ -167,6 +167,13 @@ func (s *service) GetProfile(ctx context.Context, userID int64) (*ProfileSnapsho
 
 // UpdateProfile applies a profile patch on behalf of the supplied user.
 func (s *service) UpdateProfile(ctx context.Context, req UpdateProfileRequest) (*domuser.User, error) {
+	if req.Avatar != nil {
+		avatar := strings.TrimSpace(*req.Avatar)
+		if err := domuser.ValidateAvatarURL(avatar); err != nil {
+			return nil, err
+		}
+		req.Avatar = &avatar
+	}
 	u, err := s.Get(ctx, req.UserID)
 	if err != nil {
 		return nil, err

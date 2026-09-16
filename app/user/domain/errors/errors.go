@@ -25,28 +25,29 @@ func New(code int, message string) *UserError {
 
 // 4xxxx — Resource errors.
 var (
-	ErrUserNotFound     = New(40010, "user not found")
-	ErrFollowNotFound   = New(40011, "follow relation not found")
+	ErrUserNotFound   = New(40010, "user not found")
+	ErrFollowNotFound = New(40011, "follow relation not found")
 )
 
 // 1xxxx — Validation errors.
 var (
-	ErrInvalidUser     = New(10010, "invalid user")
-	ErrEmailRequired   = New(10011, "email is required")
-	ErrEmailInvalid    = New(10012, "email format is invalid")
-	ErrUsernameInvalid = New(10013, "username is invalid")
-	ErrPasswordTooWeak = New(10014, "password is too weak")
-	ErrInvalidStatus   = New(10015, "invalid account status")
-	ErrInvalidTier     = New(10016, "invalid membership tier")
-	ErrSelfFollow      = New(10017, "cannot follow yourself")
-	ErrSamePassword    = New(10018, "new password must differ from current")
+	ErrInvalidUser      = New(10010, "invalid user")
+	ErrEmailRequired    = New(10011, "email is required")
+	ErrEmailInvalid     = New(10012, "email format is invalid")
+	ErrUsernameInvalid  = New(10013, "username is invalid")
+	ErrPasswordTooWeak  = New(10014, "password is too weak")
+	ErrInvalidStatus    = New(10015, "invalid account status")
+	ErrInvalidTier      = New(10016, "invalid membership tier")
+	ErrSelfFollow       = New(10017, "cannot follow yourself")
+	ErrSamePassword     = New(10018, "new password must differ from current")
+	ErrAvatarURLInvalid = New(10019, "avatar URL must be a public HTTPS URL")
 )
 
 // 2xxxx — Conflict / state-machine refusals.
 var (
-	ErrEmailTaken    = New(20010, "email is already taken")
-	ErrUsernameTaken = New(20011, "username is already taken")
-	ErrAlreadyFollowed = New(20012, "already followed")
+	ErrEmailTaken       = New(20010, "email is already taken")
+	ErrUsernameTaken    = New(20011, "username is already taken")
+	ErrAlreadyFollowed  = New(20012, "already followed")
 	ErrAccountSuspended = New(20013, "account is suspended")
 	ErrAccountBanned    = New(20014, "account is banned")
 	ErrAccountDeleted   = New(20015, "account is deleted")
