@@ -19,7 +19,11 @@ service UserService {
   rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
   rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
   rpc UpdateAccount(UpdateAccountRequest) returns (UpdateAccountResponse);
+  rpc CountCreators(CountCreatorsRequest) returns (CountCreatorsResponse);
 }
+
+message CountCreatorsRequest {}
+message CountCreatorsResponse { int64 count = 1; }
 
 message RegisterRequest {
   string username = 1;

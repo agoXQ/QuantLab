@@ -18,6 +18,7 @@ service BacktestService {
   rpc GetExplanations(GetExplanationsRequest) returns (GetExplanationsResponse);
   rpc ListBacktests(ListBacktestsRequest) returns (ListBacktestsResponse);
   rpc CountBacktests(CountBacktestsRequest) returns (CountBacktestsResponse);
+  rpc GetDashboardMetrics(GetDashboardMetricsRequest) returns (GetDashboardMetricsResponse);
 }
 
 message BacktestJob {
@@ -250,3 +251,13 @@ message ListBacktestsResponse {
 
 message CountBacktestsRequest { int64 user_id = 1; }
 message CountBacktestsResponse { int64 count = 1; }
+
+message GetDashboardMetricsRequest {
+  int64 active_since_unix = 1;
+  int64 today_start_unix = 2;
+  int64 tomorrow_start_unix = 3;
+}
+message GetDashboardMetricsResponse {
+  int64 active_strategies = 1;
+  int64 today_backtests = 2;
+}

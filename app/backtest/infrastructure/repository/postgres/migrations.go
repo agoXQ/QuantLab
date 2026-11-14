@@ -45,6 +45,8 @@ CREATE INDEX IF NOT EXISTS idx_backtest_job_strategy
     ON backtest_job (strategy_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_backtest_job_status
     ON backtest_job (status);
+CREATE INDEX IF NOT EXISTS idx_backtest_job_started_at
+    ON backtest_job (started_at) WHERE started_at IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS backtest_order (
     id              BIGSERIAL PRIMARY KEY,

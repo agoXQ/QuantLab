@@ -82,3 +82,8 @@ func (s *UserServiceServer) UpdateAccount(ctx context.Context, in *pb.UpdateAcco
 	l := logic.NewUpdateAccountLogic(ctx, s.svcCtx)
 	return l.UpdateAccount(in)
 }
+
+func (s *UserServiceServer) CountCreators(ctx context.Context, in *pb.CountCreatorsRequest) (*pb.CountCreatorsResponse, error) {
+	l := logic.NewCountCreatorsLogic(ctx, s.svcCtx)
+	return l.CountCreators(in)
+}

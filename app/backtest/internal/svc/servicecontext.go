@@ -58,8 +58,9 @@ import (
 
 // ServiceContext is the composition root for the Backtest Engine service.
 type ServiceContext struct {
-	Config      config.Config
-	BacktestSvc appBacktest.Service
+	Config           config.Config
+	BacktestSvc      appBacktest.Service
+	DashboardMetrics backtestjob.DashboardMetricsRepository
 	// MarketProvider is the in-memory market provider. It is non-nil only
 	// when the service falls back to the in-memory adapters (CI smoke
 	// tests, local exploration without the Market Data database). In
@@ -139,6 +140,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	executor := infraStrategy.NewFormulaExecutor(evaluatorSvc, formulaDataPort)
 
 	jobs, orders, trades, portfolios, reports, explains, db := buildRepositories(c)
+	dashboardMetrics, _ := jobs.(backtestjob.DashboardMetricsRepository)
 
 	var (
 		queueImpl domqueue.Queue
@@ -203,6 +205,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sc := &ServiceContext{
 		Config:             c,
 		BacktestSvc:        svc,
+		DashboardMetrics:   dashboardMetrics,
 		MarketProvider:     inMemMarket,
 		FormulaPort:        inMemFormula,
 		Executor:           executor,

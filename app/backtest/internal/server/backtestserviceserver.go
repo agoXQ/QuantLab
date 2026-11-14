@@ -77,3 +77,8 @@ func (s *BacktestServiceServer) CountBacktests(ctx context.Context, in *pb.Count
 	l := logic.NewCountBacktestsLogic(ctx, s.svcCtx)
 	return l.CountBacktests(in)
 }
+
+func (s *BacktestServiceServer) GetDashboardMetrics(ctx context.Context, in *pb.GetDashboardMetricsRequest) (*pb.GetDashboardMetricsResponse, error) {
+	l := logic.NewGetDashboardMetricsLogic(ctx, s.svcCtx)
+	return l.GetDashboardMetrics(in)
+}

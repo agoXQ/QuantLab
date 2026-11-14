@@ -305,6 +305,13 @@ CREATE INDEX idx_backtest_job_status ON public.backtest_job USING btree (status)
 
 
 --
+-- Name: idx_backtest_job_started_at; Type: INDEX; Schema: public; Owner: quantlab
+--
+
+CREATE INDEX idx_backtest_job_started_at ON public.backtest_job USING btree (started_at) WHERE started_at IS NOT NULL;
+
+
+--
 -- Name: idx_backtest_job_strategy; Type: INDEX; Schema: public; Owner: quantlab
 --
 
@@ -383,4 +390,3 @@ ALTER TABLE ONLY public.backtest_trade
 --
 -- PostgreSQL database dump complete
 --
-

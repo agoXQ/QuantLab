@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/lib/pq"
 
@@ -212,6 +213,18 @@ func (r *JobRepository) Count(ctx context.Context, q backtestjob.ListQuery) (int
 		return 0, fmt.Errorf("count backtest_job: %w", err)
 	}
 	return count, nil
+}
+
+// DashboardMetrics counts jobs that actually started, not merely queued jobs.
+func (r *JobRepository) DashboardMetrics(ctx context.Context, activeSince, todayStart, tomorrowStart time.Time) (int64, int64, error) {
+	const query = `SELECT COUNT(DISTINCT strategy_id) FILTER (WHERE strategy_id > 0 AND started_at >= $1),
+		COUNT(*) FILTER (WHERE started_at >= $2 AND started_at < $3)
+		FROM backtest_job WHERE started_at >= $1 AND started_at < $3`
+	var active, today int64
+	if err := r.db.QueryRowContext(ctx, query, activeSince, todayStart, tomorrowStart).Scan(&active, &today); err != nil {
+		return 0, 0, fmt.Errorf("dashboard backtest metrics: %w", err)
+	}
+	return active, today, nil
 }
 
 // scannable lets scanJob accept both *sql.Row and *sql.Rows.

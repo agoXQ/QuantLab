@@ -31,6 +31,7 @@ const (
 	UserService_RefreshToken_FullMethodName   = "/user.UserService/RefreshToken"
 	UserService_ChangePassword_FullMethodName = "/user.UserService/ChangePassword"
 	UserService_UpdateAccount_FullMethodName  = "/user.UserService/UpdateAccount"
+	UserService_CountCreators_FullMethodName  = "/user.UserService/CountCreators"
 )
 
 // UserServiceClient is the client API for UserService service.
@@ -49,6 +50,7 @@ type UserServiceClient interface {
 	RefreshToken(ctx context.Context, in *RefreshTokenRequest, opts ...grpc.CallOption) (*RefreshTokenResponse, error)
 	ChangePassword(ctx context.Context, in *ChangePasswordRequest, opts ...grpc.CallOption) (*ChangePasswordResponse, error)
 	UpdateAccount(ctx context.Context, in *UpdateAccountRequest, opts ...grpc.CallOption) (*UpdateAccountResponse, error)
+	CountCreators(ctx context.Context, in *CountCreatorsRequest, opts ...grpc.CallOption) (*CountCreatorsResponse, error)
 }
 
 type userServiceClient struct {
@@ -179,6 +181,16 @@ func (c *userServiceClient) UpdateAccount(ctx context.Context, in *UpdateAccount
 	return out, nil
 }
 
+func (c *userServiceClient) CountCreators(ctx context.Context, in *CountCreatorsRequest, opts ...grpc.CallOption) (*CountCreatorsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CountCreatorsResponse)
+	err := c.cc.Invoke(ctx, UserService_CountCreators_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UserServiceServer is the server API for UserService service.
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
@@ -195,6 +207,7 @@ type UserServiceServer interface {
 	RefreshToken(context.Context, *RefreshTokenRequest) (*RefreshTokenResponse, error)
 	ChangePassword(context.Context, *ChangePasswordRequest) (*ChangePasswordResponse, error)
 	UpdateAccount(context.Context, *UpdateAccountRequest) (*UpdateAccountResponse, error)
+	CountCreators(context.Context, *CountCreatorsRequest) (*CountCreatorsResponse, error)
 	mustEmbedUnimplementedUserServiceServer()
 }
 
@@ -240,6 +253,9 @@ func (UnimplementedUserServiceServer) ChangePassword(context.Context, *ChangePas
 }
 func (UnimplementedUserServiceServer) UpdateAccount(context.Context, *UpdateAccountRequest) (*UpdateAccountResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpdateAccount not implemented")
+}
+func (UnimplementedUserServiceServer) CountCreators(context.Context, *CountCreatorsRequest) (*CountCreatorsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountCreators not implemented")
 }
 func (UnimplementedUserServiceServer) mustEmbedUnimplementedUserServiceServer() {}
 func (UnimplementedUserServiceServer) testEmbeddedByValue()                     {}
@@ -478,6 +494,24 @@ func _UserService_UpdateAccount_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _UserService_CountCreators_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CountCreatorsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).CountCreators(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_CountCreators_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).CountCreators(ctx, req.(*CountCreatorsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // UserService_ServiceDesc is the grpc.ServiceDesc for UserService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -532,6 +566,10 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateAccount",
 			Handler:    _UserService_UpdateAccount_Handler,
+		},
+		{
+			MethodName: "CountCreators",
+			Handler:    _UserService_CountCreators_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

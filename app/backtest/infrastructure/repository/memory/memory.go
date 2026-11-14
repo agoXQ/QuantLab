@@ -125,6 +125,25 @@ func (r *JobRepository) Count(_ context.Context, q backtestjob.ListQuery) (int64
 	return count, nil
 }
 
+func (r *JobRepository) DashboardMetrics(_ context.Context, activeSince, todayStart, tomorrowStart time.Time) (int64, int64, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	strategies := make(map[int64]struct{})
+	var today int64
+	for _, job := range r.data {
+		if job.StartedAt == nil || job.StartedAt.Before(activeSince) || !job.StartedAt.Before(tomorrowStart) {
+			continue
+		}
+		if job.StrategyID > 0 {
+			strategies[job.StrategyID] = struct{}{}
+		}
+		if !job.StartedAt.Before(todayStart) {
+			today++
+		}
+	}
+	return int64(len(strategies)), today, nil
+}
+
 // OrderRepository is an in-memory order.Repository.
 type OrderRepository struct {
 	mu    sync.RWMutex

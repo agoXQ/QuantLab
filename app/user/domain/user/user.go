@@ -52,6 +52,11 @@ type User struct {
 	BacktestCount  int64                      `json:"backtest_count"`
 }
 
+// CreatorCounter counts enabled creator accounts for platform statistics.
+type CreatorCounter interface {
+	CountCreators(ctx context.Context) (int64, error)
+}
+
 // Validate runs structural checks. The aggregate refuses to persist
 // rows the rest of the system cannot trust.
 func (u *User) Validate() error {

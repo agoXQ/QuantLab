@@ -19,17 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BacktestService_CreateBacktest_FullMethodName  = "/backtest.BacktestService/CreateBacktest"
-	BacktestService_GetBacktest_FullMethodName     = "/backtest.BacktestService/GetBacktest"
-	BacktestService_CancelBacktest_FullMethodName  = "/backtest.BacktestService/CancelBacktest"
-	BacktestService_RetryBacktest_FullMethodName   = "/backtest.BacktestService/RetryBacktest"
-	BacktestService_GetReport_FullMethodName       = "/backtest.BacktestService/GetReport"
-	BacktestService_GetOrders_FullMethodName       = "/backtest.BacktestService/GetOrders"
-	BacktestService_GetTrades_FullMethodName       = "/backtest.BacktestService/GetTrades"
-	BacktestService_GetPositions_FullMethodName    = "/backtest.BacktestService/GetPositions"
-	BacktestService_GetExplanations_FullMethodName = "/backtest.BacktestService/GetExplanations"
-	BacktestService_ListBacktests_FullMethodName   = "/backtest.BacktestService/ListBacktests"
-	BacktestService_CountBacktests_FullMethodName  = "/backtest.BacktestService/CountBacktests"
+	BacktestService_CreateBacktest_FullMethodName      = "/backtest.BacktestService/CreateBacktest"
+	BacktestService_GetBacktest_FullMethodName         = "/backtest.BacktestService/GetBacktest"
+	BacktestService_CancelBacktest_FullMethodName      = "/backtest.BacktestService/CancelBacktest"
+	BacktestService_RetryBacktest_FullMethodName       = "/backtest.BacktestService/RetryBacktest"
+	BacktestService_GetReport_FullMethodName           = "/backtest.BacktestService/GetReport"
+	BacktestService_GetOrders_FullMethodName           = "/backtest.BacktestService/GetOrders"
+	BacktestService_GetTrades_FullMethodName           = "/backtest.BacktestService/GetTrades"
+	BacktestService_GetPositions_FullMethodName        = "/backtest.BacktestService/GetPositions"
+	BacktestService_GetExplanations_FullMethodName     = "/backtest.BacktestService/GetExplanations"
+	BacktestService_ListBacktests_FullMethodName       = "/backtest.BacktestService/ListBacktests"
+	BacktestService_CountBacktests_FullMethodName      = "/backtest.BacktestService/CountBacktests"
+	BacktestService_GetDashboardMetrics_FullMethodName = "/backtest.BacktestService/GetDashboardMetrics"
 )
 
 // BacktestServiceClient is the client API for BacktestService service.
@@ -47,6 +48,7 @@ type BacktestServiceClient interface {
 	GetExplanations(ctx context.Context, in *GetExplanationsRequest, opts ...grpc.CallOption) (*GetExplanationsResponse, error)
 	ListBacktests(ctx context.Context, in *ListBacktestsRequest, opts ...grpc.CallOption) (*ListBacktestsResponse, error)
 	CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error)
+	GetDashboardMetrics(ctx context.Context, in *GetDashboardMetricsRequest, opts ...grpc.CallOption) (*GetDashboardMetricsResponse, error)
 }
 
 type backtestServiceClient struct {
@@ -167,6 +169,16 @@ func (c *backtestServiceClient) CountBacktests(ctx context.Context, in *CountBac
 	return out, nil
 }
 
+func (c *backtestServiceClient) GetDashboardMetrics(ctx context.Context, in *GetDashboardMetricsRequest, opts ...grpc.CallOption) (*GetDashboardMetricsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetDashboardMetricsResponse)
+	err := c.cc.Invoke(ctx, BacktestService_GetDashboardMetrics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BacktestServiceServer is the server API for BacktestService service.
 // All implementations must embed UnimplementedBacktestServiceServer
 // for forward compatibility.
@@ -182,6 +194,7 @@ type BacktestServiceServer interface {
 	GetExplanations(context.Context, *GetExplanationsRequest) (*GetExplanationsResponse, error)
 	ListBacktests(context.Context, *ListBacktestsRequest) (*ListBacktestsResponse, error)
 	CountBacktests(context.Context, *CountBacktestsRequest) (*CountBacktestsResponse, error)
+	GetDashboardMetrics(context.Context, *GetDashboardMetricsRequest) (*GetDashboardMetricsResponse, error)
 	mustEmbedUnimplementedBacktestServiceServer()
 }
 
@@ -224,6 +237,9 @@ func (UnimplementedBacktestServiceServer) ListBacktests(context.Context, *ListBa
 }
 func (UnimplementedBacktestServiceServer) CountBacktests(context.Context, *CountBacktestsRequest) (*CountBacktestsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CountBacktests not implemented")
+}
+func (UnimplementedBacktestServiceServer) GetDashboardMetrics(context.Context, *GetDashboardMetricsRequest) (*GetDashboardMetricsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDashboardMetrics not implemented")
 }
 func (UnimplementedBacktestServiceServer) mustEmbedUnimplementedBacktestServiceServer() {}
 func (UnimplementedBacktestServiceServer) testEmbeddedByValue()                         {}
@@ -444,6 +460,24 @@ func _BacktestService_CountBacktests_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BacktestService_GetDashboardMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDashboardMetricsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).GetDashboardMetrics(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_GetDashboardMetrics_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).GetDashboardMetrics(ctx, req.(*GetDashboardMetricsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BacktestService_ServiceDesc is the grpc.ServiceDesc for BacktestService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -494,6 +528,10 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CountBacktests",
 			Handler:    _BacktestService_CountBacktests_Handler,
+		},
+		{
+			MethodName: "GetDashboardMetrics",
+			Handler:    _BacktestService_GetDashboardMetrics_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -12,17 +12,18 @@ import (
 	userErr "github.com/agoXQ/QuantLab/app/user/domain/errors"
 	domfollow "github.com/agoXQ/QuantLab/app/user/domain/follow"
 	domuser "github.com/agoXQ/QuantLab/app/user/domain/user"
+	"github.com/agoXQ/QuantLab/app/user/domain/valueobject"
 )
 
 // UserRepository is the in-memory User repository. Email and username
 // uniqueness are enforced via secondary indexes so the application
 // service can reject conflicts before any disk persistence is wired.
 type UserRepository struct {
-	mu       sync.RWMutex
-	data     map[int64]*domuser.User
-	byEmail  map[string]int64
-	byName   map[string]int64
-	nextID   int64
+	mu      sync.RWMutex
+	data    map[int64]*domuser.User
+	byEmail map[string]int64
+	byName  map[string]int64
+	nextID  int64
 }
 
 // NewUserRepository returns an empty in-memory repo.
@@ -130,6 +131,18 @@ func (r *UserRepository) GetByUsername(_ context.Context, username string) (*dom
 // counter negative.
 func (r *UserRepository) IncrementStrategyCount(_ context.Context, userID int64, delta int64) error {
 	return r.bumpCounter(userID, func(u *domuser.User) { u.StrategyCount = clampNonNegative(u.StrategyCount + delta) })
+}
+
+func (r *UserRepository) CountCreators(_ context.Context) (int64, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	var count int64
+	for _, u := range r.data {
+		if u.Status == valueobject.AccountStatusActive && u.CreatorStatus > valueobject.CreatorStatusRegular {
+			count++
+		}
+	}
+	return count, nil
 }
 
 // IncrementBacktestCount mirrors IncrementStrategyCount for the

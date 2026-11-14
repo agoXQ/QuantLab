@@ -220,6 +220,11 @@ type Repository interface {
 	Count(ctx context.Context, q ListQuery) (int64, error)
 }
 
+// DashboardMetricsRepository provides platform-wide counts without paging.
+type DashboardMetricsRepository interface {
+	DashboardMetrics(ctx context.Context, activeSince, todayStart, tomorrowStart time.Time) (activeStrategies, todayBacktests int64, err error)
+}
+
 // ListQuery is a coarse filter used by the API list endpoint.
 type ListQuery struct {
 	UserID     int64

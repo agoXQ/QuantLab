@@ -27,9 +27,10 @@ import (
 
 // ServiceContext is the composition root for the User Service.
 type ServiceContext struct {
-	Config  config.Config
-	UserSvc appUser.Service
-	DB      *sql.DB
+	Config         config.Config
+	UserSvc        appUser.Service
+	CreatorCounter domuser.CreatorCounter
+	DB             *sql.DB
 
 	tokenIssuer  *token.JWTIssuer
 	strategySync *syncRunner
@@ -39,6 +40,7 @@ type ServiceContext struct {
 // NewServiceContext wires the dependency graph.
 func NewServiceContext(c config.Config) *ServiceContext {
 	users, follows, db := buildRepositories(c)
+	creatorCounter, _ := users.(domuser.CreatorCounter)
 	hasher := password.NewBcryptHasher(c.Password.BcryptCost)
 	issuer, err := buildIssuer(c)
 	if err != nil {
@@ -57,12 +59,13 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	})
 
 	sc := &ServiceContext{
-		Config:       c,
-		UserSvc:      svc,
-		DB:           db,
-		tokenIssuer:  issuer,
-		strategySync: buildStrategySync(c, svc),
-		backtestSync: buildBacktestSync(c, svc),
+		Config:         c,
+		UserSvc:        svc,
+		CreatorCounter: creatorCounter,
+		DB:             db,
+		tokenIssuer:    issuer,
+		strategySync:   buildStrategySync(c, svc),
+		backtestSync:   buildBacktestSync(c, svc),
 	}
 	if sc.strategySync != nil {
 		sc.strategySync.start()

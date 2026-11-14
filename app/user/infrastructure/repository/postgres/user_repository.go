@@ -156,12 +156,12 @@ type scannable interface {
 
 func scanUser(row scannable) (*domuser.User, error) {
 	var (
-		u             domuser.User
-		statusInt     int32
-		creatorInt    int32
-		verifiedInt   int32
-		tierStr       string
-		lastLoginAt   sql.NullTime
+		u           domuser.User
+		statusInt   int32
+		creatorInt  int32
+		verifiedInt int32
+		tierStr     string
+		lastLoginAt sql.NullTime
 	)
 	if err := row.Scan(
 		&u.ID, &u.Username, &u.Email, &u.PasswordHash,
@@ -207,6 +207,15 @@ func mapUniqueViolation(err error) error {
 // the value negative. ErrUserNotFound surfaces when the row is gone.
 func (r *UserRepository) IncrementStrategyCount(ctx context.Context, userID int64, delta int64) error {
 	return r.bumpCounter(ctx, "strategy_count", userID, delta)
+}
+
+func (r *UserRepository) CountCreators(ctx context.Context) (int64, error) {
+	var count int64
+	if err := r.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM app_user WHERE status = $1 AND creator_status > $2`,
+		valueobject.AccountStatusActive, valueobject.CreatorStatusRegular).Scan(&count); err != nil {
+		return 0, fmt.Errorf("count creators: %w", err)
+	}
+	return count, nil
 }
 
 // IncrementBacktestCount mirrors IncrementStrategyCount for the
