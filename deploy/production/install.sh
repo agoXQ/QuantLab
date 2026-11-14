@@ -12,9 +12,9 @@ exec 9>/run/quantlab-install.lock
 flock -n 9 || { echo 'Another installation is running' >&2; exit 1; }
 apt-get update -qq
 DEBIAN_FRONTEND=noninteractive apt-get install -y curl ca-certificates nginx python3-yaml
-if ! command -v docker >/dev/null; then
-  curl -fsSL https://get.docker.com -o /tmp/quantlab-install-docker.sh
-  sh /tmp/quantlab-install-docker.sh
+if ! command -v docker >/dev/null || ! docker compose version >/dev/null 2>&1; then
+  curl --retry 3 --connect-timeout 15 -fsSL https://get.docker.com -o /tmp/quantlab-install-docker.sh
+  DOWNLOAD_URL="${DOWNLOAD_URL:-https://mirrors.tuna.tsinghua.edu.cn/docker-ce}" sh /tmp/quantlab-install-docker.sh
   rm -f /tmp/quantlab-install-docker.sh
 fi
 systemctl enable --now docker

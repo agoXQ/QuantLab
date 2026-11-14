@@ -114,3 +114,19 @@ docker compose --env-file /opt/quantlab/production.env \
 - Go 监听地址测试和原有部署回归测试通过。
 
 以上使用可丢弃的本地 Docker 环境；未连接新服务器，Ubuntu apt/systemd 安装和该服务器的镜像下载仍需首次真实部署验证。
+
+## Docker 下载源连接重置后的续装
+
+若包已上传、安装停在 `download.docker.com`，不必重编译和上传。官方安装脚本支持 `DOWNLOAD_URL`；当前本地安装流程默认使用清华 Docker CE 包镜像，可通过该环境变量覆盖。此镜像是软件包源，不是容器镜像加速器。
+
+在服务器 root 终端执行（上次失败会保留安装脚本）：
+
+```bash
+DOWNLOAD_URL=https://mirrors.tuna.tsinghua.edu.cn/docker-ce sh /tmp/quantlab-install-docker.sh
+# 仅在上一步成功后继续：
+bash /opt/quantlab/deploy/production/install.sh
+```
+
+若 `/tmp/quantlab-install-docker.sh` 已被清理，可先通过 `curl -fsSL https://get.docker.com -o /tmp/quantlab-install-docker.sh` 重新下载。
+
+Mac 打包现已关闭扩展属性，避免 Linux tar 输出 `LIBARCHIVE.xattr.com.apple.provenance` 警告；此前的这些警告不影响文件解压。

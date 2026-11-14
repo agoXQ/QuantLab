@@ -52,7 +52,11 @@ PYCLEAN
 [[ -s "$stage/web/index.html" ]] || { echo 'Frontend index missing' >&2; exit 1; }
 ARCHIVE=${QUANTLAB_RELEASE_FILE:-/tmp/quantlab-production.tar.gz}
 [[ "$ARCHIVE" == /* ]] || { echo 'QUANTLAB_RELEASE_FILE must be an absolute path' >&2; exit 1; }
-COPYFILE_DISABLE=1 tar -czf "$ARCHIVE" -C "$stage" .
+tar_options=()
+if [[ $(uname -s) == Darwin ]]; then
+  tar_options+=(--no-xattrs --no-mac-metadata)
+fi
+COPYFILE_DISABLE=1 tar "${tar_options[@]}" -czf "$ARCHIVE" -C "$stage" .
 chmod 600 "$ARCHIVE"
 echo "==> Private release: $ARCHIVE"
 if [[ "$MODE" == --prepare-only ]]; then
