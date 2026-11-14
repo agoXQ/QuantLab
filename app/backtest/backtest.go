@@ -8,6 +8,8 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/agoXQ/QuantLab/pkg/serveraddr"
+
 	"github.com/gin-gonic/gin"
 
 	httpHandler "github.com/agoXQ/QuantLab/app/backtest/interfaces/http"
@@ -67,7 +69,7 @@ func main() {
 		handler := httpHandler.NewHandler(ctx.BacktestSvc)
 		handler.RegisterRoutes(apiGroup)
 
-		addr := fmt.Sprintf("0.0.0.0:%d", c.HttpPort)
+		addr := serveraddr.HTTP(c.HttpPort)
 		fmt.Printf("Starting HTTP server at %s...\n", addr)
 		if err := http.ListenAndServe(addr, router); err != nil {
 			fmt.Printf("HTTP server error: %v\n", err)

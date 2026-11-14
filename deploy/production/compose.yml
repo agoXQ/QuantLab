@@ -1,0 +1,57 @@
+# Dedicated project and volumes; do not combine with the development compose.
+name: quantlab-production
+services:
+  postgresql:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:5432:5432"]
+    environment:
+      POSTGRES_USER: quantlab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?production credentials required}
+      POSTGRES_DB: quantlab_platform
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=80", "-c", "work_mem=4MB"]
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    mem_limit: 1024m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantlab -d quantlab_platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports: ["127.0.0.1:6379:6379"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?production credentials required}
+    command: ["sh", "-c", 'exec redis-server --requirepass "$$REDIS_PASSWORD" --maxmemory 96mb --maxmemory-policy allkeys-lru']
+    mem_limit: 160m
+    healthcheck:
+      test: ["CMD-SHELL", 'REDISCLI_AUTH="$$REDIS_PASSWORD" redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.14
+    restart: unless-stopped
+    ports: ["127.0.0.1:2379:2379"]
+    command:
+      - /usr/local/bin/etcd
+      - --name=quantlab
+      - --data-dir=/etcd-data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://127.0.0.1:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://127.0.0.1:2380
+      - --initial-cluster=quantlab=http://127.0.0.1:2380
+      - --quota-backend-bytes=134217728
+      - --auto-compaction-retention=1
+    volumes: ["etcd-data:/etcd-data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  postgres-data:
+  etcd-data:

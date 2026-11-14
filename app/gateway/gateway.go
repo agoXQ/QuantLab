@@ -6,20 +6,21 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 
+	"github.com/agoXQ/QuantLab/pkg/serveraddr"
+
 	"github.com/gin-gonic/gin"
 	"github.com/zeromicro/go-zero/core/conf"
 
-	"github.com/agoXQ/QuantLab/app/gateway/internal/config"
-	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/handler"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/config"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 )
 
 var configFile = flag.String("f", "app/gateway/etc/gateway.yaml", "the config file")
@@ -53,7 +54,7 @@ func main() {
 		ctx.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 
-	addr := fmt.Sprintf("0.0.0.0:%d", c.HttpPort)
+	addr := serveraddr.HTTP(c.HttpPort)
 	srv := &http.Server{Addr: addr, Handler: router}
 
 	go func() {

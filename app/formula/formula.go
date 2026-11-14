@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/agoXQ/QuantLab/pkg/serveraddr"
+
 	"github.com/gin-gonic/gin"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
@@ -42,7 +44,7 @@ func main() {
 
 	// Start Prometheus metrics HTTP server
 	go func() {
-		metricsAddr := ":9091"
+		metricsAddr := serveraddr.HTTP(9091)
 		mux := http.NewServeMux()
 		mux.Handle("/metrics", promhttp.Handler())
 		fmt.Printf("Starting metrics server at %s...\n", metricsAddr)
@@ -67,7 +69,7 @@ func main() {
 		)
 		handler.RegisterRoutes(apiGroup)
 
-		addr := fmt.Sprintf("0.0.0.0:%d", c.HttpPort)
+		addr := serveraddr.HTTP(c.HttpPort)
 		fmt.Printf("Starting HTTP server at %s...\n", addr)
 		if err := router.Run(addr); err != nil {
 			fmt.Printf("HTTP server error: %v\n", err)

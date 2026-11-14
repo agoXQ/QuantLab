@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/agoXQ/QuantLab/pkg/serveraddr"
+
 	"github.com/gin-gonic/gin"
 
 	httpHandler "github.com/agoXQ/QuantLab/app/market/interfaces/http"
@@ -51,7 +53,7 @@ func main() {
 
 			router.GET("/healthz", func(c *gin.Context) { c.JSON(http.StatusOK, gin.H{"status": "ok"}) })
 
-			addr := fmt.Sprintf("0.0.0.0:%d", c.HttpPort)
+			addr := serveraddr.HTTP(c.HttpPort)
 			fmt.Printf("Starting HTTP server at %s...\n", addr)
 			if err := router.Run(addr); err != nil {
 				fmt.Printf("HTTP server error: %v\n", err)

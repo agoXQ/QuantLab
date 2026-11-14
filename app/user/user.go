@@ -8,10 +8,12 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/agoXQ/QuantLab/pkg/serveraddr"
+
 	"github.com/gin-gonic/gin"
 
-	authmiddleware "github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
 	httpHandler "github.com/agoXQ/QuantLab/app/user/interfaces/http"
+	authmiddleware "github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/app/user/internal/config"
 	"github.com/agoXQ/QuantLab/app/user/internal/server"
 	"github.com/agoXQ/QuantLab/app/user/internal/svc"
@@ -66,7 +68,7 @@ func main() {
 		handler := httpHandler.NewHandler(ctx.UserSvc)
 		handler.RegisterRoutes(apiGroup)
 
-		addr := fmt.Sprintf("0.0.0.0:%d", c.HttpPort)
+		addr := serveraddr.HTTP(c.HttpPort)
 		fmt.Printf("Starting HTTP server at %s...\n", addr)
 		if err := http.ListenAndServe(addr, router); err != nil {
 			fmt.Printf("HTTP server error: %v\n", err)
