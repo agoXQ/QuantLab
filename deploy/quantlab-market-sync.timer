@@ -1,0 +1,11 @@
+[Unit]
+Description=Run QuantLab market synchronization every evening
+
+[Timer]
+OnCalendar=*-*-* 20:30:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=300
+Unit=quantlab-market-sync.service
+
+[Install]
+WantedBy=timers.target

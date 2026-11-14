@@ -1,0 +1,22 @@
+[Unit]
+Description=QuantLab daily Tushare market synchronization
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/.env
+EnvironmentFile=/opt/quantlab/market-sync.env
+ExecStart=/opt/quantlab/bin/market-sync --start ${MARKET_SYNC_START} --request-interval ${MARKET_SYNC_REQUEST_INTERVAL} --master-interval ${MARKET_SYNC_MASTER_INTERVAL}
+TimeoutStartSec=13h
+Nice=10
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+StandardError=journal

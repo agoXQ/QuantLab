@@ -14,6 +14,8 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
+	"sync"
 	"time"
 
 	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
@@ -26,9 +28,14 @@ const (
 
 // Client is a thin HTTP client for the Tushare Pro JSON gateway.
 type Client struct {
-	endpoint string
-	token    string
-	http     *http.Client
+	endpoint     string
+	token        string
+	http         *http.Client
+	interval     time.Duration
+	mu           sync.Mutex
+	lastCall     time.Time
+	apiIntervals map[string]time.Duration
+	apiLastCall  map[string]time.Time
 }
 
 // Option configures a Client.
@@ -42,6 +49,23 @@ func WithEndpoint(endpoint string) Option {
 // WithHTTPClient injects a custom *http.Client (used in tests).
 func WithHTTPClient(h *http.Client) Option {
 	return func(c *Client) { c.http = h }
+}
+
+// WithRequestInterval sets a minimum interval between HTTP requests, including
+// pagination and adjustment calls. Zero preserves interactive client behavior.
+func WithRequestInterval(d time.Duration) Option {
+	return func(c *Client) { c.interval = d }
+}
+
+// WithAPIRequestInterval overrides the minimum spacing for one API, in
+// addition to the shared request limit (stock_basic often has a lower quota).
+func WithAPIRequestInterval(api string, d time.Duration) Option {
+	return func(c *Client) {
+		if c.apiIntervals == nil {
+			c.apiIntervals = map[string]time.Duration{}
+		}
+		c.apiIntervals[api] = d
+	}
 }
 
 // NewClient creates a new Tushare client. token is required.
@@ -73,10 +97,10 @@ type Response struct {
 
 // ResponseData holds the column-major payload returned by the Tushare API.
 type ResponseData struct {
-	Fields []string        `json:"fields"`
-	Items  [][]any         `json:"items"`
-	HasMore bool           `json:"has_more"`
-	Count   int            `json:"count"`
+	Fields  []string `json:"fields"`
+	Items   [][]any  `json:"items"`
+	HasMore bool     `json:"has_more"`
+	Count   int      `json:"count"`
 }
 
 // Request is the JSON body sent to the gateway.
@@ -89,6 +113,30 @@ type Request struct {
 
 // Call invokes a single Tushare endpoint and returns the parsed response.
 func (c *Client) Call(ctx context.Context, apiName string, params map[string]any, fields string) (*Response, error) {
+	if c.interval > 0 || c.apiIntervals[apiName] > 0 {
+		c.mu.Lock()
+		delay := time.Until(c.lastCall.Add(c.interval))
+		if perAPI := time.Until(c.apiLastCall[apiName].Add(c.apiIntervals[apiName])); perAPI > delay {
+			delay = perAPI
+		}
+		if delay > 0 {
+			timer := time.NewTimer(delay)
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				c.mu.Unlock()
+				return nil, ctx.Err()
+			case <-timer.C:
+			}
+		}
+		c.lastCall = time.Now()
+		if c.apiLastCall == nil {
+			c.apiLastCall = map[string]time.Time{}
+		}
+		c.apiLastCall[apiName] = c.lastCall
+		c.mu.Unlock()
+	}
+
 	if params == nil {
 		params = map[string]any{}
 	}
@@ -123,6 +171,18 @@ func (c *Client) Call(ctx context.Context, apiName string, params map[string]any
 	}
 	if parsed.Code != 0 {
 		return nil, fmt.Errorf("tushare api error %s: %s (code=%d)", apiName, parsed.Msg, parsed.Code)
+	}
+	if len(parsed.Data.Items) > 0 && fields != "" {
+		for _, name := range strings.Split(fields, ",") {
+			if parsed.Data.Index(name) < 0 {
+				return nil, fmt.Errorf("tushare %s missing field %s", apiName, name)
+			}
+		}
+		for _, row := range parsed.Data.Items {
+			if len(row) != len(parsed.Data.Fields) {
+				return nil, fmt.Errorf("tushare %s malformed row", apiName)
+			}
+		}
 	}
 	return &parsed, nil
 }

@@ -14,7 +14,9 @@ type Provider struct {
 }
 
 // NewProvider returns a Tushare-backed DataProvider.
-func NewProvider(client *Client) domainProvider.DataProvider {
+var _ domainProvider.DataProvider = (*Provider)(nil)
+
+func NewProvider(client *Client) *Provider {
 	return &Provider{client: client}
 }
 

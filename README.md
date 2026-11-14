@@ -224,3 +224,7 @@ app/<service>/
 ## 许可证
 
 MIT
+
+## 行情定时同步
+
+使用 `cmd/market-sync` 从 Tushare 初始化并每日增量更新 A 股股票资料、交易日历、原始日线和复权因子。支持逐日断点、幂等回补、限速重试与 PostgreSQL 并发锁。部署步骤、systemd 定时任务和验收记录见 [行情同步说明](deploy/MARKET_SYNC.md)。

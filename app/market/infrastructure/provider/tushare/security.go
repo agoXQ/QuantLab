@@ -2,6 +2,7 @@ package tushare
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
@@ -21,32 +22,43 @@ func (p *Provider) FetchSecurities(ctx context.Context, market valueobject.Marke
 	if market != valueobject.MarketCN {
 		return nil, nil
 	}
-	resp, err := p.client.Call(ctx, "stock_basic",
-		map[string]any{"list_status": "L"},
-		"ts_code,symbol,name,exchange,industry,list_date,delist_date,market",
-	)
-	if err != nil {
-		return nil, err
-	}
-	idx := indexer(resp.Data.Fields)
+	var out []*security.Security
+	for _, status := range []string{"L", "D", "P"} {
+		resp, err := p.client.Call(ctx, "stock_basic",
+			map[string]any{"list_status": status},
+			"ts_code,symbol,name,exchange,industry,list_date,delist_date,market",
+		)
+		if err != nil {
+			return nil, err
+		}
+		idx := indexer(resp.Data.Fields)
 
-	out := make([]*security.Security, 0, len(resp.Data.Items))
-	for _, row := range resp.Data.Items {
-		sec := &security.Security{
-			StockCode:   strings.ToUpper(cellString(row[idx("symbol")])),
-			StockName:   cellString(row[idx("name")]),
-			Market:      valueobject.MarketCN,
-			Exchange:    strings.ToUpper(cellString(row[idx("exchange")])),
-			AssetType:   valueobject.AssetTypeStock,
-			Industry:    cellString(row[idx("industry")]),
-			Status:      valueobject.StatusListed,
+		if resp.Data.HasMore || len(resp.Data.Items) >= 6000 {
+			return nil, fmt.Errorf("stock_basic %s may be truncated", status)
 		}
-		sec.ListingDate = parseTushareDate(cellString(row[idx("list_date")]))
-		sec.DelistingDate = parseTushareDate(cellString(row[idx("delist_date")]))
-		if !sec.DelistingDate.IsZero() {
-			sec.Status = valueobject.StatusDelisted
+		for _, row := range resp.Data.Items {
+			sec := &security.Security{
+				StockCode: strings.ToUpper(cellString(row[idx("symbol")])),
+				StockName: cellString(row[idx("name")]),
+				Market:    valueobject.MarketCN,
+				Exchange:  strings.ToUpper(cellString(row[idx("exchange")])),
+				AssetType: valueobject.AssetTypeStock,
+				Industry:  cellString(row[idx("industry")]),
+				Status:    valueobject.StatusListed,
+			}
+			if status == "P" {
+				sec.Status = valueobject.StatusSuspended
+			}
+			if status == "D" {
+				sec.Status = valueobject.StatusDelisted
+			}
+			sec.ListingDate = parseTushareDate(cellString(row[idx("list_date")]))
+			sec.DelistingDate = parseTushareDate(cellString(row[idx("delist_date")]))
+			if !sec.DelistingDate.IsZero() {
+				sec.Status = valueobject.StatusDelisted
+			}
+			out = append(out, sec)
 		}
-		out = append(out, sec)
 	}
 	return out, nil
 }
