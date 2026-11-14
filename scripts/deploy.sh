@@ -9,7 +9,7 @@
 set -euo pipefail
 
 # ================== 按你的实际情况修改这里 ==================
-SERVER="ubuntu@106.75.145.60"      # SSH 目标，可配 ssh config 别名
+SERVER="root@43.139.151.228"     # SSH 目标，可配 ssh config 别名
 REMOTE_DIR="/opt/quantlab"
 SSH_PORT=22
 # ===========================================================
