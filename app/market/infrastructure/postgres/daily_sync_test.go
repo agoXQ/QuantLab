@@ -47,8 +47,19 @@ func TestDailySyncPostgresAcceptance(t *testing.T) {
 		other.Close()
 		t.Fatal("second process acquired lock")
 	}
+	if _, err = db.ExecContext(ctx, `DELETE FROM market_sync_request_budget`); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 2; i++ {
+		if err = s.ReserveRequest(ctx, 2); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err = s.ReserveRequest(ctx, 2); err == nil {
+		t.Fatal("daily budget not enforced")
+	}
 	d, _ := time.Parse("2006-01-02", "2026-11-13")
-	b := &marketbar.MarketBar{StockCode: "600000", TradeDate: d, Period: valueobject.PeriodDay, Open: 10, High: 12, Low: 9, Close: 11, Volume: 125, Amount: 2500, AdjFactor: 2, DataVersion: dailysync.Version}
+	b := &marketbar.MarketBar{StockCode: "600000", TradeDate: d, Period: valueobject.PeriodDay, Open: 10, High: 12, Low: 9, Close: 11, Volume: 125, Amount: 2500, AdjFactor: 0, DataVersion: dailysync.Version}
 	bad := *b
 	bad.TradeDate = d.AddDate(0, 0, 1)
 	if err = s.SaveDay(ctx, d, []*marketbar.MarketBar{b, &bad}); err == nil {
@@ -70,7 +81,7 @@ func TestDailySyncPostgresAcceptance(t *testing.T) {
 		t.Fatal("missing checkpoint", err)
 	}
 	bars, err := NewMarketBarRepository(db).Range(ctx, marketbar.RangeQuery{StockCode: "600000", Period: valueobject.PeriodDay, DataVersion: dailysync.Version, Range: valueobject.DateRange{Start: d, End: d}})
-	if err != nil || len(bars) != 1 || bars[0].AdjFactor != 2 || bars[0].Volume != 125 {
+	if err != nil || len(bars) != 1 || bars[0].AdjFactor != 0 || bars[0].Volume != 125 {
 		t.Fatal("market query incompatible or duplicate rows", bars, err)
 	}
 	b.Close = 10.5
@@ -86,6 +97,9 @@ func TestDailySyncPostgresAcceptance(t *testing.T) {
 	next, err := NewDailySyncStore(ctx, db)
 	if err != nil {
 		t.Fatal("lock not released", err)
+	}
+	if err = next.ReserveRequest(ctx, 2); err == nil {
+		t.Fatal("daily budget reset after reconnect")
 	}
 	next.Close()
 }

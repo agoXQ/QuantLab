@@ -8,15 +8,12 @@ import (
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/application/dailysync"
-	"github.com/agoXQ/QuantLab/app/market/domain/calendar"
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
-	"github.com/agoXQ/QuantLab/app/market/domain/security"
 )
 
 // DailySyncStore shares the market service schema and commits checkpoints with
 // the corresponding bars. The dedicated connection owns the session lock.
 type DailySyncStore struct {
-	db   *sql.DB
 	lock *sql.Conn
 }
 
@@ -34,12 +31,13 @@ func NewDailySyncStore(ctx context.Context, db *sql.DB) (*DailySyncStore, error)
 		conn.Close()
 		return nil, fmt.Errorf("another market sync is running")
 	}
-	s := &DailySyncStore{db: db, lock: conn}
+	s := &DailySyncStore{lock: conn}
 	if err = EnsureSchema(ctx, db); err != nil {
 		s.Close()
 		return nil, err
 	}
-	_, err = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS market_sync_day (
+	_, err = db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS market_sync_request_budget (budget_date DATE PRIMARY KEY, calls INTEGER NOT NULL);
+ CREATE TABLE IF NOT EXISTS market_sync_day (
  dataset TEXT NOT NULL, trade_date DATE NOT NULL, bar_count INTEGER NOT NULL,
  completed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(dataset,trade_date))`)
 	if err != nil {
@@ -61,15 +59,6 @@ func (s *DailySyncStore) Completed(ctx context.Context, date time.Time) (bool, e
 	err := s.lock.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM market_sync_day WHERE dataset=$1 AND trade_date=$2)`, dailysync.Version, date).Scan(&done)
 	return done, err
 }
-func (s *DailySyncStore) SaveMaster(ctx context.Context, secs []*security.Security, days []calendar.TradingDay) error {
-	for _, sec := range secs {
-		sec.Normalize()
-	}
-	if err := NewSecurityRepository(s.db).BulkUpsert(ctx, secs); err != nil {
-		return err
-	}
-	return NewCalendarRepository(s.db).BulkUpsert(ctx, days)
-}
 func (s *DailySyncStore) SaveDay(ctx context.Context, date time.Time, bars []*marketbar.MarketBar) error {
 	if len(bars) == 0 {
 		return fmt.Errorf("cannot checkpoint an empty trading date")
@@ -81,7 +70,7 @@ func (s *DailySyncStore) SaveDay(ctx context.Context, date time.Time, bars []*ma
 	defer tx.Rollback()
 	// First publication makes this dataset the latest; subsequent refreshes do
 	// not pretend that mutable data is a new immutable snapshot.
-	_, err = tx.ExecContext(ctx, `INSERT INTO data_version(version,description) VALUES($1,$2) ON CONFLICT(version) DO NOTHING`, dailysync.Version, "Mutable Tushare daily dataset; not a frozen backtest snapshot")
+	_, err = tx.ExecContext(ctx, `INSERT INTO data_version(version,description) VALUES($1,$2) ON CONFLICT(version) DO NOTHING`, dailysync.Version, "Mutable UNADJUSTED Tushare daily dataset; adjustment factors unavailable")
 	if err != nil {
 		return err
 	}
@@ -95,12 +84,22 @@ func (s *DailySyncStore) SaveDay(ctx context.Context, date time.Time, bars []*ma
 	}
 	defer stmt.Close()
 	for _, b := range bars {
-		if b == nil || !b.TradeDate.Equal(date) || b.DataVersion != dailysync.Version {
+		if b == nil || !b.TradeDate.Equal(date) || b.DataVersion != dailysync.Version || b.AdjFactor != 0 {
 			return fmt.Errorf("invalid daily batch")
 		}
-		if _, err = stmt.ExecContext(ctx, b.StockCode, b.TradeDate, string(b.Period), b.Open, b.High, b.Low, b.Close, b.Volume, b.Amount, b.AdjFactor, b.DataVersion); err != nil {
+		// Basic accounts do not provide names or lifecycle metadata. Insert a
+		// code-only entry without claiming a listing status; retain richer records.
+		_, err = tx.ExecContext(ctx, `INSERT INTO security(stock_code,stock_name,market,asset_type,status) VALUES($1,$1,'CN','STOCK','UNKNOWN') ON CONFLICT(stock_code) DO NOTHING`, b.StockCode)
+		if err != nil {
 			return err
 		}
+		if _, err = stmt.ExecContext(ctx, b.StockCode, b.TradeDate, string(b.Period), b.Open, b.High, b.Low, b.Close, b.Volume, b.Amount, nil, b.DataVersion); err != nil {
+			return err
+		}
+	}
+	_, err = tx.ExecContext(ctx, `INSERT INTO trading_calendar(trade_date,is_open) VALUES($1,true) ON CONFLICT(trade_date) DO UPDATE SET is_open=true`, date)
+	if err != nil {
+		return err
 	}
 	_, err = tx.ExecContext(ctx, `INSERT INTO market_sync_day(dataset,trade_date,bar_count) VALUES($1,$2,$3)
  ON CONFLICT(dataset,trade_date) DO UPDATE SET bar_count=EXCLUDED.bar_count,completed_at=NOW()`, dailysync.Version, date, len(bars))
@@ -108,4 +107,17 @@ func (s *DailySyncStore) SaveDay(ctx context.Context, date time.Time, bars []*ma
 		return err
 	}
 	return tx.Commit()
+}
+
+// ReserveRequest persists the Shanghai calendar-day request count across process
+// restarts. A failed HTTP call also consumes quota conservatively.
+func (s *DailySyncStore) ReserveRequest(ctx context.Context, limit int) error {
+	var count int
+	err := s.lock.QueryRowContext(ctx, `INSERT INTO market_sync_request_budget(budget_date,calls) VALUES((NOW() AT TIME ZONE 'Asia/Shanghai')::date,1)
+ ON CONFLICT(budget_date) DO UPDATE SET calls=market_sync_request_budget.calls+1
+ WHERE market_sync_request_budget.calls<$1 RETURNING calls`, limit).Scan(&count)
+	if err == sql.ErrNoRows {
+		return fmt.Errorf("daily request budget exhausted (%d); resume tomorrow", limit)
+	}
+	return err
 }

@@ -3,6 +3,8 @@ package tushare
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -131,5 +133,50 @@ func TestAPIIntervalCancellation(t *testing.T) {
 	cancel()
 	if _, err := c.Call(ctx, "stock_basic", nil, ""); err != context.Canceled {
 		t.Fatal(err)
+	}
+}
+
+func TestRawDailyDoesNotCallRestrictedAPIs(t *testing.T) {
+	for _, empty := range []bool{false, true} {
+		t.Run(fmt.Sprint(empty), func(t *testing.T) {
+			calls := 0
+			s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var req Request
+				json.NewDecoder(r.Body).Decode(&req)
+				if req.APIName != "daily" {
+					t.Errorf("restricted API called: %s", req.APIName)
+				}
+				calls++
+				data := ResponseData{Fields: []string{"ts_code", "trade_date", "open", "high", "low", "close", "vol", "amount"}}
+				if !empty {
+					data.Items = [][]any{{"600000.SH", "20261113", 10.0, 12.0, 9.0, 11.0, 1.25, 2.5}}
+				}
+				json.NewEncoder(w).Encode(Response{Data: data})
+			}))
+			defer s.Close()
+			c, _ := NewClient("test", WithEndpoint(s.URL))
+			d, _ := time.Parse("20060102", "20261113")
+			bars, err := NewProvider(c).FetchRawDailyMarket(context.Background(), d)
+			if err != nil || calls != 1 {
+				t.Fatal(calls, err)
+			}
+			if !empty && (len(bars) != 1 || bars[0].AdjFactor != 0 || bars[0].Volume != 125) {
+				t.Fatal(bars)
+			}
+			if empty && len(bars) != 0 {
+				t.Fatal("expected empty date")
+			}
+		})
+	}
+}
+
+func TestRequestBudgetStopsHTTP(t *testing.T) {
+	calls := 0
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { calls++ }))
+	defer s.Close()
+	exhausted := errors.New("budget exhausted")
+	c, _ := NewClient("test", WithEndpoint(s.URL), WithBeforeRequest(func(context.Context) error { return exhausted }))
+	if _, err := c.Call(context.Background(), "daily", nil, ""); !errors.Is(err, exhausted) || calls != 0 {
+		t.Fatal(err, calls)
 	}
 }

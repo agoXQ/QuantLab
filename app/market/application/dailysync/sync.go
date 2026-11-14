@@ -4,27 +4,20 @@ package dailysync
 import (
 	"context"
 	"fmt"
-	"sort"
 	"time"
 
-	"github.com/agoXQ/QuantLab/app/market/domain/calendar"
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
-	"github.com/agoXQ/QuantLab/app/market/domain/security"
-	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
 
 // Version is a mutable operational dataset, not an immutable backtest snapshot.
-const Version = "tushare-daily-v1"
+const Version = marketbar.RawDailyVersion
 
 type Source interface {
-	FetchSecurities(context.Context, valueobject.Market) ([]*security.Security, error)
-	FetchCalendar(context.Context, valueobject.Market, valueobject.DateRange) ([]calendar.TradingDay, error)
-	FetchDailyMarket(context.Context, time.Time) ([]*marketbar.MarketBar, error)
+	FetchRawDailyMarket(context.Context, time.Time) ([]*marketbar.MarketBar, error)
 }
 type Store interface {
 	Completed(context.Context, time.Time) (bool, error)
 	SaveDay(context.Context, time.Time, []*marketbar.MarketBar) error
-	SaveMaster(context.Context, []*security.Security, []calendar.TradingDay) error
 }
 type Options struct {
 	Start, End time.Time
@@ -41,77 +34,41 @@ func Run(ctx context.Context, source Source, store Store, o Options) error {
 	if o.Start.IsZero() || o.End.IsZero() || o.Start.After(o.End) || o.RefreshDays < 0 || o.Attempts < 1 || o.RetryDelay < 0 {
 		return fmt.Errorf("invalid sync options")
 	}
-	secs, err := retry(ctx, o, func() ([]*security.Security, error) { return source.FetchSecurities(ctx, valueobject.MarketCN) })
-	if err != nil {
-		return err
-	}
-	if len(secs) == 0 {
-		return fmt.Errorf("empty security master")
-	}
-	// Calendar requests are bounded to one year and must cover every date.
-	var days []calendar.TradingDay
-	for start := o.Start; !start.After(o.End); {
-		end := start.AddDate(1, 0, 0).AddDate(0, 0, -1)
-		if end.After(o.End) {
-			end = o.End
-		}
-		batch, err := retry(ctx, o, func() ([]calendar.TradingDay, error) {
-			return source.FetchCalendar(ctx, valueobject.MarketCN, valueobject.DateRange{Start: start, End: end})
-		})
-		if err != nil {
-			return err
-		}
-		byDate := map[string]calendar.TradingDay{}
-		for _, d := range batch {
-			key := d.TradeDate.Format("2006-01-02")
-			if _, ok := byDate[key]; ok {
-				return fmt.Errorf("duplicate calendar date %s", key)
-			}
-			byDate[key] = d
-		}
-		for d := start; !d.After(end); d = d.AddDate(0, 0, 1) {
-			day, ok := byDate[d.Format("2006-01-02")]
-			if !ok {
-				return fmt.Errorf("missing calendar date %s", d.Format("2006-01-02"))
-			}
-			days = append(days, day)
-		}
-		start = end.AddDate(0, 0, 1)
-	}
-	if err = store.SaveMaster(ctx, secs, days); err != nil {
-		return err
-	}
-	sort.Slice(days, func(i, j int) bool { return days[i].TradeDate.Before(days[j].TradeDate) })
 	refreshStart := o.End.AddDate(0, 0, 1-o.RefreshDays)
-	for _, day := range days {
-		if !day.IsOpen {
-			continue
+	for date := o.Start; !date.After(o.End); date = date.AddDate(0, 0, 1) {
+		if err := ctx.Err(); err != nil {
+			return err
 		}
-		done, err := store.Completed(ctx, day.TradeDate)
+		done, err := store.Completed(ctx, date)
 		if err != nil {
 			return err
 		}
-		if done && (o.RefreshDays == 0 || day.TradeDate.Before(refreshStart)) {
+		if done && (o.RefreshDays == 0 || date.Before(refreshStart)) {
 			continue
 		}
-		bars, err := retry(ctx, o, func() ([]*marketbar.MarketBar, error) { return source.FetchDailyMarket(ctx, day.TradeDate) })
+		bars, err := retry(ctx, o, func() ([]*marketbar.MarketBar, error) { return source.FetchRawDailyMarket(ctx, date) })
 		if err != nil {
-			return fmt.Errorf("sync %s: %w", day.TradeDate.Format("2006-01-02"), err)
+			return fmt.Errorf("sync %s: %w", date.Format("2006-01-02"), err)
 		}
 		if len(bars) == 0 {
-			return fmt.Errorf("empty bars for open date %s", day.TradeDate)
+			// No calendar entitlement is assumed. Empty is not proof of a
+			// holiday or successful synchronization: leave the date uncheckpointed.
+			if o.Logf != nil {
+				o.Logf("no data date=%s; left pending (holiday or unpublished)", date.Format("2006-01-02"))
+			}
+			continue
 		}
 		for _, bar := range bars {
-			if bar == nil || !bar.TradeDate.Equal(day.TradeDate) {
+			if bar == nil || !bar.TradeDate.Equal(date) || bar.AdjFactor != 0 {
 				return fmt.Errorf("invalid bar date")
 			}
 			bar.DataVersion = Version
 		}
-		if err = store.SaveDay(ctx, day.TradeDate, bars); err != nil {
+		if err = store.SaveDay(ctx, date, bars); err != nil {
 			return err
 		}
 		if o.Logf != nil {
-			o.Logf("synced date=%s bars=%d", day.TradeDate.Format("2006-01-02"), len(bars))
+			o.Logf("synced date=%s bars=%d", date.Format("2006-01-02"), len(bars))
 		}
 	}
 	return nil

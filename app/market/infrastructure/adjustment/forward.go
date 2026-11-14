@@ -7,6 +7,8 @@ package adjustment
 
 import (
 	"context"
+	"fmt"
+	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
 
 	domainAdj "github.com/agoXQ/QuantLab/app/market/domain/adjustment"
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
@@ -36,6 +38,11 @@ func (a *FactorAdjuster) Apply(ctx context.Context, bars []*marketbar.MarketBar,
 		return bars, nil
 	}
 
+	for _, b := range bars {
+		if b == nil || b.AdjFactor <= 0 {
+			return nil, fmt.Errorf("%w: missing adjustment factors; request unadjusted prices", domainErr.ErrInvalidAdjustment)
+		}
+	}
 	out := make([]*marketbar.MarketBar, len(bars))
 	switch mode {
 	case valueobject.AdjustmentPre:

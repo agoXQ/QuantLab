@@ -2,11 +2,14 @@ package marketdata
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"time"
 
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	appMarket "github.com/agoXQ/QuantLab/app/market/application/market"
+	marketErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
 	marketbar "github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	marketVO "github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
@@ -68,6 +71,9 @@ func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequ
 			DataVersion: req.DataVersion,
 		})
 		if err != nil {
+			if errors.Is(err, marketErr.ErrInvalidAdjustment) {
+				return nil, err
+			}
 			out[code] = nil
 			continue
 		}
@@ -107,6 +113,13 @@ func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.Bar
 			return nil, err
 		}
 		for _, code := range codes {
+			if a.adjustment != marketVO.AdjustmentNone {
+				for _, bar := range raw[code] {
+					if bar.DataVersion == marketbar.RawDailyVersion && bar.AdjFactor <= 0 {
+						return nil, fmt.Errorf("adjusted backtest unavailable for %s: basic daily data has no adjustment factors", code)
+					}
+				}
+			}
 			out[code] = convertBars(raw[code])
 		}
 		if end == len(req.StockCodes) {

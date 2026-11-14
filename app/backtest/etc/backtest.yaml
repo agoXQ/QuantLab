@@ -33,7 +33,7 @@ Kafka:
 # CI smoke tests and local exploration.
 MarketData:
   DSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_market_data?sslmode=disable"
-  Adjustment: pre
+  Adjustment: none # Basic daily dataset has no adjustment factors.
   MaxOpenConns: 10
   MaxIdleConns: 2
 

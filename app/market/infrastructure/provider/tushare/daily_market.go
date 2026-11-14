@@ -14,22 +14,33 @@ import (
 // FetchDailyMarket fetches raw prices and mandatory adjustment factors for a
 // complete trading date. Unlike interactive queries, ingestion fails closed.
 func (p *Provider) FetchDailyMarket(ctx context.Context, date time.Time) ([]*marketbar.MarketBar, error) {
+	return p.fetchDailyMarket(ctx, date, true)
+}
+
+// FetchRawDailyMarket uses only daily, available to basic accounts. Zero
+// AdjFactor means unavailable; it must never be interpreted as a factor of one.
+func (p *Provider) FetchRawDailyMarket(ctx context.Context, date time.Time) ([]*marketbar.MarketBar, error) {
+	return p.fetchDailyMarket(ctx, date, false)
+}
+func (p *Provider) fetchDailyMarket(ctx context.Context, date time.Time, adjusted bool) ([]*marketbar.MarketBar, error) {
 	daily, err := p.dailyPages(ctx, "daily", date, "ts_code,trade_date,open,high,low,close,vol,amount")
 	if err != nil {
 		return nil, err
 	}
-	factors, err := p.dailyPages(ctx, "adj_factor", date, "ts_code,trade_date,adj_factor")
-	if err != nil {
-		return nil, err
-	}
 	adj := map[string]float64{}
-	for _, row := range factors {
-		f, ok := row["adj_factor"].(float64)
-		code, _ := row["ts_code"].(string)
-		if !ok || f <= 0 || math.IsNaN(f) || math.IsInf(f, 0) || code == "" {
-			return nil, fmt.Errorf("invalid adjustment factor on %s", date.Format("20060102"))
+	if adjusted {
+		factors, err := p.dailyPages(ctx, "adj_factor", date, "ts_code,trade_date,adj_factor")
+		if err != nil {
+			return nil, err
 		}
-		adj[code] = f
+		for _, row := range factors {
+			f, ok := row["adj_factor"].(float64)
+			code, _ := row["ts_code"].(string)
+			if !ok || f <= 0 || math.IsNaN(f) || math.IsInf(f, 0) || code == "" {
+				return nil, fmt.Errorf("invalid adjustment factor on %s", date.Format("20060102"))
+			}
+			adj[code] = f
+		}
 	}
 	out := make([]*marketbar.MarketBar, 0, len(daily))
 	seen := map[string]bool{}
@@ -40,7 +51,7 @@ func (p *Provider) FetchDailyMarket(ctx context.Context, date time.Time) ([]*mar
 		}
 		seen[code] = true
 		factor, ok := adj[code]
-		if !ok {
+		if adjusted && !ok {
 			return nil, fmt.Errorf("missing adjustment factor for %s", code)
 		}
 		nums := map[string]float64{}
@@ -56,7 +67,7 @@ func (p *Provider) FetchDailyMarket(ctx context.Context, date time.Time) ([]*mar
 		}
 		out = append(out, &marketbar.MarketBar{StockCode: stripSuffix(code), TradeDate: date, Period: valueobject.PeriodDay, Open: nums["open"], High: nums["high"], Low: nums["low"], Close: nums["close"], Volume: int64(math.Round(nums["vol"] * 100)), Amount: nums["amount"] * 1000, AdjFactor: factor})
 	}
-	if len(out) == 0 {
+	if adjusted && len(out) == 0 {
 		return nil, fmt.Errorf("no daily bars for open date %s; data may not be published", date.Format("20060102"))
 	}
 	return out, nil
@@ -70,6 +81,9 @@ func (p *Provider) dailyPages(ctx context.Context, api string, date time.Time, f
 		resp, err := p.client.Call(ctx, api, map[string]any{"trade_date": date.Format("20060102"), "limit": limit, "offset": offset}, fields)
 		if err != nil {
 			return nil, err
+		}
+		if len(resp.Data.Items) == 0 && !resp.Data.HasMore {
+			return out, nil
 		}
 		indices := map[string]int{}
 		for _, name := range strings.Split(fields, ",") {

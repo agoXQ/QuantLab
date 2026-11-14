@@ -3,39 +3,24 @@ package dailysync
 import (
 	"context"
 	"errors"
+	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	"testing"
 	"time"
-
-	"github.com/agoXQ/QuantLab/app/market/domain/calendar"
-	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
-	"github.com/agoXQ/QuantLab/app/market/domain/security"
-	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
 
 type fakeSource struct {
-	calls      map[string]int
-	fail       string
-	incomplete bool
+	calls       map[string]int
+	fail, empty string
 }
 
-func (f *fakeSource) FetchSecurities(context.Context, valueobject.Market) ([]*security.Security, error) {
-	return []*security.Security{{StockCode: "600000"}}, nil
-}
-func (f *fakeSource) FetchCalendar(_ context.Context, _ valueobject.Market, r valueobject.DateRange) ([]calendar.TradingDay, error) {
-	var out []calendar.TradingDay
-	for d := r.Start; !d.After(r.End); d = d.AddDate(0, 0, 1) {
-		if f.incomplete {
-			continue
-		}
-		out = append(out, calendar.TradingDay{TradeDate: d, IsOpen: d.Weekday() != time.Saturday && d.Weekday() != time.Sunday})
-	}
-	return out, nil
-}
-func (f *fakeSource) FetchDailyMarket(_ context.Context, d time.Time) ([]*marketbar.MarketBar, error) {
+func (f *fakeSource) FetchRawDailyMarket(_ context.Context, d time.Time) ([]*marketbar.MarketBar, error) {
 	key := d.Format("2006-01-02")
 	f.calls[key]++
-	if f.fail == key {
+	if key == f.fail {
 		return nil, errors.New("provider down")
+	}
+	if key == f.empty || d.Weekday() == time.Saturday || d.Weekday() == time.Sunday {
+		return nil, nil
 	}
 	return []*marketbar.MarketBar{{StockCode: "600000", TradeDate: d}}, nil
 }
@@ -49,15 +34,12 @@ type fakeStore struct {
 func (s *fakeStore) Completed(_ context.Context, d time.Time) (bool, error) {
 	return s.done[d.Format("2006-01-02")], nil
 }
-func (s *fakeStore) SaveMaster(context.Context, []*security.Security, []calendar.TradingDay) error {
-	return nil
-}
 func (s *fakeStore) SaveDay(_ context.Context, d time.Time, b []*marketbar.MarketBar) error {
 	if s.fail {
 		return errors.New("disk full")
 	}
-	if b[0].DataVersion != Version {
-		return errors.New("wrong version")
+	if b[0].DataVersion != Version || b[0].AdjFactor != 0 {
+		return errors.New("wrong raw dataset")
 	}
 	s.done[d.Format("2006-01-02")] = true
 	s.saved++
@@ -70,23 +52,23 @@ func TestResumeRetryAndRefresh(t *testing.T) {
 	store := &fakeStore{done: map[string]bool{}}
 	o := Options{Start: date("2026-11-11"), End: date("2026-11-15"), Attempts: 3}
 	if Run(ctx, src, store, o) == nil {
-		t.Fatal("expected provider error")
+		t.Fatal("expected provider failure")
 	}
 	if !store.done["2026-11-11"] || store.done["2026-11-12"] || src.calls["2026-11-12"] != 3 {
-		t.Fatal("bad checkpoint/retry", store, src)
+		t.Fatal("bad checkpoint/retry")
 	}
 	src.fail = ""
 	if err := Run(ctx, src, store, o); err != nil {
 		t.Fatal(err)
 	}
 	if src.calls["2026-11-11"] != 1 || store.saved != 3 {
-		t.Fatal("resume repeated completed date or fetched weekend")
+		t.Fatal("bad resume")
 	}
 	if err := Run(ctx, src, store, o); err != nil {
 		t.Fatal(err)
 	}
 	if store.saved != 3 {
-		t.Fatal("not idempotent")
+		t.Fatal("duplicate persistence")
 	}
 	o.RefreshDays = 3
 	if err := Run(ctx, src, store, o); err != nil {
@@ -96,21 +78,35 @@ func TestResumeRetryAndRefresh(t *testing.T) {
 		t.Fatal("bad refresh window")
 	}
 }
-func TestIncompleteCalendarAndFailedPersistence(t *testing.T) {
-	for _, incomplete := range []bool{true, false} {
-		src := &fakeSource{calls: map[string]int{}, incomplete: incomplete}
-		store := &fakeStore{done: map[string]bool{}, fail: true}
-		err := Run(context.Background(), src, store, Options{Start: date("2026-11-13"), End: date("2026-11-13"), Attempts: 1})
-		if err == nil || len(store.done) > 0 {
-			t.Fatal("failed run marked complete")
-		}
+func TestEmptyDatesRemainPending(t *testing.T) {
+	src := &fakeSource{calls: map[string]int{}, empty: "2026-11-13"}
+	store := &fakeStore{done: map[string]bool{}}
+	o := Options{Start: date(src.empty), End: date(src.empty), Attempts: 1}
+	if err := Run(context.Background(), src, store, o); err != nil {
+		t.Fatal(err)
+	}
+	if store.done[src.empty] {
+		t.Fatal("empty response marked complete")
+	}
+	src.empty = ""
+	if err := Run(context.Background(), src, store, o); err != nil {
+		t.Fatal(err)
+	}
+	if store.saved != 1 {
+		t.Fatal("unpublished date not recovered")
+	}
+}
+func TestFailedPersistence(t *testing.T) {
+	src := &fakeSource{calls: map[string]int{}}
+	store := &fakeStore{done: map[string]bool{}, fail: true}
+	if Run(context.Background(), src, store, Options{Start: date("2026-11-13"), End: date("2026-11-13"), Attempts: 1}) == nil || len(store.done) > 0 {
+		t.Fatal("failed persistence checkpointed")
 	}
 }
 func TestCancellation(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	err := Run(ctx, &fakeSource{}, &fakeStore{}, Options{Start: date("2026-11-13"), End: date("2026-11-13"), Attempts: 2})
-	if !errors.Is(err, context.Canceled) {
+	if err := Run(ctx, &fakeSource{}, &fakeStore{}, Options{Start: date("2026-11-13"), End: date("2026-11-13"), Attempts: 2}); !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
 	}
 }

@@ -64,7 +64,7 @@ func (r *MarketBarRepository) Range(ctx context.Context, q marketbar.RangeQuery)
 		       COALESCE(open_price, 0), COALESCE(high_price, 0),
 		       COALESCE(low_price, 0), COALESCE(close_price, 0),
 		       COALESCE(volume, 0), COALESCE(amount, 0),
-		       COALESCE(adj_factor, 1), COALESCE(data_version, '')
+		       COALESCE(adj_factor, 0), COALESCE(data_version, '')
 		FROM market_bar
 		WHERE %s
 		ORDER BY trade_date %s
@@ -140,7 +140,7 @@ func (r *MarketBarRepository) RangeBatch(ctx context.Context, q marketbar.BatchR
 		       COALESCE(open_price, 0), COALESCE(high_price, 0),
 		       COALESCE(low_price, 0), COALESCE(close_price, 0),
 		       COALESCE(volume, 0), COALESCE(amount, 0),
-		       COALESCE(adj_factor, 1), COALESCE(data_version, '')
+		       COALESCE(adj_factor, 0), COALESCE(data_version, '')
 		FROM (
 			SELECT stock_code, trade_date, period, open_price, high_price,
 			       low_price, close_price, volume, amount, adj_factor, data_version,
@@ -182,7 +182,7 @@ func (r *MarketBarRepository) Latest(ctx context.Context, stockCode string, peri
 		       COALESCE(open_price, 0), COALESCE(high_price, 0),
 		       COALESCE(low_price, 0), COALESCE(close_price, 0),
 		       COALESCE(volume, 0), COALESCE(amount, 0),
-		       COALESCE(adj_factor, 1), COALESCE(data_version, '')
+		       COALESCE(adj_factor, 0), COALESCE(data_version, '')
 		FROM market_bar
 		WHERE stock_code = $1 AND period = $2 AND trade_date <= $3
 		ORDER BY trade_date DESC

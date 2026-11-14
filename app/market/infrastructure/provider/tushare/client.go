@@ -28,14 +28,15 @@ const (
 
 // Client is a thin HTTP client for the Tushare Pro JSON gateway.
 type Client struct {
-	endpoint     string
-	token        string
-	http         *http.Client
-	interval     time.Duration
-	mu           sync.Mutex
-	lastCall     time.Time
-	apiIntervals map[string]time.Duration
-	apiLastCall  map[string]time.Time
+	beforeRequest func(context.Context) error
+	endpoint      string
+	token         string
+	http          *http.Client
+	interval      time.Duration
+	mu            sync.Mutex
+	lastCall      time.Time
+	apiIntervals  map[string]time.Duration
+	apiLastCall   map[string]time.Time
 }
 
 // Option configures a Client.
@@ -66,6 +67,11 @@ func WithAPIRequestInterval(api string, d time.Duration) Option {
 		}
 		c.apiIntervals[api] = d
 	}
+}
+
+// WithBeforeRequest reserves a persisted request budget before any HTTP call.
+func WithBeforeRequest(fn func(context.Context) error) Option {
+	return func(c *Client) { c.beforeRequest = fn }
 }
 
 // NewClient creates a new Tushare client. token is required.
@@ -151,6 +157,11 @@ func (c *Client) Call(ctx context.Context, apiName string, params map[string]any
 	}
 	req.Header.Set("Content-Type", "application/json")
 
+	if c.beforeRequest != nil {
+		if err := c.beforeRequest(ctx); err != nil {
+			return nil, err
+		}
+	}
 	resp, err := c.http.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("call tushare %s: %w", apiName, domainErr.ErrProviderUnavailable)

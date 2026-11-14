@@ -135,6 +135,9 @@ func (s *service) GetBars(ctx context.Context, q GetBarsQuery) (*BarList, error)
 		return nil, err
 	}
 
+	if q.Adjustment == "" && version == marketbar.RawDailyVersion {
+		mode = valueobject.AdjustmentNone
+	}
 	bars, err := s.deps.Bars.Range(ctx, marketbar.RangeQuery{
 		StockCode:   q.StockCode,
 		Period:      period,

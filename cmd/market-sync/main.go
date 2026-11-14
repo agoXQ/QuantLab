@@ -34,8 +34,8 @@ func run() error {
 	start := flag.String("start", now.AddDate(-3, 0, 0).Format("2006-01-02"), "inclusive history start (YYYY-MM-DD); keep fixed for scheduled runs")
 	end := flag.String("end", defaultEnd, "inclusive end (defaults to today after 19:00 Shanghai, yesterday otherwise)")
 	refresh := flag.Int("refresh-days", 7, "re-fetch recent calendar days for corrections; 0 skips completed dates")
-	interval := flag.Duration("request-interval", 1500*time.Millisecond, "minimum interval between every Tushare request")
-	masterInterval := flag.Duration("master-interval", 61*time.Second, "minimum stock_basic request interval (low quota accounts: 1/minute)")
+	interval := flag.Duration("request-interval", 2*time.Second, "minimum interval between every Tushare request")
+	budget := flag.Int("daily-request-budget", 7800, "persisted daily request cap, max 7800 to leave headroom below 8000")
 	attempts := flag.Int("attempts", 3, "attempts per source operation")
 	timeout := flag.Duration("timeout", 12*time.Hour, "whole job deadline")
 	flag.Parse()
@@ -47,7 +47,7 @@ func run() error {
 	if err != nil {
 		return fmt.Errorf("invalid end date")
 	}
-	if first.After(last) || *refresh < 0 || *interval <= 0 || *masterInterval <= 0 || *attempts < 1 || *timeout <= 0 {
+	if *budget < 1 || *budget > 7800 || first.After(last) || *refresh < 0 || *interval < 2*time.Second || *attempts < 1 || *timeout <= 0 {
 		return fmt.Errorf("invalid sync arguments")
 	}
 	if last.Format("2006-01-02") > defaultEnd {
@@ -56,10 +56,6 @@ func run() error {
 	dsn := os.Getenv("MARKET_SYNC_DSN")
 	if dsn == "" {
 		return fmt.Errorf("MARKET_SYNC_DSN is required (quantlab_market_data database)")
-	}
-	client, err := tushare.NewClient(os.Getenv("TUSHARE_TOKEN"), tushare.WithRequestInterval(*interval), tushare.WithAPIRequestInterval("stock_basic", *masterInterval))
-	if err != nil {
-		return err
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -80,8 +76,12 @@ func run() error {
 		return err
 	}
 	defer store.Close()
+	client, err := tushare.NewClient(os.Getenv("TUSHARE_TOKEN"), tushare.WithRequestInterval(*interval), tushare.WithBeforeRequest(func(ctx context.Context) error { return store.ReserveRequest(ctx, *budget) }))
+	if err != nil {
+		return err
+	}
 	log.Printf("market sync start=%s end=%s dataset=%s", *start, *end, dailysync.Version)
-	if err = dailysync.Run(ctx, tushare.NewProvider(client), store, dailysync.Options{Start: first, End: last, RefreshDays: *refresh, Attempts: *attempts, RetryDelay: 5 * time.Second, Logf: log.Printf}); err != nil {
+	if err = dailysync.Run(ctx, tushare.NewProvider(client), store, dailysync.Options{Start: first, End: last, RefreshDays: *refresh, Attempts: *attempts, RetryDelay: 30 * time.Second, Logf: log.Printf}); err != nil {
 		return err
 	}
 	log.Print("market sync complete")

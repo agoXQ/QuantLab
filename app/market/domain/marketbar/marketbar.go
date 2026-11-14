@@ -8,6 +8,9 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
 
+// RawDailyVersion identifies the mutable basic dataset with no adjustment factors.
+const RawDailyVersion = "tushare-daily-raw-v1"
+
 // MarketBar represents a single OHLCV bar bound to a stock and trade date.
 //
 // It is an immutable record once persisted. Adjustments are applied on read
