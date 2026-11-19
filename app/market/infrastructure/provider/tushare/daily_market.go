@@ -121,3 +121,21 @@ func (p *Provider) dailyPages(ctx context.Context, api string, date time.Time, f
 	}
 	return nil, fmt.Errorf("%s pagination limit exceeded", api)
 }
+
+// FetchDailyFactors returns validated factors independently of daily prices.
+func (p *Provider) FetchDailyFactors(ctx context.Context, date time.Time) (map[string]float64, error) {
+	rows, err := p.dailyPages(ctx, "adj_factor", date, "ts_code,trade_date,adj_factor")
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]float64{}
+	for _, row := range rows {
+		value, ok := row["adj_factor"].(float64)
+		code, _ := row["ts_code"].(string)
+		if !ok || value <= 0 || math.IsNaN(value) || math.IsInf(value, 0) || code == "" {
+			return nil, fmt.Errorf("invalid adjustment factor")
+		}
+		out[stripSuffix(code)] = value
+	}
+	return out, nil
+}

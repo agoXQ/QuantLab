@@ -1,0 +1,11 @@
+[Unit]
+Description=QuantLab securities-P maintenance schedule
+
+[Timer]
+OnCalendar=Sun *-*-* 23:55:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=120
+Unit=quantlab-maintain@securities-P.service
+
+[Install]
+WantedBy=timers.target

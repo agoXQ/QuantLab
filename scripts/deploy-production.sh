@@ -39,6 +39,7 @@ for service in "${services[@]}"; do
   cp -R "app/$service/etc" "$stage/app/$service/"
 done
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o "$stage/bin/market-sync" ./cmd/market-sync
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o "$stage/bin/market-maintain" ./cmd/market-maintain
 # npm ci can use the existing download cache. A lockfile mismatch fails early.
 (cd "$FRONTEND" && npm ci --no-audit --no-fund && npm run build)
 cp -R "$FRONTEND/dist/." "$stage/web/"

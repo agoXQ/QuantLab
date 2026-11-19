@@ -130,3 +130,7 @@ bash /opt/quantlab/deploy/production/install.sh
 若 `/tmp/quantlab-install-docker.sh` 已被清理，可先通过 `curl -fsSL https://get.docker.com -o /tmp/quantlab-install-docker.sh` 重新下载。
 
 Mac 打包现已关闭扩展属性，避免 Linux tar 输出 `LIBARCHIVE.xattr.com.apple.provenance` 警告；此前的这些警告不影响文件解压。
+
+## 股票名称、日历和复权因子的独立维护
+
+新增低频维护命令和五个独立定时器，现有服务器可只上传一个新命令进行轻量更新。步骤及价格口径限制见 [独立行情资料维护](MAINTENANCE.md)。

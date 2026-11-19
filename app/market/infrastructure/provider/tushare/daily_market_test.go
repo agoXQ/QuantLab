@@ -180,3 +180,21 @@ func TestRequestBudgetStopsHTTP(t *testing.T) {
 		t.Fatal(err, calls)
 	}
 }
+
+func TestIndependentFactorFetch(t *testing.T) {
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req Request
+		json.NewDecoder(r.Body).Decode(&req)
+		if req.APIName != "adj_factor" {
+			t.Errorf("unexpected API %s", req.APIName)
+		}
+		json.NewEncoder(w).Encode(Response{Data: ResponseData{Fields: []string{"ts_code", "trade_date", "adj_factor"}, Items: [][]any{{"600000.SH", "20261119", 2.5}}}})
+	}))
+	defer s.Close()
+	c, _ := NewClient("test", WithEndpoint(s.URL))
+	date, _ := time.Parse("20060102", "20261119")
+	factors, err := NewProvider(c).FetchDailyFactors(context.Background(), date)
+	if err != nil || factors["600000"] != 2.5 {
+		t.Fatal(factors, err)
+	}
+}

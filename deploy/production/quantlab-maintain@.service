@@ -1,0 +1,20 @@
+[Unit]
+Description=QuantLab independent market maintenance %i
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/.env
+EnvironmentFile=/opt/quantlab/market-sync.env
+ExecStart=/bin/bash /opt/quantlab/deploy/production/maintenance-run.sh %i
+TimeoutStartSec=6h10min
+MemoryMax=256M
+Environment=GOMEMLIMIT=160MiB
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

@@ -22,6 +22,9 @@ docker compose version >/dev/null
 id -u quantlab &>/dev/null || useradd --system --no-create-home --shell /usr/sbin/nologin quantlab
 systemctl disable --now quantlab-market-sync.timer 2>/dev/null || true
 systemctl stop quantlab-market-sync.service 2>/dev/null || true
+for job in securities-L securities-D securities-P calendar factors; do
+  systemctl stop "quantlab-maintain-$job.timer" "quantlab-maintain@$job.service" 2>/dev/null || true
+done
 python3 "$APP_DIR/deploy/production/configure.py"
 chown -R quantlab:quantlab "$APP_DIR/config"
 chown quantlab:quantlab "$APP_DIR/.env" "$APP_DIR/market-sync.env"
@@ -34,6 +37,10 @@ compose=(docker compose --env-file "$APP_DIR/production.env" -f "$APP_DIR/deploy
 bash "$APP_DIR/deploy/production/bootstrap-databases.sh"
 install -m 644 "$APP_DIR/deploy/production/quantlab@.service" /etc/systemd/system/quantlab@.service
 install -m 644 "$APP_DIR/deploy/quantlab-market-sync.service" "$APP_DIR/deploy/quantlab-market-sync.timer" /etc/systemd/system/
+install -m 644 "$APP_DIR/deploy/production/quantlab-maintain@.service" /etc/systemd/system/
+for timer in "$APP_DIR"/deploy/production/quantlab-maintain-*.timer; do
+  install -m 644 "$timer" /etc/systemd/system/
+done
 for service in backtest formula training; do
   mkdir -p "/etc/systemd/system/quantlab@$service.service.d"
   case "$service" in
