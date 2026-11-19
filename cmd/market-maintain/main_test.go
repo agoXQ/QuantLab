@@ -95,3 +95,19 @@ func TestMaintenanceIntegration(t *testing.T) {
 		t.Fatal(count, err)
 	}
 }
+
+func TestFactorIntervalFloor(t *testing.T) {
+	for _, seconds := range []int{0, 65, 3600} {
+		if validateInterval("factors", time.Duration(seconds)*time.Second) == nil {
+			t.Fatalf("accepted short factor interval %d", seconds)
+		}
+	}
+	for _, seconds := range []int{3601, 3700, 7200} {
+		if err := validateInterval("factors", time.Duration(seconds)*time.Second); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := validateInterval("calendar", 65*time.Second); err != nil {
+		t.Fatal(err)
+	}
+}

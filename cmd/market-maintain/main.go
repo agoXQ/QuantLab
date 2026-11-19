@@ -28,9 +28,19 @@ func run() error {
 	status := flag.String("status", "L", "stock_basic lifecycle status: L/D/P")
 	start := flag.String("start", "2023-01-01", "inclusive history lower bound")
 	endpoint := flag.String("endpoint", "", "optional Tushare gateway override for integration testing")
+	interval := flag.Duration("request-interval", 0, "request spacing; defaults: factors 3601s, metadata 65s")
 	flag.Parse()
 	if *task != "securities" && *task != "calendar" && *task != "factors" {
 		return fmt.Errorf("invalid task")
+	}
+	if *interval == 0 {
+		*interval = 65 * time.Second
+		if *task == "factors" {
+			*interval = 3601 * time.Second
+		}
+	}
+	if err := validateInterval(*task, *interval); err != nil {
+		return err
 	}
 	first, err := time.Parse("2006-01-02", *start)
 	if err != nil {
@@ -85,9 +95,10 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	client, err := tushare.NewClient(os.Getenv("TUSHARE_TOKEN"), tushare.WithEndpoint(resolveEndpoint(*endpoint)), tushare.WithRequestInterval(65*time.Second), tushare.WithBeforeRequest(func(ctx context.Context) error {
+	log.Printf("maintenance task=%s request_interval=%s", *task, interval.String())
+	client, err := tushare.NewClient(os.Getenv("TUSHARE_TOKEN"), tushare.WithEndpoint(resolveEndpoint(*endpoint)), tushare.WithRequestInterval(*interval), tushare.WithBeforeRequest(func(ctx context.Context) error {
 		var reserved string
-		err := db.QueryRowContext(ctx, `INSERT INTO market_maintenance_request(api,last_call) VALUES($1,NOW()) ON CONFLICT(api) DO UPDATE SET last_call=NOW() WHERE market_maintenance_request.last_call<NOW()-INTERVAL '65 seconds' RETURNING api`, api).Scan(&reserved)
+		err := db.QueryRowContext(ctx, `INSERT INTO market_maintenance_request(api,last_call) VALUES($1,NOW()) ON CONFLICT(api) DO UPDATE SET last_call=NOW() WHERE market_maintenance_request.last_call<NOW()-($2 * INTERVAL '1 second') RETURNING api`, api, interval.Seconds()).Scan(&reserved)
 		if err == sql.ErrNoRows {
 			return fmt.Errorf("%s cooldown active; retry later", api)
 		}
@@ -228,4 +239,15 @@ func resolveEndpoint(endpoint string) string {
 		return "https://api.tushare.pro"
 	}
 	return endpoint
+}
+
+func validateInterval(task string, interval time.Duration) error {
+	minimum := 65 * time.Second
+	if task == "factors" {
+		minimum = 3601 * time.Second
+	}
+	if interval < minimum {
+		return fmt.Errorf("%s request interval must be at least %s", task, minimum)
+	}
+	return nil
 }

@@ -2,7 +2,7 @@
 Description=QuantLab factors maintenance schedule
 
 [Timer]
-OnCalendar=*-*-* 22:00:00 Asia/Shanghai
+OnCalendar=*-*-* *:10:00 Asia/Shanghai
 Persistent=true
 RandomizedDelaySec=120
 Unit=quantlab-maintain@factors.service
