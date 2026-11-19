@@ -30,6 +30,7 @@ scp bin/market-maintain deploy/production/maintenance-run.sh deploy/production/q
 在服务器 root 终端执行：
 
 ```bash
+chmod 755 /opt/quantlab /opt/quantlab/deploy /opt/quantlab/deploy/production
 install -o quantlab -g quantlab -m 755 /tmp/market-maintain /opt/quantlab/bin/market-maintain
 install -m 644 /tmp/maintenance-run.sh /opt/quantlab/deploy/production/maintenance-run.sh
 install -m 644 /tmp/quantlab-maintain@.service /tmp/quantlab-maintain-*.timer /etc/systemd/system/

@@ -29,7 +29,7 @@ python3 "$APP_DIR/deploy/production/configure.py"
 chown -R quantlab:quantlab "$APP_DIR/config"
 chown quantlab:quantlab "$APP_DIR/.env" "$APP_DIR/market-sync.env"
 chmod 600 "$APP_DIR/.env" "$APP_DIR/market-sync.env" "$APP_DIR/production.env" "$APP_DIR/production-secrets.json"
-chmod 755 "$APP_DIR" "$APP_DIR/bin"
+chmod 755 "$APP_DIR" "$APP_DIR/bin" "$APP_DIR/deploy" "$APP_DIR/deploy/production"
 chmod 755 "$APP_DIR/bin/"*
 compose=(docker compose --env-file "$APP_DIR/production.env" -f "$APP_DIR/deploy/production/compose.yml")
 "${compose[@]}" config --quiet
