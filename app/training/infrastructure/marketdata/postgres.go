@@ -79,7 +79,7 @@ func (p *Provider) Generate(ctx context.Context, req dom.CreateTrainingInput) (*
 	if err != nil {
 		return nil, nil, err
 	}
-	if mode == dom.ModeBlindRandom && req.SelectedDate == "" && formula == "" && p.screener == nil {
+	if mode == dom.ModeBlindRandom && req.SelectedDate == "" && formula == "" {
 		return p.generateBlindRandom(ctx, req, barCount, market)
 	}
 	selectedDate, err := p.resolveStartDate(ctx, mode, req.SelectedDate, barCount)
@@ -125,6 +125,9 @@ func (p *Provider) generateBlindRandom(ctx context.Context, req dom.CreateTraini
 	seed := p.clock().UnixNano()
 	rand.New(rand.NewSource(seed)).Shuffle(len(items), func(i, j int) { items[i], items[j] = items[j], items[i] })
 	for _, item := range items {
+		if err := ctx.Err(); err != nil {
+			return nil, nil, err
+		}
 		selectedDate, err := p.randomEligibleDateForCode(ctx, item.StockCode, barCount)
 		if err != nil {
 			continue
