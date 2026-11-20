@@ -1,0 +1,9 @@
+[Unit]
+Description=QuantLab nightly staged factor events
+[Timer]
+OnCalendar=*-*-* 23:00:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=120
+Unit=quantlab-external@factors.service
+[Install]
+WantedBy=timers.target

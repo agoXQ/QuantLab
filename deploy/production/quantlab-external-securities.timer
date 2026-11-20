@@ -1,0 +1,9 @@
+[Unit]
+Description=QuantLab weekly exchange security names
+[Timer]
+OnCalendar=Sun *-*-* 20:00:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=120
+Unit=quantlab-external@securities.service
+[Install]
+WantedBy=timers.target

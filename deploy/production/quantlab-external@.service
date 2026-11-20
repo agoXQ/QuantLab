@@ -1,0 +1,19 @@
+[Unit]
+Description=QuantLab external market metadata %i
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/quantlab/market-data-venv/bin/python /opt/quantlab/deploy/production/external-data/maintain.py --task %i --write --limit 100 --interval 5
+TimeoutStartSec=2h
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
