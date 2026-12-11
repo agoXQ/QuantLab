@@ -24,7 +24,9 @@ func NewUpdateWeightsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Upd
 }
 
 func (l *UpdateWeightsLogic) UpdateWeights(in *pb.UpdateWeightsRequest) (*pb.UpdateWeightsResponse, error) {
-	// todo: add your logic here and delete this line
-
+	err := (portfolioStore{l.svcCtx.DB}).updateWeights(l.ctx, in)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.UpdateWeightsResponse{}, nil
 }

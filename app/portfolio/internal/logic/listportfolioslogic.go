@@ -24,7 +24,5 @@ func NewListPortfoliosLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Li
 }
 
 func (l *ListPortfoliosLogic) ListPortfolios(in *pb.ListPortfoliosRequest) (*pb.ListPortfoliosResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.ListPortfoliosResponse{}, nil
+	return (portfolioStore{l.svcCtx.DB}).list(l.ctx, in)
 }

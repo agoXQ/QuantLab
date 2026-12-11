@@ -24,7 +24,9 @@ func NewGetAnalyticsLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetA
 }
 
 func (l *GetAnalyticsLogic) GetAnalytics(in *pb.GetAnalyticsRequest) (*pb.GetAnalyticsResponse, error) {
-	// todo: add your logic here and delete this line
-
+	_, err := (portfolioStore{l.svcCtx.DB}).get(l.ctx, in.PortfolioId)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.GetAnalyticsResponse{}, nil
 }

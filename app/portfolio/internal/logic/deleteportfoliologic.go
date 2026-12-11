@@ -24,7 +24,9 @@ func NewDeletePortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *D
 }
 
 func (l *DeletePortfolioLogic) DeletePortfolio(in *pb.DeletePortfolioRequest) (*pb.DeletePortfolioResponse, error) {
-	// todo: add your logic here and delete this line
-
+	err := (portfolioStore{l.svcCtx.DB}).remove(l.ctx, in.PortfolioId)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.DeletePortfolioResponse{}, nil
 }

@@ -24,7 +24,9 @@ func NewCreatePortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *C
 }
 
 func (l *CreatePortfolioLogic) CreatePortfolio(in *pb.CreatePortfolioRequest) (*pb.CreatePortfolioResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.CreatePortfolioResponse{}, nil
+	id, err := (portfolioStore{l.svcCtx.DB}).create(l.ctx, in)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.CreatePortfolioResponse{PortfolioId: id}, nil
 }

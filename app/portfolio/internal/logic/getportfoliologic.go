@@ -24,7 +24,9 @@ func NewGetPortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetP
 }
 
 func (l *GetPortfolioLogic) GetPortfolio(in *pb.GetPortfolioRequest) (*pb.GetPortfolioResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.GetPortfolioResponse{}, nil
+	item, err := (portfolioStore{l.svcCtx.DB}).get(l.ctx, in.PortfolioId)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.GetPortfolioResponse{Portfolio: item}, nil
 }

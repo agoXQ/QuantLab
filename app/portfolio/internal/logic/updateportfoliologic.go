@@ -24,7 +24,9 @@ func NewUpdatePortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *U
 }
 
 func (l *UpdatePortfolioLogic) UpdatePortfolio(in *pb.UpdatePortfolioRequest) (*pb.UpdatePortfolioResponse, error) {
-	// todo: add your logic here and delete this line
-
+	err := (portfolioStore{l.svcCtx.DB}).update(l.ctx, in)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.UpdatePortfolioResponse{}, nil
 }

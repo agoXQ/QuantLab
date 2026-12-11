@@ -24,7 +24,9 @@ func NewPublishPortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *PublishPortfolioLogic) PublishPortfolio(in *pb.PublishPortfolioRequest) (*pb.PublishPortfolioResponse, error) {
-	// todo: add your logic here and delete this line
-
+	err := (portfolioStore{l.svcCtx.DB}).publish(l.ctx, in.PortfolioId)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.PublishPortfolioResponse{}, nil
 }

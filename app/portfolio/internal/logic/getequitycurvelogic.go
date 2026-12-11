@@ -24,7 +24,9 @@ func NewGetEquityCurveLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetEquityCurveLogic) GetEquityCurve(in *pb.GetEquityCurveRequest) (*pb.GetEquityCurveResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.GetEquityCurveResponse{}, nil
+	_, err := (portfolioStore{l.svcCtx.DB}).get(l.ctx, in.PortfolioId)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.GetEquityCurveResponse{Points: []*pb.EquityPoint{}}, nil
 }

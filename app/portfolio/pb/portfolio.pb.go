@@ -152,6 +152,7 @@ type PortfolioItem struct {
 	StrategyId    int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
 	Weight        float64                `protobuf:"fixed64,3,opt,name=weight,proto3" json:"weight,omitempty"`
 	SortOrder     int32                  `protobuf:"varint,4,opt,name=sort_order,json=sortOrder,proto3" json:"sort_order,omitempty"`
+	StrategyName  string                 `protobuf:"bytes,5,opt,name=strategy_name,json=strategyName,proto3" json:"strategy_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -212,6 +213,13 @@ func (x *PortfolioItem) GetSortOrder() int32 {
 		return x.SortOrder
 	}
 	return 0
+}
+
+func (x *PortfolioItem) GetStrategyName() string {
+	if x != nil {
+		return x.StrategyName
+	}
+	return ""
 }
 
 type RebalanceRule struct {
@@ -553,8 +561,8 @@ func (x *GetPortfolioResponse) GetPortfolio() *Portfolio {
 type UpdatePortfolioRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PortfolioId   int64                  `protobuf:"varint,1,opt,name=portfolio_id,json=portfolioId,proto3" json:"portfolio_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Name          *string                `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Description   *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	Visibility    v1.Visibility          `protobuf:"varint,4,opt,name=visibility,proto3,enum=common.Visibility" json:"visibility,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -598,15 +606,15 @@ func (x *UpdatePortfolioRequest) GetPortfolioId() int64 {
 }
 
 func (x *UpdatePortfolioRequest) GetName() string {
-	if x != nil {
-		return x.Name
+	if x != nil && x.Name != nil {
+		return *x.Name
 	}
 	return ""
 }
 
 func (x *UpdatePortfolioRequest) GetDescription() string {
-	if x != nil {
-		return x.Description
+	if x != nil && x.Description != nil {
+		return *x.Description
 	}
 	return ""
 }
@@ -1523,14 +1531,15 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"created_at\x18\n" +
 	" \x01(\x03R\tcreatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\v \x01(\x03R\tupdatedAt\"w\n" +
+	"updated_at\x18\v \x01(\x03R\tupdatedAt\"\x9c\x01\n" +
 	"\rPortfolioItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
 	"strategyId\x12\x16\n" +
 	"\x06weight\x18\x03 \x01(\x01R\x06weight\x12\x1d\n" +
 	"\n" +
-	"sort_order\x18\x04 \x01(\x05R\tsortOrder\"c\n" +
+	"sort_order\x18\x04 \x01(\x05R\tsortOrder\x12#\n" +
+	"\rstrategy_name\x18\x05 \x01(\tR\fstrategyName\"c\n" +
 	"\rRebalanceRule\x12\x1c\n" +
 	"\tfrequency\x18\x01 \x01(\tR\tfrequency\x12\x16\n" +
 	"\x06method\x18\x02 \x01(\tR\x06method\x12\x1c\n" +
@@ -1555,14 +1564,16 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"\x13GetPortfolioRequest\x12!\n" +
 	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\"J\n" +
 	"\x14GetPortfolioResponse\x122\n" +
-	"\tportfolio\x18\x01 \x01(\v2\x14.portfolio.PortfolioR\tportfolio\"\xa5\x01\n" +
+	"\tportfolio\x18\x01 \x01(\v2\x14.portfolio.PortfolioR\tportfolio\"\xc8\x01\n" +
 	"\x16UpdatePortfolioRequest\x12!\n" +
-	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x122\n" +
+	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x00R\x04name\x88\x01\x01\x12%\n" +
+	"\vdescription\x18\x03 \x01(\tH\x01R\vdescription\x88\x01\x01\x122\n" +
 	"\n" +
 	"visibility\x18\x04 \x01(\x0e2\x12.common.VisibilityR\n" +
-	"visibility\"\x19\n" +
+	"visibilityB\a\n" +
+	"\x05_nameB\x0e\n" +
+	"\f_description\"\x19\n" +
 	"\x17UpdatePortfolioResponse\";\n" +
 	"\x16DeletePortfolioRequest\x12!\n" +
 	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\"\x19\n" +
@@ -1723,6 +1734,7 @@ func file_api_portfolio_v1_portfolio_proto_init() {
 	if File_api_portfolio_v1_portfolio_proto != nil {
 		return
 	}
+	file_api_portfolio_v1_portfolio_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

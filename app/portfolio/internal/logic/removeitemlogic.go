@@ -24,7 +24,9 @@ func NewRemoveItemLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Remove
 }
 
 func (l *RemoveItemLogic) RemoveItem(in *pb.RemoveItemRequest) (*pb.RemoveItemResponse, error) {
-	// todo: add your logic here and delete this line
-
+	err := (portfolioStore{l.svcCtx.DB}).removeItem(l.ctx, in)
+	if err != nil {
+		return nil, err
+	}
 	return &pb.RemoveItemResponse{}, nil
 }

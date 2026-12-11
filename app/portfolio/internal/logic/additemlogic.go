@@ -24,7 +24,9 @@ func NewAddItemLogic(ctx context.Context, svcCtx *svc.ServiceContext) *AddItemLo
 }
 
 func (l *AddItemLogic) AddItem(in *pb.AddItemRequest) (*pb.AddItemResponse, error) {
-	// todo: add your logic here and delete this line
-
-	return &pb.AddItemResponse{}, nil
+	id, err := (portfolioStore{l.svcCtx.DB}).addItem(l.ctx, in)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.AddItemResponse{ItemId: id}, nil
 }

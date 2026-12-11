@@ -39,6 +39,7 @@ message PortfolioItem {
   int64 strategy_id = 2;
   double weight = 3;
   int32 sort_order = 4;
+  string strategy_name = 5;
 }
 
 message RebalanceRule {
@@ -68,8 +69,8 @@ message GetPortfolioResponse { Portfolio portfolio = 1; }
 
 message UpdatePortfolioRequest {
   int64 portfolio_id = 1;
-  string name = 2;
-  string description = 3;
+  optional string name = 2;
+  optional string description = 3;
   common.Visibility visibility = 4;
 }
 message UpdatePortfolioResponse {}
