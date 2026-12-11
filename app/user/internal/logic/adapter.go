@@ -9,8 +9,8 @@ import (
 	"context"
 	"strings"
 
-	"github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
 	domuser "github.com/agoXQ/QuantLab/app/user/domain/user"
+	"github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/app/user/pb"
 )
 
@@ -22,6 +22,8 @@ func userToProto(u *domuser.User) *pb.User {
 	return &pb.User{
 		Id:             u.ID,
 		Username:       u.Username,
+		Nickname:       u.Nickname,
+		Location:       u.Location,
 		Email:          u.Email,
 		Avatar:         u.Avatar,
 		Bio:            u.Bio,

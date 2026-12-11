@@ -57,6 +57,8 @@ message User {
   int32 verified_status = 8;
   string membership_tier = 9;
   int64 created_at = 10;
+  string nickname = 11;
+  string location = 12;
 }
 
 message GetUserRequest {

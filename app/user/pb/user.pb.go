@@ -330,6 +330,8 @@ type User struct {
 	VerifiedStatus int32                  `protobuf:"varint,8,opt,name=verified_status,json=verifiedStatus,proto3" json:"verified_status,omitempty"`
 	MembershipTier string                 `protobuf:"bytes,9,opt,name=membership_tier,json=membershipTier,proto3" json:"membership_tier,omitempty"`
 	CreatedAt      int64                  `protobuf:"varint,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Nickname       string                 `protobuf:"bytes,11,opt,name=nickname,proto3" json:"nickname,omitempty"`
+	Location       string                 `protobuf:"bytes,12,opt,name=location,proto3" json:"location,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -432,6 +434,20 @@ func (x *User) GetCreatedAt() int64 {
 		return x.CreatedAt
 	}
 	return 0
+}
+
+func (x *User) GetNickname() string {
+	if x != nil {
+		return x.Nickname
+	}
+	return ""
+}
+
+func (x *User) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
 }
 
 type GetUserRequest struct {
@@ -1470,7 +1486,7 @@ const file_api_user_v1_user_proto_rawDesc = "" +
 	"\rLoginResponse\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12!\n" +
 	"\faccess_token\x18\x02 \x01(\tR\vaccessToken\x12#\n" +
-	"\rrefresh_token\x18\x03 \x01(\tR\frefreshToken\"\xa2\x02\n" +
+	"\rrefresh_token\x18\x03 \x01(\tR\frefreshToken\"\xda\x02\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
@@ -1483,7 +1499,9 @@ const file_api_user_v1_user_proto_rawDesc = "" +
 	"\x0fmembership_tier\x18\t \x01(\tR\x0emembershipTier\x12\x1d\n" +
 	"\n" +
 	"created_at\x18\n" +
-	" \x01(\x03R\tcreatedAt\")\n" +
+	" \x01(\x03R\tcreatedAt\x12\x1a\n" +
+	"\bnickname\x18\v \x01(\tR\bnickname\x12\x1a\n" +
+	"\blocation\x18\f \x01(\tR\blocation\")\n" +
 	"\x0eGetUserRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\"1\n" +
 	"\x0fGetUserResponse\x12\x1e\n" +

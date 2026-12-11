@@ -30,7 +30,7 @@ func (l *LoginLogic) Login(in *pb.LoginRequest) (*pb.LoginResponse, error) {
 		Password: in.Password,
 	})
 	if err != nil {
-		return nil, err
+		return nil, authenticationError(err)
 	}
 	return &pb.LoginResponse{
 		UserId:       res.User.ID,
