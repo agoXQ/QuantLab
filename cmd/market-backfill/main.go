@@ -1,0 +1,332 @@
+// market-backfill stages DaoShare observations in the market database.
+package main
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"sort"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+	"github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare"
+	_ "github.com/lib/pq"
+)
+
+const (
+	endpoint             = "https://teajoin.com"
+	defaultBackfillStart = "2020-01-01"
+)
+
+var indexCodes = []string{"000001.SH", "000300.SH", "399001.SZ", "399006.SZ"}
+
+func main() {
+	if err := run(); err != nil {
+		log.Print(err)
+		os.Exit(1)
+	}
+}
+
+func run() error {
+	now := time.Now().In(time.FixedZone("Asia/Shanghai", 8*3600))
+	last := now
+	if now.Hour() < 19 {
+		last = last.AddDate(0, 0, -1)
+	}
+	mode := flag.String("mode", "incremental", "backfill or incremental")
+	startArg := flag.String("start", "", "first calendar date, YYYY-MM-DD (backfill defaults to "+defaultBackfillStart+")")
+	endArg := flag.String("end", last.Format(time.DateOnly), "last calendar date, YYYY-MM-DD")
+	requested := flag.String("datasets", "daily,index_daily,daily_basic,fund_daily,etf_share_size,dc_daily,dc_index,dc_member,stock_basic,etf_basic,moneyflow_mkt_dc,moneyflow_ind_dc,moneyflow_dc,bak_daily", "comma-separated API names")
+	maxSessions := flag.Int("max-sessions", 0, "historical batch size per dataset; 0 processes the whole range")
+	repairDays := flag.Int("repair-days", 45, "look back this many calendar days for missing incremental batches")
+	refresh := flag.Int("refresh-days", 7, "recent calendar days refreshed by incremental runs")
+	interval := flag.Duration("request-interval", 300*time.Millisecond, "minimum interval between calls")
+	budget := flag.Int("daily-request-budget", 7800, "persisted daily request budget for this loader")
+	timeout := flag.Duration("timeout", 12*time.Hour, "whole job timeout")
+	flag.Parse()
+
+	end, err := time.Parse(time.DateOnly, *endArg)
+	if err != nil || end.Format(time.DateOnly) > last.Format(time.DateOnly) {
+		return errors.New("invalid end date or end exceeds the publication cutoff")
+	}
+	var start time.Time
+	switch *mode {
+	case "backfill":
+		start, err = time.Parse(time.DateOnly, defaultBackfillStart)
+	case "incremental":
+		if *refresh < 1 || *repairDays < *refresh {
+			return errors.New("repair-days must be at least refresh-days, and refresh-days must be positive")
+		}
+		start = end.AddDate(0, 0, 1-*refresh)
+	default:
+		return errors.New("mode must be backfill or incremental")
+	}
+	if *startArg != "" {
+		start, err = time.Parse(time.DateOnly, *startArg)
+	}
+	if err != nil || start.After(end) || *budget < 1 || *interval < 200*time.Millisecond || *timeout <= 0 || *maxSessions < 0 || (*maxSessions > 0 && *mode != "backfill") {
+		return errors.New("invalid sync arguments")
+	}
+	apis, err := parseDatasets(*requested)
+	if err != nil {
+		return err
+	}
+	key, dsn := os.Getenv("DAOSHARE_API_KEY"), os.Getenv("MARKET_SYNC_DSN")
+	if key == "" || dsn == "" {
+		return errors.New("DAOSHARE_API_KEY and MARKET_SYNC_DSN are required")
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	ctx, cancel := context.WithTimeout(ctx, *timeout)
+	defer cancel()
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		return errors.New("invalid market database connection")
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(2)
+	if err := db.PingContext(ctx); err != nil {
+		return errors.New("cannot connect to market database")
+	}
+	store, err := marketingest.Open(ctx, db, "daoshare")
+	if err != nil {
+		return err
+	}
+	defer store.Close()
+	httpClient := &http.Client{
+		Timeout: 30 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	client, err := tushare.NewClient(key,
+		tushare.WithEndpoint(endpoint), tushare.WithHTTPClient(httpClient),
+		tushare.WithRequestInterval(*interval),
+		tushare.WithBeforeRequest(func(ctx context.Context) error { return store.Reserve(ctx, *budget) }),
+	)
+	if err != nil {
+		return err
+	}
+
+	refreshStart := start
+	if *mode == "incremental" && *startArg == "" {
+		start = end.AddDate(0, 0, 1-*repairDays)
+		lastLoaded, err := store.LastLoadedDates(ctx, end)
+		if err != nil {
+			return err
+		}
+		for _, api := range apis {
+			if date, ok := lastLoaded[api]; ok && date.AddDate(0, 0, 1).Before(start) {
+				start = date.AddDate(0, 0, 1)
+			}
+		}
+	}
+	err = synchronize(ctx, source{client: client}, store, apis, start, end, refreshStart, *mode == "backfill", *maxSessions)
+	if *mode == "backfill" && *maxSessions > 0 && errors.Is(err, marketingest.ErrBudget) {
+		log.Print("historical request budget reached; completed sessions will be skipped on the next run")
+		return nil
+	}
+	if err != nil {
+		// No response body or database connection string should be able to
+		// expose the key if an upstream service echoes request data.
+		return errors.New(strings.ReplaceAll(err.Error(), key, "[redacted]"))
+	}
+	return nil
+}
+
+func parseDatasets(list string) ([]string, error) {
+	var apis []string
+	seen := make(map[string]bool)
+	for _, value := range strings.Split(list, ",") {
+		api := strings.TrimSpace(value)
+		if api != "trade_cal" && dailyFields[api] == "" && referenceFields[api] == "" {
+			return nil, fmt.Errorf("unknown dataset %q", api)
+		}
+		if !seen[api] {
+			seen[api] = true
+			apis = append(apis, api)
+		}
+	}
+	return apis, nil
+}
+
+// These are the first available sessions verified against this source.
+var firstFundSession = map[string]string{
+	"moneyflow_mkt_dc": "2023-07-03",
+	"moneyflow_ind_dc": "2023-09-12",
+	"moneyflow_dc":     "2023-09-11",
+}
+
+func synchronize(ctx context.Context, provider source, store *marketingest.Store, apis []string, start, end, refreshStart time.Time, backfill bool, maxSessions int) error {
+	var days []time.Time
+	var calendarLoaded bool
+	var failures []error
+	for _, api := range apis {
+		if referenceFields[api] != "" {
+			rows, err := provider.references(ctx, api)
+			if err == nil {
+				err = store.SaveReferences(ctx, api, rows)
+			}
+			if err != nil {
+				if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", api, err))
+			} else {
+				log.Printf("dataset=%s reference_rows=%d", api, len(rows))
+			}
+			continue
+		}
+		if !calendarLoaded {
+			var err error
+			days, err = provider.tradingDays(ctx, start, end)
+			if err != nil {
+				return fmt.Errorf("trade_cal: %w", err)
+			}
+			if err := store.SaveCalendar(ctx, start, end, days); err != nil {
+				return fmt.Errorf("store trade_cal: %w", err)
+			}
+			calendarLoaded = true
+		}
+		if api == "trade_cal" {
+			log.Printf("dataset=trade_cal open_days=%d", len(days))
+			continue
+		}
+		var pending []time.Time
+		if backfill && maxSessions > 0 {
+			attempts, err := store.HistoricalAttempts(ctx, api, start, end)
+			if err != nil {
+				return err
+			}
+			eligible := historicalSessions(days, attempts, firstFundSession[api], maxSessions)
+			pending = eligible
+		} else {
+			complete, err := store.CompleteDates(ctx, api, start, end)
+			if err != nil {
+				return err
+			}
+			for _, day := range days {
+				tradeDate := day.Format(time.DateOnly)
+				if tradeDate >= firstFundSession[api] && (!complete[tradeDate] || (!backfill && !day.Before(refreshStart))) {
+					pending = append(pending, day)
+				}
+			}
+		}
+		if len(pending) == 0 {
+			log.Printf("dataset=%s pending=0", api)
+			continue
+		}
+		// Trade direction may be published after the closing prices. Empty days
+		// stay pending for repair without failing the closing-price refresh.
+		requireComplete := !backfill && api != "bak_daily"
+		if err := syncDays(ctx, provider, store, api, pending, requireComplete); err != nil {
+			if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+				return err
+			}
+			failures = append(failures, fmt.Errorf("%s: %w", api, err))
+		}
+	}
+	return errors.Join(failures...)
+}
+
+// Backfill the newest untouched dates first. Previously attempted gaps are
+// retried after their cooldown without preventing the rest of the range loading.
+func historicalSessions(days []time.Time, attempts map[string]string, earliest string, limit int) []time.Time {
+	pending := make([]time.Time, 0, limit)
+	for _, eligible := range []string{"", "retry"} {
+		for i := len(days) - 1; i >= 0 && len(pending) < limit; i-- {
+			day := days[i]
+			date := day.Format(time.DateOnly)
+			if date >= earliest && attempts[date] == eligible {
+				pending = append(pending, day)
+			}
+		}
+	}
+	sort.Slice(pending, func(i, j int) bool { return pending[i].Before(pending[j]) })
+	return pending
+}
+
+func syncDays(ctx context.Context, provider source, store *marketingest.Store, api string, days []time.Time, requireComplete bool) error {
+	var rangeRows map[string][]map[string]any
+	if api == "index_daily" {
+		var err error
+		rangeRows, err = provider.indexHistory(ctx, indexCodes, days[0], days[len(days)-1])
+		if err != nil {
+			return err
+		}
+	}
+	if api == "moneyflow_mkt_dc" {
+		var err error
+		rangeRows, err = provider.marketFlowHistory(ctx, days[0], days[len(days)-1])
+		if err != nil {
+			return err
+		}
+	}
+	waiting, failed, consecutiveErrors := 0, 0, 0
+	var firstFailure error
+	for _, day := range days {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		var rows []map[string]any
+		var err error
+		if rangeRows != nil {
+			rows = rangeRows[day.Format(marketDate)]
+		} else {
+			rows, err = provider.onDay(ctx, api, day)
+		}
+		switch {
+		case err != nil:
+			if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+				return err
+			}
+			if stateErr := store.RecordPending(ctx, api, day, "failed", "request or validation error"); stateErr != nil {
+				return errors.Join(err, stateErr)
+			}
+			failed++
+			consecutiveErrors++
+			if firstFailure == nil {
+				firstFailure = fmt.Errorf("%s: %w", day.Format(time.DateOnly), err)
+			}
+			log.Printf("dataset=%s date=%s failed; left pending", api, day.Format(time.DateOnly))
+			if consecutiveErrors >= 3 {
+				return fmt.Errorf("aborted after %d consecutive source errors: %w", consecutiveErrors, firstFailure)
+			}
+			continue
+		case len(rows) == 0:
+			waiting++
+			if err = store.RecordPending(ctx, api, day, "empty", "no rows for open session"); err != nil {
+				return err
+			}
+		case api == "index_daily" && len(rows) != len(indexCodes):
+			waiting++
+			if err = store.RecordPending(ctx, api, day, "partial", "some configured index series missing"); err != nil {
+				return err
+			}
+		default:
+			if err = store.Save(ctx, api, day, rows); err != nil {
+				return fmt.Errorf("%s: %w", day.Format(time.DateOnly), err)
+			}
+		}
+		consecutiveErrors = 0
+	}
+	log.Printf("dataset=%s complete=%d pending=%d failed=%d", api, len(days)-waiting-failed, waiting, failed)
+	if firstFailure != nil {
+		return fmt.Errorf("%d dates failed; completed dates are preserved: %w", failed, firstFailure)
+	}
+	if waiting > 0 {
+		log.Printf("dataset=%s has unconfirmed coverage; empty and partial dates remain eligible for backfill", api)
+		if requireComplete {
+			return fmt.Errorf("%d recent trading dates are still pending", waiting)
+		}
+	}
+	return nil
+}

@@ -77,8 +77,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	svc = wrapWithEventing(c, svc)
 	var db *sql.DB
 	svc = wrapWithCompileLog(c, svc, &db)
-	svc = formula.WithOHLCVCapabilities(svc)
-	librarySvc := formula.WithOHLCVLibrary(buildLibraryService(c, db), svc)
+	library := buildLibraryService(c, db)
 
 	// Build the evaluator pipeline. We pick the data port lazily based
 	// on configuration: when MarketData.DSN is set we wire a
@@ -89,7 +88,6 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	// touching the rest of the graph.
 	indicatorLib := infraIndicators.NewLibrary()
 	evaluator := infraEvaluator.New(indicatorLib, varRegistry)
-	evalSvc := formula.NewEvaluatorService(svc, evaluator)
 
 	inMemoryPort := infraDataport.NewInMemory()
 	var dataPort interface{} = inMemoryPort
@@ -101,6 +99,13 @@ func NewServiceContext(c config.Config) *ServiceContext {
 			db = mdDB
 		}
 	}
+	if _, ok := dataPort.(domainEval.DailyFieldsPort); ok {
+		svc = formula.WithDailyFieldsCapabilities(svc)
+	} else {
+		svc = formula.WithOHLCVCapabilities(svc)
+	}
+	evalSvc := formula.NewEvaluatorService(svc, evaluator)
+	librarySvc := formula.WithOHLCVLibrary(library, svc)
 	_ = dataPort // surfaced via DataPort field below
 
 	port, _ := dataPort.(domainEval.DataPort)
@@ -248,13 +253,14 @@ func buildRepositoryDataPort(c config.Config) (*infraDataport.RepositoryDataPort
 	}
 
 	port, err := infraDataport.NewRepository(infraDataport.RepositoryConfig{
-		Bars:       infraMarketPg.NewMarketBarRepository(db),
-		Securities: infraMarketPg.NewSecurityRepository(db),
-		Financials: infraMarketPg.NewFinancialRepository(db),
-		Factors:    infraMarketPg.NewFactorRepository(db),
-		Versions:   infraMarketPg.NewDataVersionRepository(db),
-		Adjuster:   infraMarketAdj.NewFactorAdjuster(),
-		Adjustment: adjustmentMode,
+		Bars:          infraMarketPg.NewMarketBarRepository(db),
+		Securities:    infraMarketPg.NewSecurityRepository(db),
+		Financials:    infraMarketPg.NewFinancialRepository(db),
+		Factors:       infraMarketPg.NewFactorRepository(db),
+		Versions:      infraMarketPg.NewDataVersionRepository(db),
+		Adjuster:      infraMarketAdj.NewFactorAdjuster(),
+		DailyFieldsDB: db,
+		Adjustment:    adjustmentMode,
 	})
 	if err != nil {
 		_ = db.Close()

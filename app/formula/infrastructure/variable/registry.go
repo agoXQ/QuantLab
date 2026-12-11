@@ -8,9 +8,9 @@ import (
 )
 
 type registry struct {
-	mu       sync.RWMutex
-	byLower  map[string]domainVar.VariableDefinition
-	aliases  map[string]string // short name -> canonical name
+	mu      sync.RWMutex
+	byLower map[string]domainVar.VariableDefinition
+	aliases map[string]string // short name -> canonical name
 }
 
 // NewRegistry creates a new in-memory variable registry with all built-in variables.
@@ -68,6 +68,13 @@ func (r *registry) registerBuiltins() {
 		{Name: "CLOSE", VarType: domainVar.TypeSeries, Category: "MarketData", Description: "Closing price"},
 		{Name: "VOL", VarType: domainVar.TypeSeries, Category: "MarketData", Description: "Volume"},
 		{Name: "AMOUNT", VarType: domainVar.TypeSeries, Category: "MarketData", Description: "Trading amount"},
+		{Name: domainVar.MainNetInflow, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "主力净流入额（元）"},
+		{Name: domainVar.MainInflowRate, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "主力净流入占比（%，2 表示 2%）"},
+		{Name: domainVar.DailyTurnover, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "日换手率（%，2 表示 2%）"},
+		{Name: domainVar.DailyPETTM, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "滚动市盈率（倍）"},
+		{Name: domainVar.DailyPB, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "日市净率（倍）"},
+		{Name: domainVar.DailyFloatCap, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "流通市值（元）"},
+		{Name: domainVar.DailyPctChange, VarType: domainVar.TypeSeries, Category: "DaoShare", Description: "日涨跌幅（%，以昨收为基准）"},
 		{Name: "PE", VarType: domainVar.TypeNumber, Category: "Financial", Description: "Price-to-Earnings ratio"},
 		{Name: "PB", VarType: domainVar.TypeNumber, Category: "Financial", Description: "Price-to-Book ratio"},
 		{Name: "PS", VarType: domainVar.TypeNumber, Category: "Financial", Description: "Price-to-Sales ratio"},

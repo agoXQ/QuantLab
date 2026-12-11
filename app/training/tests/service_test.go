@@ -74,12 +74,30 @@ func TestTrainingService_BasicLifecycle(t *testing.T) {
 		t.Fatalf("position T+1 quantities = available %d today %d", view.Position.AvailableQty, view.Position.TodayBuyQty)
 	}
 
+	active, err := svc.GetActiveSession(ctx, 42)
+	if err != nil || active == nil {
+		t.Fatalf("GetActiveSession() = %v, %v", active, err)
+	}
+	if active.BatchID != created.Batch.BatchID ||
+		active.View.Session.SessionID != view.Session.SessionID ||
+		active.View.TrainingStartBarIndex != view.Session.CurrentBarIndex ||
+		active.View.Position.TotalQuantity != dom.SharesPerHand {
+		t.Fatalf("active training lost its batch, starting bar, or position: %+v", active)
+	}
+	if other, err := svc.GetActiveSession(ctx, 43); err != nil || other != nil {
+		t.Fatalf("another user's active training = %v, %v, want no session", other, err)
+	}
+
 	for view.Session.Status == dom.SessionRunning {
 		view, err = svc.AdvanceStage(ctx, 42, view.Session.SessionID)
 		if err != nil {
 			t.Fatalf("AdvanceStage() error = %v", err)
 		}
 	}
+	if active, err := svc.GetActiveSession(ctx, 42); err != nil || active != nil {
+		t.Fatalf("active training after completion = %v, %v, want no session", active, err)
+	}
+
 	result, err := svc.GetResult(ctx, 42, view.Session.SessionID)
 	if err != nil {
 		t.Fatalf("GetResult() error = %v", err)
@@ -261,6 +279,93 @@ func TestTrainingService_OpenStageBuyAllowedWhenCloseLimitUp(t *testing.T) {
 	}
 	if trade == nil {
 		t.Fatal("expected open-stage trade to fill")
+	}
+}
+
+func TestTrainingService_SettlesAtLimitDownClose(t *testing.T) {
+	for _, name := range []string{"manual completion", "final stage"} {
+		t.Run(name, func(t *testing.T) {
+			ctx := context.Background()
+			const userID = 42
+			store := infraMemory.NewStore()
+			clock := func() time.Time { return time.Date(2026, 6, 27, 10, 0, 0, 0, time.UTC) }
+			provider := infraSample.NewProvider(clock)
+			sessions := infraMemory.NewSessionRepository(store)
+			svc := appTraining.NewService(appTraining.Dependencies{
+				Accounts:  infraMemory.NewAccountRepository(store),
+				Batches:   infraMemory.NewBatchRepository(store),
+				Sessions:  sessions,
+				Generator: provider,
+				Bars:      provider,
+				Clock:     clock,
+			})
+			created, err := svc.CreateTraining(ctx, appTraining.CreateTrainingRequest{
+				UserID: userID, Mode: dom.ModeSpecifiedDate, SelectedDate: "2026-04-01", BarCount: 3,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			view, err := svc.StartSession(ctx, userID, created.Opportunities[0].OpportunityID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sessionID := view.Session.SessionID
+			order := appTraining.PlaceOrderRequest{
+				UserID: userID, SessionID: sessionID, Side: dom.SideBuy, OrderType: dom.OrderTypeMarket, HandCount: 1,
+			}
+			if _, _, _, err := svc.PlaceOrder(ctx, order); err != nil {
+				t.Fatal(err)
+			}
+			bars, err := sessions.ListBars(ctx, sessionID, userID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			last := &bars[len(bars)-1]
+			last.Close = last.LimitDown
+			last.Low = last.LimitDown
+			last.LimitStatus = dom.LimitStatusLimitDown
+			if err := sessions.SaveBars(ctx, bars); err != nil {
+				t.Fatal(err)
+			}
+
+			if name == "final stage" {
+				for view.Session.CurrentBarIndex != last.BarIndex || view.Session.CurrentStage != dom.StageClose {
+					view, err = svc.AdvanceStage(ctx, userID, sessionID)
+					if err != nil {
+						t.Fatal(err)
+					}
+				}
+				order.Side = dom.SideSell
+				if _, _, _, err := svc.PlaceOrder(ctx, order); !errors.Is(err, domainErr.ErrLimitDownCannotSell) {
+					t.Fatalf("ordinary sell error = %v, want ErrLimitDownCannotSell", err)
+				}
+				if _, err := svc.AdvanceStage(ctx, userID, sessionID); err != nil {
+					t.Fatal(err)
+				}
+			} else if _, err := svc.CompleteSession(ctx, userID, sessionID); err != nil {
+				t.Fatal(err)
+			}
+
+			result, err := svc.GetResult(ctx, userID, sessionID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !result.ForcedLiquidation || result.TradeCount != 2 {
+				t.Fatalf("expected one buy and one settlement sale, got %+v", result)
+			}
+			settled, err := svc.GetSession(ctx, userID, sessionID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			sale := settled.Trades[len(settled.Trades)-1]
+			if settled.Session.Status != dom.SessionCompleted || settled.Position.TotalQuantity != 0 ||
+				settled.Position.TodayBuyQty != 0 || sale.Side != dom.SideSell || sale.Price != last.Close {
+				t.Fatalf("unexpected settlement: status=%s position=%+v sale=%+v", settled.Session.Status, settled.Position, sale)
+			}
+			if _, err := svc.StartSession(ctx, userID, created.Opportunities[1].OpportunityID); err != nil {
+				t.Fatalf("start next opportunity: %v", err)
+			}
+		})
 	}
 }
 

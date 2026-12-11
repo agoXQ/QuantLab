@@ -1,0 +1,497 @@
+{
+  "uid": "quantlab-apis",
+  "title": "QuantLab 服务与接口",
+  "tags": [
+    "QuantLab",
+    "production"
+  ],
+  "schemaVersion": 41,
+  "timezone": "Asia/Shanghai",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "links": [
+    {
+      "title": "生产日志",
+      "type": "link",
+      "url": "/d/quantlab-logs/quantlab-e7949f-e4baa7-e697a5-e5bf97",
+      "keepTime": true
+    },
+    {
+      "title": "同步任务",
+      "type": "link",
+      "url": "/d/quantlab-tasks/quantlab-e5908c-e6ada5-e4bbbb-e58aa1",
+      "keepTime": true
+    },
+    {
+      "title": "服务器资源",
+      "type": "link",
+      "url": "/d/quantlab-host/quantlab-e69c8d-e58aa1-e599a8-e8b584-e6ba90",
+      "keepTime": true
+    },
+    {
+      "title": "告警规则",
+      "type": "link",
+      "url": "/alerting/list"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "API 请求 QPS",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` [1m])) or vector(0)",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "请求成功率",
+      "description": "按 HTTP 2xx 和 3xx 计算。",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 5,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (sum(count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` | status=~`[23]..` [5m])) or vector(0)) / sum(count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` [5m]))",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "注册用户",
+      "description": "",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 10,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantlab_users{period=\"registered\"}",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "近 24 小时登录",
+      "description": "按用户表的最近登录时间统计。",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 5,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantlab_users{period=\"login_24h\"}",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "近 7 天登录",
+      "description": "按用户表的最近登录时间统计。",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantlab_users{period=\"login_7d\"}",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "API QPS 趋势",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` [1m])) or vector(0)",
+          "legendFormat": "API",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "请求成功率趋势",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (sum(count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` | status=~`[23]..` [5m])) or vector(0)) / sum(count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` [5m]))",
+          "legendFormat": "2xx 与 3xx",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "title": "接口 QPS 排行",
+      "description": "按最近 5 分钟计算，按请求方法和归一化接口路径聚合。",
+      "type": "bargauge",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "topk(15, sum by (method, route) (rate({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` | label_format route=\"{{ regexReplaceAll \\\"/(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9]+(?:[.][a-zA-Z]{2,6})?|[0-9a-fA-F]{16,})(/|$)\\\" .path \\\"/:id${1}\\\" }}\" [5m])))",
+          "legendFormat": "{{method}} {{route}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "接口错误排行",
+      "description": "统计所选时间范围内的 HTTP 4xx 和 5xx。",
+      "type": "bargauge",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "topk(15, sum by (method, route, status) (count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` | label_format route=\"{{ regexReplaceAll \\\"/(?:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|[0-9]+(?:[.][a-zA-Z]{2,6})?|[0-9a-fA-F]{16,})(/|$)\\\" .path \\\"/:id${1}\\\" }}\" | status=~`[45]..` [$__range])))",
+          "legendFormat": "{{status}} {{method}} {{route}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "HTTP 状态分布",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (count_over_time({kind=\"access\",environment=\"production\"} | logfmt | path=~`/api/v1(?:/.*)?` [5m]))",
+          "legendFormat": "{{status}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "title": "服务运行状态",
+      "description": "systemd 状态，仅当服务 active 时显示为运行中。",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 25,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "quantlab_service_active",
+          "legendFormat": "{{unit}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "未运行",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "运行中",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

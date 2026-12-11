@@ -14,6 +14,7 @@ import (
 
 // ListSecuritiesQuery describes the application input for listing securities.
 type ListSecuritiesQuery struct {
+	Keyword   string
 	Market    valueobject.Market
 	Exchange  string
 	AssetType valueobject.AssetType

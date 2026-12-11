@@ -1,0 +1,122 @@
+name: quantlab-logging
+
+x-runtime: &runtime
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  loki:
+    <<: *runtime
+    image: grafana/loki:3.7.0
+    command: ["-config.file=/etc/loki/quantlab.yaml"]
+    mem_limit: 768m
+    volumes:
+      - ./loki.yaml:/etc/loki/quantlab.yaml:ro
+      - loki-data:/loki
+
+  alloy:
+    <<: *runtime
+    image: grafana/alloy:v1.22.0
+    user: "10001:10001"
+    group_add:
+      - "${JOURNAL_GID:-101}"
+      - "${NGINX_LOG_GID:-4}"
+    command: ["run", "--storage.path=/alloy-data", "/etc/alloy/config.alloy"]
+    mem_limit: 384m
+    depends_on: [loki]
+    volumes:
+      - ./alloy.config:/etc/alloy/config.alloy:ro
+      - ./state/alloy:/alloy-data
+      - /etc/machine-id:/etc/machine-id:ro
+      - /var/log/journal:/var/log/journal:ro
+      - /run/log/journal:/run/log/journal:ro
+      - /var/log/nginx:/var/log/nginx:ro
+
+  grafana:
+    <<: *runtime
+    image: grafana/grafana:13.4.0
+    mem_limit: 512m
+    depends_on: [loki]
+    networks: [default, loopback]
+    ports:
+      - "127.0.0.1:13000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: quantlab-ops
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana-admin
+      GF_SECURITY_DISABLE_GRAVATAR: "true"
+      GF_SECURITY_COOKIE_SAMESITE: strict
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/provisioned/overview.json
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./secrets/grafana-admin:/run/secrets/grafana-admin:ro
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/var/lib/grafana/provisioned:ro
+
+  feishu:
+    <<: *runtime
+    image: python:3.13-alpine
+    user: "65534:65534"
+    networks: [default, loopback]
+    read_only: true
+    mem_limit: 96m
+    command: ["python", "-u", "/app/feishu_relay.py"]
+    volumes:
+      - ./feishu_relay.py:/app/feishu_relay.py:ro
+      - ./secrets/feishu.config:/run/secrets/feishu:ro
+
+  prometheus:
+    <<: *runtime
+    image: prom/prometheus:v3.13.7
+    command:
+      - --config.file=/etc/prometheus/quantlab.yaml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=14d
+      - --storage.tsdb.retention.size=1GB
+    mem_limit: 384m
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus/quantlab.yaml:ro
+      - prometheus-data:/prometheus
+
+  node-exporter:
+    <<: *runtime
+    image: prom/node-exporter:v1.13.1
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/host/root
+      - --collector.disable-defaults
+      - --collector.cpu
+      - --collector.meminfo
+      - --collector.filesystem
+      - --collector.loadavg
+      - --collector.textfile
+      - --collector.textfile.directory=/opt/quantlab-metrics
+    read_only: true
+    mem_limit: 96m
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/host/root:ro,rslave
+      - /var/lib/quantlab-observability:/opt/quantlab-metrics:ro
+
+networks:
+  default:
+    internal: true
+  loopback: {}
+
+volumes:
+  loki-data:
+  grafana-data:
+  prometheus-data:

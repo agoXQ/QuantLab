@@ -87,6 +87,7 @@ func (s *service) GetSecurity(ctx context.Context, stockCode string) (*security.
 func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*SecurityList, error) {
 	limit := normalizeLimit(q.Limit, 50, 500)
 	items, next, err := s.deps.Securities.List(ctx, security.ListQuery{
+		Keyword:   strings.TrimSpace(q.Keyword),
 		Market:    q.Market,
 		Exchange:  q.Exchange,
 		AssetType: q.AssetType,

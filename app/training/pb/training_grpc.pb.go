@@ -23,6 +23,7 @@ const (
 	TrainingService_ListOpportunities_FullMethodName    = "/training.TrainingService/ListOpportunities"
 	TrainingService_StartSession_FullMethodName         = "/training.TrainingService/StartSession"
 	TrainingService_GetSession_FullMethodName           = "/training.TrainingService/GetSession"
+	TrainingService_GetActiveSession_FullMethodName     = "/training.TrainingService/GetActiveSession"
 	TrainingService_ListSessionBars_FullMethodName      = "/training.TrainingService/ListSessionBars"
 	TrainingService_AdvanceStage_FullMethodName         = "/training.TrainingService/AdvanceStage"
 	TrainingService_PlaceOrder_FullMethodName           = "/training.TrainingService/PlaceOrder"
@@ -44,6 +45,7 @@ type TrainingServiceClient interface {
 	ListOpportunities(ctx context.Context, in *ListOpportunitiesRequest, opts ...grpc.CallOption) (*ListOpportunitiesResponse, error)
 	StartSession(ctx context.Context, in *StartSessionRequest, opts ...grpc.CallOption) (*StartSessionResponse, error)
 	GetSession(ctx context.Context, in *GetSessionRequest, opts ...grpc.CallOption) (*GetSessionResponse, error)
+	GetActiveSession(ctx context.Context, in *GetActiveSessionRequest, opts ...grpc.CallOption) (*GetActiveSessionResponse, error)
 	ListSessionBars(ctx context.Context, in *ListSessionBarsRequest, opts ...grpc.CallOption) (*ListSessionBarsResponse, error)
 	AdvanceStage(ctx context.Context, in *AdvanceStageRequest, opts ...grpc.CallOption) (*AdvanceStageResponse, error)
 	PlaceOrder(ctx context.Context, in *PlaceOrderRequest, opts ...grpc.CallOption) (*PlaceOrderResponse, error)
@@ -99,6 +101,16 @@ func (c *trainingServiceClient) GetSession(ctx context.Context, in *GetSessionRe
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetSessionResponse)
 	err := c.cc.Invoke(ctx, TrainingService_GetSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *trainingServiceClient) GetActiveSession(ctx context.Context, in *GetActiveSessionRequest, opts ...grpc.CallOption) (*GetActiveSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetActiveSessionResponse)
+	err := c.cc.Invoke(ctx, TrainingService_GetActiveSession_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -223,6 +235,7 @@ type TrainingServiceServer interface {
 	ListOpportunities(context.Context, *ListOpportunitiesRequest) (*ListOpportunitiesResponse, error)
 	StartSession(context.Context, *StartSessionRequest) (*StartSessionResponse, error)
 	GetSession(context.Context, *GetSessionRequest) (*GetSessionResponse, error)
+	GetActiveSession(context.Context, *GetActiveSessionRequest) (*GetActiveSessionResponse, error)
 	ListSessionBars(context.Context, *ListSessionBarsRequest) (*ListSessionBarsResponse, error)
 	AdvanceStage(context.Context, *AdvanceStageRequest) (*AdvanceStageResponse, error)
 	PlaceOrder(context.Context, *PlaceOrderRequest) (*PlaceOrderResponse, error)
@@ -255,6 +268,9 @@ func (UnimplementedTrainingServiceServer) StartSession(context.Context, *StartSe
 }
 func (UnimplementedTrainingServiceServer) GetSession(context.Context, *GetSessionRequest) (*GetSessionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSession not implemented")
+}
+func (UnimplementedTrainingServiceServer) GetActiveSession(context.Context, *GetActiveSessionRequest) (*GetActiveSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetActiveSession not implemented")
 }
 func (UnimplementedTrainingServiceServer) ListSessionBars(context.Context, *ListSessionBarsRequest) (*ListSessionBarsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSessionBars not implemented")
@@ -378,6 +394,24 @@ func _TrainingService_GetSession_Handler(srv interface{}, ctx context.Context, d
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(TrainingServiceServer).GetSession(ctx, req.(*GetSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TrainingService_GetActiveSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetActiveSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrainingServiceServer).GetActiveSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrainingService_GetActiveSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrainingServiceServer).GetActiveSession(ctx, req.(*GetActiveSessionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -602,6 +636,10 @@ var TrainingService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetSession",
 			Handler:    _TrainingService_GetSession_Handler,
+		},
+		{
+			MethodName: "GetActiveSession",
+			Handler:    _TrainingService_GetActiveSession_Handler,
 		},
 		{
 			MethodName: "ListSessionBars",

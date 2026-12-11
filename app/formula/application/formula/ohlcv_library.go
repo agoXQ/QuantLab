@@ -9,7 +9,8 @@ import (
 
 type ohlcvLibrary struct {
 	LibraryService
-	compiler Service
+	compiler     Service
+	capabilities *ohlcvService
 }
 
 // Keep saved expressions in storage so their owner can retrieve and repair
@@ -18,7 +19,11 @@ func WithOHLCVLibrary(inner LibraryService, compiler Service) LibraryService {
 	if inner == nil {
 		return nil
 	}
-	return &ohlcvLibrary{inner, compiler}
+	capabilities, ok := compiler.(*ohlcvService)
+	if !ok {
+		capabilities = &ohlcvService{}
+	}
+	return &ohlcvLibrary{inner, compiler, capabilities}
 }
 
 func (s *ohlcvLibrary) validate(ctx context.Context, expression string) error {
@@ -66,7 +71,7 @@ func (s *ohlcvLibrary) GetFormula(ctx context.Context, ownerID, id int64) (*libr
 		return nil, err
 	}
 	if f.OwnerID != ownerID {
-		if err := checkOHLCV(ctx, f.Expression); err != nil {
+		if err := s.capabilities.checkCapabilities(ctx, f.Expression); err != nil {
 			return nil, fmt.Errorf("该公式已下架")
 		}
 	}
@@ -81,7 +86,7 @@ func (s *ohlcvLibrary) ListFormulas(ctx context.Context, q library.ListQuery) ([
 	out := make([]*library.SavedFormula, 0, len(items))
 	for _, item := range items {
 		// A dependency failure must not masquerade as an empty catalog.
-		if err := checkOHLCV(ctx, item.Expression); err == nil {
+		if err := s.capabilities.checkCapabilities(ctx, item.Expression); err == nil {
 			out = append(out, item)
 		}
 	}

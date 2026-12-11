@@ -166,6 +166,26 @@ func (r *SessionRepository) GetSession(ctx context.Context, sessionID string, us
 	return &cp, nil
 }
 
+func (r *SessionRepository) FindActiveSession(_ context.Context, userID int64) (*dom.Session, error) {
+	r.store.mu.RLock()
+	defer r.store.mu.RUnlock()
+	var latest *dom.Session
+	for _, session := range r.store.sessions {
+		if session.UserID != userID || session.Status != dom.SessionRunning {
+			continue
+		}
+		if latest == nil || session.UpdatedAt.After(latest.UpdatedAt) ||
+			(session.UpdatedAt.Equal(latest.UpdatedAt) && session.SessionID > latest.SessionID) {
+			latest = session
+		}
+	}
+	if latest == nil {
+		return nil, nil
+	}
+	result := *latest
+	return &result, nil
+}
+
 func (r *SessionRepository) UpdateSession(ctx context.Context, session *dom.Session) error {
 	_ = ctx
 	r.store.mu.Lock()

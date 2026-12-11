@@ -2,11 +2,32 @@ package evaluator
 
 import (
 	"context"
+	"strings"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
+
+func collectDailyFields(node domainAST.Node, variables domainVar.Registry) (fields []string, needsCanonicalBars bool) {
+	seen := map[string]bool{}
+	walkAST(node, func(node domainAST.Node) {
+		id, ok := node.(*domainAST.Identifier)
+		if !ok {
+			return
+		}
+		name := strings.ToUpper(id.Name)
+		if domainVar.IsDailyField(name) {
+			if !seen[name] {
+				seen[name] = true
+				fields = append(fields, name)
+			}
+		} else if def, ok := variables.GetVariable(name); ok && def.VarType == domainVar.TypeSeries {
+			needsCanonicalBars = true
+		}
+	})
+	return fields, needsCanonicalBars
+}
 
 // dataPortKey is the unexported key used to plumb the DataPort through the
 // request context. Pinning it to the package keeps callers from accidentally

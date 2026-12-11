@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh QuantLab operational metrics every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:00
+AccuracySec=20s
+Persistent=true
+Unit=quantlab-observability-snapshot.service
+
+[Install]
+WantedBy=timers.target

@@ -2,6 +2,7 @@ package evaluator
 
 import (
 	"context"
+	"math"
 	"strings"
 	"sync"
 	"time"
@@ -145,6 +146,16 @@ func (c *stockContext) resolveBuiltinSeries(name string) (series.Series, bool) {
 // resolveFinancial returns a scalar financial metric. NaN is returned when
 // the metric is unknown so the evaluator can still produce a result instead
 // of failing the whole universe.
+func (c *stockContext) resolveDailyField(name string) series.Series {
+	return series.FromBars(c.bars, func(bar series.Bar) float64 {
+		v, ok := bar.DailyFields[name]
+		if !ok {
+			return math.NaN()
+		}
+		return v
+	})
+}
+
 func (c *stockContext) resolveFinancial(name string) (float64, bool) {
 	if v, ok := c.financials[strings.ToUpper(name)]; ok {
 		return v, true

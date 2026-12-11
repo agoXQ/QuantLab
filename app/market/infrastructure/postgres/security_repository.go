@@ -74,6 +74,12 @@ func (r *SecurityRepository) List(ctx context.Context, q security.ListQuery) ([]
 		args = append(args, string(q.Status))
 		conditions = append(conditions, fmt.Sprintf("status = $%d", len(args)))
 	}
+	if q.Keyword != "" {
+		args = append(args, q.Keyword)
+		conditions = append(conditions, fmt.Sprintf(
+			"(strpos(lower(stock_code), lower($%[1]d)) > 0 OR strpos(lower(stock_name), lower($%[1]d)) > 0)", len(args),
+		))
+	}
 	args = append(args, limit+1)
 
 	query := fmt.Sprintf(`

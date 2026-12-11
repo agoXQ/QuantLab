@@ -1,0 +1,343 @@
+{
+  "uid": "quantlab-tasks",
+  "title": "QuantLab 同步任务",
+  "tags": [
+    "QuantLab",
+    "production"
+  ],
+  "schemaVersion": 41,
+  "timezone": "Asia/Shanghai",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "links": [
+    {
+      "title": "生产日志",
+      "type": "link",
+      "url": "/d/quantlab-logs/quantlab-e7949f-e4baa7-e697a5-e5bf97",
+      "keepTime": true
+    },
+    {
+      "title": "服务器资源",
+      "type": "link",
+      "url": "/d/quantlab-host/quantlab-e69c8d-e58aa1-e599a8-e8b584-e6ba90",
+      "keepTime": true
+    },
+    {
+      "title": "服务与接口",
+      "type": "link",
+      "url": "/d/quantlab-apis/quantlab-e69c8d-e58aa1-e4b88e-e68ea5-e58fa3",
+      "keepTime": true
+    },
+    {
+      "title": "告警规则",
+      "type": "link",
+      "url": "/alerting/list"
+    }
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "title": "历史回填完成率",
+      "description": "按各数据源可用起点计算，待补和未尝试交易日均计入分母。",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum by (dataset) (quantlab_market_sessions{status=\"complete\"}) / sum by (dataset) (quantlab_market_sessions{status=\"expected\"})",
+          "legendFormat": "{{dataset}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 75
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 2,
+      "title": "各任务执行成功率",
+      "description": "按所选时间内实际有终态记录的执行次数计算，自动重试单独计次。",
+      "type": "bargauge",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * (sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Deactivated successfully\" [$__range])) or 0 * (sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Deactivated successfully\" [$__range])) + sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Failed with result\" [$__range])) or sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Deactivated successfully\" [$__range])) or sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Failed with result\" [$__range])))) / (sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Deactivated successfully\" [$__range])) + sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Failed with result\" [$__range])) or sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Deactivated successfully\" [$__range])) or sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Failed with result\" [$__range])))",
+          "legendFormat": "{{unit}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 75
+              },
+              {
+                "color": "green",
+                "value": 95
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 3,
+      "title": "待补交易日",
+      "description": "含已尝试待补和未尝试。",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (dataset) (quantlab_market_sessions{status=~\"pending|unattempted\"})",
+          "legendFormat": "{{dataset}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "执行失败次数",
+      "description": "",
+      "type": "bargauge",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (unit) (count_over_time({environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`} |= \"Failed with result\" [$__range]))",
+          "legendFormat": "{{unit}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "values": false,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": ""
+        }
+      }
+    },
+    {
+      "id": 5,
+      "title": "历史入库完成交易日趋势",
+      "description": "",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (dataset) (quantlab_market_sessions{status=\"complete\"})",
+          "legendFormat": "{{dataset}}",
+          "editorMode": "code",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "任务日志",
+      "description": "",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{environment=\"production\",kind=\"task\",unit=~`quantlab-(market-(sync|backfill|history)|external@[^ ]+)\\.service`}",
+          "legendFormat": "",
+          "editorMode": "code",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

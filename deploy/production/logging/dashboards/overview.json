@@ -1,0 +1,196 @@
+{
+  "uid": "quantlab-logs",
+  "title": "QuantLab 生产日志",
+  "tags": [
+    "QuantLab",
+    "production",
+    "logs"
+  ],
+  "schemaVersion": 41,
+  "timezone": "Asia/Shanghai",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "访问请求",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({kind=\"access\"}[$__range])) or vector(0)",
+          "queryType": "instant"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "HTTP 5xx",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({kind=\"access\",status=~\"5..\"}[$__range])) or vector(0)",
+          "queryType": "instant"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "服务与代理报错",
+      "type": "stat",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(count_over_time({kind=~\"service|nginx_error\"}[$__range])) or vector(0)",
+          "queryType": "instant"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "同步任务",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 10
+      },
+      "options": {
+        "showTime": true,
+        "showLogDetails": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{kind=\"task\",unit!~`quantlab-(alert-freshness|observability-snapshot)\\.service`}",
+          "queryType": "range",
+          "maxLines": 150
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Nginx 访问日志",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 10
+      },
+      "options": {
+        "showTime": true,
+        "showLogDetails": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{kind=\"access\"}",
+          "queryType": "range",
+          "maxLines": 150
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "服务与 Nginx 错误",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 10
+      },
+      "options": {
+        "showTime": true,
+        "showLogDetails": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{kind=~\"service|nginx_error\"}",
+          "queryType": "range",
+          "maxLines": 150
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "同步任务",
+      "type": "link",
+      "url": "/d/quantlab-tasks/quantlab-e5908c-e6ada5-e4bbbb-e58aa1",
+      "keepTime": true
+    },
+    {
+      "title": "服务器资源",
+      "type": "link",
+      "url": "/d/quantlab-host/quantlab-e69c8d-e58aa1-e599a8-e8b584-e6ba90",
+      "keepTime": true
+    },
+    {
+      "title": "服务与接口",
+      "type": "link",
+      "url": "/d/quantlab-apis/quantlab-e69c8d-e58aa1-e4b88e-e68ea5-e58fa3",
+      "keepTime": true
+    },
+    {
+      "title": "告警规则",
+      "type": "link",
+      "url": "/alerting/list"
+    }
+  ]
+}

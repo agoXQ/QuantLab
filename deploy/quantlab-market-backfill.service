@@ -1,0 +1,26 @@
+[Unit]
+Description=QuantLab DaoShare incremental market ingestion
+After=network-online.target docker.service
+Wants=network-online.target
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+EnvironmentFile=/opt/quantlab/market-backfill.env
+ExecStart=/opt/quantlab/bin/market-backfill --mode incremental --request-interval 500ms --timeout 2h
+TimeoutStartSec=2h 5min
+Restart=on-failure
+RestartSec=15min
+Nice=10
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+StandardError=journal

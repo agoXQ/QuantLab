@@ -42,6 +42,8 @@ type ServiceContext struct {
 	Backtest        backtestpb.BacktestServiceClient
 	Training        trainingpb.TrainingServiceClient
 	Market          marketpb.MarketDataServiceClient
+	MarketDashboard marketpb.MarketDashboardServiceClient
+	MarketResearch  marketpb.MarketResearchServiceClient
 	Ranking         rankingpb.RankingServiceClient
 	Portfolio       portfoliopb.PortfolioServiceClient
 	Community       communitypb.CommunityServiceClient
@@ -62,7 +64,11 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sc.FormulaHTTPAddr = c.FormulaHTTP
 	sc.Backtest = dial(c.Backtest, backtestpb.NewBacktestServiceClient)
 	sc.Training = dial(c.Training, trainingpb.NewTrainingServiceClient)
-	sc.Market = dial(c.Market, marketpb.NewMarketDataServiceClient)
+	if market, ok := buildClient(c.Market); ok {
+		sc.Market = marketpb.NewMarketDataServiceClient(market.Conn())
+		sc.MarketDashboard = marketpb.NewMarketDashboardServiceClient(market.Conn())
+		sc.MarketResearch = marketpb.NewMarketResearchServiceClient(market.Conn())
+	}
 	sc.Ranking = dial(c.Ranking, rankingpb.NewRankingServiceClient)
 	sc.Portfolio = dial(c.Portfolio, portfoliopb.NewPortfolioServiceClient)
 	sc.Community = dial(c.Community, communitypb.NewCommunityServiceClient)

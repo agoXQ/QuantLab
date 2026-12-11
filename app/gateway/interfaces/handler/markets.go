@@ -24,6 +24,7 @@ func (h *Handler) registerMarkets(rg *gin.RouterGroup) {
 	m.GET("/index", h.marketGetIndex)
 	m.GET("/calendar", h.marketGetCalendar)
 	m.GET("/versions", h.marketGetVersions)
+	h.registerMarketDashboards(m)
 }
 
 func (h *Handler) marketGetSecurity(c *gin.Context) {
@@ -38,7 +39,7 @@ func (h *Handler) marketGetSecurity(c *gin.Context) {
 
 func (h *Handler) marketListSecurities(c *gin.Context) {
 	out, err := h.svc.Market.ListSecurities(c.Request.Context(), &marketpb.ListSecuritiesRequest{
-		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c),
+		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c), Keyword: c.Query("keyword"),
 	})
 	if err != nil {
 		grpcErr(c, err)

@@ -9,6 +9,7 @@ import (
 	domerr "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	"github.com/agoXQ/QuantLab/app/formula/domain/function"
 	"github.com/agoXQ/QuantLab/app/formula/domain/validator"
+	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	fn "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
@@ -18,9 +19,16 @@ import (
 // This is the public release surface, not the internal indicator library.
 // Keep this guard OUTSIDE persistent caches so a previously valid plan cannot
 // re-enable a withdrawn capability. Both standalone Formula and Backtest use it.
-type ohlcvService struct{ Service }
+type ohlcvService struct {
+	Service
+	dailyFields bool
+}
 
-func WithOHLCVCapabilities(inner Service) Service { return &ohlcvService{inner} }
+func WithOHLCVCapabilities(inner Service) Service { return &ohlcvService{Service: inner} }
+
+func WithDailyFieldsCapabilities(inner Service) Service {
+	return &ohlcvService{Service: inner, dailyFields: true}
+}
 
 func availableFunction(name string) bool {
 	switch strings.ToUpper(name) {
@@ -41,7 +49,7 @@ func unavailableVariable(name string) bool {
 }
 
 // Validate original capabilities before optimization and cache lookup.
-func checkOHLCV(ctx context.Context, expression string) error {
+func (s *ohlcvService) checkCapabilities(ctx context.Context, expression string) error {
 	tokens, err := lexer.NewLexer().Tokenize(ctx, expression)
 	if err != nil {
 		return err
@@ -50,39 +58,42 @@ func checkOHLCV(ctx context.Context, expression string) error {
 	if err != nil {
 		return err
 	}
-	return checkOHLCVNode(node)
+	return s.checkNode(node)
 }
 
-func checkOHLCVNode(node ast.Node) error {
+func (s *ohlcvService) checkNode(node ast.Node) error {
 	switch n := node.(type) {
 	case *ast.Identifier:
 		if unavailableVariable(n.Name) {
 			return fmt.Errorf("变量 %s 已下架：当前仅提供开高低收、成交量和成交额", n.Name)
 		}
+		if !s.dailyFields && domainVar.IsDailyField(n.Name) {
+			return fmt.Errorf("变量 %s 需要 DaoShare 日线数据，可在公式试算和选股中使用", n.Name)
+		}
 	case *ast.Assignment:
 		if unavailableVariable(n.Name) {
 			return fmt.Errorf("变量 %s 已下架，不能重新定义", n.Name)
 		}
-		return checkOHLCVNode(n.Value)
+		return s.checkNode(n.Value)
 	case *ast.Program:
 		for _, stmt := range n.Statements {
-			if err := checkOHLCVNode(stmt); err != nil {
+			if err := s.checkNode(stmt); err != nil {
 				return err
 			}
 		}
 	case *ast.BinaryExpression:
-		if err := checkOHLCVNode(n.Left); err != nil {
+		if err := s.checkNode(n.Left); err != nil {
 			return err
 		}
-		return checkOHLCVNode(n.Right)
+		return s.checkNode(n.Right)
 	case *ast.UnaryExpression:
-		return checkOHLCVNode(n.Operand)
+		return s.checkNode(n.Operand)
 	case *ast.FunctionCall:
 		if !availableFunction(n.Name) {
 			return fmt.Errorf("函数 %s 已下架：数据支持或算法验证尚未完成", n.Name)
 		}
 		for _, arg := range n.Args {
-			if err := checkOHLCVNode(arg); err != nil {
+			if err := s.checkNode(arg); err != nil {
 				return err
 			}
 		}
@@ -91,7 +102,7 @@ func checkOHLCVNode(node ast.Node) error {
 }
 
 func (s *ohlcvService) Validate(ctx context.Context, expression string) (*validator.ValidationResult, error) {
-	if err := checkOHLCV(ctx, expression); err != nil {
+	if err := s.checkCapabilities(ctx, expression); err != nil {
 		return &validator.ValidationResult{Valid: false, Errors: []validator.ValidationError{{
 			Code: domerr.ErrTypeError, CodeStr: "CAPABILITY_UNAVAILABLE", Message: err.Error(), Severity: validator.SeverityError,
 		}}}, nil
@@ -100,14 +111,14 @@ func (s *ohlcvService) Validate(ctx context.Context, expression string) (*valida
 }
 
 func (s *ohlcvService) Compile(ctx context.Context, expression string) (*CompileResult, error) {
-	if err := checkOHLCV(ctx, expression); err != nil {
+	if err := s.checkCapabilities(ctx, expression); err != nil {
 		return &CompileResult{Valid: false, ErrorCode: domerr.ErrTypeError, ErrorMsg: err.Error()}, nil
 	}
 	return s.Service.Compile(ctx, expression)
 }
 
 func (s *ohlcvService) GetAST(ctx context.Context, expression string) (ast.Node, error) {
-	if err := checkOHLCV(ctx, expression); err != nil {
+	if err := s.checkCapabilities(ctx, expression); err != nil {
 		return nil, err
 	}
 	return s.Service.GetAST(ctx, expression)

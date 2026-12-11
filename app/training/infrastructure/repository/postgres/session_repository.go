@@ -58,6 +58,19 @@ func (r *SessionRepository) GetSession(ctx context.Context, sessionID string, us
 	return session, nil
 }
 
+func (r *SessionRepository) FindActiveSession(ctx context.Context, userID int64) (*dom.Session, error) {
+	session, err := scanSession(r.db.QueryRowContext(ctx, sessionSelectSQL+`
+		WHERE user_id = $1 AND status = $2
+		ORDER BY updated_at DESC, session_id DESC LIMIT 1`, userID, dom.SessionRunning))
+	if err == sql.ErrNoRows {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("find active training session: %w", err)
+	}
+	return session, nil
+}
+
 func (r *SessionRepository) UpdateSession(ctx context.Context, session *dom.Session) error {
 	const stmt = `
 		UPDATE training_sessions SET

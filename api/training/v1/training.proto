@@ -11,6 +11,7 @@ service TrainingService {
   rpc ListOpportunities(ListOpportunitiesRequest) returns (ListOpportunitiesResponse);
   rpc StartSession(StartSessionRequest) returns (StartSessionResponse);
   rpc GetSession(GetSessionRequest) returns (GetSessionResponse);
+  rpc GetActiveSession(GetActiveSessionRequest) returns (GetActiveSessionResponse);
   rpc ListSessionBars(ListSessionBarsRequest) returns (ListSessionBarsResponse);
   rpc AdvanceStage(AdvanceStageRequest) returns (AdvanceStageResponse);
   rpc PlaceOrder(PlaceOrderRequest) returns (PlaceOrderResponse);
@@ -168,6 +169,13 @@ message StartSessionResponse { TrainingSession session = 1; }
 
 message GetSessionRequest { string session_id = 1; }
 message GetSessionResponse { TrainingSession session = 1; }
+
+message GetActiveSessionRequest {}
+message GetActiveSessionResponse {
+  TrainingSession session = 1;
+  string batch_id = 2;
+  int32 training_start_bar_index = 3;
+}
 
 message ListSessionBarsRequest {
   string session_id = 1;

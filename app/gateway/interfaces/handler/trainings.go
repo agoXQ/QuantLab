@@ -20,6 +20,7 @@ func (h *Handler) registerTrainings(rg *gin.RouterGroup) {
 	t.GET("/batches/:batch_id/opportunities", h.trainingListOpportunities)
 	t.POST("/opportunities/:opportunity_id/sessions", h.trainingStartSession)
 	t.GET("/sessions/:session_id", h.trainingGetSession)
+	t.GET("/active-session", h.trainingGetActiveSession)
 	t.GET("/sessions/:session_id/bars", h.trainingListSessionBars)
 	t.POST("/sessions/:session_id/advance", h.trainingAdvanceStage)
 	t.POST("/sessions/:session_id/orders", h.trainingPlaceOrder)
@@ -78,6 +79,20 @@ func (h *Handler) trainingStartSession(c *gin.Context) {
 		return
 	}
 	response.Created(c, gin.H{"session": out.Session})
+}
+
+func (h *Handler) trainingGetActiveSession(c *gin.Context) {
+	if !h.requireTraining(c) {
+		return
+	}
+	out, err := h.svc.Training.GetActiveSession(middleware.Outgoing(c), &trainingpb.GetActiveSessionRequest{})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.OK(c, gin.H{
+		"session": out.Session, "batch_id": out.BatchId, "training_start_bar_index": out.TrainingStartBarIndex,
+	})
 }
 
 func (h *Handler) trainingGetSession(c *gin.Context) {

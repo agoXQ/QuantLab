@@ -53,6 +53,7 @@ func (h *Handler) GetSecurity(c *gin.Context) {
 // ListSecurities handles GET /securities.
 func (h *Handler) ListSecurities(c *gin.Context) {
 	q := appMarket.ListSecuritiesQuery{
+		Keyword:   c.Query("keyword"),
 		Market:    valueobject.Market(strings.ToUpper(c.Query("market"))),
 		Exchange:  c.Query("exchange"),
 		AssetType: valueobject.AssetType(strings.ToUpper(c.Query("asset_type"))),

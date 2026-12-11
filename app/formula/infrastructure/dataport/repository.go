@@ -2,6 +2,7 @@ package dataport
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"time"
 
@@ -25,12 +26,13 @@ import (
 // into its own process, swap this for the gRPC-backed adapter without
 // touching the evaluator or the application layer.
 type RepositoryDataPort struct {
-	bars       marketbar.Repository
-	securities security.Repository
-	financials financial.Repository
-	factors    factor.Repository
-	versions   dataversion.Repository
-	adjuster   domainAdj.Adjuster
+	bars          marketbar.Repository
+	securities    security.Repository
+	financials    financial.Repository
+	factors       factor.Repository
+	versions      dataversion.Repository
+	adjuster      domainAdj.Adjuster
+	dailyFieldsDB *sql.DB
 
 	// Adjustment defaults to AdjustmentPre to match the Market Data service
 	// default; callers can override per RepositoryDataPort instance.
@@ -51,12 +53,13 @@ type batchBarRepository interface {
 // Adjuster is optional; when nil, raw bars are returned (which only matters
 // for backtests that explicitly want unadjusted prices).
 type RepositoryConfig struct {
-	Bars       marketbar.Repository
-	Securities security.Repository
-	Financials financial.Repository
-	Factors    factor.Repository
-	Versions   dataversion.Repository
-	Adjuster   domainAdj.Adjuster
+	Bars          marketbar.Repository
+	Securities    security.Repository
+	Financials    financial.Repository
+	Factors       factor.Repository
+	Versions      dataversion.Repository
+	Adjuster      domainAdj.Adjuster
+	DailyFieldsDB *sql.DB
 
 	Adjustment      valueobject.Adjustment
 	LookbackPadding int
@@ -89,6 +92,7 @@ func NewRepository(c RepositoryConfig) (*RepositoryDataPort, error) {
 		factors:         c.Factors,
 		versions:        c.Versions,
 		adjuster:        c.Adjuster,
+		dailyFieldsDB:   c.DailyFieldsDB,
 		adjustment:      adjustment,
 		lookbackPadding: padding,
 	}, nil

@@ -24,13 +24,21 @@ func (r *Repository) Create(ctx context.Context, c *domContent.Content) error {
 	if err := c.Validate(); err != nil {
 		return err
 	}
-	const stmt = `
+	stmt := `
 		INSERT INTO community_content (
 			content_type, object_id, author_id, title, summary, visibility, status,
 			like_count, favorite_count, comment_count, view_count, created_at
 		)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
-		RETURNING id`
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`
+	switch c.ContentType {
+	case domContent.StockPredictionType:
+		stmt += ` ON CONFLICT (author_id, object_id) WHERE content_type = 'stock_prediction'
+            DO UPDATE SET object_id = EXCLUDED.object_id`
+	case domContent.PredictionType:
+		stmt += ` ON CONFLICT (author_id, object_id) WHERE content_type = 'prediction' AND object_id > 0
+            DO UPDATE SET object_id = EXCLUDED.object_id`
+	}
+	stmt += " RETURNING id"
 	if err := r.db.QueryRowContext(ctx, stmt,
 		c.ContentType, c.ObjectID, c.AuthorID, c.Title, c.Summary,
 		int32(c.Visibility), int32(c.Status),

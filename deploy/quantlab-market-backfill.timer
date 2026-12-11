@@ -1,0 +1,10 @@
+[Unit]
+Description=Run QuantLab DaoShare incremental market ingestion after close
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 20:45:00 Asia/Shanghai
+Persistent=true
+Unit=quantlab-market-backfill.service
+
+[Install]
+WantedBy=timers.target

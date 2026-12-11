@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"time"
 
+	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	domComment "github.com/agoXQ/QuantLab/app/community/domain/comment"
 	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 	communityErr "github.com/agoXQ/QuantLab/app/community/domain/errors"
@@ -66,7 +67,14 @@ func (s *service) GetContent(ctx context.Context, contentID int64) (*domContent.
 	if contentID <= 0 {
 		return nil, communityErr.ErrInvalidContentID
 	}
-	return s.deps.Contents.Get(ctx, contentID)
+	content, err := s.deps.Contents.Get(ctx, contentID)
+	if err != nil {
+		return nil, err
+	}
+	if content.Status != commonv1.Status_PUBLISHED || content.Visibility != commonv1.Visibility_PUBLIC {
+		return nil, communityErr.ErrContentNotFound
+	}
+	return content, nil
 }
 
 func (s *service) GetFeed(ctx context.Context, req PageRequest) (*FeedResult, error) {
@@ -184,10 +192,7 @@ func (s *service) CreateComment(ctx context.Context, req CreateCommentRequest) (
 }
 
 func (s *service) ListComments(ctx context.Context, contentID int64, req PageRequest) (*CommentList, error) {
-	if contentID <= 0 {
-		return nil, communityErr.ErrInvalidContentID
-	}
-	if _, err := s.deps.Contents.Get(ctx, contentID); err != nil {
+	if _, err := s.GetContent(ctx, contentID); err != nil {
 		return nil, err
 	}
 	limit, offset := limitOffset(req)

@@ -1,0 +1,99 @@
+# DaoShare 行情历史补录与增量维护
+
+`market-backfill` 使用现有行情 PostgreSQL，在 `market_ingest` schema 暂存 DaoShare 数据。它使用 Go Tushare HTTP 客户端，建立新表和索引时不改写 `public.market_bar` 或注册 `data_version`。现有 K 线、回测和训练的默认版本不会因补录改变。每日股票行情写入时同时生成市场总览快照。行情服务与 API 网关读取已提交的 DaoShare 看板数据。个股页优先使用可用的 DaoShare 日线，同一张图的分页保持同一来源。
+
+## 数据范围
+
+- `daily`、`index_daily`、`fund_daily` 保存完整证券代码、未复权 OHLC、昨收、涨跌幅、成交量和成交额。保留接口的原始成交单位。指数范围为上证指数、沪深 300、深证成指和创业板指。
+- `daily_basic` 保存换手率、估值和市值。上游空值保留为 SQL NULL。
+- `bak_daily` 保存股票逐日内盘（主动卖出）和外盘（主动买入）。入库时将手换算成股。空值保留为 SQL NULL，尚未发布的交易日保留待补状态，由后续任务重试。
+- `etf_share_size` 保存 ETF 份额、规模、净值及收盘价。场内基金日线包含其他场内基金，ETF 看板应通过 `etf_basic` 目录识别 ETF。
+- `dc_daily`、`dc_index`、`dc_member` 保存板块走势、名称与涨跌家数、逐日成分。缺少当日成分时不回填当前名单。
+- `stock_basic`、`etf_basic` 同步当前目录及退市条目，保留曾经见过但本次未出现的代码。同一代码收到多个上市状态时保留各状态记录，ETF 目录同时保存跟踪指数代码和名称。目录是来源参考，不能用作历史任意时点的成分股清单。
+
+## 运行
+
+进程从环境读取 `DAOSHARE_API_KEY` 和 `MARKET_SYNC_DSN`。先在可丢弃库验证最近或较早的 10 个交易日。
+
+```bash
+go run ./cmd/market-backfill --mode backfill --start 2020-01-02 --end 2020-01-15
+go run ./cmd/market-backfill --mode backfill
+go run ./cmd/market-backfill --mode incremental
+```
+
+历史命令默认从 2020-01-01（含）开始，只处理上游交易日历中的开市日，并跳过数据库已完成的交易日。生产历史任务每次对每类数据优先补最近 120 个未尝试交易日。上游返回空数据或校验失败会记录检查点，至少冷却 7 天再重试。已完成的交易日无需重新拉取。明确不覆盖 2020 年的资金接口自动从各自最早可用日开始。
+
+## 生产维护
+
+| 定时任务 | 北京时间 | 写入位置 |
+|---|---|---|
+| `quantlab-market-sync.timer` | 每晚 20:30 左右 | `public.market_bar` 等现有未复权日线库，供回测和训练使用 |
+| `quantlab-market-backfill.timer` | 工作日 20:45 | `market_ingest` 中的行情、ETF、板块、个股和资金看板数据 |
+| `quantlab-market-history.timer` | 每日 01:15 | `market_ingest` 分批补齐 2020-01-01 起的历史 |
+
+前两条链路使用同一 DaoShare 密钥。生产把密钥放在 root 专用的 `/opt/quantlab/market-backfill.env`，同时设置 `MARKET_SYNC_PROVIDER=daoshare` 和 `MARKET_SYNC_REQUEST_INTERVAL=500ms`。两条日线任务共享北京时间自然日请求计数和 7800 次预算。历史批次在同一计数到 6500 次时停止，为盘后任务预留额度。个股 K 线的按需查询单独限制每天 200 次。
+
+每日看板任务刷新最近 7 个自然日的交易数据，回查过去 45 个自然日内遗漏的交易日；长时间停机时会从各数据集最后成功日起追补。历史和看板增量使用相同数据库锁，历史计划在独立的凌晨窗口启动，最长执行 12 小时，启动前预留至少 10 GiB 可用空间。失败后可查看每个数据集的检查点和服务日志。日线同步先验证 DaoShare 开市日历，只请求开市日，并保留现有未复权版本及检查点。独立的 AKShare 和 BaoStock 元数据任务沿用各自的数据源。
+
+生产已有环境通过 `deploy/production/update-market.sh` 发布，先备份行情库、社区库和现有程序，再应用增量表结构。已知交易日的两条同步及 API 验收通过后切换任务和网页。
+
+```bash
+systemctl list-timers --all 'quantlab-market*'
+journalctl -u quantlab-market-sync.service -u quantlab-market-backfill.service -u quantlab-market-history.service -n 100 --no-pager
+```
+
+## 验收与追补
+
+运行 `deploy/production/market-coverage.sql` 可逐数据集对比交易日历，区分已完成、已尝试仍待补和从未尝试的日期。文件同时显示股票及 ETF 目录的最近刷新时间。
+
+```sql
+SELECT * FROM market_ingest.coverage ORDER BY dataset;
+SELECT dataset, trade_date, status, row_count, detail
+FROM market_ingest.batch
+WHERE status <> 'complete'
+ORDER BY trade_date DESC, dataset;
+```
+
+- 缺页、日期不符、重复证券代码和字段缺失会阻止该批次入库。供应商返回零开盘、零最高、零最低、零成交量额的停牌占位时，先校验代码和日期，再仅将实际成交行计入日线。完整日的数据与检查点同事务提交。成功刷新时整日替换，保留来源删除记录后的实际状态。
+- 空结果和部分指数缺失会留下待补状态。失败刷新保留该日上一次成功写入的数据。覆盖视图的起止日标明已取到的范围，范围内仍可能有待补日期。
+- 增量任务有未完成的开市日时返回失败状态。历史补录允许数据源覆盖不足，输出待补数量供验收。正式发布前按数据集核对覆盖和缺口。
+
+
+## 行情中心接口
+
+以下路径均挂在网关 `/api/v1/markets` 下。点位查询默认使用最新股票收盘快照，显式传 `date` 时按该日读取。缺少数据时返回状态和空结果。行情金额以元、成交量以股或份、ETF 份额以份返回，涨跌幅以百分数返回。
+
+| 路径 | 参数 | 内容 |
+|---|---|---|
+| `GET /overview` | `date` | 指数、市场宽度、成交额、成交活跃股 |
+| `GET /turnover` | `date`, `page` | 全市场个股成交额排行，每页 20 只 |
+| `GET /quotes` | `date`, `codes` | 最多 100 个证券代码的批量报价 |
+| `GET /quotes/{code}` | `date` | 单股报价及同日估值 |
+| `GET /quotes/{code}/history` | `from`, `to`, `limit` | 未复权日线，默认最近 240 条 |
+| `GET /quotes/{code}/intraday` | `date` | 选定日期的 1 分钟股价、成交量和成交额；按需查询 DaoShare，复用个股日线的短时内存缓存和查询预算 |
+| `GET /sectors` | `date` | 板块排行 |
+| `GET /sectors/{code}` | `date` | 板块走势、当日成分和报价 |
+| `GET /etfs` | `date`, `index_code` | ETF 同指数比较、成交额和份额 |
+| `GET /etfs/{code}/history` | `from`, `to`, `limit` | ETF 日线和份额序列 |
+
+## 资金流向和热力图
+
+资金接口 `GET /api/v1/markets/funds?date=YYYY-MM-DD` 读取东方财富大盘、板块和个股资金。返回指定交易日的主力净额、单量构成、近 20 个交易日趋势，以及行业、概念、地域和个股净流入、净流出排名。省略日期时使用最近已同步的大盘资金交易日。个股主力净额从万元转换为元；大盘和板块已由数据源按元提供。板块和板块成分报价接口附带同日主力净额，缺失值保留为空。
+
+这三类资金数据已加入默认每日增量。供应商可用起点分别为 2023-07-03、2023-09-12、2023-09-11。历史参数可统一填 2020-01-01，程序会按各资金接口的可用起点过滤交易日，并跳过已完成日期。
+
+```sh
+market-backfill --mode backfill --start 2020-01-01 --datasets moneyflow_mkt_dc,moneyflow_ind_dc,moneyflow_dc
+```
+
+## 自选和策略信号
+
+行情服务在 `market_research` schema 保存账号自选、选股批次和各批次的命中股票。游客自选留在浏览器，登录后由用户选择是否导入。周末与节假日通过 `market_ingest.session` 判定；旧行情已回填但交易日历还未入库时，可单独补齐。
+
+```bash
+go run ./cmd/market-backfill --mode backfill --datasets trade_cal
+```
+
+自选管理使用 `GET /api/v1/watchlist`、`POST /api/v1/watchlist/items` 和 `DELETE /api/v1/watchlist/items/{code}`，均需登录。公式选股保存跟踪批次使用 `POST /api/v1/strategies/{id}/signals`，列表及统计分别读取 `GET /api/v1/strategies/{id}/signals` 和 `GET /api/v1/strategies/{id}/signals/results`。策略跟踪只对所有者开放。
+
+自选以加入后第一个可用收盘为基准。信号以信号日之后第一根有行情日线的开盘价为基准，观察 1、5、10、20 个市场交易日。跨日收益通过除权昨收衔接。未满观察期、缺数据和有结果的样本分别显示；统计随已入库行情更新。策略批次目前由公式选股结果页手动保存。

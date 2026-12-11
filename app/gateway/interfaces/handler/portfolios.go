@@ -8,6 +8,7 @@ import (
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	portfoliopb "github.com/agoXQ/QuantLab/app/portfolio/pb"
+	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -42,7 +43,7 @@ func (h *Handler) portfolioCreate(c *gin.Context) {
 		return
 	}
 	out, err := h.svc.Portfolio.CreatePortfolio(middleware.Outgoing(c), &portfoliopb.CreatePortfolioRequest{
-		Name: req.Name, Description: req.Description, Visibility: parseVisibility(req.Visibility),
+		Name: req.Name, Description: req.Description, Visibility: portfolioVisibility(req.Visibility),
 	})
 	if err != nil {
 		grpcErr(c, err)
@@ -52,7 +53,7 @@ func (h *Handler) portfolioCreate(c *gin.Context) {
 }
 
 func (h *Handler) portfolioList(c *gin.Context) {
-	out, err := h.svc.Portfolio.ListPortfolios(c.Request.Context(), &portfoliopb.ListPortfoliosRequest{
+	out, err := h.svc.Portfolio.ListPortfolios(middleware.Outgoing(c), &portfoliopb.ListPortfoliosRequest{
 		OwnerId: queryInt64(c, "owner_id"),
 		Cursor:  &commonpb.Cursor{NextCursor: queryCursor(c)},
 		Limit:   queryLimit(c),
@@ -69,10 +70,18 @@ func (h *Handler) portfolioGet(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Portfolio.GetPortfolio(c.Request.Context(), &portfoliopb.GetPortfolioRequest{PortfolioId: id})
+	out, err := h.svc.Portfolio.GetPortfolio(middleware.Outgoing(c), &portfoliopb.GetPortfolioRequest{PortfolioId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
+	}
+	if h.svc.Strategy != nil {
+		for _, item := range out.GetPortfolio().GetItems() {
+			related, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: item.StrategyId})
+			if err == nil && canReadStrategy(c, related.GetStrategy()) {
+				item.StrategyName = related.GetStrategy().GetTitle()
+			}
+		}
 	}
 	response.OK(c, gin.H{"portfolio": out.Portfolio})
 }
@@ -95,12 +104,8 @@ func (h *Handler) portfolioUpdate(c *gin.Context) {
 		return
 	}
 	r := &portfoliopb.UpdatePortfolioRequest{PortfolioId: id}
-	if req.Name != nil {
-		r.Name = *req.Name
-	}
-	if req.Description != nil {
-		r.Description = *req.Description
-	}
+	r.Name = req.Name
+	r.Description = req.Description
 	if req.Visibility != nil {
 		r.Visibility = parseVisibility(*req.Visibility)
 	}
@@ -140,6 +145,19 @@ func (h *Handler) portfolioAddItem(c *gin.Context) {
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+		return
+	}
+	if h.svc.Strategy == nil {
+		response.Error(c, http.StatusServiceUnavailable, errors.New(50006, "策略服务暂不可用"))
+		return
+	}
+	related, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: req.StrategyID})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	if !canReadStrategy(c, related.GetStrategy()) {
+		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
 		return
 	}
 	out, err := h.svc.Portfolio.AddItem(middleware.Outgoing(c), &portfoliopb.AddItemRequest{
@@ -224,7 +242,7 @@ func (h *Handler) portfolioAnalytics(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Portfolio.GetAnalytics(c.Request.Context(), &portfoliopb.GetAnalyticsRequest{PortfolioId: id})
+	out, err := h.svc.Portfolio.GetAnalytics(middleware.Outgoing(c), &portfoliopb.GetAnalyticsRequest{PortfolioId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -237,7 +255,7 @@ func (h *Handler) portfolioEquityCurve(c *gin.Context) {
 	if !ok {
 		return
 	}
-	out, err := h.svc.Portfolio.GetEquityCurve(c.Request.Context(), &portfoliopb.GetEquityCurveRequest{PortfolioId: id})
+	out, err := h.svc.Portfolio.GetEquityCurve(middleware.Outgoing(c), &portfoliopb.GetEquityCurveRequest{PortfolioId: id})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -256,4 +274,11 @@ func parseVisibility(s string) commonpb.Visibility {
 	default:
 		return commonpb.Visibility_PUBLIC
 	}
+}
+
+func portfolioVisibility(value string) commonpb.Visibility {
+	if value == "" {
+		return commonpb.Visibility_PRIVATE
+	}
+	return parseVisibility(value)
 }

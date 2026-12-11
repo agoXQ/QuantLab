@@ -2,6 +2,7 @@
 package grpc
 
 import (
+	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	appMarket "github.com/agoXQ/QuantLab/app/market/application/market"
 	"github.com/agoXQ/QuantLab/app/market/domain/calendar"
 	"github.com/agoXQ/QuantLab/app/market/domain/dataversion"
@@ -12,7 +13,6 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/domain/security"
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 	"github.com/agoXQ/QuantLab/app/market/pb"
-	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 )
 
 // SecurityToPB maps a domain Security to the wire format.
@@ -142,7 +142,7 @@ func VersionsToPB(list []*dataversion.DataVersion) []*pb.DataVersion {
 // ListQueryFromPB converts a ListSecuritiesRequest into the application query.
 func ListQueryFromPB(req *pb.ListSecuritiesRequest) appMarket.ListSecuritiesQuery {
 	q := appMarket.ListSecuritiesQuery{
-		Limit: int(req.GetLimit()),
+		Limit: int(req.GetLimit()), Keyword: req.GetKeyword(),
 	}
 	if c := req.GetCursor(); c != nil {
 		q.Cursor = c.GetNextCursor()

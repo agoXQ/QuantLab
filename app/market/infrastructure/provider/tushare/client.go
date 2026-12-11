@@ -117,6 +117,15 @@ type Request struct {
 	Fields  string         `json:"fields,omitempty"`
 }
 
+// UpstreamError exposes the upstream status without requiring callers to parse the message.
+type UpstreamError struct {
+	HTTPStatus int
+	Code       int
+	message    string
+}
+
+func (e *UpstreamError) Error() string { return e.message }
+
 // Call invokes a single Tushare endpoint and returns the parsed response.
 func (c *Client) Call(ctx context.Context, apiName string, params map[string]any, fields string) (*Response, error) {
 	if c.interval > 0 || c.apiIntervals[apiName] > 0 {
@@ -173,7 +182,7 @@ func (c *Client) Call(ctx context.Context, apiName string, params map[string]any
 		return nil, fmt.Errorf("read tushare response: %w", err)
 	}
 	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("tushare http %d: %s", resp.StatusCode, string(raw))
+		return nil, &UpstreamError{HTTPStatus: resp.StatusCode, message: fmt.Sprintf("tushare http %d: %s", resp.StatusCode, raw)}
 	}
 
 	var parsed Response
@@ -181,7 +190,7 @@ func (c *Client) Call(ctx context.Context, apiName string, params map[string]any
 		return nil, fmt.Errorf("decode tushare response: %w", domainErr.ErrProviderResponse)
 	}
 	if parsed.Code != 0 {
-		return nil, fmt.Errorf("tushare api error %s: %s (code=%d)", apiName, parsed.Msg, parsed.Code)
+		return nil, &UpstreamError{HTTPStatus: resp.StatusCode, Code: parsed.Code, message: fmt.Sprintf("tushare api error %s: %s (code=%d)", apiName, parsed.Msg, parsed.Code)}
 	}
 	if len(parsed.Data.Items) > 0 && fields != "" {
 		for _, name := range strings.Split(fields, ",") {

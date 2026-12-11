@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package market;
+option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
+
+import "google/protobuf/struct.proto";
+
+service MarketResearchService {
+  rpc Watchlist(DashboardWatchlistRequest) returns (google.protobuf.Struct);
+  rpc AddWatchStocks(DashboardAddStocksRequest) returns (google.protobuf.Struct);
+  rpc RemoveWatchStock(DashboardResearchStock) returns (google.protobuf.Struct);
+  rpc SaveSignals(DashboardSignalBatchRequest) returns (google.protobuf.Struct);
+  rpc SignalBatches(DashboardSignalQuery) returns (google.protobuf.Struct);
+  rpc SignalResults(DashboardSignalQuery) returns (google.protobuf.Struct);
+}
+
+message DashboardWatchlistRequest {
+  string date = 1;
+  int32 horizon = 2;
+}
+message DashboardResearchStock {
+  string stock_code = 1;
+  string stock_name = 2;
+  string exchange = 3;
+  string industry = 4;
+  string added_at = 5;
+  int32 rank = 6;
+  optional double score = 7;
+}
+message DashboardAddStocksRequest {
+  repeated DashboardResearchStock items = 1;
+  bool import_local = 2;
+}
+message DashboardSignalBatchRequest {
+  int64 strategy_id = 1;
+  int64 version_id = 2;
+  string trade_date = 3;
+  string formula_hash = 4;
+  string data_version = 5;
+  int32 universe_size = 6;
+  repeated DashboardResearchStock items = 7;
+  google.protobuf.Struct universe_filter = 8;
+}
+message DashboardSignalQuery {
+  int64 strategy_id = 1;
+  int64 version_id = 2;
+  int64 batch_id = 3;
+}

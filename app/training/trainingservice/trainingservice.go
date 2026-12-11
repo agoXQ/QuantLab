@@ -43,6 +43,7 @@ type (
 		CreateTraining(ctx context.Context, in *CreateTrainingRequest, opts ...grpc.CallOption) (*CreateTrainingResponse, error)
 		ListOpportunities(ctx context.Context, in *ListOpportunitiesRequest, opts ...grpc.CallOption) (*ListOpportunitiesResponse, error)
 		StartSession(ctx context.Context, in *StartSessionRequest, opts ...grpc.CallOption) (*StartSessionResponse, error)
+		GetActiveSession(ctx context.Context, in *pb.GetActiveSessionRequest, opts ...grpc.CallOption) (*pb.GetActiveSessionResponse, error)
 		GetSession(ctx context.Context, in *GetSessionRequest, opts ...grpc.CallOption) (*GetSessionResponse, error)
 		AdvanceStage(ctx context.Context, in *AdvanceStageRequest, opts ...grpc.CallOption) (*AdvanceStageResponse, error)
 		PlaceOrder(ctx context.Context, in *PlaceOrderRequest, opts ...grpc.CallOption) (*PlaceOrderResponse, error)
@@ -70,6 +71,10 @@ func (m *defaultTrainingService) ListOpportunities(ctx context.Context, in *List
 func (m *defaultTrainingService) StartSession(ctx context.Context, in *StartSessionRequest, opts ...grpc.CallOption) (*StartSessionResponse, error) {
 	return pb.NewTrainingServiceClient(m.cli.Conn()).StartSession(ctx, in, opts...)
 }
+func (m *defaultTrainingService) GetActiveSession(ctx context.Context, in *pb.GetActiveSessionRequest, opts ...grpc.CallOption) (*pb.GetActiveSessionResponse, error) {
+	return pb.NewTrainingServiceClient(m.cli.Conn()).GetActiveSession(ctx, in, opts...)
+}
+
 func (m *defaultTrainingService) GetSession(ctx context.Context, in *GetSessionRequest, opts ...grpc.CallOption) (*GetSessionResponse, error) {
 	return pb.NewTrainingServiceClient(m.cli.Conn()).GetSession(ctx, in, opts...)
 }

@@ -22,6 +22,7 @@ type BatchRepository interface {
 type SessionRepository interface {
 	SaveSession(ctx context.Context, session *Session) error
 	GetSession(ctx context.Context, sessionID string, userID int64) (*Session, error)
+	FindActiveSession(ctx context.Context, userID int64) (*Session, error)
 	UpdateSession(ctx context.Context, session *Session) error
 	SaveBars(ctx context.Context, bars []Bar) error
 	ListBars(ctx context.Context, sessionID string, userID int64) ([]Bar, error)

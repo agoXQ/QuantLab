@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
+	"github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
 
 type lookbackResult struct {
@@ -167,7 +168,7 @@ func isMarketSeriesIdentifier(name string) bool {
 	case "OPEN", "O", "HIGH", "H", "LOW", "L", "CLOSE", "C", "VOL", "VOLUME", "V", "AMOUNT":
 		return true
 	default:
-		return false
+		return variable.IsDailyField(name)
 	}
 }
 

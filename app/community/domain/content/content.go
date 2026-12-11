@@ -11,8 +11,10 @@ import (
 )
 
 const (
-	MaxTitleLength   = 256
-	MaxSummaryLength = 2048
+	PredictionType      = "prediction"
+	StockPredictionType = "stock_prediction"
+	MaxTitleLength      = 256
+	MaxSummaryLength    = 2048
 )
 
 type Content struct {
@@ -42,6 +44,10 @@ func (c *Content) Validate() error {
 	c.Title = strings.TrimSpace(c.Title)
 	c.Summary = strings.TrimSpace(c.Summary)
 	if c.ContentType == "" || c.Title == "" {
+		return communityErr.ErrInvalidContent
+	}
+	if (c.ContentType == PredictionType && c.ObjectID <= 0) ||
+		(c.ContentType == StockPredictionType && (c.ObjectID < 20000101000001 || c.ObjectID%1000000 == 0 || c.Summary == "")) {
 		return communityErr.ErrInvalidContent
 	}
 	if len(c.Title) > MaxTitleLength || len(c.Summary) > MaxSummaryLength {

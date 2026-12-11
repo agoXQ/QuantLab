@@ -110,3 +110,16 @@ func TestCancellation(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestKnownCalendarSkipsClosedDatesAndReportsUnpublishedSession(t *testing.T) {
+	src := &fakeSource{calls: map[string]int{}, empty: "2026-11-13"}
+	store := &fakeStore{done: map[string]bool{}}
+	o := Options{Start: date("2026-11-12"), End: date("2026-11-15"), Attempts: 1, RefreshDays: 4,
+		Sessions: map[string]bool{"2026-11-12": true, "2026-11-13": true}}
+	if Run(context.Background(), src, store, o) == nil {
+		t.Fatal("missing recent open session was reported as complete")
+	}
+	if len(src.calls) != 2 || store.saved != 1 || store.done[src.empty] {
+		t.Fatalf("unexpected requests or checkpoints: %v, %v", src.calls, store.done)
+	}
+}

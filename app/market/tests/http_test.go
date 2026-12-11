@@ -77,6 +77,22 @@ func TestHTTP_ListSecurities(t *testing.T) {
 	}
 }
 
+func TestHTTP_SearchSecuritiesByCodeAndName(t *testing.T) {
+	f := newHTTPFixture()
+	f.seedSecurity("000001", "PAB")
+	f.seedSecurity("600519", "Moutai")
+	for _, keyword := range []string{"600519", "mout"} {
+		w := f.do(http.MethodGet, "/api/v1/market/securities?keyword="+keyword, "")
+		if w.Code != http.StatusOK {
+			t.Fatalf("search %q: got %d, body=%s", keyword, w.Code, w.Body.String())
+		}
+		res := decodeEnvelope[[]security.Security](t, w.Body.Bytes())
+		if len(res.Data) != 1 || res.Data[0].StockCode != "600519" {
+			t.Fatalf("search %q results: %+v", keyword, res.Data)
+		}
+	}
+}
+
 func TestHTTP_GetBarsApplyAdjustment(t *testing.T) {
 	f := newHTTPFixture()
 	f.seedSecurity("600519", "Moutai")

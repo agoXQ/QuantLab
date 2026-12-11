@@ -102,6 +102,24 @@ func TestOHLCVPublicHTTPExecution(t *testing.T) {
 	}
 }
 
+func TestDaoShareDailyFieldCapability(t *testing.T) {
+	ctx := context.Background()
+	legacy := newService()
+	expression := "SUM(main_net_inflow,5) > 0 AND DAILY_TURNOVER > 2"
+	for _, tc := range []struct {
+		compiler f.Service
+		valid    bool
+	}{
+		{f.WithOHLCVCapabilities(legacy), false},
+		{f.WithDailyFieldsCapabilities(legacy), true},
+	} {
+		compiled, err := tc.compiler.Compile(ctx, expression)
+		if err != nil || compiled.Valid != tc.valid {
+			t.Fatalf("expected validity %t: %+v (%v)", tc.valid, compiled, err)
+		}
+	}
+}
+
 func TestOHLCVWithdrawsSavedFormulaWithoutDeletingIt(t *testing.T) {
 	ctx := context.Background()
 	legacy := f.NewLibraryService(mem.NewRepository(), nil)

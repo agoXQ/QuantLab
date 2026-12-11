@@ -1,0 +1,25 @@
+[Unit]
+Description=QuantLab resumable DaoShare historical market ingestion
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+EnvironmentFile=/opt/quantlab/market-backfill.env
+# Keep room for normal writes and WAL growth during a full history batch.
+ExecStartPre=/bin/sh -c 'test "$$(df -k --output=avail /opt/quantlab | tail -n 1)" -ge 10485760 || { echo "Historical ingestion requires 10 GiB free"; exit 1; }'
+# Constituents are the slowest feed. The bound leaves time and quota for the evening job.
+ExecStart=/opt/quantlab/bin/market-backfill --mode backfill --start 2020-01-01 --max-sessions 120 --daily-request-budget 6500 --request-interval 500ms --timeout 12h
+TimeoutStartSec=12h 5min
+Nice=12
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StandardOutput=journal
+StandardError=journal

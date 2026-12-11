@@ -57,6 +57,20 @@ func (l *TrainingLogic) GetSession(in *pb.GetSessionRequest) (*pb.GetSessionResp
 	return &pb.GetSessionResponse{Session: sessionToProto(view)}, nil
 }
 
+func (l *TrainingLogic) GetActiveSession() (*pb.GetActiveSessionResponse, error) {
+	active, err := l.svcCtx.Service.GetActiveSession(l.ctx, userIDFromContext(l.ctx))
+	if err != nil {
+		return nil, err
+	}
+	if active == nil {
+		return &pb.GetActiveSessionResponse{}, nil
+	}
+	return &pb.GetActiveSessionResponse{
+		Session: sessionToProto(active.View), BatchId: active.BatchID,
+		TrainingStartBarIndex: int32(active.View.TrainingStartBarIndex),
+	}, nil
+}
+
 func (l *TrainingLogic) ListSessionBars(in *pb.ListSessionBarsRequest) (*pb.ListSessionBarsResponse, error) {
 	res, err := l.svcCtx.Service.ListSessionBars(l.ctx, userIDFromContext(l.ctx), in.SessionId, int(in.BeforeBarIndex), int(in.Limit))
 	if err != nil {

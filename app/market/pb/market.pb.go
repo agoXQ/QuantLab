@@ -670,6 +670,7 @@ type ListSecuritiesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Cursor        *v1.Cursor             `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
 	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Keyword       string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -716,6 +717,13 @@ func (x *ListSecuritiesRequest) GetLimit() int32 {
 		return x.Limit
 	}
 	return 0
+}
+
+func (x *ListSecuritiesRequest) GetKeyword() string {
+	if x != nil {
+		return x.Keyword
+	}
+	return ""
 }
 
 type ListSecuritiesResponse struct {
@@ -1527,10 +1535,11 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\"C\n" +
 	"\x13GetSecurityResponse\x12,\n" +
-	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"U\n" +
+	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"o\n" +
 	"\x15ListSecuritiesRequest\x12&\n" +
 	"\x06cursor\x18\x01 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
-	"\x05limit\x18\x02 \x01(\x05R\x05limit\"r\n" +
+	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x18\n" +
+	"\akeyword\x18\x03 \x01(\tR\akeyword\"r\n" +
 	"\x16ListSecuritiesResponse\x120\n" +
 	"\n" +
 	"securities\x18\x01 \x03(\v2\x10.market.SecurityR\n" +

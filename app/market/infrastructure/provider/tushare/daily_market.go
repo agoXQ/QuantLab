@@ -22,6 +22,23 @@ func (p *Provider) FetchDailyMarket(ctx context.Context, date time.Time) ([]*mar
 func (p *Provider) FetchRawDailyMarket(ctx context.Context, date time.Time) ([]*marketbar.MarketBar, error) {
 	return p.fetchDailyMarket(ctx, date, false)
 }
+
+// IsNoTradeDaily identifies suspended or otherwise inactive placeholder rows.
+// The provider supplies a reference close even though no candle traded.
+func IsNoTradeDaily(row map[string]any) bool {
+	close, ok := row["close"].(float64)
+	if !ok || close <= 0 || math.IsInf(close, 0) || math.IsNaN(close) {
+		return false
+	}
+	for _, field := range []string{"open", "high", "low", "vol", "amount"} {
+		value, ok := row[field].(float64)
+		if !ok || value != 0 {
+			return false
+		}
+	}
+	return true
+}
+
 func (p *Provider) fetchDailyMarket(ctx context.Context, date time.Time, adjusted bool) ([]*marketbar.MarketBar, error) {
 	daily, err := p.dailyPages(ctx, "daily", date, "ts_code,trade_date,open,high,low,close,vol,amount")
 	if err != nil {
@@ -50,6 +67,9 @@ func (p *Provider) fetchDailyMarket(ctx context.Context, date time.Time, adjuste
 			return nil, fmt.Errorf("empty or duplicate daily code %q", code)
 		}
 		seen[code] = true
+		if IsNoTradeDaily(row) {
+			continue
+		}
 		factor, ok := adj[code]
 		if adjusted && !ok {
 			return nil, fmt.Errorf("missing adjustment factor for %s", code)

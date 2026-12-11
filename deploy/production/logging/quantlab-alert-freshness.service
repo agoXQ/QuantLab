@@ -1,0 +1,17 @@
+[Unit]
+Description=QuantLab post-close market data freshness check
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/quantlab/market-backfill.env
+ExecStart=/usr/bin/python3 /opt/quantlab/logging/market_freshness.py
+TimeoutStartSec=35s
+StateDirectory=quantlab-alerts
+StateDirectoryMode=0700
+UMask=0077
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+NoNewPrivileges=true

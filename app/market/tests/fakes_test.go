@@ -45,8 +45,13 @@ func (r *fakeSecurityRepo) List(_ context.Context, q security.ListQuery) ([]*sec
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	out := make([]*security.Security, 0, len(r.data))
+	keyword := strings.ToLower(q.Keyword)
 	for _, s := range r.data {
 		if q.Market != "" && s.Market != q.Market {
+			continue
+		}
+		if keyword != "" && !strings.Contains(strings.ToLower(s.StockCode), keyword) &&
+			!strings.Contains(strings.ToLower(s.StockName), keyword) {
 			continue
 		}
 		out = append(out, s)
@@ -114,7 +119,9 @@ func (r *fakeBarRepo) BulkUpsert(_ context.Context, bars []*marketbar.MarketBar)
 	return nil
 }
 
-type fakeFinancialRepo struct{ data []*financial.FinancialStatement }
+type fakeFinancialRepo struct {
+	data []*financial.FinancialStatement
+}
 
 func (r *fakeFinancialRepo) List(_ context.Context, q financial.ListQuery) ([]*financial.FinancialStatement, error) {
 	out := make([]*financial.FinancialStatement, 0, len(r.data))

@@ -25,6 +25,7 @@ type Service interface {
 	ListOpportunities(ctx context.Context, userID int64, batchID string) ([]*dom.Opportunity, error)
 	StartSession(ctx context.Context, userID int64, opportunityID string) (*SessionView, error)
 	GetSession(ctx context.Context, userID int64, sessionID string) (*SessionView, error)
+	GetActiveSession(ctx context.Context, userID int64) (*ActiveSession, error)
 	ListSessionBars(ctx context.Context, userID int64, sessionID string, beforeBarIndex int, limit int) (*SessionBarsResult, error)
 	AdvanceStage(ctx context.Context, userID int64, sessionID string) (*SessionView, error)
 	PlaceOrder(ctx context.Context, in PlaceOrderRequest) (*dom.Order, *dom.Trade, *SessionView, error)
@@ -206,6 +207,25 @@ func (s *service) GetSession(ctx context.Context, userID int64, sessionID string
 	return s.view(ctx, session, nil)
 }
 
+func (s *service) GetActiveSession(ctx context.Context, userID int64) (*ActiveSession, error) {
+	if userID <= 0 {
+		return nil, domainErr.ErrInvalidUserID
+	}
+	session, err := s.deps.Sessions.FindActiveSession(ctx, userID)
+	if err != nil || session == nil {
+		return nil, err
+	}
+	opportunity, err := s.deps.Batches.GetOpportunity(ctx, session.OpportunityID, userID)
+	if err != nil {
+		return nil, err
+	}
+	view, err := s.view(ctx, session, nil)
+	if err != nil {
+		return nil, err
+	}
+	return &ActiveSession{View: view, BatchID: opportunity.BatchID}, nil
+}
+
 func (s *service) ListSessionBars(ctx context.Context, userID int64, sessionID string, beforeBarIndex int, limit int) (*SessionBarsResult, error) {
 	session, err := s.deps.Sessions.GetSession(ctx, sessionID, userID)
 	if err != nil {
@@ -346,7 +366,7 @@ func (s *service) PlaceOrder(ctx context.Context, in PlaceOrderRequest) (*dom.Or
 	if isConditionalSellOrder(order.OrderType) && order.Side != dom.SideSell {
 		return nil, nil, nil, domainErr.ErrInvalidOrderSide
 	}
-	trade, err := s.submitOrder(ctx, session, position, bar, order)
+	trade, err := s.submitOrder(session, position, bar, order)
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -548,7 +568,7 @@ func (s *service) ensureAccount(ctx context.Context, userID int64) (*dom.Account
 	return acct, nil
 }
 
-func (s *service) submitOrder(ctx context.Context, session *dom.Session, position *dom.Position, bar *dom.Bar, order *dom.Order) (*dom.Trade, error) {
+func (s *service) submitOrder(session *dom.Session, position *dom.Position, bar *dom.Bar, order *dom.Order) (*dom.Trade, error) {
 	if bar.LimitStatus == dom.LimitStatusSuspended || !bar.Tradable {
 		return nil, domainErr.ErrTradeSuspended
 	}
@@ -564,7 +584,7 @@ func (s *service) submitOrder(ctx context.Context, session *dom.Session, positio
 			return s.freezeOrder(session, position, order, price)
 		}
 	}
-	return s.fillOrder(ctx, session, position, bar, order, price, false)
+	return s.fillOrder(session, position, bar, order, price, false)
 }
 
 func (s *service) freezeOrder(session *dom.Session, position *dom.Position, order *dom.Order, stagePrice float64) (*dom.Trade, error) {
@@ -594,13 +614,17 @@ func (s *service) freezeOrder(session *dom.Session, position *dom.Position, orde
 	return nil, nil
 }
 
-func (s *service) fillOrder(_ context.Context, session *dom.Session, position *dom.Position, bar *dom.Bar, order *dom.Order, price float64, fromFrozen bool) (*dom.Trade, error) {
+func (s *service) fillOrder(session *dom.Session, position *dom.Position, bar *dom.Bar, order *dom.Order, price float64, fromFrozen bool) (*dom.Trade, error) {
 	if order.Side == dom.SideBuy && isLimitUpPrice(bar, price) {
 		return nil, domainErr.ErrLimitUpCannotBuy
 	}
 	if order.Side == dom.SideSell && isLimitDownPrice(bar, price) {
 		return nil, domainErr.ErrLimitDownCannotSell
 	}
+	return s.applyFill(session, position, bar, order, price, fromFrozen)
+}
+
+func (s *service) applyFill(session *dom.Session, position *dom.Position, bar *dom.Bar, order *dom.Order, price float64, fromFrozen bool) (*dom.Trade, error) {
 	amount := price * float64(order.Quantity)
 	commission, stampTax, transferFee, fee := dom.CalculateFees(order.Side, amount, session.FeeConfig)
 	if order.Side == dom.SideBuy {
@@ -687,7 +711,7 @@ func (s *service) matchPendingOrders(ctx context.Context, session *dom.Session, 
 		if !shouldTriggerOrder(order, price) {
 			continue
 		}
-		trade, err := s.fillOrder(ctx, session, position, bar, order, price, true)
+		trade, err := s.fillOrder(session, position, bar, order, price, true)
 		if err != nil {
 			s.releaseFrozen(session, position, order)
 			order.Status = dom.OrderRejected
@@ -811,8 +835,10 @@ func (s *service) completeSession(ctx context.Context, session *dom.Session, pos
 			Side: dom.SideSell, OrderType: dom.OrderTypeMarket, Quantity: position.TotalQuantity, HandCount: position.TotalQuantity / dom.SharesPerHand,
 			Stage: dom.StageClose, BarIndex: last.BarIndex, TradeDate: last.TradeDate, TimeInForce: dom.TimeInForceStage, Status: dom.OrderPending, CreatedAt: s.now(),
 		}
-		position.AvailableQty = maxInt64(position.AvailableQty, position.TotalQuantity)
-		trade, err := s.fillOrder(ctx, session, position, &last, order, last.Close, false)
+		// End-of-training settlement values the entire position at the final close.
+		position.AvailableQty = position.TotalQuantity
+		position.TodayBuyQty = 0
+		trade, err := s.applyFill(session, position, &last, order, last.Close, false)
 		if err != nil {
 			return nil, err
 		}
@@ -999,7 +1025,7 @@ func (s *service) view(ctx context.Context, session *dom.Session, snapshot *dom.
 	if session.Status == dom.SessionCompleted || session.Status == dom.SessionBankruptSettled {
 		result, _ = s.deps.Sessions.GetResult(ctx, session.SessionID, session.UserID)
 	}
-	return &SessionView{Session: session, Bars: revealedBars(session, bars), Position: position, Orders: orders, Trades: trades, Snapshot: snapshot, Result: result}, nil
+	return &SessionView{Session: session, Bars: revealedBars(session, bars), TrainingStartBarIndex: countPreloadBars(bars, session.StartTradeDate), Position: position, Orders: orders, Trades: trades, Snapshot: snapshot, Result: result}, nil
 }
 
 func revealedBars(session *dom.Session, bars []dom.Bar) []dom.Bar {
@@ -1082,12 +1108,6 @@ func safeDiv(a, b float64) float64 {
 func newID(prefix string) string { return fmt.Sprintf("%s_%s", prefix, uuid.NewString()) }
 func minInt(a, b int) int {
 	if a < b {
-		return a
-	}
-	return b
-}
-func maxInt64(a, b int64) int64 {
-	if a > b {
 		return a
 	}
 	return b

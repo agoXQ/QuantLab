@@ -1,5 +1,8 @@
 # 基础日线行情同步（126 积分账号）
 
+
+生产可设置 `MARKET_SYNC_PROVIDER=daoshare`，从官方直连接口切换到 DaoShare，沿用既有未复权数据版本和检查点。凭据配置、共享预算和定时任务见 [DaoShare 行情历史与增量](MARKET_BACKFILL.md)。
+
 `cmd/market-sync` 只请求 Tushare `daily`，同步 A 股未复权 OHLC、成交量和成交额。它不调用 `stock_basic`、`trade_cal`、`adj_factor`，不依赖 Redis、Kafka 或运行中的行情服务。现有股票资料接口的限流不会再阻断行情同步。
 
 ## 数据范围与语义

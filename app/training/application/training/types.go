@@ -11,14 +11,20 @@ type CreateTrainingResult struct {
 }
 
 type SessionView struct {
-	Session   *dom.Session
-	Bars      []dom.Bar
-	Position  *dom.Position
-	Orders    []*dom.Order
-	Trades    []*dom.Trade
-	Snapshots []*dom.Snapshot
-	Snapshot  *dom.Snapshot
-	Result    *dom.Result
+	TrainingStartBarIndex int
+	Session               *dom.Session
+	Bars                  []dom.Bar
+	Position              *dom.Position
+	Orders                []*dom.Order
+	Trades                []*dom.Trade
+	Snapshots             []*dom.Snapshot
+	Snapshot              *dom.Snapshot
+	Result                *dom.Result
+}
+
+type ActiveSession struct {
+	View    *SessionView
+	BatchID string
 }
 
 type SessionBarsResult struct {

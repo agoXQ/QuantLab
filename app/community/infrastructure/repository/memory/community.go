@@ -58,6 +58,14 @@ func (r *Repository) Create(_ context.Context, c *domContent.Content) error {
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	if c.ContentType == domContent.PredictionType || c.ContentType == domContent.StockPredictionType {
+		for _, row := range r.contents {
+			if row.ContentType == c.ContentType && row.AuthorID == c.AuthorID && row.ObjectID == c.ObjectID {
+				c.ID = row.ID
+				return nil
+			}
+		}
+	}
 	r.nextContentID++
 	c.ID = r.nextContentID
 	r.contents[c.ID] = cloneContent(c)

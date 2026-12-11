@@ -19,3 +19,8 @@ for db in quantlab_market_data quantlab_formula quantlab_strategy quantlab_backt
     echo "==> Preserve existing schema/data: $db"
   fi
 done
+
+# Portfolio owns its schema migration and has no historical snapshot to import.
+if [[ $("${compose[@]}" exec -T postgresql psql -U quantlab -d quantlab_platform -tAc "SELECT 1 FROM pg_database WHERE datname='quantlab_portfolio'") != 1 ]]; then
+  "${compose[@]}" exec -T postgresql createdb -U quantlab quantlab_portfolio
+fi

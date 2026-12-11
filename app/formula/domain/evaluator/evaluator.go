@@ -116,6 +116,13 @@ type BarsRequest struct {
 	Timeframe string
 }
 
+// DailyFieldsPort reads DaoShare observations. A formula that uses only daily
+// fields can use the DaoShare trading timeline without published OHLCV bars.
+type DailyFieldsPort interface {
+	LoadDailyFieldBars(ctx context.Context, req BarsRequest) (map[string][]domainSeries.Bar, error)
+	LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]domainSeries.Bar) error
+}
+
 // FinancialsRequest describes a batched financial metric request.
 type FinancialsRequest struct {
 	StockCodes  []string

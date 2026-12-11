@@ -1,13 +1,20 @@
 package handler
 
 import (
+	"context"
 	"net/http"
+	"strings"
+	"sync"
+	"time"
+
+	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 
 	"github.com/gin-gonic/gin"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	communitypb "github.com/agoXQ/QuantLab/app/community/pb"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
+	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -40,6 +47,11 @@ func (h *Handler) communityCreateContent(c *gin.Context) {
 		Summary     string `json:"summary"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
+		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+		return
+	}
+	switch strings.ToLower(strings.TrimSpace(req.ContentType)) {
+	case domContent.PredictionType, domContent.StockPredictionType:
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
@@ -175,7 +187,67 @@ func (h *Handler) communityListComments(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Comments}, out.Cursor)
+	response.OKWithMeta(c, gin.H{"items": h.communityCommentItems(c.Request.Context(), out.Comments)}, out.Cursor)
+}
+
+type communityAuthor struct {
+	Name   string `json:"name"`
+	Avatar string `json:"avatar,omitempty"`
+}
+
+type communityCommentItem struct {
+	*communitypb.Comment
+	Author *communityAuthor `json:"author,omitempty"`
+}
+
+func (h *Handler) communityCommentItems(ctx context.Context, comments []*communitypb.Comment) []communityCommentItem {
+	items := make([]communityCommentItem, len(comments))
+	for i, comment := range comments {
+		items[i].Comment = comment
+	}
+	if h.svc.User == nil || len(items) == 0 {
+		return items
+	}
+	ctx, cancel := context.WithTimeout(ctx, 750*time.Millisecond)
+	defer cancel()
+	var lookups sync.WaitGroup
+	slots := make(chan struct{}, 6)
+	var mu sync.Mutex
+	authors := make(map[int64]*communityAuthor)
+	seen := make(map[int64]bool)
+	for _, comment := range comments {
+		id := comment.GetUserId()
+		if id <= 0 || seen[id] {
+			continue
+		}
+		if ctx.Err() != nil {
+			break
+		}
+		seen[id] = true
+		slots <- struct{}{}
+		lookups.Add(1)
+		go func() {
+			defer lookups.Done()
+			defer func() { <-slots }()
+			out, err := h.svc.User.GetUser(ctx, &userpb.GetUserRequest{UserId: id})
+			if err != nil || out.GetUser() == nil {
+				return
+			}
+			user := out.GetUser()
+			name := strings.TrimSpace(user.GetNickname())
+			if name == "" {
+				name = strings.TrimSpace(user.GetUsername())
+			}
+			mu.Lock()
+			authors[id] = &communityAuthor{Name: name, Avatar: user.GetAvatar()}
+			mu.Unlock()
+		}()
+	}
+	lookups.Wait()
+	for i := range items {
+		items[i].Author = authors[items[i].GetUserId()]
+	}
+	return items
 }
 
 func (h *Handler) communityDeleteComment(c *gin.Context) {

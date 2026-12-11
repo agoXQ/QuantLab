@@ -1,0 +1,14 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 8s
+
+scrape_configs:
+  - job_name: quantlab-host
+    static_configs:
+      - targets: [node-exporter:9100]
+        labels:
+          environment: production
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: 'node_cpu_seconds_total|node_memory_(MemAvailable|MemTotal)_bytes|node_filesystem_(size|avail)_bytes|node_load(1|5|15)|node_textfile_scrape_error|quantlab_.*'
+        action: keep

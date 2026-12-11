@@ -60,15 +60,41 @@ func (e *evaluator) Evaluate(
 		return nil, fmt.Errorf("evaluator: no DataPort in context (use evaluator.WithDataPort)")
 	}
 
-	bars, err := deps.LoadBars(ctx, domainEval.BarsRequest{
+	barRequest := domainEval.BarsRequest{
 		StockCodes:   req.Universe,
 		AsOfDate:     req.AsOfDate,
 		LookbackBars: req.LookbackBars,
 		DataVersion:  req.DataVersion,
 		Timeframe:    "day",
-	})
+	}
+	dailyFields, needsCanonicalBars := collectDailyFields(plan.Root, e.variables)
+	loadBars := deps.LoadBars
+	var dailyPort domainEval.DailyFieldsPort
+	if len(dailyFields) > 0 {
+		var ok bool
+		dailyPort, ok = deps.(domainEval.DailyFieldsPort)
+		if !ok {
+			return nil, fmt.Errorf("当前数据源不支持 DaoShare 日线字段")
+		}
+		if !needsCanonicalBars {
+			loadBars = dailyPort.LoadDailyFieldBars
+		}
+	}
+	bars, err := loadBars(ctx, barRequest)
 	if err != nil {
 		return nil, fmt.Errorf("evaluator: load bars: %w", err)
+	}
+	if dailyPort != nil {
+		// DaoShare observations are refreshed independently of the K-line version.
+		req.RuntimeCache = nil
+		ownedBars := make(map[string][]series.Bar, len(bars))
+		for code, stockBars := range bars {
+			ownedBars[code] = append([]series.Bar(nil), tailBars(stockBars, req.LookbackBars)...)
+		}
+		bars = ownedBars
+		if err := dailyPort.LoadDailyFields(ctx, req.AsOfDate, dailyFields, bars); err != nil {
+			return nil, err
+		}
 	}
 
 	metrics := collectFinancialIdentifiers(plan.Root, e.variables)
@@ -91,11 +117,7 @@ func (e *evaluator) Evaluate(
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		stockBars := bars[code]
-		// Repository padding must not change recursive seeds relative to replay.
-		if req.LookbackBars > 0 && req.LookbackBars < len(stockBars)-1 {
-			stockBars = stockBars[len(stockBars)-req.LookbackBars-1:]
-		}
+		stockBars := tailBars(bars[code], req.LookbackBars)
 		// We accept stocks with insufficient history; indicators surface NaN
 		// and the reducer drops them. This keeps a single missing security
 		// from killing a 5000-stock universe.
@@ -113,6 +135,14 @@ func (e *evaluator) Evaluate(
 }
 
 const defaultLookback = 250
+
+// Repository padding must not change recursive seeds relative to replay.
+func tailBars(bars []series.Bar, lookback int) []series.Bar {
+	if lookback < len(bars)-1 {
+		return bars[len(bars)-lookback-1:]
+	}
+	return bars
+}
 
 // evalNode walks the AST rooted at node and returns the typed per-stock value.
 func (e *evaluator) evalNode(c *stockContext, node domainAST.Node) (value, error) {
@@ -183,6 +213,9 @@ func (e *evaluator) evalIdentifier(c *stockContext, id *domainAST.Identifier) (v
 	}
 
 	if def, ok := e.variables.GetVariable(id.Name); ok {
+		if domainVar.IsDailyField(def.Name) {
+			return seriesValue(c.resolveDailyField(def.Name)), nil
+		}
 		switch def.VarType {
 		case domainVar.TypeNumber:
 			if v, ok := c.resolveFinancial(def.Name); ok {

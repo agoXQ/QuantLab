@@ -20,8 +20,21 @@ fi
 systemctl enable --now docker
 docker compose version >/dev/null
 id -u quantlab &>/dev/null || useradd --system --no-create-home --shell /usr/sbin/nologin quantlab
-systemctl disable --now quantlab-market-sync.timer 2>/dev/null || true
-systemctl stop quantlab-market-sync.service 2>/dev/null || true
+market_timers=()
+for job in sync backfill history; do
+  timer="quantlab-market-$job.timer"
+  if systemctl is-enabled --quiet "$timer" 2>/dev/null; then market_timers+=("$timer"); fi
+  systemctl stop "$timer" "quantlab-market-$job.service" 2>/dev/null || true
+done
+restart_market_timers() {
+  local code=$?
+  trap - EXIT
+  if (( ${#market_timers[@]} > 0 )); then
+    systemctl start "${market_timers[@]}" || code=1
+  fi
+  exit "$code"
+}
+trap restart_market_timers EXIT
 for job in securities-L securities-D securities-P calendar factors; do
   systemctl stop "quantlab-maintain-$job.timer" "quantlab-maintain@$job.service" 2>/dev/null || true
 done
@@ -37,6 +50,9 @@ compose=(docker compose --env-file "$APP_DIR/production.env" -f "$APP_DIR/deploy
 bash "$APP_DIR/deploy/production/bootstrap-databases.sh"
 install -m 644 "$APP_DIR/deploy/production/quantlab@.service" /etc/systemd/system/quantlab@.service
 install -m 644 "$APP_DIR/deploy/quantlab-market-sync.service" "$APP_DIR/deploy/quantlab-market-sync.timer" /etc/systemd/system/
+for job in backfill history; do
+  install -m 644 "$APP_DIR/deploy/quantlab-market-$job.service" "$APP_DIR/deploy/quantlab-market-$job.timer" /etc/systemd/system/
+done
 install -m 644 "$APP_DIR/deploy/production/quantlab-maintain@.service" /etc/systemd/system/
 for timer in "$APP_DIR"/deploy/production/quantlab-maintain-*.timer; do
   install -m 644 "$timer" /etc/systemd/system/
@@ -55,6 +71,11 @@ MemoryHigh=$high
 MemoryMax=$max
 UNIT
 done
+mkdir -p /etc/systemd/system/quantlab@market.service.d
+cat > /etc/systemd/system/quantlab@market.service.d/chart.conf <<'UNIT'
+[Service]
+EnvironmentFile=-/opt/quantlab/market-backfill.env
+UNIT
 systemctl daemon-reload
 # Core tables are ready before read-only ranking and gateway start.
 services=(market formula strategy backtest training user community notification ranking portfolio billing)
@@ -100,6 +121,9 @@ systemctl enable --now nginx
 systemctl reload nginx
 curl -fsS http://127.0.0.1/healthz >/dev/null
 curl -fsS -o /dev/null http://127.0.0.1/
-# Timer is enabled after an operator validates one day and starts backfill.
-echo '==> Web/backend ready. Market timer installed but disabled pending data acceptance.'
+if (( ${#market_timers[@]} > 0 )); then
+  echo '==> Web/backend ready. Existing market timers will resume.'
+else
+  echo '==> Web/backend ready. Enable market timers after the first data acceptance.'
+fi
 echo 'Logs: journalctl -u quantlab@gateway -n 50 --no-pager'

@@ -86,6 +86,7 @@ message GetSecurityResponse {
 message ListSecuritiesRequest {
   common.Cursor cursor = 1;
   int32 limit = 2;
+  string keyword = 3;
 }
 message ListSecuritiesResponse {
   repeated Security securities = 1;

@@ -21,6 +21,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/infrastructure/env"
 	infraEvent "github.com/agoXQ/QuantLab/app/market/infrastructure/event"
 	"github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	"github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
 	"github.com/agoXQ/QuantLab/app/market/infrastructure/provider/faketushare"
 	"github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare"
 	"github.com/agoXQ/QuantLab/app/market/internal/config"
@@ -164,6 +165,9 @@ func openPostgres(c config.Config) (*sql.DB, error) {
 		defer cancelMig()
 		if err := postgres.EnsureSchema(migrateCtx, db); err != nil {
 			log.Printf("[market] warning: ensure schema: %v", err)
+		}
+		if err := marketingest.EnsureDashboardSchema(migrateCtx, db); err != nil {
+			log.Printf("[market] warning: ensure dashboard schema: %v", err)
 		}
 	}
 	return db, nil

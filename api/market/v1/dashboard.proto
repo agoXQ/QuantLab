@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package market;
+option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
+
+import "google/protobuf/struct.proto";
+
+service MarketDashboardService {
+  rpc Funds(DashboardDateRequest) returns (google.protobuf.Struct);
+  rpc Overview(DashboardDateRequest) returns (google.protobuf.Struct);
+  rpc Turnover(DashboardTurnoverRequest) returns (google.protobuf.Struct);
+  rpc Quotes(DashboardQuotesRequest) returns (google.protobuf.Struct);
+  rpc Sectors(DashboardDateRequest) returns (google.protobuf.Struct);
+  rpc Sector(DashboardSymbolRequest) returns (google.protobuf.Struct);
+  rpc ETFs(DashboardETFRequest) returns (google.protobuf.Struct);
+  rpc Intraday(DashboardSymbolRequest) returns (google.protobuf.Struct);
+  rpc History(DashboardSymbolRequest) returns (google.protobuf.Struct);
+  rpc StockPredictionPoll(StockPredictionPollRequest) returns (google.protobuf.Struct);
+  rpc GetForecast(DashboardForecastRequest) returns (google.protobuf.Struct);
+}
+
+message DashboardDateRequest { string date = 1; }
+message DashboardTurnoverRequest {
+  string date = 1;
+  int32 page = 2;
+}
+message DashboardQuotesRequest {
+  string date = 1;
+  repeated string codes = 2;
+}
+message DashboardETFRequest {
+  string date = 1;
+  string index_code = 2;
+}
+message DashboardSymbolRequest {
+  string date = 1;
+  string code = 2;
+  string start_date = 3;
+  int32 limit = 4;
+  bool etf = 5;
+  bool chart = 6;
+}
+
+message DashboardForecastRequest { int64 id = 1; }
+
+message StockPredictionPollRequest {
+  string code = 1;
+  string direction = 2;
+}

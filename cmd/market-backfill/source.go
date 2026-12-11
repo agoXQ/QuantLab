@@ -1,0 +1,308 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"math"
+	"regexp"
+	"strings"
+	"time"
+
+	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
+
+	"github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare"
+)
+
+const marketDate = "20060102"
+
+const priceFields = "ts_code,trade_date,open,high,low,close,pre_close,pct_chg,vol,amount"
+
+const marketFlowFields = "trade_date,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount"
+
+var dailyFields = map[string]string{
+	"daily":            priceFields,
+	"index_daily":      priceFields,
+	"fund_daily":       priceFields,
+	"daily_basic":      "ts_code,trade_date,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv",
+	"bak_daily":        "ts_code,trade_date,selling,buying",
+	"etf_share_size":   "ts_code,trade_date,etf_name,exchange,total_share,total_size,nav,close",
+	"dc_daily":         "ts_code,trade_date,close,pct_change,amount,category",
+	"dc_index":         "ts_code,trade_date,name,idx_type,up_num,down_num",
+	"dc_member":        "ts_code,trade_date,con_code,name",
+	"moneyflow_mkt_dc": marketFlowFields,
+	"moneyflow_ind_dc": "trade_date,ts_code,name,content_type,pct_change,net_amount,net_amount_rate",
+	"moneyflow_dc":     "trade_date,ts_code,name,pct_change,net_amount,net_amount_rate",
+}
+
+var referenceFields = map[string]string{
+	"stock_basic": "ts_code,name,exchange,list_date,list_status",
+	"etf_basic":   "ts_code,csname,exchange,list_date,list_status,index_code,index_name",
+}
+
+var fullCode = regexp.MustCompile(`^[[:alnum:]]+\.[[:alnum:]]+$`)
+
+type source struct {
+	client *tushare.Client
+}
+
+func (s source) tradingDays(ctx context.Context, start, end time.Time) ([]time.Time, error) {
+	const fields = "cal_date,is_open"
+	params := map[string]any{"exchange": "SSE", "start_date": start.Format(marketDate), "end_date": end.Format(marketDate)}
+	rows, err := s.pages(ctx, "trade_cal", fields, params, func(r map[string]any) (string, error) {
+		d, _ := r["cal_date"].(string)
+		return d, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	open := make(map[string]bool, len(rows))
+	for _, row := range rows {
+		date, _ := row["cal_date"].(string)
+		switch row["is_open"] {
+		case "1", float64(1), true:
+			open[date] = true
+		case "0", float64(0), false:
+			open[date] = false
+		default:
+			return nil, fmt.Errorf("invalid calendar status for %s", date)
+		}
+	}
+	var days []time.Time
+	for date := start; !date.After(end); date = date.AddDate(0, 0, 1) {
+		active, ok := open[date.Format(marketDate)]
+		if !ok {
+			return nil, fmt.Errorf("calendar missing %s", date.Format(time.DateOnly))
+		}
+		if active {
+			days = append(days, date)
+		}
+	}
+	return days, nil
+}
+
+func (s source) onDay(ctx context.Context, api string, date time.Time) ([]map[string]any, error) {
+	day := date.Format(marketDate)
+	key := func(row map[string]any) (string, error) {
+		return dailyKey(row, api, day, day)
+	}
+	if api == "dc_index" {
+		var all []map[string]any
+		seen := make(map[string]bool)
+		for _, category := range []string{"概念板块", "行业板块", "地域板块"} {
+			rows, err := s.pages(ctx, api, dailyFields[api], map[string]any{"trade_date": day, "idx_type": category}, key)
+			if err != nil {
+				return nil, err
+			}
+			for _, row := range rows {
+				code := row["ts_code"].(string)
+				if !seen[code] {
+					seen[code] = true
+					all = append(all, row)
+				}
+			}
+		}
+		return all, nil
+	}
+	rows, err := s.pages(ctx, api, dailyFields[api], map[string]any{"trade_date": day}, key)
+	if err != nil || api != "daily" {
+		return rows, err
+	}
+	traded := rows[:0]
+	for _, row := range rows {
+		if !tushare.IsNoTradeDaily(row) {
+			traded = append(traded, row)
+		}
+	}
+	return traded, nil
+}
+
+func (s source) marketFlowHistory(ctx context.Context, from, to time.Time) (map[string][]map[string]any, error) {
+	start, end := from.Format(marketDate), to.Format(marketDate)
+	rows, err := s.pages(ctx, "moneyflow_mkt_dc", marketFlowFields, map[string]any{"start_date": start, "end_date": end}, func(row map[string]any) (string, error) {
+		return dailyKey(row, "moneyflow_mkt_dc", start, end)
+	})
+	if err != nil {
+		return nil, err
+	}
+	days := make(map[string][]map[string]any, len(rows))
+	for _, row := range rows {
+		days[row["trade_date"].(string)] = []map[string]any{row}
+	}
+	return days, nil
+}
+
+func (s source) indexHistory(ctx context.Context, codes []string, from, to time.Time) (map[string][]map[string]any, error) {
+	start, end := from.Format(marketDate), to.Format(marketDate)
+	days := make(map[string][]map[string]any)
+	for _, code := range codes {
+		params := map[string]any{"ts_code": code, "start_date": start, "end_date": end}
+		rows, err := s.pages(ctx, "index_daily", priceFields, params, func(row map[string]any) (string, error) {
+			if row["ts_code"] != code {
+				return "", fmt.Errorf("index_daily returned an unexpected code for %s", code)
+			}
+			return dailyKey(row, "index_daily", start, end)
+		})
+		if err != nil {
+			return nil, err
+		}
+		for _, row := range rows {
+			date := row["trade_date"].(string)
+			days[date] = append(days[date], row)
+		}
+	}
+	return days, nil
+}
+
+func (s source) references(ctx context.Context, api string) ([]map[string]any, error) {
+	var result []map[string]any
+	for _, status := range []string{"L", "D", "P"} {
+		if api == "etf_basic" && status == "P" {
+			continue
+		}
+		rows, err := s.pages(ctx, api, referenceFields[api], map[string]any{"list_status": status}, func(row map[string]any) (string, error) {
+			code, _ := row["ts_code"].(string)
+			if !fullCode.MatchString(code) || row["list_status"] != status {
+				return "", fmt.Errorf("%s returned an invalid code or listing status", api)
+			}
+			return code, nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		if status == "L" && len(rows) == 0 {
+			return nil, fmt.Errorf("%s returned no listed securities", api)
+		}
+		for _, row := range rows {
+			if api == "etf_basic" {
+				row["name"] = row["csname"]
+			}
+			if raw, ok := row["list_date"].(string); ok && raw != "" {
+				date, err := time.Parse(marketDate, raw)
+				if err != nil {
+					return nil, fmt.Errorf("%s returned an invalid listing date", api)
+				}
+				row["list_date"] = date.Format(time.DateOnly)
+			} else {
+				row["list_date"] = nil
+			}
+		}
+		result = append(result, rows...)
+	}
+	return result, nil
+}
+
+func dailyKey(row map[string]any, api, start, end string) (string, error) {
+	code, _ := row["ts_code"].(string)
+	date, _ := row["trade_date"].(string)
+	_, dateErr := time.Parse(marketDate, date)
+	if dateErr != nil || date < start || date > end || (api != "moneyflow_mkt_dc" && !fullCode.MatchString(code)) {
+		return "", fmt.Errorf("%s returned an invalid code or trade date", api)
+	}
+	if api == "moneyflow_mkt_dc" {
+		if _, ok := row["net_amount"].(float64); !ok {
+			return "", errors.New("moneyflow_mkt_dc returned invalid net amount")
+		}
+		return date, nil
+	}
+	if api == "daily" && tushare.IsNoTradeDaily(row) {
+		return code + ":" + date, nil
+	}
+	if api == "daily" || api == "index_daily" {
+		for _, key := range []string{"open", "high", "low", "close"} {
+			v, ok := row[key].(float64)
+			if !ok || v <= 0 || math.IsNaN(v) || math.IsInf(v, 0) {
+				return "", fmt.Errorf("%s returned invalid %s for %s", api, key, code)
+			}
+		}
+		low, high := row["low"].(float64), row["high"].(float64)
+		open, close := row["open"].(float64), row["close"].(float64)
+		if low > math.Min(open, close) || high < math.Max(open, close) {
+			return "", fmt.Errorf("%s returned inconsistent OHLC for %s", api, code)
+		}
+	}
+	if api == "dc_member" {
+		member, _ := row["con_code"].(string)
+		if !fullCode.MatchString(member) {
+			return "", errors.New("dc_member returned an invalid constituent code")
+		}
+		return code + ":" + date + ":" + member, nil
+	}
+	return code + ":" + date, nil
+}
+
+// Read an extra page at the requested limit when has_more is absent/false.
+// Some APIs enforce a smaller limit and use has_more to signal more rows.
+func (s source) pages(ctx context.Context, api, fields string, params map[string]any, key func(map[string]any) (string, error)) ([]map[string]any, error) {
+	limit := 2000
+	switch api {
+	case "daily", "daily_basic", "bak_daily", "dc_member", "moneyflow_dc":
+		limit = 5000
+	}
+	names := strings.Split(fields, ",")
+	var all []map[string]any
+	seen := make(map[string]bool)
+	params["limit"] = limit
+	for offset := 0; offset < 250000; {
+		params["offset"] = offset
+		response, err := s.requestPage(ctx, api, params, fields)
+		if err != nil {
+			return nil, err
+		}
+		data := response.Data
+		if len(data.Items) == 0 {
+			if data.HasMore {
+				return nil, fmt.Errorf("%s has_more on an empty page", api)
+			}
+			return all, nil
+		}
+		indices := make([]int, len(names))
+		for i, name := range names {
+			indices[i] = data.Index(name)
+		}
+		for _, item := range data.Items {
+			row := make(map[string]any, len(names))
+			for i, name := range names {
+				row[name] = item[indices[i]]
+			}
+			id, err := key(row)
+			if err != nil {
+				return nil, err
+			}
+			if id == "" || seen[id] {
+				return nil, fmt.Errorf("%s empty or duplicate identity %q", api, id)
+			}
+			seen[id] = true
+			all = append(all, row)
+		}
+		if len(data.Items) < limit && !data.HasMore {
+			return all, nil
+		}
+		offset += len(data.Items)
+	}
+	return nil, errors.New("market source pagination exceeded 250000 rows")
+}
+
+func (s source) requestPage(ctx context.Context, api string, params map[string]any, fields string) (*tushare.Response, error) {
+	for attempt := 0; ; attempt++ {
+		response, err := s.client.Call(ctx, api, params, fields)
+		if err == nil || attempt == 2 || !retryable(err) {
+			return response, err
+		}
+		timer := time.NewTimer(time.Duration(attempt+1) * time.Second)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return nil, ctx.Err()
+		case <-timer.C:
+		}
+	}
+}
+
+func retryable(err error) bool {
+	return errors.Is(err, domainErr.ErrProviderUnavailable) ||
+		strings.HasPrefix(err.Error(), "tushare http 429:") ||
+		strings.HasPrefix(err.Error(), "tushare http 502:") ||
+		strings.HasPrefix(err.Error(), "tushare http 503:") ||
+		strings.HasPrefix(err.Error(), "tushare http 504:")
+}

@@ -1,0 +1,252 @@
+{
+  "apiVersion": 1,
+  "contactPoints": [
+    {
+      "orgId": 1,
+      "name": "QuantLab 飞书",
+      "receivers": [
+        {
+          "uid": "quantlab-feishu",
+          "type": "webhook",
+          "disableResolveMessage": false,
+          "settings": {
+            "url": "http://feishu:8080/grafana",
+            "httpMethod": "POST"
+          }
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "QuantLab 生产告警",
+      "folder": "QuantLab 运维",
+      "interval": "1m",
+      "rules": [
+        {
+          "uid": "quantlab-market-failed",
+          "title": "每日行情同步失败",
+          "condition": "C",
+          "for": "0s",
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "dashboardUid": "quantlab-logs",
+          "panelId": 4,
+          "annotations": {
+            "summary": "最近 30 分钟内，日线同步或行情看板同步出现 systemd 失败记录。请查看看板中的任务日志和重试结果。"
+          },
+          "labels": {
+            "environment": "production",
+            "team": "quantlab-ops"
+          },
+          "notification_settings": {
+            "receiver": "QuantLab 飞书",
+            "group_by": [
+              "alertname",
+              "grafana_folder"
+            ],
+            "group_wait": "20s",
+            "group_interval": "5m",
+            "repeat_interval": "4h"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 1800,
+                "to": 0
+              },
+              "datasourceUid": "quantlab-loki",
+              "model": {
+                "refId": "A",
+                "datasource": {
+                  "type": "loki",
+                  "uid": "quantlab-loki"
+                },
+                "editorMode": "code",
+                "expr": "sum(count_over_time({environment=\"production\",kind=\"task\",unit=~\"quantlab-market-(sync|backfill)\\\\.service\"} |~ \"(?i)failed with result|main process exited.*failure|failed to start quantlab\" [30m])) or vector(0)",
+                "queryType": "instant",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200
+              }
+            },
+            {
+              "refId": "C",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "C",
+                "type": "math",
+                "expression": "$A > 0",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "quantlab-market-stale",
+          "title": "收盘行情未按时更新",
+          "condition": "C",
+          "for": "2m",
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "dashboardUid": "quantlab-logs",
+          "panelId": 4,
+          "annotations": {
+            "summary": "北京时间 22:00 后，最近应发布交易日的行情快照或回测日线缺失，或检查器无法核验。请查看 quantlab-alert-freshness.service 日志。"
+          },
+          "labels": {
+            "environment": "production",
+            "team": "quantlab-ops"
+          },
+          "notification_settings": {
+            "receiver": "QuantLab 飞书",
+            "group_by": [
+              "alertname",
+              "grafana_folder"
+            ],
+            "group_wait": "20s",
+            "group_interval": "5m",
+            "repeat_interval": "4h"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 360,
+                "to": 0
+              },
+              "datasourceUid": "quantlab-loki",
+              "model": {
+                "refId": "A",
+                "datasource": {
+                  "type": "loki",
+                  "uid": "quantlab-loki"
+                },
+                "editorMode": "code",
+                "expr": "max(last_over_time({environment=\"production\",kind=\"task\",unit=\"quantlab-alert-freshness.service\"} |= \"quantlab_freshness=1\" | logfmt | unwrap value | __error__=\"\" [6m])) or vector(2)",
+                "queryType": "instant",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200
+              }
+            },
+            {
+              "refId": "C",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "C",
+                "type": "math",
+                "expression": "$A > 0",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "uid": "quantlab-web-5xx",
+          "title": "网站 5xx 激增",
+          "condition": "C",
+          "for": "2m",
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "dashboardUid": "quantlab-logs",
+          "panelId": 6,
+          "annotations": {
+            "summary": "过去 5 分钟至少出现 10 次 HTTP 5xx，且达到访问量的 5%，持续 2 分钟。请检查 Nginx 和网关日志。"
+          },
+          "labels": {
+            "environment": "production",
+            "team": "quantlab-ops"
+          },
+          "notification_settings": {
+            "receiver": "QuantLab 飞书",
+            "group_by": [
+              "alertname",
+              "grafana_folder"
+            ],
+            "group_wait": "20s",
+            "group_interval": "5m",
+            "repeat_interval": "4h"
+          },
+          "data": [
+            {
+              "refId": "A",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+              },
+              "datasourceUid": "quantlab-loki",
+              "model": {
+                "refId": "A",
+                "datasource": {
+                  "type": "loki",
+                  "uid": "quantlab-loki"
+                },
+                "editorMode": "code",
+                "expr": "sum(count_over_time({environment=\"production\",kind=\"access\",status=~\"5..\"} [5m])) or vector(0)",
+                "queryType": "instant",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200
+              }
+            },
+            {
+              "refId": "B",
+              "queryType": "",
+              "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+              },
+              "datasourceUid": "quantlab-loki",
+              "model": {
+                "refId": "B",
+                "datasource": {
+                  "type": "loki",
+                  "uid": "quantlab-loki"
+                },
+                "editorMode": "code",
+                "expr": "sum(count_over_time({environment=\"production\",kind=\"access\"} [5m])) or vector(0)",
+                "queryType": "instant",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200
+              }
+            },
+            {
+              "refId": "C",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "C",
+                "type": "math",
+                "expression": "$A >= 10 && $A >= 0.05 * $B",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

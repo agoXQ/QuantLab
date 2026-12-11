@@ -34,6 +34,11 @@ func (s *TrainingServiceServer) GetSession(ctx context.Context, in *pb.GetSessio
 	res, err := logic.NewTrainingLogic(ctx, s.svcCtx).GetSession(in)
 	return res, translateError(err)
 }
+func (s *TrainingServiceServer) GetActiveSession(ctx context.Context, _ *pb.GetActiveSessionRequest) (*pb.GetActiveSessionResponse, error) {
+	res, err := logic.NewTrainingLogic(ctx, s.svcCtx).GetActiveSession()
+	return res, translateError(err)
+}
+
 func (s *TrainingServiceServer) ListSessionBars(ctx context.Context, in *pb.ListSessionBarsRequest) (*pb.ListSessionBarsResponse, error) {
 	res, err := logic.NewTrainingLogic(ctx, s.svcCtx).ListSessionBars(in)
 	return res, translateError(err)

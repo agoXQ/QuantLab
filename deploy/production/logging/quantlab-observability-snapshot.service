@@ -1,0 +1,14 @@
+[Unit]
+Description=Export QuantLab operational metrics snapshot
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/quantlab/logging/observability_snapshot.py
+TimeoutStartSec=50s
+StateDirectory=quantlab-observability
+StateDirectoryMode=0755
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true

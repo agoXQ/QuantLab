@@ -10,11 +10,21 @@ import (
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // registerBacktests mounts /api/v1/backtests.
 func (h *Handler) registerBacktests(rg *gin.RouterGroup) {
 	b := rg.Group("/backtests")
+	if h.svc.Backtest == nil {
+		b.Use(func(c *gin.Context) {
+			c.Abort()
+			if _, ok := requireLogin(c); ok {
+				grpcErr(c, status.Error(codes.Unavailable, "backtest service unavailable"))
+			}
+		})
+	}
 	b.POST("", h.backtestCreate)
 	b.GET("", h.backtestList)
 	b.GET("/:id", h.backtestGet)

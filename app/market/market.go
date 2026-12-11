@@ -34,6 +34,8 @@ func main() {
 	// gRPC server.
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		pb.RegisterMarketDataServiceServer(grpcServer, server.NewMarketDataServiceServer(ctx))
+		pb.RegisterMarketDashboardServiceServer(grpcServer, server.NewDashboardServer(ctx.DB))
+		pb.RegisterMarketResearchServiceServer(grpcServer, server.NewResearchServer(ctx.DB))
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)
 		}

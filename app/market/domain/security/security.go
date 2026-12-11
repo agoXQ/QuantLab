@@ -58,6 +58,7 @@ type Repository interface {
 
 // ListQuery contains optional filters for listing securities.
 type ListQuery struct {
+	Keyword   string
 	Market    valueobject.Market
 	Exchange  string
 	AssetType valueobject.AssetType

@@ -6,7 +6,9 @@ import (
 	"testing"
 	"time"
 
+	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	appCommunity "github.com/agoXQ/QuantLab/app/community/application/community"
+	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 	communityErr "github.com/agoXQ/QuantLab/app/community/domain/errors"
 	infraMemory "github.com/agoXQ/QuantLab/app/community/infrastructure/repository/memory"
 )
@@ -67,6 +69,29 @@ func TestCommunityService_FeedUsesLatestFirstCursor(t *testing.T) {
 	}
 	if page2.Cursor.HasMore || page2.Cursor.NextCursor != "" {
 		t.Fatalf("unexpected page2 cursor: %#v", page2.Cursor)
+	}
+}
+
+func TestCommunityService_HidesNonPublicDetailsAndComments(t *testing.T) {
+	ctx := context.Background()
+	repo := infraMemory.NewRepository()
+	svc := appCommunity.NewService(appCommunity.Dependencies{Contents: repo, Comments: repo, Reactions: repo})
+
+	for _, item := range []domContent.Content{
+		{Title: "private", Visibility: commonv1.Visibility_PRIVATE, Status: commonv1.Status_PUBLISHED},
+		{Title: "draft", Visibility: commonv1.Visibility_PUBLIC, Status: commonv1.Status_DRAFT},
+	} {
+		item.AuthorID = 1
+		item.ContentType = "post"
+		if err := repo.Create(ctx, &item); err != nil {
+			t.Fatalf("create %s content: %v", item.Title, err)
+		}
+		if _, err := svc.GetContent(ctx, item.ID); !errors.Is(err, communityErr.ErrContentNotFound) {
+			t.Errorf("get %s content: got %v, want content not found", item.Title, err)
+		}
+		if _, err := svc.ListComments(ctx, item.ID, appCommunity.PageRequest{}); !errors.Is(err, communityErr.ErrContentNotFound) {
+			t.Errorf("list comments for %s content: got %v, want content not found", item.Title, err)
+		}
 	}
 }
 

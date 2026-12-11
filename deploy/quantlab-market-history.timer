@@ -1,0 +1,11 @@
+[Unit]
+Description=Resume QuantLab market history in bounded overnight batches
+
+[Timer]
+OnCalendar=*-*-* 01:15:00 Asia/Shanghai
+# A missed history window waits until the next morning to avoid the evening job.
+Persistent=false
+Unit=quantlab-market-history.service
+
+[Install]
+WantedBy=timers.target

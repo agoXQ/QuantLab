@@ -29,6 +29,12 @@ CREATE INDEX IF NOT EXISTS idx_community_content_feed
 CREATE INDEX IF NOT EXISTS idx_community_content_author
     ON community_content (author_id, created_at DESC, id DESC);
 
+CREATE UNIQUE INDEX IF NOT EXISTS uq_community_prediction_author_forecast
+    ON community_content (author_id, object_id) WHERE content_type = 'prediction' AND object_id > 0;
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_community_stock_prediction_author_vote
+    ON community_content (author_id, object_id) WHERE content_type = 'stock_prediction';
+
 CREATE TABLE IF NOT EXISTS community_comment (
     id          BIGSERIAL PRIMARY KEY,
     content_id  BIGINT      NOT NULL REFERENCES community_content(id),

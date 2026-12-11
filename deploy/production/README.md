@@ -25,7 +25,7 @@ bash scripts/deploy-production.sh
 2. 上传私有发布包，安装 Docker Compose、Nginx、Python YAML 依赖与 quantlab 系统用户。
 3. 在服务器生成数据库、Redis 和共享 JWT 密钥；重部署保留密钥。它们存于 root 可读的 `/opt/quantlab/production-secrets.json`，应随备份保护。
 4. 启动精简基础设施：PostgreSQL 16、Redis、etcd，均仅绑定本机，不启动 Kafka、Kafka UI、MinIO。
-5. 创建 8 个业务数据库，仅在空库中以事务方式导入 schema；已有库保留，服务启动时执行自身的幂等迁移。
+5. 创建 9 个业务数据库。已有库保留，组合服务在启动时初始化自己的表，其余空库以事务方式导入 schema。
 6. 生成 `/opt/quantlab/config/*.yaml`，配置数据库和 Redis 密码、禁用 Kafka、设置小连接池和单个回测 worker；内部 HTTP/gRPC 均绑定本机。
 7. 注册并启动 systemd 后端，通过端口、健康接口及首页统计 RPC 检查后，用 Nginx 发布前端。
 8. 安装行情同步定时任务，首次不会自动启用，等单日行情验收后再补历史。
@@ -92,7 +92,9 @@ systemctl list-timers quantlab-market-sync.timer
 
 ## 后续更新与限制
 
-再次在 Mac 执行 `bash scripts/deploy-production.sh`，会短暂重启后端，发布新前端并保留数据库卷和生成密钥。为避免更新时同步进程仍使用旧配置，安装会停止行情同步及其 timer；更新后需按上面命令重新启用 timer。脚本失败时立即退出，不自动回滚数据库迁移；首次安装失败后可修复原因再执行。不要删除生产 Docker 数据卷来重试。
+当前生产使用 DaoShare 维护日线库，并独立同步看板与历史。更新行情功能时可使用现有环境的 `deploy/production/update-market.sh`。任务分工、限额和复查 SQL 见 [维护说明](../MARKET_BACKFILL.md)。
+
+再次在 Mac 执行 `bash scripts/deploy-production.sh`，会短暂重启后端，发布新前端并保留数据库卷和生成密钥。为避免更新时同步进程仍使用旧配置，安装时暂停行情同步，结束后恢复此前已启用的行情 timer。脚本失败时立即退出，不自动回滚数据库迁移；首次安装失败后可修复原因再执行。不要删除生产 Docker 数据卷来重试。
 
 生产日志进入 journal，基础设施状态查看：
 

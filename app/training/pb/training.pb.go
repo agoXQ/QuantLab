@@ -1391,6 +1391,102 @@ func (x *GetSessionResponse) GetSession() *TrainingSession {
 	return nil
 }
 
+type GetActiveSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetActiveSessionRequest) Reset() {
+	*x = GetActiveSessionRequest{}
+	mi := &file_api_training_v1_training_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetActiveSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetActiveSessionRequest) ProtoMessage() {}
+
+func (x *GetActiveSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_training_v1_training_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetActiveSessionRequest.ProtoReflect.Descriptor instead.
+func (*GetActiveSessionRequest) Descriptor() ([]byte, []int) {
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{13}
+}
+
+type GetActiveSessionResponse struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Session               *TrainingSession       `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	BatchId               string                 `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
+	TrainingStartBarIndex int32                  `protobuf:"varint,3,opt,name=training_start_bar_index,json=trainingStartBarIndex,proto3" json:"training_start_bar_index,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *GetActiveSessionResponse) Reset() {
+	*x = GetActiveSessionResponse{}
+	mi := &file_api_training_v1_training_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetActiveSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetActiveSessionResponse) ProtoMessage() {}
+
+func (x *GetActiveSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_training_v1_training_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetActiveSessionResponse.ProtoReflect.Descriptor instead.
+func (*GetActiveSessionResponse) Descriptor() ([]byte, []int) {
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *GetActiveSessionResponse) GetSession() *TrainingSession {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+func (x *GetActiveSessionResponse) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *GetActiveSessionResponse) GetTrainingStartBarIndex() int32 {
+	if x != nil {
+		return x.TrainingStartBarIndex
+	}
+	return 0
+}
+
 type ListSessionBarsRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	SessionId      string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
@@ -1402,7 +1498,7 @@ type ListSessionBarsRequest struct {
 
 func (x *ListSessionBarsRequest) Reset() {
 	*x = ListSessionBarsRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[13]
+	mi := &file_api_training_v1_training_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1414,7 +1510,7 @@ func (x *ListSessionBarsRequest) String() string {
 func (*ListSessionBarsRequest) ProtoMessage() {}
 
 func (x *ListSessionBarsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[13]
+	mi := &file_api_training_v1_training_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1427,7 +1523,7 @@ func (x *ListSessionBarsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSessionBarsRequest.ProtoReflect.Descriptor instead.
 func (*ListSessionBarsRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{13}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListSessionBarsRequest) GetSessionId() string {
@@ -1461,7 +1557,7 @@ type ListSessionBarsResponse struct {
 
 func (x *ListSessionBarsResponse) Reset() {
 	*x = ListSessionBarsResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[14]
+	mi := &file_api_training_v1_training_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1473,7 +1569,7 @@ func (x *ListSessionBarsResponse) String() string {
 func (*ListSessionBarsResponse) ProtoMessage() {}
 
 func (x *ListSessionBarsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[14]
+	mi := &file_api_training_v1_training_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1486,7 +1582,7 @@ func (x *ListSessionBarsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSessionBarsResponse.ProtoReflect.Descriptor instead.
 func (*ListSessionBarsResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{14}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListSessionBarsResponse) GetBars() []*KLineBar {
@@ -1512,7 +1608,7 @@ type AdvanceStageRequest struct {
 
 func (x *AdvanceStageRequest) Reset() {
 	*x = AdvanceStageRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[15]
+	mi := &file_api_training_v1_training_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1524,7 +1620,7 @@ func (x *AdvanceStageRequest) String() string {
 func (*AdvanceStageRequest) ProtoMessage() {}
 
 func (x *AdvanceStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[15]
+	mi := &file_api_training_v1_training_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1537,7 +1633,7 @@ func (x *AdvanceStageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdvanceStageRequest.ProtoReflect.Descriptor instead.
 func (*AdvanceStageRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{15}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AdvanceStageRequest) GetSessionId() string {
@@ -1557,7 +1653,7 @@ type AdvanceStageResponse struct {
 
 func (x *AdvanceStageResponse) Reset() {
 	*x = AdvanceStageResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[16]
+	mi := &file_api_training_v1_training_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1569,7 +1665,7 @@ func (x *AdvanceStageResponse) String() string {
 func (*AdvanceStageResponse) ProtoMessage() {}
 
 func (x *AdvanceStageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[16]
+	mi := &file_api_training_v1_training_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1582,7 +1678,7 @@ func (x *AdvanceStageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdvanceStageResponse.ProtoReflect.Descriptor instead.
 func (*AdvanceStageResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{16}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AdvanceStageResponse) GetSession() *TrainingSession {
@@ -1614,7 +1710,7 @@ type PlaceOrderRequest struct {
 
 func (x *PlaceOrderRequest) Reset() {
 	*x = PlaceOrderRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[17]
+	mi := &file_api_training_v1_training_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1626,7 +1722,7 @@ func (x *PlaceOrderRequest) String() string {
 func (*PlaceOrderRequest) ProtoMessage() {}
 
 func (x *PlaceOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[17]
+	mi := &file_api_training_v1_training_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1639,7 +1735,7 @@ func (x *PlaceOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrderRequest.ProtoReflect.Descriptor instead.
 func (*PlaceOrderRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{17}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *PlaceOrderRequest) GetSessionId() string {
@@ -1702,7 +1798,7 @@ type PlaceOrderResponse struct {
 
 func (x *PlaceOrderResponse) Reset() {
 	*x = PlaceOrderResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[18]
+	mi := &file_api_training_v1_training_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1714,7 +1810,7 @@ func (x *PlaceOrderResponse) String() string {
 func (*PlaceOrderResponse) ProtoMessage() {}
 
 func (x *PlaceOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[18]
+	mi := &file_api_training_v1_training_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1727,7 +1823,7 @@ func (x *PlaceOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlaceOrderResponse.ProtoReflect.Descriptor instead.
 func (*PlaceOrderResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{18}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PlaceOrderResponse) GetOrder() *TrainingOrder {
@@ -1761,7 +1857,7 @@ type CancelOrderRequest struct {
 
 func (x *CancelOrderRequest) Reset() {
 	*x = CancelOrderRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[19]
+	mi := &file_api_training_v1_training_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1773,7 +1869,7 @@ func (x *CancelOrderRequest) String() string {
 func (*CancelOrderRequest) ProtoMessage() {}
 
 func (x *CancelOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[19]
+	mi := &file_api_training_v1_training_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1786,7 +1882,7 @@ func (x *CancelOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelOrderRequest.ProtoReflect.Descriptor instead.
 func (*CancelOrderRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{19}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *CancelOrderRequest) GetSessionId() string {
@@ -1813,7 +1909,7 @@ type CancelOrderResponse struct {
 
 func (x *CancelOrderResponse) Reset() {
 	*x = CancelOrderResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[20]
+	mi := &file_api_training_v1_training_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1825,7 +1921,7 @@ func (x *CancelOrderResponse) String() string {
 func (*CancelOrderResponse) ProtoMessage() {}
 
 func (x *CancelOrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[20]
+	mi := &file_api_training_v1_training_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1838,7 +1934,7 @@ func (x *CancelOrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelOrderResponse.ProtoReflect.Descriptor instead.
 func (*CancelOrderResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{20}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CancelOrderResponse) GetOrder() *TrainingOrder {
@@ -1864,7 +1960,7 @@ type CompleteSessionRequest struct {
 
 func (x *CompleteSessionRequest) Reset() {
 	*x = CompleteSessionRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[21]
+	mi := &file_api_training_v1_training_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1876,7 +1972,7 @@ func (x *CompleteSessionRequest) String() string {
 func (*CompleteSessionRequest) ProtoMessage() {}
 
 func (x *CompleteSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[21]
+	mi := &file_api_training_v1_training_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1889,7 +1985,7 @@ func (x *CompleteSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteSessionRequest.ProtoReflect.Descriptor instead.
 func (*CompleteSessionRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{21}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CompleteSessionRequest) GetSessionId() string {
@@ -1908,7 +2004,7 @@ type CompleteSessionResponse struct {
 
 func (x *CompleteSessionResponse) Reset() {
 	*x = CompleteSessionResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[22]
+	mi := &file_api_training_v1_training_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1920,7 +2016,7 @@ func (x *CompleteSessionResponse) String() string {
 func (*CompleteSessionResponse) ProtoMessage() {}
 
 func (x *CompleteSessionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[22]
+	mi := &file_api_training_v1_training_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1933,7 +2029,7 @@ func (x *CompleteSessionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteSessionResponse.ProtoReflect.Descriptor instead.
 func (*CompleteSessionResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{22}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CompleteSessionResponse) GetResult() *TrainingResult {
@@ -1952,7 +2048,7 @@ type GetResultRequest struct {
 
 func (x *GetResultRequest) Reset() {
 	*x = GetResultRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[23]
+	mi := &file_api_training_v1_training_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1964,7 +2060,7 @@ func (x *GetResultRequest) String() string {
 func (*GetResultRequest) ProtoMessage() {}
 
 func (x *GetResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[23]
+	mi := &file_api_training_v1_training_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1977,7 +2073,7 @@ func (x *GetResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResultRequest.ProtoReflect.Descriptor instead.
 func (*GetResultRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{23}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetResultRequest) GetSessionId() string {
@@ -1996,7 +2092,7 @@ type GetResultResponse struct {
 
 func (x *GetResultResponse) Reset() {
 	*x = GetResultResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[24]
+	mi := &file_api_training_v1_training_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2008,7 +2104,7 @@ func (x *GetResultResponse) String() string {
 func (*GetResultResponse) ProtoMessage() {}
 
 func (x *GetResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[24]
+	mi := &file_api_training_v1_training_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2021,7 +2117,7 @@ func (x *GetResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResultResponse.ProtoReflect.Descriptor instead.
 func (*GetResultResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{24}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetResultResponse) GetResult() *TrainingResult {
@@ -2040,7 +2136,7 @@ type GetReplayRequest struct {
 
 func (x *GetReplayRequest) Reset() {
 	*x = GetReplayRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[25]
+	mi := &file_api_training_v1_training_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2052,7 +2148,7 @@ func (x *GetReplayRequest) String() string {
 func (*GetReplayRequest) ProtoMessage() {}
 
 func (x *GetReplayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[25]
+	mi := &file_api_training_v1_training_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2065,7 +2161,7 @@ func (x *GetReplayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReplayRequest.ProtoReflect.Descriptor instead.
 func (*GetReplayRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{25}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetReplayRequest) GetSessionId() string {
@@ -2089,7 +2185,7 @@ type GetReplayResponse struct {
 
 func (x *GetReplayResponse) Reset() {
 	*x = GetReplayResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[26]
+	mi := &file_api_training_v1_training_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2101,7 +2197,7 @@ func (x *GetReplayResponse) String() string {
 func (*GetReplayResponse) ProtoMessage() {}
 
 func (x *GetReplayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[26]
+	mi := &file_api_training_v1_training_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2114,7 +2210,7 @@ func (x *GetReplayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReplayResponse.ProtoReflect.Descriptor instead.
 func (*GetReplayResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{26}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetReplayResponse) GetBars() []*KLineBar {
@@ -2167,7 +2263,7 @@ type GetTrainingAccountRequest struct {
 
 func (x *GetTrainingAccountRequest) Reset() {
 	*x = GetTrainingAccountRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[27]
+	mi := &file_api_training_v1_training_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2179,7 +2275,7 @@ func (x *GetTrainingAccountRequest) String() string {
 func (*GetTrainingAccountRequest) ProtoMessage() {}
 
 func (x *GetTrainingAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[27]
+	mi := &file_api_training_v1_training_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2192,7 +2288,7 @@ func (x *GetTrainingAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTrainingAccountRequest.ProtoReflect.Descriptor instead.
 func (*GetTrainingAccountRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{27}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{29}
 }
 
 type GetTrainingAccountResponse struct {
@@ -2204,7 +2300,7 @@ type GetTrainingAccountResponse struct {
 
 func (x *GetTrainingAccountResponse) Reset() {
 	*x = GetTrainingAccountResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[28]
+	mi := &file_api_training_v1_training_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2216,7 +2312,7 @@ func (x *GetTrainingAccountResponse) String() string {
 func (*GetTrainingAccountResponse) ProtoMessage() {}
 
 func (x *GetTrainingAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[28]
+	mi := &file_api_training_v1_training_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2229,7 +2325,7 @@ func (x *GetTrainingAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTrainingAccountResponse.ProtoReflect.Descriptor instead.
 func (*GetTrainingAccountResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{28}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetTrainingAccountResponse) GetAccount() *TrainingAccount {
@@ -2247,7 +2343,7 @@ type ResetTrainingAccountRequest struct {
 
 func (x *ResetTrainingAccountRequest) Reset() {
 	*x = ResetTrainingAccountRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[29]
+	mi := &file_api_training_v1_training_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2259,7 +2355,7 @@ func (x *ResetTrainingAccountRequest) String() string {
 func (*ResetTrainingAccountRequest) ProtoMessage() {}
 
 func (x *ResetTrainingAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[29]
+	mi := &file_api_training_v1_training_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2272,7 +2368,7 @@ func (x *ResetTrainingAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetTrainingAccountRequest.ProtoReflect.Descriptor instead.
 func (*ResetTrainingAccountRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{29}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{31}
 }
 
 type ResetTrainingAccountResponse struct {
@@ -2284,7 +2380,7 @@ type ResetTrainingAccountResponse struct {
 
 func (x *ResetTrainingAccountResponse) Reset() {
 	*x = ResetTrainingAccountResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[30]
+	mi := &file_api_training_v1_training_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2296,7 +2392,7 @@ func (x *ResetTrainingAccountResponse) String() string {
 func (*ResetTrainingAccountResponse) ProtoMessage() {}
 
 func (x *ResetTrainingAccountResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[30]
+	mi := &file_api_training_v1_training_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2309,7 +2405,7 @@ func (x *ResetTrainingAccountResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetTrainingAccountResponse.ProtoReflect.Descriptor instead.
 func (*ResetTrainingAccountResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{30}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ResetTrainingAccountResponse) GetAccount() *TrainingAccount {
@@ -2334,7 +2430,7 @@ type ListTrainingRecordsRequest struct {
 
 func (x *ListTrainingRecordsRequest) Reset() {
 	*x = ListTrainingRecordsRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[31]
+	mi := &file_api_training_v1_training_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2346,7 +2442,7 @@ func (x *ListTrainingRecordsRequest) String() string {
 func (*ListTrainingRecordsRequest) ProtoMessage() {}
 
 func (x *ListTrainingRecordsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[31]
+	mi := &file_api_training_v1_training_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2359,7 +2455,7 @@ func (x *ListTrainingRecordsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTrainingRecordsRequest.ProtoReflect.Descriptor instead.
 func (*ListTrainingRecordsRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{31}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListTrainingRecordsRequest) GetPage() *v1.PageRequest {
@@ -2421,7 +2517,7 @@ type ListTrainingRecordsResponse struct {
 
 func (x *ListTrainingRecordsResponse) Reset() {
 	*x = ListTrainingRecordsResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[32]
+	mi := &file_api_training_v1_training_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2433,7 +2529,7 @@ func (x *ListTrainingRecordsResponse) String() string {
 func (*ListTrainingRecordsResponse) ProtoMessage() {}
 
 func (x *ListTrainingRecordsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[32]
+	mi := &file_api_training_v1_training_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2446,7 +2542,7 @@ func (x *ListTrainingRecordsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTrainingRecordsResponse.ProtoReflect.Descriptor instead.
 func (*ListTrainingRecordsResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{32}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ListTrainingRecordsResponse) GetRecords() []*TrainingResult {
@@ -2472,7 +2568,7 @@ type GetTrainingHeatmapRequest struct {
 
 func (x *GetTrainingHeatmapRequest) Reset() {
 	*x = GetTrainingHeatmapRequest{}
-	mi := &file_api_training_v1_training_proto_msgTypes[33]
+	mi := &file_api_training_v1_training_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2484,7 +2580,7 @@ func (x *GetTrainingHeatmapRequest) String() string {
 func (*GetTrainingHeatmapRequest) ProtoMessage() {}
 
 func (x *GetTrainingHeatmapRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[33]
+	mi := &file_api_training_v1_training_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2497,7 +2593,7 @@ func (x *GetTrainingHeatmapRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTrainingHeatmapRequest.ProtoReflect.Descriptor instead.
 func (*GetTrainingHeatmapRequest) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{33}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GetTrainingHeatmapRequest) GetLimit() int32 {
@@ -2516,7 +2612,7 @@ type GetTrainingHeatmapResponse struct {
 
 func (x *GetTrainingHeatmapResponse) Reset() {
 	*x = GetTrainingHeatmapResponse{}
-	mi := &file_api_training_v1_training_proto_msgTypes[34]
+	mi := &file_api_training_v1_training_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2528,7 +2624,7 @@ func (x *GetTrainingHeatmapResponse) String() string {
 func (*GetTrainingHeatmapResponse) ProtoMessage() {}
 
 func (x *GetTrainingHeatmapResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[34]
+	mi := &file_api_training_v1_training_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2541,7 +2637,7 @@ func (x *GetTrainingHeatmapResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTrainingHeatmapResponse.ProtoReflect.Descriptor instead.
 func (*GetTrainingHeatmapResponse) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{34}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetTrainingHeatmapResponse) GetItems() []*TrainingHeatmapItem {
@@ -2586,7 +2682,7 @@ type TrainingSession struct {
 
 func (x *TrainingSession) Reset() {
 	*x = TrainingSession{}
-	mi := &file_api_training_v1_training_proto_msgTypes[35]
+	mi := &file_api_training_v1_training_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2598,7 +2694,7 @@ func (x *TrainingSession) String() string {
 func (*TrainingSession) ProtoMessage() {}
 
 func (x *TrainingSession) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[35]
+	mi := &file_api_training_v1_training_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2611,7 +2707,7 @@ func (x *TrainingSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingSession.ProtoReflect.Descriptor instead.
 func (*TrainingSession) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{35}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TrainingSession) GetSessionId() string {
@@ -2825,7 +2921,7 @@ type KLineBar struct {
 
 func (x *KLineBar) Reset() {
 	*x = KLineBar{}
-	mi := &file_api_training_v1_training_proto_msgTypes[36]
+	mi := &file_api_training_v1_training_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2837,7 +2933,7 @@ func (x *KLineBar) String() string {
 func (*KLineBar) ProtoMessage() {}
 
 func (x *KLineBar) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[36]
+	mi := &file_api_training_v1_training_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2850,7 +2946,7 @@ func (x *KLineBar) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use KLineBar.ProtoReflect.Descriptor instead.
 func (*KLineBar) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{36}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *KLineBar) GetBarIndex() int32 {
@@ -2968,7 +3064,7 @@ type TrainingPosition struct {
 
 func (x *TrainingPosition) Reset() {
 	*x = TrainingPosition{}
-	mi := &file_api_training_v1_training_proto_msgTypes[37]
+	mi := &file_api_training_v1_training_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2980,7 +3076,7 @@ func (x *TrainingPosition) String() string {
 func (*TrainingPosition) ProtoMessage() {}
 
 func (x *TrainingPosition) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[37]
+	mi := &file_api_training_v1_training_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2993,7 +3089,7 @@ func (x *TrainingPosition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingPosition.ProtoReflect.Descriptor instead.
 func (*TrainingPosition) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{37}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *TrainingPosition) GetSymbol() string {
@@ -3083,7 +3179,7 @@ type TrainingOrder struct {
 
 func (x *TrainingOrder) Reset() {
 	*x = TrainingOrder{}
-	mi := &file_api_training_v1_training_proto_msgTypes[38]
+	mi := &file_api_training_v1_training_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3095,7 +3191,7 @@ func (x *TrainingOrder) String() string {
 func (*TrainingOrder) ProtoMessage() {}
 
 func (x *TrainingOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[38]
+	mi := &file_api_training_v1_training_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3108,7 +3204,7 @@ func (x *TrainingOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingOrder.ProtoReflect.Descriptor instead.
 func (*TrainingOrder) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{38}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *TrainingOrder) GetOrderId() string {
@@ -3246,7 +3342,7 @@ type TrainingTrade struct {
 
 func (x *TrainingTrade) Reset() {
 	*x = TrainingTrade{}
-	mi := &file_api_training_v1_training_proto_msgTypes[39]
+	mi := &file_api_training_v1_training_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3258,7 +3354,7 @@ func (x *TrainingTrade) String() string {
 func (*TrainingTrade) ProtoMessage() {}
 
 func (x *TrainingTrade) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[39]
+	mi := &file_api_training_v1_training_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3271,7 +3367,7 @@ func (x *TrainingTrade) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingTrade.ProtoReflect.Descriptor instead.
 func (*TrainingTrade) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{39}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *TrainingTrade) GetTradeId() string {
@@ -3400,7 +3496,7 @@ type AccountSnapshot struct {
 
 func (x *AccountSnapshot) Reset() {
 	*x = AccountSnapshot{}
-	mi := &file_api_training_v1_training_proto_msgTypes[40]
+	mi := &file_api_training_v1_training_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3412,7 +3508,7 @@ func (x *AccountSnapshot) String() string {
 func (*AccountSnapshot) ProtoMessage() {}
 
 func (x *AccountSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[40]
+	mi := &file_api_training_v1_training_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3425,7 +3521,7 @@ func (x *AccountSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountSnapshot.ProtoReflect.Descriptor instead.
 func (*AccountSnapshot) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{40}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *AccountSnapshot) GetSnapshotId() string {
@@ -3549,7 +3645,7 @@ type TrainingResult struct {
 
 func (x *TrainingResult) Reset() {
 	*x = TrainingResult{}
-	mi := &file_api_training_v1_training_proto_msgTypes[41]
+	mi := &file_api_training_v1_training_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3561,7 +3657,7 @@ func (x *TrainingResult) String() string {
 func (*TrainingResult) ProtoMessage() {}
 
 func (x *TrainingResult) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[41]
+	mi := &file_api_training_v1_training_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3574,7 +3670,7 @@ func (x *TrainingResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingResult.ProtoReflect.Descriptor instead.
 func (*TrainingResult) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{41}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *TrainingResult) GetResultId() string {
@@ -3753,7 +3849,7 @@ type TrainingAccount struct {
 
 func (x *TrainingAccount) Reset() {
 	*x = TrainingAccount{}
-	mi := &file_api_training_v1_training_proto_msgTypes[42]
+	mi := &file_api_training_v1_training_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3765,7 +3861,7 @@ func (x *TrainingAccount) String() string {
 func (*TrainingAccount) ProtoMessage() {}
 
 func (x *TrainingAccount) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[42]
+	mi := &file_api_training_v1_training_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3778,7 +3874,7 @@ func (x *TrainingAccount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingAccount.ProtoReflect.Descriptor instead.
 func (*TrainingAccount) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{42}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TrainingAccount) GetCash() float64 {
@@ -3893,7 +3989,7 @@ type TrainingHeatmapItem struct {
 
 func (x *TrainingHeatmapItem) Reset() {
 	*x = TrainingHeatmapItem{}
-	mi := &file_api_training_v1_training_proto_msgTypes[43]
+	mi := &file_api_training_v1_training_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3905,7 +4001,7 @@ func (x *TrainingHeatmapItem) String() string {
 func (*TrainingHeatmapItem) ProtoMessage() {}
 
 func (x *TrainingHeatmapItem) ProtoReflect() protoreflect.Message {
-	mi := &file_api_training_v1_training_proto_msgTypes[43]
+	mi := &file_api_training_v1_training_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3918,7 +4014,7 @@ func (x *TrainingHeatmapItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainingHeatmapItem.ProtoReflect.Descriptor instead.
 func (*TrainingHeatmapItem) Descriptor() ([]byte, []int) {
-	return file_api_training_v1_training_proto_rawDescGZIP(), []int{43}
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *TrainingHeatmapItem) GetUniqueKey() string {
@@ -4047,7 +4143,12 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\"I\n" +
 	"\x12GetSessionResponse\x123\n" +
-	"\asession\x18\x01 \x01(\v2\x19.training.TrainingSessionR\asession\"w\n" +
+	"\asession\x18\x01 \x01(\v2\x19.training.TrainingSessionR\asession\"\x19\n" +
+	"\x17GetActiveSessionRequest\"\xa3\x01\n" +
+	"\x18GetActiveSessionResponse\x123\n" +
+	"\asession\x18\x01 \x01(\v2\x19.training.TrainingSessionR\asession\x12\x19\n" +
+	"\bbatch_id\x18\x02 \x01(\tR\abatchId\x127\n" +
+	"\x18training_start_bar_index\x18\x03 \x01(\x05R\x15trainingStartBarIndex\"w\n" +
 	"\x16ListSessionBarsRequest\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x01 \x01(\tR\tsessionId\x12(\n" +
@@ -4364,14 +4465,15 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\x06FILLED\x10\x02\x12\x13\n" +
 	"\x0fCANCELLED_ORDER\x10\x03\x12\v\n" +
 	"\aEXPIRED\x10\x04\x12\f\n" +
-	"\bREJECTED\x10\x052\x89\n" +
+	"\bREJECTED\x10\x052\xe4\n" +
 	"\n" +
 	"\x0fTrainingService\x12S\n" +
 	"\x0eCreateTraining\x12\x1f.training.CreateTrainingRequest\x1a .training.CreateTrainingResponse\x12\\\n" +
 	"\x11ListOpportunities\x12\".training.ListOpportunitiesRequest\x1a#.training.ListOpportunitiesResponse\x12M\n" +
 	"\fStartSession\x12\x1d.training.StartSessionRequest\x1a\x1e.training.StartSessionResponse\x12G\n" +
 	"\n" +
-	"GetSession\x12\x1b.training.GetSessionRequest\x1a\x1c.training.GetSessionResponse\x12V\n" +
+	"GetSession\x12\x1b.training.GetSessionRequest\x1a\x1c.training.GetSessionResponse\x12Y\n" +
+	"\x10GetActiveSession\x12!.training.GetActiveSessionRequest\x1a\".training.GetActiveSessionResponse\x12V\n" +
 	"\x0fListSessionBars\x12 .training.ListSessionBarsRequest\x1a!.training.ListSessionBarsResponse\x12M\n" +
 	"\fAdvanceStage\x12\x1d.training.AdvanceStageRequest\x1a\x1e.training.AdvanceStageResponse\x12G\n" +
 	"\n" +
@@ -4398,7 +4500,7 @@ func file_api_training_v1_training_proto_rawDescGZIP() []byte {
 }
 
 var file_api_training_v1_training_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_api_training_v1_training_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
+var file_api_training_v1_training_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
 var file_api_training_v1_training_proto_goTypes = []any{
 	(TrainingMode)(0),                    // 0: training.TrainingMode
 	(OpportunityStatus)(0),               // 1: training.OpportunityStatus
@@ -4421,39 +4523,41 @@ var file_api_training_v1_training_proto_goTypes = []any{
 	(*StartSessionResponse)(nil),         // 18: training.StartSessionResponse
 	(*GetSessionRequest)(nil),            // 19: training.GetSessionRequest
 	(*GetSessionResponse)(nil),           // 20: training.GetSessionResponse
-	(*ListSessionBarsRequest)(nil),       // 21: training.ListSessionBarsRequest
-	(*ListSessionBarsResponse)(nil),      // 22: training.ListSessionBarsResponse
-	(*AdvanceStageRequest)(nil),          // 23: training.AdvanceStageRequest
-	(*AdvanceStageResponse)(nil),         // 24: training.AdvanceStageResponse
-	(*PlaceOrderRequest)(nil),            // 25: training.PlaceOrderRequest
-	(*PlaceOrderResponse)(nil),           // 26: training.PlaceOrderResponse
-	(*CancelOrderRequest)(nil),           // 27: training.CancelOrderRequest
-	(*CancelOrderResponse)(nil),          // 28: training.CancelOrderResponse
-	(*CompleteSessionRequest)(nil),       // 29: training.CompleteSessionRequest
-	(*CompleteSessionResponse)(nil),      // 30: training.CompleteSessionResponse
-	(*GetResultRequest)(nil),             // 31: training.GetResultRequest
-	(*GetResultResponse)(nil),            // 32: training.GetResultResponse
-	(*GetReplayRequest)(nil),             // 33: training.GetReplayRequest
-	(*GetReplayResponse)(nil),            // 34: training.GetReplayResponse
-	(*GetTrainingAccountRequest)(nil),    // 35: training.GetTrainingAccountRequest
-	(*GetTrainingAccountResponse)(nil),   // 36: training.GetTrainingAccountResponse
-	(*ResetTrainingAccountRequest)(nil),  // 37: training.ResetTrainingAccountRequest
-	(*ResetTrainingAccountResponse)(nil), // 38: training.ResetTrainingAccountResponse
-	(*ListTrainingRecordsRequest)(nil),   // 39: training.ListTrainingRecordsRequest
-	(*ListTrainingRecordsResponse)(nil),  // 40: training.ListTrainingRecordsResponse
-	(*GetTrainingHeatmapRequest)(nil),    // 41: training.GetTrainingHeatmapRequest
-	(*GetTrainingHeatmapResponse)(nil),   // 42: training.GetTrainingHeatmapResponse
-	(*TrainingSession)(nil),              // 43: training.TrainingSession
-	(*KLineBar)(nil),                     // 44: training.KLineBar
-	(*TrainingPosition)(nil),             // 45: training.TrainingPosition
-	(*TrainingOrder)(nil),                // 46: training.TrainingOrder
-	(*TrainingTrade)(nil),                // 47: training.TrainingTrade
-	(*AccountSnapshot)(nil),              // 48: training.AccountSnapshot
-	(*TrainingResult)(nil),               // 49: training.TrainingResult
-	(*TrainingAccount)(nil),              // 50: training.TrainingAccount
-	(*TrainingHeatmapItem)(nil),          // 51: training.TrainingHeatmapItem
-	(*v1.PageRequest)(nil),               // 52: common.PageRequest
-	(*v1.PageResponse)(nil),              // 53: common.PageResponse
+	(*GetActiveSessionRequest)(nil),      // 21: training.GetActiveSessionRequest
+	(*GetActiveSessionResponse)(nil),     // 22: training.GetActiveSessionResponse
+	(*ListSessionBarsRequest)(nil),       // 23: training.ListSessionBarsRequest
+	(*ListSessionBarsResponse)(nil),      // 24: training.ListSessionBarsResponse
+	(*AdvanceStageRequest)(nil),          // 25: training.AdvanceStageRequest
+	(*AdvanceStageResponse)(nil),         // 26: training.AdvanceStageResponse
+	(*PlaceOrderRequest)(nil),            // 27: training.PlaceOrderRequest
+	(*PlaceOrderResponse)(nil),           // 28: training.PlaceOrderResponse
+	(*CancelOrderRequest)(nil),           // 29: training.CancelOrderRequest
+	(*CancelOrderResponse)(nil),          // 30: training.CancelOrderResponse
+	(*CompleteSessionRequest)(nil),       // 31: training.CompleteSessionRequest
+	(*CompleteSessionResponse)(nil),      // 32: training.CompleteSessionResponse
+	(*GetResultRequest)(nil),             // 33: training.GetResultRequest
+	(*GetResultResponse)(nil),            // 34: training.GetResultResponse
+	(*GetReplayRequest)(nil),             // 35: training.GetReplayRequest
+	(*GetReplayResponse)(nil),            // 36: training.GetReplayResponse
+	(*GetTrainingAccountRequest)(nil),    // 37: training.GetTrainingAccountRequest
+	(*GetTrainingAccountResponse)(nil),   // 38: training.GetTrainingAccountResponse
+	(*ResetTrainingAccountRequest)(nil),  // 39: training.ResetTrainingAccountRequest
+	(*ResetTrainingAccountResponse)(nil), // 40: training.ResetTrainingAccountResponse
+	(*ListTrainingRecordsRequest)(nil),   // 41: training.ListTrainingRecordsRequest
+	(*ListTrainingRecordsResponse)(nil),  // 42: training.ListTrainingRecordsResponse
+	(*GetTrainingHeatmapRequest)(nil),    // 43: training.GetTrainingHeatmapRequest
+	(*GetTrainingHeatmapResponse)(nil),   // 44: training.GetTrainingHeatmapResponse
+	(*TrainingSession)(nil),              // 45: training.TrainingSession
+	(*KLineBar)(nil),                     // 46: training.KLineBar
+	(*TrainingPosition)(nil),             // 47: training.TrainingPosition
+	(*TrainingOrder)(nil),                // 48: training.TrainingOrder
+	(*TrainingTrade)(nil),                // 49: training.TrainingTrade
+	(*AccountSnapshot)(nil),              // 50: training.AccountSnapshot
+	(*TrainingResult)(nil),               // 51: training.TrainingResult
+	(*TrainingAccount)(nil),              // 52: training.TrainingAccount
+	(*TrainingHeatmapItem)(nil),          // 53: training.TrainingHeatmapItem
+	(*v1.PageRequest)(nil),               // 54: common.PageRequest
+	(*v1.PageResponse)(nil),              // 55: common.PageResponse
 }
 var file_api_training_v1_training_proto_depIdxs = []int32{
 	6,  // 0: training.OrderConfig.default_time_in_force:type_name -> training.TimeInForce
@@ -4465,87 +4569,90 @@ var file_api_training_v1_training_proto_depIdxs = []int32{
 	14, // 6: training.CreateTrainingResponse.opportunities:type_name -> training.TrainingOpportunity
 	1,  // 7: training.TrainingOpportunity.status:type_name -> training.OpportunityStatus
 	14, // 8: training.ListOpportunitiesResponse.opportunities:type_name -> training.TrainingOpportunity
-	43, // 9: training.StartSessionResponse.session:type_name -> training.TrainingSession
-	43, // 10: training.GetSessionResponse.session:type_name -> training.TrainingSession
-	44, // 11: training.ListSessionBarsResponse.bars:type_name -> training.KLineBar
-	43, // 12: training.AdvanceStageResponse.session:type_name -> training.TrainingSession
-	49, // 13: training.AdvanceStageResponse.result:type_name -> training.TrainingResult
-	4,  // 14: training.PlaceOrderRequest.side:type_name -> training.OrderSide
-	5,  // 15: training.PlaceOrderRequest.order_type:type_name -> training.OrderType
-	6,  // 16: training.PlaceOrderRequest.time_in_force:type_name -> training.TimeInForce
-	46, // 17: training.PlaceOrderResponse.order:type_name -> training.TrainingOrder
-	47, // 18: training.PlaceOrderResponse.trade:type_name -> training.TrainingTrade
-	43, // 19: training.PlaceOrderResponse.session:type_name -> training.TrainingSession
-	46, // 20: training.CancelOrderResponse.order:type_name -> training.TrainingOrder
-	43, // 21: training.CancelOrderResponse.session:type_name -> training.TrainingSession
-	49, // 22: training.CompleteSessionResponse.result:type_name -> training.TrainingResult
-	49, // 23: training.GetResultResponse.result:type_name -> training.TrainingResult
-	44, // 24: training.GetReplayResponse.bars:type_name -> training.KLineBar
-	46, // 25: training.GetReplayResponse.orders:type_name -> training.TrainingOrder
-	47, // 26: training.GetReplayResponse.trades:type_name -> training.TrainingTrade
-	48, // 27: training.GetReplayResponse.snapshots:type_name -> training.AccountSnapshot
-	49, // 28: training.GetReplayResponse.result:type_name -> training.TrainingResult
-	43, // 29: training.GetReplayResponse.session:type_name -> training.TrainingSession
-	50, // 30: training.GetTrainingAccountResponse.account:type_name -> training.TrainingAccount
-	50, // 31: training.ResetTrainingAccountResponse.account:type_name -> training.TrainingAccount
-	52, // 32: training.ListTrainingRecordsRequest.page:type_name -> common.PageRequest
-	49, // 33: training.ListTrainingRecordsResponse.records:type_name -> training.TrainingResult
-	53, // 34: training.ListTrainingRecordsResponse.page:type_name -> common.PageResponse
-	51, // 35: training.GetTrainingHeatmapResponse.items:type_name -> training.TrainingHeatmapItem
-	2,  // 36: training.TrainingSession.status:type_name -> training.SessionStatus
-	0,  // 37: training.TrainingSession.mode:type_name -> training.TrainingMode
-	3,  // 38: training.TrainingSession.current_stage:type_name -> training.KLineStage
-	45, // 39: training.TrainingSession.position:type_name -> training.TrainingPosition
-	44, // 40: training.TrainingSession.revealed_bars:type_name -> training.KLineBar
-	46, // 41: training.TrainingSession.orders:type_name -> training.TrainingOrder
-	47, // 42: training.TrainingSession.trades:type_name -> training.TrainingTrade
-	48, // 43: training.TrainingSession.account_snapshot:type_name -> training.AccountSnapshot
-	8,  // 44: training.TrainingSession.fee_config:type_name -> training.FeeConfig
-	10, // 45: training.TrainingSession.order_config:type_name -> training.OrderConfig
-	11, // 46: training.TrainingSession.margin_config:type_name -> training.MarginConfig
-	4,  // 47: training.TrainingOrder.side:type_name -> training.OrderSide
-	5,  // 48: training.TrainingOrder.order_type:type_name -> training.OrderType
-	3,  // 49: training.TrainingOrder.stage:type_name -> training.KLineStage
-	6,  // 50: training.TrainingOrder.time_in_force:type_name -> training.TimeInForce
-	7,  // 51: training.TrainingOrder.status:type_name -> training.OrderStatus
-	4,  // 52: training.TrainingTrade.side:type_name -> training.OrderSide
-	3,  // 53: training.TrainingTrade.stage:type_name -> training.KLineStage
-	3,  // 54: training.AccountSnapshot.stage:type_name -> training.KLineStage
-	12, // 55: training.TrainingService.CreateTraining:input_type -> training.CreateTrainingRequest
-	15, // 56: training.TrainingService.ListOpportunities:input_type -> training.ListOpportunitiesRequest
-	17, // 57: training.TrainingService.StartSession:input_type -> training.StartSessionRequest
-	19, // 58: training.TrainingService.GetSession:input_type -> training.GetSessionRequest
-	21, // 59: training.TrainingService.ListSessionBars:input_type -> training.ListSessionBarsRequest
-	23, // 60: training.TrainingService.AdvanceStage:input_type -> training.AdvanceStageRequest
-	25, // 61: training.TrainingService.PlaceOrder:input_type -> training.PlaceOrderRequest
-	27, // 62: training.TrainingService.CancelOrder:input_type -> training.CancelOrderRequest
-	29, // 63: training.TrainingService.CompleteSession:input_type -> training.CompleteSessionRequest
-	31, // 64: training.TrainingService.GetResult:input_type -> training.GetResultRequest
-	33, // 65: training.TrainingService.GetReplay:input_type -> training.GetReplayRequest
-	35, // 66: training.TrainingService.GetTrainingAccount:input_type -> training.GetTrainingAccountRequest
-	37, // 67: training.TrainingService.ResetTrainingAccount:input_type -> training.ResetTrainingAccountRequest
-	39, // 68: training.TrainingService.ListTrainingRecords:input_type -> training.ListTrainingRecordsRequest
-	41, // 69: training.TrainingService.GetTrainingHeatmap:input_type -> training.GetTrainingHeatmapRequest
-	13, // 70: training.TrainingService.CreateTraining:output_type -> training.CreateTrainingResponse
-	16, // 71: training.TrainingService.ListOpportunities:output_type -> training.ListOpportunitiesResponse
-	18, // 72: training.TrainingService.StartSession:output_type -> training.StartSessionResponse
-	20, // 73: training.TrainingService.GetSession:output_type -> training.GetSessionResponse
-	22, // 74: training.TrainingService.ListSessionBars:output_type -> training.ListSessionBarsResponse
-	24, // 75: training.TrainingService.AdvanceStage:output_type -> training.AdvanceStageResponse
-	26, // 76: training.TrainingService.PlaceOrder:output_type -> training.PlaceOrderResponse
-	28, // 77: training.TrainingService.CancelOrder:output_type -> training.CancelOrderResponse
-	30, // 78: training.TrainingService.CompleteSession:output_type -> training.CompleteSessionResponse
-	32, // 79: training.TrainingService.GetResult:output_type -> training.GetResultResponse
-	34, // 80: training.TrainingService.GetReplay:output_type -> training.GetReplayResponse
-	36, // 81: training.TrainingService.GetTrainingAccount:output_type -> training.GetTrainingAccountResponse
-	38, // 82: training.TrainingService.ResetTrainingAccount:output_type -> training.ResetTrainingAccountResponse
-	40, // 83: training.TrainingService.ListTrainingRecords:output_type -> training.ListTrainingRecordsResponse
-	42, // 84: training.TrainingService.GetTrainingHeatmap:output_type -> training.GetTrainingHeatmapResponse
-	70, // [70:85] is the sub-list for method output_type
-	55, // [55:70] is the sub-list for method input_type
-	55, // [55:55] is the sub-list for extension type_name
-	55, // [55:55] is the sub-list for extension extendee
-	0,  // [0:55] is the sub-list for field type_name
+	45, // 9: training.StartSessionResponse.session:type_name -> training.TrainingSession
+	45, // 10: training.GetSessionResponse.session:type_name -> training.TrainingSession
+	45, // 11: training.GetActiveSessionResponse.session:type_name -> training.TrainingSession
+	46, // 12: training.ListSessionBarsResponse.bars:type_name -> training.KLineBar
+	45, // 13: training.AdvanceStageResponse.session:type_name -> training.TrainingSession
+	51, // 14: training.AdvanceStageResponse.result:type_name -> training.TrainingResult
+	4,  // 15: training.PlaceOrderRequest.side:type_name -> training.OrderSide
+	5,  // 16: training.PlaceOrderRequest.order_type:type_name -> training.OrderType
+	6,  // 17: training.PlaceOrderRequest.time_in_force:type_name -> training.TimeInForce
+	48, // 18: training.PlaceOrderResponse.order:type_name -> training.TrainingOrder
+	49, // 19: training.PlaceOrderResponse.trade:type_name -> training.TrainingTrade
+	45, // 20: training.PlaceOrderResponse.session:type_name -> training.TrainingSession
+	48, // 21: training.CancelOrderResponse.order:type_name -> training.TrainingOrder
+	45, // 22: training.CancelOrderResponse.session:type_name -> training.TrainingSession
+	51, // 23: training.CompleteSessionResponse.result:type_name -> training.TrainingResult
+	51, // 24: training.GetResultResponse.result:type_name -> training.TrainingResult
+	46, // 25: training.GetReplayResponse.bars:type_name -> training.KLineBar
+	48, // 26: training.GetReplayResponse.orders:type_name -> training.TrainingOrder
+	49, // 27: training.GetReplayResponse.trades:type_name -> training.TrainingTrade
+	50, // 28: training.GetReplayResponse.snapshots:type_name -> training.AccountSnapshot
+	51, // 29: training.GetReplayResponse.result:type_name -> training.TrainingResult
+	45, // 30: training.GetReplayResponse.session:type_name -> training.TrainingSession
+	52, // 31: training.GetTrainingAccountResponse.account:type_name -> training.TrainingAccount
+	52, // 32: training.ResetTrainingAccountResponse.account:type_name -> training.TrainingAccount
+	54, // 33: training.ListTrainingRecordsRequest.page:type_name -> common.PageRequest
+	51, // 34: training.ListTrainingRecordsResponse.records:type_name -> training.TrainingResult
+	55, // 35: training.ListTrainingRecordsResponse.page:type_name -> common.PageResponse
+	53, // 36: training.GetTrainingHeatmapResponse.items:type_name -> training.TrainingHeatmapItem
+	2,  // 37: training.TrainingSession.status:type_name -> training.SessionStatus
+	0,  // 38: training.TrainingSession.mode:type_name -> training.TrainingMode
+	3,  // 39: training.TrainingSession.current_stage:type_name -> training.KLineStage
+	47, // 40: training.TrainingSession.position:type_name -> training.TrainingPosition
+	46, // 41: training.TrainingSession.revealed_bars:type_name -> training.KLineBar
+	48, // 42: training.TrainingSession.orders:type_name -> training.TrainingOrder
+	49, // 43: training.TrainingSession.trades:type_name -> training.TrainingTrade
+	50, // 44: training.TrainingSession.account_snapshot:type_name -> training.AccountSnapshot
+	8,  // 45: training.TrainingSession.fee_config:type_name -> training.FeeConfig
+	10, // 46: training.TrainingSession.order_config:type_name -> training.OrderConfig
+	11, // 47: training.TrainingSession.margin_config:type_name -> training.MarginConfig
+	4,  // 48: training.TrainingOrder.side:type_name -> training.OrderSide
+	5,  // 49: training.TrainingOrder.order_type:type_name -> training.OrderType
+	3,  // 50: training.TrainingOrder.stage:type_name -> training.KLineStage
+	6,  // 51: training.TrainingOrder.time_in_force:type_name -> training.TimeInForce
+	7,  // 52: training.TrainingOrder.status:type_name -> training.OrderStatus
+	4,  // 53: training.TrainingTrade.side:type_name -> training.OrderSide
+	3,  // 54: training.TrainingTrade.stage:type_name -> training.KLineStage
+	3,  // 55: training.AccountSnapshot.stage:type_name -> training.KLineStage
+	12, // 56: training.TrainingService.CreateTraining:input_type -> training.CreateTrainingRequest
+	15, // 57: training.TrainingService.ListOpportunities:input_type -> training.ListOpportunitiesRequest
+	17, // 58: training.TrainingService.StartSession:input_type -> training.StartSessionRequest
+	19, // 59: training.TrainingService.GetSession:input_type -> training.GetSessionRequest
+	21, // 60: training.TrainingService.GetActiveSession:input_type -> training.GetActiveSessionRequest
+	23, // 61: training.TrainingService.ListSessionBars:input_type -> training.ListSessionBarsRequest
+	25, // 62: training.TrainingService.AdvanceStage:input_type -> training.AdvanceStageRequest
+	27, // 63: training.TrainingService.PlaceOrder:input_type -> training.PlaceOrderRequest
+	29, // 64: training.TrainingService.CancelOrder:input_type -> training.CancelOrderRequest
+	31, // 65: training.TrainingService.CompleteSession:input_type -> training.CompleteSessionRequest
+	33, // 66: training.TrainingService.GetResult:input_type -> training.GetResultRequest
+	35, // 67: training.TrainingService.GetReplay:input_type -> training.GetReplayRequest
+	37, // 68: training.TrainingService.GetTrainingAccount:input_type -> training.GetTrainingAccountRequest
+	39, // 69: training.TrainingService.ResetTrainingAccount:input_type -> training.ResetTrainingAccountRequest
+	41, // 70: training.TrainingService.ListTrainingRecords:input_type -> training.ListTrainingRecordsRequest
+	43, // 71: training.TrainingService.GetTrainingHeatmap:input_type -> training.GetTrainingHeatmapRequest
+	13, // 72: training.TrainingService.CreateTraining:output_type -> training.CreateTrainingResponse
+	16, // 73: training.TrainingService.ListOpportunities:output_type -> training.ListOpportunitiesResponse
+	18, // 74: training.TrainingService.StartSession:output_type -> training.StartSessionResponse
+	20, // 75: training.TrainingService.GetSession:output_type -> training.GetSessionResponse
+	22, // 76: training.TrainingService.GetActiveSession:output_type -> training.GetActiveSessionResponse
+	24, // 77: training.TrainingService.ListSessionBars:output_type -> training.ListSessionBarsResponse
+	26, // 78: training.TrainingService.AdvanceStage:output_type -> training.AdvanceStageResponse
+	28, // 79: training.TrainingService.PlaceOrder:output_type -> training.PlaceOrderResponse
+	30, // 80: training.TrainingService.CancelOrder:output_type -> training.CancelOrderResponse
+	32, // 81: training.TrainingService.CompleteSession:output_type -> training.CompleteSessionResponse
+	34, // 82: training.TrainingService.GetResult:output_type -> training.GetResultResponse
+	36, // 83: training.TrainingService.GetReplay:output_type -> training.GetReplayResponse
+	38, // 84: training.TrainingService.GetTrainingAccount:output_type -> training.GetTrainingAccountResponse
+	40, // 85: training.TrainingService.ResetTrainingAccount:output_type -> training.ResetTrainingAccountResponse
+	42, // 86: training.TrainingService.ListTrainingRecords:output_type -> training.ListTrainingRecordsResponse
+	44, // 87: training.TrainingService.GetTrainingHeatmap:output_type -> training.GetTrainingHeatmapResponse
+	72, // [72:88] is the sub-list for method output_type
+	56, // [56:72] is the sub-list for method input_type
+	56, // [56:56] is the sub-list for extension type_name
+	56, // [56:56] is the sub-list for extension extendee
+	0,  // [0:56] is the sub-list for field type_name
 }
 
 func init() { file_api_training_v1_training_proto_init() }
@@ -4559,7 +4666,7 @@ func file_api_training_v1_training_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_training_v1_training_proto_rawDesc), len(file_api_training_v1_training_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   44,
+			NumMessages:   46,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
