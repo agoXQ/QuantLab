@@ -5,13 +5,17 @@ import (
 	"testing"
 	"time"
 
+	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	"github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy"
 	f "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 )
 
 func TestBacktestFormulaStackEnforcesPublicCapabilities(t *testing.T) {
-	compiler, evaluator := buildFormulaStack()
+	compiler, evaluator := buildFormulaStackWithDailyFields(false)
 	ctx := context.Background()
 	for _, expression := range []string{"ROE > 15", "ATR(C,14)", "OBV(C,V)", `TF("5m",C)`} {
 		compiled, err := compiler.Compile(ctx, expression)
@@ -36,7 +40,7 @@ func TestBacktestFormulaStackEnforcesPublicCapabilities(t *testing.T) {
 }
 
 func TestBacktestStackEvaluatesHistoricalCombinations(t *testing.T) {
-	_, evaluator := buildFormulaStack()
+	_, evaluator := buildFormulaStackWithDailyFields(false)
 	port := dataport.NewInMemory()
 	start := time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)
 	bars := make([]series.Bar, 5)
@@ -59,4 +63,51 @@ func TestBacktestStackEvaluatesHistoricalCombinations(t *testing.T) {
 			t.Fatalf("%s result=%+v want selected=%v", expression, result.Result, want)
 		}
 	}
+}
+
+func TestBacktestReplayUsesHistoricalDailyFields(t *testing.T) {
+	_, evaluator := buildFormulaStackWithDailyFields(true)
+	data := replayDailyFields{InMemory: dataport.NewInMemory()}
+	executor := strategy.NewFormulaExecutor(evaluator, data)
+	asOf := time.Date(2025, 12, 10, 0, 0, 0, 0, time.UTC)
+	req := domexec.Request{
+		Formula:  "SUM(SUPER_LARGE_NET_INFLOW,2) > 4 AND DAILY_IS_ST = 0",
+		Universe: []string{"S"}, AsOfDate: asOf, LookbackBars: 2,
+		Bars: map[string][]dommarket.Bar{
+			"S": {
+				{TradeDate: asOf.AddDate(0, 0, -1), Close: 10},
+				{TradeDate: asOf, Close: 11},
+				{TradeDate: asOf.AddDate(0, 0, 1), Close: 12},
+			},
+		},
+		RuntimeCache: map[string]any{},
+	}
+	result, err := executor.Execute(context.Background(), req)
+	if err != nil || len(result.Signals) != 1 || result.Signals[0].StockCode != "S" {
+		t.Fatalf("daily fields missing from replay: %+v, %v", result, err)
+	}
+	req.AsOfDate = asOf.AddDate(0, 0, -1)
+	result, err = executor.Execute(context.Background(), req)
+	if err != nil || len(result.Signals) != 0 {
+		t.Fatalf("earlier replay must not have two dates of daily fields: %+v, %v", result, err)
+	}
+}
+
+type replayDailyFields struct {
+	*dataport.InMemory
+}
+
+func (p replayDailyFields) LoadDailyFieldBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	return p.LoadBars(ctx, req)
+}
+
+func (p replayDailyFields) LoadDailyFields(_ context.Context, asOf time.Time, _ []string, bars map[string][]series.Bar) error {
+	for _, stockBars := range bars {
+		for i, bar := range stockBars {
+			if !bar.Timestamp.After(asOf) {
+				stockBars[i].DailyFields = map[string]float64{"SUPER_LARGE_NET_INFLOW": 3, "DAILY_IS_ST": 0}
+			}
+		}
+	}
+	return nil
 }

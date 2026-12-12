@@ -44,7 +44,7 @@ func run() error {
 	mode := flag.String("mode", "incremental", "backfill or incremental")
 	startArg := flag.String("start", "", "first calendar date, YYYY-MM-DD (backfill defaults to "+defaultBackfillStart+")")
 	endArg := flag.String("end", last.Format(time.DateOnly), "last calendar date, YYYY-MM-DD")
-	requested := flag.String("datasets", "daily,index_daily,daily_basic,fund_daily,etf_share_size,dc_daily,dc_index,dc_member,stock_basic,etf_basic,moneyflow_mkt_dc,moneyflow_ind_dc,moneyflow_dc,bak_daily", "comma-separated API names")
+	requested := flag.String("datasets", "daily,index_daily,daily_basic,fund_daily,etf_share_size,dc_daily,dc_index,dc_member,stock_basic,etf_basic,moneyflow_mkt_dc,moneyflow_ind_dc,moneyflow_dc,bak_daily,stk_limit,stock_st,suspend_d", "comma-separated API names")
 	maxSessions := flag.Int("max-sessions", 0, "historical batch size per dataset; 0 processes the whole range")
 	repairDays := flag.Int("repair-days", 45, "look back this many calendar days for missing incremental batches")
 	refresh := flag.Int("refresh-days", 7, "recent calendar days refreshed by incremental runs")
@@ -301,7 +301,7 @@ func syncDays(ctx context.Context, provider source, store *marketingest.Store, a
 				return fmt.Errorf("aborted after %d consecutive source errors: %w", consecutiveErrors, firstFailure)
 			}
 			continue
-		case len(rows) == 0:
+		case len(rows) == 0 && api != "suspend_d":
 			waiting++
 			if err = store.RecordPending(ctx, api, day, "empty", "no rows for open session"); err != nil {
 				return err

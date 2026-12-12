@@ -124,17 +124,27 @@ func (s *Store) LastLoadedDates(ctx context.Context, end time.Time) (map[string]
 	return dates, rows.Err()
 }
 
+func fieldVersion(dataset string) int {
+	switch dataset {
+	case "daily_basic", "moneyflow_dc":
+		return 2
+	default:
+		return 1
+	}
+}
+
 // HistoricalAttempts reports completed sessions and sessions whose recent
 // failures should cool down while the backfill advances to untried dates.
 func (s *Store) HistoricalAttempts(ctx context.Context, dataset string, start, end time.Time) (map[string]string, error) {
 	rows, err := s.lock.QueryContext(ctx, `
   SELECT trade_date::text, CASE
-    WHEN status='complete' THEN 'complete'
+    WHEN status='complete' AND field_version >= $5 THEN 'complete'
+    WHEN status='complete' THEN ''
     WHEN last_attempt_at >= now() - interval '7 days' THEN 'cooldown'
     ELSE 'retry'
   END
   FROM market_ingest.batch WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4`,
-		s.source, dataset, start, end)
+		s.source, dataset, start, end, fieldVersion(dataset))
 	if err != nil {
 		return nil, err
 	}
@@ -153,8 +163,8 @@ func (s *Store) HistoricalAttempts(ctx context.Context, dataset string, start, e
 func (s *Store) CompleteDates(ctx context.Context, dataset string, start, end time.Time) (map[string]bool, error) {
 	rows, err := s.lock.QueryContext(ctx, `
 		SELECT trade_date FROM market_ingest.batch
-		WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4 AND status='complete'`,
-		s.source, dataset, start, end)
+		WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4 AND status='complete' AND field_version >= $5`,
+		s.source, dataset, start, end, fieldVersion(dataset))
 	if err != nil {
 		return nil, err
 	}
@@ -172,19 +182,20 @@ func (s *Store) CompleteDates(ctx context.Context, dataset string, start, end ti
 
 const recordBatch = `
 	INSERT INTO market_ingest.batch
-		(source,dataset,trade_date,status,row_count,last_success_at,detail)
-	VALUES ($1,$2,$3,$4,$5,CASE WHEN $4='complete' THEN now() END,$6)
+		(source,dataset,trade_date,status,row_count,last_success_at,detail,field_version)
+	VALUES ($1,$2,$3,$4,$5,CASE WHEN $4='complete' THEN now() END,$6,$7)
 	ON CONFLICT (source,dataset,trade_date) DO UPDATE
 	SET status=EXCLUDED.status,
 		row_count=CASE WHEN EXCLUDED.status='complete' THEN EXCLUDED.row_count ELSE market_ingest.batch.row_count END,
 		attempts=market_ingest.batch.attempts+1, last_attempt_at=now(),
 		last_success_at=COALESCE(EXCLUDED.last_success_at,market_ingest.batch.last_success_at),
-		detail=EXCLUDED.detail`
+		detail=EXCLUDED.detail,
+		field_version=CASE WHEN EXCLUDED.status='complete' THEN EXCLUDED.field_version ELSE market_ingest.batch.field_version END`
 
 // RecordPending leaves any previously committed observations usable and records
 // the failed refresh or empty/partial first load for a later retry.
 func (s *Store) RecordPending(ctx context.Context, dataset string, date time.Time, status, detail string) error {
-	_, err := s.lock.ExecContext(ctx, recordBatch, s.source, dataset, date, status, 0, detail)
+	_, err := s.lock.ExecContext(ctx, recordBatch, s.source, dataset, date, status, 0, detail, 1)
 	return err
 }
 
@@ -207,7 +218,11 @@ var moneyFlowSQL = datasetSQL{
    net_amount,net_amount_rate,super_large_net,large_net,medium_net,small_net)
   SELECT $1,$2,$3,coalesce(ts_code,''),name,content_type,pct_change,
    CASE WHEN $2='moneyflow_dc' THEN net_amount*10000 ELSE net_amount END,
-   net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount
+   net_amount_rate,
+   buy_elg_amount * CASE WHEN $2='moneyflow_dc' THEN 10000 ELSE 1 END,
+   buy_lg_amount * CASE WHEN $2='moneyflow_dc' THEN 10000 ELSE 1 END,
+   buy_md_amount * CASE WHEN $2='moneyflow_dc' THEN 10000 ELSE 1 END,
+   buy_sm_amount * CASE WHEN $2='moneyflow_dc' THEN 10000 ELSE 1 END
   FROM jsonb_to_recordset($4::jsonb) r(ts_code text,name text,content_type text,pct_change numeric,
    net_amount numeric,net_amount_rate numeric,buy_elg_amount numeric,buy_lg_amount numeric,
    buy_md_amount numeric,buy_sm_amount numeric)`,
@@ -230,10 +245,30 @@ var datasets = map[string]datasetSQL{
 	"daily_basic": {
 		`DELETE FROM market_ingest.stock_daily_metric WHERE source=$1 AND $2='daily_basic' AND trade_date=$3`,
 		`INSERT INTO market_ingest.stock_daily_metric
-		    (source,trade_date,ts_code,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv)
+		    (source,trade_date,ts_code,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv,volume_ratio,turnover_rate_f,total_share,float_share,free_share,dv_ttm)
 		  SELECT $1,$3,r.* FROM jsonb_to_recordset($4::jsonb)
-		  AS r(ts_code text,turnover_rate numeric,pe numeric,pe_ttm numeric,pb numeric,ps numeric,ps_ttm numeric,dv_ratio numeric,total_mv numeric,circ_mv numeric)
+		  AS r(ts_code text,turnover_rate numeric,pe numeric,pe_ttm numeric,pb numeric,ps numeric,ps_ttm numeric,dv_ratio numeric,total_mv numeric,circ_mv numeric,
+		       volume_ratio numeric,turnover_rate_f numeric,total_share numeric,float_share numeric,free_share numeric,dv_ttm numeric)
 		  WHERE $2='daily_basic'`,
+	},
+	"stk_limit": {
+		`DELETE FROM market_ingest.stock_price_limit WHERE source=$1 AND $2='stk_limit' AND trade_date=$3`,
+		`INSERT INTO market_ingest.stock_price_limit
+		  SELECT $1,$3,r.* FROM jsonb_to_recordset($4::jsonb)
+		  AS r(ts_code text,up_limit numeric,down_limit numeric) WHERE $2='stk_limit'`,
+	},
+	"stock_st": {
+		`DELETE FROM market_ingest.stock_st WHERE source=$1 AND $2='stock_st' AND trade_date=$3`,
+		`INSERT INTO market_ingest.stock_st
+		  SELECT $1,$3,r.* FROM jsonb_to_recordset($4::jsonb)
+		  AS r(ts_code text,name text) WHERE $2='stock_st'`,
+	},
+	"suspend_d": {
+		`DELETE FROM market_ingest.stock_suspension WHERE source=$1 AND $2='suspend_d' AND trade_date=$3`,
+		`INSERT INTO market_ingest.stock_suspension
+		  SELECT $1,$3,r.ts_code,r.suspend_type,coalesce(r.suspend_timing,'')
+		  FROM jsonb_to_recordset($4::jsonb)
+		  AS r(ts_code text,suspend_type text,suspend_timing text) WHERE $2='suspend_d'`,
 	},
 	"etf_share_size": {
 		`DELETE FROM market_ingest.etf_daily_share WHERE source=$1 AND $2='etf_share_size' AND trade_date=$3`,
@@ -266,8 +301,11 @@ var datasets = map[string]datasetSQL{
 // Save atomically replaces a complete day, including rows deleted upstream.
 func (s *Store) Save(ctx context.Context, dataset string, date time.Time, rows []map[string]any) error {
 	statements, ok := datasets[dataset]
-	if !ok || len(rows) == 0 {
+	if !ok || (len(rows) == 0 && dataset != "suspend_d") {
 		return errors.New("cannot commit an unknown or empty dataset")
+	}
+	if rows == nil {
+		rows = []map[string]any{}
 	}
 	data, err := json.Marshal(rows)
 	if err != nil {
@@ -297,7 +335,7 @@ func (s *Store) Save(ctx context.Context, dataset string, date time.Time, rows [
 			return err
 		}
 	}
-	if _, err := tx.ExecContext(ctx, recordBatch, s.source, dataset, date, "complete", len(rows), ""); err != nil {
+	if _, err := tx.ExecContext(ctx, recordBatch, s.source, dataset, date, "complete", len(rows), "", fieldVersion(dataset)); err != nil {
 		return err
 	}
 	return tx.Commit()

@@ -68,7 +68,7 @@ func (s *ohlcvService) checkNode(node ast.Node) error {
 			return fmt.Errorf("变量 %s 已下架：当前仅提供开高低收、成交量和成交额", n.Name)
 		}
 		if !s.dailyFields && domainVar.IsDailyField(n.Name) {
-			return fmt.Errorf("变量 %s 需要 DaoShare 日线数据，可在公式试算和选股中使用", n.Name)
+			return fmt.Errorf("变量 %s 需要配置 DaoShare 日线数据", n.Name)
 		}
 	case *ast.Assignment:
 		if unavailableVariable(n.Name) {

@@ -76,13 +76,14 @@ func buildMarketStack(c config.MarketDataConfig) (marketStack, error) {
 	provider := infraMarketData.NewFromMarketServiceWithBars(svc, barRepo, adjustment)
 
 	dataPort, err := infraDataport.NewRepository(infraDataport.RepositoryConfig{
-		Bars:       deps.Bars,
-		Securities: deps.Securities,
-		Financials: deps.Financials,
-		Factors:    deps.Factors,
-		Versions:   deps.DataVersions,
-		Adjuster:   deps.Adjuster,
-		Adjustment: adjustment,
+		Bars:          deps.Bars,
+		Securities:    deps.Securities,
+		Financials:    deps.Financials,
+		Factors:       deps.Factors,
+		Versions:      deps.DataVersions,
+		Adjuster:      deps.Adjuster,
+		Adjustment:    adjustment,
+		DailyFieldsDB: db,
 	})
 	if err != nil {
 		_ = db.Close()

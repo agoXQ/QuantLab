@@ -123,6 +123,16 @@ func (p replayDataPort) LoadFinancialsLatest(ctx context.Context, req domainEval
 	return p.cachedFallback().LoadFinancialsLatest(ctx, req)
 }
 
+func (p replayDataPort) LoadDailyFieldBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	// Replay uses the simulation's trade dates and lookback for both price
+	// and daily-field formulas.
+	return p.LoadBars(ctx, req)
+}
+
+func (p replayDataPort) LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]series.Bar) error {
+	return cachingDataPort{inner: p.fallback}.LoadDailyFields(ctx, asOf, fields, bars)
+}
+
 func (p replayDataPort) cachedFallback() domainEval.DataPort {
 	if p.cache == nil {
 		return p.fallback
@@ -165,6 +175,22 @@ func (p cachingDataPort) LoadFinancialsLatest(ctx context.Context, req domainEva
 	}
 	p.cache.storeFinancials(key, out)
 	return out, nil
+}
+
+func (p cachingDataPort) LoadDailyFieldBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	port, ok := p.inner.(domainEval.DailyFieldsPort)
+	if !ok {
+		return nil, fmt.Errorf("strategy: DaoShare daily data unavailable")
+	}
+	return port.LoadDailyFieldBars(ctx, req)
+}
+
+func (p cachingDataPort) LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]series.Bar) error {
+	port, ok := p.inner.(domainEval.DailyFieldsPort)
+	if !ok {
+		return fmt.Errorf("strategy: DaoShare daily data unavailable")
+	}
+	return port.LoadDailyFields(ctx, asOf, fields, bars)
 }
 
 func marketBarsToSeries(bars []dommarket.Bar) []series.Bar {

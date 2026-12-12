@@ -24,7 +24,10 @@ var dailyFields = map[string]string{
 	"daily":            priceFields,
 	"index_daily":      priceFields,
 	"fund_daily":       priceFields,
-	"daily_basic":      "ts_code,trade_date,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv",
+	"daily_basic":      "ts_code,trade_date,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv,volume_ratio,turnover_rate_f,total_share,float_share,free_share,dv_ttm",
+	"stk_limit":        "ts_code,trade_date,up_limit,down_limit",
+	"stock_st":         "ts_code,trade_date,name",
+	"suspend_d":        "ts_code,trade_date,suspend_type,suspend_timing",
 	"bak_daily":        "ts_code,trade_date,selling,buying",
 	"etf_share_size":   "ts_code,trade_date,etf_name,exchange,total_share,total_size,nav,close",
 	"dc_daily":         "ts_code,trade_date,close,pct_change,amount,category",
@@ -32,7 +35,7 @@ var dailyFields = map[string]string{
 	"dc_member":        "ts_code,trade_date,con_code,name",
 	"moneyflow_mkt_dc": marketFlowFields,
 	"moneyflow_ind_dc": "trade_date,ts_code,name,content_type,pct_change,net_amount,net_amount_rate",
-	"moneyflow_dc":     "trade_date,ts_code,name,pct_change,net_amount,net_amount_rate",
+	"moneyflow_dc":     "trade_date,ts_code,name,pct_change,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount",
 }
 
 var referenceFields = map[string]string{
@@ -205,6 +208,9 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 		}
 		return date, nil
 	}
+	if api == "stk_limit" && (row["up_limit"] == nil && row["down_limit"] == nil) {
+		return "", fmt.Errorf("stk_limit returned no limits for %s", code)
+	}
 	if api == "daily" && tushare.IsNoTradeDaily(row) {
 		return code + ":" + date, nil
 	}
@@ -221,6 +227,14 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 			return "", fmt.Errorf("%s returned inconsistent OHLC for %s", api, code)
 		}
 	}
+	if api == "suspend_d" {
+		kind, _ := row["suspend_type"].(string)
+		if kind != "S" && kind != "R" {
+			return "", fmt.Errorf("invalid suspension type %q", kind)
+		}
+		timing, _ := row["suspend_timing"].(string)
+		return code + ":" + date + ":" + kind + ":" + timing, nil
+	}
 	if api == "dc_member" {
 		member, _ := row["con_code"].(string)
 		if !fullCode.MatchString(member) {
@@ -236,7 +250,9 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 func (s source) pages(ctx context.Context, api, fields string, params map[string]any, key func(map[string]any) (string, error)) ([]map[string]any, error) {
 	limit := 2000
 	switch api {
-	case "daily", "daily_basic", "bak_daily", "dc_member", "moneyflow_dc":
+	case "stock_st", "suspend_d":
+		limit = 1000
+	case "daily", "daily_basic", "bak_daily", "dc_member", "moneyflow_dc", "stk_limit":
 		limit = 5000
 	}
 	names := strings.Split(fields, ",")
@@ -253,6 +269,9 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 		if len(data.Items) == 0 {
 			if data.HasMore {
 				return nil, fmt.Errorf("%s has_more on an empty page", api)
+			}
+			if api == "suspend_d" && offset == 0 && data.Index("suspend_type") < 0 {
+				return nil, errors.New("suspend_d returned an empty response without its schema")
 			}
 			return all, nil
 		}

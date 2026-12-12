@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS market_ingest.batch (
     PRIMARY KEY (source, dataset, trade_date)
 );
 
+ALTER TABLE market_ingest.batch ADD COLUMN IF NOT EXISTS field_version integer NOT NULL DEFAULT 1;
+
 CREATE TABLE IF NOT EXISTS market_ingest.request_budget (
     source text NOT NULL,
     budget_date date NOT NULL,
@@ -95,16 +97,6 @@ CREATE TABLE IF NOT EXISTS market_ingest.security_reference (
     refreshed_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (source, dataset, ts_code, list_status)
 );
-
-CREATE OR REPLACE VIEW market_ingest.coverage AS
-SELECT source, dataset,
-       min(trade_date) FILTER (WHERE last_success_at IS NOT NULL) AS first_loaded_date,
-       max(trade_date) FILTER (WHERE last_success_at IS NOT NULL) AS last_loaded_date,
-       count(*) FILTER (WHERE status = 'complete') AS complete_days,
-       count(*) FILTER (WHERE status <> 'complete') AS pending_days,
-       max(last_success_at) AS last_success_at
-FROM market_ingest.batch
-GROUP BY source, dataset;
 
 ALTER TABLE market_ingest.security_reference ADD COLUMN IF NOT EXISTS index_code text;
 ALTER TABLE market_ingest.security_reference ADD COLUMN IF NOT EXISTS index_name text;
@@ -228,3 +220,40 @@ CREATE TABLE IF NOT EXISTS market_ingest.money_flow (
     small_net numeric,
     PRIMARY KEY (source,scope,trade_date,code)
 );
+
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS volume_ratio numeric;
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS turnover_rate_f numeric;
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS total_share numeric;
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS float_share numeric;
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS free_share numeric;
+ALTER TABLE market_ingest.stock_daily_metric ADD COLUMN IF NOT EXISTS dv_ttm numeric;
+
+CREATE TABLE IF NOT EXISTS market_ingest.stock_price_limit (
+    source text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL,
+    up_limit numeric, down_limit numeric,
+    PRIMARY KEY (source, trade_date, ts_code)
+);
+
+CREATE TABLE IF NOT EXISTS market_ingest.stock_st (
+    source text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL, name text,
+    PRIMARY KEY (source, trade_date, ts_code)
+);
+
+CREATE TABLE IF NOT EXISTS market_ingest.stock_suspension (
+    source text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL,
+    suspend_type text NOT NULL CHECK (suspend_type IN ('S','R')),
+    suspend_timing text NOT NULL,
+    PRIMARY KEY (source, trade_date, ts_code, suspend_type, suspend_timing)
+);
+
+CREATE OR REPLACE VIEW market_ingest.coverage AS
+SELECT source, dataset,
+       min(trade_date) FILTER (WHERE last_success_at IS NOT NULL) AS first_loaded_date,
+       max(trade_date) FILTER (WHERE last_success_at IS NOT NULL) AS last_loaded_date,
+       count(*) FILTER (WHERE status = 'complete' AND field_version >=
+           CASE WHEN dataset IN ('daily_basic','moneyflow_dc') THEN 2 ELSE 1 END) AS complete_days,
+       count(*) FILTER (WHERE status <> 'complete' OR field_version <
+           CASE WHEN dataset IN ('daily_basic','moneyflow_dc') THEN 2 ELSE 1 END) AS pending_days,
+       max(last_success_at) AS last_success_at
+FROM market_ingest.batch
+GROUP BY source, dataset;

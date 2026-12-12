@@ -5,6 +5,9 @@ WITH datasets(dataset, available_from) AS (
            ('index_daily', date '2020-01-01'),
            ('daily_basic', date '2020-01-01'),
            ('bak_daily', date '2020-01-01'),
+           ('stk_limit', date '2020-01-01'),
+           ('stock_st', date '2020-01-01'),
+           ('suspend_d', date '2020-01-01'),
            ('fund_daily', date '2020-01-01'),
            ('etf_share_size', date '2020-01-01'),
            ('dc_daily', date '2020-01-01'),
@@ -21,18 +24,23 @@ cutoff AS (
 )
 SELECT d.dataset,
        count(*) AS expected_sessions,
-       count(*) FILTER (WHERE b.status = 'complete') AS complete,
+       count(*) FILTER (WHERE state.complete) AS complete,
+       count(*) FILTER (WHERE b.status = 'complete' AND NOT state.complete) AS needs_field_backfill,
        count(*) FILTER (WHERE b.status IS NOT NULL AND b.status <> 'complete') AS attempted_pending,
        count(*) FILTER (WHERE b.status IS NULL) AS unattempted,
-       min(s.trade_date) FILTER (WHERE b.status IS DISTINCT FROM 'complete') AS first_gap,
-       max(s.trade_date) FILTER (WHERE b.status IS DISTINCT FROM 'complete') AS latest_gap,
-       max(s.trade_date) FILTER (WHERE b.status = 'complete') AS latest_complete
+       min(s.trade_date) FILTER (WHERE NOT state.complete) AS first_gap,
+       max(s.trade_date) FILTER (WHERE NOT state.complete) AS latest_gap,
+       max(s.trade_date) FILTER (WHERE state.complete) AS latest_complete
 FROM datasets d
 CROSS JOIN cutoff c
 JOIN market_ingest.session s ON s.source = 'daoshare' AND s.is_open
     AND s.trade_date BETWEEN d.available_from AND c.last_day
 LEFT JOIN market_ingest.batch b ON b.source = s.source AND b.dataset = d.dataset
     AND b.trade_date = s.trade_date
+CROSS JOIN LATERAL (
+    SELECT coalesce(b.status = 'complete' AND b.field_version >=
+        CASE WHEN d.dataset IN ('daily_basic','moneyflow_dc') THEN 2 ELSE 1 END, false) AS complete
+) state
 GROUP BY d.dataset
 ORDER BY d.dataset;
 

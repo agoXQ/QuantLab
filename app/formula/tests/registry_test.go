@@ -168,8 +168,8 @@ func TestFunctionRegistry_ListFunctionsStableOrder(t *testing.T) {
 func TestVariableRegistry_BuiltinsCount(t *testing.T) {
 	r := infraVar.NewRegistry()
 	vars := r.ListVariables()
-	if len(vars) != 23 {
-		t.Errorf("expected 23 built-in variables, got %d", len(vars))
+	if len(vars) != 45 {
+		t.Errorf("expected 45 built-in variables, got %d", len(vars))
 	}
 }
 

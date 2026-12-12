@@ -5,7 +5,8 @@
 ## 数据范围
 
 - `daily`、`index_daily`、`fund_daily` 保存完整证券代码、未复权 OHLC、昨收、涨跌幅、成交量和成交额。保留接口的原始成交单位。指数范围为上证指数、沪深 300、深证成指和创业板指。
-- `daily_basic` 保存换手率、估值和市值。上游空值保留为 SQL NULL。
+- `daily_basic` 保存换手率、自由流通换手率、量比、估值、市值、股息率以及总股本、流通股本和自由流通股本。上游空值保留为 SQL NULL。
+- `stk_limit`、`stock_st`、`suspend_d` 按交易日保存实际涨跌停价、历史 ST 名单和停复牌事件。停复牌接口明确返回字段齐全的空结果时，记录为当天无事件。
 - `bak_daily` 保存股票逐日内盘（主动卖出）和外盘（主动买入）。入库时将手换算成股。空值保留为 SQL NULL，尚未发布的交易日保留待补状态，由后续任务重试。
 - `etf_share_size` 保存 ETF 份额、规模、净值及收盘价。场内基金日线包含其他场内基金，ETF 看板应通过 `etf_basic` 目录识别 ETF。
 - `dc_daily`、`dc_index`、`dc_member` 保存板块走势、名称与涨跌家数、逐日成分。缺少当日成分时不回填当前名单。
@@ -41,6 +42,18 @@ go run ./cmd/market-backfill --mode incremental
 systemctl list-timers --all 'quantlab-market*'
 journalctl -u quantlab-market-sync.service -u quantlab-market-backfill.service -u quantlab-market-history.service -n 100 --no-pager
 ```
+
+## 公式字段维护
+
+发布时先应用行情库的 `market_ingest` 迁移，并更新 `market-backfill`、`formula`、`backtest` 和前端产物。
+
+盘后任务和历史任务默认包含新增数据集。`daily_basic` 和 `moneyflow_dc` 已提升字段版本，旧数据仍可读取，历史任务会自动重新请求旧版的完整日期。也可以针对本批数据执行一次补采。
+
+```sh
+market-backfill --mode backfill --datasets daily_basic,moneyflow_dc,stk_limit,stock_st,suspend_d --max-sessions 120
+```
+
+按证券和交易日把数据提供给公式试算、选股和连接行情库的回测。股本用股，市值和分单净额用元，换手率和股息率用百分数数值。涨跌停事件用未复权日线与当日官方限价计算。例如 `COUNT(DAILY_CLOSED_AT_UPPER_LIMIT = 1,5) > 0 AND DAILY_IS_ST = 0` 选取近五根日 K 线内收盘封涨停且末日未列入 ST 名单的股票。全日停牌且没有日 K 线的股票不会出现在该日公式选股结果中。缺失状态保留为未知。
 
 ## 验收与追补
 
@@ -78,7 +91,7 @@ ORDER BY trade_date DESC, dataset;
 
 ## 资金流向和热力图
 
-资金接口 `GET /api/v1/markets/funds?date=YYYY-MM-DD` 读取东方财富大盘、板块和个股资金。返回指定交易日的主力净额、单量构成、近 20 个交易日趋势，以及行业、概念、地域和个股净流入、净流出排名。省略日期时使用最近已同步的大盘资金交易日。个股主力净额从万元转换为元；大盘和板块已由数据源按元提供。板块和板块成分报价接口附带同日主力净额，缺失值保留为空。
+资金接口 `GET /api/v1/markets/funds?date=YYYY-MM-DD` 读取东方财富大盘、板块和个股资金。返回指定交易日的主力净额、单量构成、近 20 个交易日趋势，以及行业、概念、地域和个股净流入、净流出排名。省略日期时使用最近已同步的大盘资金交易日。个股主力净额和四档分单净额从万元转换为元；大盘和板块已由数据源按元提供。板块和板块成分报价接口附带同日主力净额，缺失值保留为空。
 
 这三类资金数据已加入默认每日增量。供应商可用起点分别为 2023-07-03、2023-09-12、2023-09-11。历史参数可统一填 2020-01-01，程序会按各资金接口的可用起点过滤交易日，并跳过已完成日期。
 

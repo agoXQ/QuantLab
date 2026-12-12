@@ -113,36 +113,115 @@ WITH requested AS (
     FROM unnest($1::text[], $2::date[]) WITH ORDINALITY AS r(code, trade_date, ord)
     JOIN security s ON s.stock_code=r.code AND s.asset_type='STOCK'
 )
-SELECT r.ord, f.net_amount, f.net_amount_rate, m.turnover_rate, m.pe_ttm,
-       m.pb, m.circ_mv * 10000, d.pct_chg
+SELECT r.ord,
+       f.net_amount,
+       f.net_amount_rate,
+       m.turnover_rate,
+       m.pe_ttm,
+       m.pb,
+       m.circ_mv * 10000,
+       d.pct_chg,
+       m.volume_ratio,
+       m.turnover_rate_f,
+       m.total_share * 10000,
+       m.float_share * 10000,
+       m.free_share * 10000,
+       m.dv_ttm,
+       m.total_mv * 10000,
+       m.ps_ttm,
+       f.super_large_net,
+       f.large_net,
+       f.medium_net,
+       f.small_net,
+       dir.inner_volume,
+       dir.outer_volume,
+       CASE WHEN p.up_limit > 0 THEN p.up_limit END,
+       CASE WHEN p.down_limit > 0 THEN p.down_limit END,
+       CASE WHEN p.up_limit > 0 THEN (d.high >= p.up_limit)::int END,
+       CASE WHEN p.up_limit > 0 THEN (d.close = p.up_limit)::int END,
+       CASE WHEN p.down_limit > 0 THEN (d.low <= p.down_limit)::int END,
+       CASE WHEN p.down_limit > 0 THEN (d.close = p.down_limit)::int END,
+       CASE WHEN st_batch.last_success_at IS NOT NULL THEN (st.ts_code IS NOT NULL)::int END,
+       CASE WHEN suspend_batch.last_success_at IS NOT NULL THEN EXISTS (
+           SELECT 1 FROM market_ingest.stock_suspension susp
+           WHERE susp.source='daoshare' AND susp.ts_code=r.ts_code
+             AND susp.trade_date=r.trade_date AND susp.suspend_type='S'
+       )::int END
 FROM requested r
 LEFT JOIN market_ingest.money_flow f ON f.source='daoshare' AND f.scope='moneyflow_dc'
      AND f.code=r.ts_code AND f.trade_date=r.trade_date
 LEFT JOIN market_ingest.stock_daily_metric m ON m.source='daoshare'
      AND m.ts_code=r.ts_code AND m.trade_date=r.trade_date
 LEFT JOIN market_ingest.daily_price d ON d.source='daoshare' AND d.dataset='daily'
-     AND d.ts_code=r.ts_code AND d.trade_date=r.trade_date`, pq.Array(codes), pq.Array(dates))
+     AND d.ts_code=r.ts_code AND d.trade_date=r.trade_date
+LEFT JOIN market_ingest.stock_trade_direction dir ON dir.source='daoshare'
+     AND dir.ts_code=r.ts_code AND dir.trade_date=r.trade_date
+LEFT JOIN market_ingest.stock_price_limit p ON p.source='daoshare'
+     AND p.ts_code=r.ts_code AND p.trade_date=r.trade_date
+LEFT JOIN market_ingest.batch st_batch ON st_batch.source='daoshare'
+     AND st_batch.dataset='stock_st' AND st_batch.trade_date=r.trade_date
+LEFT JOIN market_ingest.stock_st st ON st.source='daoshare'
+     AND st.ts_code=r.ts_code AND st.trade_date=r.trade_date
+LEFT JOIN market_ingest.batch suspend_batch ON suspend_batch.source='daoshare'
+     AND suspend_batch.dataset='suspend_d' AND suspend_batch.trade_date=r.trade_date`, pq.Array(codes), pq.Array(dates))
 	if err != nil {
 		return fmt.Errorf("读取 DaoShare 日线字段: %w", err)
 	}
 	defer rows.Close()
+	// Column order matches the SELECT above. Allocate scan targets once per batch.
+	columnNames := [...]string{
+		variable.MainNetInflow,
+		variable.MainInflowRate,
+		variable.DailyTurnover,
+		variable.DailyPETTM,
+		variable.DailyPB,
+		variable.DailyFloatCap,
+		variable.DailyPctChange,
+		variable.DailyVolumeRatio,
+		variable.DailyFreeTurnover,
+		variable.DailyTotalShares,
+		variable.DailyFloatShares,
+		variable.DailyFreeShares,
+		variable.DailyDividendYieldTTM,
+		variable.DailyTotalCap,
+		variable.DailyPSTTM,
+		variable.SuperLargeNetInflow,
+		variable.LargeNetInflow,
+		variable.MediumNetInflow,
+		variable.SmallNetInflow,
+		variable.DailyInnerVolume,
+		variable.DailyOuterVolume,
+		variable.DailyUpperLimit,
+		variable.DailyLowerLimit,
+		variable.DailyHitUpperLimit,
+		variable.DailyClosedAtUpperLimit,
+		variable.DailyHitLowerLimit,
+		variable.DailyClosedAtLowerLimit,
+		variable.DailyIsST,
+		variable.DailyHasSuspension,
+	}
+	requestedFields := make(map[string]bool, len(fields))
+	for _, field := range fields {
+		requestedFields[field] = true
+	}
+	var ord int
+	values := make([]sql.NullFloat64, len(columnNames))
+	scan := make([]any, len(columnNames)+1)
+	scan[0] = &ord
+	for i := range values {
+		scan[i+1] = &values[i]
+	}
 	for rows.Next() {
-		var ord int
-		var net, rate, turnover, pe, pb, cap, change sql.NullFloat64
-		if err := rows.Scan(&ord, &net, &rate, &turnover, &pe, &pb, &cap, &change); err != nil {
+		if err := rows.Scan(scan...); err != nil {
 			return fmt.Errorf("读取 DaoShare 日线字段: %w", err)
 		}
-		values := map[string]sql.NullFloat64{
-			variable.MainNetInflow: net, variable.MainInflowRate: rate, variable.DailyTurnover: turnover,
-			variable.DailyPETTM: pe, variable.DailyPB: pb, variable.DailyFloatCap: cap, variable.DailyPctChange: change,
-		}
 		bar := targets[ord-1]
-		for _, field := range fields {
-			if value := values[field]; value.Valid {
+		for i, field := range columnNames {
+			if values[i].Valid && requestedFields[field] {
 				if bar.DailyFields == nil {
 					bar.DailyFields = make(map[string]float64, len(fields))
 				}
-				bar.DailyFields[field] = value.Float64
+				bar.DailyFields[field] = values[i].Float64
 			}
 		}
 	}

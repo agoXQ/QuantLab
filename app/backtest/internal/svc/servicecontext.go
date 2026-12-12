@@ -136,7 +136,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		formulaDataPort = inMemFormula
 	}
 
-	_, evaluatorSvc := buildFormulaStack()
+	_, evaluatorSvc := buildFormulaStackWithDailyFields(stack.dataPort != nil)
 	executor := infraStrategy.NewFormulaExecutor(evaluatorSvc, formulaDataPort)
 
 	jobs, orders, trades, portfolios, reports, explains, db := buildRepositories(c)
@@ -356,7 +356,7 @@ func buildPublisher(c config.Config) domevent.Publisher {
 // skip the cache / event / log decorators here; backtest replays compile
 // the same formula many times so any meaningful caching belongs at the
 // EvaluatorService layer or higher, which the MVP can defer.
-func buildFormulaStack() (appFormula.Service, appFormula.EvaluatorService) {
+func buildFormulaStackWithDailyFields(dailyFields bool) (appFormula.Service, appFormula.EvaluatorService) {
 	funcReg := formulaInfraFunc.NewRegistry()
 	varReg := formulaInfraVar.NewRegistry()
 	formulaSvc := appFormula.NewService(
@@ -367,7 +367,11 @@ func buildFormulaStack() (appFormula.Service, appFormula.EvaluatorService) {
 		formulaInfraPlanner.NewPlanner(),
 		funcReg,
 	)
-	formulaSvc = appFormula.WithOHLCVCapabilities(formulaSvc)
+	if dailyFields {
+		formulaSvc = appFormula.WithDailyFieldsCapabilities(formulaSvc)
+	} else {
+		formulaSvc = appFormula.WithOHLCVCapabilities(formulaSvc)
+	}
 	evaluator := formulaInfraEval.New(formulaInfraInd.NewLibrary(), varReg)
 	evalSvc := appFormula.NewEvaluatorService(formulaSvc, evaluator)
 	return formulaSvc, evalSvc
