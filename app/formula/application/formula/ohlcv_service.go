@@ -30,9 +30,11 @@ func WithDailyFieldsCapabilities(inner Service) Service {
 	return &ohlcvService{Service: inner, dailyFields: true}
 }
 
-func availableFunction(name string) bool {
+func (s *ohlcvService) availableFunction(name string) bool {
 	switch strings.ToUpper(name) {
-	case "MACD_DIF", "MACD_DEA", "MACD_HIST", "BOLL_MID", "BOLL_UP", "BOLL_DOWN", "TR", "ATR", "EMA", "SMA", "MACD", "RSI", "MA", "WMA", "STD", "ROC", "BOLL", "CCI", "WR",
+	case function.Finance:
+		return s.dailyFields
+	case function.DynaInfo, "MACD_DIF", "MACD_DEA", "MACD_HIST", "BOLL_MID", "BOLL_UP", "BOLL_DOWN", "TR", "ATR", "EMA", "SMA", "MACD", "RSI", "MA", "WMA", "STD", "ROC", "BOLL", "CCI", "WR",
 		"ABS", "MAX", "MIN", "SUM", "AVG", "COUNT", "REF", "HHV", "LLV",
 		"HHVBARS", "LLVBARS", "BARSLAST", "CROSS", "CROSSDOWN", "LONGCROSS", "EVERY", "EXIST":
 		return true
@@ -89,7 +91,14 @@ func (s *ohlcvService) checkNode(node ast.Node) error {
 	case *ast.UnaryExpression:
 		return s.checkNode(n.Operand)
 	case *ast.FunctionCall:
-		if !availableFunction(n.Name) {
+		if function.IsNumberedFunction(n.Name) {
+			expanded, err := function.ExpandNumberedCall(n)
+			if err != nil {
+				return err
+			}
+			return s.checkNode(expanded)
+		}
+		if !s.availableFunction(n.Name) {
 			return fmt.Errorf("函数 %s 已下架：数据支持或算法验证尚未完成", n.Name)
 		}
 		for _, arg := range n.Args {
@@ -131,16 +140,28 @@ func (s *ohlcvService) ListFunctions(ctx context.Context) ([]function.FunctionDe
 	}
 	out := make([]function.FunctionDefinition, 0, len(defs))
 	for _, def := range defs {
-		if availableFunction(def.Name) {
-			out = append(out, def)
+		if s.availableFunction(def.Name) {
+			out = append(out, s.describeFunction(def))
 		}
 	}
 	return out, nil
 }
 
 func (s *ohlcvService) GetFunction(ctx context.Context, name string) (*function.FunctionDefinition, error) {
-	if !availableFunction(name) {
+	if !s.availableFunction(name) {
 		return nil, nil
 	}
-	return s.Service.GetFunction(ctx, name)
+	def, err := s.Service.GetFunction(ctx, name)
+	if err != nil || def == nil {
+		return def, err
+	}
+	out := s.describeFunction(*def)
+	return &out, nil
+}
+
+func (s *ohlcvService) describeFunction(def function.FunctionDefinition) function.FunctionDefinition {
+	if !s.dailyFields && def.Name == function.DynaInfo {
+		def.Description = function.DynaInfoAmountDescription
+	}
+	return def
 }

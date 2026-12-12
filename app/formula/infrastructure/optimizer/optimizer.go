@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
+	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainOptimizer "github.com/agoXQ/QuantLab/app/formula/domain/optimizer"
 )
 
@@ -108,6 +109,9 @@ func (o *optimizer) optimizeUnary(expr *domainAST.UnaryExpression) domainAST.Nod
 }
 
 func (o *optimizer) optimizeFunctionCall(call *domainAST.FunctionCall) domainAST.Node {
+	if expanded, err := domainFunc.ExpandNumberedCall(call); err == nil && expanded != nil {
+		return expanded
+	}
 	args := make([]domainAST.Node, len(call.Args))
 	for i, arg := range call.Args {
 		args[i] = o.optimize(arg)

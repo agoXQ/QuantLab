@@ -334,7 +334,13 @@ func (p *parser) parseFunctionCall(name string) (domainAST.Node, error) {
 		}
 	}
 
-	return &domainAST.FunctionCall{Name: canonicalName, Args: args}, nil
+	call := &domainAST.FunctionCall{Name: canonicalName, Args: args}
+	if domainFunc.IsNumberedFunction(canonicalName) {
+		if _, err := domainFunc.ExpandNumberedCall(call); err != nil {
+			return nil, domainErrors.NewErrorWithPos(domainErrors.ErrTypeError, err.Error(), p.current().Pos)
+		}
+	}
+	return call, nil
 }
 
 func (p *parser) current() domainLexer.Token {

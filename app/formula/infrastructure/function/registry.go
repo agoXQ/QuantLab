@@ -92,6 +92,16 @@ func (r *registry) ResolveName(name string) (string, bool) {
 
 func (r *registry) registerBuiltins() {
 	builtins := []domainFunc.FunctionDefinition{
+		{
+			Name: domainFunc.Finance, Category: domainFunc.CategoryFinancial, ReturnType: domainFunc.TypeSeries,
+			Description: "日线：1 总股本（股），7 流通股本（股），40 流通市值（元），46 自由流通股本（股）。",
+			Args:        []domainFunc.ArgDef{{Name: "code", ArgType: "Number", Required: true}},
+		},
+		{
+			Name: domainFunc.DynaInfo, Category: domainFunc.CategoryMarketData, ReturnType: domainFunc.TypeSeries,
+			Description: "26 官方涨停价，27 官方跌停价（未复权）。" + domainFunc.DynaInfoAmountDescription,
+			Args:        []domainFunc.ArgDef{{Name: "code", ArgType: "Number", Required: true}},
+		},
 		// --- Technical Indicators ---
 		{
 			Name: "MA", Category: domainFunc.CategoryTechnical, ReturnType: domainFunc.TypeSeries,
