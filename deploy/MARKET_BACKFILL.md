@@ -55,6 +55,43 @@ market-backfill --mode backfill --datasets daily_basic,moneyflow_dc,stk_limit,st
 
 按证券和交易日把数据提供给公式试算、选股和连接行情库的回测。股本用股，市值和分单净额用元，换手率和股息率用百分数数值。涨跌停事件用未复权日线与当日官方限价计算。例如 `COUNT(DAILY_CLOSED_AT_UPPER_LIMIT = 1,5) > 0 AND DAILY_IS_ST = 0` 选取近五根日 K 线内收盘封涨停且末日未列入 ST 名单的股票。全日停牌且没有日 K 线的股票不会出现在该日公式选股结果中。缺失状态保留为未知。
 
+### 证券名称和 ST 快照
+
+`stock_basic` 保留已观测过的股票目录版本，`stock_st` 按交易日维护名单。`namechange` 按公告自然日回补，使用名称生效区间查询历史名称。单次采集范围最长 31 个自然日，整段翻页和校验完成后才提交。生产定时任务接入 `namechange` 前先在隔离库核对同一证券改名前后的公告日、生效日和接口覆盖。
+
+```sh
+market-backfill --mode backfill --datasets stock_basic,namechange,stock_st --start 2025-01-01 --end 2025-01-31 --max-sessions 31
+market-backfill --mode coverage --datasets stock_basic,namechange,stock_st --start 2025-01-01 --end 2025-01-31
+```
+
+覆盖查询中，`stock_basic` 的日期为实际采集日，`namechange` 的日期为公告日，`stock_st` 的日期为交易日。缺少公告日的改名记录无法用来确定历史名称。ST 名单未发布或晚于当日可见截止时间时，`DAILY_IS_ST` 为未知。
+
+### 通达信板块、申万行业与指数
+
+在隔离库通过显式数据集参数回补。原有看板指数数据集沿用既有范围。新增 `index_daily_major` 通过指数日线接口补科创 50、北证 50、深证 A 指及创业板综指。
+
+```sh
+market-backfill --mode backfill --datasets tdx_index,tdx_member,tdx_daily,sw_daily,index_member_all,index_weight,index_daily_major --start 2025-05-01 --end 2025-05-31
+market-backfill --mode coverage --datasets tdx_index,tdx_member,tdx_daily,sw_daily,index_member_all,index_weight,index_daily_major --start 2025-05-01 --end 2025-05-31
+```
+
+`tdx_index`、`tdx_member` 和各行情数据集按交易日验收。先抽取同一板块同一日，核对目录人数、去重后的成分数及行情，再检查相邻日期的成分变更。人数一致时，目录中的零成分板块可以返回零。成分数不一致时，相关板块返回未知。
+
+`index_member_all` 同步当前及历史记录，使用纳入日（含）和剔除日（不含）判定有效期。该接口缺少公告时间，目录版本从实际采集时间起可用。`index_weight` 按月分批取数，保留源数据的每个实际报告日期。公式只使用对应日期的完整指数成分，其他交易日保留未知。新增端点由显式数据集参数启用，线上起点及完整率按实际取样确认。
+
+### 主营、权息与复权因子
+
+`fina_mainbz/<市场限定代码>` 按证券和报告期同步行业、产品、地区分项，先用 `disclosure_date` 核实实际披露日期。数据版本从实际采集时刻起可见，查询同时检查实际披露日。增量模式在未指定起日时回看最近七个月的报告期，并重新请求最近两份已披露报告。
+
+`dividend` 按除权除息日采集已实施方案，保存实施公告日及每股送转和税前现金分红。字段齐全的空响应在供应商日终更新窗口之后可以发布为无事件。`adj_factor` 按交易日保存正复权因子。两类批次与旧行情、复权维护任务并行保留各自的版本。
+
+```sh
+market-backfill --mode backfill --datasets fina_mainbz/600000.SH,dividend,adj_factor --start 2024-01-01 --end 2025-05-31 --max-sessions 50
+market-backfill --mode coverage --datasets fina_mainbz/600000.SH,dividend,adj_factor --start 2024-01-01 --end 2025-05-31
+```
+
+主营覆盖按季度末显示。权息与复权因子按交易日显示。批次有缺口时，公式保留未知。历史回补的行有可信可见证据时才能为先前时点提供数值。
+
 ## 验收与追补
 
 运行 `deploy/production/market-coverage.sql` 可逐数据集对比交易日历，区分已完成、已尝试仍待补和从未尝试的日期。文件同时显示股票及 ETF 目录的最近刷新时间。

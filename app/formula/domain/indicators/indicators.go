@@ -33,6 +33,9 @@ type Arg struct {
 	Series series.Series
 	Number float64
 	Bool   bool
+	// HistoryStart verifies a window can reach the start of the instrument history.
+	// It is provided only for history-sensitive compatible calls.
+	HistoryStart func(sample int) bool
 }
 
 // ArgKind enumerates the supported argument shapes.

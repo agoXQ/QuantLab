@@ -433,7 +433,16 @@ func (r *registry) registerBuiltins() {
 		Description: "TR(high, low, close): max(high-low, abs(high-previous close), abs(low-previous close)); first bar is unknown",
 		Args:        []domainFunc.ArgDef{{Name: "high", ArgType: "Series", Required: true}, {Name: "low", ArgType: "Series", Required: true}, {Name: "close", ArgType: "Series", Required: true}},
 	})
-	for _, def := range builtins {
+	builtins = append(builtins, domainFunc.TDXDailyHistory()...)
+	builtins = append(builtins, domainFunc.TDXDailyState()...)
+	builtins = append(builtins, domainFunc.TDXDailyControls()...)
+	builtins = append(builtins, domainFunc.TDXDailyStrings()...)
+	builtins = append(builtins, domainFunc.TDXDailySecurity()...)
+	builtins = append(builtins, domainFunc.TDXDailyBlocks()...)
+	builtins = append(builtins, domainFunc.TDXDailyCross()...)
+	builtins = append(builtins, domainFunc.TDXDailyCompany()...)
+	builtins = append(builtins, domainFunc.TDXDailyAccount()...)
+	for _, def := range append(builtins, domainFunc.TDXDailyBasic()...) {
 		r.functions[def.Name] = def
 		r.byLower[strings.ToLower(def.Name)] = def.Name
 	}

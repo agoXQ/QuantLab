@@ -7,7 +7,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
 
-// valueKind enumerates the three runtime shapes the evaluator works with.
+// valueKind enumerates the runtime shapes the evaluator works with.
 type valueKind int
 
 const (
@@ -15,6 +15,7 @@ const (
 	valueKindNumber
 	valueKindBool
 	valueKindSeries
+	valueKindString
 )
 
 // value is the per-stock intermediate result produced by traversing the AST.
@@ -23,10 +24,11 @@ const (
 // series for every compare/arithmetic step. Series is allocated only when an
 // indicator or time-series identifier (CLOSE, HIGH, ...) is referenced.
 type value struct {
-	kind  valueKind
-	num   float64
-	bul   bool
-	ser   series.Series
+	kind valueKind
+	num  float64
+	bul  bool
+	ser  series.Series
+	text *textValue
 }
 
 func numberValue(n float64) value { return value{kind: valueKindNumber, num: n} }
@@ -78,6 +80,8 @@ func (v value) String() string {
 		return fmt.Sprintf("Bool(%v)", v.bul)
 	case valueKindSeries:
 		return fmt.Sprintf("Series(len=%d, last=%v)", v.ser.Len(), v.ser.Last())
+	case valueKindString:
+		return "String"
 	default:
 		return "Unknown"
 	}

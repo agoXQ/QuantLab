@@ -12,6 +12,9 @@ import (
 func collectDailyFields(node domainAST.Node, variables domainVar.Registry) (fields []string, needsCanonicalBars bool) {
 	seen := map[string]bool{}
 	walkAST(node, func(node domainAST.Node) {
+		if call, ok := node.(*domainAST.FunctionCall); ok && (call.Name == "AMO" || call.Name == "DATE" || call.Name == "SAR" || call.Name == "SARTURN") {
+			needsCanonicalBars = true
+		}
 		id, ok := node.(*domainAST.Identifier)
 		if !ok {
 			return

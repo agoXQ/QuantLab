@@ -294,3 +294,11 @@ func (p *RepositoryDataPort) LatestDataVersion(ctx context.Context) (string, err
 	}
 	return latest.Version, nil
 }
+
+func (p *RepositoryDataPort) HasHistoryStart(ctx context.Context, req domainEval.BarsRequest, code string, first time.Time) bool {
+	if req.Timeframe != "day" || p.securities == nil {
+		return false
+	}
+	sec, err := p.GetSecurity(ctx, code)
+	return err == nil && sec != nil && !sec.ListingDate.IsZero() && sec.ListingDate.Format(time.DateOnly) == first.Format(time.DateOnly)
+}

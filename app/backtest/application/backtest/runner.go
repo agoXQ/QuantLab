@@ -115,11 +115,22 @@ func (s *service) Retry(ctx context.Context, jobID int64) (*backtestjob.Backtest
 	}
 }
 
-// Cancel flips a non-terminal job to CANCELLED. A worker that already
-// owns the job stops on its next status read; queued jobs are simply
-// drained when a worker picks them up because RunQueued re-loads the row
-// before doing any work.
+// Cancel persists the operator decision before interrupting in-flight work.
 func (s *service) Cancel(ctx context.Context, jobID int64, reason string) (*backtestjob.BacktestJob, error) {
+	job, err := s.cancelJob(ctx, jobID, reason)
+	if err != nil {
+		return nil, err
+	}
+	s.publish(ctx, domevent.EventBacktestCancelled, job.ID, domevent.BacktestCancelledPayload{
+		JobID:  job.ID,
+		Reason: reason,
+	})
+	return job, nil
+}
+
+func (s *service) cancelJob(ctx context.Context, jobID int64, reason string) (*backtestjob.BacktestJob, error) {
+	s.runMu.Lock()
+	defer s.runMu.Unlock()
 	job, err := s.deps.Jobs.Get(ctx, jobID)
 	if err != nil {
 		return nil, err
@@ -130,10 +141,9 @@ func (s *service) Cancel(ctx context.Context, jobID int64, reason string) (*back
 	if err := s.deps.Jobs.Update(ctx, job); err != nil {
 		return nil, err
 	}
-	s.publish(ctx, domevent.EventBacktestCancelled, job.ID, domevent.BacktestCancelledPayload{
-		JobID:  job.ID,
-		Reason: reason,
-	})
+	if run, active := s.active[jobID]; active {
+		run.cancel(errJobCancelled)
+	}
 	return job, nil
 }
 
@@ -152,7 +162,7 @@ func (s *service) RunQueued(ctx context.Context, jobID int64) error {
 		// to do, log via the publisher / caller.
 		return nil
 	}
-	if _, err := s.executeJob(ctx, job); err != nil {
+	if _, err := s.executeJob(ctx, job); err != nil && !errors.Is(err, errJobCancelled) {
 		return err
 	}
 	return nil
@@ -161,45 +171,27 @@ func (s *service) RunQueued(ctx context.Context, jobID int64) error {
 // executeJob is the shared body for synchronous Run and async RunQueued.
 // It owns the state-machine writes (MarkRunning -> MarkCompleted /
 // MarkFailed) and the matching events so callers do not have to.
-func (s *service) executeJob(ctx context.Context, job *backtestjob.BacktestJob) (*RunResult, error) {
-	now := s.deps.Clock()
-	if err := job.MarkRunning(now); err != nil {
+func (s *service) executeJob(ctx context.Context, requested *backtestjob.BacktestJob) (*RunResult, error) {
+	job, run, err := s.startRun(ctx, requested.ID)
+	if err != nil {
 		return nil, err
 	}
-	if err := s.deps.Jobs.Update(ctx, job); err != nil {
-		return nil, err
-	}
+	defer s.closeRun(job.ID, run)
 	s.publish(ctx, domevent.EventBacktestStarted, job.ID, domevent.BacktestStartedPayload{JobID: job.ID})
 
-	result, runErr := s.runJob(ctx, job)
-	if runErr != nil {
-		// A cancellation observed mid-loop is reported as a clean stop:
-		// the row already says CANCELLED (Cancel wrote it), so we just
-		// re-load to surface the latest snapshot and emit the event.
-		if errors.Is(runErr, errJobCancelled) {
-			if cur, err := s.deps.Jobs.Get(ctx, job.ID); err == nil {
-				job = cur
-			}
-			s.publish(ctx, domevent.EventBacktestCancelled, job.ID, domevent.BacktestCancelledPayload{
-				JobID:  job.ID,
-				Reason: job.ErrorMessage,
-			})
-			return nil, runErr
-		}
-		_ = job.MarkFailed(s.deps.Clock(), runErr.Error())
-		_ = s.persistJob(context.Background(), job)
-		s.publish(ctx, domevent.EventBacktestFailed, job.ID, domevent.BacktestFailedPayload{
-			JobID:  job.ID,
-			UserID: job.UserID,
-			Reason: runErr.Error(),
-		})
+	result, runErr := s.runJob(run.ctx, job)
+	runErr = s.finishRun(ctx, run, job, runErr)
+	if errors.Is(runErr, errJobCancelled) {
+		// The cancelling request owns the persisted reason and event.
 		return nil, runErr
 	}
-	if err := job.MarkCompleted(s.deps.Clock()); err != nil {
-		return nil, err
-	}
-	if err := s.deps.Jobs.Update(ctx, job); err != nil {
-		return nil, err
+	if runErr != nil {
+		if job.Status == valueobject.JobStatusFailed {
+			s.publish(ctx, domevent.EventBacktestFailed, job.ID, domevent.BacktestFailedPayload{
+				JobID: job.ID, UserID: job.UserID, Reason: runErr.Error(),
+			})
+		}
+		return nil, runErr
 	}
 	s.publish(ctx, domevent.EventBacktestFinished, job.ID, domevent.BacktestFinishedPayload{
 		JobID:        job.ID,
@@ -212,6 +204,68 @@ func (s *service) executeJob(ctx context.Context, job *backtestjob.BacktestJob) 
 	})
 	result.Job = job
 	return result, nil
+}
+
+func (s *service) startRun(ctx context.Context, id int64) (*backtestjob.BacktestJob, activeRun, error) {
+	for {
+		s.runMu.Lock()
+		previous, active := s.active[id]
+		if !active {
+			break
+		}
+		s.runMu.Unlock()
+		if !errors.Is(context.Cause(previous.ctx), errJobCancelled) {
+			return nil, activeRun{}, bterr.ErrInvalidStateTransition
+		}
+		select {
+		case <-previous.done:
+		case <-ctx.Done():
+			return nil, activeRun{}, ctx.Err()
+		}
+	}
+	defer s.runMu.Unlock()
+	job, err := s.deps.Jobs.Get(ctx, id)
+	if err != nil {
+		return nil, activeRun{}, err
+	}
+	if job.Status == valueobject.JobStatusCancelled {
+		return nil, activeRun{}, errJobCancelled
+	}
+	if err := job.MarkRunning(s.deps.Clock()); err != nil {
+		return nil, activeRun{}, err
+	}
+	if err := s.deps.Jobs.Update(ctx, job); err != nil {
+		return nil, activeRun{}, err
+	}
+	child, cancel := context.WithCancelCause(ctx)
+	run := activeRun{ctx: child, cancel: cancel, done: make(chan struct{})}
+	s.active[id] = run
+	return job, run, nil
+}
+
+func (s *service) closeRun(id int64, run activeRun) {
+	run.cancel(nil)
+	s.runMu.Lock()
+	defer s.runMu.Unlock()
+	delete(s.active, id)
+	close(run.done)
+}
+
+func (s *service) finishRun(ctx context.Context, run activeRun, job *backtestjob.BacktestJob, err error) error {
+	s.runMu.Lock()
+	defer s.runMu.Unlock()
+	if errors.Is(context.Cause(run.ctx), errJobCancelled) || errors.Is(err, errJobCancelled) {
+		return errJobCancelled
+	}
+	if err != nil {
+		_ = job.MarkFailed(s.deps.Clock(), err.Error())
+		_ = s.persistJob(ctx, job)
+		return err
+	}
+	if err := job.MarkCompleted(s.deps.Clock()); err != nil {
+		return err
+	}
+	return s.deps.Jobs.Update(ctx, job)
 }
 
 // persistJob writes lifecycle changes with a short fresh timeout. Worker
@@ -555,13 +609,19 @@ func (s *service) executeStrategy(
 		return nil, nil
 	}
 	res, err := s.deps.Executor.Execute(ctx, domexec.Request{
-		Formula:      formula,
-		Universe:     job.Universe,
-		AsOfDate:     day,
-		LookbackBars: job.Config.LookbackBars,
-		DataVersion:  job.DataVersion,
-		Bars:         bars,
-		RuntimeCache: runtimeCache,
+		OwnerID:             job.UserID,
+		IndicatorRevisionAt: job.CreatedAt,
+		IndicatorRevision:   job.IndicatorRevision,
+		Formula:             formula,
+		FormulaProfile:      job.FormulaProfile,
+		DailySnapshotID:     job.DailySnapshotID,
+		AccountSnapshotID:   job.AccountSnapshotID,
+		Universe:            job.Universe,
+		AsOfDate:            day,
+		LookbackBars:        job.Config.LookbackBars,
+		DataVersion:         job.DataVersion,
+		Bars:                bars,
+		RuntimeCache:        runtimeCache,
 	})
 	if err != nil {
 		return nil, err
@@ -593,6 +653,8 @@ func (s *service) shouldPollJob(dayIndex int, lastWrite time.Time) bool {
 }
 
 func (s *service) pollJobState(ctx context.Context, job *backtestjob.BacktestJob, progress float64) error {
+	s.runMu.Lock()
+	defer s.runMu.Unlock()
 	cur, err := s.deps.Jobs.Get(ctx, job.ID)
 	if err != nil {
 		return nil
@@ -645,7 +707,7 @@ func (s *service) generateRebalanceOrders(
 	}
 
 	orders := make([]*domorder.Order, 0)
-	now := s.deps.Clock()
+	submittedAt := normalizeDate(day).Add(7 * time.Hour) // 15:00 in Beijing.
 
 	// Sells first: anything held but not in the target set goes flat.
 	for _, code := range sortedPositionCodes(port) {
@@ -662,7 +724,7 @@ func (s *service) generateRebalanceOrders(
 			Side:        valueobject.OrderSideSell,
 			Quantity:    pos.Quantity,
 			Status:      valueobject.OrderStatusPending,
-			SubmittedAt: now,
+			SubmittedAt: submittedAt,
 		})
 	}
 
@@ -695,7 +757,7 @@ func (s *service) generateRebalanceOrders(
 					Side:        valueobject.OrderSideBuy,
 					Quantity:    delta,
 					Status:      valueobject.OrderStatusPending,
-					SubmittedAt: now,
+					SubmittedAt: submittedAt,
 				})
 			} else if delta < 0 {
 				orders = append(orders, &domorder.Order{
@@ -704,13 +766,12 @@ func (s *service) generateRebalanceOrders(
 					Side:        valueobject.OrderSideSell,
 					Quantity:    -delta,
 					Status:      valueobject.OrderStatusPending,
-					SubmittedAt: now,
+					SubmittedAt: submittedAt,
 				})
 			}
 		}
 	}
 
-	_ = day // reserved for future per-day audit fields
 	return orders
 }
 
@@ -725,7 +786,7 @@ func (s *service) generateTradingOrders(
 	const lotSize = 100
 
 	orders := make([]*domorder.Order, 0)
-	now := s.deps.Clock()
+	submittedAt := normalizeDate(day).Add(7 * time.Hour) // 15:00 in Beijing.
 	sellSet := signalSet(sellSignals)
 
 	for _, code := range sortedPositionCodes(port) {
@@ -742,7 +803,7 @@ func (s *service) generateTradingOrders(
 			Side:        valueobject.OrderSideSell,
 			Quantity:    pos.Quantity,
 			Status:      valueobject.OrderStatusPending,
-			SubmittedAt: now,
+			SubmittedAt: submittedAt,
 		})
 	}
 
@@ -788,11 +849,10 @@ func (s *service) generateTradingOrders(
 			Side:        valueobject.OrderSideBuy,
 			Quantity:    qty,
 			Status:      valueobject.OrderStatusPending,
-			SubmittedAt: now,
+			SubmittedAt: submittedAt,
 		})
 	}
 
-	_ = day
 	return orders
 }
 
@@ -1160,11 +1220,12 @@ func buildBarSnapshot(idx map[string]map[time.Time]int, bars map[string][]dommar
 		}
 		bar := bars[code][barOffset]
 		out[code] = dommatch.BarSnapshot{
-			Open:   bar.Open,
-			High:   bar.High,
-			Low:    bar.Low,
-			Close:  bar.Close,
-			Volume: bar.Volume,
+			FillTime: d.Add(90 * time.Minute), // 09:30 in Beijing.
+			Open:     bar.Open,
+			High:     bar.High,
+			Low:      bar.Low,
+			Close:    bar.Close,
+			Volume:   bar.Volume,
 		}
 	}
 	return out

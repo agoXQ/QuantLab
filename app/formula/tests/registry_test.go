@@ -11,9 +11,8 @@ import (
 func TestFunctionRegistry_BuiltinsCount(t *testing.T) {
 	r := infraFunc.NewRegistry()
 	fns := r.ListFunctions()
-	// We expect 45 built-in functions
-	if len(fns) != 45 {
-		t.Errorf("expected 45 built-in functions, got %d", len(fns))
+	if len(fns) != 165 {
+		t.Errorf("expected 45 existing and 115 compatible built-in functions, got %d", len(fns))
 	}
 }
 

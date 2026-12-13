@@ -60,6 +60,7 @@ type createBacktestRequest struct {
 	Universe       []string      `json:"universe" binding:"required"`
 	Benchmark      string        `json:"benchmark"`
 	DataVersion    string        `json:"data_version"`
+	FormulaProfile string        `json:"formula_profile"`
 	InitialCapital float64       `json:"initial_capital" binding:"required"`
 	StartDate      string        `json:"start_date" binding:"required"`
 	EndDate        string        `json:"end_date" binding:"required"`
@@ -133,6 +134,7 @@ func (h *Handler) Create(c *gin.Context) {
 		VersionID:      req.VersionID,
 		Name:           req.Name,
 		Formula:        req.Formula,
+		FormulaProfile: req.FormulaProfile,
 		Universe:       req.Universe,
 		Benchmark:      req.Benchmark,
 		DataVersion:    req.DataVersion,

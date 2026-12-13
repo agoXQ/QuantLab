@@ -27,21 +27,21 @@ func (r *VersionRepository) Create(ctx context.Context, v *domversion.StrategyVe
 			strategy_id, version_no, formula_text,
 			buy_rule, sell_rule, risk_rule,
 			position_rule, rebalance_rule, ranking_rule, change_log,
-			created_by, created_at
+			created_by, created_at, formula_profile
 		) VALUES (
-			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NULLIF($11, 0), $12
+			$1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NULLIF($11, 0), $12, $13
 		) RETURNING id`
 	return r.db.QueryRowContext(ctx, stmt,
 		v.StrategyID, v.VersionNo, v.FormulaText,
 		nullableString(v.BuyRule), nullableString(v.SellRule), nullableString(v.RiskRule),
 		nullableString(v.PositionRule), nullableString(v.RebalanceRule), nullableString(v.RankingRule), nullableString(v.ChangeLog),
-		v.CreatedBy, v.CreatedAt,
+		v.CreatedBy, v.CreatedAt, v.FormulaProfile,
 	).Scan(&v.ID)
 }
 
 func (r *VersionRepository) Get(ctx context.Context, id int64) (*domversion.StrategyVersion, error) {
 	const q = `
-		SELECT id, strategy_id, version_no, formula_text,
+		SELECT id, strategy_id, version_no, formula_text, COALESCE(NULLIF(formula_profile, ''), 'quantlab_v1'),
 		       COALESCE(buy_rule, ''), COALESCE(sell_rule, ''), COALESCE(risk_rule, ''),
 		       COALESCE(position_rule, ''), COALESCE(rebalance_rule, ''), COALESCE(ranking_rule, ''), COALESCE(change_log, ''),
 		       COALESCE(created_by, 0), created_at
@@ -59,7 +59,7 @@ func (r *VersionRepository) ListByStrategy(ctx context.Context, strategyID int64
 		limit = 50
 	}
 	const q = `
-		SELECT id, strategy_id, version_no, formula_text,
+		SELECT id, strategy_id, version_no, formula_text, COALESCE(NULLIF(formula_profile, ''), 'quantlab_v1'),
 		       COALESCE(buy_rule, ''), COALESCE(sell_rule, ''), COALESCE(risk_rule, ''),
 		       COALESCE(position_rule, ''), COALESCE(rebalance_rule, ''), COALESCE(ranking_rule, ''), COALESCE(change_log, ''),
 		       COALESCE(created_by, 0), created_at
@@ -92,7 +92,7 @@ func (r *VersionRepository) LatestNumber(ctx context.Context, strategyID int64) 
 func scanVersion(row scannable) (*domversion.StrategyVersion, error) {
 	var v domversion.StrategyVersion
 	if err := row.Scan(
-		&v.ID, &v.StrategyID, &v.VersionNo, &v.FormulaText,
+		&v.ID, &v.StrategyID, &v.VersionNo, &v.FormulaText, &v.FormulaProfile,
 		&v.BuyRule, &v.SellRule, &v.RiskRule,
 		&v.PositionRule, &v.RebalanceRule, &v.RankingRule, &v.ChangeLog,
 		&v.CreatedBy, &v.CreatedAt,

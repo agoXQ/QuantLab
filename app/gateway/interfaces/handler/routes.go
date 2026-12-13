@@ -14,6 +14,7 @@ func (h *Handler) RegisterAll(rg *gin.RouterGroup) {
 	h.registerTrainings(rg)
 	h.registerMarkets(rg)
 	h.registerMarketResearch(rg)
+	h.registerAccountFormula(rg)
 	h.registerRankings(rg)
 	h.registerPortfolios(rg)
 	h.registerCommunity(rg)

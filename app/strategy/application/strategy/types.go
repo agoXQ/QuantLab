@@ -38,16 +38,17 @@ type UpdateRequest struct {
 // next semver-ish number; explicit numbering arrives with the editor's
 // "save as" feature.
 type CreateVersionRequest struct {
-	StrategyID    int64
-	CallerID      int64
-	FormulaText   string
-	BuyRule       string
-	SellRule      string
-	RiskRule      string
-	PositionRule  string
-	RebalanceRule string
-	RankingRule   string
-	ChangeLog     string
+	StrategyID     int64
+	CallerID       int64
+	FormulaProfile string
+	FormulaText    string
+	BuyRule        string
+	SellRule       string
+	RiskRule       string
+	PositionRule   string
+	RebalanceRule  string
+	RankingRule    string
+	ChangeLog      string
 }
 
 // CreateVersionResult bundles the new version + the updated strategy.

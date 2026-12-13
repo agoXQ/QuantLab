@@ -6,7 +6,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/formula/internal/svc"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
-
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -25,16 +25,20 @@ func NewCompileLogic(ctx context.Context, svcCtx *svc.ServiceContext) *CompileLo
 }
 
 func (l *CompileLogic) Compile(in *pb.CompileRequest) (*pb.CompileResponse, error) {
-	result, err := l.svcCtx.FormulaService.Compile(l.ctx, in.Formula)
+	ctx, err := profileContext(l.ctx, in.GetFormulaProfile())
+	if err != nil {
+		return nil, err
+	}
+	result, err := l.svcCtx.FormulaService.Compile(ctx, in.Formula)
 	if err != nil {
 		l.Logger.Errorf("compile error: %v", err)
-		return &pb.CompileResponse{}, err
+		return &pb.CompileResponse{FormulaProfile: string(formulaprofile.FromContext(ctx))}, err
 	}
 
 	astJSON, _ := json.Marshal(result.AST)
 	planJSON, _ := json.Marshal(result.Plan)
 
-	resp := &pb.CompileResponse{
+	resp := &pb.CompileResponse{FormulaProfile: string(formulaprofile.FromContext(ctx)),
 		AstJson:   string(astJSON),
 		PlanJson:  string(planJSON),
 		Valid:     result.Valid,

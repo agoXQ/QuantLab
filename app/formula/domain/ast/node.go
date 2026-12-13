@@ -13,14 +13,15 @@ type Node interface {
 
 // nodeJSON is a helper struct for JSON serialization that includes the type field.
 type nodeJSON struct {
-	Type     string            `json:"type"`
-	Left     json.RawMessage   `json:"left,omitempty"`
-	Right    json.RawMessage   `json:"right,omitempty"`
-	Operator string            `json:"operator,omitempty"`
-	Operand  json.RawMessage   `json:"operand,omitempty"`
-	Name     string            `json:"name,omitempty"`
-	Args     []json.RawMessage `json:"args,omitempty"`
-	Value    interface{}       `json:"value,omitempty"`
+	Type       string            `json:"type"`
+	Left       json.RawMessage   `json:"left,omitempty"`
+	Right      json.RawMessage   `json:"right,omitempty"`
+	Operator   string            `json:"operator,omitempty"`
+	Operand    json.RawMessage   `json:"operand,omitempty"`
+	Name       string            `json:"name,omitempty"`
+	Args       []json.RawMessage `json:"args,omitempty"`
+	Value      interface{}       `json:"value,omitempty"`
+	Output     bool              `json:"output,omitempty"`
 	Statements []json.RawMessage `json:"statements,omitempty"`
 }
 
@@ -305,11 +306,15 @@ func unmarshalNodeJSON(data []byte) Node {
 // --- Assignment ---
 
 type Assignment struct {
-	Name  string `json:"-"`
-	Value Node   `json:"-"`
+	Output bool   `json:"-"`
+	Name   string `json:"-"`
+	Value  Node   `json:"-"`
 }
 
 func (a *Assignment) String() string {
+	if a.Output {
+		return fmt.Sprintf("%s : %s", a.Name, a.Value.String())
+	}
 	return fmt.Sprintf("%s := %s", a.Name, a.Value.String())
 }
 
@@ -318,9 +323,10 @@ func (a *Assignment) Type() string { return "Assignment" }
 func (a *Assignment) MarshalJSON() ([]byte, error) {
 	val, _ := json.Marshal(a.Value)
 	return json.Marshal(nodeJSON{
-		Type:  a.Type(),
-		Name:  a.Name,
-		Value: json.RawMessage(val),
+		Type:   a.Type(),
+		Name:   a.Name,
+		Output: a.Output,
+		Value:  json.RawMessage(val),
 	})
 }
 
@@ -329,7 +335,7 @@ func (a *Assignment) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &j); err != nil {
 		return err
 	}
-	a.Name = j.Name
+	a.Name, a.Output = j.Name, j.Output
 	if j.Value != nil {
 		if raw, ok := j.Value.(json.RawMessage); ok {
 			a.Value = unmarshalNodeJSON(raw)

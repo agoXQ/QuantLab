@@ -7,15 +7,16 @@ import (
 )
 
 type SavedFormula struct {
-	ID          int64     `json:"id"`
-	OwnerID     int64     `json:"owner_id"`
-	Name        string    `json:"name"`
-	RuleType    string    `json:"rule_type"`
-	Expression  string    `json:"expression"`
-	Description string    `json:"description,omitempty"`
-	Visibility  int       `json:"visibility"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID             int64     `json:"id"`
+	OwnerID        int64     `json:"owner_id"`
+	Name           string    `json:"name"`
+	RuleType       string    `json:"rule_type"`
+	FormulaProfile string    `json:"formula_profile"`
+	Expression     string    `json:"expression"`
+	Description    string    `json:"description,omitempty"`
+	Visibility     int       `json:"visibility"`
+	CreatedAt      time.Time `json:"created_at"`
+	UpdatedAt      time.Time `json:"updated_at"`
 }
 
 type ListQuery struct {

@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
+	"github.com/agoXQ/QuantLab/app/formula/domain/function"
 	"github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
 
@@ -13,8 +14,8 @@ type lookbackResult struct {
 	known bool
 }
 
-func inferLookbackBars(node domainAST.Node) (int, bool) {
-	res := inferLookback(node, map[string]lookbackResult{})
+func inferLookbackBars(node domainAST.Node, tdxDaily bool) (int, bool) {
+	res := inferLookback(node, map[string]lookbackResult{}, tdxDaily)
 	if !res.known {
 		return 0, false
 	}
@@ -24,25 +25,25 @@ func inferLookbackBars(node domainAST.Node) (int, bool) {
 	return res.bars, true
 }
 
-func inferLookback(node domainAST.Node, locals map[string]lookbackResult) lookbackResult {
+func inferLookback(node domainAST.Node, locals map[string]lookbackResult, tdxDaily bool) lookbackResult {
 	switch n := node.(type) {
 	case *domainAST.Program:
 		out := knownLookback(0)
 		for _, stmt := range n.Statements {
-			res := inferLookback(stmt, locals)
+			res := inferLookback(stmt, locals, tdxDaily)
 			out = combineLookbacks(out, res)
 		}
 		return out
 	case *domainAST.Assignment:
-		res := inferLookback(n.Value, locals)
+		res := inferLookback(n.Value, locals, tdxDaily)
 		locals[strings.ToLower(n.Name)] = res
 		return res
 	case *domainAST.BinaryExpression:
-		return combineLookbacks(inferLookback(n.Left, locals), inferLookback(n.Right, locals))
+		return combineLookbacks(inferLookback(n.Left, locals, tdxDaily), inferLookback(n.Right, locals, tdxDaily))
 	case *domainAST.UnaryExpression:
-		return inferLookback(n.Operand, locals)
+		return inferLookback(n.Operand, locals, tdxDaily)
 	case *domainAST.FunctionCall:
-		return inferFunctionLookback(n, locals)
+		return inferFunctionLookback(n, locals, tdxDaily)
 	case *domainAST.Identifier:
 		if res, ok := locals[strings.ToLower(n.Name)]; ok {
 			return res
@@ -58,12 +59,21 @@ func inferLookback(node domainAST.Node, locals map[string]lookbackResult) lookba
 	}
 }
 
-func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookbackResult) lookbackResult {
+func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookbackResult, tdxDaily bool) lookbackResult {
 	name := strings.ToUpper(call.Name)
+	if _, company := function.TDXCompany(name); tdxDaily && company {
+		return unknownLookback()
+	}
+	if _, cross := function.TDXCross(name); tdxDaily && cross {
+		return unknownLookback()
+	}
+	if _, stateful := function.TDXDailyStateType(name); stateful || (tdxDaily && name == "FILTER") {
+		return unknownLookback()
+	}
 	args := make([]lookbackResult, len(call.Args))
 	base := knownLookback(0)
 	for i, arg := range call.Args {
-		args[i] = inferLookback(arg, locals)
+		args[i] = inferLookback(arg, locals, tdxDaily)
 		base = combineLookbacks(base, args[i])
 	}
 	if !base.known {
@@ -71,7 +81,11 @@ func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookb
 	}
 
 	switch name {
-	case "REF":
+	case "AMO", "DATE", "ZHBLOCK", "ZDBLOCK", "ZHBLOCKNUM", "ZDBLOCKNUM", "TOKENWORD":
+		return knownLookback(1)
+	case "REFDATE", "TFILT", "BARSLASTS", "BARSSINCEN", "BARSSINCE", "BARSLASTCOUNT", "HOD", "LOD", "HHVLLV", "MULAR", "SUMBARS", "SUMBARSX", "TOPRANGE", "LOWRANGE", "FINDHIGH", "FINDHIGHBARS", "FINDLOW", "FINDLOWBARS":
+		return unknownLookback()
+	case "REF", "REFV":
 		if len(call.Args) < 2 {
 			return base
 		}
@@ -120,6 +134,9 @@ func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookb
 		if isRollingPeriodFunction(name) {
 			n, ok := lastNumberLiteral(call.Args)
 			if !ok {
+				return unknownLookback()
+			}
+			if n == 0 && function.TDXZeroWindow(name) {
 				return unknownLookback()
 			}
 			return knownLookback(base.bars + maxInt(n, 1) - 1)

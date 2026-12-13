@@ -39,6 +39,7 @@ MarketData:
 
 Formula:
   Mode: inprocess
+  LibraryDSN: "postgres://quantlab:quantlab_dev@localhost:5432/quantlab_formula?sslmode=disable"
 
 # Queue enables the in-process async backtest pipeline. When Enabled is
 # true, CreateBacktest enqueues the job and returns immediately; a pool

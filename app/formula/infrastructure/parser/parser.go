@@ -4,6 +4,9 @@ import (
 	"context"
 	"fmt"
 	"strconv"
+	"strings"
+
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
@@ -17,13 +20,13 @@ import (
 const (
 	_ int = iota
 	LOWEST
-	LOGICAL_OR    // OR
-	LOGICAL_AND   // AND
-	COMPARISON    // ==, !=, >, <, >=, <=
-	SUM           // +, -
-	PRODUCT       // *, /, %
-	PREFIX        // -X, NOT X
-	CALL          // function(X)
+	LOGICAL_OR  // OR
+	LOGICAL_AND // AND
+	COMPARISON  // ==, !=, >, <, >=, <=
+	SUM         // +, -
+	PRODUCT     // *, /, %
+	PREFIX      // -X, NOT X
+	CALL        // function(X)
 )
 
 var precedences = map[domainLexer.TokenType]int{
@@ -48,6 +51,7 @@ type parser struct {
 	varRegistry  domainVar.Registry
 	tokens       []domainLexer.Token
 	pos          int
+	tdxDaily     bool
 }
 
 // NewParser creates a new parser instance.
@@ -58,9 +62,13 @@ func NewParser(funcRegistry domainFunc.Registry, varRegistry domainVar.Registry)
 	}
 }
 
-func (p *parser) Parse(_ context.Context, tokens []domainLexer.Token) (domainAST.Node, error) {
-	p.tokens = tokens
-	p.pos = 0
+func (parserTemplate *parser) Parse(ctx context.Context, tokens []domainLexer.Token) (domainAST.Node, error) {
+	p := &parser{
+		funcRegistry: parserTemplate.funcRegistry,
+		varRegistry:  parserTemplate.varRegistry,
+		tokens:       tokens,
+		tdxDaily:     formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1,
+	}
 
 	// Check if this is a multi-statement program (contains := or ; or : at statement level)
 	if p.hasProgramStructure() {
@@ -115,8 +123,7 @@ func (p *parser) parseProgram() (domainAST.Node, error) {
 				return nil, err
 			}
 
-			// Treat named result as an assignment
-			stmts = append(stmts, &domainAST.Assignment{Name: name, Value: expr})
+			stmts = append(stmts, &domainAST.Assignment{Name: name, Value: expr, Output: p.tdxDaily})
 			p.skipSemicolons()
 			continue
 		}
@@ -187,7 +194,22 @@ func (p *parser) parsePrefix() (domainAST.Node, error) {
 	case domainLexer.TOKEN_IDENTIFIER:
 		p.nextToken()
 		if p.currentIs(domainLexer.TOKEN_LPAREN) {
+			switch name := strings.ToUpper(tok.Literal); name {
+			case "REFX", "REFXV", "BARSNEXT", "BACKSET", "XMA", "ZIG", "ZIGA", "PEAK", "PEAKBARS", "TROUGH", "TROUGHBARS":
+				return nil, domainErrors.NewErrorWithPos(domainErrors.ErrFutureFunction,
+					fmt.Sprintf("前视函数 %s 不可用", name), tok.Pos)
+			}
 			return p.parseFunctionCall(tok.Literal)
+		}
+		if p.tdxDaily {
+			switch name := strings.ToUpper(tok.Literal); name {
+			case "AMO", "DATE", "CODE", "STKNAME", "MAINBUSINESS", "ZHBLOCK", "ZDBLOCK", "ZHBLOCKNUM", "ZDBLOCKNUM", "TOKENWORD":
+				return &domainAST.FunctionCall{Name: name}, nil
+			default:
+				if def, ok := domainFunc.TDXBlock(name); ok && len(def.Args) == 0 {
+					return &domainAST.FunctionCall{Name: name}, nil
+				}
+			}
 		}
 		return &domainAST.Identifier{Name: tok.Literal}, nil
 

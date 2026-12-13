@@ -44,11 +44,13 @@ import (
 
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
+	formulaLibrary "github.com/agoXQ/QuantLab/app/formula/domain/library"
 	formulaDataport "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 	formulaInfraEval "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
 	formulaInfraFunc "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
 	formulaInfraInd "github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators"
 	formulaInfraLexer "github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
+	formulaLibraryPg "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/postgres"
 	formulaInfraOpt "github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer"
 	formulaInfraParser "github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
 	formulaInfraPlanner "github.com/agoXQ/QuantLab/app/formula/infrastructure/planner"
@@ -74,7 +76,8 @@ type ServiceContext struct {
 	DB          *sql.DB
 	// MarketDataDB is the *sql.DB connected to the Market Data database
 	// when the platform stack is wired; nil when running in-memory.
-	MarketDataDB *sql.DB
+	MarketDataDB     *sql.DB
+	formulaLibraryDB *sql.DB
 	// Queue / Workers carry the async pipeline. They are non-nil when
 	// QueueConfig.Enabled is true; the Close hook below drains them
 	// during graceful shutdown.
@@ -118,16 +121,24 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	}
 
 	var (
-		marketProvider  dommarket.Provider
-		securitySource  domsecurity.Source
-		formulaDataPort domainEval.DataPort
-		inMemMarket     *infraMarketData.InMemory
-		inMemFormula    *formulaDataport.InMemory
+		marketProvider   dommarket.Provider
+		securitySource   domsecurity.Source
+		formulaDataPort  domainEval.DataPort
+		dailySnapshots   domainEval.DailySnapshotSource
+		accountSnapshots domainEval.AccountSnapshotSource
+		marketVersions   interface {
+			LatestDataVersion(context.Context) (string, error)
+		}
+		inMemMarket  *infraMarketData.InMemory
+		inMemFormula *formulaDataport.InMemory
 	)
 	if stack.provider != nil && stack.dataPort != nil {
 		marketProvider = stack.provider
 		securitySource = infraSecurity.NewMarketSource(stack.dataPort)
 		formulaDataPort = stack.dataPort
+		dailySnapshots = stack.dataPort
+		accountSnapshots = stack.dataPort
+		marketVersions = stack.dataPort
 	} else {
 		inMemMarket = infraMarketData.NewInMemory()
 		inMemFormula = formulaDataport.NewInMemory()
@@ -136,7 +147,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		formulaDataPort = inMemFormula
 	}
 
-	_, evaluatorSvc := buildFormulaStackWithDailyFields(stack.dataPort != nil)
+	indicatorSource, libraryDB := buildIndicatorSource(c.Formula.LibraryDSN)
+	_, evaluatorSvc := buildFormulaStack(stack.dataPort != nil, indicatorSource)
 	executor := infraStrategy.NewFormulaExecutor(evaluatorSvc, formulaDataPort)
 
 	jobs, orders, trades, portfolios, reports, explains, db := buildRepositories(c)
@@ -150,20 +162,25 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		queueImpl = infraMemQueue.New(c.Queue.Buffer)
 	}
 
+	indicatorVersions, _ := indicatorSource.(formulaLibrary.IndicatorVersions)
 	svc := appBacktest.NewService(appBacktest.Dependencies{
-		Jobs:       jobs,
-		Orders:     orders,
-		Trades:     trades,
-		Portfolios: portfolios,
-		Reports:    reports,
-		Explains:   explains,
-		Executor:   executor,
-		Matching:   matching,
-		MarketData: marketProvider,
-		Securities: securitySource,
-		Publisher:  publisher,
-		Queue:      queueImpl,
-		Clock:      time.Now,
+		IndicatorVersions: indicatorVersions,
+		Jobs:              jobs,
+		Orders:            orders,
+		Trades:            trades,
+		Portfolios:        portfolios,
+		Reports:           reports,
+		Explains:          explains,
+		Executor:          executor,
+		Matching:          matching,
+		MarketData:        marketProvider,
+		DailySnapshots:    dailySnapshots,
+		AccountSnapshots:  accountSnapshots,
+		MarketVersions:    marketVersions,
+		Securities:        securitySource,
+		Publisher:         publisher,
+		Queue:             queueImpl,
+		Clock:             time.Now,
 	})
 
 	if queueImpl != nil {
@@ -211,6 +228,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		Executor:           executor,
 		DB:                 db,
 		MarketDataDB:       stack.db,
+		formulaLibraryDB:   libraryDB,
 		Queue:              queueImpl,
 		Workers:            pool,
 		strategySyncCancel: syncCancel,
@@ -252,6 +270,9 @@ func (sc *ServiceContext) Close() {
 	}
 	if sc.MarketDataDB != nil {
 		_ = sc.MarketDataDB.Close()
+	}
+	if sc.formulaLibraryDB != nil {
+		_ = sc.formulaLibraryDB.Close()
 	}
 }
 
@@ -357,6 +378,24 @@ func buildPublisher(c config.Config) domevent.Publisher {
 // the same formula many times so any meaningful caching belongs at the
 // EvaluatorService layer or higher, which the MVP can defer.
 func buildFormulaStackWithDailyFields(dailyFields bool) (appFormula.Service, appFormula.EvaluatorService) {
+	return buildFormulaStack(dailyFields, nil)
+}
+
+func buildIndicatorSource(dsn string) (formulaLibrary.IndicatorSource, *sql.DB) {
+	if dsn == "" {
+		return nil, nil
+	}
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		log.Print("[backtest] invalid formula library database configuration")
+		return nil, nil
+	}
+	db.SetMaxOpenConns(2)
+	db.SetMaxIdleConns(1)
+	return formulaLibraryPg.NewRepository(db), db
+}
+
+func buildFormulaStack(dailyFields bool, source formulaLibrary.IndicatorSource) (appFormula.Service, appFormula.EvaluatorService) {
 	funcReg := formulaInfraFunc.NewRegistry()
 	varReg := formulaInfraVar.NewRegistry()
 	formulaSvc := appFormula.NewService(
@@ -373,7 +412,7 @@ func buildFormulaStackWithDailyFields(dailyFields bool) (appFormula.Service, app
 		formulaSvc = appFormula.WithOHLCVCapabilities(formulaSvc)
 	}
 	evaluator := formulaInfraEval.New(formulaInfraInd.NewLibrary(), varReg)
-	evalSvc := appFormula.NewEvaluatorService(formulaSvc, evaluator)
+	evalSvc := appFormula.NewEvaluatorServiceWithIndicators(formulaSvc, evaluator, source)
 	return formulaSvc, evalSvc
 }
 

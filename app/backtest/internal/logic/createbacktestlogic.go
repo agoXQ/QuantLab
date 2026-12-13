@@ -53,7 +53,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 	}
 
 	// Resolve the formula from the strategy version.
-	var snapFormula, buyRule, sellRule, riskRule, positionRule, rebalanceRule, rankingRule string
+	var snapFormula, formulaProfile, buyRule, sellRule, riskRule, positionRule, rebalanceRule, rankingRule string
 	if l.svcCtx.StrategyResolver != nil {
 		snap, err := l.svcCtx.StrategyResolver.Resolve(l.ctx, in.StrategyId, in.VersionId)
 		if err != nil {
@@ -61,6 +61,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 			return nil, fmt.Errorf("resolve strategy version: %w", err)
 		}
 		snapFormula = snap.FormulaText
+		formulaProfile = snap.FormulaProfile
 		buyRule = snap.BuyRule
 		sellRule = snap.SellRule
 		riskRule = snap.RiskRule
@@ -104,6 +105,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 		StrategyID:     in.StrategyId,
 		VersionID:      in.VersionId,
 		Formula:        snapFormula,
+		FormulaProfile: formulaProfile,
 		Benchmark:      benchmark,
 		InitialCapital: initialCapital,
 		Range:          valueobject.DateRange{Start: start, End: end},

@@ -164,3 +164,10 @@ func filterByCutoff(bars []series.Bar, cutoff time.Time) []series.Bar {
 
 // Compile-time assertion that InMemory satisfies the DataPort contract.
 var _ domainEval.DataPort = (*InMemory)(nil)
+
+func (m *InMemory) HasHistoryStart(_ context.Context, req domainEval.BarsRequest, code string, first time.Time) bool {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	bars := m.timeframeBars[normalizeTimeframeKey(req.Timeframe)][code]
+	return len(bars) > 0 && bars[0].Timestamp.Equal(first)
+}

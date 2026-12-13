@@ -3,19 +3,23 @@ package validator
 import (
 	"context"
 	"fmt"
+	"math"
 	"strings"
+	"time"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 type validator struct {
 	funcRegistry domainFunc.Registry
 	varRegistry  domainVar.Registry
-	userVars     map[string]bool // user-defined variable names (from assignments)
+	tdxDaily     bool
+	userVars     map[string]string // user-defined variable names (from assignments)
 }
 
 // NewValidator creates a new validator instance.
@@ -23,13 +27,16 @@ func NewValidator(funcRegistry domainFunc.Registry, varRegistry domainVar.Regist
 	return &validator{
 		funcRegistry: funcRegistry,
 		varRegistry:  varRegistry,
-		userVars:     make(map[string]bool),
 	}
 }
 
-func (v *validator) Validate(_ context.Context, node domainAST.Node) (*domainValidator.ValidationResult, error) {
-	// Reset user-defined variables for each validation call
-	v.userVars = make(map[string]bool)
+func (validatorTemplate *validator) Validate(ctx context.Context, node domainAST.Node) (*domainValidator.ValidationResult, error) {
+	v := &validator{
+		funcRegistry: validatorTemplate.funcRegistry,
+		varRegistry:  validatorTemplate.varRegistry,
+		userVars:     make(map[string]string),
+		tdxDaily:     formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1,
+	}
 
 	errs := v.validateNode(node, "")
 	if len(errs) > 0 {
@@ -78,7 +85,13 @@ func (v *validator) validateAssignment(assign *domainAST.Assignment) []domainVal
 	errs = append(errs, v.validateNode(assign.Value, "")...)
 
 	// Register the assigned name as a user-defined variable
-	v.userVars[strings.ToLower(assign.Name)] = true
+	resultType := ""
+	if v.tdxDaily {
+		if typ := v.inferType(assign.Value); isStringType(typ) {
+			resultType = typ
+		}
+	}
+	v.userVars[strings.ToLower(assign.Name)] = resultType
 
 	return errs
 }
@@ -122,7 +135,22 @@ func (v *validator) validateBinaryExpr(expr *domainAST.BinaryExpression) []domai
 	case ">", "<", ">=", "<=", "=", "==", "!=":
 		leftType := v.inferType(expr.Left)
 		rightType := v.inferType(expr.Right)
+		if v.tdxDaily && (isStringType(leftType) || isStringType(rightType)) {
+			op := expr.Operator
+			if (op == "=" || op == "==" || op == "!=") &&
+				(leftType == "" || isStringType(leftType)) && (rightType == "" || isStringType(rightType)) {
+				return errs
+			}
+			return append(errs, domainValidator.ValidationError{
+				Code: domainErrors.ErrTypeError, CodeStr: "TYPE_ERROR",
+				Message: "string operands require equality or inequality with another string", Severity: domainValidator.SeverityError,
+			})
+		}
 		if leftType != "" && rightType != "" && leftType != rightType {
+			if v.tdxDaily && (leftType == "Boolean" || rightType == "Boolean") &&
+				(leftType == "Series" || rightType == "Series" || leftType == "Number" || rightType == "Number") {
+				return errs
+			}
 			// Allow Series vs Number comparison (element-wise comparison produces filter)
 			if !(leftType == "Series" && rightType == "Number") && !(leftType == "Number" && rightType == "Series") {
 				errs = append(errs, domainValidator.ValidationError{
@@ -158,7 +186,14 @@ func (v *validator) validateBinaryExpr(expr *domainAST.BinaryExpression) []domai
 }
 
 func (v *validator) validateUnaryExpr(expr *domainAST.UnaryExpression) []domainValidator.ValidationError {
-	return v.validateNode(expr.Operand, "")
+	errs := v.validateNode(expr.Operand, "")
+	if v.tdxDaily && isStringType(v.inferType(expr.Operand)) {
+		errs = append(errs, domainValidator.ValidationError{
+			Code: domainErrors.ErrTypeError, CodeStr: "TYPE_ERROR",
+			Message: "unary operator requires a numeric or boolean operand", Severity: domainValidator.SeverityError,
+		})
+	}
+	return errs
 }
 
 func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainValidator.ValidationError {
@@ -201,6 +236,18 @@ func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainV
 		if i < len(def.Args) {
 			argType := v.inferType(arg)
 			expectedType := def.Args[i].ArgType
+			if v.tdxDaily && i == 1 && (domainFunc.TDXZeroWindow(call.Name) || call.Name == "EMA") {
+				expectedType = "Numeric"
+			}
+			if v.tdxDaily && i < 2 && call.Name == "LONGCROSS" {
+				expectedType = "Numeric"
+			}
+			if v.tdxDaily && i == 0 && call.Name == "FILTER" {
+				expectedType = "Condition"
+			}
+			if v.tdxDaily && i == 0 && (call.Name == "REF" || call.Name == "REFV") && isStringType(argType) {
+				expectedType = domainFunc.TypeString
+			}
 			if argType != "" && argType != expectedType && !compatibleArgType(expectedType, argType, call.Name) {
 				errs = append(errs, domainValidator.ValidationError{
 					Code:     domainErrors.ErrTypeError,
@@ -223,15 +270,110 @@ func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainV
 		}
 	}
 
+	if err := domainFunc.ValidateTDXCompany(call); err != nil {
+		return append(errs, historyArgumentError(call.Name, err.Error()))
+	}
+	if err := domainFunc.ValidateTDXCross(call); err != nil {
+		return append(errs, historyArgumentError(call.Name, err.Error()))
+	}
+	if err := domainFunc.ValidateTDXBlock(call); err != nil {
+		return append(errs, historyArgumentError(call.Name, err.Error()))
+	}
+	_, stateFunction := domainFunc.TDXDailyStateType(call.Name)
+	_, stringFunction := domainFunc.TDXStringArity(call.Name)
+	if domainFunc.IsTDXAccount(call.Name) || stateFunction || stringFunction || domainFunc.IsTDXSecurity(call.Name) || domainFunc.IsTDXControl(call.Name) || domainFunc.IsTDXDailyHistory(call.Name) {
+		if len(call.Args) != len(def.Args) {
+			return append(errs, historyArgumentError(call.Name, fmt.Sprintf("expects %d arguments", len(def.Args))))
+		}
+		if err := validateTDXHistoryCall(call); err != nil {
+			errs = append(errs, *err)
+		}
+	}
+
 	return errs
 }
 
+func historyArgumentError(name, message string) domainValidator.ValidationError {
+	return domainValidator.ValidationError{
+		Code: domainErrors.ErrInvalidArgCount, CodeStr: "INVALID_ARG_COUNT",
+		Message: name + ": " + message, Severity: domainValidator.SeverityError,
+	}
+}
+
+func validateTDXHistoryCall(call *domainAST.FunctionCall) *domainValidator.ValidationError {
+	var issue domainValidator.ValidationError
+	switch call.Name {
+	case "REFV":
+		switch offset := call.Args[1].(type) {
+		case *domainAST.NumberLiteral:
+			if offset.Value >= 0 {
+				return nil
+			}
+		case *domainAST.UnaryExpression:
+			if _, literal := offset.Operand.(*domainAST.NumberLiteral); !literal || offset.Operator != "-" {
+				return nil
+			}
+		default:
+			return nil
+		}
+		issue = domainValidator.ValidationError{
+			Code: domainErrors.ErrFutureFunction, CodeStr: "FUTURE_FUNCTION",
+			Message: "REFV: negative offsets reference future data", Severity: domainValidator.SeverityError,
+		}
+	case "BARSSINCEN":
+		if n, ok := call.Args[1].(*domainAST.NumberLiteral); ok && n.Value > 0 &&
+			n.Value < float64(math.MaxInt) && math.Trunc(n.Value) == n.Value {
+			return nil
+		}
+		issue = historyArgumentError(call.Name, "N must be a positive integer literal")
+	case "TFILT":
+		start, startOK := dailyDateLiteral(call.Args[1])
+		end, endOK := dailyDateLiteral(call.Args[3])
+		m1, m1OK := call.Args[2].(*domainAST.NumberLiteral)
+		m2, m2OK := call.Args[4].(*domainAST.NumberLiteral)
+		if startOK && endOK && start <= end && m1OK && m2OK && m1.Value == 0 && m2.Value == 0 {
+			return nil
+		}
+		issue = historyArgumentError(call.Name, "expected ordered daily DATE codes and zero time arguments")
+	default:
+		return nil
+	}
+	return &issue
+}
+
+func dailyDateLiteral(arg domainAST.Node) (int, bool) {
+	n, ok := arg.(*domainAST.NumberLiteral)
+	if !ok || n.Value < 101 || n.Value > 80_991_231 || math.Trunc(n.Value) != n.Value {
+		return 0, false
+	}
+	code := int(n.Value)
+	t := time.Date(1900+code/10000, time.Month(code/100%100), code%100, 0, 0, 0, 0, time.UTC)
+	return code, domainFunc.TDExchangeDate(t) == code
+}
+
+func isStringType(typ string) bool {
+	return typ == domainFunc.TypeString || typ == domainFunc.TypeStringSeries
+}
+
 func compatibleArgType(expectedType, argType, fnName string) bool {
+	if expectedType == domainFunc.TypeString && isStringType(argType) {
+		return true
+	}
 	if expectedType == "Series" && (argType == "Boolean" || argType == "Signal") {
 		return true
 	}
 	if (expectedType == "Boolean" || expectedType == "Signal") && argType == "Series" {
 		return true
+	}
+	if expectedType == "Condition" {
+		switch argType {
+		case "Series", "Number", "Boolean", "Signal":
+			return true
+		}
+		return false
+	}
+	if expectedType == "Numeric" {
+		return argType == "Series" || argType == "Number"
 	}
 	if expectedType == "Any" {
 		return true
@@ -291,12 +433,19 @@ func isTimeframeFunction(name string) bool {
 }
 
 func (v *validator) validateIdentifier(ident *domainAST.Identifier) []domainValidator.ValidationError {
-	if v.varRegistry.Exists(ident.Name) || v.funcRegistry.Exists(ident.Name) {
+	name := strings.ToUpper(ident.Name)
+	_, stateFunction := domainFunc.TDXDailyStateType(name)
+	_, stringFunction := domainFunc.TDXStringArity(name)
+	_, blockFunction := domainFunc.TDXBlock(name)
+	_, crossFunction := domainFunc.TDXCross(name)
+	_, companyFunction := domainFunc.TDXCompany(name)
+	newDaily := domainFunc.IsTDXAccount(name) || companyFunction || stateFunction || stringFunction || blockFunction || crossFunction || domainFunc.IsTDXSecurity(name) || domainFunc.IsTDXControl(name) || domainFunc.IsTDXDailyBasic(name) || domainFunc.IsTDXDailyHistory(name)
+	if v.varRegistry.Exists(ident.Name) || (v.funcRegistry.Exists(ident.Name) && !newDaily) {
 		return nil
 	}
 
 	// Check user-defined variables
-	if v.userVars[strings.ToLower(ident.Name)] {
+	if _, ok := v.userVars[strings.ToLower(ident.Name)]; ok {
 		return nil
 	}
 
@@ -336,9 +485,18 @@ func (v *validator) inferType(node domainAST.Node) string {
 		if varDef, ok := v.varRegistry.GetVariable(n.Name); ok {
 			return string(varDef.VarType)
 		}
+		if v.tdxDaily {
+			return v.userVars[strings.ToLower(n.Name)]
+		}
 		return ""
 	case *domainAST.FunctionCall:
 		switch strings.ToUpper(n.Name) {
+		case "REF", "REFV":
+			if v.tdxDaily && len(n.Args) > 0 && isStringType(v.inferType(n.Args[0])) {
+				return domainFunc.TypeStringSeries
+			}
+		case domainFunc.IFC, domainFunc.TestSkip:
+			return "" // Flow expressions lack a single static result shape.
 		case "ANY_TF", "EVERY_TF":
 			return "Boolean"
 		case "TF", "LAST_TF":

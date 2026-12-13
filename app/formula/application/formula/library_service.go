@@ -6,6 +6,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+
 	domainLibrary "github.com/agoXQ/QuantLab/app/formula/domain/library"
 )
 
@@ -19,13 +21,14 @@ type LibraryService interface {
 }
 
 type SaveFormulaRequest struct {
-	ID          int64
-	OwnerID     int64
-	Name        string
-	RuleType    string
-	Expression  string
-	Description string
-	Visibility  int
+	ID             int64
+	OwnerID        int64
+	Name           string
+	RuleType       string
+	Expression     string
+	FormulaProfile string
+	Description    string
+	Visibility     int
 }
 
 type libraryService struct {
@@ -64,6 +67,9 @@ func (s *libraryService) UpdateFormula(ctx context.Context, req SaveFormulaReque
 	current, err := s.repo.Get(ctx, req.OwnerID, req.ID)
 	if err != nil {
 		return nil, err
+	}
+	if req.FormulaProfile == "" {
+		req.FormulaProfile = current.FormulaProfile
 	}
 	f, err := s.build(req)
 	if err != nil {
@@ -142,12 +148,31 @@ func (s *libraryService) build(req SaveFormulaRequest) (*domainLibrary.SavedForm
 	if visibility != domainLibrary.VisibilityPrivate && visibility != domainLibrary.VisibilityPublic {
 		return nil, fmt.Errorf("invalid visibility")
 	}
+	profile, err := formulaprofile.Parse(req.FormulaProfile)
+	if err != nil {
+		return nil, err
+	}
 	return &domainLibrary.SavedFormula{
-		OwnerID:     req.OwnerID,
-		Name:        name,
-		RuleType:    ruleType,
-		Expression:  expression,
-		Description: strings.TrimSpace(req.Description),
-		Visibility:  visibility,
+		FormulaProfile: string(profile),
+		OwnerID:        req.OwnerID,
+		Name:           name,
+		RuleType:       ruleType,
+		Expression:     expression,
+		Description:    strings.TrimSpace(req.Description),
+		Visibility:     visibility,
 	}, nil
+}
+
+func (s *libraryService) FindIndicator(ctx context.Context, ownerID int64, name string, at time.Time) (*domainLibrary.SavedFormula, error) {
+	if source, ok := s.repo.(domainLibrary.IndicatorSource); ok {
+		return source.FindIndicator(ctx, ownerID, name, at)
+	}
+	return nil, nil
+}
+
+func (s *libraryService) LatestIndicatorRevision(ctx context.Context) (string, error) {
+	if source, ok := s.repo.(domainLibrary.IndicatorVersions); ok {
+		return source.LatestIndicatorRevision(ctx)
+	}
+	return "", nil
 }

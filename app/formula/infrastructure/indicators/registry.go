@@ -34,6 +34,9 @@ type library struct {
 func NewLibrary() domainInd.Library {
 	l := &library{fns: make(map[string]domainInd.Indicator, 32)}
 	l.registerBuiltins()
+	l.registerTDXDailyMath()
+	l.registerTDXHistory()
+	l.registerTDXState()
 	return l
 }
 
@@ -93,6 +96,7 @@ func (l *library) registerBuiltins() {
 
 	// Time series
 	l.register("REF", ref)
+	l.register("REFDATE", refDate)
 	l.register("HHVBARS", hhvbars)
 	l.register("LLVBARS", llvbars)
 	l.register("BARSLAST", barslast)
@@ -101,6 +105,7 @@ func (l *library) registerBuiltins() {
 	l.register("CROSS", cross)
 	l.register("CROSSDOWN", crossdown)
 	l.register("LONGCROSS", longcross)
+	l.register("TDX_LONGCROSS", tdxLongCross)
 	l.register("EVERY", every)
 	l.register("EXIST", exist)
 	l.register("FILTER", filterSignal)

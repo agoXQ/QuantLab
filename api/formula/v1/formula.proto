@@ -16,16 +16,19 @@ service FormulaService {
 
 message ValidateRequest {
   string formula = 1;
+  string formula_profile = 2;
 }
 
 message ValidateResponse {
   bool valid = 1;
   int32 error_code = 2;
   string error = 3;
+  string formula_profile = 4;
 }
 
 message CompileRequest {
   string formula = 1;
+  string formula_profile = 2;
 }
 
 message CompileResponse {
@@ -34,14 +37,17 @@ message CompileResponse {
   bool valid = 3;
   int32 error_code = 4;
   string error = 5;
+  string formula_profile = 6;
 }
 
 message GetASTRequest {
   string formula = 1;
+  string formula_profile = 2;
 }
 
 message GetASTResponse {
   string ast_json = 1;
+  string formula_profile = 2;
 }
 
 message FunctionDefinition {
@@ -50,6 +56,7 @@ message FunctionDefinition {
   string return_type = 3;
   string description = 4;
   repeated FunctionParam params = 5;
+  repeated string data_dependencies = 6;
 }
 
 message FunctionParam {
@@ -57,14 +64,17 @@ message FunctionParam {
   string param_type = 2;
 }
 
-message ListFunctionsRequest {}
+message ListFunctionsRequest { string formula_profile = 1; }
 message ListFunctionsResponse {
   repeated FunctionDefinition functions = 1;
+  string formula_profile = 2;
 }
 
 message GetFunctionRequest {
   string name = 1;
+  string formula_profile = 2;
 }
 message GetFunctionResponse {
   FunctionDefinition function = 1;
+  string formula_profile = 2;
 }

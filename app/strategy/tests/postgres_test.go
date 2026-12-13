@@ -171,6 +171,9 @@ func TestPostgres_VersionAppendOnly(t *testing.T) {
 			CreatedBy:   1,
 			CreatedAt:   now.Add(time.Duration(i) * time.Minute),
 		}
+		if i == 2 {
+			v.FormulaProfile = "tdx_daily_v1"
+		}
 		if err := verRepo.Create(ctx, v); err != nil {
 			t.Fatalf("create version %d: %v", i, err)
 		}
@@ -188,6 +191,9 @@ func TestPostgres_VersionAppendOnly(t *testing.T) {
 	}
 	if len(listed) != 3 {
 		t.Fatalf("expected 3 versions, got %d", len(listed))
+	}
+	if listed[1].FormulaProfile != "tdx_daily_v1" || listed[2].FormulaProfile != "quantlab_v1" {
+		t.Fatalf("version profiles were not preserved: %+v %+v", listed[1], listed[2])
 	}
 	// Newest first.
 	if listed[0].VersionNo != "v3" {

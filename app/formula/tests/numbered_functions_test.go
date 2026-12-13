@@ -61,6 +61,7 @@ func TestNumberedFunctionsEvaluateAsOfDate(t *testing.T) {
 	ctx := context.Background()
 	asOf := time.Date(2026, 12, 10, 0, 0, 0, 0, time.UTC)
 	bars := mkBars(asOf.AddDate(0, 0, -3), []float64{11, 13, 17, 19, 1000})
+	bars[1].DailyFields = map[string]float64{variable.DailyTotalShares: 0}
 	bars[2].DailyFields = map[string]float64{variable.DailyFreeShares: 350}
 	bars[3].DailyFields = map[string]float64{
 		variable.DailyTotalShares: 900, variable.DailyFloatShares: 700,
@@ -102,6 +103,15 @@ func TestNumberedFunctionsEvaluateAsOfDate(t *testing.T) {
 			!math.IsNaN(result.Result.Values.Values[0]) {
 			t.Fatalf("%s: missing data should stay unknown: %+v %v", input, result, err)
 		}
+		if input != "DYNAINFO(94)" && (len(result.Result.HistoryInsufficient) != 1 || result.Result.HistoryInsufficient[0] != "S") {
+			t.Fatalf("%s: expected missing daily field diagnostic, got %v", input, result.Result.HistoryInsufficient)
+		}
+	}
+	req.Formula = "FINANCE(1)"
+	result, err = svc.Evaluate(ctx, req)
+	if err != nil || result.Result.Values == nil || len(result.Result.Values.Values) != 1 ||
+		result.Result.Values.Values[0] != 0 || len(result.Result.HistoryInsufficient) != 0 {
+		t.Fatalf("observed zero must not be diagnosed as missing: %+v %v", result, err)
 	}
 }
 
@@ -114,4 +124,40 @@ func (p numberedDailyPort) LoadDailyFieldBars(ctx context.Context, req domainEva
 // Fixture bars already carry the daily data from their own trading date.
 func (p numberedDailyPort) LoadDailyFields(context.Context, time.Time, []string, map[string][]series.Bar) error {
 	return nil
+}
+
+type snapshotDailyPort struct {
+	numberedDailyPort
+	reads []string
+}
+
+func (p *snapshotDailyPort) LatestDailySnapshot(context.Context) (string, error) { return "14", nil }
+func (p *snapshotDailyPort) LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]series.Bar) error {
+	p.reads = append(p.reads, domainEval.DailySnapshot(ctx))
+	return p.numberedDailyPort.LoadDailyFields(ctx, asOf, fields, bars)
+}
+
+func TestTDXFormulaReturnsDailySnapshot(t *testing.T) {
+	ctx := context.Background()
+	asOf := time.Date(2026, 12, 7, 0, 0, 0, 0, time.UTC)
+	port := &snapshotDailyPort{numberedDailyPort: numberedDailyPort{dataport.NewInMemory()}}
+	bars := mkBars(asOf, []float64{12})
+	bars[0].DailyFields = map[string]float64{variable.DailyTotalShares: 10}
+	port.SetBars("S", bars)
+	compiler := formula.WithDailyFieldsCapabilities(newService())
+	svc := formula.NewEvaluatorService(compiler, evaluator.New(indicators.NewLibrary(), infraVar.NewRegistry()))
+	req := formula.EvaluateRequest{Formula: "FINANCE(1)", FormulaProfile: "tdx_daily_v1",
+		Universe: []string{"S"}, AsOfDate: asOf, DataPort: port}
+	for _, tc := range []struct{ requested, want string }{{"", "14"}, {"9", "9"}, {"0", "0"}} {
+		req.DailySnapshotID = tc.requested
+		out, err := svc.Evaluate(ctx, req)
+		if err != nil || out.DailySnapshotID != tc.want || port.reads[len(port.reads)-1] != tc.want {
+			t.Fatalf("snapshot %q wanted %q: response %+v, reads %v, error %v", tc.requested, tc.want, out, port.reads, err)
+		}
+	}
+	req.DailySnapshotID, req.FormulaProfile = "", "quantlab_v1"
+	out, err := svc.Evaluate(ctx, req)
+	if err != nil || out.DailySnapshotID != "" || port.reads[len(port.reads)-1] != "" {
+		t.Fatalf("legacy formula should retain unversioned reader: %+v, error %v", out, err)
+	}
 }

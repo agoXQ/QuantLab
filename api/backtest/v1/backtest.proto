@@ -37,6 +37,9 @@ message BacktestJob {
   string formula = 13;
   double progress = 14;
   string error_message = 15;
+  string formula_profile = 16;
+  string daily_snapshot_id = 17;
+  string account_snapshot_id = 18;
 }
 
 message BacktestConfig {

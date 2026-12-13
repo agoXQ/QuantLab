@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+
 	"github.com/google/uuid"
 
 	stratErr "github.com/agoXQ/QuantLab/app/strategy/domain/errors"
@@ -28,24 +30,29 @@ func (s *service) CreateVersion(ctx context.Context, req CreateVersionRequest) (
 	if st.Status == valueobject.LifecycleStatusArchived {
 		return nil, stratErr.ErrStrategyArchived
 	}
+	profile, err := formulaprofile.Parse(req.FormulaProfile)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %s", stratErr.ErrInvalidVersion, err)
+	}
 	latest, err := s.deps.Versions.LatestNumber(ctx, req.StrategyID)
 	if err != nil {
 		return nil, err
 	}
 	now := s.deps.Clock()
 	ver := &domversion.StrategyVersion{
-		StrategyID:    req.StrategyID,
-		VersionNo:     fmt.Sprintf("v%d", latest+1),
-		FormulaText:   strings.TrimSpace(req.FormulaText),
-		BuyRule:       strings.TrimSpace(req.BuyRule),
-		SellRule:      strings.TrimSpace(req.SellRule),
-		RiskRule:      strings.TrimSpace(req.RiskRule),
-		PositionRule:  strings.TrimSpace(req.PositionRule),
-		RebalanceRule: strings.TrimSpace(req.RebalanceRule),
-		RankingRule:   strings.TrimSpace(req.RankingRule),
-		ChangeLog:     strings.TrimSpace(req.ChangeLog),
-		CreatedBy:     req.CallerID,
-		CreatedAt:     now,
+		StrategyID:     req.StrategyID,
+		VersionNo:      fmt.Sprintf("v%d", latest+1),
+		FormulaProfile: string(profile),
+		FormulaText:    strings.TrimSpace(req.FormulaText),
+		BuyRule:        strings.TrimSpace(req.BuyRule),
+		SellRule:       strings.TrimSpace(req.SellRule),
+		RiskRule:       strings.TrimSpace(req.RiskRule),
+		PositionRule:   strings.TrimSpace(req.PositionRule),
+		RebalanceRule:  strings.TrimSpace(req.RebalanceRule),
+		RankingRule:    strings.TrimSpace(req.RankingRule),
+		ChangeLog:      strings.TrimSpace(req.ChangeLog),
+		CreatedBy:      req.CallerID,
+		CreatedAt:      now,
 	}
 	if err := ver.Validate(); err != nil {
 		return nil, err
@@ -194,18 +201,19 @@ func (s *service) Fork(ctx context.Context, req ForkRequest) (*ForkResult, error
 		return nil, err
 	}
 	clone := &domversion.StrategyVersion{
-		StrategyID:    target.ID,
-		VersionNo:     "v1",
-		FormulaText:   srcVer.FormulaText,
-		BuyRule:       srcVer.BuyRule,
-		SellRule:      srcVer.SellRule,
-		RiskRule:      srcVer.RiskRule,
-		PositionRule:  srcVer.PositionRule,
-		RebalanceRule: srcVer.RebalanceRule,
-		RankingRule:   srcVer.RankingRule,
-		ChangeLog:     fmt.Sprintf("forked from strategy %d version %s", src.ID, srcVer.VersionNo),
-		CreatedBy:     req.CallerID,
-		CreatedAt:     now,
+		StrategyID:     target.ID,
+		VersionNo:      "v1",
+		FormulaProfile: srcVer.FormulaProfile,
+		FormulaText:    srcVer.FormulaText,
+		BuyRule:        srcVer.BuyRule,
+		SellRule:       srcVer.SellRule,
+		RiskRule:       srcVer.RiskRule,
+		PositionRule:   srcVer.PositionRule,
+		RebalanceRule:  srcVer.RebalanceRule,
+		RankingRule:    srcVer.RankingRule,
+		ChangeLog:      fmt.Sprintf("forked from strategy %d version %s", src.ID, srcVer.VersionNo),
+		CreatedBy:      req.CallerID,
+		CreatedAt:      now,
 	}
 	if err := s.deps.Versions.Create(ctx, clone); err != nil {
 		return nil, err

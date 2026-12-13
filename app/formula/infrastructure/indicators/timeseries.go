@@ -44,6 +44,19 @@ func ref(args []domainInd.Arg) (series.Series, error) {
 	return r, nil
 }
 
+func refV(args []domainInd.Arg) (series.Series, error) {
+	out, err := ref(args)
+	if err != nil || out.Empty() {
+		return out, err
+	}
+	i := out.Len() - 1
+	offset, defined, _ := refOffsetAt(args[1], i)
+	if defined && offset > i {
+		allowHistory(args[0], i)
+	}
+	return out, nil
+}
+
 func refOffsetAt(arg domainInd.Arg, index int) (int, bool, error) {
 	var raw float64
 	switch arg.Kind {

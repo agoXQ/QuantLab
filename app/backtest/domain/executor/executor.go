@@ -36,12 +36,18 @@ type Signal struct {
 
 // Request bundles the inputs required to produce signals at one trade date.
 type Request struct {
-	Formula      string
-	Universe     []string
-	AsOfDate     time.Time
-	LookbackBars int
-	DataVersion  string
-	Bars         map[string][]dommarket.Bar
+	OwnerID             int64
+	IndicatorRevisionAt time.Time
+	IndicatorRevision   string
+	Formula             string
+	FormulaProfile      string
+	DailySnapshotID     string
+	AccountSnapshotID   string
+	Universe            []string
+	AsOfDate            time.Time
+	LookbackBars        int
+	DataVersion         string
+	Bars                map[string][]dommarket.Bar
 	// RuntimeCache is an optional request-scope scratchpad shared by multiple
 	// strategy executions on the same replay step. Infrastructure adapters may
 	// use it to avoid repeated data conversion / loading without changing

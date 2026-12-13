@@ -28,16 +28,17 @@ func NewCreateVersionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Cre
 // service. The trim helper keeps gRPC and HTTP behaviour identical.
 func (l *CreateVersionLogic) CreateVersion(in *pb.CreateVersionRequest) (*pb.CreateVersionResponse, error) {
 	res, err := l.svcCtx.StrategySvc.CreateVersion(l.ctx, appStrategy.CreateVersionRequest{
-		StrategyID:    in.StrategyId,
-		CallerID:      userIDFromContext(l.ctx),
-		FormulaText:   trimSpaces(in.FormulaText),
-		BuyRule:       trimSpaces(in.BuyRule),
-		SellRule:      trimSpaces(in.SellRule),
-		RiskRule:      trimSpaces(in.RiskRule),
-		PositionRule:  trimSpaces(in.PositionRule),
-		RebalanceRule: trimSpaces(in.RebalanceRule),
-		RankingRule:   trimSpaces(in.RankingRule),
-		ChangeLog:     trimSpaces(in.ChangeLog),
+		StrategyID:     in.StrategyId,
+		CallerID:       userIDFromContext(l.ctx),
+		FormulaProfile: in.FormulaProfile,
+		FormulaText:    trimSpaces(in.FormulaText),
+		BuyRule:        trimSpaces(in.BuyRule),
+		SellRule:       trimSpaces(in.SellRule),
+		RiskRule:       trimSpaces(in.RiskRule),
+		PositionRule:   trimSpaces(in.PositionRule),
+		RebalanceRule:  trimSpaces(in.RebalanceRule),
+		RankingRule:    trimSpaces(in.RankingRule),
+		ChangeLog:      trimSpaces(in.ChangeLog),
 	})
 	if err != nil {
 		return nil, err

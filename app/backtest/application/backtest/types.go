@@ -22,6 +22,7 @@ type CreateBacktestRequest struct {
 	VersionID      int64
 	Name           string
 	Formula        string
+	FormulaProfile string
 	Universe       []string
 	Benchmark      string
 	DataVersion    string

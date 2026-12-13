@@ -33,20 +33,29 @@ type UniverseFilter struct {
 }
 
 type ScreenRequest struct {
-	Formula        string
-	AsOfDate       time.Time
-	LookbackBars   int
-	DataVersion    string
-	Limit          int
-	UniverseFilter UniverseFilter
+	OwnerID           int64
+	DailySnapshotID   string
+	AccountSnapshotID string
+	FormulaProfile    string
+	Formula           string
+	AsOfDate          time.Time
+	LookbackBars      int
+	DataVersion       string
+	Limit             int
+	UniverseFilter    UniverseFilter
 }
 
 type ScreenResult struct {
-	FormulaHash  string
-	PlanType     string
-	DataVersion  string
-	UniverseSize int
-	Items        []ScreenItem
+	DailySnapshotID        string
+	AccountSnapshotID      string
+	FormulaProfile         string
+	FormulaHash            string
+	PlanType               string
+	DataVersion            string
+	UniverseSize           int
+	Items                  []ScreenItem
+	HistoryInsufficient    []string
+	StringConversionFailed []string
 }
 
 type ScreenItem struct {
@@ -101,22 +110,31 @@ func (s *screenService) Screen(ctx context.Context, req ScreenRequest) (*ScreenR
 		meta[sec.StockCode] = sec
 	}
 	eval, err := s.evaluator.Evaluate(ctx, EvaluateRequest{
-		Formula:      req.Formula,
-		Universe:     codes,
-		AsOfDate:     req.AsOfDate,
-		LookbackBars: req.LookbackBars,
-		DataVersion:  version,
-		DataPort:     s.dataPort,
+		OwnerID:           req.OwnerID,
+		Formula:           req.Formula,
+		FormulaProfile:    req.FormulaProfile,
+		DailySnapshotID:   req.DailySnapshotID,
+		AccountSnapshotID: req.AccountSnapshotID,
+		Universe:          codes,
+		AsOfDate:          req.AsOfDate,
+		LookbackBars:      req.LookbackBars,
+		DataVersion:       version,
+		DataPort:          s.dataPort,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("执行公式选股失败: %w", err)
 	}
 	return &ScreenResult{
-		FormulaHash:  eval.FormulaHash,
-		PlanType:     planTypeOf(eval),
-		DataVersion:  version,
-		UniverseSize: len(securities),
-		Items:        limitScreenItems(buildScreenItems(eval, meta), limit),
+		FormulaHash:            eval.FormulaHash,
+		FormulaProfile:         eval.FormulaProfile,
+		DailySnapshotID:        eval.DailySnapshotID,
+		AccountSnapshotID:      eval.AccountSnapshotID,
+		PlanType:               planTypeOf(eval),
+		DataVersion:            version,
+		UniverseSize:           len(securities),
+		HistoryInsufficient:    eval.Result.HistoryInsufficient,
+		StringConversionFailed: eval.Result.StringConversionFailed,
+		Items:                  limitScreenItems(buildScreenItems(eval, meta), limit),
 	}, nil
 }
 

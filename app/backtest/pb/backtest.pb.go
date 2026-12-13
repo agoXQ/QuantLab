@@ -23,24 +23,27 @@ const (
 )
 
 type BacktestJob struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	StrategyId     int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
-	VersionId      int64                  `protobuf:"varint,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	UserId         int64                  `protobuf:"varint,4,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Status         string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	StartDate      string                 `protobuf:"bytes,6,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
-	EndDate        string                 `protobuf:"bytes,7,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
-	Benchmark      string                 `protobuf:"bytes,8,opt,name=benchmark,proto3" json:"benchmark,omitempty"`
-	InitialCapital float64                `protobuf:"fixed64,9,opt,name=initial_capital,json=initialCapital,proto3" json:"initial_capital,omitempty"`
-	CreatedAt      int64                  `protobuf:"varint,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	FinishedAt     int64                  `protobuf:"varint,11,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
-	Name           string                 `protobuf:"bytes,12,opt,name=name,proto3" json:"name,omitempty"`
-	Formula        string                 `protobuf:"bytes,13,opt,name=formula,proto3" json:"formula,omitempty"`
-	Progress       float64                `protobuf:"fixed64,14,opt,name=progress,proto3" json:"progress,omitempty"`
-	ErrorMessage   string                 `protobuf:"bytes,15,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	StrategyId        int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId         int64                  `protobuf:"varint,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	UserId            int64                  `protobuf:"varint,4,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Status            string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	StartDate         string                 `protobuf:"bytes,6,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	EndDate           string                 `protobuf:"bytes,7,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	Benchmark         string                 `protobuf:"bytes,8,opt,name=benchmark,proto3" json:"benchmark,omitempty"`
+	InitialCapital    float64                `protobuf:"fixed64,9,opt,name=initial_capital,json=initialCapital,proto3" json:"initial_capital,omitempty"`
+	CreatedAt         int64                  `protobuf:"varint,10,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	FinishedAt        int64                  `protobuf:"varint,11,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	Name              string                 `protobuf:"bytes,12,opt,name=name,proto3" json:"name,omitempty"`
+	Formula           string                 `protobuf:"bytes,13,opt,name=formula,proto3" json:"formula,omitempty"`
+	Progress          float64                `protobuf:"fixed64,14,opt,name=progress,proto3" json:"progress,omitempty"`
+	ErrorMessage      string                 `protobuf:"bytes,15,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	FormulaProfile    string                 `protobuf:"bytes,16,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	DailySnapshotId   string                 `protobuf:"bytes,17,opt,name=daily_snapshot_id,json=dailySnapshotId,proto3" json:"daily_snapshot_id,omitempty"`
+	AccountSnapshotId string                 `protobuf:"bytes,18,opt,name=account_snapshot_id,json=accountSnapshotId,proto3" json:"account_snapshot_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *BacktestJob) Reset() {
@@ -174,6 +177,27 @@ func (x *BacktestJob) GetProgress() float64 {
 func (x *BacktestJob) GetErrorMessage() string {
 	if x != nil {
 		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *BacktestJob) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
+func (x *BacktestJob) GetDailySnapshotId() string {
+	if x != nil {
+		return x.DailySnapshotId
+	}
+	return ""
+}
+
+func (x *BacktestJob) GetAccountSnapshotId() string {
+	if x != nil {
+		return x.AccountSnapshotId
 	}
 	return ""
 }
@@ -2442,7 +2466,7 @@ var File_api_backtest_v1_backtest_proto protoreflect.FileDescriptor
 
 const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\n" +
-	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1aapi/common/v1/common.proto\"\xbe\x03\n" +
+	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1aapi/common/v1/common.proto\"\xc3\x04\n" +
 	"\vBacktestJob\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
@@ -2464,7 +2488,10 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x04name\x18\f \x01(\tR\x04name\x12\x18\n" +
 	"\aformula\x18\r \x01(\tR\aformula\x12\x1a\n" +
 	"\bprogress\x18\x0e \x01(\x01R\bprogress\x12#\n" +
-	"\rerror_message\x18\x0f \x01(\tR\ferrorMessage\"\x90\x02\n" +
+	"\rerror_message\x18\x0f \x01(\tR\ferrorMessage\x12'\n" +
+	"\x0fformula_profile\x18\x10 \x01(\tR\x0eformulaProfile\x12*\n" +
+	"\x11daily_snapshot_id\x18\x11 \x01(\tR\x0fdailySnapshotId\x12.\n" +
+	"\x13account_snapshot_id\x18\x12 \x01(\tR\x11accountSnapshotId\"\x90\x02\n" +
 	"\x0eBacktestConfig\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12'\n" +
 	"\x0fcommission_rate\x18\x02 \x01(\x01R\x0ecommissionRate\x12#\n" +

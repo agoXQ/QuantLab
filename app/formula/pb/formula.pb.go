@@ -23,10 +23,11 @@ const (
 )
 
 type ValidateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Formula       string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Formula        string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ValidateRequest) Reset() {
@@ -66,13 +67,21 @@ func (x *ValidateRequest) GetFormula() string {
 	return ""
 }
 
+func (x *ValidateRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type ValidateResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Valid         bool                   `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
-	ErrorCode     int32                  `protobuf:"varint,2,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
-	Error         string                 `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Valid          bool                   `protobuf:"varint,1,opt,name=valid,proto3" json:"valid,omitempty"`
+	ErrorCode      int32                  `protobuf:"varint,2,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	Error          string                 `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,4,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ValidateResponse) Reset() {
@@ -126,11 +135,19 @@ func (x *ValidateResponse) GetError() string {
 	return ""
 }
 
+func (x *ValidateResponse) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type CompileRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Formula       string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Formula        string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CompileRequest) Reset() {
@@ -170,15 +187,23 @@ func (x *CompileRequest) GetFormula() string {
 	return ""
 }
 
+func (x *CompileRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type CompileResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AstJson       string                 `protobuf:"bytes,1,opt,name=ast_json,json=astJson,proto3" json:"ast_json,omitempty"`
-	PlanJson      string                 `protobuf:"bytes,2,opt,name=plan_json,json=planJson,proto3" json:"plan_json,omitempty"`
-	Valid         bool                   `protobuf:"varint,3,opt,name=valid,proto3" json:"valid,omitempty"`
-	ErrorCode     int32                  `protobuf:"varint,4,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
-	Error         string                 `protobuf:"bytes,5,opt,name=error,proto3" json:"error,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	AstJson        string                 `protobuf:"bytes,1,opt,name=ast_json,json=astJson,proto3" json:"ast_json,omitempty"`
+	PlanJson       string                 `protobuf:"bytes,2,opt,name=plan_json,json=planJson,proto3" json:"plan_json,omitempty"`
+	Valid          bool                   `protobuf:"varint,3,opt,name=valid,proto3" json:"valid,omitempty"`
+	ErrorCode      int32                  `protobuf:"varint,4,opt,name=error_code,json=errorCode,proto3" json:"error_code,omitempty"`
+	Error          string                 `protobuf:"bytes,5,opt,name=error,proto3" json:"error,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,6,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *CompileResponse) Reset() {
@@ -246,11 +271,19 @@ func (x *CompileResponse) GetError() string {
 	return ""
 }
 
+func (x *CompileResponse) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type GetASTRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Formula       string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Formula        string                 `protobuf:"bytes,1,opt,name=formula,proto3" json:"formula,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetASTRequest) Reset() {
@@ -290,11 +323,19 @@ func (x *GetASTRequest) GetFormula() string {
 	return ""
 }
 
+func (x *GetASTRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type GetASTResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AstJson       string                 `protobuf:"bytes,1,opt,name=ast_json,json=astJson,proto3" json:"ast_json,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	AstJson        string                 `protobuf:"bytes,1,opt,name=ast_json,json=astJson,proto3" json:"ast_json,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetASTResponse) Reset() {
@@ -334,15 +375,23 @@ func (x *GetASTResponse) GetAstJson() string {
 	return ""
 }
 
+func (x *GetASTResponse) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type FunctionDefinition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Category      string                 `protobuf:"bytes,2,opt,name=category,proto3" json:"category,omitempty"`
-	ReturnType    string                 `protobuf:"bytes,3,opt,name=return_type,json=returnType,proto3" json:"return_type,omitempty"`
-	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Params        []*FunctionParam       `protobuf:"bytes,5,rep,name=params,proto3" json:"params,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Name             string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Category         string                 `protobuf:"bytes,2,opt,name=category,proto3" json:"category,omitempty"`
+	ReturnType       string                 `protobuf:"bytes,3,opt,name=return_type,json=returnType,proto3" json:"return_type,omitempty"`
+	Description      string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Params           []*FunctionParam       `protobuf:"bytes,5,rep,name=params,proto3" json:"params,omitempty"`
+	DataDependencies []string               `protobuf:"bytes,6,rep,name=data_dependencies,json=dataDependencies,proto3" json:"data_dependencies,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *FunctionDefinition) Reset() {
@@ -410,6 +459,13 @@ func (x *FunctionDefinition) GetParams() []*FunctionParam {
 	return nil
 }
 
+func (x *FunctionDefinition) GetDataDependencies() []string {
+	if x != nil {
+		return x.DataDependencies
+	}
+	return nil
+}
+
 type FunctionParam struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -463,9 +519,10 @@ func (x *FunctionParam) GetParamType() string {
 }
 
 type ListFunctionsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	FormulaProfile string                 `protobuf:"bytes,1,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListFunctionsRequest) Reset() {
@@ -498,11 +555,19 @@ func (*ListFunctionsRequest) Descriptor() ([]byte, []int) {
 	return file_api_formula_v1_formula_proto_rawDescGZIP(), []int{8}
 }
 
+func (x *ListFunctionsRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type ListFunctionsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Functions     []*FunctionDefinition  `protobuf:"bytes,1,rep,name=functions,proto3" json:"functions,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Functions      []*FunctionDefinition  `protobuf:"bytes,1,rep,name=functions,proto3" json:"functions,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListFunctionsResponse) Reset() {
@@ -542,11 +607,19 @@ func (x *ListFunctionsResponse) GetFunctions() []*FunctionDefinition {
 	return nil
 }
 
+func (x *ListFunctionsResponse) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type GetFunctionRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Name           string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetFunctionRequest) Reset() {
@@ -586,11 +659,19 @@ func (x *GetFunctionRequest) GetName() string {
 	return ""
 }
 
+func (x *GetFunctionRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 type GetFunctionResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Function      *FunctionDefinition    `protobuf:"bytes,1,opt,name=function,proto3" json:"function,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Function       *FunctionDefinition    `protobuf:"bytes,1,opt,name=function,proto3" json:"function,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,2,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetFunctionResponse) Reset() {
@@ -630,49 +711,67 @@ func (x *GetFunctionResponse) GetFunction() *FunctionDefinition {
 	return nil
 }
 
+func (x *GetFunctionResponse) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
 var File_api_formula_v1_formula_proto protoreflect.FileDescriptor
 
 const file_api_formula_v1_formula_proto_rawDesc = "" +
 	"\n" +
-	"\x1capi/formula/v1/formula.proto\x12\aformula\x1a\x1aapi/common/v1/common.proto\"+\n" +
+	"\x1capi/formula/v1/formula.proto\x12\aformula\x1a\x1aapi/common/v1/common.proto\"T\n" +
 	"\x0fValidateRequest\x12\x18\n" +
-	"\aformula\x18\x01 \x01(\tR\aformula\"]\n" +
+	"\aformula\x18\x01 \x01(\tR\aformula\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"\x86\x01\n" +
 	"\x10ValidateResponse\x12\x14\n" +
 	"\x05valid\x18\x01 \x01(\bR\x05valid\x12\x1d\n" +
 	"\n" +
 	"error_code\x18\x02 \x01(\x05R\terrorCode\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"*\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\x12'\n" +
+	"\x0fformula_profile\x18\x04 \x01(\tR\x0eformulaProfile\"S\n" +
 	"\x0eCompileRequest\x12\x18\n" +
-	"\aformula\x18\x01 \x01(\tR\aformula\"\x94\x01\n" +
+	"\aformula\x18\x01 \x01(\tR\aformula\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"\xbd\x01\n" +
 	"\x0fCompileResponse\x12\x19\n" +
 	"\bast_json\x18\x01 \x01(\tR\aastJson\x12\x1b\n" +
 	"\tplan_json\x18\x02 \x01(\tR\bplanJson\x12\x14\n" +
 	"\x05valid\x18\x03 \x01(\bR\x05valid\x12\x1d\n" +
 	"\n" +
 	"error_code\x18\x04 \x01(\x05R\terrorCode\x12\x14\n" +
-	"\x05error\x18\x05 \x01(\tR\x05error\")\n" +
+	"\x05error\x18\x05 \x01(\tR\x05error\x12'\n" +
+	"\x0fformula_profile\x18\x06 \x01(\tR\x0eformulaProfile\"R\n" +
 	"\rGetASTRequest\x12\x18\n" +
-	"\aformula\x18\x01 \x01(\tR\aformula\"+\n" +
+	"\aformula\x18\x01 \x01(\tR\aformula\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"T\n" +
 	"\x0eGetASTResponse\x12\x19\n" +
-	"\bast_json\x18\x01 \x01(\tR\aastJson\"\xb7\x01\n" +
+	"\bast_json\x18\x01 \x01(\tR\aastJson\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"\xe4\x01\n" +
 	"\x12FunctionDefinition\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1a\n" +
 	"\bcategory\x18\x02 \x01(\tR\bcategory\x12\x1f\n" +
 	"\vreturn_type\x18\x03 \x01(\tR\n" +
 	"returnType\x12 \n" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12.\n" +
-	"\x06params\x18\x05 \x03(\v2\x16.formula.FunctionParamR\x06params\"B\n" +
+	"\x06params\x18\x05 \x03(\v2\x16.formula.FunctionParamR\x06params\x12+\n" +
+	"\x11data_dependencies\x18\x06 \x03(\tR\x10dataDependencies\"B\n" +
 	"\rFunctionParam\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1d\n" +
 	"\n" +
-	"param_type\x18\x02 \x01(\tR\tparamType\"\x16\n" +
-	"\x14ListFunctionsRequest\"R\n" +
+	"param_type\x18\x02 \x01(\tR\tparamType\"?\n" +
+	"\x14ListFunctionsRequest\x12'\n" +
+	"\x0fformula_profile\x18\x01 \x01(\tR\x0eformulaProfile\"{\n" +
 	"\x15ListFunctionsResponse\x129\n" +
-	"\tfunctions\x18\x01 \x03(\v2\x1b.formula.FunctionDefinitionR\tfunctions\"(\n" +
+	"\tfunctions\x18\x01 \x03(\v2\x1b.formula.FunctionDefinitionR\tfunctions\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"Q\n" +
 	"\x12GetFunctionRequest\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\"N\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"w\n" +
 	"\x13GetFunctionResponse\x127\n" +
-	"\bfunction\x18\x01 \x01(\v2\x1b.formula.FunctionDefinitionR\bfunction2\xe4\x02\n" +
+	"\bfunction\x18\x01 \x01(\v2\x1b.formula.FunctionDefinitionR\bfunction\x12'\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile2\xe4\x02\n" +
 	"\x0eFormulaService\x12?\n" +
 	"\bValidate\x12\x18.formula.ValidateRequest\x1a\x19.formula.ValidateResponse\x12<\n" +
 	"\aCompile\x12\x17.formula.CompileRequest\x1a\x18.formula.CompileResponse\x129\n" +

@@ -27,7 +27,7 @@ func TestInferLookbackBars_RollingAndCross(t *testing.T) {
 		},
 	}
 
-	got, ok := inferLookbackBars(node)
+	got, ok := inferLookbackBars(node, false)
 	if !ok {
 		t.Fatal("expected known lookback")
 	}
@@ -48,7 +48,7 @@ func TestInferLookbackBars_NestedRollingAddsWindows(t *testing.T) {
 		},
 	}
 
-	got, ok := inferLookbackBars(node)
+	got, ok := inferLookbackBars(node, false)
 	if !ok {
 		t.Fatal("expected known lookback")
 	}
@@ -62,7 +62,7 @@ func TestInferLookbackBars_DynamicPeriodKeepsCallerWindow(t *testing.T) {
 		Name: "MA",
 		Args: []domainAST.Node{&domainAST.Identifier{Name: "CLOSE"}, &domainAST.Identifier{Name: "N"}},
 	}
-	if _, ok := inferLookbackBars(node); ok {
+	if _, ok := inferLookbackBars(node, false); ok {
 		t.Fatal("expected dynamic period to be unknown")
 	}
 }
@@ -77,7 +77,7 @@ func TestInferLookbackBars_BollUsesPeriodNotWidth(t *testing.T) {
 		},
 	}
 
-	got, ok := inferLookbackBars(node)
+	got, ok := inferLookbackBars(node, false)
 	if !ok {
 		t.Fatal("expected known lookback")
 	}

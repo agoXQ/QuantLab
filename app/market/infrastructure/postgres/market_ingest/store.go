@@ -90,6 +90,9 @@ func ReserveDaoShare(ctx context.Context, db *sql.DB, limit int) error {
 }
 
 func reserveBudget(ctx context.Context, db *sql.DB, source string, limit int) error {
+	if limit <= 0 {
+		return ErrBudget
+	}
 	var count int
 	err := db.QueryRowContext(ctx, `
 		INSERT INTO market_ingest.request_budget (source, budget_date, calls)
@@ -138,12 +141,14 @@ func fieldVersion(dataset string) int {
 func (s *Store) HistoricalAttempts(ctx context.Context, dataset string, start, end time.Time) (map[string]string, error) {
 	rows, err := s.lock.QueryContext(ctx, `
   SELECT trade_date::text, CASE
-    WHEN status='complete' AND field_version >= $5 THEN 'complete'
+    WHEN status='complete' AND field_version >= $5 AND EXISTS (
+        SELECT 1 FROM market_ingest.daily_revision r WHERE (r.source,r.dataset,r.trade_date)=(b.source,b.dataset,b.trade_date)
+      ) THEN 'complete'
     WHEN status='complete' THEN ''
     WHEN last_attempt_at >= now() - interval '7 days' THEN 'cooldown'
     ELSE 'retry'
   END
-  FROM market_ingest.batch WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4`,
+  FROM market_ingest.batch b WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4`,
 		s.source, dataset, start, end, fieldVersion(dataset))
 	if err != nil {
 		return nil, err
@@ -162,8 +167,9 @@ func (s *Store) HistoricalAttempts(ctx context.Context, dataset string, start, e
 
 func (s *Store) CompleteDates(ctx context.Context, dataset string, start, end time.Time) (map[string]bool, error) {
 	rows, err := s.lock.QueryContext(ctx, `
-		SELECT trade_date FROM market_ingest.batch
-		WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4 AND status='complete' AND field_version >= $5`,
+		SELECT trade_date FROM market_ingest.batch b
+		WHERE source=$1 AND dataset=$2 AND trade_date BETWEEN $3 AND $4 AND status='complete' AND field_version >= $5
+		  AND EXISTS (SELECT 1 FROM market_ingest.daily_revision r WHERE (r.source,r.dataset,r.trade_date)=(b.source,b.dataset,b.trade_date))`,
 		s.source, dataset, start, end, fieldVersion(dataset))
 	if err != nil {
 		return nil, err
@@ -181,7 +187,7 @@ func (s *Store) CompleteDates(ctx context.Context, dataset string, start, end ti
 }
 
 const recordBatch = `
-	INSERT INTO market_ingest.batch
+	WITH checkpoint AS (INSERT INTO market_ingest.batch
 		(source,dataset,trade_date,status,row_count,last_success_at,detail,field_version)
 	VALUES ($1,$2,$3,$4,$5,CASE WHEN $4='complete' THEN now() END,$6,$7)
 	ON CONFLICT (source,dataset,trade_date) DO UPDATE
@@ -190,7 +196,10 @@ const recordBatch = `
 		attempts=market_ingest.batch.attempts+1, last_attempt_at=now(),
 		last_success_at=COALESCE(EXCLUDED.last_success_at,market_ingest.batch.last_success_at),
 		detail=EXCLUDED.detail,
-		field_version=CASE WHEN EXCLUDED.status='complete' THEN EXCLUDED.field_version ELSE market_ingest.batch.field_version END`
+		field_version=CASE WHEN EXCLUDED.status='complete' THEN EXCLUDED.field_version ELSE market_ingest.batch.field_version END
+	RETURNING source,dataset,trade_date,status,detail,last_attempt_at)
+	INSERT INTO market_ingest.daily_attempt(source,dataset,trade_date,status,detail,row_count,attempted_at)
+	SELECT source,dataset,trade_date,status,detail,$5,last_attempt_at FROM checkpoint`
 
 // RecordPending leaves any previously committed observations usable and records
 // the failed refresh or empty/partial first load for a later retry.
@@ -300,8 +309,22 @@ var datasets = map[string]datasetSQL{
 
 // Save atomically replaces a complete day, including rows deleted upstream.
 func (s *Store) Save(ctx context.Context, dataset string, date time.Time, rows []map[string]any) error {
-	statements, ok := datasets[dataset]
-	if !ok || (len(rows) == 0 && dataset != "suspend_d") {
+	return s.saveDaily(ctx, dataset, date, nil, rows)
+}
+
+// SaveWithVisibility is for callers with independent publication-time evidence.
+// Ordinary observations use the captured time through Save.
+func (s *Store) SaveWithVisibility(ctx context.Context, dataset string, date, visibleAt time.Time, rows []map[string]any) error {
+	if visibleAt.IsZero() {
+		return errors.New("visibility evidence is required")
+	}
+	visibleAt = visibleAt.UTC().Truncate(time.Microsecond)
+	return s.saveDaily(ctx, dataset, date, &visibleAt, rows)
+}
+
+func (s *Store) saveDaily(ctx context.Context, dataset string, date time.Time, visibleAt *time.Time, rows []map[string]any) error {
+	statements, projection := datasets[dataset]
+	if (!projection && !hasRawBlockDataset(dataset) && !isCompanyDataset(dataset)) || (len(rows) == 0 && dataset != "suspend_d" && dataset != "dividend") {
 		return errors.New("cannot commit an unknown or empty dataset")
 	}
 	if rows == nil {
@@ -316,11 +339,13 @@ func (s *Store) Save(ctx context.Context, dataset string, date time.Time, rows [
 		return err
 	}
 	defer tx.Rollback()
-	if _, err := tx.ExecContext(ctx, statements.remove, s.source, dataset, date); err != nil {
-		return err
-	}
-	if _, err := tx.ExecContext(ctx, statements.insert, s.source, dataset, date, string(data)); err != nil {
-		return err
+	if projection {
+		if _, err := tx.ExecContext(ctx, statements.remove, s.source, dataset, date); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, statements.insert, s.source, dataset, date, string(data)); err != nil {
+			return err
+		}
 	}
 	if dataset == "daily" {
 		if _, err := tx.ExecContext(ctx, `
@@ -334,6 +359,9 @@ func (s *Store) Save(ctx context.Context, dataset string, date time.Time, rows [
 				flat_count=EXCLUDED.flat_count,unclassified_count=EXCLUDED.unclassified_count,amount_yuan=EXCLUDED.amount_yuan`, s.source, date); err != nil {
 			return err
 		}
+	}
+	if err := publishDailyRevision(ctx, tx, s.source, dataset, date, visibleAt, rows, false); err != nil {
+		return err
 	}
 	if _, err := tx.ExecContext(ctx, recordBatch, s.source, dataset, date, "complete", len(rows), "", fieldVersion(dataset)); err != nil {
 		return err
@@ -351,14 +379,34 @@ func (s *Store) SaveReferences(ctx context.Context, dataset string, rows []map[s
 	if err != nil {
 		return err
 	}
-	_, err = s.lock.ExecContext(ctx, `
+	tx, err := s.lock.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	_, err = tx.ExecContext(ctx, `
 		INSERT INTO market_ingest.security_reference(source,dataset,ts_code,name,exchange,list_date,list_status,index_code,index_name)
 		SELECT $1,$2,r.* FROM jsonb_to_recordset($3::jsonb)
 		AS r(ts_code text,name text,exchange text,list_date date,list_status text,index_code text,index_name text)
 		ON CONFLICT (source,dataset,ts_code,list_status) DO UPDATE SET
 			name=EXCLUDED.name, exchange=EXCLUDED.exchange, list_date=EXCLUDED.list_date,
 			index_code=EXCLUDED.index_code, index_name=EXCLUDED.index_name, refreshed_at=now()`, s.source, dataset, string(data))
-	return err
+	if err != nil {
+		return err
+	}
+	if dataset == "stock_basic" {
+		var date time.Time
+		if err := tx.QueryRowContext(ctx, `SELECT (clock_timestamp() AT TIME ZONE 'Asia/Shanghai')::date`).Scan(&date); err != nil {
+			return err
+		}
+		if err := publishDailyRevision(ctx, tx, s.source, dataset, date, nil, rows, false); err != nil {
+			return err
+		}
+		if _, err := tx.ExecContext(ctx, recordBatch, s.source, dataset, date, "complete", len(rows), "", fieldVersion(dataset)); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
 }
 
 func (s *Store) SaveCalendar(ctx context.Context, start, end time.Time, openDays []time.Time) error {
@@ -378,9 +426,20 @@ func (s *Store) SaveCalendar(ctx context.Context, start, end time.Time, openDays
 	if err != nil {
 		return err
 	}
-	_, err = s.lock.ExecContext(ctx, `
+	tx, err := s.lock.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	_, err = tx.ExecContext(ctx, `
 		INSERT INTO market_ingest.session (source,trade_date,is_open)
 		SELECT $1,r.trade_date,r.is_open FROM jsonb_to_recordset($2::jsonb) AS r(trade_date date,is_open boolean)
 		ON CONFLICT (source,trade_date) DO UPDATE SET is_open=EXCLUDED.is_open`, s.source, string(data))
-	return err
+	if err != nil {
+		return err
+	}
+	if err := publishCalendar(ctx, tx, s.source, data); err != nil {
+		return err
+	}
+	return tx.Commit()
 }

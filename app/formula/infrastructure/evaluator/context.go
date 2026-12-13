@@ -8,6 +8,7 @@ import (
 	"time"
 
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
+	"github.com/agoXQ/QuantLab/app/formula/domain/function"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 )
 
@@ -24,7 +25,7 @@ type stockContext struct {
 	stockCode string
 	bars      []series.Bar
 	// Cached series lazily derived from bars.
-	open, high, low, close, vol, amount barProjection
+	open, high, low, close, vol, amount, tradeDate barProjection
 	// Latest financial scalars (PE, PB, ROE, ...). Missing keys fall back to
 	// NaN at lookup time.
 	financials map[string]float64
@@ -33,11 +34,32 @@ type stockContext struct {
 	// fnCache stores pure function results during this stock/formula walk.
 	// localsVersion is part of the cache key so reassignment cannot leak stale
 	// values into later expressions.
-	fnCache       map[string]value
+	fnCache       map[string]cachedFunction
 	localsVersion int
 	cacheScope    string
 	// Runtime dependencies needed by AST-level special forms such as TF.
-	runtime *runtimeContext
+	runtime                         *runtimeContext
+	historyStart                    func() bool
+	historyChecked, completeHistory bool
+	historyWarnings                 int
+	conversionWarnings              int
+	controlData                     *controlData
+	securityNames                   *securityNames
+	blocks                          *blockData
+	company                         *companyEvaluation
+	account                         *accountEvaluation
+	cross                           *crossEvaluation
+}
+
+func (c *stockContext) requireHistoryStart(i int) bool {
+	if !c.historyChecked {
+		c.historyChecked = true
+		c.completeHistory = c.historyStart != nil && c.historyStart()
+	}
+	if !c.completeHistory && i == len(c.bars)-1 {
+		c.historyWarnings++
+	}
+	return c.completeHistory
 }
 
 func newStockContext(code string, bars []series.Bar, fins map[string]float64, runtime *runtimeContext) *stockContext {
@@ -46,7 +68,7 @@ func newStockContext(code string, bars []series.Bar, fins map[string]float64, ru
 		bars:       bars,
 		financials: fins,
 		locals:     make(map[string]value),
-		fnCache:    make(map[string]value),
+		fnCache:    make(map[string]cachedFunction),
 		cacheScope: "day",
 		runtime:    runtime,
 	}
@@ -72,9 +94,25 @@ func (p *barProjection) resolve(bars []series.Bar, field func(series.Bar) float6
 
 const evaluatorRuntimeFunctionCacheKey = "quantlab.formula_evaluator.function_cache"
 
+type cachedFunction struct {
+	value               value
+	historyInsufficient bool
+	conversionFailed    bool
+}
+
+func (c *stockContext) useCachedFunction(result cachedFunction) value {
+	if result.historyInsufficient {
+		c.historyWarnings++
+	}
+	if result.conversionFailed {
+		c.conversionWarnings++
+	}
+	return result.value
+}
+
 type sharedFunctionCache struct {
 	mu     sync.RWMutex
-	values map[string]value
+	values map[string]cachedFunction
 }
 
 func newRuntimeContext(ctx context.Context, dataPort domainEval.DataPort, req domainEval.Request) *runtimeContext {
@@ -93,19 +131,19 @@ func sharedFunctionCacheFromRuntime(runtime map[string]any) *sharedFunctionCache
 	if cached, ok := runtime[evaluatorRuntimeFunctionCacheKey].(*sharedFunctionCache); ok {
 		return cached
 	}
-	cache := &sharedFunctionCache{values: make(map[string]value)}
+	cache := &sharedFunctionCache{values: make(map[string]cachedFunction)}
 	runtime[evaluatorRuntimeFunctionCacheKey] = cache
 	return cache
 }
 
-func (c *sharedFunctionCache) load(key string) (value, bool) {
+func (c *sharedFunctionCache) load(key string) (cachedFunction, bool) {
 	c.mu.RLock()
 	defer c.mu.RUnlock()
 	v, ok := c.values[key]
 	return v, ok
 }
 
-func (c *sharedFunctionCache) store(key string, v value) {
+func (c *sharedFunctionCache) store(key string, v cachedFunction) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	c.values[key] = v
@@ -147,7 +185,11 @@ func (c *stockContext) resolveBuiltinSeries(name string) (series.Series, bool) {
 // the metric is unknown so the evaluator can still produce a result instead
 // of failing the whole universe.
 func (c *stockContext) resolveDailyField(name string) series.Series {
-	return series.FromBars(c.bars, func(bar series.Bar) float64 {
+	return dailyFieldSeries(c.bars, name)
+}
+
+func dailyFieldSeries(bars []series.Bar, name string) series.Series {
+	return series.FromBars(bars, func(bar series.Bar) float64 {
 		v, ok := bar.DailyFields[name]
 		if !ok {
 			return math.NaN()
@@ -164,4 +206,13 @@ func (c *stockContext) resolveFinancial(name string) (float64, bool) {
 		return v, true
 	}
 	return 0, false
+}
+
+func (c *stockContext) tradeDateSeries() series.Series {
+	return c.tradeDate.resolve(c.bars, func(b series.Bar) float64 {
+		if b.Timestamp.IsZero() {
+			return math.NaN()
+		}
+		return float64(function.TDExchangeDate(b.Timestamp))
+	})
 }

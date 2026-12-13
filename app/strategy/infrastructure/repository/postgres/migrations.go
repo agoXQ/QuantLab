@@ -61,6 +61,8 @@ CREATE TABLE IF NOT EXISTS strategy_version (
 CREATE INDEX IF NOT EXISTS idx_strategy_version_strategy
     ON strategy_version (strategy_id, id DESC);
 
+ALTER TABLE strategy_version ADD COLUMN IF NOT EXISTS formula_profile VARCHAR(32) NOT NULL DEFAULT 'quantlab_v1';
+
 ALTER TABLE strategy_version
     ADD COLUMN IF NOT EXISTS ranking_rule TEXT;
 

@@ -11,6 +11,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/formula/application/formula"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
+	domainLibrary "github.com/agoXQ/QuantLab/app/formula/domain/library"
 	infraCache "github.com/agoXQ/QuantLab/app/formula/infrastructure/cache"
 	infraLog "github.com/agoXQ/QuantLab/app/formula/infrastructure/compilelog"
 	infraDataport "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
@@ -104,7 +105,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	} else {
 		svc = formula.WithOHLCVCapabilities(svc)
 	}
-	evalSvc := formula.NewEvaluatorService(svc, evaluator)
+	indicatorSource, _ := library.(domainLibrary.IndicatorSource)
+	evalSvc := formula.NewEvaluatorServiceWithIndicators(svc, evaluator, indicatorSource)
 	librarySvc := formula.WithOHLCVLibrary(library, svc)
 	_ = dataPort // surfaced via DataPort field below
 

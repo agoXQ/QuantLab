@@ -54,6 +54,7 @@ message StrategyVersion {
   string change_log = 11;
   int64 created_by = 12;
   int64 created_at = 13;
+  string formula_profile = 14;
 }
 
 message CreateStrategyRequest {
@@ -106,6 +107,7 @@ message CreateVersionRequest {
   string rebalance_rule = 7;
   string ranking_rule = 8;
   string change_log = 9;
+  string formula_profile = 10;
 }
 message CreateVersionResponse { int64 version_id = 1; }
 

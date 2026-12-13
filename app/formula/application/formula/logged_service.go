@@ -2,18 +2,20 @@ package formula
 
 import (
 	"context"
+
 	"time"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainLog "github.com/agoXQ/QuantLab/app/formula/domain/compilelog"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // LoggedService wraps a Service with compile log persistence.
 // It implements the same Service interface, so it can be used as a drop-in replacement.
 type LoggedService struct {
-	inner  Service
+	inner   Service
 	logRepo domainLog.Repository
 }
 
@@ -38,7 +40,7 @@ func (s *LoggedService) Compile(ctx context.Context, formula string) (*CompileRe
 
 	// Record compile log (best-effort, non-blocking)
 	if result != nil {
-		hash := s.inner.FormulaHash(formula)
+		hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
 		record := &domainLog.CompileLogRecord{
 			FormulaHash:   hash,
 			Formula:       formula,

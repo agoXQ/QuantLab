@@ -65,19 +65,20 @@ func versionToProto(v *domversion.StrategyVersion) *pb.StrategyVersion {
 		return nil
 	}
 	return &pb.StrategyVersion{
-		Id:            v.ID,
-		StrategyId:    v.StrategyID,
-		VersionNo:     v.VersionNo,
-		FormulaText:   v.FormulaText,
-		BuyRule:       v.BuyRule,
-		SellRule:      v.SellRule,
-		RiskRule:      v.RiskRule,
-		PositionRule:  v.PositionRule,
-		RebalanceRule: v.RebalanceRule,
-		RankingRule:   v.RankingRule,
-		ChangeLog:     v.ChangeLog,
-		CreatedBy:     v.CreatedBy,
-		CreatedAt:     v.CreatedAt.Unix(),
+		Id:             v.ID,
+		StrategyId:     v.StrategyID,
+		VersionNo:      v.VersionNo,
+		FormulaProfile: v.FormulaProfile,
+		FormulaText:    v.FormulaText,
+		BuyRule:        v.BuyRule,
+		SellRule:       v.SellRule,
+		RiskRule:       v.RiskRule,
+		PositionRule:   v.PositionRule,
+		RebalanceRule:  v.RebalanceRule,
+		RankingRule:    v.RankingRule,
+		ChangeLog:      v.ChangeLog,
+		CreatedBy:      v.CreatedBy,
+		CreatedAt:      v.CreatedAt.Unix(),
 	}
 }
 

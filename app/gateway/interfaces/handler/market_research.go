@@ -11,6 +11,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/response"
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/codes"
@@ -66,9 +67,14 @@ func (h *Handler) registerMarketResearch(rg *gin.RouterGroup) {
 		if err != nil {
 			return nil, err
 		}
-		formula := strings.TrimSpace(version.GetVersion().GetFormulaText())
-		hash := sha256.Sum256([]byte(formula))
-		if version.GetVersion().GetStrategyId() != id || formula == "" || req.FormulaHash != hex.EncodeToString(hash[:]) {
+		savedVersion := version.GetVersion()
+		formula := strings.TrimSpace(savedVersion.GetFormulaText())
+		profileContext, profileErr := formulaprofile.With(ctx, savedVersion.GetFormulaProfile())
+		if profileErr != nil {
+			return nil, status.Error(codes.FailedPrecondition, "策略版本公式口径无效")
+		}
+		hash := sha256.Sum256([]byte(formulaprofile.HashInput(profileContext, formula)))
+		if savedVersion.GetStrategyId() != id || formula == "" || req.FormulaHash != hex.EncodeToString(hash[:]) {
 			return nil, status.Error(codes.FailedPrecondition, "当前结果与该策略版本的原公式不一致，请从该版本重新选股")
 		}
 		filter, err := structpb.NewStruct(req.UniverseFilter)

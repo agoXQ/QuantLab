@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/gin-gonic/gin"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
@@ -32,16 +33,17 @@ type explainAssignment struct {
 }
 
 type explainResponse struct {
-	FormulaHash string              `json:"formula_hash"`
-	Valid       bool                `json:"valid"`
-	ErrorCode   int                 `json:"error_code,omitempty"`
-	Error       string              `json:"error,omitempty"`
-	PlanType    string              `json:"plan_type,omitempty"`
-	Summary     string              `json:"summary,omitempty"`
-	Variables   []string            `json:"variables,omitempty"`
-	Functions   []explainFunction   `json:"functions,omitempty"`
-	Timeframes  []explainTimeframe  `json:"timeframes,omitempty"`
-	Assignments []explainAssignment `json:"assignments,omitempty"`
+	FormulaProfile string              `json:"formula_profile"`
+	FormulaHash    string              `json:"formula_hash"`
+	Valid          bool                `json:"valid"`
+	ErrorCode      int                 `json:"error_code,omitempty"`
+	Error          string              `json:"error,omitempty"`
+	PlanType       string              `json:"plan_type,omitempty"`
+	Summary        string              `json:"summary,omitempty"`
+	Variables      []string            `json:"variables,omitempty"`
+	Functions      []explainFunction   `json:"functions,omitempty"`
+	Timeframes     []explainTimeframe  `json:"timeframes,omitempty"`
+	Assignments    []explainAssignment `json:"assignments,omitempty"`
 }
 
 type explainCollector struct {
@@ -60,35 +62,42 @@ func (h *Handler) Explain(c *gin.Context) {
 		return
 	}
 
-	hash := h.svc.FormulaHash(req.Formula)
-	compiled, err := h.svc.Compile(c.Request.Context(), req.Formula)
+	ctx, ok := requestProfile(c, req.FormulaProfile)
+	if !ok {
+		return
+	}
+	hash := h.svc.FormulaHash(formulaprofile.HashInput(ctx, req.Formula))
+	compiled, err := h.svc.Compile(ctx, req.Formula)
 	if err != nil {
 		c.JSON(http.StatusOK, explainResponse{
-			FormulaHash: hash,
-			Valid:       false,
-			Error:       err.Error(),
+			FormulaProfile: string(formulaprofile.FromContext(ctx)),
+			FormulaHash:    hash,
+			Valid:          false,
+			Error:          err.Error(),
 		})
 		return
 	}
 	if compiled == nil {
 		c.JSON(http.StatusOK, explainResponse{
-			FormulaHash: hash,
-			Valid:       false,
-			Error:       "formula compile returned empty result",
+			FormulaProfile: string(formulaprofile.FromContext(ctx)),
+			FormulaHash:    hash,
+			Valid:          false,
+			Error:          "formula compile returned empty result",
 		})
 		return
 	}
 	if !compiled.Valid {
 		c.JSON(http.StatusOK, explainResponse{
-			FormulaHash: hash,
-			Valid:       false,
-			ErrorCode:   compiled.ErrorCode,
-			Error:       compiled.ErrorMsg,
+			FormulaProfile: string(formulaprofile.FromContext(ctx)),
+			FormulaHash:    hash,
+			Valid:          false,
+			ErrorCode:      compiled.ErrorCode,
+			Error:          compiled.ErrorMsg,
 		})
 		return
 	}
 
-	defs, err := h.svc.ListFunctions(c.Request.Context())
+	defs, err := h.svc.ListFunctions(ctx)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -102,14 +111,15 @@ func (h *Handler) Explain(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, explainResponse{
-		FormulaHash: hash,
-		Valid:       true,
-		PlanType:    planType,
-		Summary:     buildExplainSummary(planType, collector),
-		Variables:   sortedKeys(collector.vars),
-		Functions:   buildExplainFunctions(collector.funcs, defs),
-		Timeframes:  collector.timeframes,
-		Assignments: collector.assignments,
+		FormulaProfile: string(formulaprofile.FromContext(ctx)),
+		FormulaHash:    hash,
+		Valid:          true,
+		PlanType:       planType,
+		Summary:        buildExplainSummary(planType, collector),
+		Variables:      sortedKeys(collector.vars),
+		Functions:      buildExplainFunctions(collector.funcs, defs),
+		Timeframes:     collector.timeframes,
+		Assignments:    collector.assignments,
 	})
 }
 

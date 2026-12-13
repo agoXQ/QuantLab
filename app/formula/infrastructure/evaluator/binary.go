@@ -9,6 +9,7 @@ import (
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // evalBinary handles arithmetic, comparison, and boolean binary operators.
@@ -28,10 +29,18 @@ func (e *evaluator) evalBinary(c *stockContext, expr *domainAST.BinaryExpression
 	}
 
 	op := strings.ToUpper(expr.Operator)
+	if left.kind == valueKindString || right.kind == valueKindString {
+		return stringPredicate(left, right, op)
+	}
 	switch op {
 	case "AND", "OR":
 		return logicalCombine(left, right, op), nil
 	case ">", "<", ">=", "<=", "=", "==", "!=":
+		if c.runtime != nil && formulaprofile.FromContext(c.runtime.ctx) == formulaprofile.TDXDailyV1 &&
+			left.kind != valueKindSeries && right.kind != valueKindSeries &&
+			(math.IsNaN(left.asNumber()) || math.IsNaN(right.asNumber())) {
+			return numberValue(math.NaN()), nil
+		}
 		return compareCombine(left, right, op), nil
 	case "+", "-", "*", "/", "%":
 		return arithmeticCombine(left, right, op)
@@ -48,6 +57,9 @@ func (e *evaluator) evalUnary(c *stockContext, expr *domainAST.UnaryExpression) 
 		return value{}, err
 	}
 	op := strings.ToUpper(expr.Operator)
+	if v.kind == valueKindString {
+		return value{}, stringTypeError(op)
+	}
 	switch op {
 	case "NOT":
 		if v.kind == valueKindSeries {

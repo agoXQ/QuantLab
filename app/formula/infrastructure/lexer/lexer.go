@@ -8,6 +8,7 @@ import (
 	"unicode/utf8"
 
 	domainLexer "github.com/agoXQ/QuantLab/app/formula/domain/lexer"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // lexer implements the domain Lexer interface.
@@ -25,13 +26,10 @@ func NewLexer() domainLexer.Lexer {
 	return &lexer{}
 }
 
-func (l *lexer) Tokenize(_ context.Context, input string) ([]domainLexer.Token, error) {
-	l.input = input
-	l.pos = 0
-	l.readPos = 0
-	l.line = 1
-	l.column = 1
+func (*lexer) Tokenize(ctx context.Context, input string) ([]domainLexer.Token, error) {
+	l := &lexer{input: input, line: 1, column: 1}
 	l.readChar()
+	tdxDaily := formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1
 
 	var tokens []domainLexer.Token
 	for l.ch != 0 {
@@ -133,7 +131,7 @@ func (l *lexer) Tokenize(_ context.Context, input string) ([]domainLexer.Token, 
 				tokens = append(tokens, l.makeToken(domainLexer.TOKEN_ILLEGAL, "!", pos, col))
 				l.readChar()
 			}
-		case l.ch == '"':
+		case l.ch == '"' || (tdxDaily && l.ch == '\''):
 			tok, err := l.readString(pos, col)
 			if err != nil {
 				return nil, err
@@ -236,16 +234,17 @@ func (l *lexer) readNumber(pos, col int) domainLexer.Token {
 }
 
 func (l *lexer) readString(pos, col int) (domainLexer.Token, error) {
-	l.readChar() // consume opening "
+	quote := l.ch
+	l.readChar() // consume opening quote
 	start := l.pos
-	for l.ch != 0 && l.ch != '"' {
+	for l.ch != 0 && l.ch != quote {
 		l.readChar()
 	}
 	if l.ch == 0 {
-		return l.makeToken(domainLexer.TOKEN_ILLEGAL, l.input[pos:l.readPos], pos, col), nil
+		return l.makeToken(domainLexer.TOKEN_ILLEGAL, l.input[pos:l.pos], pos, col), nil
 	}
 	literal := l.input[start:l.pos]
-	l.readChar() // consume closing "
+	l.readChar() // consume closing quote
 	return l.makeToken(domainLexer.TOKEN_STRING, literal, pos, col), nil
 }
 

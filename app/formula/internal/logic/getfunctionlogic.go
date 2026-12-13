@@ -5,7 +5,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/formula/internal/svc"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
-
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -24,14 +24,18 @@ func NewGetFunctionLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetFu
 }
 
 func (l *GetFunctionLogic) GetFunction(in *pb.GetFunctionRequest) (*pb.GetFunctionResponse, error) {
-	def, err := l.svcCtx.FormulaService.GetFunction(l.ctx, in.Name)
+	ctx, err := profileContext(l.ctx, in.GetFormulaProfile())
+	if err != nil {
+		return nil, err
+	}
+	def, err := l.svcCtx.FormulaService.GetFunction(ctx, in.Name)
 	if err != nil {
 		l.Logger.Errorf("get function error: %v", err)
-		return &pb.GetFunctionResponse{}, err
+		return &pb.GetFunctionResponse{FormulaProfile: string(formulaprofile.FromContext(ctx))}, err
 	}
 
 	if def == nil {
-		return &pb.GetFunctionResponse{}, nil
+		return &pb.GetFunctionResponse{FormulaProfile: string(formulaprofile.FromContext(ctx))}, nil
 	}
 
 	params := make([]*pb.FunctionParam, len(def.Args))
@@ -42,13 +46,14 @@ func (l *GetFunctionLogic) GetFunction(in *pb.GetFunctionRequest) (*pb.GetFuncti
 		}
 	}
 
-	return &pb.GetFunctionResponse{
+	return &pb.GetFunctionResponse{FormulaProfile: string(formulaprofile.FromContext(ctx)),
 		Function: &pb.FunctionDefinition{
-			Name:        def.Name,
-			Category:    def.Category,
-			ReturnType:  def.ReturnType,
-			Description: def.Description,
-			Params:      params,
+			Name:             def.Name,
+			Category:         def.Category,
+			ReturnType:       def.ReturnType,
+			Description:      def.Description,
+			DataDependencies: def.DataDependencies,
+			Params:           params,
 		},
 	}, nil
 }

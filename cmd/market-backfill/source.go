@@ -21,32 +21,39 @@ const priceFields = "ts_code,trade_date,open,high,low,close,pre_close,pct_chg,vo
 const marketFlowFields = "trade_date,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount"
 
 var dailyFields = map[string]string{
-	"daily":            priceFields,
-	"index_daily":      priceFields,
-	"fund_daily":       priceFields,
-	"daily_basic":      "ts_code,trade_date,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv,volume_ratio,turnover_rate_f,total_share,float_share,free_share,dv_ttm",
-	"stk_limit":        "ts_code,trade_date,up_limit,down_limit",
-	"stock_st":         "ts_code,trade_date,name",
-	"suspend_d":        "ts_code,trade_date,suspend_type,suspend_timing",
-	"bak_daily":        "ts_code,trade_date,selling,buying",
-	"etf_share_size":   "ts_code,trade_date,etf_name,exchange,total_share,total_size,nav,close",
-	"dc_daily":         "ts_code,trade_date,close,pct_change,amount,category",
-	"dc_index":         "ts_code,trade_date,name,idx_type,up_num,down_num",
-	"dc_member":        "ts_code,trade_date,con_code,name",
-	"moneyflow_mkt_dc": marketFlowFields,
-	"moneyflow_ind_dc": "trade_date,ts_code,name,content_type,pct_change,net_amount,net_amount_rate",
-	"moneyflow_dc":     "trade_date,ts_code,name,pct_change,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount",
+	"adj_factor":        "ts_code,trade_date,adj_factor",
+	"index_daily_major": priceFields,
+	"tdx_index":         "ts_code,trade_date,name,idx_type,idx_count",
+	"tdx_member":        "ts_code,trade_date,con_code,con_name",
+	"tdx_daily":         "ts_code,trade_date,open,high,low,close,pre_close,pct_change,vol,amount,up_num,down_num,limit_up_num,limit_down_num,3day,pe,pb",
+	"sw_daily":          "ts_code,trade_date,name,open,high,low,close,pct_change,vol,amount,pe,pb",
+	"daily":             priceFields,
+	"index_daily":       priceFields,
+	"fund_daily":        priceFields,
+	"daily_basic":       "ts_code,trade_date,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv,volume_ratio,turnover_rate_f,total_share,float_share,free_share,dv_ttm",
+	"stk_limit":         "ts_code,trade_date,up_limit,down_limit",
+	"stock_st":          "ts_code,trade_date,name",
+	"suspend_d":         "ts_code,trade_date,suspend_type,suspend_timing",
+	"bak_daily":         "ts_code,trade_date,selling,buying",
+	"etf_share_size":    "ts_code,trade_date,etf_name,exchange,total_share,total_size,nav,close",
+	"dc_daily":          "ts_code,trade_date,close,pct_change,amount,category",
+	"dc_index":          "ts_code,trade_date,name,idx_type,up_num,down_num",
+	"dc_member":         "ts_code,trade_date,con_code,name",
+	"moneyflow_mkt_dc":  marketFlowFields,
+	"moneyflow_ind_dc":  "trade_date,ts_code,name,content_type,pct_change,net_amount,net_amount_rate",
+	"moneyflow_dc":      "trade_date,ts_code,name,pct_change,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount",
 }
 
 var referenceFields = map[string]string{
-	"stock_basic": "ts_code,name,exchange,list_date,list_status",
+	"stock_basic": "ts_code,name,exchange,list_date,list_status,delist_date",
 	"etf_basic":   "ts_code,csname,exchange,list_date,list_status,index_code,index_name",
 }
 
 var fullCode = regexp.MustCompile(`^[[:alnum:]]+\.[[:alnum:]]+$`)
 
 type source struct {
-	client *tushare.Client
+	client      *tushare.Client
+	periodsFrom time.Time
 }
 
 func (s source) tradingDays(ctx context.Context, start, end time.Time) ([]time.Time, error) {
@@ -85,6 +92,9 @@ func (s source) tradingDays(ctx context.Context, start, end time.Time) ([]time.T
 }
 
 func (s source) onDay(ctx context.Context, api string, date time.Time) ([]map[string]any, error) {
+	if api == "dividend" {
+		return s.exDividends(ctx, date)
+	}
 	day := date.Format(marketDate)
 	key := func(row map[string]any) (string, error) {
 		return dailyKey(row, api, day, day)
@@ -180,14 +190,16 @@ func (s source) references(ctx context.Context, api string) ([]map[string]any, e
 			if api == "etf_basic" {
 				row["name"] = row["csname"]
 			}
-			if raw, ok := row["list_date"].(string); ok && raw != "" {
-				date, err := time.Parse(marketDate, raw)
-				if err != nil {
-					return nil, fmt.Errorf("%s returned an invalid listing date", api)
+			for _, field := range []string{"list_date", "delist_date"} {
+				if raw, ok := row[field].(string); ok && raw != "" {
+					date, err := time.Parse(marketDate, raw)
+					if err != nil {
+						return nil, fmt.Errorf("%s returned an invalid %s", api, field)
+					}
+					row[field] = date.Format(time.DateOnly)
+				} else {
+					row[field] = nil
 				}
-				row["list_date"] = date.Format(time.DateOnly)
-			} else {
-				row["list_date"] = nil
 			}
 		}
 		result = append(result, rows...)
@@ -201,6 +213,12 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 	_, dateErr := time.Parse(marketDate, date)
 	if dateErr != nil || date < start || date > end || (api != "moneyflow_mkt_dc" && !fullCode.MatchString(code)) {
 		return "", fmt.Errorf("%s returned an invalid code or trade date", api)
+	}
+	if api == "adj_factor" {
+		factor, err := nullableNumber(row["adj_factor"])
+		if err != nil || factor <= 0 || !companyReportDataset.MatchString("fina_mainbz/"+code) {
+			return "", fmt.Errorf("invalid adjustment factor for %s", code)
+		}
 	}
 	if api == "moneyflow_mkt_dc" {
 		if _, ok := row["net_amount"].(float64); !ok {
@@ -235,10 +253,18 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 		timing, _ := row["suspend_timing"].(string)
 		return code + ":" + date + ":" + kind + ":" + timing, nil
 	}
-	if api == "dc_member" {
+	if api == "tdx_index" {
+		count, ok := row["idx_count"].(float64)
+		name, _ := row["name"].(string)
+		kind, _ := row["idx_type"].(string)
+		if !ok || count < 0 || count != math.Trunc(count) || name == "" || kind == "" {
+			return "", fmt.Errorf("tdx_index returned invalid catalogue metadata for %s", code)
+		}
+	}
+	if api == "dc_member" || api == "tdx_member" {
 		member, _ := row["con_code"].(string)
 		if !fullCode.MatchString(member) {
-			return "", errors.New("dc_member returned an invalid constituent code")
+			return "", fmt.Errorf("%s returned an invalid constituent code", api)
 		}
 		return code + ":" + date + ":" + member, nil
 	}
@@ -247,11 +273,21 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 
 // Read an extra page at the requested limit when has_more is absent/false.
 // Some APIs enforce a smaller limit and use has_more to signal more rows.
+var errSkipSourceRow = errors.New("skip source row")
+
 func (s source) pages(ctx context.Context, api, fields string, params map[string]any, key func(map[string]any) (string, error)) ([]map[string]any, error) {
 	limit := 2000
 	switch api {
-	case "stock_st", "suspend_d":
+	case "stock_st", "suspend_d", "tdx_index":
 		limit = 1000
+	case "tdx_member":
+		limit = 3000
+	case "fina_mainbz":
+		limit = 100
+	case "disclosure_date":
+		limit = 6000
+	case "adj_factor":
+		limit = 5000
 	case "daily", "daily_basic", "bak_daily", "dc_member", "moneyflow_dc", "stk_limit":
 		limit = 5000
 	}
@@ -270,6 +306,13 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 			if data.HasMore {
 				return nil, fmt.Errorf("%s has_more on an empty page", api)
 			}
+			if offset == 0 && (api == "fina_mainbz" || api == "disclosure_date" || api == "dividend" || api == "namechange" || api == "stock_basic" || api == "index_member_all" || api == "tdx_index" || api == "tdx_member" || api == "tdx_daily" || api == "sw_daily" || api == "index_weight") {
+				for _, name := range names {
+					if data.Index(name) < 0 {
+						return nil, fmt.Errorf("%s returned an empty response without field %s", api, name)
+					}
+				}
+			}
 			if api == "suspend_d" && offset == 0 && data.Index("suspend_type") < 0 {
 				return nil, errors.New("suspend_d returned an empty response without its schema")
 			}
@@ -285,6 +328,9 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 				row[name] = item[indices[i]]
 			}
 			id, err := key(row)
+			if errors.Is(err, errSkipSourceRow) {
+				continue
+			}
 			if err != nil {
 				return nil, err
 			}

@@ -10,12 +10,13 @@ import (
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 const (
-	cacheKeyPrefixAST  = "formula:v5:ast:"
-	cacheKeyPrefixPlan = "formula:v5:plan:"
-	cacheKeyPrefixVal  = "formula:v5:validate:"
+	cacheKeyPrefixAST  = "formula:v6:ast:"
+	cacheKeyPrefixPlan = "formula:v6:plan:"
+	cacheKeyPrefixVal  = "formula:v6:validate:"
 
 	defaultCacheTTL = 24 * time.Hour
 )
@@ -48,7 +49,7 @@ func (s *CachedService) WithMetrics(m MetricsCollector) *CachedService {
 }
 
 func (s *CachedService) Validate(ctx context.Context, formula string) (*domainValidator.ValidationResult, error) {
-	hash := s.inner.FormulaHash(formula)
+	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
 	key := cacheKeyPrefixVal + hash
 
 	if cached, err := s.cache.Get(ctx, key); err == nil && cached != nil {
@@ -73,26 +74,24 @@ func (s *CachedService) Validate(ctx context.Context, formula string) (*domainVa
 }
 
 func (s *CachedService) Compile(ctx context.Context, formula string) (*CompileResult, error) {
-	hash := s.inner.FormulaHash(formula)
+	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
 	planKey := cacheKeyPrefixPlan + hash
 	astKey := cacheKeyPrefixAST + hash
 
 	if cached, err := s.cache.Get(ctx, planKey); err == nil && cached != nil {
 		var plan domainCompiler.ExecutionPlan
-		if err := json.Unmarshal(cached, &plan); err == nil {
+		if err := json.Unmarshal(cached, &plan); err == nil && plan.Root != nil {
 			result := &CompileResult{
 				Plan:  &plan,
 				Valid: true,
 			}
 			if astCached, astErr := s.cache.Get(ctx, astKey); astErr == nil && astCached != nil {
-				var astNode domainAST.Node
-				astNode = &domainAST.BinaryExpression{}
-				if err := json.Unmarshal(astCached, astNode); err == nil {
-					result.AST = astNode
-				}
+				result.AST = decodeAST(astCached)
 			}
-			s.metrics.IncCacheHit()
-			return result, nil
+			if result.AST != nil {
+				s.metrics.IncCacheHit()
+				return result, nil
+			}
 		}
 	}
 
@@ -120,18 +119,13 @@ func (s *CachedService) Compile(ctx context.Context, formula string) (*CompileRe
 }
 
 func (s *CachedService) GetAST(ctx context.Context, formula string) (domainAST.Node, error) {
-	hash := s.inner.FormulaHash(formula)
+	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
 	key := cacheKeyPrefixAST + hash
 
 	if cached, err := s.cache.Get(ctx, key); err == nil && cached != nil {
-		var typeOnly struct {
-			Type string `json:"type"`
-		}
-		if err := json.Unmarshal(cached, &typeOnly); err == nil {
-			if node := unmarshalNodeByType(typeOnly.Type, cached); node != nil {
-				s.metrics.IncCacheHit()
-				return node, nil
-			}
+		if node := decodeAST(cached); node != nil {
+			s.metrics.IncCacheHit()
+			return node, nil
 		}
 	}
 
@@ -160,10 +154,16 @@ func (s *CachedService) FormulaHash(formula string) string {
 	return s.inner.FormulaHash(formula)
 }
 
-// unmarshalNodeByType unmarshals JSON into the correct AST node type.
-func unmarshalNodeByType(typeName string, data []byte) domainAST.Node {
+// decodeAST reconstructs the original AST for cached compile and explain.
+func decodeAST(data []byte) domainAST.Node {
+	var header struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &header); err != nil {
+		return nil
+	}
 	var node domainAST.Node
-	switch typeName {
+	switch header.Type {
 	case "BinaryExpression":
 		node = &domainAST.BinaryExpression{}
 	case "UnaryExpression":
@@ -178,6 +178,10 @@ func unmarshalNodeByType(typeName string, data []byte) domainAST.Node {
 		node = &domainAST.StringLiteral{}
 	case "BoolLiteral":
 		node = &domainAST.BoolLiteral{}
+	case "Assignment":
+		node = &domainAST.Assignment{}
+	case "Program":
+		node = &domainAST.Program{}
 	default:
 		return nil
 	}

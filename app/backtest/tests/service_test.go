@@ -508,3 +508,159 @@ func TestService_PublishesLifecycleEvents(t *testing.T) {
 		t.Fatalf("expected BacktestCreated event, got %+v", rec.events)
 	}
 }
+
+func TestService_TDXStatefulSignalsReplay(t *testing.T) {
+	fx := newFixture(t)
+	days := daily(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 8)
+	bars := linearBars(days, 10, 0)
+	for i, c := range []float64{10, 11, 12, 13, 10, 9, 8, 7} {
+		bars[i].Close = c
+		bars[i].High = max(c, bars[i].Open)
+		bars[i].Low = min(c, bars[i].Open)
+	}
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(days)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	ctx := context.Background()
+	buy := "TFILTER(UPNDAY(C,2),DOWNNDAY(C,2),1)>0"
+	sell := "TFILTER(UPNDAY(C,2),DOWNNDAY(C,2),2)>0"
+	job, err := fx.svc.Create(ctx, appBacktest.CreateBacktestRequest{
+		UserID: 1, Formula: buy, FormulaProfile: "tdx_daily_v1",
+		Universe: []string{"000001"}, InitialCapital: 100000,
+		Range:  valueobject.DateRange{Start: days[0], End: days[len(days)-1]},
+		Config: backtestjob.Config{RebalanceFrequency: valueobject.RebalanceDaily, MaxPositionCount: 1, LookbackBars: 10, BuyRule: buy, SellRule: sell},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := fx.svc.Run(ctx, job.Job.ID); err != nil {
+		t.Fatal(err)
+	}
+	snaps, err := fx.svc.GetSnapshots(ctx, job.Job.ID)
+	if err != nil || len(snaps) != len(days) {
+		t.Fatalf("snapshot count: %d (%v)", len(snaps), err)
+	}
+	for i, snap := range snaps {
+		// The open after the second up day fills the entry. The open after
+		// the second down day fills the exit.
+		if (len(snap.Positions) > 0) != (i >= 3 && i < 6) {
+			t.Errorf("%s: unexpected positions %+v", days[i].Format(time.DateOnly), snap.Positions)
+		}
+	}
+}
+
+func TestService_TDXControlSkipsOnlyCurrentStockAndDay(t *testing.T) {
+	fx := newFixture(t)
+	days := daily(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 5)
+	for code, closes := range map[string][]float64{
+		"000001": {9, 11, 12, 13, 14},
+		"000002": {9, 8, 7, 6, 5},
+	} {
+		bars := linearBars(days, 10, 0)
+		for i, closePrice := range closes {
+			bars[i].Close = closePrice
+			bars[i].High, bars[i].Low = max(closePrice, bars[i].Open), min(closePrice, bars[i].Open)
+		}
+		fx.provider.SetBars(code, bars)
+		fx.formula.SetBars(code, formulaBars(bars))
+	}
+	fx.provider.SetCalendar(days)
+	ctx := context.Background()
+	job, err := fx.svc.Create(ctx, appBacktest.CreateBacktestRequest{
+		UserID: 1, Formula: "IFC(C<O,TESTSKIP(TRUE),C>0)", FormulaProfile: "tdx_daily_v1",
+		Universe: []string{"000002", "000001"}, InitialCapital: 100000,
+		Range:  valueobject.DateRange{Start: days[0], End: days[len(days)-1]},
+		Config: backtestjob.Config{RebalanceFrequency: valueobject.RebalanceDaily, MaxPositionCount: 1, LookbackBars: 5},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := fx.svc.Run(ctx, job.Job.ID); err != nil {
+		t.Fatal(err)
+	}
+	snaps, err := fx.svc.GetSnapshots(ctx, job.Job.ID)
+	if err != nil || len(snaps) != len(days) {
+		t.Fatalf("snapshot count: %d (%v)", len(snaps), err)
+	}
+	for i, snap := range snaps {
+		if i < 2 {
+			if len(snap.Positions) != 0 {
+				t.Errorf("%s: early position: %+v", days[i].Format(time.DateOnly), snap.Positions)
+			}
+		} else if len(snap.Positions) != 1 || snap.Positions[0].StockCode != "000001" {
+			t.Errorf("%s: unexpected positions: %+v", days[i].Format(time.DateOnly), snap.Positions)
+		}
+	}
+}
+
+func TestService_TDXStringSignalReplaysPreviousTradingBar(t *testing.T) {
+	fx := newFixture(t)
+	days := daily(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 5)
+	bars := linearBars(days, 10, 1)
+	fx.provider.SetCalendar(days)
+	fx.provider.SetBars("000001", bars)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	ctx := context.Background()
+	job, err := fx.svc.Create(ctx, appBacktest.CreateBacktestRequest{
+		UserID: 1, Formula: "STRCMP(REF(VAR2STR(C,0),1),'11')", FormulaProfile: "tdx_daily_v1",
+		Universe: []string{"000001"}, InitialCapital: 100000,
+		Range:  valueobject.DateRange{Start: days[0], End: days[len(days)-1]},
+		Config: backtestjob.Config{RebalanceFrequency: valueobject.RebalanceDaily, MaxPositionCount: 1, LookbackBars: 5},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := fx.svc.Run(ctx, job.Job.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out.Snapshots) != len(days) {
+		t.Fatalf("snapshot count was %d", len(out.Snapshots))
+	}
+	for i, snap := range out.Snapshots {
+		if (len(snap.Positions) != 0) != (i >= 3) {
+			t.Errorf("unexpected positions on %s: %+v", days[i].Format(time.DateOnly), snap.Positions)
+		}
+	}
+}
+
+type accountSnapshotLookup func(context.Context, int64) (string, error)
+
+func (f accountSnapshotLookup) LatestAccountSnapshot(ctx context.Context, owner int64) (string, error) {
+	return f(ctx, owner)
+}
+
+func TestBacktestPinsAccountSnapshotForCallerAndProfile(t *testing.T) {
+	fx := newFixture(t)
+	var callers []int64
+	revision := "0"
+	deps := fx.deps
+	deps.AccountSnapshots = accountSnapshotLookup(func(_ context.Context, owner int64) (string, error) {
+		callers = append(callers, owner)
+		return revision, nil
+	})
+	svc := appBacktest.NewService(deps)
+	req := appBacktest.CreateBacktestRequest{UserID: 71, Formula: "C > 0",
+		Universe: []string{"600001.SH"}, InitialCapital: 100_000,
+		Range: valueobject.DateRange{Start: fx.clock.AddDate(0, 0, -1), End: fx.clock}}
+	legacy, err := svc.Create(context.Background(), req)
+	if err != nil || legacy.Job.AccountSnapshotID != "" || len(callers) != 0 {
+		t.Fatalf("legacy job received account data: %+v (%v)", legacy, err)
+	}
+	req.FormulaProfile = "tdx_daily_v1"
+	first, err := svc.Create(context.Background(), req)
+	if err != nil || first.Job.AccountSnapshotID != "0" || len(callers) != 1 || callers[0] != req.UserID {
+		t.Fatalf("missing pinned empty snapshot: %+v, callers %v (%v)", first, callers, err)
+	}
+	revision = "24"
+	second, err := svc.Create(context.Background(), req)
+	if err != nil || second.Job.AccountSnapshotID != revision {
+		t.Fatalf("missing pinned updated snapshot: %+v (%v)", second, err)
+	}
+	saved, err := svc.Get(context.Background(), first.Job.ID)
+	if err != nil || saved.AccountSnapshotID != "0" {
+		t.Fatalf("new account data changed an existing job: %+v (%v)", saved, err)
+	}
+}

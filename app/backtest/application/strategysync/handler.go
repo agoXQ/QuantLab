@@ -175,6 +175,7 @@ func (h *BaselineHandler) runBaseline(ctx context.Context, strategyID, versionID
 		VersionID:      versionID,
 		Name:           name,
 		Formula:        snap.FormulaText,
+		FormulaProfile: snap.FormulaProfile,
 		Universe:       universe,
 		Benchmark:      h.cfg.Benchmark,
 		InitialCapital: h.cfg.InitialCapital,

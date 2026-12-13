@@ -9,6 +9,7 @@ import (
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
+	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 )
 
@@ -198,3 +199,47 @@ func indexOf(haystack, needle string) int {
 
 // keep stdlib happy in case the test runs in isolation.
 var _ = context.Background
+
+type waitingExecutor struct {
+	started chan struct{}
+}
+
+func (e waitingExecutor) Execute(ctx context.Context, _ domexec.Request) (*domexec.Result, error) {
+	close(e.started)
+	<-ctx.Done()
+	return nil, ctx.Err()
+}
+
+func TestAsync_CancelInterruptsInFlightFormula(t *testing.T) {
+	fx := newFixture(t)
+	start, end := seedSimpleUniverse(fx)
+	waiting := waitingExecutor{started: make(chan struct{})}
+	fx.deps.Executor = waiting
+	fx.svc = appBacktest.NewService(fx.deps)
+	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{UserID: 1, Formula: "HORCALC('样本',103,0,2)>0",
+		FormulaProfile: "tdx_daily_v1", Universe: []string{"000001"}, InitialCapital: 100000, Range: valueobject.DateRange{Start: start, End: end}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, force := context.WithCancel(context.Background())
+	defer force()
+	done := make(chan error, 1)
+	go func() { done <- fx.svc.RunQueued(ctx, created.Job.ID) }()
+	select {
+	case <-waiting.started:
+	case <-time.After(2 * time.Second):
+		t.Fatal("formula never started")
+	}
+	if _, err := fx.svc.Cancel(ctxBg(), created.Job.ID, "operator"); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-done:
+	case <-time.After(300 * time.Millisecond):
+		t.Fatal("Cancel left the in-flight evaluation blocked")
+	}
+	job, err := fx.svc.Get(ctxBg(), created.Job.ID)
+	if err != nil || job.Status != valueobject.JobStatusCancelled || job.ErrorMessage != "operator" {
+		t.Fatalf("want operator cancellation, got %+v (%v)", job, err)
+	}
+}

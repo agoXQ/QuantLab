@@ -44,6 +44,7 @@ type ServiceContext struct {
 	Market          marketpb.MarketDataServiceClient
 	MarketDashboard marketpb.MarketDashboardServiceClient
 	MarketResearch  marketpb.MarketResearchServiceClient
+	AccountFormula  marketpb.AccountFormulaServiceClient
 	Ranking         rankingpb.RankingServiceClient
 	Portfolio       portfoliopb.PortfolioServiceClient
 	Community       communitypb.CommunityServiceClient
@@ -68,6 +69,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		sc.Market = marketpb.NewMarketDataServiceClient(market.Conn())
 		sc.MarketDashboard = marketpb.NewMarketDashboardServiceClient(market.Conn())
 		sc.MarketResearch = marketpb.NewMarketResearchServiceClient(market.Conn())
+		sc.AccountFormula = marketpb.NewAccountFormulaServiceClient(market.Conn())
 	}
 	sc.Ranking = dial(c.Ranking, rankingpb.NewRankingServiceClient)
 	sc.Portfolio = dial(c.Portfolio, portfoliopb.NewPortfolioServiceClient)

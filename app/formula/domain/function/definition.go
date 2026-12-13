@@ -9,11 +9,12 @@ type ArgDef struct {
 
 // FunctionDefinition defines a built-in or user-registered function.
 type FunctionDefinition struct {
-	Name        string   `json:"name"`
-	Category    string   `json:"category"`
-	ReturnType  string   `json:"return_type"`
-	Description string   `json:"description"`
-	Args        []ArgDef `json:"args"`
+	Name             string   `json:"name"`
+	Category         string   `json:"category"`
+	ReturnType       string   `json:"return_type"`
+	Description      string   `json:"description"`
+	DataDependencies []string `json:"data_dependencies,omitempty"`
+	Args             []ArgDef `json:"args"`
 }
 
 // Function categories.

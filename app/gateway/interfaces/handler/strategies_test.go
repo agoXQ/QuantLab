@@ -167,3 +167,14 @@ func TestStrategyGetDoesNotRecordForbiddenView(t *testing.T) {
 		t.Fatalf("record calls=%d, want 0", client.recordCalls)
 	}
 }
+
+func TestStrategyVersionPayloadIncludesCalculationProfile(t *testing.T) {
+	version := &strategypb.StrategyVersion{FormulaProfile: "tdx_daily_v1"}
+	if got := strategyVersionPayload(version, true)["formula_profile"]; got != "tdx_daily_v1" {
+		t.Fatalf("calculation profile lost: %v", got)
+	}
+	version.FormulaProfile = ""
+	if got := strategyVersionPayload(version, true)["formula_profile"]; got != "quantlab_v1" {
+		t.Fatalf("old version did not default to QuantLab: %v", got)
+	}
+}

@@ -7,6 +7,7 @@ package strategy
 import (
 	"context"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
 	"sort"
 	"strings"
 	"sync"
@@ -47,13 +48,20 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 		dataPort = cachingDataPort{inner: f.dataPort, cache: cache}
 	}
 	res, err := f.svc.Evaluate(ctx, appFormula.EvaluateRequest{
-		Formula:      req.Formula,
-		Universe:     req.Universe,
-		AsOfDate:     req.AsOfDate,
-		LookbackBars: req.LookbackBars,
-		DataVersion:  req.DataVersion,
-		DataPort:     dataPort,
-		RuntimeCache: req.RuntimeCache,
+		OwnerID:              req.OwnerID,
+		IndicatorRevisionAt:  req.IndicatorRevisionAt,
+		IndicatorRevision:    req.IndicatorRevision,
+		Formula:              req.Formula,
+		FormulaProfile:       req.FormulaProfile,
+		DailySnapshotID:      req.DailySnapshotID,
+		AccountSnapshotID:    req.AccountSnapshotID,
+		UseLegacyDailyFields: req.DailySnapshotID == "",
+		Universe:             req.Universe,
+		AsOfDate:             req.AsOfDate,
+		LookbackBars:         req.LookbackBars,
+		DataVersion:          req.DataVersion,
+		DataPort:             dataPort,
+		RuntimeCache:         req.RuntimeCache,
 	})
 	if err != nil {
 		return nil, err
@@ -359,4 +367,117 @@ func mapResult(r *domainEval.Result) *domexec.Result {
 		out.Signals = signals
 	}
 	return out
+}
+
+func (p replayDataPort) HasHistoryStart(ctx context.Context, req domainEval.BarsRequest, code string, first time.Time) bool {
+	provider, ok := p.fallback.(domainEval.HistoryStartPort)
+	return ok && provider.HasHistoryStart(ctx, req, code, first)
+}
+
+func (p replayDataPort) LoadSecurityNames(ctx context.Context, asOf time.Time, keys []domainEval.SecurityNameKey) (map[domainEval.SecurityNameKey]string, error) {
+	return cachingDataPort{inner: p.fallback}.LoadSecurityNames(ctx, asOf, keys)
+}
+
+func (p cachingDataPort) LoadSecurityNames(ctx context.Context, asOf time.Time, keys []domainEval.SecurityNameKey) (map[domainEval.SecurityNameKey]string, error) {
+	port, ok := p.inner.(domainEval.SecurityNamesPort)
+	if !ok {
+		return nil, nil
+	}
+	return port.LoadSecurityNames(ctx, asOf, keys)
+}
+
+func (p replayDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, query domainEval.BlockQuery) (map[time.Time]*domainEval.BlockDay, error) {
+	return cachingDataPort{inner: p.fallback}.LoadBlockDays(ctx, asOf, query)
+}
+
+func (p cachingDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, query domainEval.BlockQuery) (map[time.Time]*domainEval.BlockDay, error) {
+	port, ok := p.inner.(domainEval.BlockDataPort)
+	if !ok {
+		return nil, nil
+	}
+	return port.LoadBlockDays(ctx, asOf, query)
+}
+
+func (p replayDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	out := p.loadReplayBars(req)
+	var external []string
+	for _, code := range req.StockCodes {
+		if _, replayed := p.bars[code]; !replayed {
+			external = append(external, code)
+		}
+	}
+	if len(external) == 0 || p.fallback == nil {
+		return out, nil
+	}
+	req.StockCodes = external
+	additional, err := cachingDataPort{inner: p.fallback}.LoadCrossBars(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	for code, bars := range additional {
+		out[code] = bars
+	}
+	return out, nil
+}
+
+func (p cachingDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+	if port, ok := p.inner.(domainEval.CrossBarsPort); ok {
+		return port.LoadCrossBars(ctx, req)
+	}
+	return p.LoadBars(ctx, req)
+}
+
+func (p replayDataPort) LoadCrossFields(ctx context.Context, asOf time.Time, points []domainEval.CrossFieldPoint, fields []string) (map[domainEval.CrossFieldPoint]map[string]float64, error) {
+	return cachingDataPort{inner: p.fallback}.LoadCrossFields(ctx, asOf, points, fields)
+}
+
+func (p cachingDataPort) LoadCrossFields(ctx context.Context, asOf time.Time, points []domainEval.CrossFieldPoint, fields []string) (map[domainEval.CrossFieldPoint]map[string]float64, error) {
+	if port, ok := p.inner.(domainEval.CrossFieldsPort); ok {
+		return port.LoadCrossFields(ctx, asOf, points, fields)
+	}
+	return nil, nil
+}
+
+func (p replayDataPort) LoadCompanyData(ctx context.Context, asOf time.Time, query domainEval.CompanyQuery) (*domainEval.CompanyData, error) {
+	return cachingDataPort{inner: p.fallback}.LoadCompanyData(ctx, asOf, query)
+}
+
+func (p cachingDataPort) LoadCompanyData(ctx context.Context, asOf time.Time, query domainEval.CompanyQuery) (*domainEval.CompanyData, error) {
+	if port, ok := p.inner.(domainEval.CompanyDataPort); ok {
+		return port.LoadCompanyData(ctx, asOf, query)
+	}
+	return nil, nil
+}
+
+func (p replayDataPort) PriceAdjustmentMode() string {
+	return cachingDataPort{inner: p.fallback}.PriceAdjustmentMode()
+}
+
+func (p cachingDataPort) PriceAdjustmentMode() string {
+	if port, ok := p.inner.(domainEval.AdjustmentModePort); ok {
+		return port.PriceAdjustmentMode()
+	}
+	return "none"
+}
+
+func (p replayDataPort) LoadAccountData(ctx context.Context, owner int64, revision *int64, cutoffs []time.Time) ([]*accountdata.Data, int64, error) {
+	return cachingDataPort{inner: p.fallback}.LoadAccountData(ctx, owner, revision, cutoffs)
+}
+
+func (p cachingDataPort) LoadAccountData(ctx context.Context, owner int64, revision *int64, cutoffs []time.Time) ([]*accountdata.Data, int64, error) {
+	if port, ok := p.inner.(domainEval.AccountDataPort); ok {
+		return port.LoadAccountData(ctx, owner, revision, cutoffs)
+	}
+	return nil, 0, fmt.Errorf("账户公式数据源未配置")
+}
+
+func (p replayDataPort) ResolveAccountCodes(ctx context.Context, codes []string) (map[string]string, error) {
+	return cachingDataPort{inner: p.fallback}.ResolveAccountCodes(ctx, codes)
+}
+
+func (p cachingDataPort) ResolveAccountCodes(ctx context.Context, codes []string) (map[string]string, error) {
+	if port, ok := p.inner.(domainEval.AccountCodePort); ok {
+		return port.ResolveAccountCodes(ctx, codes)
+	}
+	return nil, nil
 }

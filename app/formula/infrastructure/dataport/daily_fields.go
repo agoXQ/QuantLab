@@ -16,6 +16,9 @@ func (p *RepositoryDataPort) LoadDailyFieldBars(ctx context.Context, req domainE
 	if p.dailyFieldsDB == nil {
 		return nil, fmt.Errorf("当前数据源不支持 DaoShare 日线字段")
 	}
+	if id := domainEval.DailySnapshot(ctx); id != "" {
+		return p.loadPublishedBarDates(ctx, req, id)
+	}
 	rng := p.barsRange(req)
 	rows, err := p.dailyFieldsDB.QueryContext(ctx, `
 WITH open_days AS (
@@ -63,6 +66,9 @@ ORDER BY s.stock_code, d.trade_date`, pq.Array(req.StockCodes), rng.Start.Format
 func (p *RepositoryDataPort) LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]series.Bar) error {
 	if p.dailyFieldsDB == nil {
 		return fmt.Errorf("当前数据源不支持 DaoShare 日线字段")
+	}
+	if id := domainEval.DailySnapshot(ctx); id != "" {
+		return p.loadPublishedFields(ctx, asOf, fields, bars, id)
 	}
 	var session string
 	err := p.dailyFieldsDB.QueryRowContext(ctx, `

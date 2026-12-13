@@ -29,7 +29,7 @@ func (o *optimizer) optimize(node domainAST.Node) domainAST.Node {
 	case *domainAST.FunctionCall:
 		return o.optimizeFunctionCall(n)
 	case *domainAST.Assignment:
-		return &domainAST.Assignment{Name: n.Name, Value: o.optimize(n.Value)}
+		return &domainAST.Assignment{Name: n.Name, Value: o.optimize(n.Value), Output: n.Output}
 	case *domainAST.Program:
 		stmts := make([]domainAST.Node, len(n.Statements))
 		for i, stmt := range n.Statements {
@@ -60,36 +60,31 @@ func (o *optimizer) optimizeBinary(expr *domainAST.BinaryExpression) domainAST.N
 				return folded
 			}
 		}
-		if op == "AND" {
-			if boolLeft.Value {
-				return right
-			}
-			return &domainAST.BoolLiteral{Value: false}
-		}
-		if op == "OR" {
-			if boolLeft.Value {
-				return &domainAST.BoolLiteral{Value: true}
-			}
-			return right
+		if node := foldBooleanOperand(boolLeft, right, op); node != nil {
+			return node
 		}
 	}
 
 	if boolRight, ok := right.(*domainAST.BoolLiteral); ok {
-		if op == "AND" {
-			if boolRight.Value {
-				return left
-			}
-			return &domainAST.BoolLiteral{Value: false}
-		}
-		if op == "OR" {
-			if boolRight.Value {
-				return &domainAST.BoolLiteral{Value: true}
-			}
-			return left
+		if node := foldBooleanOperand(boolRight, left, op); node != nil {
+			return node
 		}
 	}
 
 	return &domainAST.BinaryExpression{Left: left, Operator: expr.Operator, Right: right}
+}
+
+func foldBooleanOperand(literal *domainAST.BoolLiteral, other domainAST.Node, op string) domainAST.Node {
+	if op != "AND" && op != "OR" {
+		return nil
+	}
+	if (op == "AND" && literal.Value) || (op == "OR" && !literal.Value) {
+		return other
+	}
+	if domainFunc.ContainsTDXControl(other) {
+		return nil
+	}
+	return literal
 }
 
 func (o *optimizer) optimizeUnary(expr *domainAST.UnaryExpression) domainAST.Node {

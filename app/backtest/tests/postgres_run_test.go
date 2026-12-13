@@ -2,11 +2,13 @@ package tests
 
 import (
 	"context"
+	"fmt"
 	"testing"
 	"time"
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	infraEvent "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event"
 	infraMatching "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
@@ -100,5 +102,159 @@ func TestPostgres_EndToEndRun(t *testing.T) {
 	}
 	if len(gotSnaps) != len(calendar) {
 		t.Errorf("expected %d snapshots, got %d", len(calendar), len(gotSnaps))
+	}
+}
+
+func TestPostgres_QueuedReplayKeepsFormulaProfile(t *testing.T) {
+	db := openPg(t).db
+	fx := newFixture(t)
+	days := daily(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 8)
+	bars := linearBars(days, 10, 0)
+	for i, closePrice := range []float64{8, 9, 9, 11, 12, 13, 14, 15} {
+		bars[i].Close = closePrice
+		bars[i].Low = min(bars[i].Open, closePrice)
+		bars[i].High = max(bars[i].Open, closePrice)
+	}
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(days)
+	fx.formula.SetBars("000001", formulaBars(bars))
+
+	ctx := context.Background()
+	deps := fx.deps
+	deps.Jobs = infraPg.NewJobRepository(db)
+	for _, tc := range []struct {
+		profile  string
+		tradeDay int
+	}{
+		{"tdx_daily_v1", 4},
+		{"", 6},
+	} {
+		svc := appBacktest.NewService(deps)
+		res, err := svc.Create(ctx, appBacktest.CreateBacktestRequest{
+			UserID: 1, Formula: "LONGCROSS(C,O,2)", FormulaProfile: tc.profile,
+			Universe: []string{"000001"}, InitialCapital: 100_000,
+			Range:  valueobject.DateRange{Start: days[0], End: days[len(days)-1]},
+			Config: backtestjob.Config{RebalanceFrequency: valueobject.RebalanceDaily, MaxPositionCount: 1},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		job := res.Job
+		if err := job.MarkRunning(fx.clock); err != nil {
+			t.Fatal(err)
+		}
+		if err := job.MarkFailed(fx.clock, "first worker failed"); err != nil {
+			t.Fatal(err)
+		}
+		if err := job.MarkQueued(fx.clock); err != nil {
+			t.Fatal(err)
+		}
+		if err := deps.Jobs.Update(ctx, job); err != nil {
+			t.Fatal(err)
+		}
+		if tc.profile == "" {
+			if _, err := db.ExecContext(ctx, "UPDATE backtest_job SET formula_profile='' WHERE id=$1", job.ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		worker := appBacktest.NewService(deps)
+		if err := worker.RunQueued(ctx, job.ID); err != nil {
+			t.Fatal(err)
+		}
+		snapshots, err := worker.GetSnapshots(ctx, job.ID)
+		if err != nil || len(snapshots) != len(days) {
+			t.Fatalf("profile %q replay snapshots missing: %v, %v", tc.profile, len(snapshots), err)
+		}
+		for i, snapshot := range snapshots {
+			if (len(snapshot.Positions) > 0) != (i >= tc.tradeDay) {
+				t.Fatalf("profile %q unexpected position on %s, expected first position on %s", tc.profile, snapshot.TradeDate.Format(time.DateOnly), days[tc.tradeDay].Format(time.DateOnly))
+			}
+		}
+		trades, err := worker.GetTrades(ctx, job.ID)
+		if err != nil || len(trades) == 0 || !trades[0].TradeTime.Equal(days[tc.tradeDay].Add(90*time.Minute)) {
+			t.Fatalf("profile %q should fill at the historical open: %+v (%v)", tc.profile, trades, err)
+		}
+		orders, err := worker.GetOrders(ctx, job.ID)
+		if err != nil || len(orders) == 0 || !orders[0].SubmittedAt.Equal(days[tc.tradeDay-1].Add(7*time.Hour)) {
+			t.Fatalf("profile %q should submit at the historical close: %+v (%v)", tc.profile, orders, err)
+		}
+	}
+}
+
+type fixtureDailySnapshot string
+
+func (f *fixtureDailySnapshot) LatestDailySnapshot(context.Context) (string, error) {
+	return string(*f), nil
+}
+
+type fixtureIndicatorRevision string
+
+func (f *fixtureIndicatorRevision) LatestIndicatorRevision(context.Context) (string, error) {
+	return string(*f), nil
+}
+
+type jobSnapshotProbe struct {
+	want          string
+	wantIndicator string
+	calls         int
+	next          domexec.StrategyExecutor
+}
+
+func (p *jobSnapshotProbe) Execute(ctx context.Context, req domexec.Request) (*domexec.Result, error) {
+	p.calls++
+	if req.DailySnapshotID != p.want {
+		return nil, fmt.Errorf("replay read daily snapshot %q, want %q", req.DailySnapshotID, p.want)
+	}
+	if req.IndicatorRevision != p.wantIndicator || req.OwnerID != 1 {
+		return nil, fmt.Errorf("replay used indicator revision %q or caller %d", req.IndicatorRevision, req.OwnerID)
+	}
+	return p.next.Execute(ctx, req)
+}
+
+func TestPostgres_PinnedDailySnapshotSurvivesRetry(t *testing.T) {
+	db := openPg(t).db
+	fx := newFixture(t)
+	days := daily(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC), 5)
+	fx.provider.SetCalendar(days)
+	fx.provider.SetBars("000001", linearBars(days, 10, 0))
+	ctx := context.Background()
+	snapshot := fixtureDailySnapshot("7")
+	indicator := fixtureIndicatorRevision("13")
+	probe := &jobSnapshotProbe{want: string(snapshot), wantIndicator: "13", next: fx.executor}
+	deps := fx.deps
+	deps.Jobs = infraPg.NewJobRepository(db)
+	deps.Executor = probe
+	deps.DailySnapshots = &snapshot
+	deps.IndicatorVersions = &indicator
+	svc := appBacktest.NewService(deps)
+
+	created, err := svc.Create(ctx, appBacktest.CreateBacktestRequest{
+		UserID: 1, Formula: "C>0", FormulaProfile: "tdx_daily_v1", Universe: []string{"000001"},
+		InitialCapital: 100000, Range: valueobject.DateRange{Start: days[0], End: days[len(days)-1]},
+	})
+	if err != nil || created.Job.DailySnapshotID != "7" || created.Job.IndicatorRevision != "13" {
+		t.Fatalf("snapshot not captured: %+v (%v)", created, err)
+	}
+	job := created.Job
+	if err := job.MarkRunning(fx.clock); err != nil {
+		t.Fatal(err)
+	}
+	if err := job.MarkFailed(fx.clock, "fixture retry"); err != nil {
+		t.Fatal(err)
+	}
+	if err := job.MarkQueued(fx.clock); err != nil {
+		t.Fatal(err)
+	}
+	if err := deps.Jobs.Update(ctx, job); err != nil {
+		t.Fatal(err)
+	}
+	snapshot = "9"
+	indicator = "17"
+	if err := appBacktest.NewService(deps).RunQueued(ctx, job.ID); err != nil {
+		t.Fatal(err)
+	}
+	got, err := deps.Jobs.Get(ctx, job.ID)
+	if err != nil || got.DailySnapshotID != "7" || got.IndicatorRevision != "13" || probe.calls == 0 {
+		t.Fatalf("fixed snapshot was not replayed: job=%+v calls=%d err=%v", got, probe.calls, err)
 	}
 }

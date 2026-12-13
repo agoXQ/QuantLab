@@ -93,24 +93,9 @@ func crossdown(args []domainInd.Arg) (series.Series, error) {
 // longcross implements LONGCROSS(a, b, n): a CROSS where a has stayed strictly
 // above b for the n previous bars before the cross point.
 func longcross(args []domainInd.Arg) (series.Series, error) {
-	if err := requireArgs("LONGCROSS", len(args), 3); err != nil {
-		return series.Series{}, err
-	}
-	anchor, _ := firstSeries(args)
-	a, err := asSeries("LONGCROSS", 0, args[0], anchor)
+	a, b, n, err := longCrossArgs(args)
 	if err != nil {
 		return series.Series{}, err
-	}
-	b, err := asSeries("LONGCROSS", 1, args[1], anchor)
-	if err != nil {
-		return series.Series{}, err
-	}
-	n, err := asInt("LONGCROSS", 2, args[2])
-	if err != nil {
-		return series.Series{}, err
-	}
-	if a.Len() != b.Len() {
-		return series.Series{}, fmtAlignError("LONGCROSS")
 	}
 
 	out := make([]float64, a.Len())
@@ -138,6 +123,62 @@ func longcross(args []domainInd.Arg) (series.Series, error) {
 	}
 	r, _ := a.WithValues(out)
 	return r, nil
+}
+
+// tdxLongCross signals on the current bar after n bars strictly below b.
+func tdxLongCross(args []domainInd.Arg) (series.Series, error) {
+	a, b, n, err := longCrossArgs(args)
+	if err != nil {
+		return series.Series{}, err
+	}
+	out := make([]float64, a.Len())
+	below, unknown := 0, 0
+	for i := range out {
+		x, y := a.At(i), b.At(i)
+		missing := math.IsNaN(x) || math.IsNaN(y) || math.IsInf(x, 0) || math.IsInf(y, 0)
+		if missing || i < n || (x > y && unknown > 0 && below+unknown == n) {
+			out[i] = math.NaN()
+		} else if x > y && below == n {
+			out[i] = 1
+		}
+		if i >= n {
+			prevX, prevY := a.At(i-n), b.At(i-n)
+			if math.IsNaN(prevX) || math.IsNaN(prevY) || math.IsInf(prevX, 0) || math.IsInf(prevY, 0) {
+				unknown--
+			} else if prevX < prevY {
+				below--
+			}
+		}
+		if missing {
+			unknown++
+		} else if x < y {
+			below++
+		}
+	}
+	return a.WithValues(out)
+}
+
+func longCrossArgs(args []domainInd.Arg) (series.Series, series.Series, int, error) {
+	if err := requireArgs("LONGCROSS", len(args), 3); err != nil {
+		return series.Series{}, series.Series{}, 0, err
+	}
+	anchor, _ := firstSeries(args)
+	a, err := asSeries("LONGCROSS", 0, args[0], anchor)
+	if err != nil {
+		return series.Series{}, series.Series{}, 0, err
+	}
+	b, err := asSeries("LONGCROSS", 1, args[1], anchor)
+	if err != nil {
+		return series.Series{}, series.Series{}, 0, err
+	}
+	n, err := asInt("LONGCROSS", 2, args[2])
+	if err != nil {
+		return series.Series{}, series.Series{}, 0, err
+	}
+	if a.Len() != b.Len() {
+		return series.Series{}, series.Series{}, 0, fmtAlignError("LONGCROSS")
+	}
+	return a, b, n, nil
 }
 
 // filterSignal implements FILTER(signal, n): suppress repeated 1s within n

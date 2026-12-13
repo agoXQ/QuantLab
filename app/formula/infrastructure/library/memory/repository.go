@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -11,13 +12,14 @@ import (
 )
 
 type Repository struct {
-	mu     sync.RWMutex
-	nextID int64
-	data   map[int64]*domainLibrary.SavedFormula
+	mu        sync.RWMutex
+	nextID    int64
+	data      map[int64]*domainLibrary.SavedFormula
+	revisions map[int64][]domainLibrary.SavedFormula
 }
 
 func NewRepository() *Repository {
-	return &Repository{nextID: 1, data: make(map[int64]*domainLibrary.SavedFormula)}
+	return &Repository{nextID: 1, data: make(map[int64]*domainLibrary.SavedFormula), revisions: make(map[int64][]domainLibrary.SavedFormula)}
 }
 
 func (r *Repository) Create(_ context.Context, f *domainLibrary.SavedFormula) error {
@@ -27,6 +29,7 @@ func (r *Repository) Create(_ context.Context, f *domainLibrary.SavedFormula) er
 	cp.ID = r.nextID
 	r.nextID++
 	r.data[cp.ID] = &cp
+	r.revisions[cp.ID] = append(r.revisions[cp.ID], cp)
 	f.ID = cp.ID
 	return nil
 }
@@ -42,6 +45,7 @@ func (r *Repository) Publish(_ context.Context, ownerID, id int64, updatedAt tim
 	cp.Visibility = domainLibrary.VisibilityPublic
 	cp.UpdatedAt = updatedAt
 	r.data[id] = &cp
+	r.revisions[id] = append(r.revisions[id], cp)
 	return &cp, nil
 }
 
@@ -54,6 +58,7 @@ func (r *Repository) Update(_ context.Context, f *domainLibrary.SavedFormula) er
 	}
 	cp := *f
 	r.data[f.ID] = &cp
+	r.revisions[f.ID] = append(r.revisions[f.ID], cp)
 	return nil
 }
 
@@ -109,4 +114,38 @@ func (r *Repository) List(_ context.Context, q domainLibrary.ListQuery) ([]*doma
 		items = items[:q.Limit]
 	}
 	return items, nil
+}
+
+func (r *Repository) FindIndicator(ctx context.Context, ownerID int64, name string, at time.Time) (*domainLibrary.SavedFormula, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	var own, public *domainLibrary.SavedFormula
+	var ownCount, publicCount int
+	for id, current := range r.data {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		revisions := r.revisions[id]
+		for i := len(revisions) - 1; i >= 0; i-- {
+			f := revisions[i]
+			if f.UpdatedAt.After(at) {
+				continue
+			}
+			if strings.EqualFold(f.Name, name) {
+				if ownerID > 0 && f.OwnerID == ownerID {
+					own, ownCount = &f, ownCount+1
+				} else if f.Visibility == domainLibrary.VisibilityPublic && current.Visibility == domainLibrary.VisibilityPublic {
+					public, publicCount = &f, publicCount+1
+				}
+			}
+			break
+		}
+	}
+	if ownCount > 1 || ownCount == 0 && publicCount > 1 {
+		return nil, domainLibrary.ErrAmbiguousIndicator
+	}
+	if own != nil {
+		return own, nil
+	}
+	return public, nil
 }

@@ -1,0 +1,27 @@
+syntax = "proto3";
+package market;
+option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
+
+import "google/protobuf/empty.proto";
+
+service AccountFormulaService {
+  rpc Get(google.protobuf.Empty) returns (AccountFormulaSnapshot);
+  rpc Replace(AccountFormulaData) returns (AccountFormulaSnapshot);
+  rpc Revoke(google.protobuf.Empty) returns (google.protobuf.Empty);
+}
+
+message AccountFormulaGroup {
+  string name = 1;
+  repeated string stock_codes = 2;
+}
+
+message AccountFormulaData {
+  repeated AccountFormulaGroup portfolios = 1;
+  repeated AccountFormulaGroup blocks = 2;
+  map<string, string> markers = 3;
+}
+
+message AccountFormulaSnapshot {
+  string account_snapshot_id = 1;
+  AccountFormulaData data = 2;
+}

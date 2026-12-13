@@ -17,20 +17,24 @@ import (
 
 // BacktestJob is the aggregate root for one configured backtest run.
 type BacktestJob struct {
-	ID             int64                 `json:"id"`
-	UserID         int64                 `json:"user_id,omitempty"`
-	StrategyID     int64                 `json:"strategy_id,omitempty"`
-	VersionID      int64                 `json:"version_id,omitempty"`
-	Name           string                `json:"name,omitempty"`
-	Formula        string                `json:"formula"`
-	Universe       []string              `json:"universe"`
-	Benchmark      string                `json:"benchmark,omitempty"`
-	DataVersion    string                `json:"data_version,omitempty"`
-	InitialCapital float64               `json:"initial_capital"`
-	Range          valueobject.DateRange `json:"range"`
-	Config         Config                `json:"config"`
-	Status         valueobject.JobStatus `json:"status"`
-	ErrorMessage   string                `json:"error_message,omitempty"`
+	IndicatorRevision string                `json:"indicator_revision,omitempty"`
+	DailySnapshotID   string                `json:"daily_snapshot_id,omitempty"`
+	AccountSnapshotID string                `json:"account_snapshot_id,omitempty"`
+	ID                int64                 `json:"id"`
+	UserID            int64                 `json:"user_id,omitempty"`
+	StrategyID        int64                 `json:"strategy_id,omitempty"`
+	VersionID         int64                 `json:"version_id,omitempty"`
+	Name              string                `json:"name,omitempty"`
+	FormulaProfile    string                `json:"formula_profile"`
+	Formula           string                `json:"formula"`
+	Universe          []string              `json:"universe"`
+	Benchmark         string                `json:"benchmark,omitempty"`
+	DataVersion       string                `json:"data_version,omitempty"`
+	InitialCapital    float64               `json:"initial_capital"`
+	Range             valueobject.DateRange `json:"range"`
+	Config            Config                `json:"config"`
+	Status            valueobject.JobStatus `json:"status"`
+	ErrorMessage      string                `json:"error_message,omitempty"`
 	// Progress is a coarse 0.0-1.0 indicator of replay completion. The
 	// engine writes it periodically while iterating the calendar so the
 	// HTTP /:id/status endpoint can show a progress bar without forcing

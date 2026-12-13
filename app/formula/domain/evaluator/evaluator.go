@@ -38,10 +38,11 @@ type Evaluator interface {
 // DataPort; it must be large enough to satisfy every indicator inside the
 // plan (e.g. MA(CLOSE, 60) requires LookbackBars >= 60).
 type Request struct {
-	Universe     []string
-	AsOfDate     time.Time
-	LookbackBars int
-	DataVersion  string
+	Universe             []string
+	AsOfDate             time.Time
+	UseLegacyDailyFields bool
+	LookbackBars         int
+	DataVersion          string
 	// RuntimeCache is an optional request-scope scratchpad shared by callers
 	// that execute multiple formulas against the same cross-section. Evaluator
 	// implementations may store pure intermediate results in it.
@@ -53,10 +54,14 @@ type Request struct {
 // PlanType mirrors the plan input so callers can branch without re-inspecting
 // the AST.
 type Result struct {
-	PlanType  domainCompiler.PlanType
-	Selection *Selection
-	Ranking   *Ranking
-	Values    *ValueMap
+	PlanType               domainCompiler.PlanType
+	DailySnapshotID        string
+	Selection              *Selection
+	Ranking                *Ranking
+	Values                 *ValueMap
+	StringValues           *StringValueMap
+	StringConversionFailed []string
+	HistoryInsufficient    []string
 }
 
 // Selection is the set of stocks that satisfy a FILTER plan.
@@ -82,6 +87,12 @@ type Ranking struct {
 type ValueMap struct {
 	StockCodes []string
 	Values     []float64
+}
+
+// StringValueMap contains the terminal string observation for each stock.
+type StringValueMap struct {
+	StockCodes []string
+	Values     []domainSeries.StringValue
 }
 
 // DataPort is the read side that the evaluator depends on.
@@ -129,4 +140,11 @@ type FinancialsRequest struct {
 	Metrics     []string
 	AsOfDate    time.Time
 	DataVersion string
+}
+
+// HistoryStartPort confirms that the retained first bar is the start of the
+// instrument's history for this request. Unsupported or unverified sources
+// leave prefix-dependent calculations unknown.
+type HistoryStartPort interface {
+	HasHistoryStart(ctx context.Context, req BarsRequest, code string, first time.Time) bool
 }

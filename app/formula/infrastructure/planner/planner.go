@@ -4,6 +4,8 @@ import (
 	"context"
 	"strings"
 
+	"github.com/agoXQ/QuantLab/app/formula/domain/function"
+
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 )
@@ -46,6 +48,9 @@ func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 		}
 	case *domainAST.FunctionCall:
 		upper := strings.ToUpper(n.Name)
+		if upper == function.IFC && len(n.Args) == 3 {
+			return p.inferConditionalPlanType(n, nil)
+		}
 		if upper == "CROSS" || upper == "CROSSDOWN" || upper == "LONGCROSS" || upper == "FILTER" || upper == "EVERY" || upper == "EXIST" {
 			return domainCompiler.PlanTypeSignal
 		}
@@ -80,6 +85,19 @@ func (p *planner) inferPlanType(node domainAST.Node) domainCompiler.PlanType {
 	}
 }
 
+func (p *planner) inferConditionalPlanType(call *domainAST.FunctionCall, locals map[string]domainCompiler.PlanType) domainCompiler.PlanType {
+	for _, branch := range call.Args[1:] {
+		if control, ok := branch.(*domainAST.FunctionCall); ok && control.Name == function.TestSkip {
+			continue
+		}
+		plan := p.inferPlanTypeWithLocals(branch, locals)
+		if plan != domainCompiler.PlanTypeFilter && plan != domainCompiler.PlanTypeSignal {
+			return domainCompiler.PlanTypeValue
+		}
+	}
+	return domainCompiler.PlanTypeFilter
+}
+
 func (p *planner) inferProgramPlanType(program *domainAST.Program) domainCompiler.PlanType {
 	locals := make(map[string]domainCompiler.PlanType)
 	last := domainCompiler.PlanTypeValue
@@ -96,6 +114,10 @@ func (p *planner) inferProgramPlanType(program *domainAST.Program) domainCompile
 
 func (p *planner) inferPlanTypeWithLocals(node domainAST.Node, locals map[string]domainCompiler.PlanType) domainCompiler.PlanType {
 	switch n := node.(type) {
+	case *domainAST.FunctionCall:
+		if n.Name == function.IFC && len(n.Args) == 3 {
+			return p.inferConditionalPlanType(n, locals)
+		}
 	case *domainAST.Identifier:
 		if planType, ok := locals[strings.ToLower(n.Name)]; ok {
 			return planType
@@ -144,7 +166,12 @@ func (p *planner) isSignalExpression(node domainAST.Node) bool {
 }
 
 func (p *planner) getReturnType(call *domainAST.FunctionCall) (string, bool) {
+	if def, ok := function.TDXBlock(call.Name); ok {
+		return def.ReturnType, true
+	}
 	switch strings.ToUpper(call.Name) {
+	case "STRCMP", "FINDSTR", "CODELIKE", "NAMELIKE", "NAMEINCLUDE":
+		return "Boolean", true
 	case "CROSS", "CROSSDOWN", "LONGCROSS", "FILTER", "EVERY", "EXIST":
 		return "Signal", true
 	case "MA", "EMA", "SMA", "WMA", "STD", "MACD", "RSI", "KDJ", "BOLL", "ATR", "ROC", "CCI", "WR", "OBV":
@@ -158,7 +185,7 @@ func (p *planner) getReturnType(call *domainAST.FunctionCall) (string, bool) {
 	case "ANY_TF", "EVERY_TF":
 		return "Boolean", true
 	default:
-		return "", false
+		return function.TDXDailyStateType(strings.ToUpper(call.Name))
 	}
 }
 

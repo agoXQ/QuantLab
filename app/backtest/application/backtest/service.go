@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
@@ -28,6 +29,7 @@ import (
 	domsecurity "github.com/agoXQ/QuantLab/app/backtest/domain/security"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // Service is the application-level interface for the Backtest Engine.
@@ -66,6 +68,18 @@ type Service interface {
 
 // Dependencies bundles the ports the service needs.
 type Dependencies struct {
+	IndicatorVersions interface {
+		LatestIndicatorRevision(context.Context) (string, error)
+	}
+	DailySnapshots interface {
+		LatestDailySnapshot(context.Context) (string, error)
+	}
+	AccountSnapshots interface {
+		LatestAccountSnapshot(context.Context, int64) (string, error)
+	}
+	MarketVersions interface {
+		LatestDataVersion(context.Context) (string, error)
+	}
 	Jobs       backtestjob.Repository
 	Orders     domorder.Repository
 	Trades     domtrade.Repository
@@ -85,7 +99,15 @@ type Dependencies struct {
 }
 
 type service struct {
-	deps Dependencies
+	deps   Dependencies
+	runMu  sync.Mutex
+	active map[int64]activeRun
+}
+
+type activeRun struct {
+	ctx    context.Context
+	cancel context.CancelCauseFunc
+	done   chan struct{}
 }
 
 // NewService builds the default application service.
@@ -98,7 +120,7 @@ func NewService(deps Dependencies) Service {
 	if deps.Clock == nil {
 		deps.Clock = time.Now
 	}
-	return &service{deps: deps}
+	return &service{deps: deps, active: make(map[int64]activeRun)}
 }
 
 // Create persists a new BacktestJob in the CREATED state.
@@ -107,6 +129,10 @@ func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*Creat
 		return nil, bterr.ErrInvalidJob
 	}
 	universe, err := s.resolveUniverse(ctx, req.Universe)
+	if err != nil {
+		return nil, err
+	}
+	profile, err := formulaprofile.Parse(req.FormulaProfile)
 	if err != nil {
 		return nil, err
 	}
@@ -119,6 +145,7 @@ func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*Creat
 		VersionID:      req.VersionID,
 		Name:           strings.TrimSpace(req.Name),
 		Formula:        strings.TrimSpace(req.Formula),
+		FormulaProfile: string(profile),
 		Universe:       universe,
 		Benchmark:      strings.TrimSpace(req.Benchmark),
 		DataVersion:    strings.TrimSpace(req.DataVersion),
@@ -130,6 +157,30 @@ func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*Creat
 	}
 	if err := job.Validate(); err != nil {
 		return nil, err
+	}
+	if profile == formulaprofile.TDXDailyV1 && job.DataVersion == "" && s.deps.MarketVersions != nil {
+		job.DataVersion, err = s.deps.MarketVersions.LatestDataVersion(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest price version: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && s.deps.DailySnapshots != nil {
+		job.DailySnapshotID, err = s.deps.DailySnapshots.LatestDailySnapshot(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest daily data: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && job.UserID > 0 && s.deps.AccountSnapshots != nil {
+		job.AccountSnapshotID, err = s.deps.AccountSnapshots.LatestAccountSnapshot(ctx, job.UserID)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest account data: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && s.deps.IndicatorVersions != nil {
+		job.IndicatorRevision, err = s.deps.IndicatorVersions.LatestIndicatorRevision(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest indicator library: %w", err)
+		}
 	}
 	if err := s.deps.Jobs.Create(ctx, job); err != nil {
 		return nil, err

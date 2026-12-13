@@ -5,7 +5,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/formula/internal/svc"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
-
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -24,24 +24,28 @@ func NewValidateLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Validate
 }
 
 func (l *ValidateLogic) Validate(in *pb.ValidateRequest) (*pb.ValidateResponse, error) {
-	result, err := l.svcCtx.FormulaService.Validate(l.ctx, in.Formula)
+	ctx, err := profileContext(l.ctx, in.GetFormulaProfile())
+	if err != nil {
+		return nil, err
+	}
+	result, err := l.svcCtx.FormulaService.Validate(ctx, in.Formula)
 	if err != nil {
 		l.Logger.Errorf("validate error: %v", err)
-		return &pb.ValidateResponse{}, err
+		return &pb.ValidateResponse{FormulaProfile: string(formulaprofile.FromContext(ctx))}, err
 	}
 
 	if result.Valid {
-		return &pb.ValidateResponse{Valid: true}, nil
+		return &pb.ValidateResponse{FormulaProfile: string(formulaprofile.FromContext(ctx)), Valid: true}, nil
 	}
 
 	if len(result.Errors) > 0 {
 		first := result.Errors[0]
-		return &pb.ValidateResponse{
+		return &pb.ValidateResponse{FormulaProfile: string(formulaprofile.FromContext(ctx)),
 			Valid:     false,
 			ErrorCode: int32(first.Code),
 			Error:     first.Message,
 		}, nil
 	}
 
-	return &pb.ValidateResponse{Valid: false}, nil
+	return &pb.ValidateResponse{FormulaProfile: string(formulaprofile.FromContext(ctx)), Valid: false}, nil
 }

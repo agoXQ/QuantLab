@@ -65,8 +65,9 @@ type MarketDataConfig struct {
 // MVP runs Formula in-process; future deployments swap Mode to "rpc" and
 // fill Endpoint with the gRPC target.
 type FormulaConfig struct {
-	Mode     string `json:",default=inprocess"`
-	Endpoint string `json:",optional"`
+	Mode       string `json:",default=inprocess"`
+	Endpoint   string `json:",optional"`
+	LibraryDSN string `json:",optional"`
 }
 
 // EngineConfig captures backtest-engine knobs surfaced through configuration

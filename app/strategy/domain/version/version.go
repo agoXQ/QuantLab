@@ -17,19 +17,20 @@ import (
 
 // StrategyVersion is the aggregate root.
 type StrategyVersion struct {
-	ID            int64     `json:"id"`
-	StrategyID    int64     `json:"strategy_id"`
-	VersionNo     string    `json:"version_no"`
-	FormulaText   string    `json:"formula_text"`
-	BuyRule       string    `json:"buy_rule,omitempty"`
-	SellRule      string    `json:"sell_rule,omitempty"`
-	RiskRule      string    `json:"risk_rule,omitempty"`
-	PositionRule  string    `json:"position_rule,omitempty"`
-	RebalanceRule string    `json:"rebalance_rule,omitempty"`
-	RankingRule   string    `json:"ranking_rule,omitempty"`
-	ChangeLog     string    `json:"change_log,omitempty"`
-	CreatedBy     int64     `json:"created_by,omitempty"`
-	CreatedAt     time.Time `json:"created_at"`
+	ID             int64     `json:"id"`
+	StrategyID     int64     `json:"strategy_id"`
+	VersionNo      string    `json:"version_no"`
+	FormulaProfile string    `json:"formula_profile"`
+	FormulaText    string    `json:"formula_text"`
+	BuyRule        string    `json:"buy_rule,omitempty"`
+	SellRule       string    `json:"sell_rule,omitempty"`
+	RiskRule       string    `json:"risk_rule,omitempty"`
+	PositionRule   string    `json:"position_rule,omitempty"`
+	RebalanceRule  string    `json:"rebalance_rule,omitempty"`
+	RankingRule    string    `json:"ranking_rule,omitempty"`
+	ChangeLog      string    `json:"change_log,omitempty"`
+	CreatedBy      int64     `json:"created_by,omitempty"`
+	CreatedAt      time.Time `json:"created_at"`
 }
 
 // Validate ensures the snapshot has the minimum payload to be runnable.

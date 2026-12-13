@@ -27,6 +27,7 @@ const (
 )
 
 var indexCodes = []string{"000001.SH", "000300.SH", "399001.SZ", "399006.SZ"}
+var supplementalIndexCodes = []string{"000688.SH", "899050.BJ", "399107.SZ", "399102.SZ"}
 
 func main() {
 	if err := run(); err != nil {
@@ -41,7 +42,7 @@ func run() error {
 	if now.Hour() < 19 {
 		last = last.AddDate(0, 0, -1)
 	}
-	mode := flag.String("mode", "incremental", "backfill or incremental")
+	mode := flag.String("mode", "incremental", "backfill, incremental, or coverage")
 	startArg := flag.String("start", "", "first calendar date, YYYY-MM-DD (backfill defaults to "+defaultBackfillStart+")")
 	endArg := flag.String("end", last.Format(time.DateOnly), "last calendar date, YYYY-MM-DD")
 	requested := flag.String("datasets", "daily,index_daily,daily_basic,fund_daily,etf_share_size,dc_daily,dc_index,dc_member,stock_basic,etf_basic,moneyflow_mkt_dc,moneyflow_ind_dc,moneyflow_dc,bak_daily,stk_limit,stock_st,suspend_d", "comma-separated API names")
@@ -51,7 +52,14 @@ func run() error {
 	interval := flag.Duration("request-interval", 300*time.Millisecond, "minimum interval between calls")
 	budget := flag.Int("daily-request-budget", 7800, "persisted daily request budget for this loader")
 	timeout := flag.Duration("timeout", 12*time.Hour, "whole job timeout")
+	asOfCoverage := flag.String("coverage-as-of", "", "visibility cutoff (RFC3339 or YYYY-MM-DD); defaults to now")
+	snapshotCoverage := flag.String("coverage-snapshot", "", "fixed daily snapshot ID; defaults to latest")
+	afterCoverage := flag.String("coverage-after", "", "return dates strictly after this date")
+	limitCoverage := flag.Int("coverage-limit", 100, "maximum number of dates per dataset")
 	flag.Parse()
+	if *mode == "coverage" {
+		return showCoverage(*requested, *startArg, *endArg, *asOfCoverage, *snapshotCoverage, *afterCoverage, *limitCoverage, now)
+	}
 
 	end, err := time.Parse(time.DateOnly, *endArg)
 	if err != nil || end.Format(time.DateOnly) > last.Format(time.DateOnly) {
@@ -124,12 +132,19 @@ func run() error {
 			return err
 		}
 		for _, api := range apis {
+			if api == "index_weight" {
+				api = "index_weight_month"
+			}
 			if date, ok := lastLoaded[api]; ok && date.AddDate(0, 0, 1).Before(start) {
 				start = date.AddDate(0, 0, 1)
 			}
 		}
 	}
-	err = synchronize(ctx, source{client: client}, store, apis, start, end, refreshStart, *mode == "backfill", *maxSessions)
+	provider := source{client: client}
+	if *mode == "incremental" && *startArg == "" {
+		provider.periodsFrom = end.AddDate(0, -7, 0)
+	}
+	err = synchronize(ctx, provider, store, apis, start, end, refreshStart, *mode == "backfill", *maxSessions)
 	if *mode == "backfill" && *maxSessions > 0 && errors.Is(err, marketingest.ErrBudget) {
 		log.Print("historical request budget reached; completed sessions will be skipped on the next run")
 		return nil
@@ -147,7 +162,7 @@ func parseDatasets(list string) ([]string, error) {
 	seen := make(map[string]bool)
 	for _, value := range strings.Split(list, ",") {
 		api := strings.TrimSpace(value)
-		if api != "trade_cal" && dailyFields[api] == "" && referenceFields[api] == "" {
+		if api != "trade_cal" && api != "namechange" && api != "index_member_all" && api != "index_weight" && api != "dividend" && !companyReportDataset.MatchString(api) && dailyFields[api] == "" && referenceFields[api] == "" {
 			return nil, fmt.Errorf("unknown dataset %q", api)
 		}
 		if !seen[api] {
@@ -160,6 +175,7 @@ func parseDatasets(list string) ([]string, error) {
 
 // These are the first available sessions verified against this source.
 var firstFundSession = map[string]string{
+	"tdx_member":       "2025-03-28",
 	"moneyflow_mkt_dc": "2023-07-03",
 	"moneyflow_ind_dc": "2023-09-12",
 	"moneyflow_dc":     "2023-09-11",
@@ -170,6 +186,42 @@ func synchronize(ctx context.Context, provider source, store *marketingest.Store
 	var calendarLoaded bool
 	var failures []error
 	for _, api := range apis {
+		if companyReportDataset.MatchString(api) {
+			if err := syncCompanyReports(ctx, provider, store, api, start, end, backfill, maxSessions); err != nil {
+				if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", api, err))
+			}
+			continue
+		}
+		if api == "index_weight" {
+			if err := syncIndexWeights(ctx, provider, store, start, end, refreshStart, backfill, maxSessions); err != nil {
+				if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", api, err))
+			}
+			continue
+		}
+		if api == "index_member_all" {
+			if err := syncIndustryCatalogue(ctx, provider, store); err != nil {
+				if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", api, err))
+			}
+			continue
+		}
+		if api == "namechange" {
+			if err := syncNameHistory(ctx, provider, store, start, end, refreshStart, backfill, maxSessions); err != nil {
+				if errors.Is(err, marketingest.ErrBudget) || ctx.Err() != nil {
+					return err
+				}
+				failures = append(failures, fmt.Errorf("%s: %w", api, err))
+			}
+			continue
+		}
 		if referenceFields[api] != "" {
 			rows, err := provider.references(ctx, api)
 			if err == nil {
@@ -200,20 +252,28 @@ func synchronize(ctx context.Context, provider source, store *marketingest.Store
 			log.Printf("dataset=trade_cal open_days=%d", len(days))
 			continue
 		}
+		eligibleDays := days
+		if api == "dividend" {
+			// An empty same-day response is only usable after the source's closing update window.
+			now := time.Now().In(time.FixedZone("Asia/Shanghai", 8*3600))
+			if now.Hour() < 21 && len(days) > 0 && days[len(days)-1].Format(time.DateOnly) == now.Format(time.DateOnly) {
+				eligibleDays = days[:len(days)-1]
+			}
+		}
 		var pending []time.Time
 		if backfill && maxSessions > 0 {
 			attempts, err := store.HistoricalAttempts(ctx, api, start, end)
 			if err != nil {
 				return err
 			}
-			eligible := historicalSessions(days, attempts, firstFundSession[api], maxSessions)
+			eligible := historicalSessions(eligibleDays, attempts, firstFundSession[api], maxSessions)
 			pending = eligible
 		} else {
 			complete, err := store.CompleteDates(ctx, api, start, end)
 			if err != nil {
 				return err
 			}
-			for _, day := range days {
+			for _, day := range eligibleDays {
 				tradeDate := day.Format(time.DateOnly)
 				if tradeDate >= firstFundSession[api] && (!complete[tradeDate] || (!backfill && !day.Before(refreshStart))) {
 					pending = append(pending, day)
@@ -256,9 +316,13 @@ func historicalSessions(days []time.Time, attempts map[string]string, earliest s
 
 func syncDays(ctx context.Context, provider source, store *marketingest.Store, api string, days []time.Time, requireComplete bool) error {
 	var rangeRows map[string][]map[string]any
-	if api == "index_daily" {
+	if api == "index_daily" || api == "index_daily_major" {
 		var err error
-		rangeRows, err = provider.indexHistory(ctx, indexCodes, days[0], days[len(days)-1])
+		codes := indexCodes
+		if api == "index_daily_major" {
+			codes = supplementalIndexCodes
+		}
+		rangeRows, err = provider.indexHistory(ctx, codes, days[0], days[len(days)-1])
 		if err != nil {
 			return err
 		}
@@ -301,7 +365,7 @@ func syncDays(ctx context.Context, provider source, store *marketingest.Store, a
 				return fmt.Errorf("aborted after %d consecutive source errors: %w", consecutiveErrors, firstFailure)
 			}
 			continue
-		case len(rows) == 0 && api != "suspend_d":
+		case len(rows) == 0 && api != "suspend_d" && api != "dividend":
 			waiting++
 			if err = store.RecordPending(ctx, api, day, "empty", "no rows for open session"); err != nil {
 				return err
@@ -313,7 +377,8 @@ func syncDays(ctx context.Context, provider source, store *marketingest.Store, a
 			}
 		default:
 			if err = store.Save(ctx, api, day, rows); err != nil {
-				return fmt.Errorf("%s: %w", day.Format(time.DateOnly), err)
+				stateErr := store.RecordPending(ctx, api, day, "failed", "batch validation or publication failed")
+				return fmt.Errorf("%s: %w", day.Format(time.DateOnly), errors.Join(err, stateErr))
 			}
 		}
 		consecutiveErrors = 0

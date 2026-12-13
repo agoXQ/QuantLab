@@ -257,3 +257,48 @@ SELECT source, dataset,
        max(last_success_at) AS last_success_at
 FROM market_ingest.batch
 GROUP BY source, dataset;
+
+-- Append-only data for point-in-time readers. The legacy tables above are
+-- updated in the same transaction for existing consumers.
+CREATE TABLE IF NOT EXISTS market_ingest.daily_revision (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source text NOT NULL,
+    dataset text NOT NULL,
+    trade_date date NOT NULL,
+    field_version integer NOT NULL,
+    visible_at timestamptz NOT NULL,
+    observed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    row_count integer NOT NULL CHECK (row_count >= 0),
+    fingerprint text NOT NULL,
+    withdrawn boolean NOT NULL DEFAULT false,
+    CHECK (visible_at <= observed_at)
+);
+CREATE INDEX IF NOT EXISTS idx_daily_revision_selection
+    ON market_ingest.daily_revision (source, dataset, trade_date, visible_at DESC, id DESC);
+CREATE INDEX IF NOT EXISTS idx_daily_revision_snapshot
+    ON market_ingest.daily_revision (source, id DESC);
+
+CREATE TABLE IF NOT EXISTS market_ingest.daily_revision_row (
+    revision_id bigint NOT NULL REFERENCES market_ingest.daily_revision(id),
+    ordinal integer NOT NULL,
+    object_code text NOT NULL,
+    payload jsonb NOT NULL,
+    PRIMARY KEY (revision_id, ordinal)
+);
+CREATE INDEX IF NOT EXISTS idx_daily_revision_row_object
+    ON market_ingest.daily_revision_row (revision_id, object_code);
+CREATE INDEX IF NOT EXISTS idx_daily_revision_row_code
+    ON market_ingest.daily_revision_row (object_code, revision_id) WHERE payload ? 'ann_date';
+
+CREATE TABLE IF NOT EXISTS market_ingest.daily_attempt (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    source text NOT NULL,
+    dataset text NOT NULL,
+    trade_date date NOT NULL,
+    status text NOT NULL,
+    detail text NOT NULL,
+    row_count integer NOT NULL,
+    attempted_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_daily_attempt_session
+    ON market_ingest.daily_attempt (source, dataset, trade_date, attempted_at DESC);

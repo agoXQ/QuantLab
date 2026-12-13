@@ -10,6 +10,7 @@ import (
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
 
@@ -207,6 +208,10 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 	if v == nil {
 		return gin.H{}
 	}
+	profile := v.GetFormulaProfile()
+	if profile == "" {
+		profile = string(formulaprofile.QuantLabV1)
+	}
 	formulaText := v.GetFormulaText()
 	buyRule := v.GetBuyRule()
 	sellRule := v.GetSellRule()
@@ -228,6 +233,7 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 		"strategy_id":          v.GetStrategyId(),
 		"version_no":           v.GetVersionNo(),
 		"formula_text":         formulaText,
+		"formula_profile":      profile,
 		"buy_rule":             buyRule,
 		"sell_rule":            sellRule,
 		"risk_rule":            riskRule,
@@ -305,29 +311,31 @@ func (h *Handler) strategyCreateVersion(c *gin.Context) {
 		return
 	}
 	var req struct {
-		FormulaText   string `json:"formula_text" binding:"required"`
-		BuyRule       string `json:"buy_rule"`
-		SellRule      string `json:"sell_rule"`
-		RiskRule      string `json:"risk_rule"`
-		PositionRule  string `json:"position_rule"`
-		RebalanceRule string `json:"rebalance_rule"`
-		RankingRule   string `json:"ranking_rule"`
-		ChangeLog     string `json:"change_log"`
+		FormulaText    string `json:"formula_text" binding:"required"`
+		FormulaProfile string `json:"formula_profile"`
+		BuyRule        string `json:"buy_rule"`
+		SellRule       string `json:"sell_rule"`
+		RiskRule       string `json:"risk_rule"`
+		PositionRule   string `json:"position_rule"`
+		RebalanceRule  string `json:"rebalance_rule"`
+		RankingRule    string `json:"ranking_rule"`
+		ChangeLog      string `json:"change_log"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
 	out, err := h.svc.Strategy.CreateVersion(middleware.Outgoing(c), &strategypb.CreateVersionRequest{
-		StrategyId:    id,
-		FormulaText:   req.FormulaText,
-		BuyRule:       req.BuyRule,
-		SellRule:      req.SellRule,
-		RiskRule:      req.RiskRule,
-		PositionRule:  req.PositionRule,
-		RebalanceRule: req.RebalanceRule,
-		RankingRule:   req.RankingRule,
-		ChangeLog:     req.ChangeLog,
+		StrategyId:     id,
+		FormulaProfile: req.FormulaProfile,
+		FormulaText:    req.FormulaText,
+		BuyRule:        req.BuyRule,
+		SellRule:       req.SellRule,
+		RiskRule:       req.RiskRule,
+		PositionRule:   req.PositionRule,
+		RebalanceRule:  req.RebalanceRule,
+		RankingRule:    req.RankingRule,
+		ChangeLog:      req.ChangeLog,
 	})
 	if err != nil {
 		grpcErr(c, err)

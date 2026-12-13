@@ -64,13 +64,15 @@ func TestPostgres_JobCRUD(t *testing.T) {
 	now := time.Date(2024, 1, 1, 9, 30, 0, 0, time.UTC)
 
 	job := &backtestjob.BacktestJob{
-		UserID:         42,
-		StrategyID:     7,
-		Formula:        "ROE > 15",
-		Universe:       []string{"000001", "000002"},
-		Benchmark:      "000300",
-		DataVersion:    "v1",
-		InitialCapital: 1_000_000,
+		UserID:            42,
+		StrategyID:        7,
+		Formula:           "ROE > 15",
+		FormulaProfile:    "tdx_daily_v1",
+		AccountSnapshotID: "431",
+		Universe:          []string{"000001", "000002"},
+		Benchmark:         "000300",
+		DataVersion:       "v1",
+		InitialCapital:    1_000_000,
 		Range: valueobject.DateRange{
 			Start: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC),
 			End:   time.Date(2024, 12, 31, 0, 0, 0, 0, time.UTC),
@@ -97,6 +99,16 @@ func TestPostgres_JobCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("get: %v", err)
 	}
+	if got.FormulaProfile != "tdx_daily_v1" || got.AccountSnapshotID != "431" {
+		t.Fatalf("job profile or account snapshot lost after update: %+v", got)
+	}
+	if _, err := fx.db.ExecContext(ctx, "UPDATE backtest_job SET formula_profile='' WHERE id=$1", job.ID); err != nil {
+		t.Fatal(err)
+	}
+	got, err = repo.Get(ctx, job.ID)
+	if err != nil || got.FormulaProfile != "quantlab_v1" {
+		t.Fatalf("legacy job did not retain QuantLab semantics: %+v %v", got, err)
+	}
 	if got.Status != valueobject.JobStatusRunning {
 		t.Errorf("expected RUNNING, got %s", got.Status)
 	}
@@ -114,8 +126,8 @@ func TestPostgres_JobCRUD(t *testing.T) {
 	if err != nil {
 		t.Fatalf("list: %v", err)
 	}
-	if len(listed) != 1 {
-		t.Fatalf("expected one job, got %d", len(listed))
+	if len(listed) != 1 || listed[0].AccountSnapshotID != "431" {
+		t.Fatalf("job list lost the pinned account snapshot: %+v", listed)
 	}
 }
 

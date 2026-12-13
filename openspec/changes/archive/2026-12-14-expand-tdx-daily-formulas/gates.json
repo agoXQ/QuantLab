@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "change": "expand-tdx-daily-formulas",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-13",
+      "status": "approved",
+      "reference": "可以，确认 PRD v1，既有策略保留原计算行为，显式选择后才使用通达信兼容口径。继续按流程做技术设计和任务拆分吧。",
+      "scope": "db1d590a1ed4abc15cd6c52d5030574eb06180836e7a88d7468f01156f96ac7e"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-13",
+      "status": "approved",
+      "reference": "可以，确认 TD v1 和任务清单，按现有流程进入 Coding，先做兼容口径和接口契约，再按任务顺序实现。",
+      "scope": "90194c90db22ea6fc351371013a75afa17d6bed787208b002fbc6c67904e073b"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "测试阶段验收通过，继续下一阶段吧",
+      "scope": "89b7e564106a107470f63464ce09041420032338fc003f11832c2b6394254c08"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "测试阶段验收通过，继续下一阶段吧",
+      "scope": "2ff644fc1510ebbf20ed5182933146146b9233417980c1dba54ef9b5a985b3ed"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "我的意思是，这两个的复核直接跳过，然后上线也包括这两个",
+      "scope": "2117a74c7f85ff1866c8f06097f56c15cd88b14b1e6bbf32ad2fa105e46d757b"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "确认",
+      "scope": "972c4e5b908fc6351b573facedeb9e0af5dd378e5954db7ac5dd201789412daa"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "确认",
+      "scope": "8337f9b6de759e3c25db5fa8896c499178cd6ffa97fe0b5b87dd741bead44e17"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "确认",
+      "scope": "548dd94dcd9563bbd28a1500e2a15a395b2837804686e23c36358396624aad36"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "scope": "67e9ae6fe501342fc3dcaa64423adc3634eff58a770086cb62d829087d25b853",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "确认前端复验，授权现在发布候选包 `12ac23bc…06d` 到原生产环境"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "scope": "49809dac54c20f2b80b7e5509f45acefbb0dc5c082f66be30348538786eb5e3a",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "确认前端复验，授权现在发布候选包 `12ac23bc…06d` 到原生产环境"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "scope": "0eaf8cdeaa788c0571fa3aa0d13b38e8ef36338913fde65f4ce1277c39dc4561",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "确认前端复验，授权现在发布候选包 `12ac23bc…06d` 到原生产环境"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.5 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项及盘后编号表"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项"
+    },
+    "3.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.6 项和临时 PostgreSQL 竞态检查"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项、QuantLab-FE 浏览器回归和 QuantLab PostgreSQL 契约回归"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项、QuantLab-FE Chrome 回归和 QuantLab 公式诊断回归"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项、regression-4.3.md 和 QuantLab-FE 真实服务浏览器回归"
+    },
+    "4.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.4 项和 performance-4.4.md 的资源约束、10 次样本、SQL 计数及取消证据"
+    },
+    "4.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.5 项和 rehearsal-4.5.md 的双仓制品、混合浏览器矩阵、PostgreSQL 迁移回滚、任务与维护恢复结果"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "AC-2.4": "pass",
+    "AC-2.5": "pass",
+    "AC-2.6": "pass",
+    "AC-3.1": "pass",
+    "AC-3.2": "pass",
+    "AC-3.3": "pass",
+    "daoshare_live_sample": "pass",
+    "tdx_client_daily_sample": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "environment": "QuantLab production root@43.139.151.228:22 / http://43.139.151.228",
+      "artifact": "sha256:12ac23bc51e6575f970c36a3f92e7780c8fa83fa91efd9381bfd04adc38da06d",
+      "status": "success",
+      "smoke": "pass"
+    },
+    "QuantLab-FE": {
+      "environment": "QuantLab production root@43.139.151.228:22 / http://43.139.151.228",
+      "artifact": "sha256:12ac23bc51e6575f970c36a3f92e7780c8fa83fa91efd9381bfd04adc38da06d",
+      "status": "success",
+      "smoke": "pass"
+    }
+  }
+}

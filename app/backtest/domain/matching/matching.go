@@ -7,6 +7,8 @@
 package matching
 
 import (
+	"time"
+
 	"github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 )
@@ -17,6 +19,7 @@ import (
 // pre-listing, etc.). LimitUp / LimitDown gate buy / sell orders to enforce
 // A-share daily price limits.
 type BarSnapshot struct {
+	FillTime  time.Time // Historical opening timestamp when known.
 	Open      float64
 	High      float64
 	Low       float64

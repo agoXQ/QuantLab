@@ -10,6 +10,7 @@ import (
 
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -41,13 +42,14 @@ func (h *Handler) registerFormulas(rg *gin.RouterGroup) {
 
 func (h *Handler) formulaValidate(c *gin.Context) {
 	var req struct {
-		Formula string `json:"formula" binding:"required"`
+		Formula        string `json:"formula" binding:"required"`
+		FormulaProfile string `json:"formula_profile"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Formula.Validate(c.Request.Context(), &formulapb.ValidateRequest{Formula: req.Formula})
+	out, err := h.svc.Formula.Validate(c.Request.Context(), &formulapb.ValidateRequest{Formula: req.Formula, FormulaProfile: req.FormulaProfile})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -57,13 +59,14 @@ func (h *Handler) formulaValidate(c *gin.Context) {
 
 func (h *Handler) formulaCompile(c *gin.Context) {
 	var req struct {
-		Formula string `json:"formula" binding:"required"`
+		Formula        string `json:"formula" binding:"required"`
+		FormulaProfile string `json:"formula_profile"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Formula.Compile(c.Request.Context(), &formulapb.CompileRequest{Formula: req.Formula})
+	out, err := h.svc.Formula.Compile(c.Request.Context(), &formulapb.CompileRequest{Formula: req.Formula, FormulaProfile: req.FormulaProfile})
 	if err != nil {
 		grpcErr(c, err)
 		return
@@ -73,27 +76,28 @@ func (h *Handler) formulaCompile(c *gin.Context) {
 
 func (h *Handler) formulaAST(c *gin.Context) {
 	var req struct {
-		Formula string `json:"formula" binding:"required"`
+		Formula        string `json:"formula" binding:"required"`
+		FormulaProfile string `json:"formula_profile"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Formula.GetAST(c.Request.Context(), &formulapb.GetASTRequest{Formula: req.Formula})
+	out, err := h.svc.Formula.GetAST(c.Request.Context(), &formulapb.GetASTRequest{Formula: req.Formula, FormulaProfile: req.FormulaProfile})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"ast_json": out.AstJson})
+	response.OK(c, gin.H{"ast_json": out.AstJson, "formula_profile": out.FormulaProfile})
 }
 
 func (h *Handler) formulaListFunctions(c *gin.Context) {
-	out, err := h.svc.Formula.ListFunctions(c.Request.Context(), &formulapb.ListFunctionsRequest{})
+	out, err := h.svc.Formula.ListFunctions(c.Request.Context(), &formulapb.ListFunctionsRequest{FormulaProfile: c.Query("formula_profile")})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"items": out.Functions})
+	response.OK(c, gin.H{"items": out.Functions, "formula_profile": out.FormulaProfile})
 }
 
 func (h *Handler) formulaGetFunction(c *gin.Context) {
@@ -102,12 +106,12 @@ func (h *Handler) formulaGetFunction(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
-	out, err := h.svc.Formula.GetFunction(c.Request.Context(), &formulapb.GetFunctionRequest{Name: name})
+	out, err := h.svc.Formula.GetFunction(c.Request.Context(), &formulapb.GetFunctionRequest{Name: name, FormulaProfile: c.Query("formula_profile")})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"function": out.Function})
+	response.OK(c, gin.H{"function": out.Function, "formula_profile": out.FormulaProfile})
 }
 
 func (h *Handler) formulaExamples(c *gin.Context) {
@@ -119,10 +123,12 @@ func (h *Handler) formulaExamples(c *gin.Context) {
 // (AST + data port); the gateway just forwards the JSON body and passes
 // the response through unchanged.
 func (h *Handler) formulaEvaluate(c *gin.Context) {
+	setFormulaCaller(c)
 	h.proxyFormulaHTTP(c, "/api/v1/formula/evaluate")
 }
 
 func (h *Handler) formulaScreen(c *gin.Context) {
+	setFormulaCaller(c)
 	h.proxyFormulaHTTP(c, "/api/v1/formula/screen")
 }
 
@@ -170,6 +176,13 @@ func (h *Handler) formulaLibraryDelete(c *gin.Context) {
 		return
 	}
 	h.proxyFormulaHTTP(c, "/api/v1/formula/library/"+c.Param("id"))
+}
+
+func setFormulaCaller(c *gin.Context) {
+	c.Request.Header.Del("X-User-Id")
+	if caller := middleware.CallerID(c); caller > 0 {
+		c.Request.Header.Set("X-User-Id", strconv.FormatInt(caller, 10))
+	}
 }
 
 func (h *Handler) requireFormulaLibraryLogin(c *gin.Context) bool {

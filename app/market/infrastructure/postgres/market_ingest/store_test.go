@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -119,5 +120,146 @@ func TestExpandedDailyFieldsReplaceOldCheckpoints(t *testing.T) {
 		if err != nil || !dates[date.Format(time.DateOnly)] {
 			t.Fatalf("new field version or valid empty event day not complete for %s: %v, %v", dataset, dates, err)
 		}
+	}
+}
+
+func TestDailyPublicationKeepsCommittedRevisions(t *testing.T) {
+	dsn := os.Getenv("MARKET_INGEST_TEST_DSN")
+	if dsn == "" {
+		t.Skip("set MARKET_INGEST_TEST_DSN to a disposable database")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	store, err := Open(ctx, db, fmt.Sprintf("test-daily-publication-%d", time.Now().UnixNano()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	date := time.Date(2026, time.December, 7, 0, 0, 0, 0, time.UTC)
+	for _, closePrice := range []float64{12.25, 15, 15} {
+		if err := store.Save(ctx, "daily", date, []map[string]any{{"ts_code": "000001.SZ", "close": closePrice}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var revisions int
+	err = db.QueryRowContext(ctx, `SELECT count(*) FROM market_ingest.daily_revision WHERE source=$1 AND dataset='daily' AND trade_date=$2`, store.source, date).Scan(&revisions)
+	if err != nil || revisions != 2 {
+		t.Fatalf("publication must keep two immutable revisions and deduplicate retries: %d (%v)", revisions, err)
+	}
+}
+
+func TestDailyPublicationVisibilityCoverageAndRollback(t *testing.T) {
+	dsn := os.Getenv("MARKET_INGEST_TEST_DSN")
+	if dsn == "" {
+		t.Skip("set MARKET_INGEST_TEST_DSN to a disposable database")
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	defer cancel()
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	source := fmt.Sprintf("test-visibility-%d", time.Now().UnixNano())
+	store, err := Open(ctx, db, source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	d0 := time.Date(2025, 1, 6, 0, 0, 0, 0, time.UTC)
+	d1, d2 := d0.AddDate(0, 0, 1), d0.AddDate(0, 0, 2)
+	if err := store.SaveCalendar(ctx, d0, d2, []time.Time{d0, d1, d2}); err != nil {
+		t.Fatal(err)
+	}
+	row := func(c float64) []map[string]any {
+		return []map[string]any{{"ts_code": "000001.SZ", "close": c, "vol": 100.0}}
+	}
+	if err := store.SaveWithVisibility(ctx, "daily", d0, d0.Add(9*time.Hour), row(10)); err != nil {
+		t.Fatal(err)
+	}
+	pinned, err := LatestSnapshot(ctx, db, source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := store.RecordPending(ctx, "daily", d0, "empty", "fixture"); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := LatestSnapshot(ctx, db, source); err != nil || got != pinned {
+		t.Fatalf("empty refresh advanced snapshot: %d (%v)", got, err)
+	}
+	if err := store.SaveWithVisibility(ctx, "daily", d0, d1.Add(9*time.Hour), row(20)); err != nil {
+		t.Fatal(err)
+	}
+	if err := store.SaveWithVisibility(ctx, "daily", d1, d2.Add(9*time.Hour), row(30)); err != nil {
+		t.Fatal(err)
+	}
+	latest, err := LatestSnapshot(ctx, db, source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tt := range []struct {
+		snapshot int64
+		cutoff   time.Time
+		expect   string
+	}{
+		{pinned, d2, `"close": 10`},
+		{latest, d0, `"close": 10`},
+		{latest, d1, `"close": 20`},
+	} {
+		items, err := DailyObservations(ctx, db, source, tt.snapshot, VisibilityCutoff(tt.cutoff),
+			[]string{"daily"}, []string{d0.Format(time.DateOnly)}, []string{"000001.SZ"})
+		found := false
+		for _, item := range items {
+			if !item.Published && strings.Contains(string(item.Payload), tt.expect) {
+				found = true
+			}
+		}
+		if err != nil || len(items) != 2 || !found {
+			t.Fatalf("snapshot %d cutoff %s: got %+v (%v)", tt.snapshot, tt.cutoff, items, err)
+		}
+	}
+	q := CoverageQuery{Source: source, Dataset: "daily", Start: d0, End: d2, AsOf: VisibilityCutoff(d1), Snapshot: latest, Limit: 2}
+	page, err := Coverage(ctx, db, q)
+	if err != nil || len(page) != 2 || page[0].State != "published" || page[1].State != "not_visible" {
+		t.Fatalf("first coverage page: %+v (%v)", page, err)
+	}
+	q.After, _ = time.Parse(time.DateOnly, page[1].Date)
+	page, err = Coverage(ctx, db, q)
+	if err != nil || len(page) != 1 || page[0].State != "gap" || page[0].Date != d2.Format(time.DateOnly) {
+		t.Fatalf("second coverage page: %+v (%v)", page, err)
+	}
+	// The rejection occurs after the current-table update was staged.
+	if err := store.SaveWithVisibility(ctx, "daily", d0, time.Now().Add(time.Hour), row(99)); err == nil {
+		t.Fatal("future visibility metadata committed")
+	}
+	var closePrice float64
+	err = db.QueryRowContext(ctx, `SELECT close FROM market_ingest.daily_price WHERE source=$1 AND dataset='daily' AND trade_date=$2`, source, d0).Scan(&closePrice)
+	if err != nil || closePrice != 20 {
+		t.Fatalf("projection rollback failed: %v (%v)", closePrice, err)
+	}
+	if got, err := LatestSnapshot(ctx, db, source); err != nil || got != latest {
+		t.Fatalf("failed publish advanced watermark: %d (%v)", got, err)
+	}
+	if err := store.Withdraw(ctx, "daily", d0); err != nil {
+		t.Fatal(err)
+	}
+	afterWithdraw, err := LatestSnapshot(ctx, db, source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q.AsOf, q.Snapshot, q.After = time.Now().Add(time.Minute), afterWithdraw, time.Time{}
+	page, err = Coverage(ctx, db, q)
+	if err != nil || len(page) != 2 || page[0].State != "withdrawn" {
+		t.Fatalf("withdrawal absent from new snapshot: %+v (%v)", page, err)
+	}
+	q.Snapshot = latest
+	page, err = Coverage(ctx, db, q)
+	if err != nil || len(page) != 2 || page[0].State != "published" {
+		t.Fatalf("withdrawal rewrote old snapshot: %+v (%v)", page, err)
 	}
 }

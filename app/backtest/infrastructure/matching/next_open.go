@@ -123,7 +123,10 @@ func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.B
 		slippageCost := math.Abs(fillPrice-bar.Open) * float64(ord.Quantity)
 
 		ord.Status = valueobject.OrderStatusFilled
-		filled := now
+		filled := bar.FillTime
+		if filled.IsZero() {
+			filled = now
+		}
 		ord.FilledAt = &filled
 		ord.FilledPrice = fillPrice
 		ord.FilledQty = ord.Quantity
@@ -138,7 +141,7 @@ func (e *NextOpenEngine) Match(orders []*order.Order, bars map[string]dommatch.B
 			Commission: commission,
 			StampDuty:  stampDuty,
 			Slippage:   slippageCost,
-			TradeTime:  now,
+			TradeTime:  filled,
 		})
 	}
 
