@@ -47,3 +47,16 @@
 - 第三次使用同一归档，等待入口冻结后确认队列排空，复核数据库结构后继续。01:13:55 切换成功，Web 当前链接为 `/var/www/quantlab/releases/release-formula-tdx-v2-12ac23bc`，上一版为 `/var/www/quantlab/releases/release-e5d679d-8de3996`。写入口冻结已解除，原调度已恢复。五个服务 active，六个安装文件与合格归档摘要匹配。回测队列和公式库连接已启用。
 - HTTPS 下首页、策略和回测深层路由以及四个入口资源有效。Chrome 实测未登录访问策略与回测正确跳转登录，未出现入口资源失败或页面异常。看板健康、原口径日线试算、两种口径目录、兼容常量和前视拒绝通过只读冒烟。
 - 两个盘后函数在此次上线后已出现在生产兼容目录并通过编译。切换时生产快照 ID 为 0，因此数值试算按缺数据返回未知。原定 01:15 历史维护任务已启动。01:17 复核生产中发布的 2026-12-11 原始日线与指数快照，上证收盘为 3629.0979，上涨家数为 2924。两批的可见时间均为 2026-12-14，使用新快照 2806 调用 2026-12-11 的历史试算仍返回未知，验证生产没有把晚到数据提前用于历史求值。当日有效快照发布后，才可验证对应交易日的公式数值。原定增量维护 timer 下次触发为 2026-12-14 20:45 Asia/Shanghai。
+
+## Git 提交与生产制品对应关系
+
+生产切换发生于下列 Git 提交创建之前。提交以当时保存的隔离源码和两个基线重建，制品仍为原始上线包 `12ac23bc51e6575f970c36a3f92e7780c8fa83fa91efd9381bfd04adc38da06d`。
+
+| 仓库 | 对应提交 | Git tree |
+|---|---|---|
+| QuantLab | `60abf7c89b67250ef325ee33162ddd087ecb827d` | `03f501bb742882affca8716118e4506d59b3d2b6` |
+| QuantLab-FE | `2b4e3bf78eb15ec74cc23586cfb1a9eb6f1718fa` | `9e086d26028a161801bed8a502b54a846901f7f0` |
+
+- [制品内逐文件清单](./build-evidence/SHA256SUMS) 的 72 项均通过 SHA-256 校验。使用 Go 1.25.0、Linux amd64、关闭 CGO 和 Git 构建戳、`-trimpath -ldflags='-s -w'` 重建 Gateway、Market、Formula、Strategy、Backtest 和 market-backfill。六个程序均与候选包逐字节一致。
+- 使用 Node.js 24.11.1 和锁文件执行 `npm ci`、lint、公式测试和 Vite 构建。Web 输出目录与候选包逐文件、逐字节一致。前端提交包含复验时落地的 lint 修复和更新后的浏览器测试脚本。TypeScript 增量缓存沿用 Git 基线。
+- [后端构建快照文件清单](./build-evidence/QuantLab.source.sha256) 和 [前端最终输入文件清单](./build-evidence/QuantLab-FE.source.sha256) 记录了各自相对基线的叠加文件。前端初始清单 `QuantLab-FE.inputs` 保留初次打包时的记录。后端提交的目录一致性测试随 PRD 归档调整了 fixture 路径，差异仅出现在测试代码中。公式、网关入口、选股回测及其相关测试通过，正式规格通过 OpenSpec 严格校验。
