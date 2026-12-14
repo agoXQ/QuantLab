@@ -1,0 +1,23 @@
+syntax = "proto3";
+package market;
+option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
+service PatternService {
+  rpc Preview(PatternPreview) returns (PatternResult);
+  rpc Screen(PatternQuery) returns (PatternResult);
+}
+message PatternPreview {
+ string stock_code = 1;
+ string end = 2;
+ bool sample = 3;
+}
+message PatternQuery {
+ PatternPreview preview = 1;
+ string revision = 2;
+ string start = 3;
+ string end = 4;
+ string universe = 5;
+ repeated string guest_codes = 6;
+ map<string, double> weights = 7;
+ double min_score = 8;
+}
+message PatternResult { bytes json = 1; }

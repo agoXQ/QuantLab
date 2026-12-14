@@ -19,6 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	PortfolioService_SaveVersion_FullMethodName      = "/portfolio.PortfolioService/SaveVersion"
+	PortfolioService_ReadVersion_FullMethodName      = "/portfolio.PortfolioService/ReadVersion"
 	PortfolioService_CreatePortfolio_FullMethodName  = "/portfolio.PortfolioService/CreatePortfolio"
 	PortfolioService_GetPortfolio_FullMethodName     = "/portfolio.PortfolioService/GetPortfolio"
 	PortfolioService_UpdatePortfolio_FullMethodName  = "/portfolio.PortfolioService/UpdatePortfolio"
@@ -36,6 +38,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PortfolioServiceClient interface {
+	SaveVersion(ctx context.Context, in *VersionPlan, opts ...grpc.CallOption) (*VersionPlan, error)
+	ReadVersion(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*VersionPlan, error)
 	CreatePortfolio(ctx context.Context, in *CreatePortfolioRequest, opts ...grpc.CallOption) (*CreatePortfolioResponse, error)
 	GetPortfolio(ctx context.Context, in *GetPortfolioRequest, opts ...grpc.CallOption) (*GetPortfolioResponse, error)
 	UpdatePortfolio(ctx context.Context, in *UpdatePortfolioRequest, opts ...grpc.CallOption) (*UpdatePortfolioResponse, error)
@@ -55,6 +59,26 @@ type portfolioServiceClient struct {
 
 func NewPortfolioServiceClient(cc grpc.ClientConnInterface) PortfolioServiceClient {
 	return &portfolioServiceClient{cc}
+}
+
+func (c *portfolioServiceClient) SaveVersion(ctx context.Context, in *VersionPlan, opts ...grpc.CallOption) (*VersionPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VersionPlan)
+	err := c.cc.Invoke(ctx, PortfolioService_SaveVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *portfolioServiceClient) ReadVersion(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*VersionPlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VersionPlan)
+	err := c.cc.Invoke(ctx, PortfolioService_ReadVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *portfolioServiceClient) CreatePortfolio(ctx context.Context, in *CreatePortfolioRequest, opts ...grpc.CallOption) (*CreatePortfolioResponse, error) {
@@ -171,6 +195,8 @@ func (c *portfolioServiceClient) ListPortfolios(ctx context.Context, in *ListPor
 // All implementations must embed UnimplementedPortfolioServiceServer
 // for forward compatibility.
 type PortfolioServiceServer interface {
+	SaveVersion(context.Context, *VersionPlan) (*VersionPlan, error)
+	ReadVersion(context.Context, *VersionKey) (*VersionPlan, error)
 	CreatePortfolio(context.Context, *CreatePortfolioRequest) (*CreatePortfolioResponse, error)
 	GetPortfolio(context.Context, *GetPortfolioRequest) (*GetPortfolioResponse, error)
 	UpdatePortfolio(context.Context, *UpdatePortfolioRequest) (*UpdatePortfolioResponse, error)
@@ -192,6 +218,12 @@ type PortfolioServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedPortfolioServiceServer struct{}
 
+func (UnimplementedPortfolioServiceServer) SaveVersion(context.Context, *VersionPlan) (*VersionPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveVersion not implemented")
+}
+func (UnimplementedPortfolioServiceServer) ReadVersion(context.Context, *VersionKey) (*VersionPlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadVersion not implemented")
+}
 func (UnimplementedPortfolioServiceServer) CreatePortfolio(context.Context, *CreatePortfolioRequest) (*CreatePortfolioResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreatePortfolio not implemented")
 }
@@ -244,6 +276,42 @@ func RegisterPortfolioServiceServer(s grpc.ServiceRegistrar, srv PortfolioServic
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&PortfolioService_ServiceDesc, srv)
+}
+
+func _PortfolioService_SaveVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VersionPlan)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PortfolioServiceServer).SaveVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PortfolioService_SaveVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PortfolioServiceServer).SaveVersion(ctx, req.(*VersionPlan))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PortfolioService_ReadVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VersionKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PortfolioServiceServer).ReadVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PortfolioService_ReadVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PortfolioServiceServer).ReadVersion(ctx, req.(*VersionKey))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _PortfolioService_CreatePortfolio_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -451,6 +519,14 @@ var PortfolioService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "portfolio.PortfolioService",
 	HandlerType: (*PortfolioServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "SaveVersion",
+			Handler:    _PortfolioService_SaveVersion_Handler,
+		},
+		{
+			MethodName: "ReadVersion",
+			Handler:    _PortfolioService_ReadVersion_Handler,
+		},
 		{
 			MethodName: "CreatePortfolio",
 			Handler:    _PortfolioService_CreatePortfolio_Handler,

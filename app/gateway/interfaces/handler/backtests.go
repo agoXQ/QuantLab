@@ -8,6 +8,7 @@ import (
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	backtestpb "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
+	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 	"google.golang.org/grpc/codes"
@@ -42,22 +43,53 @@ func (h *Handler) backtestCreate(c *gin.Context) {
 		return
 	}
 	var req struct {
-		StrategyID      int64  `json:"strategy_id" binding:"required"`
-		VersionID       int64  `json:"version_id"`
-		StartDate       string `json:"start_date" binding:"required"`
-		EndDate         string `json:"end_date" binding:"required"`
-		ExecutionMode   string `json:"execution_mode"`
-		RebalancePeriod string `json:"rebalance_period"`
-		FormulaProfile  string `json:"formula_profile"`
+		TradingPlan        any                        `json:"trading_plan"`
+		RequirePlanVersion int32                      `json:"require_plan_version"`
+		DecisionPolicy     *backtestpb.DecisionPolicy `json:"decision_policy"`
+		StrategyID         int64                      `json:"strategy_id" binding:"required"`
+		VersionID          int64                      `json:"version_id"`
+		StartDate          string                     `json:"start_date" binding:"required"`
+		EndDate            string                     `json:"end_date" binding:"required"`
+		ExecutionMode      string                     `json:"execution_mode"`
+		RebalancePeriod    string                     `json:"rebalance_period"`
+		FormulaProfile     string                     `json:"formula_profile"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
+	if req.TradingPlan != nil || req.RequirePlanVersion != 0 && (req.RequirePlanVersion != 2 || req.DecisionPolicy != nil || req.RebalancePeriod != "" || req.ExecutionMode != "") {
+		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+		return
+	}
+	if req.RequirePlanVersion == 2 {
+		if !h.requirePlanSupport(c) {
+			return
+		}
+		ctx := middleware.Outgoing(c)
+		st, err := h.svc.Strategy.GetStrategy(ctx, &strategypb.GetStrategyRequest{StrategyId: req.StrategyID})
+		if err != nil {
+			grpcErr(c, err)
+			return
+		}
+		if st.GetStrategy().GetAuthorId() != middleware.CallerID(c) {
+			response.Error(c, http.StatusForbidden, errors.ErrForbidden)
+			return
+		}
+		v, err := h.svc.Strategy.GetVersion(ctx, &strategypb.GetVersionRequest{VersionId: req.VersionID})
+		if err != nil {
+			grpcErr(c, err)
+			return
+		}
+		if v.GetVersion().GetId() != req.VersionID || v.GetVersion().GetStrategyId() != req.StrategyID || v.GetVersion().GetTradingPlan().GetVersion() != 2 {
+			response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+			return
+		}
+	}
 	// Outgoing forwards the authenticated caller id as "x-user-id"
 	// gRPC metadata so the backtest service can stamp it on the job.
 	out, err := h.svc.Backtest.CreateBacktest(middleware.Outgoing(c), &backtestpb.CreateBacktestRequest{
-		StrategyId: req.StrategyID, VersionId: req.VersionID,
+		RequirePlanVersion: req.RequirePlanVersion, DecisionPolicy: req.DecisionPolicy, StrategyId: req.StrategyID, VersionId: req.VersionID,
 		StartDate: req.StartDate, EndDate: req.EndDate,
 		ExecutionMode: req.ExecutionMode, RebalancePeriod: req.RebalancePeriod, FormulaProfile: req.FormulaProfile,
 	})
@@ -85,7 +117,7 @@ func (h *Handler) backtestList(c *gin.Context) {
 		return
 	}
 	out, err := h.svc.Backtest.ListBacktests(middleware.Outgoing(c), &backtestpb.ListBacktestsRequest{
-		UserId:     uid,
+		UserId: uid, IncludeSummary: c.Query("summary") == "1",
 		StrategyId: queryInt64(c, "strategy_id"),
 		VersionId:  queryInt64(c, "version_id"),
 		Cursor:     &commonpb.Cursor{NextCursor: queryCursor(c)},
@@ -95,7 +127,23 @@ func (h *Handler) backtestList(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Jobs}, out.Cursor)
+	data := gin.H{"items": out.Jobs, "next_cursor": out.GetCursor().GetNextCursor()}
+	if c.Query("summary") == "1" {
+		ids := []int64{}
+		for _, job := range out.Jobs {
+			if job.VersionId > 0 {
+				ids = append(ids, job.VersionId)
+			}
+		}
+		if len(ids) > 0 && h.svc.Strategy != nil {
+			labels, e := h.resolveLabels(c, ids)
+			if e == nil {
+				data["labels"] = labels
+			}
+		}
+		data["summaries"] = out.Summaries
+	}
+	response.OKWithMeta(c, data, out.Cursor)
 }
 
 func (h *Handler) backtestGet(c *gin.Context) {
@@ -115,7 +163,17 @@ func (h *Handler) backtestGet(c *gin.Context) {
 	if !ensureBacktestOwner(c, caller, out.GetJob()) {
 		return
 	}
-	response.OK(c, gin.H{"job": out.Job, "config": out.Config})
+	// Preserve zero-valued rates so a free trade is distinct from missing configuration.
+	var config any
+	if x := out.Config; x != nil {
+		config = struct {
+			*backtestpb.BacktestConfig
+			Commission float64 `json:"commission_rate"`
+			Slippage   float64 `json:"slippage_rate"`
+			Tax        float64 `json:"tax_rate"`
+		}{x, x.CommissionRate, x.SlippageRate, x.TaxRate}
+	}
+	response.OK(c, gin.H{"job": out.Job, "config": config})
 }
 
 func (h *Handler) backtestCancel(c *gin.Context) {
@@ -174,7 +232,7 @@ func (h *Handler) backtestReport(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"report": backtestReportPayload(id, out.Report)})
+	response.OK(c, gin.H{"report": backtestReportPayload(id, out.Report), "has_report": out.Report != nil})
 }
 
 func (h *Handler) backtestTrades(c *gin.Context) {
@@ -353,4 +411,30 @@ func ensureBacktestExplanations(items []*backtestpb.BacktestExplanation) []*back
 		return []*backtestpb.BacktestExplanation{}
 	}
 	return items
+}
+
+// Probe both sides during a rolling upgrade. Older protobuf readers ignore
+// unknown fields, so a successful RPC alone cannot guarantee a V2 snapshot.
+func (h *Handler) requirePlanSupport(c *gin.Context) bool {
+	user, ok := requireLogin(c)
+	if !ok {
+		return false
+	}
+	if h.svc.Strategy != nil && h.svc.Backtest != nil {
+		ctx := middleware.Outgoing(c)
+		st, err := h.svc.Strategy.ListStrategies(ctx, &strategypb.ListStrategiesRequest{AuthorId: user, Limit: 1})
+		if err == nil && st.GetSupportedPlanVersion() == 2 {
+			bt, err := h.svc.Backtest.ListBacktests(ctx, &backtestpb.ListBacktestsRequest{UserId: user, Limit: 1})
+			if err == nil && bt.GetSupportedPlanVersion() == 2 {
+				return true
+			}
+		}
+	}
+	grpcErr(c, status.Error(codes.Unavailable, "服务尚未支持七步策略"))
+	return false
+}
+func (h *Handler) planSupport(c *gin.Context) {
+	if h.requirePlanSupport(c) {
+		response.OK(c, gin.H{"version": 2})
+	}
 }

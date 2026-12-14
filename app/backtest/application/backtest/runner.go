@@ -285,6 +285,14 @@ func (s *service) startRun(ctx context.Context, id int64) (*backtestjob.Backtest
 	} else if err := s.deps.Jobs.Update(ctx, job); err != nil {
 		return nil, activeRun{}, err
 	}
+	if job.Config.DecisionPolicy != nil {
+		// PostgreSQL resets derived output in ClaimRun. In-memory stores are separate.
+		for _, store := range []any{s.deps.Trades, s.deps.Orders, s.deps.Portfolios, s.deps.Reports, s.deps.Explains} {
+			if reset, ok := store.(interface{ ResetDecisionRun(int64) }); ok {
+				reset.ResetDecisionRun(id)
+			}
+		}
+	}
 	child, cancel := context.WithCancelCause(ctx)
 	run := activeRun{ctx: child, cancel: cancel, done: make(chan struct{})}
 	s.active[id] = run
@@ -432,6 +440,13 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		return nil, bterr.ErrMarketDataMissing
 	}
 
+	var decisions *decisionRun
+	if job.Config.DecisionPolicy != nil || job.Config.TradingPlan != nil {
+		if !job.Config.ValidPolicy() {
+			return nil, bterr.ErrInvalidConfig
+		}
+		decisions = newDecisionRun(job)
+	}
 	port := domportfolio.New(job.ID, job.InitialCapital)
 	pendingOrders := make([]*domorder.Order, 0)
 	allOrders := make([]*domorder.Order, 0)
@@ -510,6 +525,14 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if len(pendingOrders) > 0 {
 				barSnapshot := buildBarSnapshot(barIndex, bars, day, pendingOrders)
 				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, matchingCosts(job.Config))
+				if decisions != nil {
+					var extra []*domorder.Order
+					fills, extra, err = decisions.settle(pendingOrders, fills, port.Cash)
+					if err != nil {
+						return nil, err
+					}
+					rejects = append(rejects, extra...)
+				}
 				for _, t := range fills {
 					port.ApplyTrade(t)
 				}
@@ -517,7 +540,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 					return nil, err
 				}
 				allTrades = append(allTrades, fills...)
-				allOrders = append(allOrders, rejects...)
+				if decisions == nil {
+					allOrders = append(allOrders, rejects...)
+				}
 				if s.deps.Explains != nil {
 					matchedOrders = ordersToExplain(pendingOrders)
 					tradeEvents = tradesToExplain(fills)
@@ -534,11 +559,20 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			// Step 3: evaluate strategy. Trading mode is signal-driven and runs
 			// every day so sell rules / risk exits can fire promptly. Rebalance
 			// mode keeps the original scheduled target-portfolio behaviour.
-			evaluated := shouldEvaluateStrategy(job, i, day, rebalanceTriggered)
+			evaluated := decisions != nil || shouldEvaluateStrategy(job, i, day, rebalanceTriggered)
 			rebalanceReason := explainRebalanceReason(job, i, evaluated)
 			var buySignals, sellSignals, rankingSignals []domexec.Signal
 			submittedOrders := []domexplain.OrderEvent{}
-			if evaluated {
+			var orders []*domorder.Order
+			var reasons map[string]string
+			if decisions != nil {
+				result, e := s.decide(ctx, decisions, job, port, day, closePrices, bars)
+				if e != nil {
+					return nil, e
+				}
+				reasons = result.reasons
+				orders, buySignals, sellSignals, rankingSignals, rebalanceReason = result.orders, result.buy, result.sell, result.ranking, result.reason
+			} else if evaluated {
 				runtimeCache := make(map[string]any)
 				buySignals, err = s.executeStrategy(ctx, job, job.Formula, day, bars, runtimeCache)
 				if err != nil {
@@ -555,7 +589,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				if err != nil {
 					return nil, err
 				}
-				orders := s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
+				orders = s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
+			}
+			if evaluated {
 				if len(orders) > 0 {
 					if err := s.deps.Orders.BulkInsert(ctx, orders); err != nil {
 						return nil, err
@@ -568,6 +604,26 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				}
 			}
 			if s.deps.Explains != nil {
+				buyLog := signalsToExplain(buySignals, "buy_rule", explainLimit)
+				if decisions != nil {
+					for k, sig := range buyLog {
+						reason := reasons[sig.StockCode]
+						if reason == "" {
+							reason = "not_selected"
+						}
+						buyLog[k].Reason = reason
+						if reason != "entry" {
+							buyLog[k].Action = string(domexec.SignalHold)
+						}
+					}
+					for k, o := range submittedOrders {
+						delta := o.Quantity
+						if o.Side == string(valueobject.OrderSideSell) {
+							delta = -delta
+						}
+						submittedOrders[k].Reason = fmt.Sprintf("%s target=%d", o.Reason, decisions.book[o.StockCode].Shares+delta)
+					}
+				}
 				explainLogs = append(explainLogs, domexplain.DailyLog{
 					JobID:             job.ID,
 					TradeDate:         normalizeDate(day),
@@ -575,7 +631,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 					Evaluated:         evaluated,
 					ExecutionMode:     string(job.Config.ExecutionMode),
 					RebalanceReason:   rebalanceReason,
-					BuySignals:        signalsToExplain(buySignals, "buy_rule", explainLimit),
+					BuySignals:        buyLog,
 					SellSignals:       signalsToExplain(sellSignals, "sell_rule", explainLimit),
 					RankingSignals:    signalsToExplain(rankingSignals, "ranking_rule", explainLimit),
 					SubmittedOrders:   submittedOrders,

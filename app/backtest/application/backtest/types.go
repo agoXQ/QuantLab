@@ -47,6 +47,8 @@ type RunResult struct {
 
 // ListJobsQuery is used by the API list endpoint.
 type ListJobsQuery struct {
+	OwnerOnly  bool
+	BeforeID   int64
 	UserID     int64
 	StrategyID int64
 	VersionID  int64

@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -19,6 +20,7 @@ func (h *Handler) registerStrategies(rg *gin.RouterGroup) {
 	s := rg.Group("/strategies")
 	s.POST("", h.strategyCreate)
 	s.GET("", h.strategyList)
+	s.GET("/plan-support", h.planSupport)
 	s.GET("/:id", h.strategyGet)
 	s.PUT("/:id", h.strategyUpdate)
 	s.DELETE("/:id", h.strategyDelete)
@@ -215,6 +217,7 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 	riskRule := v.GetRiskRule()
 	positionRule := v.GetPositionRule()
 	rebalanceRule := v.GetRebalanceRule()
+	plan := v.TradingPlan
 	rankingRule := v.GetRankingRule()
 	if !canViewFormula {
 		formulaText = ""
@@ -224,6 +227,7 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 		positionRule = ""
 		rebalanceRule = ""
 		rankingRule = ""
+		plan = nil
 	}
 	return gin.H{
 		"id":                   v.GetId(),
@@ -236,6 +240,7 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 		"risk_rule":            riskRule,
 		"position_rule":        positionRule,
 		"rebalance_rule":       rebalanceRule,
+		"trading_plan":         plan,
 		"ranking_rule":         rankingRule,
 		"change_log":           v.GetChangeLog(),
 		"created_by":           v.GetCreatedBy(),
@@ -308,18 +313,22 @@ func (h *Handler) strategyCreateVersion(c *gin.Context) {
 		return
 	}
 	var req struct {
-		FormulaText    string `json:"formula_text" binding:"required"`
-		FormulaProfile string `json:"formula_profile"`
-		BuyRule        string `json:"buy_rule"`
-		SellRule       string `json:"sell_rule"`
-		RiskRule       string `json:"risk_rule"`
-		PositionRule   string `json:"position_rule"`
-		RebalanceRule  string `json:"rebalance_rule"`
-		RankingRule    string `json:"ranking_rule"`
-		ChangeLog      string `json:"change_log"`
+		FormulaText    string            `json:"formula_text" binding:"required"`
+		FormulaProfile string            `json:"formula_profile"`
+		BuyRule        string            `json:"buy_rule"`
+		SellRule       string            `json:"sell_rule"`
+		RiskRule       string            `json:"risk_rule"`
+		PositionRule   string            `json:"position_rule"`
+		RebalanceRule  string            `json:"rebalance_rule"`
+		TradingPlan    *tradingplan.Plan `json:"trading_plan,omitempty"`
+		RankingRule    string            `json:"ranking_rule"`
+		ChangeLog      string            `json:"change_log"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+		return
+	}
+	if req.TradingPlan != nil && !h.requirePlanSupport(c) {
 		return
 	}
 	out, err := h.svc.Strategy.CreateVersion(middleware.Outgoing(c), &strategypb.CreateVersionRequest{
@@ -332,6 +341,7 @@ func (h *Handler) strategyCreateVersion(c *gin.Context) {
 		PositionRule:   req.PositionRule,
 		RebalanceRule:  req.RebalanceRule,
 		RankingRule:    req.RankingRule,
+		TradingPlan:    req.TradingPlan.Clone(),
 		ChangeLog:      req.ChangeLog,
 	})
 	if err != nil {

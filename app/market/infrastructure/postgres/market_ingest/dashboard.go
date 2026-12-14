@@ -44,7 +44,7 @@ func (d Dashboard) Overview(ctx context.Context, date string) (json.RawMessage, 
 			'amount_change_pct',100*(o.amount_yuan/nullif(prev.amount_yuan,0)-1),
 			'indices',coalesce((SELECT jsonb_agg(to_jsonb(i) ORDER BY i.code) FROM (
 				SELECT ts_code AS code,close,pct_chg FROM market_ingest.daily_price
-				WHERE source='daoshare' AND dataset='index_daily' AND trade_date=s.day) i),'[]'),
+				WHERE source='daoshare' AND dataset='index_daily' AND ts_code NOT IN ('000905.SH','000852.SH') AND trade_date=s.day) i),'[]'),
 			'active',coalesce((SELECT jsonb_agg(to_jsonb(a) ORDER BY a.amount DESC NULLS LAST,a.code) FROM (
 				SELECT `+quoteColumns+` FROM market_ingest.daily_price p `+quoteJoins+`
 				WHERE p.source='daoshare' AND p.dataset='daily' AND p.trade_date=s.day

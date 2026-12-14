@@ -1,0 +1,56 @@
+name: devflow
+version: 1
+description: DDD 与 TDD 五阶段开发流程
+artifacts:
+  - id: proposal
+    generates: "proposal.md"
+    description: 背景与价值
+    template: proposal.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 prd 的有效指引，先核对准入。
+    requires: []
+  - id: prd
+    generates: "prd.md"
+    description: 用户目标与非目标
+    template: prd.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 prd 的有效指引，先核对准入。
+    requires: [proposal]
+  - id: specs
+    generates: "specs/**/*.md"
+    description: ADDED Requirements
+    template: specs.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 prd 的有效指引，先核对准入。按 specs/<capability>/spec.md 写入。
+    requires: [prd]
+  - id: design
+    generates: "design.md"
+    description: 统一语言与上下文
+    template: design.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 td 的有效指引，先核对准入。
+    requires: [specs]
+  - id: tasks
+    generates: "tasks.md"
+    description: 1. 行为切片
+    template: tasks.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 td 的有效指引，先核对准入。
+    requires: [design]
+  - id: coding
+    generates: "coding.md"
+    description: 实现版本与范围
+    template: coding.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 coding 的有效指引，先核对准入。
+    requires: [tasks]
+  - id: test
+    generates: "test-report.md"
+    description: 环境与版本
+    template: test.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 test 的有效指引，先核对准入。
+    requires: [coding]
+  - id: deploy
+    generates: "release.md"
+    description: 版本与目标环境
+    template: deploy.md
+    instruction: 按 AGENTS.md 执行 inspect，仅读取当前仓库 deploy 的有效指引，先核对准入。
+    requires: [test]
+apply:
+  requires: [tasks]
+  tracks: tasks.md
+  instruction: 按 AGENTS.md 核对 coding 准入并执行 inspect 选出的 coding 指引。

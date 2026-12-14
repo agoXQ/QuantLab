@@ -3,6 +3,8 @@ package logic
 import (
 	"context"
 	"fmt"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"strconv"
 
 	"github.com/agoXQ/QuantLab/app/backtest/application/backtest"
@@ -58,6 +60,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 	}
 
 	// Resolve the formula from the strategy version.
+	cfg := backtestjob.DefaultConfig()
 	var snapFormula, formulaProfile, buyRule, sellRule, riskRule, positionRule, rebalanceRule, rankingRule string
 	if l.svcCtx.StrategyResolver != nil {
 		snap, err := l.svcCtx.StrategyResolver.Resolve(l.ctx, in.StrategyId, in.VersionId)
@@ -73,6 +76,18 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 		positionRule = snap.PositionRule
 		rebalanceRule = snap.RebalanceRule
 		rankingRule = snap.RankingRule
+		if snap.TradingPlan != nil {
+			if snap.StrategyID != in.StrategyId || snap.VersionID != in.VersionId || snap.TradingPlan.Version != 2 {
+				return nil, status.Error(codes.InvalidArgument, "invalid strategy plan")
+			}
+			if snap.AuthorID <= 0 || snap.AuthorID != userIDFromContext(l.ctx) {
+				return nil, status.Error(codes.PermissionDenied, "plan owner required")
+			}
+			if in.DecisionPolicy != nil || in.RebalancePeriod != "" || in.ExecutionMode != "" {
+				return nil, status.Error(codes.InvalidArgument, "conflicting plan overrides")
+			}
+			cfg.TradingPlan = snap.TradingPlan.Clone()
+		}
 	}
 	if snapFormula == "" {
 		return nil, fmt.Errorf("strategy version %d has no formula", in.VersionId)
@@ -85,7 +100,14 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 	benchmark := "000300"
 	initialCapital := 1_000_000.0
 
-	cfg := backtestjob.DefaultConfig()
+	if cfg.TradingPlan.GetVersion() != in.RequirePlanVersion || in.RequirePlanVersion != 0 && in.RequirePlanVersion != 2 || in.DecisionPolicy != nil && in.DecisionPolicy.Version != 1 {
+		return nil, status.Error(codes.InvalidArgument, "plan version mismatch")
+	}
+	cfg.DecisionPolicy = readDecision(in.DecisionPolicy)
+	cfg.Normalize()
+	if cfg.TradingPlan == nil && !cfg.DecisionPolicy.Valid() {
+		return nil, status.Error(codes.InvalidArgument, "invalid decision_policy")
+	}
 	mode, err := valueobject.ParseExecutionMode(in.ExecutionMode)
 	if err != nil {
 		return nil, err

@@ -6,6 +6,7 @@ package memory
 
 import (
 	"context"
+	"slices"
 	"sort"
 	"sync"
 	"time"
@@ -40,7 +41,7 @@ func (r *JobRepository) Create(_ context.Context, job *backtestjob.BacktestJob) 
 	defer r.mu.Unlock()
 	r.seq++
 	job.ID = r.seq
-	cp := *job
+	cp := cloneJob(job)
 	r.data[cp.ID] = &cp
 	return nil
 }
@@ -56,7 +57,7 @@ func (r *JobRepository) Update(_ context.Context, job *backtestjob.BacktestJob) 
 	if _, ok := r.data[job.ID]; !ok {
 		return bterr.ErrJobNotFound
 	}
-	cp := *job
+	cp := cloneJob(job)
 	r.data[job.ID] = &cp
 	return nil
 }
@@ -69,7 +70,7 @@ func (r *JobRepository) Get(_ context.Context, id int64) (*backtestjob.BacktestJ
 	if !ok {
 		return nil, bterr.ErrJobNotFound
 	}
-	cp := *job
+	cp := cloneJob(job)
 	return &cp, nil
 }
 
@@ -79,8 +80,11 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 	defer r.mu.RUnlock()
 	out := make([]*backtestjob.BacktestJob, 0, len(r.data))
 	for _, j := range r.data {
+		if q.BeforeID > 0 && j.ID >= q.BeforeID {
+			continue
+		}
 		if q.UserID != 0 && j.UserID != q.UserID {
-			if j.UserID != 0 {
+			if q.OwnerOnly || j.UserID != 0 {
 				continue
 			}
 		}
@@ -93,7 +97,7 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 		if q.Status != "" && j.Status != q.Status {
 			continue
 		}
-		cp := *j
+		cp := cloneJob(j)
 		out = append(out, &cp)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].ID > out[j].ID })
@@ -414,4 +418,40 @@ func sameDate(left, right time.Time) bool {
 	ly, lm, ld := left.Date()
 	ry, rm, rd := right.Date()
 	return ly == ry && lm == rm && ld == rd
+}
+
+func cloneJob(j *backtestjob.BacktestJob) backtestjob.BacktestJob {
+	cp := *j
+	cp.Config.TradingPlan = j.Config.TradingPlan.Clone()
+	if policy := j.Config.DecisionPolicy; policy != nil {
+		v := *policy
+		v.Steps = slices.Clone(policy.Steps)
+		cp.Config.DecisionPolicy = &v
+	}
+	return cp
+}
+func (r *OrderRepository) ResetDecisionRun(id int64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	delete(r.byJob, id)
+}
+func (r *TradeRepository) ResetDecisionRun(id int64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	delete(r.byJob, id)
+}
+func (r *PortfolioRepository) ResetDecisionRun(id int64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	delete(r.byJob, id)
+}
+func (r *ReportRepository) ResetDecisionRun(id int64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	delete(r.data, id)
+}
+func (r *ExplainRepository) ResetDecisionRun(id int64) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	delete(r.byJob, id)
 }

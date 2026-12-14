@@ -13,6 +13,8 @@ import (
 )
 
 func (h *Handler) registerMarketDashboards(m *gin.RouterGroup) {
+	m.POST("/breadth", h.breadth(false))
+	m.POST("/breadth/details", h.breadth(true))
 	dashboard := func(fn func(*gin.Context, pb.MarketDashboardServiceClient) (*structpb.Struct, error)) gin.HandlerFunc {
 		return func(c *gin.Context) {
 			if h.svc.MarketDashboard == nil {

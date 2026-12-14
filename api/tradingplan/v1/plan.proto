@@ -1,0 +1,24 @@
+syntax = "proto3";
+package tradingplan;
+option go_package = "github.com/agoXQ/QuantLab/pkg/tradingplan";
+
+message Step {
+  double ratio = 1;
+  string expression = 2;
+  string label = 3;
+}
+
+message Plan {
+  int32 version = 1;
+  string entry_mode = 2;
+  repeated Step buy_steps = 3;
+  string exit_mode = 4;
+  repeated Step trim_steps = 5;
+  string position_mode = 6;
+  int32 max_positions = 7;
+  double budget_ratio = 8;
+  string rebalance = 9;
+  string period = 10;
+  double freeze_drawdown = 11;
+  double liquidate_drawdown = 12;
+}

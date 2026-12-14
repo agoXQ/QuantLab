@@ -52,6 +52,9 @@ func (r *StrategyRepository) Update(_ context.Context, s *domstrategy.Strategy) 
 	if !ok {
 		return stratErr.ErrStrategyNotFound
 	}
+	if current.CurrentVersionID != s.CurrentVersionID {
+		return stratErr.ErrInvalidVersion
+	}
 	cp := *s
 	// Engagement counters have dedicated atomic mutations. Preserve them when
 	// a metadata/lifecycle update writes an older aggregate snapshot.
@@ -199,9 +202,13 @@ func (r *VersionRepository) Create(_ context.Context, v *domversion.StrategyVers
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	return r.insert(v)
+}
+func (r *VersionRepository) insert(v *domversion.StrategyVersion) error {
 	r.nextID++
 	v.ID = r.nextID
 	cp := *v
+	cp.TradingPlan = v.TradingPlan.Clone()
 	r.data[v.ID] = &cp
 	return nil
 }
@@ -214,6 +221,7 @@ func (r *VersionRepository) Get(_ context.Context, id int64) (*domversion.Strate
 		return nil, stratErr.ErrVersionNotFound
 	}
 	cp := *v
+	cp.TradingPlan = v.TradingPlan.Clone()
 	return &cp, nil
 }
 
@@ -224,6 +232,7 @@ func (r *VersionRepository) ListByStrategy(_ context.Context, strategyID int64, 
 	for _, v := range r.data {
 		if v.StrategyID == strategyID {
 			cp := *v
+			cp.TradingPlan = v.TradingPlan.Clone()
 			out = append(out, &cp)
 		}
 	}
@@ -288,3 +297,26 @@ func (r *ForkRepository) ListBySource(_ context.Context, sourceID int64, limit i
 // keep the reference here so the package compiles even when callers do
 // not exercise the Status filter directly.
 var _ = valueobject.LifecycleStatusDraft
+
+func (r *VersionRepository) Attach(ctx context.Context, repo domstrategy.Repository, st *domstrategy.Strategy, v *domversion.StrategyVersion) error {
+	sr, ok := repo.(*StrategyRepository)
+	if !ok {
+		return stratErr.ErrInvalidStrategy
+	}
+	sr.mu.Lock()
+	defer sr.mu.Unlock()
+	current := sr.data[st.ID]
+	if current == nil || current.CurrentVersionID != st.CurrentVersionID || current.Status != st.Status {
+		return stratErr.ErrInvalidVersion
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := r.insert(v); err != nil {
+		return err
+	}
+	if err := current.AttachVersion(v.ID, v.CreatedAt); err != nil {
+		return err
+	}
+	*st = *current
+	return nil
+}

@@ -2,6 +2,10 @@ package logic
 
 import (
 	"context"
+	common "github.com/agoXQ/QuantLab/api/common/v1"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"strconv"
 
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
 	"github.com/agoXQ/QuantLab/app/strategy/domain/valueobject"
@@ -25,16 +29,26 @@ func NewListStrategiesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Li
 	}
 }
 
-// ListStrategies forwards filters to the application service. Cursor
-// pagination on the wire is left empty until the platform settles on
-// an opaque token format; clients use Limit + Offset for now.
+// ListStrategies uses an offset cursor over a stable order.
 func (l *ListStrategiesLogic) ListStrategies(in *pb.ListStrategiesRequest) (*pb.ListStrategiesResponse, error) {
-	q := appStrategy.ListQuery{
+	if len(in.ResolveVersionIds) > 0 {
+		v, err := l.labels(in.ResolveVersionIds)
+		return &pb.ListStrategiesResponse{Labels: v}, err
+	}
+	offset := 0
+	if raw := in.GetCursor().GetNextCursor(); raw != "" {
+		var err error
+		offset, err = strconv.Atoi(raw)
+		if err != nil || offset < 0 {
+			return nil, status.Error(codes.InvalidArgument, "无效游标")
+		}
+	}
+	q := appStrategy.ListQuery{Offset: offset,
 		AuthorID: in.AuthorId,
 		Status:   lifecycleFromProto(in.Status),
 		Limit:    int(in.Limit),
 	}
-	if q.AuthorID == 0 || q.AuthorID != userIDFromContext(l.ctx) {
+	if in.PublicOnly || q.AuthorID == 0 || q.AuthorID != userIDFromContext(l.ctx) {
 		q.Status = valueobject.LifecycleStatusPublished
 		q.Visibility = valueobject.VisibilityPublic
 	}
@@ -42,7 +56,11 @@ func (l *ListStrategiesLogic) ListStrategies(in *pb.ListStrategiesRequest) (*pb.
 	if err != nil {
 		return nil, err
 	}
-	return &pb.ListStrategiesResponse{
+	var cursor *common.Cursor
+	if q.Limit > 0 && len(items) == q.Limit {
+		cursor = &common.Cursor{HasMore: true, NextCursor: strconv.Itoa(offset + len(items))}
+	}
+	return &pb.ListStrategiesResponse{SupportedPlanVersion: 2, Cursor: cursor,
 		Strategies: listProtoFromDomain(items),
 	}, nil
 }

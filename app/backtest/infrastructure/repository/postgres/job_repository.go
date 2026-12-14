@@ -142,9 +142,17 @@ func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*b
 		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
 	}
 	args := []any{}
+	if q.BeforeID > 0 {
+		args = append(args, q.BeforeID)
+		conditions = append(conditions, "id < $1")
+	}
 	if q.UserID != 0 {
 		args = append(args, q.UserID)
-		conditions = append(conditions, fmt.Sprintf("(user_id = $%d OR user_id IS NULL)", len(args)))
+		if q.OwnerOnly {
+			conditions = append(conditions, fmt.Sprintf("user_id=$%d", len(args)))
+		} else {
+			conditions = append(conditions, fmt.Sprintf("(user_id = $%d OR user_id IS NULL)", len(args)))
+		}
 	}
 	if q.StrategyID != 0 {
 		args = append(args, q.StrategyID)

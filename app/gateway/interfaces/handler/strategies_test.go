@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -23,10 +24,10 @@ type strategyViewClient struct {
 
 func TestStrategyVersionPayloadHidesFormulaForNonOwner(t *testing.T) {
 	version := &strategypb.StrategyVersion{
-		Id:            11,
-		StrategyId:    22,
-		VersionNo:     "1",
-		FormulaText:   "ROE > 0",
+		Id:          11,
+		StrategyId:  22,
+		VersionNo:   "1",
+		TradingPlan: &tradingplan.Plan{Version: 2}, FormulaText: "ROE > 0",
 		BuyRule:       "BUY",
 		SellRule:      "SELL",
 		RiskRule:      "RISK",
@@ -38,6 +39,10 @@ func TestStrategyVersionPayloadHidesFormulaForNonOwner(t *testing.T) {
 	}
 
 	payload := strategyVersionPayload(version, false)
+	raw, _ := json.Marshal(payload["trading_plan"])
+	if string(raw) != "null" || strategyVersionPayload(version, true)["trading_plan"] != version.TradingPlan {
+		t.Fatal("incorrect plan visibility")
+	}
 	for _, key := range []string{"formula_text", "buy_rule", "sell_rule", "risk_rule", "position_rule", "rebalance_rule"} {
 		if got := payload[key]; got != "" {
 			t.Fatalf("expected %s hidden, got %#v", key, got)

@@ -137,7 +137,7 @@ WHERE id = $1 AND owner_id = $2`
 }
 
 func (r *Repository) List(ctx context.Context, q domainLibrary.ListQuery) ([]*domainLibrary.SavedFormula, error) {
-	args := []any{q.Limit, q.Offset}
+	args := []any{}
 	stmt := `
 SELECT id, owner_id, name, rule_type, expression, description, visibility, created_at, updated_at, COALESCE(NULLIF(formula_profile, ''), 'quantlab_v1')
 FROM saved_formula
@@ -153,21 +153,56 @@ WHERE 1 = 1`
 		stmt += fmt.Sprintf(` AND rule_type = $%d`, len(args)+1)
 		args = append(args, q.RuleType)
 	}
-	stmt += ` ORDER BY updated_at DESC, id DESC LIMIT $1 OFFSET $2`
-	rows, err := r.db.QueryContext(ctx, stmt, args...)
+	if q.Keyword != "" {
+		stmt += fmt.Sprintf(" AND strpos(lower(concat_ws(chr(10),name,description,expression)), lower($%d))>0", len(args)+1)
+		args = append(args, q.Keyword)
+	}
+	stmt += " ORDER BY updated_at DESC, id DESC"
+	// Public availability is a DSL rule. Filter before counting in the same ordered snapshot.
+	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if q.Accept == nil {
+		if q.Total != nil {
+			if err = tx.QueryRowContext(ctx, "SELECT count(*) FROM ("+stmt+") results", args...).Scan(q.Total); err != nil {
+				return nil, err
+			}
+		}
+		stmt += fmt.Sprintf(" LIMIT $%d OFFSET $%d", len(args)+1, len(args)+2)
+		args = append(args, q.Limit, q.Offset)
+	}
+	rows, err := tx.QueryContext(ctx, stmt, args...)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
+	total := 0
 	items := make([]*domainLibrary.SavedFormula, 0)
 	for rows.Next() {
 		var f domainLibrary.SavedFormula
 		if err := rows.Scan(&f.ID, &f.OwnerID, &f.Name, &f.RuleType, &f.Expression, &f.Description, &f.Visibility, &f.CreatedAt, &f.UpdatedAt, &f.FormulaProfile); err != nil {
 			return nil, err
 		}
+		if q.Accept != nil {
+			if !q.Accept(&f) {
+				continue
+			}
+			total++
+			if total <= q.Offset || len(items) >= q.Limit {
+				continue
+			}
+		}
 		items = append(items, &f)
 	}
-	return items, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if q.Accept != nil && q.Total != nil {
+		*q.Total = total
+	}
+	return items, tx.Commit()
 }
 
 func ensureAffected(res sql.Result) error {

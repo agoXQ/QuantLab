@@ -6,8 +6,11 @@ import "github.com/zeromicro/go-zero/zrpc"
 type Config struct {
 	zrpc.RpcServerConf
 
-	HttpPort    int              `json:",default=8083"`
-	MetricsPort int              `json:",default=9092"`
+	PatternFactorSource  string `json:",optional"`
+	PatternSampleVersion string `json:",optional"`
+
+	HttpPort    int `json:",default=8083"`
+	MetricsPort int `json:",default=9092"`
 
 	Postgres   PostgresConfig   `json:",optional"`
 	RedisCache RedisCacheConfig `json:",optional"`

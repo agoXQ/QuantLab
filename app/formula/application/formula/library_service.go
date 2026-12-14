@@ -114,6 +114,10 @@ func (s *libraryService) ListFormulas(ctx context.Context, q domainLibrary.ListQ
 	if q.RuleType != "" && !domainLibrary.IsValidRuleType(q.RuleType) {
 		return nil, fmt.Errorf("invalid rule_type")
 	}
+	if q.Offset < 0 {
+		return nil, fmt.Errorf("invalid offset")
+	}
+	q.Keyword = strings.TrimSpace(q.Keyword)
 	if q.Limit <= 0 || q.Limit > 200 {
 		q.Limit = 100
 	}

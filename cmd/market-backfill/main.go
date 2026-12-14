@@ -56,7 +56,11 @@ func run() error {
 	snapshotCoverage := flag.String("coverage-snapshot", "", "fixed daily snapshot ID; defaults to latest")
 	afterCoverage := flag.String("coverage-after", "", "return dates strictly after this date")
 	limitCoverage := flag.Int("coverage-limit", 100, "maximum number of dates per dataset")
+	addBreadth := flag.Bool("breadth-indices", false, "also refresh CSI 500 and CSI 1000 daily prices and constituents")
 	flag.Parse()
+	if *addBreadth {
+		enableBreadthIndices()
+	}
 	if *mode == "coverage" {
 		return showCoverage(*requested, *startArg, *endArg, *asOfCoverage, *snapshotCoverage, *afterCoverage, *limitCoverage, now)
 	}

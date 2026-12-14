@@ -50,6 +50,7 @@ func (s *service) CreateVersion(ctx context.Context, req CreateVersionRequest) (
 		PositionRule:   strings.TrimSpace(req.PositionRule),
 		RebalanceRule:  strings.TrimSpace(req.RebalanceRule),
 		RankingRule:    strings.TrimSpace(req.RankingRule),
+		TradingPlan:    req.TradingPlan.Clone(),
 		ChangeLog:      strings.TrimSpace(req.ChangeLog),
 		CreatedBy:      req.CallerID,
 		CreatedAt:      now,
@@ -57,13 +58,7 @@ func (s *service) CreateVersion(ctx context.Context, req CreateVersionRequest) (
 	if err := ver.Validate(); err != nil {
 		return nil, err
 	}
-	if err := s.deps.Versions.Create(ctx, ver); err != nil {
-		return nil, err
-	}
-	if err := st.AttachVersion(ver.ID, now); err != nil {
-		return nil, err
-	}
-	if err := s.deps.Strategies.Update(ctx, st); err != nil {
+	if err := s.deps.Versions.Attach(ctx, s.deps.Strategies, st, ver); err != nil {
 		return nil, err
 	}
 	s.publish(ctx, domevent.EventStrategyVersionCreated, st.ID, domevent.StrategyVersionCreatedPayload{
@@ -116,7 +111,7 @@ func (s *service) Publish(ctx context.Context, req PublishRequest) (*domstrategy
 	if err != nil {
 		return nil, err
 	}
-	if ver.StrategyID != st.ID {
+	if ver.StrategyID != st.ID || versionID != st.CurrentVersionID || (ver.TradingPlan != nil && req.VersionID == 0) {
 		return nil, stratErr.ErrInvalidVersion
 	}
 	if err := st.Publish(versionID, s.deps.Clock()); err != nil {
@@ -211,17 +206,12 @@ func (s *service) Fork(ctx context.Context, req ForkRequest) (*ForkResult, error
 		PositionRule:   srcVer.PositionRule,
 		RebalanceRule:  srcVer.RebalanceRule,
 		RankingRule:    srcVer.RankingRule,
+		TradingPlan:    srcVer.TradingPlan.Clone(),
 		ChangeLog:      fmt.Sprintf("forked from strategy %d version %s", src.ID, srcVer.VersionNo),
 		CreatedBy:      req.CallerID,
 		CreatedAt:      now,
 	}
-	if err := s.deps.Versions.Create(ctx, clone); err != nil {
-		return nil, err
-	}
-	if err := target.AttachVersion(clone.ID, now); err != nil {
-		return nil, err
-	}
-	if err := s.deps.Strategies.Update(ctx, target); err != nil {
+	if err := s.deps.Versions.Attach(ctx, s.deps.Strategies, target, clone); err != nil {
 		return nil, err
 	}
 	if err := s.deps.Forks.Create(ctx, &domfork.StrategyFork{

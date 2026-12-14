@@ -9,6 +9,7 @@
 package http
 
 import (
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"github.com/gin-gonic/gin"
 
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
@@ -63,16 +64,17 @@ type updateStrategyRequest struct {
 }
 
 type createVersionRequest struct {
-	CallerID       int64  `json:"caller_id"`
-	FormulaProfile string `json:"formula_profile"`
-	FormulaText    string `json:"formula_text" binding:"required"`
-	BuyRule        string `json:"buy_rule"`
-	SellRule       string `json:"sell_rule"`
-	RiskRule       string `json:"risk_rule"`
-	PositionRule   string `json:"position_rule"`
-	RebalanceRule  string `json:"rebalance_rule"`
-	RankingRule    string `json:"ranking_rule"`
-	ChangeLog      string `json:"change_log"`
+	CallerID       int64             `json:"caller_id"`
+	FormulaProfile string            `json:"formula_profile"`
+	FormulaText    string            `json:"formula_text" binding:"required"`
+	BuyRule        string            `json:"buy_rule"`
+	SellRule       string            `json:"sell_rule"`
+	RiskRule       string            `json:"risk_rule"`
+	PositionRule   string            `json:"position_rule"`
+	RebalanceRule  string            `json:"rebalance_rule"`
+	TradingPlan    *tradingplan.Plan `json:"trading_plan,omitempty"`
+	RankingRule    string            `json:"ranking_rule"`
+	ChangeLog      string            `json:"change_log"`
 }
 
 type publishRequest struct {

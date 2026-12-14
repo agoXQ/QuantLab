@@ -605,12 +605,16 @@ func (h *Handler) ListSavedFormulas(c *gin.Context) {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "formula library not configured"})
 		return
 	}
-	items, err := h.library.ListFormulas(c.Request.Context(), formulaLibraryListQuery(ownerID, c))
+	q := formulaLibraryListQuery(ownerID, c)
+	var total int
+	q.Total = &total
+	q.Keyword = c.Query("q")
+	items, err := h.library.ListFormulas(c.Request.Context(), q)
 	if err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"items": items})
+	c.JSON(http.StatusOK, gin.H{"items": items, "total": total})
 }
 
 func (h *Handler) CreateSavedFormula(c *gin.Context) {

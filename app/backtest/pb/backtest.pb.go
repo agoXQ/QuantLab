@@ -8,6 +8,7 @@ package pb
 
 import (
 	v1 "github.com/agoXQ/QuantLab/api/common/v1"
+	tradingplan "github.com/agoXQ/QuantLab/pkg/tradingplan"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -278,8 +279,126 @@ func (x *ReplayMigration) GetReason() string {
 	return ""
 }
 
+type DecisionPolicy struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Version           int32                  `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	MaxPositions      int32                  `protobuf:"varint,2,opt,name=max_positions,json=maxPositions,proto3" json:"max_positions,omitempty"`
+	BudgetRatio       float64                `protobuf:"fixed64,3,opt,name=budget_ratio,json=budgetRatio,proto3" json:"budget_ratio,omitempty"`
+	Steps             []float64              `protobuf:"fixed64,4,rep,packed,name=steps,proto3" json:"steps,omitempty"`
+	AddRule           string                 `protobuf:"bytes,5,opt,name=add_rule,json=addRule,proto3" json:"add_rule,omitempty"`
+	TrimRule          string                 `protobuf:"bytes,6,opt,name=trim_rule,json=trimRule,proto3" json:"trim_rule,omitempty"`
+	TrimRatio         float64                `protobuf:"fixed64,7,opt,name=trim_ratio,json=trimRatio,proto3" json:"trim_ratio,omitempty"`
+	Rebalance         string                 `protobuf:"bytes,8,opt,name=rebalance,proto3" json:"rebalance,omitempty"`
+	FreezeDrawdown    float64                `protobuf:"fixed64,9,opt,name=freeze_drawdown,json=freezeDrawdown,proto3" json:"freeze_drawdown,omitempty"`
+	LiquidateDrawdown float64                `protobuf:"fixed64,10,opt,name=liquidate_drawdown,json=liquidateDrawdown,proto3" json:"liquidate_drawdown,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *DecisionPolicy) Reset() {
+	*x = DecisionPolicy{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DecisionPolicy) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DecisionPolicy) ProtoMessage() {}
+
+func (x *DecisionPolicy) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DecisionPolicy.ProtoReflect.Descriptor instead.
+func (*DecisionPolicy) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DecisionPolicy) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *DecisionPolicy) GetMaxPositions() int32 {
+	if x != nil {
+		return x.MaxPositions
+	}
+	return 0
+}
+
+func (x *DecisionPolicy) GetBudgetRatio() float64 {
+	if x != nil {
+		return x.BudgetRatio
+	}
+	return 0
+}
+
+func (x *DecisionPolicy) GetSteps() []float64 {
+	if x != nil {
+		return x.Steps
+	}
+	return nil
+}
+
+func (x *DecisionPolicy) GetAddRule() string {
+	if x != nil {
+		return x.AddRule
+	}
+	return ""
+}
+
+func (x *DecisionPolicy) GetTrimRule() string {
+	if x != nil {
+		return x.TrimRule
+	}
+	return ""
+}
+
+func (x *DecisionPolicy) GetTrimRatio() float64 {
+	if x != nil {
+		return x.TrimRatio
+	}
+	return 0
+}
+
+func (x *DecisionPolicy) GetRebalance() string {
+	if x != nil {
+		return x.Rebalance
+	}
+	return ""
+}
+
+func (x *DecisionPolicy) GetFreezeDrawdown() float64 {
+	if x != nil {
+		return x.FreezeDrawdown
+	}
+	return 0
+}
+
+func (x *DecisionPolicy) GetLiquidateDrawdown() float64 {
+	if x != nil {
+		return x.LiquidateDrawdown
+	}
+	return 0
+}
+
 type BacktestConfig struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
+	TradingPlan      *tradingplan.Plan      `protobuf:"bytes,9,opt,name=trading_plan,json=tradingPlan,proto3" json:"trading_plan,omitempty"`
+	DecisionPolicy   *DecisionPolicy        `protobuf:"bytes,8,opt,name=decision_policy,json=decisionPolicy,proto3" json:"decision_policy,omitempty"`
 	JobId            int64                  `protobuf:"varint,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
 	CommissionRate   float64                `protobuf:"fixed64,2,opt,name=commission_rate,json=commissionRate,proto3" json:"commission_rate,omitempty"`
 	SlippageRate     float64                `protobuf:"fixed64,3,opt,name=slippage_rate,json=slippageRate,proto3" json:"slippage_rate,omitempty"`
@@ -293,7 +412,7 @@ type BacktestConfig struct {
 
 func (x *BacktestConfig) Reset() {
 	*x = BacktestConfig{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[2]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -305,7 +424,7 @@ func (x *BacktestConfig) String() string {
 func (*BacktestConfig) ProtoMessage() {}
 
 func (x *BacktestConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[2]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -318,7 +437,21 @@ func (x *BacktestConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BacktestConfig.ProtoReflect.Descriptor instead.
 func (*BacktestConfig) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{2}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BacktestConfig) GetTradingPlan() *tradingplan.Plan {
+	if x != nil {
+		return x.TradingPlan
+	}
+	return nil
+}
+
+func (x *BacktestConfig) GetDecisionPolicy() *DecisionPolicy {
+	if x != nil {
+		return x.DecisionPolicy
+	}
+	return nil
 }
 
 func (x *BacktestConfig) GetJobId() int64 {
@@ -388,7 +521,7 @@ type PerformanceReport struct {
 
 func (x *PerformanceReport) Reset() {
 	*x = PerformanceReport{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[3]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -400,7 +533,7 @@ func (x *PerformanceReport) String() string {
 func (*PerformanceReport) ProtoMessage() {}
 
 func (x *PerformanceReport) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[3]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -413,7 +546,7 @@ func (x *PerformanceReport) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformanceReport.ProtoReflect.Descriptor instead.
 func (*PerformanceReport) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{3}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PerformanceReport) GetJobId() int64 {
@@ -498,7 +631,7 @@ type EquityPoint struct {
 
 func (x *EquityPoint) Reset() {
 	*x = EquityPoint{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[4]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -510,7 +643,7 @@ func (x *EquityPoint) String() string {
 func (*EquityPoint) ProtoMessage() {}
 
 func (x *EquityPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[4]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -523,7 +656,7 @@ func (x *EquityPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EquityPoint.ProtoReflect.Descriptor instead.
 func (*EquityPoint) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{4}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *EquityPoint) GetTradeDate() string {
@@ -569,7 +702,7 @@ type Trade struct {
 
 func (x *Trade) Reset() {
 	*x = Trade{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[5]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -581,7 +714,7 @@ func (x *Trade) String() string {
 func (*Trade) ProtoMessage() {}
 
 func (x *Trade) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[5]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -594,7 +727,7 @@ func (x *Trade) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Trade.ProtoReflect.Descriptor instead.
 func (*Trade) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{5}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Trade) GetId() int64 {
@@ -666,7 +799,7 @@ type Order struct {
 
 func (x *Order) Reset() {
 	*x = Order{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[6]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -678,7 +811,7 @@ func (x *Order) String() string {
 func (*Order) ProtoMessage() {}
 
 func (x *Order) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[6]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -691,7 +824,7 @@ func (x *Order) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Order.ProtoReflect.Descriptor instead.
 func (*Order) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{6}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Order) GetId() int64 {
@@ -794,7 +927,7 @@ type Position struct {
 
 func (x *Position) Reset() {
 	*x = Position{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[7]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -806,7 +939,7 @@ func (x *Position) String() string {
 func (*Position) ProtoMessage() {}
 
 func (x *Position) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[7]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -819,7 +952,7 @@ func (x *Position) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Position.ProtoReflect.Descriptor instead.
 func (*Position) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{7}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Position) GetId() int64 {
@@ -879,21 +1012,23 @@ func (x *Position) GetTradeDate() string {
 }
 
 type CreateBacktestRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	StrategyId      int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
-	VersionId       int64                  `protobuf:"varint,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	StartDate       string                 `protobuf:"bytes,3,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
-	EndDate         string                 `protobuf:"bytes,4,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
-	ExecutionMode   string                 `protobuf:"bytes,5,opt,name=execution_mode,json=executionMode,proto3" json:"execution_mode,omitempty"`
-	RebalancePeriod string                 `protobuf:"bytes,6,opt,name=rebalance_period,json=rebalancePeriod,proto3" json:"rebalance_period,omitempty"`
-	FormulaProfile  string                 `protobuf:"bytes,7,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	RequirePlanVersion int32                  `protobuf:"varint,9,opt,name=require_plan_version,json=requirePlanVersion,proto3" json:"require_plan_version,omitempty"`
+	DecisionPolicy     *DecisionPolicy        `protobuf:"bytes,8,opt,name=decision_policy,json=decisionPolicy,proto3" json:"decision_policy,omitempty"`
+	StrategyId         int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId          int64                  `protobuf:"varint,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	StartDate          string                 `protobuf:"bytes,3,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	EndDate            string                 `protobuf:"bytes,4,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
+	ExecutionMode      string                 `protobuf:"bytes,5,opt,name=execution_mode,json=executionMode,proto3" json:"execution_mode,omitempty"`
+	RebalancePeriod    string                 `protobuf:"bytes,6,opt,name=rebalance_period,json=rebalancePeriod,proto3" json:"rebalance_period,omitempty"`
+	FormulaProfile     string                 `protobuf:"bytes,7,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CreateBacktestRequest) Reset() {
 	*x = CreateBacktestRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[8]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -905,7 +1040,7 @@ func (x *CreateBacktestRequest) String() string {
 func (*CreateBacktestRequest) ProtoMessage() {}
 
 func (x *CreateBacktestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[8]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -918,7 +1053,21 @@ func (x *CreateBacktestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBacktestRequest.ProtoReflect.Descriptor instead.
 func (*CreateBacktestRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{8}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CreateBacktestRequest) GetRequirePlanVersion() int32 {
+	if x != nil {
+		return x.RequirePlanVersion
+	}
+	return 0
+}
+
+func (x *CreateBacktestRequest) GetDecisionPolicy() *DecisionPolicy {
+	if x != nil {
+		return x.DecisionPolicy
+	}
+	return nil
 }
 
 func (x *CreateBacktestRequest) GetStrategyId() int64 {
@@ -979,7 +1128,7 @@ type CreateBacktestResponse struct {
 
 func (x *CreateBacktestResponse) Reset() {
 	*x = CreateBacktestResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[9]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -991,7 +1140,7 @@ func (x *CreateBacktestResponse) String() string {
 func (*CreateBacktestResponse) ProtoMessage() {}
 
 func (x *CreateBacktestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[9]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1004,7 +1153,7 @@ func (x *CreateBacktestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateBacktestResponse.ProtoReflect.Descriptor instead.
 func (*CreateBacktestResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{9}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CreateBacktestResponse) GetJobId() int64 {
@@ -1023,7 +1172,7 @@ type GetBacktestRequest struct {
 
 func (x *GetBacktestRequest) Reset() {
 	*x = GetBacktestRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[10]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1035,7 +1184,7 @@ func (x *GetBacktestRequest) String() string {
 func (*GetBacktestRequest) ProtoMessage() {}
 
 func (x *GetBacktestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[10]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1048,7 +1197,7 @@ func (x *GetBacktestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBacktestRequest.ProtoReflect.Descriptor instead.
 func (*GetBacktestRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{10}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GetBacktestRequest) GetJobId() int64 {
@@ -1068,7 +1217,7 @@ type GetBacktestResponse struct {
 
 func (x *GetBacktestResponse) Reset() {
 	*x = GetBacktestResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[11]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1080,7 +1229,7 @@ func (x *GetBacktestResponse) String() string {
 func (*GetBacktestResponse) ProtoMessage() {}
 
 func (x *GetBacktestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[11]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1093,7 +1242,7 @@ func (x *GetBacktestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetBacktestResponse.ProtoReflect.Descriptor instead.
 func (*GetBacktestResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{11}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GetBacktestResponse) GetJob() *BacktestJob {
@@ -1119,7 +1268,7 @@ type CancelBacktestRequest struct {
 
 func (x *CancelBacktestRequest) Reset() {
 	*x = CancelBacktestRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[12]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1131,7 +1280,7 @@ func (x *CancelBacktestRequest) String() string {
 func (*CancelBacktestRequest) ProtoMessage() {}
 
 func (x *CancelBacktestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[12]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1144,7 +1293,7 @@ func (x *CancelBacktestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelBacktestRequest.ProtoReflect.Descriptor instead.
 func (*CancelBacktestRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{12}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CancelBacktestRequest) GetJobId() int64 {
@@ -1162,7 +1311,7 @@ type CancelBacktestResponse struct {
 
 func (x *CancelBacktestResponse) Reset() {
 	*x = CancelBacktestResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[13]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1174,7 +1323,7 @@ func (x *CancelBacktestResponse) String() string {
 func (*CancelBacktestResponse) ProtoMessage() {}
 
 func (x *CancelBacktestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[13]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1187,7 +1336,7 @@ func (x *CancelBacktestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelBacktestResponse.ProtoReflect.Descriptor instead.
 func (*CancelBacktestResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{13}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{14}
 }
 
 type RetryBacktestRequest struct {
@@ -1199,7 +1348,7 @@ type RetryBacktestRequest struct {
 
 func (x *RetryBacktestRequest) Reset() {
 	*x = RetryBacktestRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[14]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1211,7 +1360,7 @@ func (x *RetryBacktestRequest) String() string {
 func (*RetryBacktestRequest) ProtoMessage() {}
 
 func (x *RetryBacktestRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[14]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1224,7 +1373,7 @@ func (x *RetryBacktestRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryBacktestRequest.ProtoReflect.Descriptor instead.
 func (*RetryBacktestRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{14}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *RetryBacktestRequest) GetJobId() int64 {
@@ -1243,7 +1392,7 @@ type RetryBacktestResponse struct {
 
 func (x *RetryBacktestResponse) Reset() {
 	*x = RetryBacktestResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[15]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1255,7 +1404,7 @@ func (x *RetryBacktestResponse) String() string {
 func (*RetryBacktestResponse) ProtoMessage() {}
 
 func (x *RetryBacktestResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[15]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1268,7 +1417,7 @@ func (x *RetryBacktestResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetryBacktestResponse.ProtoReflect.Descriptor instead.
 func (*RetryBacktestResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{15}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RetryBacktestResponse) GetJob() *BacktestJob {
@@ -1287,7 +1436,7 @@ type GetReportRequest struct {
 
 func (x *GetReportRequest) Reset() {
 	*x = GetReportRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[16]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1299,7 +1448,7 @@ func (x *GetReportRequest) String() string {
 func (*GetReportRequest) ProtoMessage() {}
 
 func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[16]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1312,7 +1461,7 @@ func (x *GetReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportRequest.ProtoReflect.Descriptor instead.
 func (*GetReportRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{16}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetReportRequest) GetJobId() int64 {
@@ -1331,7 +1480,7 @@ type GetReportResponse struct {
 
 func (x *GetReportResponse) Reset() {
 	*x = GetReportResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[17]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1343,7 +1492,7 @@ func (x *GetReportResponse) String() string {
 func (*GetReportResponse) ProtoMessage() {}
 
 func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[17]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1356,7 +1505,7 @@ func (x *GetReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetReportResponse.ProtoReflect.Descriptor instead.
 func (*GetReportResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{17}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetReportResponse) GetReport() *PerformanceReport {
@@ -1377,7 +1526,7 @@ type GetTradesRequest struct {
 
 func (x *GetTradesRequest) Reset() {
 	*x = GetTradesRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[18]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1538,7 @@ func (x *GetTradesRequest) String() string {
 func (*GetTradesRequest) ProtoMessage() {}
 
 func (x *GetTradesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[18]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1551,7 @@ func (x *GetTradesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTradesRequest.ProtoReflect.Descriptor instead.
 func (*GetTradesRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{18}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GetTradesRequest) GetJobId() int64 {
@@ -1437,7 +1586,7 @@ type GetOrdersRequest struct {
 
 func (x *GetOrdersRequest) Reset() {
 	*x = GetOrdersRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[19]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1449,7 +1598,7 @@ func (x *GetOrdersRequest) String() string {
 func (*GetOrdersRequest) ProtoMessage() {}
 
 func (x *GetOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[19]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1462,7 +1611,7 @@ func (x *GetOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrdersRequest.ProtoReflect.Descriptor instead.
 func (*GetOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{19}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GetOrdersRequest) GetJobId() int64 {
@@ -1496,7 +1645,7 @@ type GetOrdersResponse struct {
 
 func (x *GetOrdersResponse) Reset() {
 	*x = GetOrdersResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[20]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1508,7 +1657,7 @@ func (x *GetOrdersResponse) String() string {
 func (*GetOrdersResponse) ProtoMessage() {}
 
 func (x *GetOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[20]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1521,7 +1670,7 @@ func (x *GetOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetOrdersResponse.ProtoReflect.Descriptor instead.
 func (*GetOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{20}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GetOrdersResponse) GetOrders() []*Order {
@@ -1548,7 +1697,7 @@ type GetTradesResponse struct {
 
 func (x *GetTradesResponse) Reset() {
 	*x = GetTradesResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[21]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1560,7 +1709,7 @@ func (x *GetTradesResponse) String() string {
 func (*GetTradesResponse) ProtoMessage() {}
 
 func (x *GetTradesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[21]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1573,7 +1722,7 @@ func (x *GetTradesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTradesResponse.ProtoReflect.Descriptor instead.
 func (*GetTradesResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{21}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GetTradesResponse) GetTrades() []*Trade {
@@ -1600,7 +1749,7 @@ type GetPositionsRequest struct {
 
 func (x *GetPositionsRequest) Reset() {
 	*x = GetPositionsRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[22]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1612,7 +1761,7 @@ func (x *GetPositionsRequest) String() string {
 func (*GetPositionsRequest) ProtoMessage() {}
 
 func (x *GetPositionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[22]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1625,7 +1774,7 @@ func (x *GetPositionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPositionsRequest.ProtoReflect.Descriptor instead.
 func (*GetPositionsRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{22}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetPositionsRequest) GetJobId() int64 {
@@ -1651,7 +1800,7 @@ type GetPositionsResponse struct {
 
 func (x *GetPositionsResponse) Reset() {
 	*x = GetPositionsResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[23]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1663,7 +1812,7 @@ func (x *GetPositionsResponse) String() string {
 func (*GetPositionsResponse) ProtoMessage() {}
 
 func (x *GetPositionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[23]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1676,7 +1825,7 @@ func (x *GetPositionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPositionsResponse.ProtoReflect.Descriptor instead.
 func (*GetPositionsResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{23}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetPositionsResponse) GetPositions() []*Position {
@@ -1698,7 +1847,7 @@ type ExplanationSignal struct {
 
 func (x *ExplanationSignal) Reset() {
 	*x = ExplanationSignal{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[24]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1710,7 +1859,7 @@ func (x *ExplanationSignal) String() string {
 func (*ExplanationSignal) ProtoMessage() {}
 
 func (x *ExplanationSignal) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[24]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1723,7 +1872,7 @@ func (x *ExplanationSignal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplanationSignal.ProtoReflect.Descriptor instead.
 func (*ExplanationSignal) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{24}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ExplanationSignal) GetStockCode() string {
@@ -1768,7 +1917,7 @@ type ExplanationOrder struct {
 
 func (x *ExplanationOrder) Reset() {
 	*x = ExplanationOrder{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[25]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1780,7 +1929,7 @@ func (x *ExplanationOrder) String() string {
 func (*ExplanationOrder) ProtoMessage() {}
 
 func (x *ExplanationOrder) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[25]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1793,7 +1942,7 @@ func (x *ExplanationOrder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplanationOrder.ProtoReflect.Descriptor instead.
 func (*ExplanationOrder) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{25}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ExplanationOrder) GetStockCode() string {
@@ -1851,7 +2000,7 @@ type ExplanationTrade struct {
 
 func (x *ExplanationTrade) Reset() {
 	*x = ExplanationTrade{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[26]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1863,7 +2012,7 @@ func (x *ExplanationTrade) String() string {
 func (*ExplanationTrade) ProtoMessage() {}
 
 func (x *ExplanationTrade) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[26]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1876,7 +2025,7 @@ func (x *ExplanationTrade) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplanationTrade.ProtoReflect.Descriptor instead.
 func (*ExplanationTrade) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{26}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ExplanationTrade) GetStockCode() string {
@@ -1926,7 +2075,7 @@ type ExplanationPortfolio struct {
 
 func (x *ExplanationPortfolio) Reset() {
 	*x = ExplanationPortfolio{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[27]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1938,7 +2087,7 @@ func (x *ExplanationPortfolio) String() string {
 func (*ExplanationPortfolio) ProtoMessage() {}
 
 func (x *ExplanationPortfolio) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[27]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1951,7 +2100,7 @@ func (x *ExplanationPortfolio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplanationPortfolio.ProtoReflect.Descriptor instead.
 func (*ExplanationPortfolio) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{27}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ExplanationPortfolio) GetCash() float64 {
@@ -2003,7 +2152,7 @@ type BacktestExplanation struct {
 
 func (x *BacktestExplanation) Reset() {
 	*x = BacktestExplanation{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[28]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2015,7 +2164,7 @@ func (x *BacktestExplanation) String() string {
 func (*BacktestExplanation) ProtoMessage() {}
 
 func (x *BacktestExplanation) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[28]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2028,7 +2177,7 @@ func (x *BacktestExplanation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BacktestExplanation.ProtoReflect.Descriptor instead.
 func (*BacktestExplanation) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{28}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *BacktestExplanation) GetJobId() int64 {
@@ -2132,7 +2281,7 @@ type GetExplanationsRequest struct {
 
 func (x *GetExplanationsRequest) Reset() {
 	*x = GetExplanationsRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[29]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2144,7 +2293,7 @@ func (x *GetExplanationsRequest) String() string {
 func (*GetExplanationsRequest) ProtoMessage() {}
 
 func (x *GetExplanationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[29]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2157,7 +2306,7 @@ func (x *GetExplanationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExplanationsRequest.ProtoReflect.Descriptor instead.
 func (*GetExplanationsRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{29}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetExplanationsRequest) GetJobId() int64 {
@@ -2183,7 +2332,7 @@ type GetExplanationsResponse struct {
 
 func (x *GetExplanationsResponse) Reset() {
 	*x = GetExplanationsResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[30]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2195,7 +2344,7 @@ func (x *GetExplanationsResponse) String() string {
 func (*GetExplanationsResponse) ProtoMessage() {}
 
 func (x *GetExplanationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[30]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2208,7 +2357,7 @@ func (x *GetExplanationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExplanationsResponse.ProtoReflect.Descriptor instead.
 func (*GetExplanationsResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{30}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *GetExplanationsResponse) GetItems() []*BacktestExplanation {
@@ -2219,19 +2368,21 @@ func (x *GetExplanationsResponse) GetItems() []*BacktestExplanation {
 }
 
 type ListBacktestsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	Limit         int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
-	StrategyId    int64                  `protobuf:"varint,4,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
-	VersionId     int64                  `protobuf:"varint,5,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	SummaryVersionIds []int64                `protobuf:"varint,6,rep,packed,name=summary_version_ids,json=summaryVersionIds,proto3" json:"summary_version_ids,omitempty"`
+	IncludeSummary    bool                   `protobuf:"varint,7,opt,name=include_summary,json=includeSummary,proto3" json:"include_summary,omitempty"`
+	UserId            int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Cursor            *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit             int32                  `protobuf:"varint,3,opt,name=limit,proto3" json:"limit,omitempty"`
+	StrategyId        int64                  `protobuf:"varint,4,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId         int64                  `protobuf:"varint,5,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ListBacktestsRequest) Reset() {
 	*x = ListBacktestsRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[31]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2243,7 +2394,7 @@ func (x *ListBacktestsRequest) String() string {
 func (*ListBacktestsRequest) ProtoMessage() {}
 
 func (x *ListBacktestsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[31]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2256,7 +2407,21 @@ func (x *ListBacktestsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBacktestsRequest.ProtoReflect.Descriptor instead.
 func (*ListBacktestsRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{31}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ListBacktestsRequest) GetSummaryVersionIds() []int64 {
+	if x != nil {
+		return x.SummaryVersionIds
+	}
+	return nil
+}
+
+func (x *ListBacktestsRequest) GetIncludeSummary() bool {
+	if x != nil {
+		return x.IncludeSummary
+	}
+	return false
 }
 
 func (x *ListBacktestsRequest) GetUserId() int64 {
@@ -2295,16 +2460,18 @@ func (x *ListBacktestsRequest) GetVersionId() int64 {
 }
 
 type ListBacktestsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Jobs          []*BacktestJob         `protobuf:"bytes,1,rep,name=jobs,proto3" json:"jobs,omitempty"`
-	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Summaries            []*RunSummary          `protobuf:"bytes,4,rep,name=summaries,proto3" json:"summaries,omitempty"`
+	SupportedPlanVersion int32                  `protobuf:"varint,3,opt,name=supported_plan_version,json=supportedPlanVersion,proto3" json:"supported_plan_version,omitempty"`
+	Jobs                 []*BacktestJob         `protobuf:"bytes,1,rep,name=jobs,proto3" json:"jobs,omitempty"`
+	Cursor               *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *ListBacktestsResponse) Reset() {
 	*x = ListBacktestsResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2316,7 +2483,7 @@ func (x *ListBacktestsResponse) String() string {
 func (*ListBacktestsResponse) ProtoMessage() {}
 
 func (x *ListBacktestsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[32]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2329,7 +2496,21 @@ func (x *ListBacktestsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBacktestsResponse.ProtoReflect.Descriptor instead.
 func (*ListBacktestsResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{32}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ListBacktestsResponse) GetSummaries() []*RunSummary {
+	if x != nil {
+		return x.Summaries
+	}
+	return nil
+}
+
+func (x *ListBacktestsResponse) GetSupportedPlanVersion() int32 {
+	if x != nil {
+		return x.SupportedPlanVersion
+	}
+	return 0
 }
 
 func (x *ListBacktestsResponse) GetJobs() []*BacktestJob {
@@ -2355,7 +2536,7 @@ type CountBacktestsRequest struct {
 
 func (x *CountBacktestsRequest) Reset() {
 	*x = CountBacktestsRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2367,7 +2548,7 @@ func (x *CountBacktestsRequest) String() string {
 func (*CountBacktestsRequest) ProtoMessage() {}
 
 func (x *CountBacktestsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[33]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2380,7 +2561,7 @@ func (x *CountBacktestsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountBacktestsRequest.ProtoReflect.Descriptor instead.
 func (*CountBacktestsRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{33}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CountBacktestsRequest) GetUserId() int64 {
@@ -2399,7 +2580,7 @@ type CountBacktestsResponse struct {
 
 func (x *CountBacktestsResponse) Reset() {
 	*x = CountBacktestsResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[34]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2592,7 @@ func (x *CountBacktestsResponse) String() string {
 func (*CountBacktestsResponse) ProtoMessage() {}
 
 func (x *CountBacktestsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[34]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2424,7 +2605,7 @@ func (x *CountBacktestsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CountBacktestsResponse.ProtoReflect.Descriptor instead.
 func (*CountBacktestsResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{34}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CountBacktestsResponse) GetCount() int64 {
@@ -2445,7 +2626,7 @@ type GetDashboardMetricsRequest struct {
 
 func (x *GetDashboardMetricsRequest) Reset() {
 	*x = GetDashboardMetricsRequest{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[35]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2457,7 +2638,7 @@ func (x *GetDashboardMetricsRequest) String() string {
 func (*GetDashboardMetricsRequest) ProtoMessage() {}
 
 func (x *GetDashboardMetricsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[35]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2470,7 +2651,7 @@ func (x *GetDashboardMetricsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardMetricsRequest.ProtoReflect.Descriptor instead.
 func (*GetDashboardMetricsRequest) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{35}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GetDashboardMetricsRequest) GetActiveSinceUnix() int64 {
@@ -2504,7 +2685,7 @@ type GetDashboardMetricsResponse struct {
 
 func (x *GetDashboardMetricsResponse) Reset() {
 	*x = GetDashboardMetricsResponse{}
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[36]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2516,7 +2697,7 @@ func (x *GetDashboardMetricsResponse) String() string {
 func (*GetDashboardMetricsResponse) ProtoMessage() {}
 
 func (x *GetDashboardMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_backtest_v1_backtest_proto_msgTypes[36]
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2529,7 +2710,7 @@ func (x *GetDashboardMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDashboardMetricsResponse.ProtoReflect.Descriptor instead.
 func (*GetDashboardMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{36}
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetDashboardMetricsResponse) GetActiveStrategies() int64 {
@@ -2546,11 +2727,127 @@ func (x *GetDashboardMetricsResponse) GetTodayBacktests() int64 {
 	return 0
 }
 
+type RunSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         int64                  `protobuf:"varint,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	StrategyId    int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId     int64                  `protobuf:"varint,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	FinishedAt    int64                  `protobuf:"varint,4,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	TotalReturn   float64                `protobuf:"fixed64,5,opt,name=total_return,json=totalReturn,proto3" json:"total_return,omitempty"`
+	SharpeRatio   float64                `protobuf:"fixed64,6,opt,name=sharpe_ratio,json=sharpeRatio,proto3" json:"sharpe_ratio,omitempty"`
+	MaxDrawdown   float64                `protobuf:"fixed64,7,opt,name=max_drawdown,json=maxDrawdown,proto3" json:"max_drawdown,omitempty"`
+	Spark         []float64              `protobuf:"fixed64,8,rep,packed,name=spark,proto3" json:"spark,omitempty"`
+	Status        string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
+	HasReport     bool                   `protobuf:"varint,10,opt,name=has_report,json=hasReport,proto3" json:"has_report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RunSummary) Reset() {
+	*x = RunSummary{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunSummary) ProtoMessage() {}
+
+func (x *RunSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunSummary.ProtoReflect.Descriptor instead.
+func (*RunSummary) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *RunSummary) GetJobId() int64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *RunSummary) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+func (x *RunSummary) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *RunSummary) GetFinishedAt() int64 {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return 0
+}
+
+func (x *RunSummary) GetTotalReturn() float64 {
+	if x != nil {
+		return x.TotalReturn
+	}
+	return 0
+}
+
+func (x *RunSummary) GetSharpeRatio() float64 {
+	if x != nil {
+		return x.SharpeRatio
+	}
+	return 0
+}
+
+func (x *RunSummary) GetMaxDrawdown() float64 {
+	if x != nil {
+		return x.MaxDrawdown
+	}
+	return 0
+}
+
+func (x *RunSummary) GetSpark() []float64 {
+	if x != nil {
+		return x.Spark
+	}
+	return nil
+}
+
+func (x *RunSummary) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *RunSummary) GetHasReport() bool {
+	if x != nil {
+		return x.HasReport
+	}
+	return false
+}
+
 var File_api_backtest_v1_backtest_proto protoreflect.FileDescriptor
 
 const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\n" +
-	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1aapi/common/v1/common.proto\"\x89\x05\n" +
+	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1dapi/tradingplan/v1/plan.proto\x1a\x1aapi/common/v1/common.proto\"\x89\x05\n" +
 	"\vBacktestJob\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
@@ -2581,8 +2878,23 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\rsource_job_id\x18\x01 \x01(\x03R\vsourceJobId\x12\"\n" +
 	"\rtarget_job_id\x18\x02 \x01(\x03R\vtargetJobId\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\x12\x16\n" +
-	"\x06reason\x18\x04 \x01(\tR\x06reason\"\x90\x02\n" +
-	"\x0eBacktestConfig\x12\x15\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\"\xd5\x02\n" +
+	"\x0eDecisionPolicy\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12#\n" +
+	"\rmax_positions\x18\x02 \x01(\x05R\fmaxPositions\x12!\n" +
+	"\fbudget_ratio\x18\x03 \x01(\x01R\vbudgetRatio\x12\x14\n" +
+	"\x05steps\x18\x04 \x03(\x01R\x05steps\x12\x19\n" +
+	"\badd_rule\x18\x05 \x01(\tR\aaddRule\x12\x1b\n" +
+	"\ttrim_rule\x18\x06 \x01(\tR\btrimRule\x12\x1d\n" +
+	"\n" +
+	"trim_ratio\x18\a \x01(\x01R\ttrimRatio\x12\x1c\n" +
+	"\trebalance\x18\b \x01(\tR\trebalance\x12'\n" +
+	"\x0ffreeze_drawdown\x18\t \x01(\x01R\x0efreezeDrawdown\x12-\n" +
+	"\x12liquidate_drawdown\x18\n" +
+	" \x01(\x01R\x11liquidateDrawdown\"\x89\x03\n" +
+	"\x0eBacktestConfig\x124\n" +
+	"\ftrading_plan\x18\t \x01(\v2\x11.tradingplan.PlanR\vtradingPlan\x12A\n" +
+	"\x0fdecision_policy\x18\b \x01(\v2\x18.backtest.DecisionPolicyR\x0edecisionPolicy\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12'\n" +
 	"\x0fcommission_rate\x18\x02 \x01(\x01R\x0ecommissionRate\x12#\n" +
 	"\rslippage_rate\x18\x03 \x01(\x01R\fslippageRate\x12\x19\n" +
@@ -2651,8 +2963,10 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\fmarket_price\x18\x06 \x01(\x01R\vmarketPrice\x12!\n" +
 	"\fmarket_value\x18\a \x01(\x01R\vmarketValue\x12\x1d\n" +
 	"\n" +
-	"trade_date\x18\b \x01(\tR\ttradeDate\"\x8c\x02\n" +
-	"\x15CreateBacktestRequest\x12\x1f\n" +
+	"trade_date\x18\b \x01(\tR\ttradeDate\"\x81\x03\n" +
+	"\x15CreateBacktestRequest\x120\n" +
+	"\x14require_plan_version\x18\t \x01(\x05R\x12requirePlanVersion\x12A\n" +
+	"\x0fdecision_policy\x18\b \x01(\v2\x18.backtest.DecisionPolicyR\x0edecisionPolicy\x12\x1f\n" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\x12\x1d\n" +
 	"\n" +
@@ -2751,16 +3065,20 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\"N\n" +
 	"\x17GetExplanationsResponse\x123\n" +
-	"\x05items\x18\x01 \x03(\v2\x1d.backtest.BacktestExplanationR\x05items\"\xad\x01\n" +
-	"\x14ListBacktestsRequest\x12\x17\n" +
+	"\x05items\x18\x01 \x03(\v2\x1d.backtest.BacktestExplanationR\x05items\"\x86\x02\n" +
+	"\x14ListBacktestsRequest\x12.\n" +
+	"\x13summary_version_ids\x18\x06 \x03(\x03R\x11summaryVersionIds\x12'\n" +
+	"\x0finclude_summary\x18\a \x01(\bR\x0eincludeSummary\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12&\n" +
 	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\x03 \x01(\x05R\x05limit\x12\x1f\n" +
 	"\vstrategy_id\x18\x04 \x01(\x03R\n" +
 	"strategyId\x12\x1d\n" +
 	"\n" +
-	"version_id\x18\x05 \x01(\x03R\tversionId\"j\n" +
-	"\x15ListBacktestsResponse\x12)\n" +
+	"version_id\x18\x05 \x01(\x03R\tversionId\"\xd4\x01\n" +
+	"\x15ListBacktestsResponse\x122\n" +
+	"\tsummaries\x18\x04 \x03(\v2\x14.backtest.RunSummaryR\tsummaries\x124\n" +
+	"\x16supported_plan_version\x18\x03 \x01(\x05R\x14supportedPlanVersion\x12)\n" +
 	"\x04jobs\x18\x01 \x03(\v2\x15.backtest.BacktestJobR\x04jobs\x12&\n" +
 	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\"0\n" +
 	"\x15CountBacktestsRequest\x12\x17\n" +
@@ -2773,7 +3091,24 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x13tomorrow_start_unix\x18\x03 \x01(\x03R\x11tomorrowStartUnix\"s\n" +
 	"\x1bGetDashboardMetricsResponse\x12+\n" +
 	"\x11active_strategies\x18\x01 \x01(\x03R\x10activeStrategies\x12'\n" +
-	"\x0ftoday_backtests\x18\x02 \x01(\x03R\x0etodayBacktests2\xdd\a\n" +
+	"\x0ftoday_backtests\x18\x02 \x01(\x03R\x0etodayBacktests\"\xba\x02\n" +
+	"\n" +
+	"RunSummary\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x1f\n" +
+	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
+	"strategyId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x03 \x01(\x03R\tversionId\x12\x1f\n" +
+	"\vfinished_at\x18\x04 \x01(\x03R\n" +
+	"finishedAt\x12!\n" +
+	"\ftotal_return\x18\x05 \x01(\x01R\vtotalReturn\x12!\n" +
+	"\fsharpe_ratio\x18\x06 \x01(\x01R\vsharpeRatio\x12!\n" +
+	"\fmax_drawdown\x18\a \x01(\x01R\vmaxDrawdown\x12\x14\n" +
+	"\x05spark\x18\b \x03(\x01R\x05spark\x12\x16\n" +
+	"\x06status\x18\t \x01(\tR\x06status\x12\x1d\n" +
+	"\n" +
+	"has_report\x18\n" +
+	" \x01(\bR\thasReport2\xdd\a\n" +
 	"\x0fBacktestService\x12S\n" +
 	"\x0eCreateBacktest\x12\x1f.backtest.CreateBacktestRequest\x1a .backtest.CreateBacktestResponse\x12J\n" +
 	"\vGetBacktest\x12\x1c.backtest.GetBacktestRequest\x1a\x1d.backtest.GetBacktestResponse\x12S\n" +
@@ -2800,101 +3135,108 @@ func file_api_backtest_v1_backtest_proto_rawDescGZIP() []byte {
 	return file_api_backtest_v1_backtest_proto_rawDescData
 }
 
-var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*BacktestJob)(nil),                 // 0: backtest.BacktestJob
 	(*ReplayMigration)(nil),             // 1: backtest.ReplayMigration
-	(*BacktestConfig)(nil),              // 2: backtest.BacktestConfig
-	(*PerformanceReport)(nil),           // 3: backtest.PerformanceReport
-	(*EquityPoint)(nil),                 // 4: backtest.EquityPoint
-	(*Trade)(nil),                       // 5: backtest.Trade
-	(*Order)(nil),                       // 6: backtest.Order
-	(*Position)(nil),                    // 7: backtest.Position
-	(*CreateBacktestRequest)(nil),       // 8: backtest.CreateBacktestRequest
-	(*CreateBacktestResponse)(nil),      // 9: backtest.CreateBacktestResponse
-	(*GetBacktestRequest)(nil),          // 10: backtest.GetBacktestRequest
-	(*GetBacktestResponse)(nil),         // 11: backtest.GetBacktestResponse
-	(*CancelBacktestRequest)(nil),       // 12: backtest.CancelBacktestRequest
-	(*CancelBacktestResponse)(nil),      // 13: backtest.CancelBacktestResponse
-	(*RetryBacktestRequest)(nil),        // 14: backtest.RetryBacktestRequest
-	(*RetryBacktestResponse)(nil),       // 15: backtest.RetryBacktestResponse
-	(*GetReportRequest)(nil),            // 16: backtest.GetReportRequest
-	(*GetReportResponse)(nil),           // 17: backtest.GetReportResponse
-	(*GetTradesRequest)(nil),            // 18: backtest.GetTradesRequest
-	(*GetOrdersRequest)(nil),            // 19: backtest.GetOrdersRequest
-	(*GetOrdersResponse)(nil),           // 20: backtest.GetOrdersResponse
-	(*GetTradesResponse)(nil),           // 21: backtest.GetTradesResponse
-	(*GetPositionsRequest)(nil),         // 22: backtest.GetPositionsRequest
-	(*GetPositionsResponse)(nil),        // 23: backtest.GetPositionsResponse
-	(*ExplanationSignal)(nil),           // 24: backtest.ExplanationSignal
-	(*ExplanationOrder)(nil),            // 25: backtest.ExplanationOrder
-	(*ExplanationTrade)(nil),            // 26: backtest.ExplanationTrade
-	(*ExplanationPortfolio)(nil),        // 27: backtest.ExplanationPortfolio
-	(*BacktestExplanation)(nil),         // 28: backtest.BacktestExplanation
-	(*GetExplanationsRequest)(nil),      // 29: backtest.GetExplanationsRequest
-	(*GetExplanationsResponse)(nil),     // 30: backtest.GetExplanationsResponse
-	(*ListBacktestsRequest)(nil),        // 31: backtest.ListBacktestsRequest
-	(*ListBacktestsResponse)(nil),       // 32: backtest.ListBacktestsResponse
-	(*CountBacktestsRequest)(nil),       // 33: backtest.CountBacktestsRequest
-	(*CountBacktestsResponse)(nil),      // 34: backtest.CountBacktestsResponse
-	(*GetDashboardMetricsRequest)(nil),  // 35: backtest.GetDashboardMetricsRequest
-	(*GetDashboardMetricsResponse)(nil), // 36: backtest.GetDashboardMetricsResponse
-	(*v1.Cursor)(nil),                   // 37: common.Cursor
+	(*DecisionPolicy)(nil),              // 2: backtest.DecisionPolicy
+	(*BacktestConfig)(nil),              // 3: backtest.BacktestConfig
+	(*PerformanceReport)(nil),           // 4: backtest.PerformanceReport
+	(*EquityPoint)(nil),                 // 5: backtest.EquityPoint
+	(*Trade)(nil),                       // 6: backtest.Trade
+	(*Order)(nil),                       // 7: backtest.Order
+	(*Position)(nil),                    // 8: backtest.Position
+	(*CreateBacktestRequest)(nil),       // 9: backtest.CreateBacktestRequest
+	(*CreateBacktestResponse)(nil),      // 10: backtest.CreateBacktestResponse
+	(*GetBacktestRequest)(nil),          // 11: backtest.GetBacktestRequest
+	(*GetBacktestResponse)(nil),         // 12: backtest.GetBacktestResponse
+	(*CancelBacktestRequest)(nil),       // 13: backtest.CancelBacktestRequest
+	(*CancelBacktestResponse)(nil),      // 14: backtest.CancelBacktestResponse
+	(*RetryBacktestRequest)(nil),        // 15: backtest.RetryBacktestRequest
+	(*RetryBacktestResponse)(nil),       // 16: backtest.RetryBacktestResponse
+	(*GetReportRequest)(nil),            // 17: backtest.GetReportRequest
+	(*GetReportResponse)(nil),           // 18: backtest.GetReportResponse
+	(*GetTradesRequest)(nil),            // 19: backtest.GetTradesRequest
+	(*GetOrdersRequest)(nil),            // 20: backtest.GetOrdersRequest
+	(*GetOrdersResponse)(nil),           // 21: backtest.GetOrdersResponse
+	(*GetTradesResponse)(nil),           // 22: backtest.GetTradesResponse
+	(*GetPositionsRequest)(nil),         // 23: backtest.GetPositionsRequest
+	(*GetPositionsResponse)(nil),        // 24: backtest.GetPositionsResponse
+	(*ExplanationSignal)(nil),           // 25: backtest.ExplanationSignal
+	(*ExplanationOrder)(nil),            // 26: backtest.ExplanationOrder
+	(*ExplanationTrade)(nil),            // 27: backtest.ExplanationTrade
+	(*ExplanationPortfolio)(nil),        // 28: backtest.ExplanationPortfolio
+	(*BacktestExplanation)(nil),         // 29: backtest.BacktestExplanation
+	(*GetExplanationsRequest)(nil),      // 30: backtest.GetExplanationsRequest
+	(*GetExplanationsResponse)(nil),     // 31: backtest.GetExplanationsResponse
+	(*ListBacktestsRequest)(nil),        // 32: backtest.ListBacktestsRequest
+	(*ListBacktestsResponse)(nil),       // 33: backtest.ListBacktestsResponse
+	(*CountBacktestsRequest)(nil),       // 34: backtest.CountBacktestsRequest
+	(*CountBacktestsResponse)(nil),      // 35: backtest.CountBacktestsResponse
+	(*GetDashboardMetricsRequest)(nil),  // 36: backtest.GetDashboardMetricsRequest
+	(*GetDashboardMetricsResponse)(nil), // 37: backtest.GetDashboardMetricsResponse
+	(*RunSummary)(nil),                  // 38: backtest.RunSummary
+	(*tradingplan.Plan)(nil),            // 39: tradingplan.Plan
+	(*v1.Cursor)(nil),                   // 40: common.Cursor
 }
 var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	1,  // 0: backtest.BacktestJob.replay_migration:type_name -> backtest.ReplayMigration
-	4,  // 1: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
-	0,  // 2: backtest.GetBacktestResponse.job:type_name -> backtest.BacktestJob
-	2,  // 3: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
-	0,  // 4: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
-	3,  // 5: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
-	37, // 6: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
-	37, // 7: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
-	6,  // 8: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
-	37, // 9: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
-	5,  // 10: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
-	37, // 11: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
-	7,  // 12: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
-	24, // 13: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
-	24, // 14: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
-	24, // 15: backtest.BacktestExplanation.ranking_signals:type_name -> backtest.ExplanationSignal
-	25, // 16: backtest.BacktestExplanation.submitted_orders:type_name -> backtest.ExplanationOrder
-	25, // 17: backtest.BacktestExplanation.matched_orders:type_name -> backtest.ExplanationOrder
-	26, // 18: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
-	27, // 19: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
-	28, // 20: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
-	37, // 21: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
-	0,  // 22: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
-	37, // 23: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
-	8,  // 24: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
-	10, // 25: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
-	12, // 26: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
-	14, // 27: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
-	16, // 28: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
-	19, // 29: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
-	18, // 30: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
-	22, // 31: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
-	29, // 32: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
-	31, // 33: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
-	33, // 34: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
-	35, // 35: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
-	9,  // 36: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
-	11, // 37: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
-	13, // 38: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
-	15, // 39: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
-	17, // 40: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
-	20, // 41: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
-	21, // 42: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
-	23, // 43: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
-	30, // 44: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
-	32, // 45: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
-	34, // 46: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
-	36, // 47: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
-	36, // [36:48] is the sub-list for method output_type
-	24, // [24:36] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	39, // 1: backtest.BacktestConfig.trading_plan:type_name -> tradingplan.Plan
+	2,  // 2: backtest.BacktestConfig.decision_policy:type_name -> backtest.DecisionPolicy
+	5,  // 3: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
+	2,  // 4: backtest.CreateBacktestRequest.decision_policy:type_name -> backtest.DecisionPolicy
+	0,  // 5: backtest.GetBacktestResponse.job:type_name -> backtest.BacktestJob
+	3,  // 6: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
+	0,  // 7: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
+	4,  // 8: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
+	40, // 9: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
+	40, // 10: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
+	7,  // 11: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
+	40, // 12: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
+	6,  // 13: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
+	40, // 14: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
+	8,  // 15: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
+	25, // 16: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
+	25, // 17: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
+	25, // 18: backtest.BacktestExplanation.ranking_signals:type_name -> backtest.ExplanationSignal
+	26, // 19: backtest.BacktestExplanation.submitted_orders:type_name -> backtest.ExplanationOrder
+	26, // 20: backtest.BacktestExplanation.matched_orders:type_name -> backtest.ExplanationOrder
+	27, // 21: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
+	28, // 22: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
+	29, // 23: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
+	40, // 24: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
+	38, // 25: backtest.ListBacktestsResponse.summaries:type_name -> backtest.RunSummary
+	0,  // 26: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
+	40, // 27: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
+	9,  // 28: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
+	11, // 29: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
+	13, // 30: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
+	15, // 31: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
+	17, // 32: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
+	20, // 33: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
+	19, // 34: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
+	23, // 35: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
+	30, // 36: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
+	32, // 37: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
+	34, // 38: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
+	36, // 39: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
+	10, // 40: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
+	12, // 41: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
+	14, // 42: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
+	16, // 43: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
+	18, // 44: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
+	21, // 45: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
+	22, // 46: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
+	24, // 47: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
+	31, // 48: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
+	33, // 49: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
+	35, // 50: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
+	37, // 51: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
+	40, // [40:52] is the sub-list for method output_type
+	28, // [28:40] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_api_backtest_v1_backtest_proto_init() }
@@ -2908,7 +3250,7 @@ func file_api_backtest_v1_backtest_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_backtest_v1_backtest_proto_rawDesc), len(file_api_backtest_v1_backtest_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -76,6 +76,7 @@ func versionToProto(v *domversion.StrategyVersion) *pb.StrategyVersion {
 		PositionRule:   v.PositionRule,
 		RebalanceRule:  v.RebalanceRule,
 		RankingRule:    v.RankingRule,
+		TradingPlan:    v.TradingPlan.Clone(),
 		ChangeLog:      v.ChangeLog,
 		CreatedBy:      v.CreatedBy,
 		CreatedAt:      v.CreatedAt.Unix(),

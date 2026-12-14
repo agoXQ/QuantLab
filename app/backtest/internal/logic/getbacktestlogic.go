@@ -32,7 +32,7 @@ func (l *GetBacktestLogic) GetBacktest(in *pb.GetBacktestRequest) (*pb.GetBackte
 	return &pb.GetBacktestResponse{
 		Job: jobToProto(job),
 		Config: &pb.BacktestConfig{
-			JobId:            job.ID,
+			TradingPlan: job.Config.TradingPlan.Clone(), DecisionPolicy: writeDecision(job.Config.DecisionPolicy), JobId: job.ID,
 			CommissionRate:   job.Config.CommissionRate,
 			SlippageRate:     job.Config.SlippageRate,
 			TaxRate:          job.Config.StampDutyRate,

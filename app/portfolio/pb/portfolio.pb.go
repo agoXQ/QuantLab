@@ -22,8 +22,169 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type VersionKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PortfolioId   int64                  `protobuf:"varint,1,opt,name=portfolio_id,json=portfolioId,proto3" json:"portfolio_id,omitempty"`
+	Version       int32                  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VersionKey) Reset() {
+	*x = VersionKey{}
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VersionKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VersionKey) ProtoMessage() {}
+
+func (x *VersionKey) ProtoReflect() protoreflect.Message {
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VersionKey.ProtoReflect.Descriptor instead.
+func (*VersionKey) Descriptor() ([]byte, []int) {
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *VersionKey) GetPortfolioId() int64 {
+	if x != nil {
+		return x.PortfolioId
+	}
+	return 0
+}
+
+func (x *VersionKey) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type VersionPlan struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PortfolioId     int64                  `protobuf:"varint,1,opt,name=portfolio_id,json=portfolioId,proto3" json:"portfolio_id,omitempty"`
+	ExpectedVersion int32                  `protobuf:"varint,2,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
+	RequestId       string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	Name            string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	Members         []*PortfolioItem       `protobuf:"bytes,5,rep,name=members,proto3" json:"members,omitempty"`
+	Rebalance       string                 `protobuf:"bytes,6,opt,name=rebalance,proto3" json:"rebalance,omitempty"`
+	DrawdownUnits   int32                  `protobuf:"varint,7,opt,name=drawdown_units,json=drawdownUnits,proto3" json:"drawdown_units,omitempty"`
+	Version         int32                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
+	VersionId       int64                  `protobuf:"varint,9,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *VersionPlan) Reset() {
+	*x = VersionPlan{}
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VersionPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VersionPlan) ProtoMessage() {}
+
+func (x *VersionPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VersionPlan.ProtoReflect.Descriptor instead.
+func (*VersionPlan) Descriptor() ([]byte, []int) {
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *VersionPlan) GetPortfolioId() int64 {
+	if x != nil {
+		return x.PortfolioId
+	}
+	return 0
+}
+
+func (x *VersionPlan) GetExpectedVersion() int32 {
+	if x != nil {
+		return x.ExpectedVersion
+	}
+	return 0
+}
+
+func (x *VersionPlan) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *VersionPlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *VersionPlan) GetMembers() []*PortfolioItem {
+	if x != nil {
+		return x.Members
+	}
+	return nil
+}
+
+func (x *VersionPlan) GetRebalance() string {
+	if x != nil {
+		return x.Rebalance
+	}
+	return ""
+}
+
+func (x *VersionPlan) GetDrawdownUnits() int32 {
+	if x != nil {
+		return x.DrawdownUnits
+	}
+	return 0
+}
+
+func (x *VersionPlan) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *VersionPlan) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
 type Portfolio struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	DraftVersion   int32                  `protobuf:"varint,12,opt,name=draft_version,json=draftVersion,proto3" json:"draft_version,omitempty"`
 	Id             int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	OwnerId        int64                  `protobuf:"varint,2,opt,name=owner_id,json=ownerId,proto3" json:"owner_id,omitempty"`
 	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
@@ -41,7 +202,7 @@ type Portfolio struct {
 
 func (x *Portfolio) Reset() {
 	*x = Portfolio{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[0]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -53,7 +214,7 @@ func (x *Portfolio) String() string {
 func (*Portfolio) ProtoMessage() {}
 
 func (x *Portfolio) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[0]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -66,7 +227,14 @@ func (x *Portfolio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Portfolio.ProtoReflect.Descriptor instead.
 func (*Portfolio) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{0}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Portfolio) GetDraftVersion() int32 {
+	if x != nil {
+		return x.DraftVersion
+	}
+	return 0
 }
 
 func (x *Portfolio) GetId() int64 {
@@ -148,6 +316,8 @@ func (x *Portfolio) GetUpdatedAt() int64 {
 
 type PortfolioItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	VersionId     int64                  `protobuf:"varint,6,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	WeightUnits   int32                  `protobuf:"varint,7,opt,name=weight_units,json=weightUnits,proto3" json:"weight_units,omitempty"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	StrategyId    int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
 	Weight        float64                `protobuf:"fixed64,3,opt,name=weight,proto3" json:"weight,omitempty"`
@@ -159,7 +329,7 @@ type PortfolioItem struct {
 
 func (x *PortfolioItem) Reset() {
 	*x = PortfolioItem{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[1]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -171,7 +341,7 @@ func (x *PortfolioItem) String() string {
 func (*PortfolioItem) ProtoMessage() {}
 
 func (x *PortfolioItem) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[1]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -184,7 +354,21 @@ func (x *PortfolioItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortfolioItem.ProtoReflect.Descriptor instead.
 func (*PortfolioItem) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{1}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PortfolioItem) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *PortfolioItem) GetWeightUnits() int32 {
+	if x != nil {
+		return x.WeightUnits
+	}
+	return 0
 }
 
 func (x *PortfolioItem) GetId() int64 {
@@ -233,7 +417,7 @@ type RebalanceRule struct {
 
 func (x *RebalanceRule) Reset() {
 	*x = RebalanceRule{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[2]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -245,7 +429,7 @@ func (x *RebalanceRule) String() string {
 func (*RebalanceRule) ProtoMessage() {}
 
 func (x *RebalanceRule) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[2]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -258,7 +442,7 @@ func (x *RebalanceRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RebalanceRule.ProtoReflect.Descriptor instead.
 func (*RebalanceRule) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{2}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *RebalanceRule) GetFrequency() string {
@@ -296,7 +480,7 @@ type PortfolioAnalytics struct {
 
 func (x *PortfolioAnalytics) Reset() {
 	*x = PortfolioAnalytics{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[3]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -308,7 +492,7 @@ func (x *PortfolioAnalytics) String() string {
 func (*PortfolioAnalytics) ProtoMessage() {}
 
 func (x *PortfolioAnalytics) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[3]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -321,7 +505,7 @@ func (x *PortfolioAnalytics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortfolioAnalytics.ProtoReflect.Descriptor instead.
 func (*PortfolioAnalytics) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{3}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *PortfolioAnalytics) GetAnnualReturn() float64 {
@@ -377,7 +561,7 @@ type CreatePortfolioRequest struct {
 
 func (x *CreatePortfolioRequest) Reset() {
 	*x = CreatePortfolioRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[4]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -389,7 +573,7 @@ func (x *CreatePortfolioRequest) String() string {
 func (*CreatePortfolioRequest) ProtoMessage() {}
 
 func (x *CreatePortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[4]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -402,7 +586,7 @@ func (x *CreatePortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePortfolioRequest.ProtoReflect.Descriptor instead.
 func (*CreatePortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{4}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreatePortfolioRequest) GetName() string {
@@ -435,7 +619,7 @@ type CreatePortfolioResponse struct {
 
 func (x *CreatePortfolioResponse) Reset() {
 	*x = CreatePortfolioResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[5]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -447,7 +631,7 @@ func (x *CreatePortfolioResponse) String() string {
 func (*CreatePortfolioResponse) ProtoMessage() {}
 
 func (x *CreatePortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[5]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -460,7 +644,7 @@ func (x *CreatePortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreatePortfolioResponse.ProtoReflect.Descriptor instead.
 func (*CreatePortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{5}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CreatePortfolioResponse) GetPortfolioId() int64 {
@@ -479,7 +663,7 @@ type GetPortfolioRequest struct {
 
 func (x *GetPortfolioRequest) Reset() {
 	*x = GetPortfolioRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[6]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -491,7 +675,7 @@ func (x *GetPortfolioRequest) String() string {
 func (*GetPortfolioRequest) ProtoMessage() {}
 
 func (x *GetPortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[6]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -504,7 +688,7 @@ func (x *GetPortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPortfolioRequest.ProtoReflect.Descriptor instead.
 func (*GetPortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{6}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetPortfolioRequest) GetPortfolioId() int64 {
@@ -523,7 +707,7 @@ type GetPortfolioResponse struct {
 
 func (x *GetPortfolioResponse) Reset() {
 	*x = GetPortfolioResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[7]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -535,7 +719,7 @@ func (x *GetPortfolioResponse) String() string {
 func (*GetPortfolioResponse) ProtoMessage() {}
 
 func (x *GetPortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[7]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -548,7 +732,7 @@ func (x *GetPortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPortfolioResponse.ProtoReflect.Descriptor instead.
 func (*GetPortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{7}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetPortfolioResponse) GetPortfolio() *Portfolio {
@@ -570,7 +754,7 @@ type UpdatePortfolioRequest struct {
 
 func (x *UpdatePortfolioRequest) Reset() {
 	*x = UpdatePortfolioRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[8]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -582,7 +766,7 @@ func (x *UpdatePortfolioRequest) String() string {
 func (*UpdatePortfolioRequest) ProtoMessage() {}
 
 func (x *UpdatePortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[8]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -595,7 +779,7 @@ func (x *UpdatePortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePortfolioRequest.ProtoReflect.Descriptor instead.
 func (*UpdatePortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{8}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UpdatePortfolioRequest) GetPortfolioId() int64 {
@@ -634,7 +818,7 @@ type UpdatePortfolioResponse struct {
 
 func (x *UpdatePortfolioResponse) Reset() {
 	*x = UpdatePortfolioResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[9]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -646,7 +830,7 @@ func (x *UpdatePortfolioResponse) String() string {
 func (*UpdatePortfolioResponse) ProtoMessage() {}
 
 func (x *UpdatePortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[9]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -659,7 +843,7 @@ func (x *UpdatePortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdatePortfolioResponse.ProtoReflect.Descriptor instead.
 func (*UpdatePortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{9}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{11}
 }
 
 type DeletePortfolioRequest struct {
@@ -671,7 +855,7 @@ type DeletePortfolioRequest struct {
 
 func (x *DeletePortfolioRequest) Reset() {
 	*x = DeletePortfolioRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[10]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -683,7 +867,7 @@ func (x *DeletePortfolioRequest) String() string {
 func (*DeletePortfolioRequest) ProtoMessage() {}
 
 func (x *DeletePortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[10]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -696,7 +880,7 @@ func (x *DeletePortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePortfolioRequest.ProtoReflect.Descriptor instead.
 func (*DeletePortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{10}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *DeletePortfolioRequest) GetPortfolioId() int64 {
@@ -714,7 +898,7 @@ type DeletePortfolioResponse struct {
 
 func (x *DeletePortfolioResponse) Reset() {
 	*x = DeletePortfolioResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[11]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -726,7 +910,7 @@ func (x *DeletePortfolioResponse) String() string {
 func (*DeletePortfolioResponse) ProtoMessage() {}
 
 func (x *DeletePortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[11]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -739,7 +923,7 @@ func (x *DeletePortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePortfolioResponse.ProtoReflect.Descriptor instead.
 func (*DeletePortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{11}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{13}
 }
 
 type AddItemRequest struct {
@@ -753,7 +937,7 @@ type AddItemRequest struct {
 
 func (x *AddItemRequest) Reset() {
 	*x = AddItemRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[12]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -765,7 +949,7 @@ func (x *AddItemRequest) String() string {
 func (*AddItemRequest) ProtoMessage() {}
 
 func (x *AddItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[12]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -778,7 +962,7 @@ func (x *AddItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddItemRequest.ProtoReflect.Descriptor instead.
 func (*AddItemRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{12}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AddItemRequest) GetPortfolioId() int64 {
@@ -811,7 +995,7 @@ type AddItemResponse struct {
 
 func (x *AddItemResponse) Reset() {
 	*x = AddItemResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[13]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -823,7 +1007,7 @@ func (x *AddItemResponse) String() string {
 func (*AddItemResponse) ProtoMessage() {}
 
 func (x *AddItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[13]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -836,7 +1020,7 @@ func (x *AddItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddItemResponse.ProtoReflect.Descriptor instead.
 func (*AddItemResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{13}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *AddItemResponse) GetItemId() int64 {
@@ -856,7 +1040,7 @@ type RemoveItemRequest struct {
 
 func (x *RemoveItemRequest) Reset() {
 	*x = RemoveItemRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[14]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -868,7 +1052,7 @@ func (x *RemoveItemRequest) String() string {
 func (*RemoveItemRequest) ProtoMessage() {}
 
 func (x *RemoveItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[14]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -881,7 +1065,7 @@ func (x *RemoveItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveItemRequest.ProtoReflect.Descriptor instead.
 func (*RemoveItemRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{14}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RemoveItemRequest) GetPortfolioId() int64 {
@@ -906,7 +1090,7 @@ type RemoveItemResponse struct {
 
 func (x *RemoveItemResponse) Reset() {
 	*x = RemoveItemResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[15]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -918,7 +1102,7 @@ func (x *RemoveItemResponse) String() string {
 func (*RemoveItemResponse) ProtoMessage() {}
 
 func (x *RemoveItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[15]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -931,7 +1115,7 @@ func (x *RemoveItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveItemResponse.ProtoReflect.Descriptor instead.
 func (*RemoveItemResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{15}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{17}
 }
 
 type UpdateWeightsRequest struct {
@@ -944,7 +1128,7 @@ type UpdateWeightsRequest struct {
 
 func (x *UpdateWeightsRequest) Reset() {
 	*x = UpdateWeightsRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[16]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -956,7 +1140,7 @@ func (x *UpdateWeightsRequest) String() string {
 func (*UpdateWeightsRequest) ProtoMessage() {}
 
 func (x *UpdateWeightsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[16]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -969,7 +1153,7 @@ func (x *UpdateWeightsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWeightsRequest.ProtoReflect.Descriptor instead.
 func (*UpdateWeightsRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{16}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *UpdateWeightsRequest) GetPortfolioId() int64 {
@@ -996,7 +1180,7 @@ type WeightItem struct {
 
 func (x *WeightItem) Reset() {
 	*x = WeightItem{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[17]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1008,7 +1192,7 @@ func (x *WeightItem) String() string {
 func (*WeightItem) ProtoMessage() {}
 
 func (x *WeightItem) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[17]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1021,7 +1205,7 @@ func (x *WeightItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WeightItem.ProtoReflect.Descriptor instead.
 func (*WeightItem) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{17}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *WeightItem) GetStrategyId() int64 {
@@ -1046,7 +1230,7 @@ type UpdateWeightsResponse struct {
 
 func (x *UpdateWeightsResponse) Reset() {
 	*x = UpdateWeightsResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[18]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1058,7 +1242,7 @@ func (x *UpdateWeightsResponse) String() string {
 func (*UpdateWeightsResponse) ProtoMessage() {}
 
 func (x *UpdateWeightsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[18]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1071,19 +1255,20 @@ func (x *UpdateWeightsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWeightsResponse.ProtoReflect.Descriptor instead.
 func (*UpdateWeightsResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{18}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{20}
 }
 
 type PublishPortfolioRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PortfolioId   int64                  `protobuf:"varint,1,opt,name=portfolio_id,json=portfolioId,proto3" json:"portfolio_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PortfolioId     int64                  `protobuf:"varint,1,opt,name=portfolio_id,json=portfolioId,proto3" json:"portfolio_id,omitempty"`
+	ExpectedVersion int32                  `protobuf:"varint,2,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *PublishPortfolioRequest) Reset() {
 	*x = PublishPortfolioRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[19]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1095,7 +1280,7 @@ func (x *PublishPortfolioRequest) String() string {
 func (*PublishPortfolioRequest) ProtoMessage() {}
 
 func (x *PublishPortfolioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[19]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1108,12 +1293,19 @@ func (x *PublishPortfolioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishPortfolioRequest.ProtoReflect.Descriptor instead.
 func (*PublishPortfolioRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{19}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *PublishPortfolioRequest) GetPortfolioId() int64 {
 	if x != nil {
 		return x.PortfolioId
+	}
+	return 0
+}
+
+func (x *PublishPortfolioRequest) GetExpectedVersion() int32 {
+	if x != nil {
+		return x.ExpectedVersion
 	}
 	return 0
 }
@@ -1126,7 +1318,7 @@ type PublishPortfolioResponse struct {
 
 func (x *PublishPortfolioResponse) Reset() {
 	*x = PublishPortfolioResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[20]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1138,7 +1330,7 @@ func (x *PublishPortfolioResponse) String() string {
 func (*PublishPortfolioResponse) ProtoMessage() {}
 
 func (x *PublishPortfolioResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[20]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1151,7 +1343,7 @@ func (x *PublishPortfolioResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishPortfolioResponse.ProtoReflect.Descriptor instead.
 func (*PublishPortfolioResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{20}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{22}
 }
 
 type GetAnalyticsRequest struct {
@@ -1163,7 +1355,7 @@ type GetAnalyticsRequest struct {
 
 func (x *GetAnalyticsRequest) Reset() {
 	*x = GetAnalyticsRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[21]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1175,7 +1367,7 @@ func (x *GetAnalyticsRequest) String() string {
 func (*GetAnalyticsRequest) ProtoMessage() {}
 
 func (x *GetAnalyticsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[21]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1188,7 +1380,7 @@ func (x *GetAnalyticsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnalyticsRequest.ProtoReflect.Descriptor instead.
 func (*GetAnalyticsRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{21}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetAnalyticsRequest) GetPortfolioId() int64 {
@@ -1207,7 +1399,7 @@ type GetAnalyticsResponse struct {
 
 func (x *GetAnalyticsResponse) Reset() {
 	*x = GetAnalyticsResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[22]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1219,7 +1411,7 @@ func (x *GetAnalyticsResponse) String() string {
 func (*GetAnalyticsResponse) ProtoMessage() {}
 
 func (x *GetAnalyticsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[22]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1232,7 +1424,7 @@ func (x *GetAnalyticsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAnalyticsResponse.ProtoReflect.Descriptor instead.
 func (*GetAnalyticsResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{22}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetAnalyticsResponse) GetAnalytics() *PortfolioAnalytics {
@@ -1251,7 +1443,7 @@ type GetEquityCurveRequest struct {
 
 func (x *GetEquityCurveRequest) Reset() {
 	*x = GetEquityCurveRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[23]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1263,7 +1455,7 @@ func (x *GetEquityCurveRequest) String() string {
 func (*GetEquityCurveRequest) ProtoMessage() {}
 
 func (x *GetEquityCurveRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[23]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1276,7 +1468,7 @@ func (x *GetEquityCurveRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEquityCurveRequest.ProtoReflect.Descriptor instead.
 func (*GetEquityCurveRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{23}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetEquityCurveRequest) GetPortfolioId() int64 {
@@ -1297,7 +1489,7 @@ type EquityPoint struct {
 
 func (x *EquityPoint) Reset() {
 	*x = EquityPoint{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[24]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1309,7 +1501,7 @@ func (x *EquityPoint) String() string {
 func (*EquityPoint) ProtoMessage() {}
 
 func (x *EquityPoint) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[24]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1322,7 +1514,7 @@ func (x *EquityPoint) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EquityPoint.ProtoReflect.Descriptor instead.
 func (*EquityPoint) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{24}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *EquityPoint) GetTradeDate() string {
@@ -1355,7 +1547,7 @@ type GetEquityCurveResponse struct {
 
 func (x *GetEquityCurveResponse) Reset() {
 	*x = GetEquityCurveResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[25]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +1559,7 @@ func (x *GetEquityCurveResponse) String() string {
 func (*GetEquityCurveResponse) ProtoMessage() {}
 
 func (x *GetEquityCurveResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[25]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +1572,7 @@ func (x *GetEquityCurveResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEquityCurveResponse.ProtoReflect.Descriptor instead.
 func (*GetEquityCurveResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{25}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetEquityCurveResponse) GetPoints() []*EquityPoint {
@@ -1392,6 +1584,7 @@ func (x *GetEquityCurveResponse) GetPoints() []*EquityPoint {
 
 type ListPortfoliosRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	PublicOnly    bool                   `protobuf:"varint,5,opt,name=public_only,json=publicOnly,proto3" json:"public_only,omitempty"`
 	OwnerId       int64                  `protobuf:"varint,1,opt,name=owner_id,json=ownerId,proto3" json:"owner_id,omitempty"`
 	Status        v1.Status              `protobuf:"varint,2,opt,name=status,proto3,enum=common.Status" json:"status,omitempty"`
 	Cursor        *v1.Cursor             `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
@@ -1402,7 +1595,7 @@ type ListPortfoliosRequest struct {
 
 func (x *ListPortfoliosRequest) Reset() {
 	*x = ListPortfoliosRequest{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[26]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1414,7 +1607,7 @@ func (x *ListPortfoliosRequest) String() string {
 func (*ListPortfoliosRequest) ProtoMessage() {}
 
 func (x *ListPortfoliosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[26]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1427,7 +1620,14 @@ func (x *ListPortfoliosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPortfoliosRequest.ProtoReflect.Descriptor instead.
 func (*ListPortfoliosRequest) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{26}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListPortfoliosRequest) GetPublicOnly() bool {
+	if x != nil {
+		return x.PublicOnly
+	}
+	return false
 }
 
 func (x *ListPortfoliosRequest) GetOwnerId() int64 {
@@ -1468,7 +1668,7 @@ type ListPortfoliosResponse struct {
 
 func (x *ListPortfoliosResponse) Reset() {
 	*x = ListPortfoliosResponse{}
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[27]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1480,7 +1680,7 @@ func (x *ListPortfoliosResponse) String() string {
 func (*ListPortfoliosResponse) ProtoMessage() {}
 
 func (x *ListPortfoliosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[27]
+	mi := &file_api_portfolio_v1_portfolio_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1493,7 +1693,7 @@ func (x *ListPortfoliosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPortfoliosResponse.ProtoReflect.Descriptor instead.
 func (*ListPortfoliosResponse) Descriptor() ([]byte, []int) {
-	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{27}
+	return file_api_portfolio_v1_portfolio_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListPortfoliosResponse) GetPortfolios() []*Portfolio {
@@ -1514,8 +1714,25 @@ var File_api_portfolio_v1_portfolio_proto protoreflect.FileDescriptor
 
 const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"\n" +
-	" api/portfolio/v1/portfolio.proto\x12\tportfolio\x1a\x1aapi/common/v1/common.proto\"\xa0\x03\n" +
-	"\tPortfolio\x12\x0e\n" +
+	" api/portfolio/v1/portfolio.proto\x12\tportfolio\x1a\x1aapi/common/v1/common.proto\"I\n" +
+	"\n" +
+	"VersionKey\x12!\n" +
+	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\x05R\aversion\"\xc0\x02\n" +
+	"\vVersionPlan\x12!\n" +
+	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\x12)\n" +
+	"\x10expected_version\x18\x02 \x01(\x05R\x0fexpectedVersion\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x03 \x01(\tR\trequestId\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x122\n" +
+	"\amembers\x18\x05 \x03(\v2\x18.portfolio.PortfolioItemR\amembers\x12\x1c\n" +
+	"\trebalance\x18\x06 \x01(\tR\trebalance\x12%\n" +
+	"\x0edrawdown_units\x18\a \x01(\x05R\rdrawdownUnits\x12\x18\n" +
+	"\aversion\x18\b \x01(\x05R\aversion\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\t \x01(\x03R\tversionId\"\xc5\x03\n" +
+	"\tPortfolio\x12#\n" +
+	"\rdraft_version\x18\f \x01(\x05R\fdraftVersion\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x19\n" +
 	"\bowner_id\x18\x02 \x01(\x03R\aownerId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
@@ -1531,8 +1748,11 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"created_at\x18\n" +
 	" \x01(\x03R\tcreatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_at\x18\v \x01(\x03R\tupdatedAt\"\x9c\x01\n" +
-	"\rPortfolioItem\x12\x0e\n" +
+	"updated_at\x18\v \x01(\x03R\tupdatedAt\"\xde\x01\n" +
+	"\rPortfolioItem\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x06 \x01(\x03R\tversionId\x12!\n" +
+	"\fweight_units\x18\a \x01(\x05R\vweightUnits\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
 	"strategyId\x12\x16\n" +
@@ -1597,9 +1817,10 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\x12\x16\n" +
 	"\x06weight\x18\x02 \x01(\x01R\x06weight\"\x17\n" +
-	"\x15UpdateWeightsResponse\"<\n" +
+	"\x15UpdateWeightsResponse\"g\n" +
 	"\x17PublishPortfolioRequest\x12!\n" +
-	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\"\x1a\n" +
+	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\x12)\n" +
+	"\x10expected_version\x18\x02 \x01(\x05R\x0fexpectedVersion\"\x1a\n" +
 	"\x18PublishPortfolioResponse\"8\n" +
 	"\x13GetAnalyticsRequest\x12!\n" +
 	"\fportfolio_id\x18\x01 \x01(\x03R\vportfolioId\"S\n" +
@@ -1614,8 +1835,10 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"\vreturn_rate\x18\x03 \x01(\x01R\n" +
 	"returnRate\"H\n" +
 	"\x16GetEquityCurveResponse\x12.\n" +
-	"\x06points\x18\x01 \x03(\v2\x16.portfolio.EquityPointR\x06points\"\x98\x01\n" +
-	"\x15ListPortfoliosRequest\x12\x19\n" +
+	"\x06points\x18\x01 \x03(\v2\x16.portfolio.EquityPointR\x06points\"\xb9\x01\n" +
+	"\x15ListPortfoliosRequest\x12\x1f\n" +
+	"\vpublic_only\x18\x05 \x01(\bR\n" +
+	"publicOnly\x12\x19\n" +
 	"\bowner_id\x18\x01 \x01(\x03R\aownerId\x12&\n" +
 	"\x06status\x18\x02 \x01(\x0e2\x0e.common.StatusR\x06status\x12&\n" +
 	"\x06cursor\x18\x03 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
@@ -1624,8 +1847,10 @@ const file_api_portfolio_v1_portfolio_proto_rawDesc = "" +
 	"\n" +
 	"portfolios\x18\x01 \x03(\v2\x14.portfolio.PortfolioR\n" +
 	"portfolios\x12&\n" +
-	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor2\xae\a\n" +
-	"\x10PortfolioService\x12X\n" +
+	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor2\xab\b\n" +
+	"\x10PortfolioService\x12=\n" +
+	"\vSaveVersion\x12\x16.portfolio.VersionPlan\x1a\x16.portfolio.VersionPlan\x12<\n" +
+	"\vReadVersion\x12\x15.portfolio.VersionKey\x1a\x16.portfolio.VersionPlan\x12X\n" +
 	"\x0fCreatePortfolio\x12!.portfolio.CreatePortfolioRequest\x1a\".portfolio.CreatePortfolioResponse\x12O\n" +
 	"\fGetPortfolio\x12\x1e.portfolio.GetPortfolioRequest\x1a\x1f.portfolio.GetPortfolioResponse\x12X\n" +
 	"\x0fUpdatePortfolio\x12!.portfolio.UpdatePortfolioRequest\x1a\".portfolio.UpdatePortfolioResponse\x12X\n" +
@@ -1651,82 +1876,89 @@ func file_api_portfolio_v1_portfolio_proto_rawDescGZIP() []byte {
 	return file_api_portfolio_v1_portfolio_proto_rawDescData
 }
 
-var file_api_portfolio_v1_portfolio_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_api_portfolio_v1_portfolio_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_api_portfolio_v1_portfolio_proto_goTypes = []any{
-	(*Portfolio)(nil),                // 0: portfolio.Portfolio
-	(*PortfolioItem)(nil),            // 1: portfolio.PortfolioItem
-	(*RebalanceRule)(nil),            // 2: portfolio.RebalanceRule
-	(*PortfolioAnalytics)(nil),       // 3: portfolio.PortfolioAnalytics
-	(*CreatePortfolioRequest)(nil),   // 4: portfolio.CreatePortfolioRequest
-	(*CreatePortfolioResponse)(nil),  // 5: portfolio.CreatePortfolioResponse
-	(*GetPortfolioRequest)(nil),      // 6: portfolio.GetPortfolioRequest
-	(*GetPortfolioResponse)(nil),     // 7: portfolio.GetPortfolioResponse
-	(*UpdatePortfolioRequest)(nil),   // 8: portfolio.UpdatePortfolioRequest
-	(*UpdatePortfolioResponse)(nil),  // 9: portfolio.UpdatePortfolioResponse
-	(*DeletePortfolioRequest)(nil),   // 10: portfolio.DeletePortfolioRequest
-	(*DeletePortfolioResponse)(nil),  // 11: portfolio.DeletePortfolioResponse
-	(*AddItemRequest)(nil),           // 12: portfolio.AddItemRequest
-	(*AddItemResponse)(nil),          // 13: portfolio.AddItemResponse
-	(*RemoveItemRequest)(nil),        // 14: portfolio.RemoveItemRequest
-	(*RemoveItemResponse)(nil),       // 15: portfolio.RemoveItemResponse
-	(*UpdateWeightsRequest)(nil),     // 16: portfolio.UpdateWeightsRequest
-	(*WeightItem)(nil),               // 17: portfolio.WeightItem
-	(*UpdateWeightsResponse)(nil),    // 18: portfolio.UpdateWeightsResponse
-	(*PublishPortfolioRequest)(nil),  // 19: portfolio.PublishPortfolioRequest
-	(*PublishPortfolioResponse)(nil), // 20: portfolio.PublishPortfolioResponse
-	(*GetAnalyticsRequest)(nil),      // 21: portfolio.GetAnalyticsRequest
-	(*GetAnalyticsResponse)(nil),     // 22: portfolio.GetAnalyticsResponse
-	(*GetEquityCurveRequest)(nil),    // 23: portfolio.GetEquityCurveRequest
-	(*EquityPoint)(nil),              // 24: portfolio.EquityPoint
-	(*GetEquityCurveResponse)(nil),   // 25: portfolio.GetEquityCurveResponse
-	(*ListPortfoliosRequest)(nil),    // 26: portfolio.ListPortfoliosRequest
-	(*ListPortfoliosResponse)(nil),   // 27: portfolio.ListPortfoliosResponse
-	(v1.Status)(0),                   // 28: common.Status
-	(v1.Visibility)(0),               // 29: common.Visibility
-	(*v1.Cursor)(nil),                // 30: common.Cursor
+	(*VersionKey)(nil),               // 0: portfolio.VersionKey
+	(*VersionPlan)(nil),              // 1: portfolio.VersionPlan
+	(*Portfolio)(nil),                // 2: portfolio.Portfolio
+	(*PortfolioItem)(nil),            // 3: portfolio.PortfolioItem
+	(*RebalanceRule)(nil),            // 4: portfolio.RebalanceRule
+	(*PortfolioAnalytics)(nil),       // 5: portfolio.PortfolioAnalytics
+	(*CreatePortfolioRequest)(nil),   // 6: portfolio.CreatePortfolioRequest
+	(*CreatePortfolioResponse)(nil),  // 7: portfolio.CreatePortfolioResponse
+	(*GetPortfolioRequest)(nil),      // 8: portfolio.GetPortfolioRequest
+	(*GetPortfolioResponse)(nil),     // 9: portfolio.GetPortfolioResponse
+	(*UpdatePortfolioRequest)(nil),   // 10: portfolio.UpdatePortfolioRequest
+	(*UpdatePortfolioResponse)(nil),  // 11: portfolio.UpdatePortfolioResponse
+	(*DeletePortfolioRequest)(nil),   // 12: portfolio.DeletePortfolioRequest
+	(*DeletePortfolioResponse)(nil),  // 13: portfolio.DeletePortfolioResponse
+	(*AddItemRequest)(nil),           // 14: portfolio.AddItemRequest
+	(*AddItemResponse)(nil),          // 15: portfolio.AddItemResponse
+	(*RemoveItemRequest)(nil),        // 16: portfolio.RemoveItemRequest
+	(*RemoveItemResponse)(nil),       // 17: portfolio.RemoveItemResponse
+	(*UpdateWeightsRequest)(nil),     // 18: portfolio.UpdateWeightsRequest
+	(*WeightItem)(nil),               // 19: portfolio.WeightItem
+	(*UpdateWeightsResponse)(nil),    // 20: portfolio.UpdateWeightsResponse
+	(*PublishPortfolioRequest)(nil),  // 21: portfolio.PublishPortfolioRequest
+	(*PublishPortfolioResponse)(nil), // 22: portfolio.PublishPortfolioResponse
+	(*GetAnalyticsRequest)(nil),      // 23: portfolio.GetAnalyticsRequest
+	(*GetAnalyticsResponse)(nil),     // 24: portfolio.GetAnalyticsResponse
+	(*GetEquityCurveRequest)(nil),    // 25: portfolio.GetEquityCurveRequest
+	(*EquityPoint)(nil),              // 26: portfolio.EquityPoint
+	(*GetEquityCurveResponse)(nil),   // 27: portfolio.GetEquityCurveResponse
+	(*ListPortfoliosRequest)(nil),    // 28: portfolio.ListPortfoliosRequest
+	(*ListPortfoliosResponse)(nil),   // 29: portfolio.ListPortfoliosResponse
+	(v1.Status)(0),                   // 30: common.Status
+	(v1.Visibility)(0),               // 31: common.Visibility
+	(*v1.Cursor)(nil),                // 32: common.Cursor
 }
 var file_api_portfolio_v1_portfolio_proto_depIdxs = []int32{
-	28, // 0: portfolio.Portfolio.status:type_name -> common.Status
-	29, // 1: portfolio.Portfolio.visibility:type_name -> common.Visibility
-	1,  // 2: portfolio.Portfolio.items:type_name -> portfolio.PortfolioItem
-	2,  // 3: portfolio.Portfolio.rebalance_rule:type_name -> portfolio.RebalanceRule
-	29, // 4: portfolio.CreatePortfolioRequest.visibility:type_name -> common.Visibility
-	0,  // 5: portfolio.GetPortfolioResponse.portfolio:type_name -> portfolio.Portfolio
-	29, // 6: portfolio.UpdatePortfolioRequest.visibility:type_name -> common.Visibility
-	17, // 7: portfolio.UpdateWeightsRequest.items:type_name -> portfolio.WeightItem
-	3,  // 8: portfolio.GetAnalyticsResponse.analytics:type_name -> portfolio.PortfolioAnalytics
-	24, // 9: portfolio.GetEquityCurveResponse.points:type_name -> portfolio.EquityPoint
-	28, // 10: portfolio.ListPortfoliosRequest.status:type_name -> common.Status
-	30, // 11: portfolio.ListPortfoliosRequest.cursor:type_name -> common.Cursor
-	0,  // 12: portfolio.ListPortfoliosResponse.portfolios:type_name -> portfolio.Portfolio
-	30, // 13: portfolio.ListPortfoliosResponse.cursor:type_name -> common.Cursor
-	4,  // 14: portfolio.PortfolioService.CreatePortfolio:input_type -> portfolio.CreatePortfolioRequest
-	6,  // 15: portfolio.PortfolioService.GetPortfolio:input_type -> portfolio.GetPortfolioRequest
-	8,  // 16: portfolio.PortfolioService.UpdatePortfolio:input_type -> portfolio.UpdatePortfolioRequest
-	10, // 17: portfolio.PortfolioService.DeletePortfolio:input_type -> portfolio.DeletePortfolioRequest
-	12, // 18: portfolio.PortfolioService.AddItem:input_type -> portfolio.AddItemRequest
-	14, // 19: portfolio.PortfolioService.RemoveItem:input_type -> portfolio.RemoveItemRequest
-	16, // 20: portfolio.PortfolioService.UpdateWeights:input_type -> portfolio.UpdateWeightsRequest
-	19, // 21: portfolio.PortfolioService.PublishPortfolio:input_type -> portfolio.PublishPortfolioRequest
-	21, // 22: portfolio.PortfolioService.GetAnalytics:input_type -> portfolio.GetAnalyticsRequest
-	23, // 23: portfolio.PortfolioService.GetEquityCurve:input_type -> portfolio.GetEquityCurveRequest
-	26, // 24: portfolio.PortfolioService.ListPortfolios:input_type -> portfolio.ListPortfoliosRequest
-	5,  // 25: portfolio.PortfolioService.CreatePortfolio:output_type -> portfolio.CreatePortfolioResponse
-	7,  // 26: portfolio.PortfolioService.GetPortfolio:output_type -> portfolio.GetPortfolioResponse
-	9,  // 27: portfolio.PortfolioService.UpdatePortfolio:output_type -> portfolio.UpdatePortfolioResponse
-	11, // 28: portfolio.PortfolioService.DeletePortfolio:output_type -> portfolio.DeletePortfolioResponse
-	13, // 29: portfolio.PortfolioService.AddItem:output_type -> portfolio.AddItemResponse
-	15, // 30: portfolio.PortfolioService.RemoveItem:output_type -> portfolio.RemoveItemResponse
-	18, // 31: portfolio.PortfolioService.UpdateWeights:output_type -> portfolio.UpdateWeightsResponse
-	20, // 32: portfolio.PortfolioService.PublishPortfolio:output_type -> portfolio.PublishPortfolioResponse
-	22, // 33: portfolio.PortfolioService.GetAnalytics:output_type -> portfolio.GetAnalyticsResponse
-	25, // 34: portfolio.PortfolioService.GetEquityCurve:output_type -> portfolio.GetEquityCurveResponse
-	27, // 35: portfolio.PortfolioService.ListPortfolios:output_type -> portfolio.ListPortfoliosResponse
-	25, // [25:36] is the sub-list for method output_type
-	14, // [14:25] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	3,  // 0: portfolio.VersionPlan.members:type_name -> portfolio.PortfolioItem
+	30, // 1: portfolio.Portfolio.status:type_name -> common.Status
+	31, // 2: portfolio.Portfolio.visibility:type_name -> common.Visibility
+	3,  // 3: portfolio.Portfolio.items:type_name -> portfolio.PortfolioItem
+	4,  // 4: portfolio.Portfolio.rebalance_rule:type_name -> portfolio.RebalanceRule
+	31, // 5: portfolio.CreatePortfolioRequest.visibility:type_name -> common.Visibility
+	2,  // 6: portfolio.GetPortfolioResponse.portfolio:type_name -> portfolio.Portfolio
+	31, // 7: portfolio.UpdatePortfolioRequest.visibility:type_name -> common.Visibility
+	19, // 8: portfolio.UpdateWeightsRequest.items:type_name -> portfolio.WeightItem
+	5,  // 9: portfolio.GetAnalyticsResponse.analytics:type_name -> portfolio.PortfolioAnalytics
+	26, // 10: portfolio.GetEquityCurveResponse.points:type_name -> portfolio.EquityPoint
+	30, // 11: portfolio.ListPortfoliosRequest.status:type_name -> common.Status
+	32, // 12: portfolio.ListPortfoliosRequest.cursor:type_name -> common.Cursor
+	2,  // 13: portfolio.ListPortfoliosResponse.portfolios:type_name -> portfolio.Portfolio
+	32, // 14: portfolio.ListPortfoliosResponse.cursor:type_name -> common.Cursor
+	1,  // 15: portfolio.PortfolioService.SaveVersion:input_type -> portfolio.VersionPlan
+	0,  // 16: portfolio.PortfolioService.ReadVersion:input_type -> portfolio.VersionKey
+	6,  // 17: portfolio.PortfolioService.CreatePortfolio:input_type -> portfolio.CreatePortfolioRequest
+	8,  // 18: portfolio.PortfolioService.GetPortfolio:input_type -> portfolio.GetPortfolioRequest
+	10, // 19: portfolio.PortfolioService.UpdatePortfolio:input_type -> portfolio.UpdatePortfolioRequest
+	12, // 20: portfolio.PortfolioService.DeletePortfolio:input_type -> portfolio.DeletePortfolioRequest
+	14, // 21: portfolio.PortfolioService.AddItem:input_type -> portfolio.AddItemRequest
+	16, // 22: portfolio.PortfolioService.RemoveItem:input_type -> portfolio.RemoveItemRequest
+	18, // 23: portfolio.PortfolioService.UpdateWeights:input_type -> portfolio.UpdateWeightsRequest
+	21, // 24: portfolio.PortfolioService.PublishPortfolio:input_type -> portfolio.PublishPortfolioRequest
+	23, // 25: portfolio.PortfolioService.GetAnalytics:input_type -> portfolio.GetAnalyticsRequest
+	25, // 26: portfolio.PortfolioService.GetEquityCurve:input_type -> portfolio.GetEquityCurveRequest
+	28, // 27: portfolio.PortfolioService.ListPortfolios:input_type -> portfolio.ListPortfoliosRequest
+	1,  // 28: portfolio.PortfolioService.SaveVersion:output_type -> portfolio.VersionPlan
+	1,  // 29: portfolio.PortfolioService.ReadVersion:output_type -> portfolio.VersionPlan
+	7,  // 30: portfolio.PortfolioService.CreatePortfolio:output_type -> portfolio.CreatePortfolioResponse
+	9,  // 31: portfolio.PortfolioService.GetPortfolio:output_type -> portfolio.GetPortfolioResponse
+	11, // 32: portfolio.PortfolioService.UpdatePortfolio:output_type -> portfolio.UpdatePortfolioResponse
+	13, // 33: portfolio.PortfolioService.DeletePortfolio:output_type -> portfolio.DeletePortfolioResponse
+	15, // 34: portfolio.PortfolioService.AddItem:output_type -> portfolio.AddItemResponse
+	17, // 35: portfolio.PortfolioService.RemoveItem:output_type -> portfolio.RemoveItemResponse
+	20, // 36: portfolio.PortfolioService.UpdateWeights:output_type -> portfolio.UpdateWeightsResponse
+	22, // 37: portfolio.PortfolioService.PublishPortfolio:output_type -> portfolio.PublishPortfolioResponse
+	24, // 38: portfolio.PortfolioService.GetAnalytics:output_type -> portfolio.GetAnalyticsResponse
+	27, // 39: portfolio.PortfolioService.GetEquityCurve:output_type -> portfolio.GetEquityCurveResponse
+	29, // 40: portfolio.PortfolioService.ListPortfolios:output_type -> portfolio.ListPortfoliosResponse
+	28, // [28:41] is the sub-list for method output_type
+	15, // [15:28] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_api_portfolio_v1_portfolio_proto_init() }
@@ -1734,14 +1966,14 @@ func file_api_portfolio_v1_portfolio_proto_init() {
 	if File_api_portfolio_v1_portfolio_proto != nil {
 		return
 	}
-	file_api_portfolio_v1_portfolio_proto_msgTypes[8].OneofWrappers = []any{}
+	file_api_portfolio_v1_portfolio_proto_msgTypes[10].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_portfolio_v1_portfolio_proto_rawDesc), len(file_api_portfolio_v1_portfolio_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

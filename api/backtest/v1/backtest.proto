@@ -4,6 +4,7 @@ package backtest;
 
 option go_package = "github.com/agoXQ/QuantLab/app/backtest/pb";
 
+import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service BacktestService {
@@ -50,7 +51,22 @@ message ReplayMigration {
   string reason = 4;
 }
 
+message DecisionPolicy {
+  int32 version = 1;
+  int32 max_positions = 2;
+  double budget_ratio = 3;
+  repeated double steps = 4;
+  string add_rule = 5;
+  string trim_rule = 6;
+  double trim_ratio = 7;
+  string rebalance = 8;
+  double freeze_drawdown = 9;
+  double liquidate_drawdown = 10;
+}
+
 message BacktestConfig {
+  tradingplan.Plan trading_plan = 9;
+  DecisionPolicy decision_policy = 8;
   int64 job_id = 1;
   double commission_rate = 2;
   double slippage_rate = 3;
@@ -117,6 +133,8 @@ message Position {
 }
 
 message CreateBacktestRequest {
+  int32 require_plan_version = 9;
+  DecisionPolicy decision_policy = 8;
   int64 strategy_id = 1;
   int64 version_id = 2;
   string start_date = 3;
@@ -249,6 +267,8 @@ message GetExplanationsResponse {
 }
 
 message ListBacktestsRequest {
+  repeated int64 summary_version_ids = 6;
+  bool include_summary = 7;
   int64 user_id = 1;
   common.Cursor cursor = 2;
   int32 limit = 3;
@@ -257,6 +277,8 @@ message ListBacktestsRequest {
 }
 
 message ListBacktestsResponse {
+  repeated RunSummary summaries = 4;
+  int32 supported_plan_version = 3;
   repeated BacktestJob jobs = 1;
   common.Cursor cursor = 2;
 }
@@ -272,4 +294,17 @@ message GetDashboardMetricsRequest {
 message GetDashboardMetricsResponse {
   int64 active_strategies = 1;
   int64 today_backtests = 2;
+}
+
+message RunSummary {
+  int64 job_id = 1;
+  int64 strategy_id = 2;
+  int64 version_id = 3;
+  int64 finished_at = 4;
+  double total_return = 5;
+  double sharpe_ratio = 6;
+  double max_drawdown = 7;
+  repeated double spark = 8;
+  string status = 9;
+  bool has_report = 10;
 }

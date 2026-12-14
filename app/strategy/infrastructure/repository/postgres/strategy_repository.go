@@ -80,7 +80,7 @@ func (r *StrategyRepository) Update(ctx context.Context, s *domstrategy.Strategy
 			updated_at         = $10,
 			published_at       = $11,
 			archived_at        = $12
-		WHERE id = $1`
+		WHERE id = $1 AND COALESCE(current_version_id,0)=$6`
 	res, err := r.db.ExecContext(ctx, stmt,
 		s.ID,
 		s.Title,
@@ -171,7 +171,7 @@ func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) 
 	args = append(args, q.Offset)
 	offsetArg := len(args)
 
-	orderBy := "created_at DESC"
+	orderBy := "created_at DESC, id DESC"
 	switch q.Sort {
 	case "favorite_count_desc":
 		orderBy = "favorite_count DESC, id DESC"

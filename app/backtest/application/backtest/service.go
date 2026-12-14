@@ -237,7 +237,7 @@ func (s *service) List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.Bac
 	if limit <= 0 || limit > 200 {
 		limit = 50
 	}
-	return s.deps.Jobs.List(ctx, backtestjob.ListQuery{
+	return s.deps.Jobs.List(ctx, backtestjob.ListQuery{BeforeID: q.BeforeID, OwnerOnly: q.OwnerOnly,
 		UserID:     q.UserID,
 		StrategyID: q.StrategyID,
 		VersionID:  q.VersionID,

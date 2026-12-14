@@ -19,6 +19,8 @@ func (h *Handler) registerMarkets(rg *gin.RouterGroup) {
 	m.GET("/exchanges", h.marketListExchanges)
 	m.GET("/industries", h.marketListIndustries)
 	m.GET("/bars", h.marketGetBars)
+	m.GET("/pattern-bars", h.patternRequest)
+	m.POST("/pattern-screen", h.patternRequest)
 	m.GET("/financials", h.marketGetFinancials)
 	m.GET("/factors", h.marketGetFactors)
 	m.GET("/index", h.marketGetIndex)

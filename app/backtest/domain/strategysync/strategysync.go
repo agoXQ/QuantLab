@@ -10,6 +10,7 @@ package strategysync
 
 import (
 	"context"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"time"
 )
 
@@ -84,6 +85,7 @@ type StrategySnapshot struct {
 	RiskRule       string
 	PositionRule   string
 	RebalanceRule  string
+	TradingPlan    *tradingplan.Plan `json:"trading_plan,omitempty"`
 	RankingRule    string
 }
 

@@ -1,0 +1,178 @@
+commit: aec43e9425fa97f872671ddb2550934c59af1e2c
+entries:
+  .agents/skills/devflow-coding/SKILL.md:
+    executable: false
+    kind: file
+    sha256: 666a9af6fe66279d7c85567d78b4408213f72b94b2dd5d3a38c92b79173c8ae5
+  .agents/skills/devflow-coding/agents/openai.yaml:
+    executable: false
+    kind: file
+    sha256: 2c3590fc69970c8c906e754d04faa0a00393a48bc8e3facdcc28342a914b0f2c
+  .agents/skills/devflow-coding/references/guide.md:
+    executable: false
+    kind: file
+    sha256: 575148e53245ce2c8f9a02e46ce282f453fe2d73a1eb0e1528016d6d88d6665e
+  .agents/skills/devflow-coding/scripts/isolation.py:
+    executable: false
+    kind: file
+    sha256: ab4fb803ab4ac85f71cc6f6bf4d3b31c3e9c11e8012c3d64a05142e1d7acd6cc
+  .agents/skills/devflow-deploy/SKILL.md:
+    executable: false
+    kind: file
+    sha256: 26af508da7f9777494bb473797f0d1e5e19a9410f79d0052a4a1f0fe2312c339
+  .agents/skills/devflow-deploy/agents/openai.yaml:
+    executable: false
+    kind: file
+    sha256: 39b9f5385f5dfc9d9b0460a1e5b49029f328846162cb5ce93043c5eaddaa4534
+  .agents/skills/devflow-deploy/references/guide.md:
+    executable: false
+    kind: file
+    sha256: 7ea376632dfb6f5687500aba0b35ba0b36096f353156fb5f366db263364196ce
+  .agents/skills/devflow-prd/SKILL.md:
+    executable: false
+    kind: file
+    sha256: 67dd9001ee8eee3322ba8d50dc2c28afc83a5ccb474c375e1053eea2e6ded950
+  .agents/skills/devflow-prd/agents/openai.yaml:
+    executable: false
+    kind: file
+    sha256: f4fe3488d691be5a092918f1b5b15976b82bf93feefd119302aa0319b2353106
+  .agents/skills/devflow-prd/references/guide.md:
+    executable: false
+    kind: file
+    sha256: f739216bf33ab7d9803b41373f07f40c1e2f660878fa8944e75005528585fc40
+  .agents/skills/devflow-td/SKILL.md:
+    executable: false
+    kind: file
+    sha256: 32fcd9a19a5efb6fb3e5e2a0de5e1bf282be0132c501e803773c7319021d2ed3
+  .agents/skills/devflow-td/agents/openai.yaml:
+    executable: false
+    kind: file
+    sha256: 586f723d640ff27d040adcf5e9fb69a753ed863d0884448d228d0e51f8138b4d
+  .agents/skills/devflow-td/references/guide.md:
+    executable: false
+    kind: file
+    sha256: b7182c66cf99e235b99e5d4dda0c6c1d858041e2bbed9e301e4211242cef7325
+  .agents/skills/devflow-test/SKILL.md:
+    executable: false
+    kind: file
+    sha256: c7579941dff7188dce80c8bd41200c416506a49100644d93d4a9036a13289025
+  .agents/skills/devflow-test/agents/openai.yaml:
+    executable: false
+    kind: file
+    sha256: 3e5a4c7079565fe27664965f7d27e077f046177438d817ab9306ca266ec87d79
+  .agents/skills/devflow-test/references/guide.md:
+    executable: false
+    kind: file
+    sha256: 7d5cc00ac56dc9300407c89c3169820c6beff7354c7db6207de314ffe26d71d5
+  .devflow/requirements.txt:
+    executable: false
+    kind: file
+    sha256: 865bbefc83398c2d53d4d494e8c0ad2302c93e657b78b860a1eba3ac71044309
+  AGENTS.md:
+    executable: false
+    kind: section
+    sha256: 36da26f01a23f632b25a7ee286cb44db19a752ccab734a46917e934224d00228
+  FLOW.md:
+    executable: false
+    kind: file
+    sha256: a719ea1fad37537d0b45df1758f928642ad30775dfba095abe92b31605a4fc61
+  openspec/schemas/devflow/schema.yaml:
+    executable: false
+    kind: file
+    sha256: 6a047354933ac6097a15125e96afa5dded4e06d5c06f1722e7839dc9d8ca4961
+  openspec/schemas/devflow/templates/coding.md:
+    executable: false
+    kind: file
+    sha256: baf7755530e43242505598deef2028f674ff6ed3191a36d95cf45632e74ce245
+  openspec/schemas/devflow/templates/deploy.md:
+    executable: false
+    kind: file
+    sha256: cbe00987058f5f7cb77c90bf402e61827243d10608cecd8e312f43455569b07f
+  openspec/schemas/devflow/templates/design.md:
+    executable: false
+    kind: file
+    sha256: 49bb6427fc57e8d32b80465fdd6aebc12617a294c0b902595535ffc3b7931f19
+  openspec/schemas/devflow/templates/prd.md:
+    executable: false
+    kind: file
+    sha256: 02ec2c292b44cfe482f278d3e5e92df55ddaa49370d87dedad598af4285d4aa4
+  openspec/schemas/devflow/templates/proposal.md:
+    executable: false
+    kind: file
+    sha256: 7fdf9e83092c03aad18fefcb4e934d4421b1917c5adec27f2efa3e2028b07edc
+  openspec/schemas/devflow/templates/specs.md:
+    executable: false
+    kind: file
+    sha256: 66197884118f80e31edef15dd5b8b414655a9304ceae07971c904710d749ccb0
+  openspec/schemas/devflow/templates/tasks.md:
+    executable: false
+    kind: file
+    sha256: 85241434fe651a478c131b1d3ccca493c088ab85b07476b8a51c439c984eb268
+  openspec/schemas/devflow/templates/test.md:
+    executable: false
+    kind: file
+    sha256: 38a159a673301d9c8877ddd44bcb79f3eb6fce7c2c9c85223668665ab0484dae
+  review-template.md:
+    executable: false
+    kind: file
+    sha256: b14e28a7f015313231c2e55c244e82a9aa48b9f98f65750dabd6bd4fca0ec38f
+  scripts/devflow.py:
+    executable: false
+    kind: file
+    sha256: 289ad0ce1a657a608a315b5ee93e7ad6243d81016d6a4c670cb9cc510e0df726
+  scripts/installer.py:
+    executable: false
+    kind: file
+    sha256: 5055d811f51ffcb202dcc7edda7b80ff1198d4ded750809f52ac35c98f934672
+  scripts/isolation.py:
+    executable: false
+    kind: file
+    sha256: ab4fb803ab4ac85f71cc6f6bf4d3b31c3e9c11e8012c3d64a05142e1d7acd6cc
+migrations: []
+profile: retained-v1
+release: v1.0.0
+retained:
+  QuantLab/add-backtest-templates:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/add-market-ma-breadth:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/add-pattern-screening:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/add-strategy-workbench:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/connect-strategy-workbench:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/define-strategy-decisions:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+  QuantLab/unify-strategy-research:
+    commit: 703df66d74f8d2c97de4f261d9c7d116b353e0f3
+    profile: shared-v1
+    release: null
+    repo: QuantLab
+    snapshot: 64a7b43bf028693ce80884d77f3e40217c57761096f31570a5760a7b4514f285
+source: https://github.com/agoXQ/AiNativeDevFlow.git
+version: 2

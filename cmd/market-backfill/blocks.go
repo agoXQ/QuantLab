@@ -70,7 +70,7 @@ func (s source) weightsIn(ctx context.Context, start, end time.Time) (map[string
 	const fields = "index_code,con_code,trade_date,weight"
 	byDate := make(map[string][]map[string]any)
 	from, until := start.Format(marketDate), end.Format(marketDate)
-	for _, code := range []string{"000300.SH", "399001.SZ", "399006.SZ", "000688.SH", "899050.BJ"} {
+	for _, code := range weightOrder {
 		counts := make(map[string]int)
 		params := map[string]any{"index_code": code, "start_date": from, "end_date": until}
 		rows, err := s.pages(ctx, "index_weight", fields, params, func(r map[string]any) (string, error) {
@@ -143,4 +143,17 @@ func syncIndustryCatalogue(ctx context.Context, provider source, store *marketin
 		return err
 	}
 	return store.SaveIndustryCatalogue(ctx, rows)
+}
+
+var weightOrder = []string{"000300.SH", "399001.SZ", "399006.SZ", "000688.SH", "899050.BJ"}
+
+func enableBreadthIndices() {
+	for _, code := range []string{"000905.SH", "000852.SH"} {
+		if _, exists := maintainedWeightCodes[code]; exists {
+			continue
+		}
+		indexCodes = append(indexCodes, code)
+		weightOrder = append(weightOrder, code)
+		maintainedWeightCodes[code] = map[string]int{"000905.SH": 500, "000852.SH": 1000}[code]
+	}
 }

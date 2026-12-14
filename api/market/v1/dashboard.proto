@@ -6,6 +6,8 @@ option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
 import "google/protobuf/struct.proto";
 
 service MarketDashboardService {
+  rpc Breadth(BreadthRequest) returns (google.protobuf.Struct);
+  rpc BreadthDetails(BreadthRequest) returns (google.protobuf.Struct);
   rpc Funds(DashboardDateRequest) returns (google.protobuf.Struct);
   rpc Overview(DashboardDateRequest) returns (google.protobuf.Struct);
   rpc Turnover(DashboardTurnoverRequest) returns (google.protobuf.Struct);
@@ -46,4 +48,15 @@ message DashboardForecastRequest { int64 id = 1; }
 message StockPredictionPollRequest {
   string code = 1;
   string direction = 2;
+}
+
+message BreadthRequest {
+  string date = 1;
+  string scope = 2;
+  string code = 3;
+  repeated string guest_codes = 4;
+  string snapshot = 5;
+  string metric = 6;
+  int32 period = 7;
+  int32 page = 8;
 }

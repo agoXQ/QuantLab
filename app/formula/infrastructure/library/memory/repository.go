@@ -99,12 +99,24 @@ func (r *Repository) List(_ context.Context, q domainLibrary.ListQuery) ([]*doma
 		if q.RuleType != "" && current.RuleType != q.RuleType {
 			continue
 		}
+		if q.Keyword != "" && !strings.Contains(strings.ToLower(current.Name+"\n"+current.Description+"\n"+current.Expression), strings.ToLower(q.Keyword)) {
+			continue
+		}
 		cp := *current
+		if q.Accept != nil && !q.Accept(&cp) {
+			continue
+		}
 		items = append(items, &cp)
 	}
 	sort.Slice(items, func(i, j int) bool {
+		if items[i].UpdatedAt.Equal(items[j].UpdatedAt) {
+			return items[i].ID > items[j].ID
+		}
 		return items[i].UpdatedAt.After(items[j].UpdatedAt)
 	})
+	if q.Total != nil {
+		*q.Total = len(items)
+	}
 	if q.Offset > 0 && q.Offset < len(items) {
 		items = items[q.Offset:]
 	} else if q.Offset >= len(items) {

@@ -1,4 +1,9 @@
 Name: market.rpc
+# Local history for the explicitly selected sample mode only.
+PatternSampleVersion: "2026.06.18.135738"
+MethodTimeouts:
+  - FullMethod: /market.PatternService/Screen
+    Timeout: 5s
 ListenOn: 0.0.0.0:8082
 HttpPort: 8083
 MetricsPort: 9092

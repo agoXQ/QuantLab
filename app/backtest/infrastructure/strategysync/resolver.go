@@ -43,6 +43,9 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 		return nil, fmt.Errorf("strategysync: version %d not found", versionID)
 	}
 	v := verResp.Version
+	if v.StrategyId != strategyID || v.Id != versionID {
+		return nil, fmt.Errorf("strategy/version mismatch")
+	}
 	formula := strings.TrimSpace(v.FormulaText)
 	if formula == "" {
 		return nil, fmt.Errorf("strategysync: version %d has empty formula", versionID)
@@ -50,6 +53,9 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 
 	stResp, err := r.client.GetStrategy(ctx, &stratpb.GetStrategyRequest{StrategyId: strategyID})
 	if err != nil {
+		if v.TradingPlan != nil {
+			return nil, fmt.Errorf("load plan owner: %w", err)
+		}
 		// A missing strategy is not fatal: we still know the version
 		// body. We log and fall through with a synthetic snapshot.
 		return &domsync.StrategySnapshot{
@@ -64,6 +70,7 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 			PositionRule:   strings.TrimSpace(v.PositionRule),
 			RebalanceRule:  strings.TrimSpace(v.RebalanceRule),
 			RankingRule:    strings.TrimSpace(v.RankingRule),
+			TradingPlan:    v.TradingPlan.Clone(),
 		}, nil
 	}
 	st := stResp.Strategy
@@ -79,6 +86,7 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 		PositionRule:   strings.TrimSpace(v.PositionRule),
 		RebalanceRule:  strings.TrimSpace(v.RebalanceRule),
 		RankingRule:    strings.TrimSpace(v.RankingRule),
+		TradingPlan:    v.TradingPlan.Clone(),
 	}
 	if st != nil {
 		snap.AuthorID = st.AuthorId

@@ -65,7 +65,7 @@ ALTER TABLE strategy_version ADD COLUMN IF NOT EXISTS formula_profile VARCHAR(32
 ALTER TABLE strategy_version ALTER COLUMN formula_profile SET DEFAULT 'tdx_daily_v1';
 
 ALTER TABLE strategy_version
-    ADD COLUMN IF NOT EXISTS ranking_rule TEXT;
+    ADD COLUMN IF NOT EXISTS ranking_rule TEXT, ADD COLUMN IF NOT EXISTS trading_plan JSONB;
 
 CREATE TABLE IF NOT EXISTS strategy_fork (
     id                  BIGSERIAL PRIMARY KEY,

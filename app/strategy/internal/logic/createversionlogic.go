@@ -2,6 +2,10 @@ package logic
 
 import (
 	"context"
+	"errors"
+	stratErr "github.com/agoXQ/QuantLab/app/strategy/domain/errors"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
 	"github.com/agoXQ/QuantLab/app/strategy/internal/svc"
@@ -40,9 +44,13 @@ func (l *CreateVersionLogic) CreateVersion(in *pb.CreateVersionRequest) (*pb.Cre
 		PositionRule:   trimSpaces(in.PositionRule),
 		RebalanceRule:  trimSpaces(in.RebalanceRule),
 		RankingRule:    trimSpaces(in.RankingRule),
+		TradingPlan:    in.TradingPlan.Clone(),
 		ChangeLog:      trimSpaces(in.ChangeLog),
 	})
 	if err != nil {
+		if errors.Is(err, stratErr.ErrInvalidVersion) {
+			return nil, status.Error(codes.InvalidArgument, err.Error())
+		}
 		return nil, formulaprofile.RPCError(err)
 	}
 	return &pb.CreateVersionResponse{VersionId: res.Version.ID}, nil

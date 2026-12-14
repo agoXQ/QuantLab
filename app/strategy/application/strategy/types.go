@@ -4,6 +4,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/strategy/domain/strategy"
 	"github.com/agoXQ/QuantLab/app/strategy/domain/valueobject"
 	"github.com/agoXQ/QuantLab/app/strategy/domain/version"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 )
 
 // CreateRequest is the payload for the Create use case.
@@ -47,6 +48,7 @@ type CreateVersionRequest struct {
 	RiskRule       string
 	PositionRule   string
 	RebalanceRule  string
+	TradingPlan    *tradingplan.Plan `json:"trading_plan,omitempty"`
 	RankingRule    string
 	ChangeLog      string
 }

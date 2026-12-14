@@ -31,6 +31,7 @@ func (h *Handler) CreateVersion(c *gin.Context) {
 		PositionRule:   req.PositionRule,
 		RebalanceRule:  req.RebalanceRule,
 		RankingRule:    req.RankingRule,
+		TradingPlan:    req.TradingPlan.Clone(),
 		ChangeLog:      req.ChangeLog,
 	})
 	if err != nil {

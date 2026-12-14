@@ -9,6 +9,7 @@ package backtestjob
 
 import (
 	"context"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"time"
 
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
@@ -53,6 +54,7 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
+	DecisionPolicy     *DecisionPolicy                `json:"decision_policy,omitempty"`
 	CommissionRate     float64                        `json:"commission_rate"`
 	SlippageRate       float64                        `json:"slippage_rate"`
 	StampDutyRate      float64                        `json:"stamp_duty_rate"`
@@ -66,6 +68,7 @@ type Config struct {
 	RiskRule           string                         `json:"risk_rule,omitempty"`
 	PositionRule       string                         `json:"position_rule,omitempty"`
 	RebalanceRule      string                         `json:"rebalance_rule,omitempty"`
+	TradingPlan        *tradingplan.Plan              `json:"trading_plan,omitempty"`
 	RankingRule        string                         `json:"ranking_rule,omitempty"`
 }
 
@@ -88,6 +91,7 @@ func DefaultConfig() Config {
 // safe to call repeatedly.
 func (c *Config) Normalize() {
 	def := DefaultConfig()
+	c.normalizePolicy()
 	if c.CommissionRate <= 0 {
 		c.CommissionRate = def.CommissionRate
 	}
@@ -118,6 +122,9 @@ func (c *Config) Normalize() {
 func (j *BacktestJob) Validate() error {
 	if j == nil {
 		return bterr.ErrInvalidJob
+	}
+	if !j.Config.ValidPolicy() {
+		return bterr.ErrInvalidConfig
 	}
 	if j.Formula == "" {
 		return bterr.ErrInvalidFormula
@@ -232,6 +239,8 @@ type DashboardMetricsRepository interface {
 
 // ListQuery is a coarse filter used by the API list endpoint.
 type ListQuery struct {
+	OwnerOnly      bool
+	BeforeID       int64
 	ExecutableOnly bool
 	UserID         int64
 	StrategyID     int64

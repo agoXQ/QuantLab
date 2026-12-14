@@ -82,6 +82,9 @@ func (s *ohlcvLibrary) GetFormula(ctx context.Context, ownerID, id int64) (*libr
 }
 
 func (s *ohlcvLibrary) ListFormulas(ctx context.Context, q library.ListQuery) ([]*library.SavedFormula, error) {
+	if q.PublicOnly {
+		q.Accept = func(f *library.SavedFormula) bool { return s.checkSavedCapabilities(ctx, f) == nil }
+	}
 	items, err := s.LibraryService.ListFormulas(ctx, q)
 	if err != nil {
 		return nil, err

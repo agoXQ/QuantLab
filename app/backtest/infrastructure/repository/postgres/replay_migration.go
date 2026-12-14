@@ -251,7 +251,7 @@ func (r *JobRepository) ClaimRun(ctx context.Context, job *backtestjob.BacktestJ
 	if err != nil || n != 1 {
 		return false, err
 	}
-	if job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID {
+	if job.Config.DecisionPolicy != nil || (job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID) {
 		for _, table := range []string{"backtest_trade", "backtest_order", "backtest_portfolio_snapshot", "backtest_report", "backtest_explain_log"} {
 			if _, err := tx.ExecContext(ctx, `DELETE FROM `+table+` WHERE job_id=$1`, job.ID); err != nil {
 				return false, err

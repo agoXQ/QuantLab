@@ -15,7 +15,10 @@ import (
 
 // registerPortfolios mounts /api/v1/portfolios.
 func (h *Handler) registerPortfolios(rg *gin.RouterGroup) {
+	rg.GET("/research/assets", h.researchAssets)
 	p := rg.Group("/portfolios")
+	p.POST("/versions", h.savePortfolioVersion)
+	p.GET("/:id/versions/:version", h.readPortfolioVersion)
 	p.POST("", h.portfolioCreate)
 	p.GET("", h.portfolioList)
 	p.GET("/:id", h.portfolioGet)
@@ -230,7 +233,28 @@ func (h *Handler) portfolioPublish(c *gin.Context) {
 	if !ok {
 		return
 	}
-	if _, err := h.svc.Portfolio.PublishPortfolio(middleware.Outgoing(c), &portfoliopb.PublishPortfolioRequest{PortfolioId: id}); err != nil {
+	v := queryInt64(c, "version")
+	if v < 0 || v > 2147483647 {
+		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
+		return
+	}
+	if v > 0 {
+		plan, e := h.svc.Portfolio.ReadVersion(middleware.Outgoing(c), &portfoliopb.VersionKey{PortfolioId: id, Version: int32(v)})
+		if e != nil {
+			grpcErr(c, e)
+			return
+		}
+		current, e := h.svc.Portfolio.GetPortfolio(middleware.Outgoing(c), &portfoliopb.GetPortfolioRequest{PortfolioId: id})
+		if e != nil {
+			grpcErr(c, e)
+			return
+		}
+		if e = h.checkMembers(c, plan, current.GetPortfolio().GetVisibility() != commonpb.Visibility_PRIVATE); e != nil {
+			grpcErr(c, e)
+			return
+		}
+	}
+	if _, err := h.svc.Portfolio.PublishPortfolio(middleware.Outgoing(c), &portfoliopb.PublishPortfolioRequest{PortfolioId: id, ExpectedVersion: int32(v)}); err != nil {
 		grpcErr(c, err)
 		return
 	}

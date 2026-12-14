@@ -1,0 +1,9 @@
+//go:build breadthfeed
+
+package breadth
+
+// Only the dedicated task reads the reviewed window and live tail.
+const sourceSchema = "breadth_feed"
+
+// The pinned reference roster is never a new trading session.
+const masterSchema = "breadth_input"

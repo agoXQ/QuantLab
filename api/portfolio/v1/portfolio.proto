@@ -7,6 +7,8 @@ option go_package = "github.com/agoXQ/QuantLab/app/portfolio/pb";
 import "api/common/v1/common.proto";
 
 service PortfolioService {
+  rpc SaveVersion(VersionPlan) returns (VersionPlan);
+  rpc ReadVersion(VersionKey) returns (VersionPlan);
   rpc CreatePortfolio(CreatePortfolioRequest) returns (CreatePortfolioResponse);
   rpc GetPortfolio(GetPortfolioRequest) returns (GetPortfolioResponse);
   rpc UpdatePortfolio(UpdatePortfolioRequest) returns (UpdatePortfolioResponse);
@@ -20,7 +22,24 @@ service PortfolioService {
   rpc ListPortfolios(ListPortfoliosRequest) returns (ListPortfoliosResponse);
 }
 
+message VersionKey {
+  int64 portfolio_id = 1;
+  int32 version = 2;
+}
+message VersionPlan {
+  int64 portfolio_id = 1;
+  int32 expected_version = 2;
+  string request_id = 3;
+  string name = 4;
+  repeated PortfolioItem members = 5;
+  string rebalance = 6;
+  int32 drawdown_units = 7;
+  int32 version = 8;
+  int64 version_id = 9;
+}
+
 message Portfolio {
+  int32 draft_version = 12;
   int64 id = 1;
   int64 owner_id = 2;
   string name = 3;
@@ -35,6 +54,8 @@ message Portfolio {
 }
 
 message PortfolioItem {
+  int64 version_id = 6;
+  int32 weight_units = 7;
   int64 id = 1;
   int64 strategy_id = 2;
   double weight = 3;
@@ -101,7 +122,7 @@ message WeightItem {
 }
 message UpdateWeightsResponse {}
 
-message PublishPortfolioRequest { int64 portfolio_id = 1; }
+message PublishPortfolioRequest { int64 portfolio_id = 1; int32 expected_version = 2; }
 message PublishPortfolioResponse {}
 
 message GetAnalyticsRequest { int64 portfolio_id = 1; }
@@ -116,6 +137,7 @@ message EquityPoint {
 message GetEquityCurveResponse { repeated EquityPoint points = 1; }
 
 message ListPortfoliosRequest {
+  bool public_only = 5;
   int64 owner_id = 1;
   common.Status status = 2;
   common.Cursor cursor = 3;

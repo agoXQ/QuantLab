@@ -24,6 +24,9 @@ func NewPublishPortfolioLogic(ctx context.Context, svcCtx *svc.ServiceContext) *
 }
 
 func (l *PublishPortfolioLogic) PublishPortfolio(in *pb.PublishPortfolioRequest) (*pb.PublishPortfolioResponse, error) {
+	if in.ExpectedVersion > 0 {
+		return &pb.PublishPortfolioResponse{}, (portfolioStore{l.svcCtx.DB}).publishVersion(l.ctx, in.PortfolioId, in.ExpectedVersion)
+	}
 	err := (portfolioStore{l.svcCtx.DB}).publish(l.ctx, in.PortfolioId)
 	if err != nil {
 		return nil, err

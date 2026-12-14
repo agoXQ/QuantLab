@@ -67,11 +67,12 @@ func (s portfolioStore) create(ctx context.Context, in *pb.CreatePortfolioReques
 }
 
 const liveItemsSQL = `SELECT COALESCE(jsonb_agg(jsonb_build_object(
-	'id', i.id, 'strategy_id', i.strategy_id, 'weight', i.weight) ORDER BY i.id), '[]'::jsonb)
+	'id', i.id, 'strategy_id', i.strategy_id, 'weight', i.weight,'weight_units', (i.weight*10000)::integer, 'version_id',i.version_id) ORDER BY i.id), '[]'::jsonb)
 	FROM portfolio_item i WHERE i.portfolio_id = p.id`
 
-const portfolioReadSQL = `SELECT p.id, p.owner_id, p.name, p.description, p.status, p.visibility,
-	p.current_version, p.created_at, p.updated_at,
+const portfolioReadSQL = `SELECT p.id, p.owner_id,
+ CASE WHEN p.owner_id=$1 THEN coalesce((SELECT name FROM portfolio_version WHERE portfolio_id=p.id AND version=p.draft_version),p.name) ELSE p.name END, p.description, p.status, p.visibility,
+	p.current_version, CASE WHEN p.owner_id=$1 THEN p.draft_version ELSE 0 END, p.created_at, p.updated_at,
 	CASE WHEN p.owner_id = $1 THEN (` + liveItemsSQL + `)
 	ELSE COALESCE((SELECT v.items FROM portfolio_version v
 		WHERE v.portfolio_id = p.id AND v.version = p.current_version), '[]') END
@@ -82,7 +83,7 @@ func scanPortfolio(row interface{ Scan(...any) error }) (*pb.Portfolio, error) {
 	var created, updated time.Time
 	var items []byte
 	if err := row.Scan(&out.Id, &out.OwnerId, &out.Name, &out.Description, &out.Status, &out.Visibility,
-		&out.CurrentVersion, &created, &updated, &items); err != nil {
+		&out.CurrentVersion, &out.DraftVersion, &created, &updated, &items); err != nil {
 		return nil, dbError(err)
 	}
 	if err := json.Unmarshal(items, &out.Items); err != nil {
@@ -117,11 +118,15 @@ func (s portfolioStore) list(ctx context.Context, in *pb.ListPortfoliosRequest) 
 		limit = 20
 	}
 	limit = min(limit, 100)
+	caller := middleware.UserIDFromContext(ctx)
+	if in.PublicOnly {
+		caller = 0
+	}
 	rows, err := s.db.QueryContext(ctx, portfolioReadSQL+`
 		WHERE p.status <> $2 AND (p.owner_id = $1 OR (p.status = $3 AND p.visibility = $4))
 		AND ($5 = 0 OR p.owner_id = $5) AND ($6 = 0 OR p.status = $6)
 		AND ($7 = 0 OR p.id < $7) ORDER BY p.id DESC LIMIT $8`,
-		middleware.UserIDFromContext(ctx), common.Status_DELETED, common.Status_PUBLISHED, common.Visibility_PUBLIC,
+		caller, common.Status_DELETED, common.Status_PUBLISHED, common.Visibility_PUBLIC,
 		in.OwnerId, in.Status, cursor, limit+1)
 	if err != nil {
 		return nil, dbError(err)
@@ -147,6 +152,9 @@ func (s portfolioStore) list(ctx context.Context, in *pb.ListPortfoliosRequest) 
 
 // Lock the parent row so item edits and version snapshots see a consistent draft.
 func (s portfolioStore) change(ctx context.Context, id int64, mutate func(tx *sql.Tx) error) error {
+	return s.locked(ctx, id, false, mutate)
+}
+func (s portfolioStore) locked(ctx context.Context, id int64, allowPlan bool, mutate func(*sql.Tx) error) error {
 	caller := middleware.UserIDFromContext(ctx)
 	if caller == 0 {
 		return status.Error(codes.Unauthenticated, "请先登录")
@@ -157,13 +165,17 @@ func (s portfolioStore) change(ctx context.Context, id int64, mutate func(tx *sq
 	}
 	defer tx.Rollback()
 	var owner int64
-	err = tx.QueryRowContext(ctx, `SELECT owner_id FROM portfolio WHERE id = $1 AND status <> $2 FOR UPDATE`,
-		id, common.Status_DELETED).Scan(&owner)
+	var draft int32
+	err = tx.QueryRowContext(ctx, `SELECT owner_id,draft_version FROM portfolio WHERE id = $1 AND status <> $2 FOR UPDATE`,
+		id, common.Status_DELETED).Scan(&owner, &draft)
 	if err != nil {
 		return dbError(err)
 	}
 	if owner != caller {
 		return status.Error(codes.PermissionDenied, "只有组合创建者可以修改")
+	}
+	if draft > 0 && !allowPlan {
+		return status.Error(codes.FailedPrecondition, "请使用组合版本编辑器")
 	}
 	if err := mutate(tx); err != nil {
 		return err
@@ -202,7 +214,7 @@ func (s portfolioStore) update(ctx context.Context, in *pb.UpdatePortfolioReques
 }
 
 func (s portfolioStore) remove(ctx context.Context, id int64) error {
-	return s.change(ctx, id, func(tx *sql.Tx) error {
+	return s.locked(ctx, id, true, func(tx *sql.Tx) error {
 		_, err := tx.ExecContext(ctx, `UPDATE portfolio SET status = $2 WHERE id = $1`, id, common.Status_DELETED)
 		if err != nil {
 			return dbError(err)

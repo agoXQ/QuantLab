@@ -43,6 +43,7 @@ type ServiceContext struct {
 	Training        trainingpb.TrainingServiceClient
 	Market          marketpb.MarketDataServiceClient
 	MarketDashboard marketpb.MarketDashboardServiceClient
+	Pattern         marketpb.PatternServiceClient
 	MarketResearch  marketpb.MarketResearchServiceClient
 	AccountFormula  marketpb.AccountFormulaServiceClient
 	Ranking         rankingpb.RankingServiceClient
@@ -68,6 +69,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	if market, ok := buildClient(c.Market); ok {
 		sc.Market = marketpb.NewMarketDataServiceClient(market.Conn())
 		sc.MarketDashboard = marketpb.NewMarketDashboardServiceClient(market.Conn())
+		sc.Pattern = marketpb.NewPatternServiceClient(market.Conn())
 		sc.MarketResearch = marketpb.NewMarketResearchServiceClient(market.Conn())
 		sc.AccountFormula = marketpb.NewAccountFormulaServiceClient(market.Conn())
 	}

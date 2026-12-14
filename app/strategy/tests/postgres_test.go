@@ -3,6 +3,7 @@ package tests
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"os"
 	"strings"
 	"testing"
@@ -237,4 +238,41 @@ func intToStr(i int) string {
 		return string(rune('0' + i))
 	}
 	return ""
+}
+
+func TestPlanPostgres(t *testing.T) {
+	fx := openPg(t)
+	ctx := context.Background()
+	stRepo := infraPg.NewStrategyRepository(fx.db)
+	repo := infraPg.NewVersionRepository(fx.db)
+	now := time.Now()
+	st := &domstrategy.Strategy{AuthorID: 1, Title: "plan", Status: valueobject.LifecycleStatusDraft, Visibility: valueobject.VisibilityPrivate, CreatedAt: now, UpdatedAt: now}
+	if err := stRepo.Create(ctx, st); err != nil {
+		t.Fatal(err)
+	}
+	old := *st
+	v := &domversion.StrategyVersion{StrategyID: st.ID, VersionNo: "v1", FormulaText: "CLOSE > 1", CreatedAt: now, FormulaProfile: "tdx_daily_v1"}
+	if err := json.Unmarshal([]byte(planJSON), v); err != nil {
+		t.Fatal(err)
+	}
+	if err := repo.Attach(ctx, stRepo, st, v); err != nil {
+		t.Fatal(err)
+	}
+	id := v.ID
+	if err := repo.Attach(ctx, stRepo, &old, v); err == nil {
+		t.Fatal("accepted stale write")
+	}
+	if n, err := repo.LatestNumber(ctx, st.ID); err != nil || n != 1 {
+		t.Fatal("orphaned version", n, err)
+	}
+	if err := infraPg.EnsureSchema(ctx, fx.db); err != nil {
+		t.Fatal(err)
+	}
+	got, err := repo.Get(ctx, id)
+	if err != nil || got.TradingPlan == nil || got.TradingPlan.BuySteps[1].Expression != "CLOSE > OPEN" {
+		t.Fatal("lost plan", err)
+	}
+	if err := stRepo.Update(ctx, &old); err == nil {
+		t.Fatal("overwrote latest pointer")
+	}
 }

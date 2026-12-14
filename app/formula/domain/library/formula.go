@@ -21,6 +21,10 @@ type SavedFormula struct {
 }
 
 type ListQuery struct {
+	Keyword string
+	Total   *int
+	// Accept filters unsupported public expressions before counting and paging.
+	Accept     func(*SavedFormula) bool
 	OwnerID    int64
 	RuleType   string
 	PublicOnly bool

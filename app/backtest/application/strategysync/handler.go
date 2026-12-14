@@ -150,6 +150,9 @@ func (h *BaselineHandler) runBaseline(ctx context.Context, strategyID, versionID
 		return fmt.Errorf("strategysync: empty formula for strategy=%d version=%d", strategyID, versionID)
 	}
 
+	if snap.TradingPlan != nil && (snap.AuthorID <= 0 || authorID != snap.AuthorID || snap.StrategyID != strategyID || snap.VersionID != versionID) {
+		return fmt.Errorf("strategysync: plan owner or version mismatch")
+	}
 	rng, err := h.pickRange(ctx)
 	if err != nil {
 		return fmt.Errorf("strategysync: pick range: %w", err)
@@ -168,6 +171,7 @@ func (h *BaselineHandler) runBaseline(ctx context.Context, strategyID, versionID
 	cfg.PositionRule = snap.PositionRule
 	cfg.RebalanceRule = snap.RebalanceRule
 	cfg.RankingRule = snap.RankingRule
+	cfg.TradingPlan = snap.TradingPlan.Clone()
 
 	created, err := h.backtests.Create(ctx, appBacktest.CreateBacktestRequest{
 		UserID:         authorID,
