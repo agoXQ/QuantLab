@@ -1,0 +1,22 @@
+[Unit]
+Description=QuantLab delayed margin and ETF repair
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+EnvironmentFile=/opt/quantlab/market-backfill.env
+ExecStartPre=/bin/sh -c 'test "$$(df -k --output=avail /opt/quantlab | tail -n 1)" -ge 10485760 || { echo "Chart ingestion requires 10 GiB free"; exit 1; }'
+# Before 19:00 the publication cutoff is the previous calendar day.
+ExecStart=/opt/quantlab/bin/market-backfill --mode incremental --datasets margin_detail,etf_share_size --repair-days 7 --refresh-days 1 --daily-request-budget 6800 --request-interval 550ms --timeout 8m
+TimeoutStartSec=10min
+Nice=12
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

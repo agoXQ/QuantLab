@@ -11,7 +11,8 @@ db=quantlab-production-postgresql-1
 gateway=http://127.0.0.1:8000
 services=(market community gateway)
 binaries=(market community gateway market-backfill market-sync)
-units=(quantlab-market-sync.service quantlab-market-backfill.service quantlab-market-backfill.timer quantlab-market-history.service quantlab-market-history.timer)
+units=(quantlab-market-sync.service quantlab-market-backfill.service quantlab-market-backfill.timer quantlab-market-history.service quantlab-market-history.timer
+       quantlab-chart-history.service quantlab-chart-history.timer quantlab-chart-repair.service quantlab-chart-repair.timer quantlab-chart-daily.service quantlab-chart-daily.timer)
 dropin=/etc/systemd/system/quantlab@market.service.d/chart.conf
 exec 8>/run/quantlab-release.lock
 flock -n 8
@@ -20,11 +21,12 @@ test -s "$stage/web/index.html"
 test -s "$app/market-backfill.env"
 test -s "$app/market-sync.env"
 for binary in "${binaries[@]}"; do test -s "$stage/bin/$binary"; done
-for job in sync backfill history; do
-  if systemctl is-active --quiet "quantlab-market-$job.service"; then
+for job in market-sync market-backfill market-history chart-history chart-repair chart-daily; do
+  case "$(systemctl show -p ActiveState --value "quantlab-$job.service")" in
+    active|activating|deactivating)
     echo "Wait for active market job: $job" >&2
-    exit 1
-  fi
+    exit 1 ;;
+  esac
 done
 nginx -t
 old_web=$(readlink -f "$web/current")
@@ -40,8 +42,8 @@ for unit in "${units[@]}"; do
   if [[ -f "/etc/systemd/system/$unit" ]]; then cp -p "/etc/systemd/system/$unit" "$backup/units/"; fi
 done
 if [[ -f "$dropin" ]]; then cp -p "$dropin" "$backup/units/chart.conf"; fi
-for job in sync backfill history; do
-  if systemctl is-enabled --quiet "quantlab-market-$job.timer"; then
+for job in market-sync market-backfill market-history chart-history chart-repair chart-daily; do
+  if systemctl is-enabled --quiet "quantlab-$job.timer"; then
     touch "$backup/units/$job.enabled"
   fi
 done
@@ -56,9 +58,9 @@ restore() {
   trap - EXIT
   set +e
   echo "Market release failed; restoring previous binaries, timers and web release" >&2
-  for job in backfill history; do
+  for job in market-backfill market-history chart-history chart-repair chart-daily; do
     if [[ ! -e "$backup/units/$job.enabled" ]]; then
-      systemctl disable --now "quantlab-market-$job.timer" >/dev/null 2>&1
+      systemctl disable --now "quantlab-$job.timer" >/dev/null 2>&1
     fi
   done
   for binary in "${binaries[@]}"; do
@@ -162,7 +164,7 @@ install -m 644 "$stage/deploy/MARKET_BACKFILL.md" "$app/deploy/MARKET_BACKFILL.m
 install -m 755 "$stage/deploy/update-market.sh" "$app/deploy/production/update-market.sh"
 for unit in "${units[@]}"; do install -m 644 "$stage/deploy/$unit" "$app/deploy/$unit"; done
 systemctl daemon-reload
-systemctl enable --now quantlab-market-sync.timer quantlab-market-backfill.timer quantlab-market-history.timer
+systemctl enable --now quantlab-market-sync.timer quantlab-market-backfill.timer quantlab-market-history.timer quantlab-chart-{history,repair,daily}.timer
 
 install -d -m 755 "$new_web"
 cp -R "$stage/web/." "$new_web/"

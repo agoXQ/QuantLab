@@ -2,7 +2,7 @@
 Description=Schedule QuantLab chart history outside the existing market jobs
 
 [Timer]
-OnCalendar=*-*-* 15:00:00 Asia/Shanghai
+OnCalendar=*-*-* 00:10:00 Asia/Shanghai
 Persistent=false
 Unit=quantlab-chart-history.service
 

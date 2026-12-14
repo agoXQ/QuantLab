@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule QuantLab delayed feed repair outside the existing market jobs
+
+[Timer]
+OnCalendar=*-*-* 15:00:00 Asia/Shanghai
+Persistent=false
+Unit=quantlab-chart-repair.service
+
+[Install]
+WantedBy=timers.target

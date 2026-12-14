@@ -21,10 +21,10 @@ systemctl enable --now docker
 docker compose version >/dev/null
 id -u quantlab &>/dev/null || useradd --system --no-create-home --shell /usr/sbin/nologin quantlab
 market_timers=()
-for job in sync backfill history; do
-  timer="quantlab-market-$job.timer"
+for job in market-sync market-backfill market-history chart-history chart-repair chart-daily; do
+  timer="quantlab-$job.timer"
   if systemctl is-enabled --quiet "$timer" 2>/dev/null; then market_timers+=("$timer"); fi
-  systemctl stop "$timer" "quantlab-market-$job.service" 2>/dev/null || true
+  systemctl stop "$timer" "quantlab-$job.service" 2>/dev/null || true
 done
 restart_market_timers() {
   local code=$?
@@ -50,8 +50,8 @@ compose=(docker compose --env-file "$APP_DIR/production.env" -f "$APP_DIR/deploy
 bash "$APP_DIR/deploy/production/bootstrap-databases.sh"
 install -m 644 "$APP_DIR/deploy/production/quantlab@.service" /etc/systemd/system/quantlab@.service
 install -m 644 "$APP_DIR/deploy/quantlab-market-sync.service" "$APP_DIR/deploy/quantlab-market-sync.timer" /etc/systemd/system/
-for job in backfill history; do
-  install -m 644 "$APP_DIR/deploy/quantlab-market-$job.service" "$APP_DIR/deploy/quantlab-market-$job.timer" /etc/systemd/system/
+for job in market-backfill market-history chart-history chart-repair chart-daily; do
+  install -m 644 "$APP_DIR/deploy/quantlab-$job.service" "$APP_DIR/deploy/quantlab-$job.timer" /etc/systemd/system/
 done
 install -m 644 "$APP_DIR/deploy/production/quantlab-maintain@.service" /etc/systemd/system/
 for timer in "$APP_DIR"/deploy/production/quantlab-maintain-*.timer; do

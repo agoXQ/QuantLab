@@ -30,9 +30,12 @@ go run ./cmd/market-backfill --mode incremental
 |---|---|---|
 | `quantlab-market-sync.timer` | 每晚 20:30 左右 | `public.market_bar` 等现有未复权日线库，供回测和训练使用 |
 | `quantlab-market-backfill.timer` | 工作日 20:45 | `market_ingest` 中的行情、ETF、板块、个股和资金看板数据 |
+| `quantlab-chart-history.timer` | 每日 00:10 | 先补最近一年筹码、融资、涨跌停、龙虎榜、复权和行业日线，每类上限 120 日 |
+| `quantlab-chart-repair.timer` | 每日 15:00 | 独立复查融资与 ETF 近 7 天缺口 |
+| `quantlab-chart-daily.timer` | 每日 23:15 | 副图和行业名单增量，查漏 10 天、刷新 3 天 |
 | `quantlab-market-history.timer` | 每日 01:15 | `market_ingest` 分批补齐 2020-01-01 起的历史 |
 
-前两条链路使用同一 DaoShare 密钥。生产把密钥放在 root 专用的 `/opt/quantlab/market-backfill.env`，同时设置 `MARKET_SYNC_PROVIDER=daoshare` 和 `MARKET_SYNC_REQUEST_INTERVAL=500ms`。两条日线任务共享北京时间自然日请求计数和 7800 次预算。历史批次在同一计数到 6500 次时停止，为盘后任务预留额度。个股 K 线的按需查询单独限制每天 200 次。
+各采集任务使用同一 DaoShare 密钥。生产把密钥放在 root 专用的 `/opt/quantlab/market-backfill.env`，同时设置 `MARKET_SYNC_PROVIDER=daoshare` 和 `MARKET_SYNC_REQUEST_INTERVAL=500ms`。日线和副图任务共享北京时间自然日请求计数和 7800 次预算。历史批次在同一计数到 6500 次时停止，为盘后任务预留额度。15:00 补偿累计上限 6800，晚间保留至少 1000 次。历史任务启动及请求前检查时段与 10 GiB 磁盘下限。未完成的交易日按批次重入，已提交日期不覆盖。dc_index 和 dc_member 在 2024-12-20 之前的空批保留，不自动重试。dc_daily 不受此边界限制。人工复核供应商变化时用明确日期区间的非分批 backfill，勿用当前成分倒填。个股 K 线的按需查询单独限制每天 200 次。
 
 每日看板任务刷新最近 7 个自然日的交易数据，回查过去 45 个自然日内遗漏的交易日；长时间停机时会从各数据集最后成功日起追补。历史和看板增量使用相同数据库锁，历史计划在独立的凌晨窗口启动，最长执行 12 小时，启动前预留至少 10 GiB 可用空间。失败后可查看每个数据集的检查点和服务日志。日线同步先验证 DaoShare 开市日历，只请求开市日，并保留现有未复权版本及检查点。独立的 AKShare 和 BaoStock 元数据任务沿用各自的数据源。
 

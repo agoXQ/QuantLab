@@ -42,6 +42,7 @@ func run() error {
 	if now.Hour() < 19 {
 		last = last.AddDate(0, 0, -1)
 	}
+	window := flag.String("history-window", "", "scheduled history guard: chart or market")
 	mode := flag.String("mode", "incremental", "backfill, incremental, or coverage")
 	startArg := flag.String("start", "", "first calendar date, YYYY-MM-DD (backfill defaults to "+defaultBackfillStart+")")
 	endArg := flag.String("end", last.Format(time.DateOnly), "last calendar date, YYYY-MM-DD")
@@ -87,6 +88,14 @@ func run() error {
 	if err != nil || start.After(end) || *budget < 1 || *interval < 200*time.Millisecond || *timeout <= 0 || *maxSessions < 0 || (*maxSessions > 0 && *mode != "backfill") {
 		return errors.New("invalid sync arguments")
 	}
+	if *window != "" {
+		if *mode != "backfill" || *maxSessions < 1 || *maxSessions > 120 || *budget > 6500 {
+			return errors.New("invalid scheduled history limits")
+		}
+		if err := checkWindow(*window, now); err != nil {
+			return err
+		}
+	}
 	apis, err := parseDatasets(*requested)
 	if err != nil {
 		return err
@@ -122,7 +131,16 @@ func run() error {
 	client, err := tushare.NewClient(key,
 		tushare.WithEndpoint(endpoint), tushare.WithHTTPClient(httpClient),
 		tushare.WithRequestInterval(*interval),
-		tushare.WithBeforeRequest(func(ctx context.Context) error { return store.Reserve(ctx, *budget) }),
+		tushare.WithBeforeRequest(func(ctx context.Context) error {
+			if *window != "" {
+				if err := checkHistoryResources(*window); err != nil {
+					// Halt the entire run without marking a provider failure or consuming quota.
+					cancel()
+					return err
+				}
+			}
+			return store.Reserve(ctx, *budget)
+		}),
 	)
 	if err != nil {
 		return err
@@ -179,6 +197,8 @@ func parseDatasets(list string) ([]string, error) {
 
 // These are the first available sessions verified against this source.
 var firstFundSession = map[string]string{
+	"dc_index":         "2024-12-20",
+	"dc_member":        "2024-12-20",
 	"tdx_member":       "2025-03-28",
 	"moneyflow_mkt_dc": "2023-07-03",
 	"moneyflow_ind_dc": "2023-09-12",
@@ -270,16 +290,17 @@ func synchronize(ctx context.Context, provider source, store *marketingest.Store
 			if err != nil {
 				return err
 			}
-			eligible := historicalSessions(eligibleDays, attempts, firstFundSession[api], maxSessions)
+			eligible := historyAt(eligibleDays, attempts, firstFundSession[api], maxSessions, end)
 			pending = eligible
 		} else {
 			complete, err := store.CompleteDates(ctx, api, start, end)
 			if err != nil {
 				return err
 			}
+			manualSectorProbe := backfill && maxSessions == 0 && (api == "dc_index" || api == "dc_member")
 			for _, day := range eligibleDays {
 				tradeDate := day.Format(time.DateOnly)
-				if tradeDate >= firstFundSession[api] && (!complete[tradeDate] || (!backfill && !day.Before(refreshStart))) {
+				if (tradeDate >= firstFundSession[api] || manualSectorProbe) && (!complete[tradeDate] || (!backfill && !day.Before(refreshStart))) {
 					pending = append(pending, day)
 				}
 			}
@@ -301,17 +322,46 @@ func synchronize(ctx context.Context, provider source, store *marketingest.Store
 	return errors.Join(failures...)
 }
 
-// Backfill the newest untouched dates first. Previously attempted gaps are
-// retried after their cooldown without preventing the rest of the range loading.
-func historicalSessions(days []time.Time, attempts map[string]string, earliest string, limit int) []time.Time {
-	pending := make([]time.Time, 0, limit)
-	for _, eligible := range []string{"", "retry"} {
-		for i := len(days) - 1; i >= 0 && len(pending) < limit; i-- {
-			day := days[i]
-			date := day.Format(time.DateOnly)
-			if date >= earliest && attempts[date] == eligible {
-				pending = append(pending, day)
+func checkHistoryResources(kind string) error {
+	if err := checkWindow(kind, time.Now()); err != nil {
+		return err
+	}
+	var disk syscall.Statfs_t
+	if err := syscall.Statfs(".", &disk); err != nil {
+		return err
+	}
+	if disk.Bavail*uint64(disk.Bsize) < 10<<30 {
+		return errors.New("history paused: less than 10 GiB free")
+	}
+	return nil
+}
+
+// Check at startup and again before each upstream request, even on a delayed timer.
+func checkWindow(kind string, now time.Time) error {
+	t := now.In(time.FixedZone("Asia/Shanghai", 8*3600))
+	minute := t.Hour()*60 + t.Minute()
+	if (kind == "chart" && minute >= 10 && minute < 60) || (kind == "market" && minute >= 75 && minute < 13*60+15) {
+		return nil
+	}
+	return errors.New("outside scheduled history window")
+}
+
+// Keep a batch within the recent year until eligible gaps are exhausted.
+func historyAt(days []time.Time, attempts map[string]string, earliest string, limit int, end time.Time) []time.Time {
+	boundary := end.AddDate(-1, 0, 0).Format(time.DateOnly)
+	pending := make([]time.Time, 0, min(limit, len(days)))
+	for _, recent := range []bool{true, false} {
+		for _, eligible := range []string{"", "retry"} {
+			for i := len(days) - 1; i >= 0 && len(pending) < limit; i-- {
+				day := days[i]
+				date := day.Format(time.DateOnly)
+				if (date > boundary) == recent && date >= earliest && attempts[date] == eligible {
+					pending = append(pending, day)
+				}
 			}
+		}
+		if len(pending) > 0 {
+			break
 		}
 	}
 	sort.Slice(pending, func(i, j int) bool { return pending[i].Before(pending[j]) })
