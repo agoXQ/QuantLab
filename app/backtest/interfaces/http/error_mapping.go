@@ -7,6 +7,7 @@ import (
 
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	"github.com/agoXQ/QuantLab/pkg/errors"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
 
@@ -26,6 +27,10 @@ func asAppError(err error) *errors.AppError {
 }
 
 func writeMappedErr(c *gin.Context, err error) {
+	if reason := formulaprofile.Reason(err); reason != "" {
+		response.ErrorWithReason(c, http.StatusBadRequest, errors.New(errors.ErrInvalidParam.Code, err.Error()), reason)
+		return
+	}
 	if appErr := asAppError(err); appErr != nil {
 		response.Error(c, statusForCode(appErr.Code), appErr)
 		return

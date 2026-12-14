@@ -10,7 +10,6 @@ import (
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 const (
@@ -49,7 +48,7 @@ func (s *CachedService) WithMetrics(m MetricsCollector) *CachedService {
 }
 
 func (s *CachedService) Validate(ctx context.Context, formula string) (*domainValidator.ValidationResult, error) {
-	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+	hash := s.inner.FormulaHash(formula)
 	key := cacheKeyPrefixVal + hash
 
 	if cached, err := s.cache.Get(ctx, key); err == nil && cached != nil {
@@ -74,7 +73,7 @@ func (s *CachedService) Validate(ctx context.Context, formula string) (*domainVa
 }
 
 func (s *CachedService) Compile(ctx context.Context, formula string) (*CompileResult, error) {
-	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+	hash := s.inner.FormulaHash(formula)
 	planKey := cacheKeyPrefixPlan + hash
 	astKey := cacheKeyPrefixAST + hash
 
@@ -119,7 +118,7 @@ func (s *CachedService) Compile(ctx context.Context, formula string) (*CompileRe
 }
 
 func (s *CachedService) GetAST(ctx context.Context, formula string) (domainAST.Node, error) {
-	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+	hash := s.inner.FormulaHash(formula)
 	key := cacheKeyPrefixAST + hash
 
 	if cached, err := s.cache.Get(ctx, key); err == nil && cached != nil {

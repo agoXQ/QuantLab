@@ -1,0 +1,36 @@
+=== RUN   TestPostgres_TDXFixedSamplePerformance
+    fixed_sample_performance_linux_test.go:74: GOMAXPROCS=10 cpu=max 100000 memory=max
+    fixed_sample_performance_linux_test.go:88: fixed sample: 500 stocks, 120 trading days, 3 boards, 60 lookback bars, 3 measured runs
+=== RUN   TestPostgres_TDXFixedSamplePerformance/base-day
+    fixed_sample_performance_linux_test.go:156: warmup elapsed=53.029292ms base_rss=25.93 MiB peak_rss=37.18 MiB
+    fixed_sample_performance_linux_test.go:156: sample 01 {"milliseconds":52,"rss_delta_mib":0.0625,"rss_peak_mib":37.30859375,"sql":{"bars":1,"reads":1,"statements":1}}
+    fixed_sample_performance_linux_test.go:156: sample 02 {"milliseconds":55,"rss_delta_mib":0,"rss_peak_mib":37.171875,"sql":{"bars":1,"reads":1,"statements":1}}
+    fixed_sample_performance_linux_test.go:156: sample 03 {"milliseconds":52,"rss_delta_mib":0.703125,"rss_peak_mib":37.125,"sql":{"bars":1,"reads":1,"statements":1}}
+    fixed_sample_performance_linux_test.go:156: summary p50=52.826375ms p95=55.532292ms max_incremental_rss=11.25 MiB
+=== RUN   TestPostgres_TDXFixedSamplePerformance/cross-day
+    fixed_sample_performance_linux_test.go:156: warmup elapsed=379.582208ms base_rss=25.86 MiB peak_rss=70.44 MiB
+    fixed_sample_performance_linux_test.go:156: sample 01 {"milliseconds":384,"rss_delta_mib":0.1484375,"rss_peak_mib":70.58984375,"sql":{"bars":4,"boards":4,"formula_library":2,"reads":28,"statements":28,"weights":11}}
+    fixed_sample_performance_linux_test.go:156: sample 02 {"milliseconds":372,"rss_delta_mib":2.046875,"rss_peak_mib":72.63671875,"sql":{"bars":4,"boards":4,"formula_library":2,"reads":28,"statements":28,"weights":11}}
+    fixed_sample_performance_linux_test.go:156: sample 03 {"milliseconds":378,"rss_delta_mib":0.640625,"rss_peak_mib":73.27734375,"sql":{"bars":4,"boards":4,"formula_library":2,"reads":28,"statements":28,"weights":11}}
+    fixed_sample_performance_linux_test.go:156: summary p50=378.303292ms p95=384.137792ms max_incremental_rss=44.59 MiB
+=== RUN   TestPostgres_TDXFixedSamplePerformance/base-replay
+    fixed_sample_performance_linux_test.go:156: warmup elapsed=938.845667ms base_rss=28.95 MiB peak_rss=60.86 MiB
+    fixed_sample_performance_linux_test.go:156: sample 01 {"milliseconds":940,"rss_delta_mib":1.98828125,"rss_peak_mib":60.58984375,"sql":{"bars":8,"formula_library":1,"reads":63,"statements":6357}}
+    fixed_sample_performance_linux_test.go:156: sample 02 {"milliseconds":961,"rss_delta_mib":1.421875,"rss_peak_mib":60.91796875,"sql":{"bars":8,"formula_library":1,"reads":63,"statements":6357}}
+    fixed_sample_performance_linux_test.go:156: sample 03 {"milliseconds":951,"rss_delta_mib":0,"rss_peak_mib":60.921875,"sql":{"bars":8,"formula_library":1,"reads":63,"statements":6357}}
+    fixed_sample_performance_linux_test.go:156: summary p50=951.828667ms p95=961.921542ms max_incremental_rss=31.91 MiB
+=== RUN   TestPostgres_TDXFixedSamplePerformance/cross-replay
+    fixed_sample_performance_linux_test.go:156: warmup elapsed=25.10907322s base_rss=31.54 MiB peak_rss=103.23 MiB
+    fixed_sample_performance_linux_test.go:156: sample 01 {"milliseconds":25802,"rss_delta_mib":19.55078125,"rss_peak_mib":101.59375,"sql":{"bars":368,"boards":384,"formula_library":121,"reads":2651,"statements":8007,"weights":1004}}
+    fixed_sample_performance_linux_test.go:156: sample 02 {"milliseconds":25053,"rss_delta_mib":18.06640625,"rss_peak_mib":107.6484375,"sql":{"bars":368,"boards":384,"formula_library":121,"reads":2651,"statements":8007,"weights":1004}}
+    fixed_sample_performance_linux_test.go:156: sample 03 {"milliseconds":29113,"rss_delta_mib":29.06640625,"rss_peak_mib":105.07421875,"sql":{"bars":368,"boards":384,"formula_library":121,"reads":2651,"statements":8007,"weights":1004}}
+    fixed_sample_performance_linux_test.go:156: summary p50=25.802815928s p95=29.113487597s max_incremental_rss=71.69 MiB
+=== RUN   TestPostgres_TDXFixedSamplePerformance/cancel
+    fixed_sample_performance_linux_test.go:210: cancel worker and PostgreSQL query: 2.6775ms, lock still held
+--- PASS: TestPostgres_TDXFixedSamplePerformance (112.77s)
+    --- PASS: TestPostgres_TDXFixedSamplePerformance/base-day (0.22s)
+    --- PASS: TestPostgres_TDXFixedSamplePerformance/cross-day (1.52s)
+    --- PASS: TestPostgres_TDXFixedSamplePerformance/base-replay (3.80s)
+    --- PASS: TestPostgres_TDXFixedSamplePerformance/cross-replay (105.09s)
+    --- PASS: TestPostgres_TDXFixedSamplePerformance/cancel (0.09s)
+PASS

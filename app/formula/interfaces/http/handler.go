@@ -518,7 +518,7 @@ func writeEvaluationError(c *gin.Context, err error) {
 		code = http.StatusForbidden
 		c.Header("Cache-Control", "private, no-store")
 	}
-	c.JSON(code, gin.H{"error": err.Error()})
+	c.JSON(code, gin.H{"error": err.Error(), "reason": formulaprofile.Reason(err)})
 }
 
 func buildEvaluateResponse(res *formula.EvaluateResult) evaluateResponse {
@@ -627,7 +627,7 @@ func (h *Handler) CreateSavedFormula(c *gin.Context) {
 		OwnerID: ownerID, Name: req.Name, RuleType: req.RuleType, Expression: req.Expression, FormulaProfile: req.FormulaProfile, Description: req.Description, Visibility: req.Visibility,
 	})
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error(), "reason": formulaprofile.Reason(err)})
 		return
 	}
 	c.JSON(http.StatusCreated, gin.H{"formula": item})
@@ -668,7 +668,7 @@ func (h *Handler) UpdateSavedFormula(c *gin.Context) {
 		ID: id, OwnerID: ownerID, Name: req.Name, RuleType: req.RuleType, Expression: req.Expression, FormulaProfile: req.FormulaProfile, Description: req.Description, Visibility: req.Visibility,
 	})
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error(), "reason": formulaprofile.Reason(err)})
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{"formula": item})
@@ -745,7 +745,7 @@ func formulaLibraryListQuery(ownerID int64, c *gin.Context) domainLibrary.ListQu
 func requestProfile(c *gin.Context, raw string) (context.Context, bool) {
 	ctx, err := formulaprofile.With(c.Request.Context(), raw)
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error(), "reason": formulaprofile.Reason(err)})
 		return nil, false
 	}
 	return ctx, true

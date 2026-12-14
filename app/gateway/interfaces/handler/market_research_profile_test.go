@@ -42,7 +42,7 @@ func TestSaveSignalsChecksTheStoredFormulaProfile(t *testing.T) {
 		name, profile, submittedHashInput string
 		want                              int
 	}{
-		{"legacy", "", expression, 200},
+		{"default", "", "tdx_daily_v1\x00" + expression, 200},
 		{"daily", "tdx_daily_v1", "tdx_daily_v1\x00" + expression, 200},
 		{"wrong profile", "tdx_daily_v1", expression, 400},
 	} {

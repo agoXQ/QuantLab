@@ -7,6 +7,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // ReconcileResult summarises what Reconcile did at boot.
@@ -35,6 +36,9 @@ func (s *service) Reconcile(ctx context.Context) (ReconcileResult, error) {
 	}
 	res.Inspected = len(stuck)
 	for _, job := range stuck {
+		if formulaprofile.StoredSource(job.FormulaProfile) != formulaprofile.TDXDailyV1 {
+			continue
+		}
 		switch job.Status {
 		case valueobject.JobStatusQueued:
 			if s.deps.Queue == nil {
@@ -64,14 +68,14 @@ func (s *service) Reconcile(ctx context.Context) (ReconcileResult, error) {
 // recovery order matches the natural lifecycle.
 func (s *service) collectStuck(ctx context.Context) ([]*backtestjob.BacktestJob, error) {
 	const lim = 500
-	queued, err := s.deps.Jobs.List(ctx, backtestjob.ListQuery{
+	queued, err := s.deps.Jobs.List(ctx, backtestjob.ListQuery{ExecutableOnly: true,
 		Status: valueobject.JobStatusQueued,
 		Limit:  lim,
 	})
 	if err != nil {
 		return nil, err
 	}
-	running, err := s.deps.Jobs.List(ctx, backtestjob.ListQuery{
+	running, err := s.deps.Jobs.List(ctx, backtestjob.ListQuery{ExecutableOnly: true,
 		Status: valueobject.JobStatusRunning,
 		Limit:  lim,
 	})

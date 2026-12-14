@@ -129,12 +129,18 @@ func (r *JobRepository) Get(ctx context.Context, id int64) (*backtestjob.Backtes
 	if err == sql.ErrNoRows {
 		return nil, bterr.ErrJobNotFound
 	}
-	return job, err
+	if err != nil {
+		return nil, err
+	}
+	return job, r.attachReplayMigrations(ctx, []*backtestjob.BacktestJob{job})
 }
 
 // List returns jobs filtered by the supplied query, newest first.
 func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*backtestjob.BacktestJob, error) {
-	conditions := []string{"1 = 1"}
+	conditions := []string{"NOT EXISTS (SELECT 1 FROM backtest_replay_migration m WHERE m.target_job_id=backtest_job.id)"}
+	if q.ExecutableOnly {
+		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
+	}
 	args := []any{}
 	if q.UserID != 0 {
 		args = append(args, q.UserID)
@@ -182,14 +188,23 @@ func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*b
 		}
 		out = append(out, job)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	return out, r.attachReplayMigrations(ctx, out)
 }
 
 // Count returns an exact ownership-scoped total without the List page
 // limit. Legacy rows with a NULL user_id are deliberately excluded from
 // user profile totals because they cannot be attributed to any account.
 func (r *JobRepository) Count(ctx context.Context, q backtestjob.ListQuery) (int64, error) {
-	conditions := []string{"1 = 1"}
+	conditions := []string{"NOT EXISTS (SELECT 1 FROM backtest_replay_migration m WHERE m.target_job_id=backtest_job.id)"}
+	if q.ExecutableOnly {
+		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
+	}
 	args := []any{}
 	if q.UserID != 0 {
 		args = append(args, q.UserID)

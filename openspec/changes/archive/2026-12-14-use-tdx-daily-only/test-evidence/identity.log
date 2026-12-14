@@ -1,0 +1,12 @@
+saved_formula cursor=1 rows=1 select_and_lock=741.958µs transaction=2.871583ms
+saved_formula migrated=1
+saved_formula cursor=2 rows=1 select_and_lock=495.375µs transaction=3.20725ms
+saved_formula migrated=1
+saved_formula migrated=0
+strategy_version cursor=3 rows=1 select_and_lock=2.343666ms transaction=4.27775ms
+strategy_version migrated=1
+strategy_version migrated=0
+pass=1 rows|changed|formulas|versions|revisions|invalid=4|0|2|1|4|1
+saved_formula migrated=0
+strategy_version migrated=0
+pass=2 rows|changed|formulas|versions|revisions|invalid=4|0|2|1|4|1

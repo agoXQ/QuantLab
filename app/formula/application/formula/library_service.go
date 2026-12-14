@@ -68,9 +68,7 @@ func (s *libraryService) UpdateFormula(ctx context.Context, req SaveFormulaReque
 	if err != nil {
 		return nil, err
 	}
-	if req.FormulaProfile == "" {
-		req.FormulaProfile = current.FormulaProfile
-	}
+
 	f, err := s.build(req)
 	if err != nil {
 		return nil, err

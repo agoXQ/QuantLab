@@ -17,6 +17,7 @@ import (
 
 // BacktestJob is the aggregate root for one configured backtest run.
 type BacktestJob struct {
+	ReplayMigration   *ReplayMigration      `json:"replay_migration,omitempty"`
 	IndicatorRevision string                `json:"indicator_revision,omitempty"`
 	DailySnapshotID   string                `json:"daily_snapshot_id,omitempty"`
 	AccountSnapshotID string                `json:"account_snapshot_id,omitempty"`
@@ -231,9 +232,10 @@ type DashboardMetricsRepository interface {
 
 // ListQuery is a coarse filter used by the API list endpoint.
 type ListQuery struct {
-	UserID     int64
-	StrategyID int64
-	VersionID  int64
-	Status     valueobject.JobStatus
-	Limit      int
+	ExecutableOnly bool
+	UserID         int64
+	StrategyID     int64
+	VersionID      int64
+	Status         valueobject.JobStatus
+	Limit          int
 }

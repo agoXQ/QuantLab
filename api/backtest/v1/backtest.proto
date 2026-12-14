@@ -40,6 +40,14 @@ message BacktestJob {
   string formula_profile = 16;
   string daily_snapshot_id = 17;
   string account_snapshot_id = 18;
+  ReplayMigration replay_migration = 19;
+}
+
+message ReplayMigration {
+  int64 source_job_id = 1;
+  int64 target_job_id = 2;
+  string status = 3;
+  string reason = 4;
 }
 
 message BacktestConfig {
@@ -115,6 +123,7 @@ message CreateBacktestRequest {
   string end_date = 4;
   string execution_mode = 5;
   string rebalance_period = 6;
+  string formula_profile = 7;
 }
 
 message CreateBacktestResponse {

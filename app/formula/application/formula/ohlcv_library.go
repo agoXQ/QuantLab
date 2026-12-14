@@ -10,8 +10,7 @@ import (
 
 type ohlcvLibrary struct {
 	LibraryService
-	compiler     Service
-	capabilities *ohlcvService
+	compiler Service
 }
 
 // Keep saved expressions in storage so their owner can retrieve and repair
@@ -20,11 +19,7 @@ func WithOHLCVLibrary(inner LibraryService, compiler Service) LibraryService {
 	if inner == nil {
 		return nil
 	}
-	capabilities, ok := compiler.(*ohlcvService)
-	if !ok {
-		capabilities = &ohlcvService{}
-	}
-	return &ohlcvLibrary{inner, compiler, capabilities}
+	return &ohlcvLibrary{inner, compiler}
 }
 
 func (s *ohlcvLibrary) validate(ctx context.Context, expression, profile string) error {
@@ -53,13 +48,6 @@ func (s *ohlcvLibrary) CreateFormula(ctx context.Context, req SaveFormulaRequest
 }
 
 func (s *ohlcvLibrary) UpdateFormula(ctx context.Context, req SaveFormulaRequest) (*library.SavedFormula, error) {
-	if req.FormulaProfile == "" {
-		current, err := s.LibraryService.GetFormula(ctx, req.OwnerID, req.ID)
-		if err != nil {
-			return nil, err
-		}
-		req.FormulaProfile = current.FormulaProfile
-	}
 	if err := s.validate(ctx, req.Expression, req.FormulaProfile); err != nil {
 		return nil, err
 	}
@@ -82,10 +70,13 @@ func (s *ohlcvLibrary) GetFormula(ctx context.Context, ownerID, id int64) (*libr
 	if err != nil {
 		return nil, err
 	}
-	if f.OwnerID != ownerID {
-		if err := s.checkSavedCapabilities(ctx, f); err != nil {
+	if err := s.checkSavedCapabilities(ctx, f); err != nil {
+		if f.OwnerID != ownerID {
 			return nil, fmt.Errorf("该公式已下架")
 		}
+		copy := *f
+		copy.ValidationError = err.Error()
+		return &copy, nil
 	}
 	return f, nil
 }
@@ -97,18 +88,19 @@ func (s *ohlcvLibrary) ListFormulas(ctx context.Context, q library.ListQuery) ([
 	}
 	out := make([]*library.SavedFormula, 0, len(items))
 	for _, item := range items {
-		// A dependency failure must not masquerade as an empty catalog.
-		if err := s.checkSavedCapabilities(ctx, item); err == nil {
-			out = append(out, item)
+		if err := s.checkSavedCapabilities(ctx, item); err != nil {
+			if q.PublicOnly || item.OwnerID != q.OwnerID {
+				continue
+			}
+			copy := *item
+			copy.ValidationError = err.Error()
+			item = &copy
 		}
+		out = append(out, item)
 	}
 	return out, nil
 }
 
 func (s *ohlcvLibrary) checkSavedCapabilities(ctx context.Context, item *library.SavedFormula) error {
-	ctx, err := formulaprofile.With(ctx, item.FormulaProfile)
-	if err != nil {
-		return err
-	}
-	return s.capabilities.checkCapabilities(ctx, item.Expression)
+	return s.validate(ctx, item.Expression, item.FormulaProfile)
 }

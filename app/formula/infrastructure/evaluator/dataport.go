@@ -107,3 +107,14 @@ func walkAST(node domainAST.Node, visit func(domainAST.Node)) {
 		}
 	}
 }
+
+// ReplayDependencies uses the runtime collectors so historical runs never
+// request the current revision of a dataset omitted from the original job.
+func ReplayDependencies(root domainAST.Node, vars domainVar.Registry) (daily, account, cross, latest bool) {
+	fields, _ := collectDailyFields(root, vars)
+	daily = len(fields) > 0 || len(collectSecurityCalls(root)) > 0 || len(planBlockQuery(root).Datasets) > 0 || hasCompanyData(companyDependencies(root))
+	account = needsAccountData(root) || needsAccountBlocks(root)
+	cross = len(crossCalls(root)) > 0
+	latest = len(collectFinancialIdentifiers(root, vars)) > 0
+	return
+}

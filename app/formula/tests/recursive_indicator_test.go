@@ -3,6 +3,7 @@ package tests
 import (
 	"context"
 	"math"
+	"strings"
 	"testing"
 	"time"
 
@@ -53,6 +54,12 @@ func TestRecursiveIndicatorsPreserveRequestedHistory(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
+				if strings.Contains(expression, "EMA(") && window == 60 && (!math.IsNaN(want.Values.Values[0]) || len(want.HistoryInsufficient) != 1) {
+					t.Fatalf("truncated EMA must report missing history: %+v", want)
+				}
+				if window == 99 && math.IsNaN(want.Values.Values[0]) {
+					t.Fatal("complete window produced unknown")
+				}
 				got, err := service.Evaluate(ctx, req)
 				if err != nil {
 					t.Fatal(err)
@@ -71,7 +78,7 @@ func TestRecursiveIndicatorsPreserveRequestedHistory(t *testing.T) {
 
 func assertRecursiveNumber(t *testing.T, got, want float64) {
 	t.Helper()
-	if math.IsNaN(got) || math.IsNaN(want) || math.Abs(got-want) > 1e-9 {
+	if math.IsNaN(got) != math.IsNaN(want) || math.Abs(got-want) > 1e-9 {
 		t.Fatalf("got %.12g want %.12g", got, want)
 	}
 }

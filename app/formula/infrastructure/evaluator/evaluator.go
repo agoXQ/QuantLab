@@ -102,7 +102,7 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 			needsCanonicalBars = true
 		}
 	}
-	if tdx && !req.UseLegacyDailyFields &&
+	if tdx &&
 		(len(dailyFields) > 0 || len(nameCalls) > 0 || len(blockQuery.Datasets) > 0 || len(crosses) > 0 || hasCompanyData(companyQuery)) && domainEval.DailySnapshot(ctx) == "" {
 		if source, ok := deps.(domainEval.DailySnapshotSource); ok {
 			id, err := source.LatestDailySnapshot(ctx)

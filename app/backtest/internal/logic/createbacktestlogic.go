@@ -11,6 +11,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+
 	"github.com/zeromicro/go-zero/core/logx"
 	"google.golang.org/grpc/metadata"
 )
@@ -36,6 +38,9 @@ func NewCreateBacktestLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Cr
 // carries only strategy_id / version_id / dates, so the formula,
 // universe, and caller identity are materialised here.
 func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.CreateBacktestResponse, error) {
+	if _, err := formulaprofile.Parse(in.GetFormulaProfile()); err != nil {
+		return nil, formulaprofile.RPCError(err)
+	}
 	if in.StrategyId <= 0 {
 		return nil, fmt.Errorf("strategy_id is required")
 	}
@@ -112,7 +117,7 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 		Config:         cfg,
 	})
 	if err != nil {
-		return nil, err
+		return nil, formulaprofile.RPCError(err)
 	}
 
 	jobID := created.Job.ID

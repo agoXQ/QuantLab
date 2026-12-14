@@ -1,0 +1,39 @@
+START old baseline queue False
+  ➜  Local:   http://127.0.0.1:45176/
+old 38 e069950f4e63a021
+formula False 32.2 saved_formula pending=201
+strategy False 12.3 strategy_version pending=1
+backtest False 12.6 backtest status=CANCELLED migration=cancelled count=1
+backtest status=QUEUED migration=snapshot_unverifiable count=1
+backtest status=RUNNING migration=snapshot_unverifiable count=1
+START new schema queue False
+formula True 262.0 saved_formula cursor=200 rows=200 select_and_lock=2.839708ms transaction=233.937958ms
+saved_formula migrated=200
+saved_formula cursor=201 rows=1 select_and_lock=462.959µs transaction=1.629417ms
+saved_formula migrated=1
+saved_formula migrated=0
+formula True 8.8 saved_formula migrated=0
+strategy True 13.2 strategy_version cursor=1 rows=1 select_and_lock=770.333µs transaction=2.125416ms
+strategy_version migrated=1
+strategy_version migrated=0
+backtest True 16.2 backtest inspected=3 cursor=3 elapsed=7.336917ms
+restored checksums matched; partial restart, freeze, reason counts passed
+START old restore queue False
+  ➜  Local:   http://127.0.0.1:45176/
+old 38 e069950f4e63a021
+restored queued/cancelled/running before boot, old startup reconciles interrupted job exactly once
+START new forward queue False
+formula True 248.2 saved_formula cursor=200 rows=200 select_and_lock=2.311791ms transaction=217.110083ms
+saved_formula migrated=200
+saved_formula cursor=201 rows=1 select_and_lock=448.083µs transaction=1.638208ms
+saved_formula migrated=1
+saved_formula migrated=0
+strategy True 12.3 strategy_version cursor=1 rows=1 select_and_lock=785.959µs transaction=2.2395ms
+strategy_version migrated=1
+strategy_version migrated=0
+backtest True 18.4 backtest inspected=3 cursor=3 elapsed=9.307416ms
+START new open queue True
+  ➜  Local:   http://127.0.0.1:45176/
+new 159 5a929785b4224c32
+START new recover queue True
+post-open forward recovery retains new writes and frozen jobs PASS

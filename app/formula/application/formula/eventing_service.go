@@ -11,7 +11,6 @@ import (
 	domainEvent "github.com/agoXQ/QuantLab/app/formula/domain/event"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // EventingService wraps a Service with domain event publishing.
@@ -36,7 +35,7 @@ func (s *EventingService) Validate(ctx context.Context, formula string) (*domain
 	}
 
 	// Publish FormulaValidated event (best-effort)
-	hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+	hash := s.inner.FormulaHash(formula)
 	evt := domainEvent.Event{
 		EventID:       uuid.New().String(),
 		EventType:     domainEvent.EventFormulaValidated,
@@ -62,7 +61,7 @@ func (s *EventingService) Compile(ctx context.Context, formula string) (*Compile
 
 	if result != nil && !result.Valid {
 		// Publish FormulaCompileFailed event (best-effort)
-		hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+		hash := s.inner.FormulaHash(formula)
 		evt := domainEvent.Event{
 			EventID:       uuid.New().String(),
 			EventType:     domainEvent.EventFormulaCompileFailed,

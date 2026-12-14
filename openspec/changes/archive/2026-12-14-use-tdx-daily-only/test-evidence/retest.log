@@ -1,0 +1,10 @@
+AC-4.1 · initial · scripts/formula-dsl.browser.mjs
+locator.waitFor: Timeout 3000ms exceeded.
+waiting for locator('.cm-tooltip-hover') to be visible
+After adding catalogue-based hoverTooltip, standalone Chrome test passed in 5524.9985ms.
+AC-4.3 · additional mock browser scenario
+locator.click: Error: strict mode violation: getByText('我的公式', { exact: true }) resolved to 2 elements
+Use the segment title to avoid matching the page heading.
+TypeError: Cannot read properties of undefined (reading 'formula_profile')
+The HTTP mock incorrectly replaced the numeric response ID with the string ID sent by the form. Keep the route's numeric ID and verify the PUT body, the rendered expression and the profile.
+Final browser suite results in browser.log.

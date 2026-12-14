@@ -4,7 +4,9 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+
 	"encoding/json"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
@@ -176,6 +178,6 @@ func (s *service) GetFunction(_ context.Context, name string) (*domainFunc.Funct
 }
 
 func (s *service) FormulaHash(formula string) string {
-	h := sha256.Sum256([]byte(formula))
+	h := sha256.Sum256([]byte(formulaprofile.HashInput(context.Background(), formula)))
 	return hex.EncodeToString(h[:])
 }

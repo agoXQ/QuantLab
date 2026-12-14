@@ -10,7 +10,6 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	"github.com/agoXQ/QuantLab/app/formula/domain/library"
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // Basic built-ins use fixed default inputs. User-saved versions take
@@ -48,9 +47,6 @@ func (s *evaluatorService) indicatorResolver(owner int64, at time.Time, fixed st
 				return nil, err
 			}
 			if saved != nil {
-				if saved.FormulaProfile != string(formulaprofile.TDXDailyV1) {
-					return nil, fmt.Errorf("指标 %s 需要使用通达信日线口径", name)
-				}
 				expression = saved.Expression
 			}
 		}
@@ -70,4 +66,11 @@ func (s *evaluatorService) indicatorResolver(owner int64, at time.Time, fixed st
 
 func NewEvaluatorServiceWithIndicators(svc Service, eval domainEval.Evaluator, source library.IndicatorSource) EvaluatorService {
 	return &evaluatorService{service: svc, evaluator: eval, indicators: source}
+}
+
+// FixedIndicatorResolver shares execution's permission checks and built-in
+// precedence with the migration inventory.
+func FixedIndicatorResolver(svc Service, source library.IndicatorSource, owner int64, at time.Time, revision string) domainEval.IndicatorResolver {
+	s := &evaluatorService{service: svc, indicators: source}
+	return s.indicatorResolver(owner, at, revision)
 }

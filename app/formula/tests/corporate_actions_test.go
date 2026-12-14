@@ -36,8 +36,8 @@ func TestTDXCorporateActionsCatalog(t *testing.T) {
 			t.Errorf("%s should compile: %+v (%v)", expr, got, err)
 		}
 		got, err = svc.Compile(context.Background(), expr)
-		if err != nil || got.Valid {
-			t.Errorf("%s must stay outside legacy: %+v (%v)", expr, got, err)
+		if err != nil || !got.Valid {
+			t.Errorf("%s must compile by default: %+v (%v)", expr, got, err)
 		}
 	}
 	for _, expr := range []string{"MAINBUSINESS(1)", "SPLIT(0,2)", "SPLITBARS(-1,0)", "DIVFACTOR(3)", "DIVFACTOR(C)"} {

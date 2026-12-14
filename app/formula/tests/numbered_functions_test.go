@@ -157,7 +157,7 @@ func TestTDXFormulaReturnsDailySnapshot(t *testing.T) {
 	}
 	req.DailySnapshotID, req.FormulaProfile = "", "quantlab_v1"
 	out, err := svc.Evaluate(ctx, req)
-	if err != nil || out.DailySnapshotID != "" || port.reads[len(port.reads)-1] != "" {
-		t.Fatalf("legacy formula should retain unversioned reader: %+v, error %v", out, err)
+	if err == nil || !strings.Contains(err.Error(), "FORMULA_PROFILE_RETIRED") {
+		t.Fatalf("explicit legacy formula should be rejected: %+v, error %v", out, err)
 	}
 }

@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS saved_formula (
     updated_at  TIMESTAMPTZ NOT NULL
 );
 ALTER TABLE saved_formula ADD COLUMN IF NOT EXISTS formula_profile VARCHAR(32) NOT NULL DEFAULT 'quantlab_v1';
+ALTER TABLE saved_formula ALTER COLUMN formula_profile SET DEFAULT 'tdx_daily_v1';
 ALTER TABLE saved_formula ADD COLUMN IF NOT EXISTS visibility INT NOT NULL DEFAULT 1;
 CREATE INDEX IF NOT EXISTS idx_saved_formula_owner_updated ON saved_formula(owner_id, updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_saved_formula_owner_type ON saved_formula(owner_id, rule_type, updated_at DESC);

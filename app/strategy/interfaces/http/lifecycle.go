@@ -21,16 +21,17 @@ func (h *Handler) CreateVersion(c *gin.Context) {
 		return
 	}
 	res, err := h.svc.CreateVersion(c.Request.Context(), appStrategy.CreateVersionRequest{
-		StrategyID:    id,
-		CallerID:      req.CallerID,
-		FormulaText:   req.FormulaText,
-		BuyRule:       req.BuyRule,
-		SellRule:      req.SellRule,
-		RiskRule:      req.RiskRule,
-		PositionRule:  req.PositionRule,
-		RebalanceRule: req.RebalanceRule,
-		RankingRule:   req.RankingRule,
-		ChangeLog:     req.ChangeLog,
+		StrategyID:     id,
+		CallerID:       req.CallerID,
+		FormulaProfile: req.FormulaProfile,
+		FormulaText:    req.FormulaText,
+		BuyRule:        req.BuyRule,
+		SellRule:       req.SellRule,
+		RiskRule:       req.RiskRule,
+		PositionRule:   req.PositionRule,
+		RebalanceRule:  req.RebalanceRule,
+		RankingRule:    req.RankingRule,
+		ChangeLog:      req.ChangeLog,
 	})
 	if err != nil {
 		writeMappedErr(c, err)

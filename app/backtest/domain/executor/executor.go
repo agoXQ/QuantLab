@@ -36,6 +36,7 @@ type Signal struct {
 
 // Request bundles the inputs required to produce signals at one trade date.
 type Request struct {
+	Archived            bool
 	OwnerID             int64
 	IndicatorRevisionAt time.Time
 	IndicatorRevision   string

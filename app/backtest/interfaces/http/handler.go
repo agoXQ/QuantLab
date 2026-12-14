@@ -88,12 +88,13 @@ type runResponse struct {
 // (e.g. add progress percentage) without changing the canonical job
 // payload returned by GET :id.
 type statusView struct {
-	ID           int64      `json:"id"`
-	Status       string     `json:"status"`
-	Progress     float64    `json:"progress"`
-	ErrorMessage string     `json:"error_message,omitempty"`
-	StartedAt    *time.Time `json:"started_at,omitempty"`
-	FinishedAt   *time.Time `json:"finished_at,omitempty"`
+	ReplayMigration *backtestjob.ReplayMigration `json:"replay_migration,omitempty"`
+	ID              int64                        `json:"id"`
+	Status          string                       `json:"status"`
+	Progress        float64                      `json:"progress"`
+	ErrorMessage    string                       `json:"error_message,omitempty"`
+	StartedAt       *time.Time                   `json:"started_at,omitempty"`
+	FinishedAt      *time.Time                   `json:"finished_at,omitempty"`
 }
 
 // Create handles POST /api/v1/backtests.
@@ -264,12 +265,13 @@ func (h *Handler) GetStatus(c *gin.Context) {
 		return
 	}
 	response.OK(c, statusView{
-		ID:           job.ID,
-		Status:       string(job.Status),
-		Progress:     clampProgress(job.Progress),
-		ErrorMessage: job.ErrorMessage,
-		StartedAt:    job.StartedAt,
-		FinishedAt:   job.FinishedAt,
+		ID:              job.ID,
+		ReplayMigration: job.ReplayMigration,
+		Status:          string(job.Status),
+		Progress:        clampProgress(job.Progress),
+		ErrorMessage:    job.ErrorMessage,
+		StartedAt:       job.StartedAt,
+		FinishedAt:      job.FinishedAt,
 	})
 }
 

@@ -81,8 +81,10 @@ type ServiceContext struct {
 	// Queue / Workers carry the async pipeline. They are non-nil when
 	// QueueConfig.Enabled is true; the Close hook below drains them
 	// during graceful shutdown.
-	Queue   domqueue.Queue
-	Workers *infraWorker.Pool
+	Queue        domqueue.Queue
+	Workers      *infraWorker.Pool
+	replayCancel context.CancelFunc
+	replayDone   chan struct{}
 
 	// strategySyncCancel stops the Strategy events consumer; nil when
 	// the consumer is disabled in config.
@@ -240,6 +242,32 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	if startStrategySync != nil {
 		startStrategySync()
 	}
+	if replay, ok := jobs.(interface {
+		NextReplayDelivery(context.Context) (int64, error)
+	}); ok && queueImpl != nil {
+		ctx, cancel := context.WithCancel(context.Background())
+		sc.replayCancel = cancel
+		sc.replayDone = make(chan struct{})
+		go func() {
+			defer close(sc.replayDone)
+			ticker := time.NewTicker(2 * time.Second)
+			defer ticker.Stop()
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-ticker.C:
+					id, err := replay.NextReplayDelivery(ctx)
+					if err == nil && id != 0 {
+						err = queueImpl.Enqueue(ctx, domqueue.Job{ID: id})
+					}
+					if err != nil && ctx.Err() == nil {
+						log.Printf("[backtest] historical replay: %v", err)
+					}
+				}
+			}
+		}()
+	}
 	return sc
 }
 
@@ -249,6 +277,10 @@ func NewServiceContext(c config.Config) *ServiceContext {
 func (sc *ServiceContext) Close() {
 	if sc == nil {
 		return
+	}
+	if sc.replayCancel != nil {
+		sc.replayCancel()
+		<-sc.replayDone
 	}
 	if sc.strategySyncCancel != nil {
 		sc.strategySyncCancel()

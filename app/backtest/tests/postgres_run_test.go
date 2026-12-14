@@ -3,12 +3,15 @@ package tests
 import (
 	"context"
 	"fmt"
+	queue "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"testing"
 	"time"
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	domexec "github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	infraEvent "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event"
 	infraMatching "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
@@ -127,7 +130,7 @@ func TestPostgres_QueuedReplayKeepsFormulaProfile(t *testing.T) {
 		tradeDay int
 	}{
 		{"tdx_daily_v1", 4},
-		{"", 6},
+		{"", 4},
 	} {
 		svc := appBacktest.NewService(deps)
 		res, err := svc.Create(ctx, appBacktest.CreateBacktestRequest{
@@ -152,9 +155,22 @@ func TestPostgres_QueuedReplayKeepsFormulaProfile(t *testing.T) {
 		if err := deps.Jobs.Update(ctx, job); err != nil {
 			t.Fatal(err)
 		}
+		if job.FormulaProfile != "tdx_daily_v1" {
+			t.Fatal("default job profile was not fixed")
+		}
 		if tc.profile == "" {
-			if _, err := db.ExecContext(ctx, "UPDATE backtest_job SET formula_profile='' WHERE id=$1", job.ID); err != nil {
+			original := *job
+			original.ID = 0
+			original.FormulaProfile = ""
+			if err := deps.Jobs.Create(ctx, &original); err != nil {
 				t.Fatal(err)
+			}
+			if err := svc.RunQueued(ctx, original.ID); formulaprofile.Reason(err) != formulaprofile.RetiredReason {
+				t.Fatalf("unfrozen legacy delivery: %v", err)
+			}
+			stored, err := deps.Jobs.Get(ctx, original.ID)
+			if err != nil || stored.Status != valueobject.JobStatusQueued || stored.StartedAt != nil {
+				t.Fatalf("original mutated: %+v %v", stored, err)
 			}
 		}
 		worker := appBacktest.NewService(deps)
@@ -256,5 +272,121 @@ func TestPostgres_PinnedDailySnapshotSurvivesRetry(t *testing.T) {
 	got, err := deps.Jobs.Get(ctx, job.ID)
 	if err != nil || got.DailySnapshotID != "7" || got.IndicatorRevision != "13" || probe.calls == 0 {
 		t.Fatalf("fixed snapshot was not replayed: job=%+v calls=%d err=%v", got, probe.calls, err)
+	}
+}
+
+func TestOriginalReplay(t *testing.T) {
+	fx := openPg(t)
+	mem := newFixture(t)
+	repo := infraPg.NewJobRepository(fx.db)
+	svc := appBacktest.NewService(appBacktest.Dependencies{
+		Queue: queue.New(1), Jobs: repo, Orders: infraPg.NewOrderRepository(fx.db), Trades: infraPg.NewTradeRepository(fx.db),
+		Portfolios: infraPg.NewPortfolioRepository(fx.db), Reports: infraPg.NewReportRepository(fx.db),
+		Executor: mem.executor, Matching: infraMatching.NewNextOpenEngine(infraMatching.EngineConfig{}),
+		MarketData: mem.provider, Publisher: infraEvent.Noop{}, Clock: func() time.Time { return mem.clock },
+	})
+	ctx := context.Background()
+	days := daily(time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC), 12)
+	bars := linearBars(days, 25, 0.4)
+	for i := range bars {
+		bars[i].StockCode = "000001"
+	}
+	source := &backtestjob.BacktestJob{UserID: 42, Formula: "C>0", FormulaProfile: "quantlab_v1", Universe: []string{"000001"}, InitialCapital: 100000, Range: valueobject.DateRange{Start: days[0], End: days[11]}, Config: backtestjob.DefaultConfig(), Status: valueobject.JobStatusCompleted, CreatedAt: days[11]}
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(repo.Create(ctx, source))
+	read := func(id int64) *backtestjob.BacktestJob { t.Helper(); j, err := repo.Get(ctx, id); must(err); return j }
+	source = read(source.ID)
+	must(repo.MigrateReplaySource(ctx, source.ID, ""))
+	if m := read(source.ID).ReplayMigration; m == nil || m.Reason != "snapshot_unverifiable" {
+		t.Fatalf("missing archive: %+v", m)
+	}
+	archive := backtestjob.ReplayArchive{SourceJobID: source.ID, UserID: source.UserID, OriginalCreatedAt: source.CreatedAt, Calendar: days, Adjustment: "none", Bars: map[string][]marketdata.Bar{"000001": bars}}
+	bad := archive
+	bad.Calendar = []time.Time{days[0], days[0]}
+	if repo.RecordReplayArchive(ctx, source, bad) == nil {
+		t.Fatal("accepted duplicate trading day")
+	}
+	bad = archive
+	bad.UserID = 43
+	if repo.RecordReplayArchive(ctx, source, bad) == nil {
+		t.Fatal("accepted unrelated owner")
+	}
+	must(repo.RecordReplayArchive(ctx, source, archive))
+	_, changeErr := fx.db.Exec("UPDATE backtest_job SET user_id=43 WHERE id=$1", source.ID)
+	must(changeErr)
+	must(repo.MigrateReplaySource(ctx, source.ID, ""))
+	if m := read(source.ID).ReplayMigration; m.TargetJobID != 0 || m.Reason != "permission_denied" {
+		t.Errorf("unbound archive transferred to another owner: %+v", m)
+	}
+	_, changeErr = fx.db.Exec("UPDATE backtest_job SET user_id=42 WHERE id=$1", source.ID)
+	must(changeErr)
+	errs := make(chan error, 2)
+	for i := 0; i < 2; i++ {
+		go func() { errs <- repo.MigrateReplaySource(ctx, source.ID, "") }()
+	}
+	must(<-errs)
+	must(<-errs)
+	m := read(source.ID).ReplayMigration
+	if m.Status != "queued" || m.TargetJobID == 0 {
+		t.Fatalf("price-only replay: %+v", m)
+	}
+	target := read(m.TargetJobID)
+	delivery, deliveryErr := repo.NextReplayDelivery(ctx)
+	must(deliveryErr)
+	if delivery != target.ID {
+		t.Fatalf("delivery %d, target %d", delivery, target.ID)
+	}
+	if target.FormulaProfile != "tdx_daily_v1" || target.UserID != source.UserID || target.Formula != source.Formula {
+		t.Fatal("incorrect target")
+	}
+	for _, user := range []int64{42, 43} {
+		jobs, err := repo.List(ctx, backtestjob.ListQuery{UserID: user})
+		must(err)
+		n, err := repo.Count(ctx, backtestjob.ListQuery{UserID: user})
+		must(err)
+		if int(n) != len(jobs) || user == 42 && (n != 1 || jobs[0].ID != source.ID) || user == 43 && n != 0 {
+			t.Fatalf("user %d list %v count %d", user, jobs, n)
+		}
+	}
+	_, err := fx.db.Exec("UPDATE backtest_job SET status='RUNNING' WHERE id=$1", target.ID)
+	must(err)
+	must(svc.RunQueued(ctx, target.ID))
+	if m := read(source.ID).ReplayMigration; m.Status != "failed" || m.Reason != "execution_failed" {
+		t.Fatalf("interrupted: %+v", m)
+	}
+	_, err = svc.Retry(ctx, target.ID)
+	must(err)
+	_, err = svc.Cancel(ctx, target.ID, "cancel replay")
+	must(err)
+	must(svc.RunQueued(ctx, target.ID))
+	if m := read(source.ID).ReplayMigration; m.Status != "cancelled" {
+		t.Fatalf("cancel: %+v", m)
+	}
+	_, err = svc.Retry(ctx, target.ID)
+	must(err)
+	must(svc.RunQueued(ctx, target.ID))
+	if j := read(target.ID); j.ReplayMigration.Status != "succeeded" {
+		t.Fatalf("target: %+v", j)
+	}
+	if j := read(source.ID); j.Status != source.Status || j.FormulaProfile != "quantlab_v1" || j.ReplayMigration.Status != "succeeded" {
+		t.Fatalf("original: %+v", j)
+	}
+	_, err = fx.db.Exec("UPDATE backtest_job SET user_id=43 WHERE id=$1", target.ID)
+	must(err)
+	if read(source.ID).ReplayMigration != nil || read(target.ID).ReplayMigration != nil {
+		t.Fatal("leaked other owner task link")
+	}
+	if _, err := repo.ArchivedInput(ctx, target.ID); err == nil {
+		t.Fatal("archive accessible after owner mismatch")
+	}
+	var count int
+	must(fx.db.QueryRow("SELECT count(*) FROM backtest_job").Scan(&count))
+	if count != 2 {
+		t.Fatal("duplicate target")
 	}
 }

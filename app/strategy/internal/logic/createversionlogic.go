@@ -7,6 +7,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/strategy/internal/svc"
 	"github.com/agoXQ/QuantLab/app/strategy/pb"
 
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+
 	"github.com/zeromicro/go-zero/core/logx"
 )
 
@@ -41,7 +43,7 @@ func (l *CreateVersionLogic) CreateVersion(in *pb.CreateVersionRequest) (*pb.Cre
 		ChangeLog:      trimSpaces(in.ChangeLog),
 	})
 	if err != nil {
-		return nil, err
+		return nil, formulaprofile.RPCError(err)
 	}
 	return &pb.CreateVersionResponse{VersionId: res.Version.ID}, nil
 }

@@ -1,0 +1,8 @@
+before
+GROUP                  TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+backtest-strategy-sync ql-daily-drill  0          1               1               0               -               -               -
+GROUP                  TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+backtest-strategy-sync ql-daily-drill  0          1               2               1               -               -               -
+after
+GROUP                  TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+backtest-strategy-sync ql-daily-drill  0          2               2               0               -               -               -

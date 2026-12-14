@@ -26,6 +26,7 @@ type Response struct {
 	Data      interface{} `json:"data,omitempty"`
 	Meta      interface{} `json:"meta,omitempty"`
 	RequestID string      `json:"request_id,omitempty"`
+	Reason    string      `json:"reason,omitempty"`
 }
 
 // PageMeta contains cursor-based pagination metadata.
@@ -76,9 +77,14 @@ func NoContent(c *gin.Context) {
 
 // Error sends an error response with the given HTTP status and error.
 func Error(c *gin.Context, httpStatus int, err *errors.AppError) {
+	ErrorWithReason(c, httpStatus, err, "")
+}
+
+func ErrorWithReason(c *gin.Context, httpStatus int, err *errors.AppError, reason string) {
 	c.JSON(httpStatus, Response{
 		Code:      err.Code,
 		Message:   err.Message,
+		Reason:    reason,
 		RequestID: getRequestID(c),
 	})
 }

@@ -137,8 +137,8 @@ func TestTDXWindowCompileBoundaries(t *testing.T) {
 		}
 	}
 	legacy, err := compiler.Compile(context.Background(), "HOD(C,2)")
-	if err != nil || legacy == nil || legacy.Valid {
-		t.Fatalf("legacy catalog unexpectedly accepted HOD: %+v (%v)", legacy, err)
+	if err != nil || legacy == nil || !legacy.Valid {
+		t.Fatalf("default catalogue rejected HOD: %+v (%v)", legacy, err)
 	}
 }
 

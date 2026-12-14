@@ -48,6 +48,7 @@ func (h *Handler) backtestCreate(c *gin.Context) {
 		EndDate         string `json:"end_date" binding:"required"`
 		ExecutionMode   string `json:"execution_mode"`
 		RebalancePeriod string `json:"rebalance_period"`
+		FormulaProfile  string `json:"formula_profile"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
@@ -58,7 +59,7 @@ func (h *Handler) backtestCreate(c *gin.Context) {
 	out, err := h.svc.Backtest.CreateBacktest(middleware.Outgoing(c), &backtestpb.CreateBacktestRequest{
 		StrategyId: req.StrategyID, VersionId: req.VersionID,
 		StartDate: req.StartDate, EndDate: req.EndDate,
-		ExecutionMode: req.ExecutionMode, RebalancePeriod: req.RebalancePeriod,
+		ExecutionMode: req.ExecutionMode, RebalancePeriod: req.RebalancePeriod, FormulaProfile: req.FormulaProfile,
 	})
 	if err != nil {
 		grpcErr(c, err)

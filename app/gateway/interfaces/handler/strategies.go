@@ -208,10 +208,7 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 	if v == nil {
 		return gin.H{}
 	}
-	profile := v.GetFormulaProfile()
-	if profile == "" {
-		profile = string(formulaprofile.QuantLabV1)
-	}
+	profile := string(formulaprofile.StoredSource(v.GetFormulaProfile()))
 	formulaText := v.GetFormulaText()
 	buyRule := v.GetBuyRule()
 	sellRule := v.GetSellRule()

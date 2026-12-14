@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "change": "use-tdx-daily-only",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "确认 PRD v1，历史回测按原参数和固定快照用通达信口径重算，保留旧结果供追溯，无法重算的标明原因。继续按流程做技术设计和任务拆分吧。",
+      "scope": "bc3de2ee3b3e3ee3ed805c819880c8015928576fb1b54b28014929b949df67ce"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "确认 TD v1 和任务清单，按流程进入 Coding，先做通达信单口径和接口契约，再按任务顺序实现存量迁移、历史回测重算和前端切换。",
+      "scope": "81ea87f61b845cddfe5ec7106a29e88dd4b3dc540a0ec429252a99221f4cf69c"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-14",
+      "scope": "3c27ccde3e9cda27cc4027c8a56b361339d9757aa9cbf0758092d085cf4922d7",
+      "status": "approved",
+      "reference": "确认 Test v1 验收通过，6 条历史失败回测保留原记录并标明无法重算原因。继续按流程进入 Deploy 发布准备阶段，完成生产环境内的公式兼容性复核、制品构建、备份及迁移方案核对。"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-14",
+      "scope": "485fc43c65214fe6b8943aa3a9311629e90976610df4eb5417e18663dff68ce8",
+      "status": "approved",
+      "reference": "确认 Test v1 验收通过，6 条历史失败回测保留原记录并标明无法重算原因。继续按流程进入 Deploy 发布准备阶段，完成生产环境内的公式兼容性复核、制品构建、备份及迁移方案核对。"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-14",
+      "status": "approved",
+      "scope": "3366b3ed1f958c579ec52f49b9737b5004498c9b32408acc142574303a5cbc84",
+      "reference": "确认将候选包 `9fdd4c98…c5d3` 发布至原生产环境，现在切换，3 个异常策略保留原文并记录错误，6 条历史失败回测按已确认方案处理。"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-14",
+      "status": "approved",
+      "scope": "c567b80dc72c34d10c6cf3a2fe807c4b3050852c0e00b0f9b0a1e7f68b80c73c",
+      "reference": "确认将候选包 `9fdd4c98…c5d3` 发布至原生产环境，现在切换，3 个异常策略保留原文并记录错误，6 条历史失败回测按已确认方案处理。"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1 与 evidence/"
+    },
+    "1.2": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.2 与 evidence/"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1 与 evidence/"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.2 与 evidence/"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1 与 evidence/"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.2 与 evidence/"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.3 与 evidence/"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.4 与 evidence/"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.1 与 evidence/，另见 coding.md 的 Test 回退修复 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.2 与 evidence/"
+    },
+    "5.1": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 5.1 与 evidence/"
+    },
+    "5.2": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 5.2 与 evidence/"
+    }
+  },
+  "checks": {
+    "AC-1.4": "pass",
+    "AC-3.1": "pass",
+    "AC-4.1": "pass",
+    "AC-4.2": "pass",
+    "AC-4.3": "pass",
+    "AC-4.4": "pass",
+    "AC-4.5": "pass",
+    "backend_regression": "pass",
+    "frontend_build_lint": "pass",
+    "browser_e2e": "pass",
+    "restore_drill": "pass",
+    "production_readonly_inventory": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "environment": "production 43.139.151.228:22 http://43.139.151.228",
+      "artifact": "tdx-only-v1-9fdd4c98.tar.gz sha256:9fdd4c98b8aa1fcfb0954aab5b9fd690ead493e24f83c81af2d72d11e205c5d3",
+      "status": "success",
+      "smoke": "pass"
+    },
+    "QuantLab-FE": {
+      "environment": "production 43.139.151.228:22 http://43.139.151.228",
+      "artifact": "tdx-only-v1-9fdd4c98.tar.gz sha256:9fdd4c98b8aa1fcfb0954aab5b9fd690ead493e24f83c81af2d72d11e205c5d3",
+      "status": "success",
+      "smoke": "pass"
+    }
+  }
+}

@@ -38,11 +38,10 @@ type Evaluator interface {
 // DataPort; it must be large enough to satisfy every indicator inside the
 // plan (e.g. MA(CLOSE, 60) requires LookbackBars >= 60).
 type Request struct {
-	Universe             []string
-	AsOfDate             time.Time
-	UseLegacyDailyFields bool
-	LookbackBars         int
-	DataVersion          string
+	Universe     []string
+	AsOfDate     time.Time
+	LookbackBars int
+	DataVersion  string
 	// RuntimeCache is an optional request-scope scratchpad shared by callers
 	// that execute multiple formulas against the same cross-section. Evaluator
 	// implementations may store pure intermediate results in it.

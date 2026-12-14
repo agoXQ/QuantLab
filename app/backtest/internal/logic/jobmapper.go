@@ -32,7 +32,12 @@ func jobToProto(job *backtestjob.BacktestJob) *pb.BacktestJob {
 	if job.FinishedAt != nil {
 		finishedAt = job.FinishedAt.Unix()
 	}
+	var replay *pb.ReplayMigration
+	if m := job.ReplayMigration; m != nil {
+		replay = &pb.ReplayMigration{SourceJobId: m.SourceJobID, TargetJobId: m.TargetJobID, Status: m.Status, Reason: m.Reason}
+	}
 	return &pb.BacktestJob{
+		ReplayMigration:   replay,
 		Id:                job.ID,
 		StrategyId:        job.StrategyID,
 		VersionId:         job.VersionID,

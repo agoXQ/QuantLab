@@ -1,0 +1,20 @@
+START new test queue True
+ok  	github.com/agoXQ/QuantLab/app/formula/tests	0.655s
+✔ cached and locally saved retired expressions are not offered (0.365541ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.079041ms)
+✔ formula editors expose the one supported execution profile without a selector (1.695291ms)
+✔ DSL reference, completion and diagnostics follow the active backend catalogue (5568.380125ms)
+Signals 2025-06-05; fills 2025-06-06; fixed snapshot 16, corrected 19
+BrokenPipeError: [Errno 32] Broken pipe
+✔ real gateway, browser, PostgreSQL and replay agree on the version and snapshot (11714.851584ms)
+✔ mixed backend versions disable compatibility and reject a stale compatible save (2353.330792ms)
+✔ strategy profile survives library reuse, save, reopening, trial and backtest (12976.453042ms)
+✔ desktop and mobile link only completed historical replays and keep old tasks frozen (2412.94225ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36028.233208

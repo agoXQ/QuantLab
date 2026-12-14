@@ -6,8 +6,6 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
-
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
@@ -51,7 +49,7 @@ type parser struct {
 	varRegistry  domainVar.Registry
 	tokens       []domainLexer.Token
 	pos          int
-	tdxDaily     bool
+	assigned     map[string]bool
 }
 
 // NewParser creates a new parser instance.
@@ -62,12 +60,12 @@ func NewParser(funcRegistry domainFunc.Registry, varRegistry domainVar.Registry)
 	}
 }
 
-func (parserTemplate *parser) Parse(ctx context.Context, tokens []domainLexer.Token) (domainAST.Node, error) {
+func (parserTemplate *parser) Parse(_ context.Context, tokens []domainLexer.Token) (domainAST.Node, error) {
 	p := &parser{
 		funcRegistry: parserTemplate.funcRegistry,
 		varRegistry:  parserTemplate.varRegistry,
 		tokens:       tokens,
-		tdxDaily:     formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1,
+		assigned:     make(map[string]bool),
 	}
 
 	// Check if this is a multi-statement program (contains := or ; or : at statement level)
@@ -123,7 +121,8 @@ func (p *parser) parseProgram() (domainAST.Node, error) {
 				return nil, err
 			}
 
-			stmts = append(stmts, &domainAST.Assignment{Name: name, Value: expr, Output: p.tdxDaily})
+			stmts = append(stmts, &domainAST.Assignment{Name: name, Value: expr, Output: true})
+			p.assigned[strings.ToUpper(name)] = true
 			p.skipSemicolons()
 			continue
 		}
@@ -140,6 +139,7 @@ func (p *parser) parseProgram() (domainAST.Node, error) {
 			}
 
 			stmts = append(stmts, &domainAST.Assignment{Name: name, Value: expr})
+			p.assigned[strings.ToUpper(name)] = true
 			p.skipSemicolons()
 			continue
 		}
@@ -201,7 +201,7 @@ func (p *parser) parsePrefix() (domainAST.Node, error) {
 			}
 			return p.parseFunctionCall(tok.Literal)
 		}
-		if p.tdxDaily {
+		if !p.assigned[strings.ToUpper(tok.Literal)] {
 			switch name := strings.ToUpper(tok.Literal); name {
 			case "AMO", "DATE", "CODE", "STKNAME", "MAINBUSINESS", "ZHBLOCK", "ZDBLOCK", "ZHBLOCKNUM", "ZDBLOCKNUM", "TOKENWORD":
 				return &domainAST.FunctionCall{Name: name}, nil

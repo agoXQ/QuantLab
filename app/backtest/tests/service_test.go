@@ -645,11 +645,11 @@ func TestBacktestPinsAccountSnapshotForCallerAndProfile(t *testing.T) {
 	req := appBacktest.CreateBacktestRequest{UserID: 71, Formula: "C > 0",
 		Universe: []string{"600001.SH"}, InitialCapital: 100_000,
 		Range: valueobject.DateRange{Start: fx.clock.AddDate(0, 0, -1), End: fx.clock}}
-	legacy, err := svc.Create(context.Background(), req)
-	if err != nil || legacy.Job.AccountSnapshotID != "" || len(callers) != 0 {
-		t.Fatalf("legacy job received account data: %+v (%v)", legacy, err)
+	req.FormulaProfile = "quantlab_v1"
+	if _, err := svc.Create(context.Background(), req); err == nil || len(callers) != 0 {
+		t.Fatalf("retired profile reached account snapshots: %v, callers %v", err, callers)
 	}
-	req.FormulaProfile = "tdx_daily_v1"
+	req.FormulaProfile = ""
 	first, err := svc.Create(context.Background(), req)
 	if err != nil || first.Job.AccountSnapshotID != "0" || len(callers) != 1 || callers[0] != req.UserID {
 		t.Fatalf("missing pinned empty snapshot: %+v, callers %v (%v)", first, callers, err)

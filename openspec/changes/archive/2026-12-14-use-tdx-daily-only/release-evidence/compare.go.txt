@@ -1,0 +1,57 @@
+package main
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"github.com/agoXQ/QuantLab/app/formula/application/formula"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/planner"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/validator"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/variable"
+	"os"
+	"strings"
+)
+
+func migrationCompiler() formula.Service {
+	functions, variables := function.NewRegistry(), variable.NewRegistry()
+	return formula.WithDailyFieldsCapabilities(formula.NewService(
+		lexer.NewLexer(), parser.NewParser(functions, variables), validator.NewValidator(functions, variables),
+		optimizer.NewOptimizer(), planner.NewPlanner(), functions,
+	))
+}
+
+func main() {
+	s := bufio.NewScanner(os.Stdin)
+	s.Buffer(nil, 4194304)
+	svc := migrationCompiler()
+	for s.Scan() {
+		var row []string
+		if json.Unmarshal(s.Bytes(), &row) != nil || len(row) < 2 {
+			os.Exit(2)
+		}
+		var codes [7]int
+		for i, r := range row[1:] {
+			if i > 0 && strings.TrimSpace(r) == "" {
+				continue
+			}
+			p, e := svc.Compile(context.Background(), r)
+			if e != nil {
+				os.Exit(3)
+			}
+			if !p.Valid || p.Plan == nil {
+				codes[i] = p.ErrorCode
+				if codes[i] == 0 {
+					os.Exit(5)
+				}
+			}
+		}
+		json.NewEncoder(os.Stdout).Encode(codes)
+	}
+	if s.Err() != nil {
+		os.Exit(4)
+	}
+}

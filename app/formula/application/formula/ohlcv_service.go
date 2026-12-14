@@ -33,24 +33,24 @@ func WithDailyFieldsCapabilities(inner Service) Service {
 	return &ohlcvService{Service: inner, dailyFields: true}
 }
 
-func (s *ohlcvService) availableFunction(ctx context.Context, name string) bool {
+func (s *ohlcvService) availableFunction(name string) bool {
 	name = strings.ToUpper(name)
 	if _, ok := function.TDXCompany(name); ok || function.IsTDXAccount(name) {
-		return s.dailyFields && formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1
+		return s.dailyFields
 	}
 	if _, ok := function.TDXCross(name); ok {
-		return formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1 && (s.dailyFields || name == function.CalcStockIndex)
+		return s.dailyFields || name == function.CalcStockIndex
 	}
 	if _, ok := function.TDXBlock(name); ok {
-		return s.dailyFields && formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1
+		return s.dailyFields
 	}
 	if function.IsTDXSecurity(name) {
-		return formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1 && (s.dailyFields || !function.NeedsSecurityNames(name))
+		return s.dailyFields || !function.NeedsSecurityNames(name)
 	}
 	_, stateFunction := function.TDXDailyStateType(name)
 	_, stringFunction := function.TDXStringArity(name)
 	if stateFunction || stringFunction || function.IsTDXControl(name) || name == "FILTER" || function.IsTDXDailyBasic(name) || function.IsTDXDailyHistory(name) {
-		return formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1
+		return true
 	}
 	switch name {
 	case function.Finance:
@@ -119,7 +119,7 @@ func (s *ohlcvService) checkNode(ctx context.Context, node ast.Node) error {
 			}
 			return s.checkNode(ctx, expanded)
 		}
-		if !s.availableFunction(ctx, n.Name) {
+		if !s.availableFunction(n.Name) {
 			return fmt.Errorf("函数 %s 已下架：数据支持或算法验证尚未完成", n.Name)
 		}
 		for _, arg := range n.Args {
@@ -171,7 +171,7 @@ func (s *ohlcvService) ListFunctions(ctx context.Context) ([]function.FunctionDe
 	}
 	out := make([]function.FunctionDefinition, 0, len(defs))
 	for _, def := range defs {
-		if s.availableFunction(ctx, def.Name) {
+		if s.availableFunction(def.Name) {
 			out = append(out, s.describeFunction(ctx, def))
 		}
 	}
@@ -179,7 +179,7 @@ func (s *ohlcvService) ListFunctions(ctx context.Context) ([]function.FunctionDe
 }
 
 func (s *ohlcvService) GetFunction(ctx context.Context, name string) (*function.FunctionDefinition, error) {
-	if !s.availableFunction(ctx, name) {
+	if !s.availableFunction(name) {
 		return nil, nil
 	}
 	def, err := s.Service.GetFunction(ctx, name)

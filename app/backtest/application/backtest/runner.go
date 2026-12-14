@@ -23,6 +23,7 @@ import (
 	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // Run executes the job synchronously in the calling goroutine. The
@@ -35,11 +36,17 @@ func (s *service) Run(ctx context.Context, jobID int64) (*RunResult, error) {
 	if err != nil {
 		return nil, err
 	}
+	if _, err := formulaprofile.Parse(string(formulaprofile.StoredSource(job.FormulaProfile))); err != nil {
+		return nil, err
+	}
 	if job.Status.IsTerminal() {
 		// A terminal job is replayable only by re-creating it; surfacing
 		// the existing artefacts keeps the API idempotent without
 		// recomputing.
 		return s.collectRunResult(ctx, job)
+	}
+	if job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID {
+		return nil, bterr.ErrInvalidStateTransition
 	}
 	result, runErr := s.executeJob(ctx, job)
 	if runErr != nil {
@@ -59,6 +66,9 @@ func (s *service) Submit(ctx context.Context, jobID int64) (*backtestjob.Backtes
 	if err != nil {
 		return nil, err
 	}
+	if _, err := formulaprofile.Parse(string(formulaprofile.StoredSource(job.FormulaProfile))); err != nil {
+		return nil, err
+	}
 	if job.Status.IsTerminal() {
 		// Re-submitting a finished or cancelled job is a 409 Conflict;
 		// callers should clone the job instead.
@@ -69,6 +79,9 @@ func (s *service) Submit(ctx context.Context, jobID int64) (*backtestjob.Backtes
 	}
 	if err := s.deps.Jobs.Update(ctx, job); err != nil {
 		return nil, err
+	}
+	if job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID {
+		return job, nil
 	}
 	if err := s.deps.Queue.Enqueue(ctx, domqueue.Job{ID: job.ID}); err != nil {
 		// Roll back the QUEUED transition so the job does not sit there
@@ -90,6 +103,9 @@ func (s *service) Retry(ctx context.Context, jobID int64) (*backtestjob.Backtest
 	if err != nil {
 		return nil, err
 	}
+	if _, err := formulaprofile.Parse(string(formulaprofile.StoredSource(job.FormulaProfile))); err != nil {
+		return nil, err
+	}
 	switch job.Status {
 	case valueobject.JobStatusFailed, valueobject.JobStatusCancelled:
 		if err := job.MarkQueued(s.deps.Clock()); err != nil {
@@ -100,6 +116,9 @@ func (s *service) Retry(ctx context.Context, jobID int64) (*backtestjob.Backtest
 		}
 		if s.deps.Queue == nil {
 			return nil, bterr.ErrQueueUnavailable
+		}
+		if job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID {
+			return job, nil
 		}
 		if err := s.deps.Queue.Enqueue(ctx, domqueue.Job{ID: job.ID}); err != nil {
 			_ = job.MarkFailed(s.deps.Clock(), "enqueue failed: "+err.Error())
@@ -135,6 +154,9 @@ func (s *service) cancelJob(ctx context.Context, jobID int64, reason string) (*b
 	if err != nil {
 		return nil, err
 	}
+	if _, err := formulaprofile.Parse(string(formulaprofile.StoredSource(job.FormulaProfile))); err != nil {
+		return nil, err
+	}
 	if err := job.MarkCancelled(s.deps.Clock(), reason); err != nil {
 		return nil, err
 	}
@@ -156,6 +178,19 @@ func (s *service) RunQueued(ctx context.Context, jobID int64) error {
 	job, err := s.deps.Jobs.Get(ctx, jobID)
 	if err != nil {
 		return err
+	}
+	if job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == jobID {
+		if source, ok := s.deps.Jobs.(interface {
+			ProcessQueuedReplay(context.Context, int64, func(context.Context, int64) error) error
+		}); ok {
+			return source.ProcessQueuedReplay(ctx, jobID, func(ctx context.Context, id int64) error {
+				_, err := s.executeJob(ctx, job)
+				if errors.Is(err, errJobCancelled) {
+					return nil
+				}
+				return err
+			})
+		}
 	}
 	if job.Status.IsTerminal() {
 		// Cancelled or already completed (duplicate delivery): nothing
@@ -228,13 +263,26 @@ func (s *service) startRun(ctx context.Context, id int64) (*backtestjob.Backtest
 	if err != nil {
 		return nil, activeRun{}, err
 	}
+	if _, err := formulaprofile.Parse(string(formulaprofile.StoredSource(job.FormulaProfile))); err != nil {
+		return nil, activeRun{}, err
+	}
 	if job.Status == valueobject.JobStatusCancelled {
 		return nil, activeRun{}, errJobCancelled
 	}
 	if err := job.MarkRunning(s.deps.Clock()); err != nil {
 		return nil, activeRun{}, err
 	}
-	if err := s.deps.Jobs.Update(ctx, job); err != nil {
+	if claimer, ok := s.deps.Jobs.(interface {
+		ClaimRun(context.Context, *backtestjob.BacktestJob) (bool, error)
+	}); ok {
+		claimed, err := claimer.ClaimRun(ctx, job)
+		if err != nil {
+			return nil, activeRun{}, err
+		}
+		if !claimed {
+			return nil, activeRun{}, bterr.ErrInvalidStateTransition
+		}
+	} else if err := s.deps.Jobs.Update(ctx, job); err != nil {
 		return nil, activeRun{}, err
 	}
 	child, cancel := context.WithCancelCause(ctx)
@@ -333,10 +381,30 @@ func minInt(a, b int) int {
 // small helper methods so each step is independently testable and easy to
 // swap (e.g. a different rebalance trigger).
 func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*RunResult, error) {
+	market := s.deps.MarketData
+	indicatorAt := job.CreatedAt
+	if source, ok := s.deps.Jobs.(interface {
+		ArchivedInput(context.Context, int64) (*backtestjob.ReplayArchive, error)
+	}); ok {
+		archive, err := source.ArchivedInput(ctx, job.ID)
+		if err != nil {
+			return nil, err
+		}
+		if archive == nil && job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID {
+			return nil, fmt.Errorf("missing original archive")
+		}
+		if archive != nil {
+			market = archive
+			indicatorAt = archive.OriginalCreatedAt
+		}
+	}
+	if !indicatorAt.Equal(job.CreatedAt) {
+		ctx = context.WithValue(ctx, replayIndicatorTimeKey{}, indicatorAt)
+	}
 	// Trading calendar: drives the replay. We tolerate a missing market
 	// service by deriving the calendar from the loaded bars below, which
 	// keeps the in-memory test fixture viable.
-	calendar, err := s.loadCalendar(ctx, job)
+	calendar, err := loadCalendar(ctx, market, job)
 	if err != nil {
 		return nil, err
 	}
@@ -347,7 +415,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	// lightweight providers that derive their calendar from the bars.
 	var preloadedBars map[string][]dommarket.Bar
 	if len(calendar) == 0 {
-		preloadedBars, err = s.deps.MarketData.LoadBars(ctx, dommarket.BarsRequest{
+		preloadedBars, err = market.LoadBars(ctx, dommarket.BarsRequest{
 			StockCodes:  job.Universe,
 			Range:       job.Range,
 			DataVersion: job.DataVersion,
@@ -395,7 +463,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if windowEnd == len(calendar) && !job.Range.End.IsZero() {
 				loadEnd = job.Range.End
 			}
-			bars, err = s.deps.MarketData.LoadBars(ctx, dommarket.BarsRequest{
+			bars, err = market.LoadBars(ctx, dommarket.BarsRequest{
 				StockCodes: job.Universe,
 				Range: valueobject.DateRange{
 					Start: loadStart,
@@ -570,6 +638,15 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 // Keep actual per-stock bars across windows: calendar-day lookbacks lose
 // indicator history when a stock is suspended. Copy the suffix so retaining
 // a small history does not keep the entire prior window's backing array alive.
+type replayIndicatorTimeKey struct{}
+
+func indicatorCutoff(ctx context.Context, createdAt time.Time) time.Time {
+	if at, ok := ctx.Value(replayIndicatorTimeKey{}).(time.Time); ok {
+		return at
+	}
+	return createdAt
+}
+
 func retainReplayHistory(bars map[string][]dommarket.Bar, lookback int) map[string][]dommarket.Bar {
 	out := make(map[string][]dommarket.Bar, len(bars))
 	for code, stockBars := range bars {
@@ -609,8 +686,9 @@ func (s *service) executeStrategy(
 		return nil, nil
 	}
 	res, err := s.deps.Executor.Execute(ctx, domexec.Request{
+		Archived:            job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID,
 		OwnerID:             job.UserID,
-		IndicatorRevisionAt: job.CreatedAt,
+		IndicatorRevisionAt: indicatorCutoff(ctx, job.CreatedAt),
 		IndicatorRevision:   job.IndicatorRevision,
 		Formula:             formula,
 		FormulaProfile:      job.FormulaProfile,
@@ -1110,11 +1188,11 @@ func sortedPositionCodes(port *domportfolio.Portfolio) []string {
 // TradingDays the caller falls back to a calendar derived from the loaded
 // bars (every day with at least one bar across the universe is considered
 // a trading day).
-func (s *service) loadCalendar(ctx context.Context, job *backtestjob.BacktestJob) ([]time.Time, error) {
-	if s.deps.MarketData == nil {
+func loadCalendar(ctx context.Context, market dommarket.Provider, job *backtestjob.BacktestJob) ([]time.Time, error) {
+	if market == nil {
 		return nil, bterr.ErrMarketDataMissing
 	}
-	days, err := s.deps.MarketData.TradingDays(ctx, dommarket.CalendarRequest{
+	days, err := market.TradingDays(ctx, dommarket.CalendarRequest{
 		Range:  job.Range,
 		Market: "CN",
 	})

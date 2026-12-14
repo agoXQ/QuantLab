@@ -91,8 +91,8 @@ func TestTDXControlCompile(t *testing.T) {
 		}
 	}
 	ret, err = engine.Compile(context.Background(), "IFC(TRUE,1,0)")
-	if err != nil || ret.Valid {
-		t.Fatalf("legacy profile accepted IFC: %+v (%v)", ret, err)
+	if err != nil || !ret.Valid {
+		t.Fatalf("default profile rejected IFC: %+v (%v)", ret, err)
 	}
 }
 

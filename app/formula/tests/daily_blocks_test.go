@@ -40,8 +40,8 @@ func TestTDXDailyBlockCatalog(t *testing.T) {
 				t.Fatalf("expected compatible formula to compile: %+v (%v)", got, err)
 			}
 			legacy, err := engine.Compile(context.Background(), expr)
-			if err != nil || legacy.Valid {
-				t.Fatalf("expected new formula to stay outside the legacy scope: %+v (%v)", legacy, err)
+			if err != nil || !legacy.Valid {
+				t.Fatalf("expected the default profile to compile the same formula: %+v (%v)", legacy, err)
 			}
 		})
 	}

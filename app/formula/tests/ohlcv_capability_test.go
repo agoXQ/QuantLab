@@ -23,7 +23,7 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 	ctx := context.Background()
 	legacy := f.NewCachedService(newService(), cache.NewMemory(time.Hour), time.Hour)
 	public := f.WithOHLCVCapabilities(legacy)
-	retired := []string{"KDJ(C,9,3,3)", "ATR(C,14)", "OBV(C,V)", "FILTER(C>O,3)", `TF("5m",C)`, `LAST_TF("5m",C)`, `ANY_TF("5m",C>O)`, `EVERY_TF("5m",C>O)`, "PE", "PB", "PS", "ROE", "ROA", "EPS", "RevenueGrowth", "ProfitGrowth", "MarketCap", "FloatMarketCap"}
+	retired := []string{"KDJ(C,9,3,3)", "ATR(C,14)", "OBV(C,V)", `TF("5m",C)`, `LAST_TF("5m",C)`, `ANY_TF("5m",C>O)`, `EVERY_TF("5m",C>O)`, "PE", "PB", "PS", "ROE", "ROA", "EPS", "RevenueGrowth", "ProfitGrowth", "MarketCap", "FloatMarketCap"}
 	for _, expression := range retired {
 		t.Run(expression, func(t *testing.T) {
 			// Simulate a previous release populating the persistent cache.
@@ -40,7 +40,7 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 		})
 	}
 	defs, err := public.ListFunctions(ctx)
-	if err != nil || len(defs) != 37 {
+	if err != nil || len(defs) != 119 {
 		t.Fatalf("catalog: %d %v", len(defs), err)
 	}
 	if def, err := public.GetFunction(ctx, "kdj"); err != nil || def != nil {
@@ -80,7 +80,7 @@ func TestOHLCVPublicHTTPExecution(t *testing.T) {
 		missing    bool
 	}{
 		{"COUNT(C>0 AND V>0,3)", false}, {"COUNT(NOT (C>10),3)", false}, {"COUNT(TRUE,3)", false}, {"EMA(C,3)", false}, {"SMA(C,3,2)", false}, {"MACD(C,2,3,2)", false}, {"RSI(C,2)", false},
-		{"EMA(C,20)", true}, {"MACD(C,12,26,9)", true}, {"RSI(C,14)", true},
+		{"EMA(C,20)", false}, {"MACD(C,12,26,9)", true}, {"RSI(C,14)", true},
 	} {
 		body, _ := json.Marshal(map[string]any{"formula": tc.expression, "universe": []string{"S"}, "as_of_date": "2024-01-04"})
 		w := executeRequest(router, "POST", "/api/v1/formula/evaluate", string(body))
@@ -132,8 +132,8 @@ func TestOHLCVWithdrawsSavedFormulaWithoutDeletingIt(t *testing.T) {
 		t.Fatal("retired expression published")
 	}
 	items, err := public.ListFormulas(ctx, library.ListQuery{OwnerID: 1})
-	if err != nil || len(items) != 0 {
-		t.Fatalf("retired formula listed: %+v %v", items, err)
+	if err != nil || len(items) != 1 || items[0].ValidationError == "" {
+		t.Fatalf("owner cannot find the invalid expression and its diagnostic: %+v %v", items, err)
 	}
 	if _, err := public.GetFormula(ctx, 1, old.ID); err != nil {
 		t.Fatal("saved expression deleted")

@@ -25,7 +25,7 @@ import (
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
-func TestFormulaProfileLongCrossAndCacheIsolation(t *testing.T) {
+func TestFormulaProfileLongCrossDefaultAndCacheIdentity(t *testing.T) {
 	compiler := f.WithOHLCVCapabilities(f.NewCachedService(newService(), cache.NewMemory(time.Hour), time.Hour))
 	evaluator := f.NewEvaluatorService(compiler, ev.New(ind.NewLibrary(), vars.NewRegistry()))
 	port := data.NewInMemory()
@@ -37,16 +37,13 @@ func TestFormulaProfileLongCrossAndCacheIsolation(t *testing.T) {
 	router := gin.New()
 	httpHandler.NewHandlerWithEvaluator(compiler, evaluator, port).RegisterRoutes(router.Group("/api/v1/formula"))
 	expression := "LONGCROSS(C,O,2)"
-	var legacyHash, tdxHash string
 	for _, tc := range []struct {
 		profile, date string
 		selected      bool
 	}{
 		{"tdx_daily_v1", "2026-12-04", true},
-		{"", "2026-12-04", false},
-		{"quantlab_v1", "2026-12-06", true},
+		{"", "2026-12-04", true},
 		{"tdx_daily_v1", "2026-12-06", false},
-		{"quantlab_v1", "2026-12-04", false},
 	} {
 		body, _ := json.Marshal(map[string]any{
 			"formula": expression, "formula_profile": tc.profile,
@@ -61,20 +58,9 @@ func TestFormulaProfileLongCrossAndCacheIsolation(t *testing.T) {
 		if err := json.Unmarshal(w.Body.Bytes(), &result); err != nil || w.Code != 200 || (len(result.Selection) == 1) != tc.selected {
 			t.Fatalf("%s on %s want selected=%t: %d %s", tc.profile, tc.date, tc.selected, w.Code, w.Body.String())
 		}
-		if tc.profile == "tdx_daily_v1" {
-			if result.Profile != "tdx_daily_v1" || result.Hash == "" || (tdxHash != "" && result.Hash != tdxHash) {
-				t.Fatalf("unexpected TDX response: %+v", result)
-			}
-			tdxHash = result.Hash
-		} else {
-			if result.Profile != "quantlab_v1" || result.Hash != compiler.FormulaHash(expression) {
-				t.Fatalf("legacy profile or hash changed: %+v", result)
-			}
-			legacyHash = result.Hash
+		if result.Profile != "tdx_daily_v1" || result.Hash != compiler.FormulaHash(expression) {
+			t.Fatalf("unexpected TDX response: %+v", result)
 		}
-	}
-	if legacyHash == tdxHash {
-		t.Fatal("formula profiles share cache identity")
 	}
 	for _, tc := range []struct {
 		expression, profile string
@@ -88,7 +74,7 @@ func TestFormulaProfileLongCrossAndCacheIsolation(t *testing.T) {
 			"universe": []string{"S"}, "as_of_date": "2026-12-04", "lookback_bars": 5,
 		})
 		result := executeRequest(router, "POST", "/api/v1/formula/evaluate", string(body))
-		if result.Code != tc.status || (tc.status == 200 && !strings.Contains(result.Body.String(), `"selection":["S"]`)) {
+		if result.Code != tc.status || (tc.status == 200 && !strings.Contains(result.Body.String(), `"selection":["S"]`) || tc.status == 400 && !strings.Contains(result.Body.String(), `"reason":"FORMULA_PROFILE_RETIRED"`)) {
 			t.Fatalf("%s %s: %d %s", tc.profile, tc.expression, result.Code, result.Body.String())
 		}
 	}
@@ -172,7 +158,19 @@ func TestFormulaProfilePublicContract(t *testing.T) {
 	screener := f.NewScreenService(evaluator, profileSecuritySource{}, port)
 	router := gin.New()
 	httpHandler.NewHandlerWithScreen(compiler, evaluator, screener, nil, port).RegisterRoutes(router.Group("/api/v1/formula"))
-	w := executeRequest(router, "GET", "/api/v1/formula/functions/LONGCROSS?formula_profile=tdx_daily_v1", "")
+	w := executeRequest(router, "GET", "/api/v1/formula/functions", "")
+	var catalogue struct {
+		Profile   string            `json:"formula_profile"`
+		Functions []json.RawMessage `json:"functions"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &catalogue); err != nil || w.Code != 200 || catalogue.Profile != "tdx_daily_v1" || len(catalogue.Functions) != 159 {
+		t.Fatalf("unexpected default catalogue: status %d, count %d, profile %q (%v)", w.Code, len(catalogue.Functions), catalogue.Profile, err)
+	}
+	w = executeRequest(router, "GET", "/api/v1/formula/functions?formula_profile=quantlab_v1", "")
+	if w.Code != 400 || !strings.Contains(w.Body.String(), `"reason":"FORMULA_PROFILE_RETIRED"`) {
+		t.Fatalf("unexpected retired catalogue response: %d %s", w.Code, w.Body.String())
+	}
+	w = executeRequest(router, "GET", "/api/v1/formula/functions/LONGCROSS?formula_profile=tdx_daily_v1", "")
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "tdx_daily_v1") || !strings.Contains(w.Body.String(), "上穿") {
 		t.Fatalf("expected TDX function contract: %d %s", w.Code, w.Body.String())
 	}
@@ -221,7 +219,7 @@ func TestFormulaProfileRejectsFutureCallsWithDiagnostic(t *testing.T) {
 	evaluator := f.NewEvaluatorService(compiler, ev.New(ind.NewLibrary(), vars.NewRegistry()))
 	router := gin.New()
 	httpHandler.NewHandlerWithEvaluator(compiler, evaluator, data.NewInMemory()).RegisterRoutes(router.Group("/api/v1/formula"))
-	for _, profile := range []string{"quantlab_v1", "tdx_daily_v1"} {
+	for _, profile := range []string{"", "tdx_daily_v1"} {
 		for _, expr := range []string{"refx(C,1)", "BACKSET(C>O,2)", "BARSNEXT(C>O)"} {
 			body, _ := json.Marshal(map[string]any{"formula": expr, "formula_profile": profile, "universe": []string{"S"}})
 			for _, entry := range []string{"validate", "compile", "evaluate"} {

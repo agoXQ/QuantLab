@@ -5,6 +5,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -30,7 +31,7 @@ func (l *CancelBacktestLogic) CancelBacktest(in *pb.CancelBacktestRequest) (*pb.
 		return nil, err
 	}
 	if _, err := l.svcCtx.BacktestSvc.Cancel(l.ctx, in.JobId, ""); err != nil {
-		return nil, err
+		return nil, formulaprofile.RPCError(err)
 	}
 	return &pb.CancelBacktestResponse{}, nil
 }

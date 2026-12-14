@@ -15,6 +15,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 	"github.com/agoXQ/QuantLab/pkg/errors"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
 
@@ -139,5 +140,5 @@ func grpcErr(c *gin.Context, err error) {
 	if msg := st.Message(); msg != "" {
 		appErr = errors.New(appErr.Code, msg)
 	}
-	response.Error(c, httpStatus, appErr)
+	response.ErrorWithReason(c, httpStatus, appErr, formulaprofile.Reason(err))
 }

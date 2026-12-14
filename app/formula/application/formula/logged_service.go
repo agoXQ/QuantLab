@@ -9,7 +9,6 @@ import (
 	domainLog "github.com/agoXQ/QuantLab/app/formula/domain/compilelog"
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainValidator "github.com/agoXQ/QuantLab/app/formula/domain/validator"
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // LoggedService wraps a Service with compile log persistence.
@@ -40,7 +39,7 @@ func (s *LoggedService) Compile(ctx context.Context, formula string) (*CompileRe
 
 	// Record compile log (best-effort, non-blocking)
 	if result != nil {
-		hash := s.inner.FormulaHash(formulaprofile.HashInput(ctx, formula))
+		hash := s.inner.FormulaHash(formula)
 		record := &domainLog.CompileLogRecord{
 			FormulaHash:   hash,
 			Formula:       formula,

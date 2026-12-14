@@ -34,8 +34,8 @@ func TestTDXCrossSectionCatalog(t *testing.T) {
 			t.Errorf("%s should compile in the daily profile: %+v (%v)", expr, result, err)
 		}
 		result, err = engine.Compile(context.Background(), expr)
-		if err != nil || result == nil || result.Valid {
-			t.Errorf("%s must stay outside the legacy catalogue: %+v (%v)", expr, result, err)
+		if err != nil || result == nil || !result.Valid {
+			t.Errorf("%s must compile by default: %+v (%v)", expr, result, err)
 		}
 	}
 	for _, expr := range []string{"CALCSTOCKINDEX('SH600000','样本',0)", "INSUM('样本','样本',1,6)",

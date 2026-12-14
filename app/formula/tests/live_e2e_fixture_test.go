@@ -3,8 +3,12 @@ package tests
 import (
 	"context"
 	"database/sql"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	btpg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
 	"net/url"
 	"os"
+	"strconv"
 	"testing"
 	"time"
 
@@ -93,6 +97,33 @@ func TestPostgres_FormulaE2EFixture(t *testing.T) {
 		saveCalendar(sessions[:8])
 		for i := range sessions[:8] {
 			saveDay(i)
+		}
+	case "retain-original":
+		// Synthesize a pre-cutover result from the known fixture, before late
+		// rows are published. Preserve all of its already persisted trades.
+		id, err := strconv.ParseInt(os.Getenv("FORMULA_E2E_SOURCE"), 10, 64)
+		if err != nil {
+			t.Fatal(err)
+		}
+		repo := btpg.NewJobRepository(db)
+		job, err := repo.Get(ctx, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if job.Status != "COMPLETED" || len(job.Universe) != 1 || job.Universe[0] != code {
+			t.Fatal("unexpected original job")
+		}
+		archive := backtestjob.ReplayArchive{SourceJobID: id, UserID: job.UserID, OriginalCreatedAt: job.CreatedAt, DataVersion: job.DataVersion, Adjustment: "none", Bars: map[string][]marketdata.Bar{}}
+		for i, d := range sessions[:8] {
+			last := closePrices[i]
+			archive.Calendar = append(archive.Calendar, d.TradeDate)
+			archive.Bars[code] = append(archive.Bars[code], marketdata.Bar{StockCode: code, TradeDate: d.TradeDate, Open: 10, High: max(10, last), Low: min(10, last), Close: last, Volume: 1000, Amount: 10000})
+		}
+		if _, err := db.ExecContext(ctx, "UPDATE backtest_job SET formula_profile='quantlab_v1',account_snapshot_id='',indicator_revision='' WHERE id=$1", id); err != nil {
+			t.Fatal(err)
+		}
+		if err := repo.RecordReplayArchive(ctx, job, archive); err != nil {
+			t.Fatal(err)
 		}
 	case "future":
 		saveDay(8)

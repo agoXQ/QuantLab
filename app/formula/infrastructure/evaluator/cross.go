@@ -373,3 +373,20 @@ func crossFields(call *ast.FunctionCall) (field, weight string) {
 	}
 	return field, weight
 }
+
+// ReplayIndicators resolves the same output lines and cycles as execution.
+func ReplayIndicators(ctx context.Context, root ast.Node, resolver domain.IndicatorResolver) ([]ast.Node, []string, error) {
+	state, err := compileCross(domain.WithIndicatorResolver(ctx, resolver), domain.Request{}, nil, crossCalls(root))
+	if err != nil {
+		return nil, nil, err
+	}
+	var nodes []ast.Node
+	for _, plan := range state.plans {
+		nodes = append(nodes, plan.Root)
+	}
+	var codes []string
+	for code := range state.static {
+		codes = append(codes, code)
+	}
+	return nodes, codes, nil
+}

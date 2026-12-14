@@ -42,26 +42,26 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 	}
 	dataPort := f.dataPort
 	cache := formulaRuntimeCache(req.RuntimeCache)
-	if len(req.Bars) > 0 {
-		dataPort = replayDataPort{bars: req.Bars, fallback: f.dataPort, cache: cache}
+	if req.Archived || len(req.Bars) > 0 {
+		dataPort = replayDataPort{archived: req.Archived, bars: req.Bars, fallback: f.dataPort, cache: cache}
 	} else if cache != nil {
 		dataPort = cachingDataPort{inner: f.dataPort, cache: cache}
 	}
 	res, err := f.svc.Evaluate(ctx, appFormula.EvaluateRequest{
-		OwnerID:              req.OwnerID,
-		IndicatorRevisionAt:  req.IndicatorRevisionAt,
-		IndicatorRevision:    req.IndicatorRevision,
-		Formula:              req.Formula,
-		FormulaProfile:       req.FormulaProfile,
-		DailySnapshotID:      req.DailySnapshotID,
-		AccountSnapshotID:    req.AccountSnapshotID,
-		UseLegacyDailyFields: req.DailySnapshotID == "",
-		Universe:             req.Universe,
-		AsOfDate:             req.AsOfDate,
-		LookbackBars:         req.LookbackBars,
-		DataVersion:          req.DataVersion,
-		DataPort:             dataPort,
-		RuntimeCache:         req.RuntimeCache,
+		OwnerID:             req.OwnerID,
+		IndicatorRevisionAt: req.IndicatorRevisionAt,
+		IndicatorRevision:   req.IndicatorRevision,
+		Formula:             req.Formula,
+		FormulaProfile:      req.FormulaProfile,
+		DailySnapshotID:     req.DailySnapshotID,
+		AccountSnapshotID:   req.AccountSnapshotID,
+
+		Universe:     req.Universe,
+		AsOfDate:     req.AsOfDate,
+		LookbackBars: req.LookbackBars,
+		DataVersion:  req.DataVersion,
+		DataPort:     dataPort,
+		RuntimeCache: req.RuntimeCache,
 	})
 	if err != nil {
 		return nil, err
@@ -70,6 +70,7 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 }
 
 type replayDataPort struct {
+	archived bool
 	bars     map[string][]dommarket.Bar
 	fallback domainEval.DataPort
 	cache    *executionCache
@@ -370,6 +371,9 @@ func mapResult(r *domainEval.Result) *domexec.Result {
 }
 
 func (p replayDataPort) HasHistoryStart(ctx context.Context, req domainEval.BarsRequest, code string, first time.Time) bool {
+	if p.archived {
+		return false
+	}
 	provider, ok := p.fallback.(domainEval.HistoryStartPort)
 	return ok && provider.HasHistoryStart(ctx, req, code, first)
 }
@@ -405,6 +409,9 @@ func (p replayDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRe
 		if _, replayed := p.bars[code]; !replayed {
 			external = append(external, code)
 		}
+	}
+	if len(external) > 0 && p.archived {
+		return nil, fmt.Errorf("cross-security bars missing from original archive")
 	}
 	if len(external) == 0 || p.fallback == nil {
 		return out, nil

@@ -1,0 +1,25 @@
+✔ cached and locally saved retired expressions are not offered (0.345833ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.075209ms)
+✔ formula editors expose the one supported execution profile without a selector (1.69625ms)
+✔ DSL reference, completion and diagnostics follow the active backend catalogue (4799.139792ms)
+Signals 2025-06-05; fills 2025-06-06; fixed snapshot 16, corrected 19
+✔ real gateway, browser, PostgreSQL and replay agree on the version and snapshot (12674.205083ms)
+✔ mixed backend versions disable compatibility and reject a stale compatible save (2365.484167ms)
+✔ strategy profile survives library reuse, save, reopening, trial and backtest (11938.87375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32616.453875
+✔ desktop and mobile link only completed historical replays and keep old tasks frozen (2609.642791ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2789.603458

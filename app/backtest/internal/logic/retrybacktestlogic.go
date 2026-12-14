@@ -5,6 +5,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -30,7 +31,7 @@ func (l *RetryBacktestLogic) RetryBacktest(in *pb.RetryBacktestRequest) (*pb.Ret
 	}
 	job, err := l.svcCtx.BacktestSvc.Retry(l.ctx, in.JobId)
 	if err != nil {
-		return nil, err
+		return nil, formulaprofile.RPCError(err)
 	}
 	return &pb.RetryBacktestResponse{Job: jobToProto(job)}, nil
 }

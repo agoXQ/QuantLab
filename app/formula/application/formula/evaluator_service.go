@@ -29,19 +29,18 @@ type EvaluatorService interface {
 
 // EvaluateRequest is the application-layer input for an evaluation.
 type EvaluateRequest struct {
-	OwnerID              int64
-	IndicatorRevisionAt  time.Time
-	IndicatorRevision    string
-	Formula              string
-	FormulaProfile       string
-	DailySnapshotID      string
-	AccountSnapshotID    string
-	UseLegacyDailyFields bool
-	Universe             []string
-	AsOfDate             time.Time
-	LookbackBars         int
-	DataVersion          string
-	RuntimeCache         map[string]any
+	OwnerID             int64
+	IndicatorRevisionAt time.Time
+	IndicatorRevision   string
+	Formula             string
+	FormulaProfile      string
+	DailySnapshotID     string
+	AccountSnapshotID   string
+	Universe            []string
+	AsOfDate            time.Time
+	LookbackBars        int
+	DataVersion         string
+	RuntimeCache        map[string]any
 	// DataPort is required at request scope because the same EvaluatorService
 	// instance may serve live, replayed, or test traffic. Implementations that
 	// always use the same port can wrap a default in a thin adapter.
@@ -107,7 +106,7 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	}
 
 	if req.DailySnapshotID != "" {
-		if formulaprofile.FromContext(ctx) != formulaprofile.TDXDailyV1 || req.UseLegacyDailyFields {
+		if formulaprofile.FromContext(ctx) != formulaprofile.TDXDailyV1 {
 			return nil, fmt.Errorf("daily snapshots require the TDX daily profile")
 		}
 		n, err := strconv.ParseInt(req.DailySnapshotID, 10, 64)
@@ -130,12 +129,11 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	}
 	evalCtx := infraEval.WithDataPort(ctx, req.DataPort)
 	result, err := s.evaluator.Evaluate(evalCtx, compiled.Plan, domainEval.Request{
-		Universe:             req.Universe,
-		AsOfDate:             req.AsOfDate,
-		LookbackBars:         req.LookbackBars,
-		DataVersion:          req.DataVersion,
-		RuntimeCache:         req.RuntimeCache,
-		UseLegacyDailyFields: req.UseLegacyDailyFields,
+		Universe:     req.Universe,
+		AsOfDate:     req.AsOfDate,
+		LookbackBars: req.LookbackBars,
+		DataVersion:  req.DataVersion,
+		RuntimeCache: req.RuntimeCache,
 	})
 	if err != nil {
 		return nil, err
@@ -151,7 +149,7 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	}
 	return &EvaluateResult{
 		AccountSnapshotID: accountSnapshot,
-		FormulaHash:       s.service.FormulaHash(formulaprofile.HashInput(ctx, req.Formula)),
+		FormulaHash:       s.service.FormulaHash(req.Formula),
 		FormulaProfile:    string(formulaprofile.FromContext(ctx)),
 		Result:            result,
 		DailySnapshotID:   snapshot,
@@ -159,7 +157,7 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 }
 
 func (s *evaluatorService) compile(ctx context.Context, formula string) (*CompileResult, error) {
-	hash := s.service.FormulaHash(formulaprofile.HashInput(ctx, formula))
+	hash := s.service.FormulaHash(formula)
 	if cached, ok := s.compileCache.Load(hash); ok {
 		return cached.(*CompileResult), nil
 	}

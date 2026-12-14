@@ -38,7 +38,7 @@ func TestTDXAccountFunctionsCatalog(t *testing.T) {
 			valid bool
 		}{
 			{ctx, name, true}, {ctx, name + "()", true},
-			{ctx, name + "(1)", false}, {context.Background(), name + "()", false},
+			{ctx, name + "(1)", false}, {context.Background(), name + "()", true},
 		} {
 			got, err := engine.Compile(tc.ctx, tc.expr)
 			if err != nil || got == nil || got.Valid != tc.valid {

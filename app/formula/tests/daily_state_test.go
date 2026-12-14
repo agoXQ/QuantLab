@@ -114,7 +114,7 @@ func TestTDXStateWarmCacheAndTruncatedHistory(t *testing.T) {
 		profile string
 		expect  float64
 	}{
-		{"quantlab_v1", math.NaN()},
+		{"", 10},
 		{"tdx_daily_v1", 10},
 	} {
 		req.Formula, req.FormulaProfile, req.AsOfDate, req.LookbackBars = "EMA(C,3)", tt.profile, bars[0].Timestamp, 5
