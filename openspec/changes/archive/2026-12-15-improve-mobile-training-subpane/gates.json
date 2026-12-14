@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "change": "improve-mobile-training-subpane",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "PRD v1 用户回复「可以，就按这个方案优化。」",
+      "scope": "f0eca4347e20a71a971c13bcaa189cb62ea88b783099a5fe41896599b6dec2c3"
+    },
+    {
+      "action": "coding",
+      "reference": "用户回复「ok」确认 TD v1、任务 1.1–1.3 及前端基线 0de0924",
+      "date": "2026-12-15",
+      "status": "approved",
+      "scope": "e2c0fd8eff6ffc9d490feca14c5ca07f306e4b52a0ea2ad092c0af062aba9331"
+    },
+    {
+      "action": "td",
+      "reference": "用户回复「可以，就按第二版开发。」确认第二版手机单副图样稿与 PRD v2",
+      "date": "2026-12-15",
+      "status": "approved",
+      "scope": "b876f3ed24da6deaa851075db43a8bddfaa1101984b5229cd15454c04062518f"
+    },
+    {
+      "action": "coding",
+      "reference": "用户回复「可以，确认第二版技术方案和开发任务，开始开发和测试。」批准 TD v2 与 2.1–2.5",
+      "date": "2026-12-15",
+      "status": "approved",
+      "scope": "149b90249bf666d75c5dc9ff1a87b0ad237f8b36cf904f12d17903d8a0611551"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "用户回复「可以，第二版验收通过，把 d3555ec 发布到生产环境。」",
+      "scope": "47b9456717b9573c86910bd481bf5cebd39722c9d9ec0f52ba5fd165cbc3e428"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "用户回复「可以，第二版验收通过，把 d3555ec 发布到生产环境。」",
+      "scope": "85a7ea73d5d4d2f31f24af23a246434441279bfeb12eac31ee2378e8e2627a32"
+    }
+  ],
+  "tasks": {
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.2"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.3"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.4"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.5"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-18": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+      "testRun": 3,
+      "buildRun": 5,
+      "testCommand": "node --test scripts/mobile-pane.test.mjs scripts/chart.test.mjs scripts/training-model.test.mjs && node scripts/chart.browser.mjs && node scripts/training-workspace.browser.cjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf frontend.tar.gz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "frontend.tar.gz",
+      "artifact": "d6b44d833a0062d75c3092969a82234fdd85ecccba7e18a4cee58993c4eac6ae",
+      "base": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+      "environment": "production",
+      "attempt": "web-d3555ec-20261215-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 执行结果与冒烟验证 web-d3555ec-20261215-01 2026-12-15 03:17:12 +08:00"
+    }
+  }
+}

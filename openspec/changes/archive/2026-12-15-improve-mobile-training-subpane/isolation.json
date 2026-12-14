@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "change": "improve-mobile-training-subpane",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "improve-mobile-training-subpane",
+          "generation": 1,
+          "base": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+          "path": "/Users/agoxq/.codex/worktrees/mobile-pane-1215/QuantLab-FE",
+          "branch": "codex/improve-mobile-training-subpane-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/improve-mobile-training-subpane"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9547e330f02573b7a7d826cbf2fdc73b048bfa80",
+          "tree": "b72689ef725a4f498810917471d39b43541dd3a1",
+          "digest": "42333cda1b943bd081ab8daaa285f2205bbc087829ae3d67afefa6c6fea19950",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-improve-mobile-training-subpane-9547e33-1",
+          "run": 1
+        },
+        {
+          "commit": "9547e330f02573b7a7d826cbf2fdc73b048bfa80",
+          "tree": "b72689ef725a4f498810917471d39b43541dd3a1",
+          "digest": "42333cda1b943bd081ab8daaa285f2205bbc087829ae3d67afefa6c6fea19950",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-improve-mobile-training-subpane-9547e33-2",
+          "run": 2
+        },
+        {
+          "commit": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "tree": "1ee98db96e27f38ad49256ef324aa0002a7002cc",
+          "digest": "70b8b233a9c8ad11971ed07dbb7c78c2e4b5d730f9b6c8fa662a455d7e8c7864",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-improve-mobile-training-subpane-d3555ec-3",
+          "run": 3
+        },
+        {
+          "commit": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "tree": "1ee98db96e27f38ad49256ef324aa0002a7002cc",
+          "digest": "70b8b233a9c8ad11971ed07dbb7c78c2e4b5d730f9b6c8fa662a455d7e8c7864",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-improve-mobile-training-subpane-d3555ec-4",
+          "run": 4
+        },
+        {
+          "commit": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "tree": "1ee98db96e27f38ad49256ef324aa0002a7002cc",
+          "digest": "70b8b233a9c8ad11971ed07dbb7c78c2e4b5d730f9b6c8fa662a455d7e8c7864",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-improve-mobile-training-subpane-d3555ec-5",
+          "run": 5
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "testRun": 3,
+          "buildRun": 5,
+          "testCommand": "node --test scripts/mobile-pane.test.mjs scripts/chart.test.mjs scripts/training-model.test.mjs && node scripts/chart.browser.mjs && node scripts/training-workspace.browser.cjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf frontend.tar.gz -C dist .",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "frontend.tar.gz",
+          "artifact": "d6b44d833a0062d75c3092969a82234fdd85ecccba7e18a4cee58993c4eac6ae",
+          "base": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+          "environment": "production",
+          "attempt": "web-d3555ec-20261215-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 执行结果与冒烟验证 web-d3555ec-20261215-01 2026-12-15 03:17:12 +08:00"
+        }
+      ]
+    }
+  }
+}
