@@ -10,6 +10,7 @@ import (
 	rankingpb "github.com/agoXQ/QuantLab/app/ranking/pb"
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
+	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
 
@@ -55,6 +56,10 @@ func (h *Handler) rankingTrainingSnapshots(c *gin.Context) {
 }
 
 func (h *Handler) rankingList(c *gin.Context) {
+	if h.svc == nil || h.svc.Ranking == nil {
+		response.Error(c, http.StatusServiceUnavailable, errors.New(50006, "排行榜服务暂不可用"))
+		return
+	}
 	out, err := h.svc.Ranking.GetRanking(c.Request.Context(), &rankingpb.GetRankingRequest{
 		Type:   parseRankingType(c.Query("type")),
 		Period: parseRankingPeriod(c.Query("period")),
