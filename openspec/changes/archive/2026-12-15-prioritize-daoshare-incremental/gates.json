@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "change": "prioritize-daoshare-incremental",
+  "approvals": [
+    {
+      "action": "td",
+      "scope": "adb949c412179b3ffbb055d50419294d8191c03e1cc6b8a9eb0614018220db53",
+      "reference": "2026-12-15 用户回复「可以，就按照这个方案改，优先保证每日增量，先把最近一年的数据补齐，顺便查一下板块那491个空批次是怎么回事。」",
+      "status": "approved",
+      "date": "2026-12-15"
+    },
+    {
+      "action": "coding",
+      "scope": "39f4c401193291b1c0998f3493e1339fedac8cb98a4835ff16ac2d98c65b31cb",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "2026-12-15 用户选择「确认技术方案和任务，开始开发」，对应 design.md 及 tasks.md 1.1 至 1.3，基线 fe5db40 与线上 7c069fb 仅差归档。"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户选择「验收通过，备份后上线并继续补采」，限 294b18a 原包在 production 当前补采结束后备份、切换采集程序与对应定时任务，不重启网站或交易服务。",
+      "scope": "7159c8f89cd3a27122a85638d259503f21a8e75f301b27a806d33a159897ff0a"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户选择「验收通过，备份后上线并继续补采」，限 294b18a 原包在 production 当前补采结束后备份、切换采集程序与对应定时任务，不重启网站或交易服务。",
+      "scope": "7f1722469e461dcbcaeda9f49ce653896a65564c04ac654f764820ead4fe0c67"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "294b18ace708b775477c5fca775eb35a452c0752",
+      "base": "fe5db40633896fd094544791a8daab0c3bec19dd",
+      "environment": "production",
+      "testRun": 3,
+      "buildRun": 2,
+      "testCommand": "go test -tags breadthfeed -count=1 -v ./cmd/market-backfill ./app/market/infrastructure/postgres/market_ingest",
+      "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64\nmkdir bin\ngo build -buildvcs=false -trimpath -ldflags='-s -w' -o bin/market-backfill ./cmd/market-backfill\nshasum -a 256 bin/market-backfill deploy/quantlab-market-history.service deploy/quantlab-chart-{history,repair}.{timer,service} > SHA256SUMS\nCOPYFILE_DISABLE=1 tar czf history.tar.gz bin/market-backfill deploy/quantlab-market-history.service deploy/quantlab-chart-{history,repair}.{timer,service} SHA256SUMS\nshasum -a 256 history.tar.gz go.sum",
+      "dependencyLock": "go.sum SHA-256 3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+      "result": "pass",
+      "file": "history.tar.gz",
+      "artifact": "53958e57575406d8a743bb1ace54f18ccb95a147d386e322f16eb4cdf3945815",
+      "guard": "mutex",
+      "attempt": "history-294b18a-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 备份与应用交付回执及补采与清理 history-294b18a-01",
+      "coverage": {
+        "complete": 5080,
+        "total": 5082,
+        "pending": [
+          "2026-12-14 margin_detail",
+          "2026-12-14 etf_share_size"
+        ],
+        "olderRetryFailure": "dc_member 2025-06-27 invalid code"
+      }
+    }
+  }
+}

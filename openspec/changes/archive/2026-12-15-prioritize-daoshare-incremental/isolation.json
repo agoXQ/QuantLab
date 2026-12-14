@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "change": "prioritize-daoshare-incremental",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "prioritize-daoshare-incremental",
+          "generation": 1,
+          "base": "fe5db40633896fd094544791a8daab0c3bec19dd",
+          "path": "/Users/agoxq/.codex/worktrees/daoshare-priority/QuantLab",
+          "branch": "codex/prioritize-daoshare-incremental-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/prioritize-daoshare-incremental"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "294b18ace708b775477c5fca775eb35a452c0752",
+          "tree": "2790aabc28331856719e4e404de8209e1c522348",
+          "digest": "af2dc92eda86b6748552751ffefd0fc6e8338d9eb20aec1983c1de227a659e33",
+          "generation": 1,
+          "path": "/private/tmp/ql-priority-294b18a-test",
+          "run": 1
+        },
+        {
+          "commit": "294b18ace708b775477c5fca775eb35a452c0752",
+          "tree": "2790aabc28331856719e4e404de8209e1c522348",
+          "digest": "af2dc92eda86b6748552751ffefd0fc6e8338d9eb20aec1983c1de227a659e33",
+          "generation": 1,
+          "path": "/private/tmp/ql-priority-294b18a-build",
+          "run": 2
+        },
+        {
+          "commit": "294b18ace708b775477c5fca775eb35a452c0752",
+          "tree": "2790aabc28331856719e4e404de8209e1c522348",
+          "digest": "af2dc92eda86b6748552751ffefd0fc6e8338d9eb20aec1983c1de227a659e33",
+          "generation": 1,
+          "path": "/private/tmp/ql-priority-294b18a-test-03",
+          "run": 3
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "294b18ace708b775477c5fca775eb35a452c0752",
+          "base": "fe5db40633896fd094544791a8daab0c3bec19dd",
+          "environment": "production",
+          "testRun": 3,
+          "buildRun": 2,
+          "testCommand": "go test -tags breadthfeed -count=1 -v ./cmd/market-backfill ./app/market/infrastructure/postgres/market_ingest",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64\nmkdir bin\ngo build -buildvcs=false -trimpath -ldflags='-s -w' -o bin/market-backfill ./cmd/market-backfill\nshasum -a 256 bin/market-backfill deploy/quantlab-market-history.service deploy/quantlab-chart-{history,repair}.{timer,service} > SHA256SUMS\nCOPYFILE_DISABLE=1 tar czf history.tar.gz bin/market-backfill deploy/quantlab-market-history.service deploy/quantlab-chart-{history,repair}.{timer,service} SHA256SUMS\nshasum -a 256 history.tar.gz go.sum",
+          "dependencyLock": "go.sum SHA-256 3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+          "result": "pass",
+          "file": "history.tar.gz",
+          "artifact": "53958e57575406d8a743bb1ace54f18ccb95a147d386e322f16eb4cdf3945815",
+          "guard": "mutex",
+          "attempt": "history-294b18a-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 备份与应用交付回执及补采与清理 history-294b18a-01",
+          "coverage": {
+            "complete": 5080,
+            "total": 5082,
+            "pending": [
+              "2026-12-14 margin_detail",
+              "2026-12-14 etf_share_size"
+            ],
+            "olderRetryFailure": "dc_member 2025-06-27 invalid code"
+          }
+        }
+      ]
+    }
+  }
+}
