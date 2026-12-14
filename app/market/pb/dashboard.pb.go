@@ -502,6 +502,98 @@ func (x *BreadthRequest) GetPage() int32 {
 	return 0
 }
 
+type ChartContextRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Start         string                 `protobuf:"bytes,2,opt,name=start,proto3" json:"start,omitempty"`
+	End           string                 `protobuf:"bytes,3,opt,name=end,proto3" json:"end,omitempty"`
+	Groups        string                 `protobuf:"bytes,4,opt,name=groups,proto3" json:"groups,omitempty"`
+	Source        string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	Version       string                 `protobuf:"bytes,6,opt,name=version,proto3" json:"version,omitempty"`
+	Before        string                 `protobuf:"bytes,7,opt,name=before,proto3" json:"before,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChartContextRequest) Reset() {
+	*x = ChartContextRequest{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChartContextRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChartContextRequest) ProtoMessage() {}
+
+func (x *ChartContextRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChartContextRequest.ProtoReflect.Descriptor instead.
+func (*ChartContextRequest) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ChartContextRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetStart() string {
+	if x != nil {
+		return x.Start
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetEnd() string {
+	if x != nil {
+		return x.End
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetGroups() string {
+	if x != nil {
+		return x.Groups
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetBefore() string {
+	if x != nil {
+		return x.Before
+	}
+	return ""
+}
+
 var File_api_market_v1_dashboard_proto protoreflect.FileDescriptor
 
 const file_api_market_v1_dashboard_proto_rawDesc = "" +
@@ -541,10 +633,19 @@ const file_api_market_v1_dashboard_proto_rawDesc = "" +
 	"\bsnapshot\x18\x05 \x01(\tR\bsnapshot\x12\x16\n" +
 	"\x06metric\x18\x06 \x01(\tR\x06metric\x12\x16\n" +
 	"\x06period\x18\a \x01(\x05R\x06period\x12\x12\n" +
-	"\x04page\x18\b \x01(\x05R\x04page2\x8e\a\n" +
+	"\x04page\x18\b \x01(\x05R\x04page\"\xb3\x01\n" +
+	"\x13ChartContextRequest\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x14\n" +
+	"\x05start\x18\x02 \x01(\tR\x05start\x12\x10\n" +
+	"\x03end\x18\x03 \x01(\tR\x03end\x12\x16\n" +
+	"\x06groups\x18\x04 \x01(\tR\x06groups\x12\x16\n" +
+	"\x06source\x18\x05 \x01(\tR\x06source\x12\x18\n" +
+	"\aversion\x18\x06 \x01(\tR\aversion\x12\x16\n" +
+	"\x06before\x18\a \x01(\tR\x06before2\xd4\a\n" +
 	"\x16MarketDashboardService\x12:\n" +
 	"\aBreadth\x12\x16.market.BreadthRequest\x1a\x17.google.protobuf.Struct\x12A\n" +
-	"\x0eBreadthDetails\x12\x16.market.BreadthRequest\x1a\x17.google.protobuf.Struct\x12>\n" +
+	"\x0eBreadthDetails\x12\x16.market.BreadthRequest\x1a\x17.google.protobuf.Struct\x12D\n" +
+	"\fChartContext\x12\x1b.market.ChartContextRequest\x1a\x17.google.protobuf.Struct\x12>\n" +
 	"\x05Funds\x12\x1c.market.DashboardDateRequest\x1a\x17.google.protobuf.Struct\x12A\n" +
 	"\bOverview\x12\x1c.market.DashboardDateRequest\x1a\x17.google.protobuf.Struct\x12E\n" +
 	"\bTurnover\x12 .market.DashboardTurnoverRequest\x1a\x17.google.protobuf.Struct\x12A\n" +
@@ -569,7 +670,7 @@ func file_api_market_v1_dashboard_proto_rawDescGZIP() []byte {
 	return file_api_market_v1_dashboard_proto_rawDescData
 }
 
-var file_api_market_v1_dashboard_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_api_market_v1_dashboard_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_api_market_v1_dashboard_proto_goTypes = []any{
 	(*DashboardDateRequest)(nil),       // 0: market.DashboardDateRequest
 	(*DashboardTurnoverRequest)(nil),   // 1: market.DashboardTurnoverRequest
@@ -579,37 +680,40 @@ var file_api_market_v1_dashboard_proto_goTypes = []any{
 	(*DashboardForecastRequest)(nil),   // 5: market.DashboardForecastRequest
 	(*StockPredictionPollRequest)(nil), // 6: market.StockPredictionPollRequest
 	(*BreadthRequest)(nil),             // 7: market.BreadthRequest
-	(*structpb.Struct)(nil),            // 8: google.protobuf.Struct
+	(*ChartContextRequest)(nil),        // 8: market.ChartContextRequest
+	(*structpb.Struct)(nil),            // 9: google.protobuf.Struct
 }
 var file_api_market_v1_dashboard_proto_depIdxs = []int32{
 	7,  // 0: market.MarketDashboardService.Breadth:input_type -> market.BreadthRequest
 	7,  // 1: market.MarketDashboardService.BreadthDetails:input_type -> market.BreadthRequest
-	0,  // 2: market.MarketDashboardService.Funds:input_type -> market.DashboardDateRequest
-	0,  // 3: market.MarketDashboardService.Overview:input_type -> market.DashboardDateRequest
-	1,  // 4: market.MarketDashboardService.Turnover:input_type -> market.DashboardTurnoverRequest
-	2,  // 5: market.MarketDashboardService.Quotes:input_type -> market.DashboardQuotesRequest
-	0,  // 6: market.MarketDashboardService.Sectors:input_type -> market.DashboardDateRequest
-	4,  // 7: market.MarketDashboardService.Sector:input_type -> market.DashboardSymbolRequest
-	3,  // 8: market.MarketDashboardService.ETFs:input_type -> market.DashboardETFRequest
-	4,  // 9: market.MarketDashboardService.Intraday:input_type -> market.DashboardSymbolRequest
-	4,  // 10: market.MarketDashboardService.History:input_type -> market.DashboardSymbolRequest
-	6,  // 11: market.MarketDashboardService.StockPredictionPoll:input_type -> market.StockPredictionPollRequest
-	5,  // 12: market.MarketDashboardService.GetForecast:input_type -> market.DashboardForecastRequest
-	8,  // 13: market.MarketDashboardService.Breadth:output_type -> google.protobuf.Struct
-	8,  // 14: market.MarketDashboardService.BreadthDetails:output_type -> google.protobuf.Struct
-	8,  // 15: market.MarketDashboardService.Funds:output_type -> google.protobuf.Struct
-	8,  // 16: market.MarketDashboardService.Overview:output_type -> google.protobuf.Struct
-	8,  // 17: market.MarketDashboardService.Turnover:output_type -> google.protobuf.Struct
-	8,  // 18: market.MarketDashboardService.Quotes:output_type -> google.protobuf.Struct
-	8,  // 19: market.MarketDashboardService.Sectors:output_type -> google.protobuf.Struct
-	8,  // 20: market.MarketDashboardService.Sector:output_type -> google.protobuf.Struct
-	8,  // 21: market.MarketDashboardService.ETFs:output_type -> google.protobuf.Struct
-	8,  // 22: market.MarketDashboardService.Intraday:output_type -> google.protobuf.Struct
-	8,  // 23: market.MarketDashboardService.History:output_type -> google.protobuf.Struct
-	8,  // 24: market.MarketDashboardService.StockPredictionPoll:output_type -> google.protobuf.Struct
-	8,  // 25: market.MarketDashboardService.GetForecast:output_type -> google.protobuf.Struct
-	13, // [13:26] is the sub-list for method output_type
-	0,  // [0:13] is the sub-list for method input_type
+	8,  // 2: market.MarketDashboardService.ChartContext:input_type -> market.ChartContextRequest
+	0,  // 3: market.MarketDashboardService.Funds:input_type -> market.DashboardDateRequest
+	0,  // 4: market.MarketDashboardService.Overview:input_type -> market.DashboardDateRequest
+	1,  // 5: market.MarketDashboardService.Turnover:input_type -> market.DashboardTurnoverRequest
+	2,  // 6: market.MarketDashboardService.Quotes:input_type -> market.DashboardQuotesRequest
+	0,  // 7: market.MarketDashboardService.Sectors:input_type -> market.DashboardDateRequest
+	4,  // 8: market.MarketDashboardService.Sector:input_type -> market.DashboardSymbolRequest
+	3,  // 9: market.MarketDashboardService.ETFs:input_type -> market.DashboardETFRequest
+	4,  // 10: market.MarketDashboardService.Intraday:input_type -> market.DashboardSymbolRequest
+	4,  // 11: market.MarketDashboardService.History:input_type -> market.DashboardSymbolRequest
+	6,  // 12: market.MarketDashboardService.StockPredictionPoll:input_type -> market.StockPredictionPollRequest
+	5,  // 13: market.MarketDashboardService.GetForecast:input_type -> market.DashboardForecastRequest
+	9,  // 14: market.MarketDashboardService.Breadth:output_type -> google.protobuf.Struct
+	9,  // 15: market.MarketDashboardService.BreadthDetails:output_type -> google.protobuf.Struct
+	9,  // 16: market.MarketDashboardService.ChartContext:output_type -> google.protobuf.Struct
+	9,  // 17: market.MarketDashboardService.Funds:output_type -> google.protobuf.Struct
+	9,  // 18: market.MarketDashboardService.Overview:output_type -> google.protobuf.Struct
+	9,  // 19: market.MarketDashboardService.Turnover:output_type -> google.protobuf.Struct
+	9,  // 20: market.MarketDashboardService.Quotes:output_type -> google.protobuf.Struct
+	9,  // 21: market.MarketDashboardService.Sectors:output_type -> google.protobuf.Struct
+	9,  // 22: market.MarketDashboardService.Sector:output_type -> google.protobuf.Struct
+	9,  // 23: market.MarketDashboardService.ETFs:output_type -> google.protobuf.Struct
+	9,  // 24: market.MarketDashboardService.Intraday:output_type -> google.protobuf.Struct
+	9,  // 25: market.MarketDashboardService.History:output_type -> google.protobuf.Struct
+	9,  // 26: market.MarketDashboardService.StockPredictionPoll:output_type -> google.protobuf.Struct
+	9,  // 27: market.MarketDashboardService.GetForecast:output_type -> google.protobuf.Struct
+	14, // [14:28] is the sub-list for method output_type
+	0,  // [0:14] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name
@@ -626,7 +730,7 @@ func file_api_market_v1_dashboard_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_market_v1_dashboard_proto_rawDesc), len(file_api_market_v1_dashboard_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

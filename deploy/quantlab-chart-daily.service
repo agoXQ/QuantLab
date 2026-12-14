@@ -1,0 +1,21 @@
+[Unit]
+Description=QuantLab chart data daily
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+EnvironmentFile=/opt/quantlab/market-backfill.env
+ExecStartPre=/bin/sh -c 'test "$$(df -k --output=avail /opt/quantlab | tail -n 1)" -ge 10485760 || { echo "Chart ingestion requires 10 GiB free"; exit 1; }'
+ExecStart=/opt/quantlab/bin/market-backfill --mode incremental --datasets cyq_perf,margin_detail,limit_list_d,top_list,adj_factor,sw_daily,index_member_all --repair-days 10 --refresh-days 3 --daily-request-budget 7800 --timeout 35m --request-interval 550ms
+TimeoutStartSec=70min
+Nice=12
+MemoryMax=512M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

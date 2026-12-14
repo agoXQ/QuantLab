@@ -2,6 +2,7 @@ package logic
 
 import (
 	"context"
+	"github.com/agoXQ/QuantLab/app/training/infrastructure/marketdata"
 
 	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	appTraining "github.com/agoXQ/QuantLab/app/training/application/training"
@@ -171,3 +172,15 @@ func (l *TrainingLogic) GetTrainingHeatmap(in *pb.GetTrainingHeatmapRequest) (*p
 }
 
 var _ = commonv1.PageRequest{}
+
+func (l *TrainingLogic) ChartPage(in *pb.ListSessionBarsRequest, groups string) ([]*pb.KLineBar, map[int]map[string]float64, error) {
+	res, err := l.svcCtx.Service.ListSessionBars(l.ctx, userIDFromContext(l.ctx), in.SessionId, int(in.BeforeBarIndex), int(in.Limit))
+	if err != nil {
+		return nil, nil, err
+	}
+	data, err := marketdata.ChartValues(l.ctx, l.svcCtx.MarketDataDB, res.Session, res.Bars, groups)
+	if err != nil {
+		return nil, nil, err
+	}
+	return barsToProto(res.Bars, res.Session, !res.Session.BlindMode), data, nil
+}

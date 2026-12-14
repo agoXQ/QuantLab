@@ -168,3 +168,18 @@ func (s *DashboardServer) GetForecast(ctx context.Context, in *pb.DashboardForec
 	}
 	return payload(raw, err)
 }
+
+func (s *DashboardServer) ChartContext(ctx context.Context, in *pb.ChartContextRequest) (*structpb.Struct, error) {
+	if err := s.check(in.End); err != nil {
+		return nil, err
+	}
+	code := strings.ToUpper(in.Code)
+	if normalizedStockCode(code) == "" || in.Start == "" || in.End == "" || !validDate(in.Start) || in.Start > in.End || !validDate(in.Before) || in.Source != "daoshare" || !marketingest.ChartGroupsValid(in.Groups) {
+		return nil, status.Error(codes.InvalidArgument, "invalid chart query")
+	}
+	raw, err := s.repo.ChartContext(ctx, code, in.Start, in.End, in.Before, in.Version, in.Groups)
+	if err == marketingest.ErrChartVersion {
+		return nil, status.Error(codes.AlreadyExists, "chart version changed")
+	}
+	return payload(raw, err)
+}

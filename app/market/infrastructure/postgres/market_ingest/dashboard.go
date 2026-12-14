@@ -183,7 +183,7 @@ func (d Dashboard) History(ctx context.Context, code, start, end string, limit i
 			AND (nullif($3,'') IS NULL OR p.trade_date<=nullif($3,'')::date)
 		ORDER BY p.trade_date DESC LIMIT $4
 	)
-	SELECT jsonb_build_object('source','daoshare','instrument',(
+	SELECT jsonb_build_object('source','daoshare','version',(select coalesce(max(id),0)::text from market_ingest.daily_revision where source='daoshare'),'instrument',(
 		SELECT jsonb_build_object('code',r.ts_code,'name',coalesce(r.name,r.ts_code),'index_name',r.index_name)
 		FROM symbol s JOIN market_ingest.security_reference r ON r.ts_code=s.code AND r.source='daoshare'
 			AND r.dataset=CASE WHEN $5='fund_daily' THEN 'etf_basic' ELSE 'stock_basic' END

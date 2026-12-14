@@ -3,6 +3,9 @@ package server
 
 import (
 	"context"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"regexp"
 
 	"github.com/agoXQ/QuantLab/app/training/internal/logic"
 	"github.com/agoXQ/QuantLab/app/training/internal/svc"
@@ -83,3 +86,41 @@ func (s *TrainingServiceServer) GetTrainingHeatmap(ctx context.Context, in *pb.G
 	res, err := logic.NewTrainingLogic(ctx, s.svcCtx).GetTrainingHeatmap(in)
 	return res, translateError(err)
 }
+
+func (s *TrainingServiceServer) ChartContext(ctx context.Context, in *pb.ChartContextRequest) (*pb.ChartContextResponse, error) {
+	if in.FromBar < 0 || in.ToBar < in.FromBar || in.ToBar-in.FromBar >= 250 || in.ToBar >= 2147483647 || !chartGroups.MatchString(in.Groups) {
+		return nil, status.Error(codes.InvalidArgument, "invalid session chart range")
+	}
+	l := logic.NewTrainingLogic(ctx, s.svcCtx)
+	out := &pb.ChartContextResponse{Version: "session-bars-v1"}
+	// The existing session store pins the bars, but does not pin external revisions.
+	// Never use current market observations to fill a historical training session.
+	for before := in.ToBar + 1; before > in.FromBar; {
+		bars, values, err := l.ChartPage(&pb.ListSessionBarsRequest{SessionId: in.SessionId, BeforeBarIndex: before, Limit: min(200, before-in.FromBar)}, in.Groups)
+		if err != nil {
+			return nil, translateError(err)
+		}
+		if len(bars) == 0 || bars[len(bars)-1].BarIndex != before-1 {
+			return nil, status.Error(codes.InvalidArgument, "outside revealed bars")
+		}
+		rows := make([]*pb.ChartPoint, 0, len(bars))
+		for _, bar := range bars {
+			if bar.BarIndex < in.FromBar || bar.BarIndex >= before {
+				return nil, status.Error(codes.InvalidArgument, "outside revealed bars")
+			}
+			point := &pb.ChartPoint{BarIndex: bar.BarIndex, Status: "missing", Values: map[string]float64{}}
+			if bar.Partial || bar.TradeDate == "" {
+				point.Status = "restricted"
+			} else if v := values[int(bar.BarIndex)]; len(v) > 0 {
+				point.Values = v
+				point.Status = "ok"
+			}
+			rows = append(rows, point)
+		}
+		out.Rows = append(rows, out.Rows...)
+		before = bars[0].BarIndex
+	}
+	return out, nil
+}
+
+var chartGroups = regexp.MustCompile("^(board|breadth|relative|flow|valuation|chips|margin|events)(,(board|breadth|relative|flow|valuation|chips|margin|events))*$")

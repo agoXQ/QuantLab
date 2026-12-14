@@ -40,6 +40,7 @@ func NewStockChart(db *sql.DB, key string) StockChart {
 }
 
 type chartHistory struct {
+	Version    string `json:"version,omitempty"`
 	ChartReady bool   `json:"chart_ready"`
 	Source     string `json:"source"`
 	Instrument *struct {
@@ -90,7 +91,7 @@ func (c StockChart) History(ctx context.Context, code, start, end string, limit 
 	}
 
 	symbol := local.Instrument.Code
-	cacheKey := strings.Join([]string{symbol, start, end, strconv.Itoa(int(limit))}, "/")
+	cacheKey := strings.Join([]string{symbol, start, end, strconv.Itoa(int(limit)), local.Version}, "/")
 	value, err := c.cache.Take(cacheKey, func() (any, error) {
 		fetchCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
 		defer cancel()
@@ -130,7 +131,7 @@ func validChartSymbol(symbol string) bool {
 }
 
 func (c StockChart) remote(ctx context.Context, local chartHistory, start, end string, limit int32) (chartHistory, error) {
-	result := chartHistory{ChartReady: true, Source: "daoshare", Instrument: local.Instrument, Items: []json.RawMessage{}}
+	result := chartHistory{Version: local.Version, ChartReady: true, Source: "daoshare", Instrument: local.Instrument, Items: []json.RawMessage{}}
 	symbol := local.Instrument.Code
 	response, err := c.provider.Call(ctx, "daily", map[string]any{
 		"ts_code": symbol, "start_date": strings.ReplaceAll(start, "-", ""), "end_date": strings.ReplaceAll(end, "-", ""),
@@ -148,12 +149,16 @@ func (c StockChart) remote(ctx context.Context, local chartHistory, start, end s
 		if err != nil || row[index("ts_code")] != symbol || date < start || date > end || points[date] != nil {
 			return result, fmt.Errorf("unexpected stock chart row")
 		}
-		vol, _ := row[index("vol")].(float64)
-		amount, _ := row[index("amount")].(float64)
+		scaled := func(field string, unit float64) any {
+			if v, ok := row[index(field)].(float64); ok {
+				return v * unit
+			}
+			return nil
+		}
 		point, err := json.Marshal(map[string]any{
 			"code": symbol, "trade_date": date, "open": row[index("open")], "high": row[index("high")],
 			"low": row[index("low")], "close": row[index("close")], "pre_close": row[index("pre_close")],
-			"pct_chg": row[index("pct_chg")], "volume": vol * 100, "amount": amount * 1000,
+			"pct_chg": row[index("pct_chg")], "volume": scaled("vol", 100), "amount": scaled("amount", 1000),
 		})
 		if err != nil {
 			return result, err

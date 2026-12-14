@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"reflect"
 	"regexp"
 	"strings"
 	"time"
@@ -21,6 +22,10 @@ const priceFields = "ts_code,trade_date,open,high,low,close,pre_close,pct_chg,vo
 const marketFlowFields = "trade_date,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount"
 
 var dailyFields = map[string]string{
+	"cyq_perf":          "ts_code,trade_date,cost_15pct,cost_50pct,cost_85pct,winner_rate",
+	"margin_detail":     "ts_code,trade_date,rzye,rzmre,rzche",
+	"limit_list_d":      "ts_code,trade_date,limit,first_time,last_time,open_times,fd_amount,limit_times",
+	"top_list":          "ts_code,trade_date,reason,net_amount",
 	"adj_factor":        "ts_code,trade_date,adj_factor",
 	"index_daily_major": priceFields,
 	"tdx_index":         "ts_code,trade_date,name,idx_type,idx_count",
@@ -214,6 +219,42 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 	if dateErr != nil || date < start || date > end || (api != "moneyflow_mkt_dc" && !fullCode.MatchString(code)) {
 		return "", fmt.Errorf("%s returned an invalid code or trade date", api)
 	}
+	if api == "top_list" || api == "limit_list_d" || api == "cyq_perf" || api == "margin_detail" {
+		id := code + ":" + date
+		observed := false
+		for _, k := range strings.Split(dailyFields[api], ",")[2:] {
+			v, present := row[k]
+			if !present {
+				return "", fmt.Errorf("%s missing %s", api, k)
+			}
+			if k == "reason" || k == "limit" {
+				label, ok := v.(string)
+				if !ok || strings.TrimSpace(label) == "" {
+					return "", fmt.Errorf("invalid %s", k)
+				}
+				id += ":" + label
+				continue
+			}
+			if v == nil || k == "first_time" || k == "last_time" {
+				continue
+			}
+			f, ok := v.(float64)
+			// DaoShare can report winner rates just above 100 or a negative
+			// repayment sentinel. Neither is evidence of a real measurement.
+			if ok && !math.IsInf(f, 0) && ((k == "winner_rate" && (f > 100 || f < 0)) || (k == "rzche" && f < 0)) {
+				row[k] = nil
+				continue
+			}
+			if !ok || math.IsNaN(f) || math.IsInf(f, 0) || (k != "net_amount" && f < 0) {
+				return "", fmt.Errorf("invalid %s", k)
+			}
+			observed = true
+		}
+		if !observed && api != "limit_list_d" && api != "top_list" {
+			return "", fmt.Errorf("empty %s", api)
+		}
+		return id, nil
+	}
 	if api == "adj_factor" {
 		factor, err := nullableNumber(row["adj_factor"])
 		if err != nil || factor <= 0 || !companyReportDataset.MatchString("fina_mainbz/"+code) {
@@ -293,7 +334,8 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 	}
 	names := strings.Split(fields, ",")
 	var all []map[string]any
-	seen := make(map[string]bool)
+	seen := make(map[string]map[string]any)
+	chart := api == "cyq_perf" || api == "top_list" || api == "limit_list_d" || api == "margin_detail"
 	params["limit"] = limit
 	for offset := 0; offset < 250000; {
 		params["offset"] = offset
@@ -321,10 +363,16 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 		indices := make([]int, len(names))
 		for i, name := range names {
 			indices[i] = data.Index(name)
+			if indices[i] < 0 {
+				return nil, fmt.Errorf("%s missing column %s", api, name)
+			}
 		}
 		for _, item := range data.Items {
 			row := make(map[string]any, len(names))
 			for i, name := range names {
+				if indices[i] >= len(item) {
+					return nil, fmt.Errorf("%s truncated row", api)
+				}
 				row[name] = item[indices[i]]
 			}
 			id, err := key(row)
@@ -334,10 +382,13 @@ func (s source) pages(ctx context.Context, api, fields string, params map[string
 			if err != nil {
 				return nil, err
 			}
-			if id == "" || seen[id] {
+			if (chart || api == "index_member_all") && seen[id] != nil && reflect.DeepEqual(seen[id], row) {
+				continue
+			}
+			if id == "" || seen[id] != nil {
 				return nil, fmt.Errorf("%s empty or duplicate identity %q", api, id)
 			}
-			seen[id] = true
+			seen[id] = row
 			all = append(all, row)
 		}
 		if len(data.Items) < limit && !data.HasMore {

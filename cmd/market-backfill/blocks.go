@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"log"
 	"math"
 	"strings"
 	"time"
@@ -14,7 +15,8 @@ const industryFields = "l1_code,l1_name,l2_code,l2_name,l3_code,l3_name,ts_code,
 
 func (s source) industryCatalogue(ctx context.Context) ([]map[string]any, error) {
 	var all []map[string]any
-	seen := make(map[string]bool)
+	seen := make(map[string]string)
+	conflicts := make(map[string]bool)
 	for _, status := range []string{"Y", "N"} {
 		rows, err := s.pages(ctx, "index_member_all", industryFields, map[string]any{"is_new": status}, func(r map[string]any) (string, error) {
 			code, _ := r["ts_code"].(string)
@@ -45,10 +47,10 @@ func (s source) industryCatalogue(ctx context.Context) ([]map[string]any, error)
 				r["out_date"] = end.Format(time.DateOnly)
 			}
 			key := code + ":" + r["l3_code"].(string) + ":" + in
-			if seen[key] {
-				return "", fmt.Errorf("overlapping vendor snapshots for industry entry %s", key)
+			if seen[key] != "" && seen[key] != status {
+				conflicts[code] = true
 			}
-			seen[key] = true
+			seen[key] = status
 			return key, nil
 		})
 		if err != nil {
@@ -58,6 +60,26 @@ func (s source) industryCatalogue(ctx context.Context) ([]map[string]any, error)
 			return nil, fmt.Errorf("empty current industry catalogue")
 		}
 		all = append(all, rows...)
+	}
+	if len(conflicts) > 0 {
+		// Neither snapshot wins when entry dates conflict. Keep the affected
+		// security out of this catalogue, including its other intervals.
+		clean := all[:0]
+		current := 0
+		for _, row := range all {
+			if conflicts[row["ts_code"].(string)] {
+				continue
+			}
+			clean = append(clean, row)
+			if row["is_new"] == "Y" {
+				current++
+			}
+		}
+		if current == 0 {
+			return nil, fmt.Errorf("no unambiguous current industry entries")
+		}
+		log.Printf("index_member_all: omitted %d securities with conflicting entry dates", len(conflicts))
+		all = clean
 	}
 	return all, nil
 }

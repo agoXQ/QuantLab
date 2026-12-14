@@ -22,6 +22,7 @@ func (h *Handler) registerTrainings(rg *gin.RouterGroup) {
 	t.GET("/sessions/:session_id", h.trainingGetSession)
 	t.GET("/active-session", h.trainingGetActiveSession)
 	t.GET("/sessions/:session_id/bars", h.trainingListSessionBars)
+	t.GET("/sessions/:session_id/chart-context", h.trainingChartContext)
 	t.POST("/sessions/:session_id/advance", h.trainingAdvanceStage)
 	t.POST("/sessions/:session_id/orders", h.trainingPlaceOrder)
 	t.POST("/sessions/:session_id/complete", h.trainingCompleteSession)

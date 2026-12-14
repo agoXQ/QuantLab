@@ -22,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	MarketDashboardService_Breadth_FullMethodName             = "/market.MarketDashboardService/Breadth"
 	MarketDashboardService_BreadthDetails_FullMethodName      = "/market.MarketDashboardService/BreadthDetails"
+	MarketDashboardService_ChartContext_FullMethodName        = "/market.MarketDashboardService/ChartContext"
 	MarketDashboardService_Funds_FullMethodName               = "/market.MarketDashboardService/Funds"
 	MarketDashboardService_Overview_FullMethodName            = "/market.MarketDashboardService/Overview"
 	MarketDashboardService_Turnover_FullMethodName            = "/market.MarketDashboardService/Turnover"
@@ -41,6 +42,7 @@ const (
 type MarketDashboardServiceClient interface {
 	Breadth(ctx context.Context, in *BreadthRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	BreadthDetails(ctx context.Context, in *BreadthRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
+	ChartContext(ctx context.Context, in *ChartContextRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	Funds(ctx context.Context, in *DashboardDateRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	Overview(ctx context.Context, in *DashboardDateRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	Turnover(ctx context.Context, in *DashboardTurnoverRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
@@ -76,6 +78,16 @@ func (c *marketDashboardServiceClient) BreadthDetails(ctx context.Context, in *B
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(structpb.Struct)
 	err := c.cc.Invoke(ctx, MarketDashboardService_BreadthDetails_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *marketDashboardServiceClient) ChartContext(ctx context.Context, in *ChartContextRequest, opts ...grpc.CallOption) (*structpb.Struct, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(structpb.Struct)
+	err := c.cc.Invoke(ctx, MarketDashboardService_ChartContext_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -198,6 +210,7 @@ func (c *marketDashboardServiceClient) GetForecast(ctx context.Context, in *Dash
 type MarketDashboardServiceServer interface {
 	Breadth(context.Context, *BreadthRequest) (*structpb.Struct, error)
 	BreadthDetails(context.Context, *BreadthRequest) (*structpb.Struct, error)
+	ChartContext(context.Context, *ChartContextRequest) (*structpb.Struct, error)
 	Funds(context.Context, *DashboardDateRequest) (*structpb.Struct, error)
 	Overview(context.Context, *DashboardDateRequest) (*structpb.Struct, error)
 	Turnover(context.Context, *DashboardTurnoverRequest) (*structpb.Struct, error)
@@ -224,6 +237,9 @@ func (UnimplementedMarketDashboardServiceServer) Breadth(context.Context, *Bread
 }
 func (UnimplementedMarketDashboardServiceServer) BreadthDetails(context.Context, *BreadthRequest) (*structpb.Struct, error) {
 	return nil, status.Error(codes.Unimplemented, "method BreadthDetails not implemented")
+}
+func (UnimplementedMarketDashboardServiceServer) ChartContext(context.Context, *ChartContextRequest) (*structpb.Struct, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChartContext not implemented")
 }
 func (UnimplementedMarketDashboardServiceServer) Funds(context.Context, *DashboardDateRequest) (*structpb.Struct, error) {
 	return nil, status.Error(codes.Unimplemented, "method Funds not implemented")
@@ -312,6 +328,24 @@ func _MarketDashboardService_BreadthDetails_Handler(srv interface{}, ctx context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MarketDashboardServiceServer).BreadthDetails(ctx, req.(*BreadthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MarketDashboardService_ChartContext_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChartContextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketDashboardServiceServer).ChartContext(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketDashboardService_ChartContext_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketDashboardServiceServer).ChartContext(ctx, req.(*ChartContextRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -528,6 +562,10 @@ var MarketDashboardService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BreadthDetails",
 			Handler:    _MarketDashboardService_BreadthDetails_Handler,
+		},
+		{
+			MethodName: "ChartContext",
+			Handler:    _MarketDashboardService_ChartContext_Handler,
 		},
 		{
 			MethodName: "Funds",

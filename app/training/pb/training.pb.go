@@ -4059,6 +4059,186 @@ func (x *TrainingHeatmapItem) GetReturnRate() float64 {
 	return 0
 }
 
+type ChartContextRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	FromBar       int32                  `protobuf:"varint,2,opt,name=from_bar,json=fromBar,proto3" json:"from_bar,omitempty"`
+	ToBar         int32                  `protobuf:"varint,3,opt,name=to_bar,json=toBar,proto3" json:"to_bar,omitempty"`
+	Groups        string                 `protobuf:"bytes,4,opt,name=groups,proto3" json:"groups,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChartContextRequest) Reset() {
+	*x = ChartContextRequest{}
+	mi := &file_api_training_v1_training_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChartContextRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChartContextRequest) ProtoMessage() {}
+
+func (x *ChartContextRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_training_v1_training_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChartContextRequest.ProtoReflect.Descriptor instead.
+func (*ChartContextRequest) Descriptor() ([]byte, []int) {
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ChartContextRequest) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *ChartContextRequest) GetFromBar() int32 {
+	if x != nil {
+		return x.FromBar
+	}
+	return 0
+}
+
+func (x *ChartContextRequest) GetToBar() int32 {
+	if x != nil {
+		return x.ToBar
+	}
+	return 0
+}
+
+func (x *ChartContextRequest) GetGroups() string {
+	if x != nil {
+		return x.Groups
+	}
+	return ""
+}
+
+type ChartPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BarIndex      int32                  `protobuf:"varint,1,opt,name=bar_index,json=barIndex,proto3" json:"bar_index,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Values        map[string]float64     `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"fixed64,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChartPoint) Reset() {
+	*x = ChartPoint{}
+	mi := &file_api_training_v1_training_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChartPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChartPoint) ProtoMessage() {}
+
+func (x *ChartPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_api_training_v1_training_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChartPoint.ProtoReflect.Descriptor instead.
+func (*ChartPoint) Descriptor() ([]byte, []int) {
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *ChartPoint) GetBarIndex() int32 {
+	if x != nil {
+		return x.BarIndex
+	}
+	return 0
+}
+
+func (x *ChartPoint) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ChartPoint) GetValues() map[string]float64 {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type ChartContextResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Version       string                 `protobuf:"bytes,1,opt,name=version,proto3" json:"version,omitempty"`
+	Rows          []*ChartPoint          `protobuf:"bytes,2,rep,name=rows,proto3" json:"rows,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChartContextResponse) Reset() {
+	*x = ChartContextResponse{}
+	mi := &file_api_training_v1_training_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChartContextResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChartContextResponse) ProtoMessage() {}
+
+func (x *ChartContextResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_training_v1_training_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChartContextResponse.ProtoReflect.Descriptor instead.
+func (*ChartContextResponse) Descriptor() ([]byte, []int) {
+	return file_api_training_v1_training_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ChartContextResponse) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *ChartContextResponse) GetRows() []*ChartPoint {
+	if x != nil {
+		return x.Rows
+	}
+	return nil
+}
+
 var File_api_training_v1_training_proto protoreflect.FileDescriptor
 
 const file_api_training_v1_training_proto_rawDesc = "" +
@@ -4409,7 +4589,24 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\x10start_trade_date\x18\x04 \x01(\tR\x0estartTradeDate\x12#\n" +
 	"\rprofit_amount\x18\x05 \x01(\x01R\fprofitAmount\x12\x1f\n" +
 	"\vreturn_rate\x18\x06 \x01(\x01R\n" +
-	"returnRate*S\n" +
+	"returnRate\"~\n" +
+	"\x13ChartContextRequest\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12\x19\n" +
+	"\bfrom_bar\x18\x02 \x01(\x05R\afromBar\x12\x15\n" +
+	"\x06to_bar\x18\x03 \x01(\x05R\x05toBar\x12\x16\n" +
+	"\x06groups\x18\x04 \x01(\tR\x06groups\"\xb6\x01\n" +
+	"\n" +
+	"ChartPoint\x12\x1b\n" +
+	"\tbar_index\x18\x01 \x01(\x05R\bbarIndex\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x128\n" +
+	"\x06values\x18\x03 \x03(\v2 .training.ChartPoint.ValuesEntryR\x06values\x1a9\n" +
+	"\vValuesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value:\x028\x01\"Z\n" +
+	"\x14ChartContextResponse\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\tR\aversion\x12(\n" +
+	"\x04rows\x18\x02 \x03(\v2\x14.training.ChartPointR\x04rows*S\n" +
 	"\fTrainingMode\x12\x1d\n" +
 	"\x19TRAINING_MODE_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fBLIND_RANDOM\x10\x01\x12\x12\n" +
@@ -4465,9 +4662,9 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\x06FILLED\x10\x02\x12\x13\n" +
 	"\x0fCANCELLED_ORDER\x10\x03\x12\v\n" +
 	"\aEXPIRED\x10\x04\x12\f\n" +
-	"\bREJECTED\x10\x052\xe4\n" +
-	"\n" +
-	"\x0fTrainingService\x12S\n" +
+	"\bREJECTED\x10\x052\xb3\v\n" +
+	"\x0fTrainingService\x12M\n" +
+	"\fChartContext\x12\x1d.training.ChartContextRequest\x1a\x1e.training.ChartContextResponse\x12S\n" +
 	"\x0eCreateTraining\x12\x1f.training.CreateTrainingRequest\x1a .training.CreateTrainingResponse\x12\\\n" +
 	"\x11ListOpportunities\x12\".training.ListOpportunitiesRequest\x1a#.training.ListOpportunitiesResponse\x12M\n" +
 	"\fStartSession\x12\x1d.training.StartSessionRequest\x1a\x1e.training.StartSessionResponse\x12G\n" +
@@ -4500,7 +4697,7 @@ func file_api_training_v1_training_proto_rawDescGZIP() []byte {
 }
 
 var file_api_training_v1_training_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_api_training_v1_training_proto_msgTypes = make([]protoimpl.MessageInfo, 46)
+var file_api_training_v1_training_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
 var file_api_training_v1_training_proto_goTypes = []any{
 	(TrainingMode)(0),                    // 0: training.TrainingMode
 	(OpportunityStatus)(0),               // 1: training.OpportunityStatus
@@ -4556,8 +4753,12 @@ var file_api_training_v1_training_proto_goTypes = []any{
 	(*TrainingResult)(nil),               // 51: training.TrainingResult
 	(*TrainingAccount)(nil),              // 52: training.TrainingAccount
 	(*TrainingHeatmapItem)(nil),          // 53: training.TrainingHeatmapItem
-	(*v1.PageRequest)(nil),               // 54: common.PageRequest
-	(*v1.PageResponse)(nil),              // 55: common.PageResponse
+	(*ChartContextRequest)(nil),          // 54: training.ChartContextRequest
+	(*ChartPoint)(nil),                   // 55: training.ChartPoint
+	(*ChartContextResponse)(nil),         // 56: training.ChartContextResponse
+	nil,                                  // 57: training.ChartPoint.ValuesEntry
+	(*v1.PageRequest)(nil),               // 58: common.PageRequest
+	(*v1.PageResponse)(nil),              // 59: common.PageResponse
 }
 var file_api_training_v1_training_proto_depIdxs = []int32{
 	6,  // 0: training.OrderConfig.default_time_in_force:type_name -> training.TimeInForce
@@ -4593,9 +4794,9 @@ var file_api_training_v1_training_proto_depIdxs = []int32{
 	45, // 30: training.GetReplayResponse.session:type_name -> training.TrainingSession
 	52, // 31: training.GetTrainingAccountResponse.account:type_name -> training.TrainingAccount
 	52, // 32: training.ResetTrainingAccountResponse.account:type_name -> training.TrainingAccount
-	54, // 33: training.ListTrainingRecordsRequest.page:type_name -> common.PageRequest
+	58, // 33: training.ListTrainingRecordsRequest.page:type_name -> common.PageRequest
 	51, // 34: training.ListTrainingRecordsResponse.records:type_name -> training.TrainingResult
-	55, // 35: training.ListTrainingRecordsResponse.page:type_name -> common.PageResponse
+	59, // 35: training.ListTrainingRecordsResponse.page:type_name -> common.PageResponse
 	53, // 36: training.GetTrainingHeatmapResponse.items:type_name -> training.TrainingHeatmapItem
 	2,  // 37: training.TrainingSession.status:type_name -> training.SessionStatus
 	0,  // 38: training.TrainingSession.mode:type_name -> training.TrainingMode
@@ -4616,43 +4817,47 @@ var file_api_training_v1_training_proto_depIdxs = []int32{
 	4,  // 53: training.TrainingTrade.side:type_name -> training.OrderSide
 	3,  // 54: training.TrainingTrade.stage:type_name -> training.KLineStage
 	3,  // 55: training.AccountSnapshot.stage:type_name -> training.KLineStage
-	12, // 56: training.TrainingService.CreateTraining:input_type -> training.CreateTrainingRequest
-	15, // 57: training.TrainingService.ListOpportunities:input_type -> training.ListOpportunitiesRequest
-	17, // 58: training.TrainingService.StartSession:input_type -> training.StartSessionRequest
-	19, // 59: training.TrainingService.GetSession:input_type -> training.GetSessionRequest
-	21, // 60: training.TrainingService.GetActiveSession:input_type -> training.GetActiveSessionRequest
-	23, // 61: training.TrainingService.ListSessionBars:input_type -> training.ListSessionBarsRequest
-	25, // 62: training.TrainingService.AdvanceStage:input_type -> training.AdvanceStageRequest
-	27, // 63: training.TrainingService.PlaceOrder:input_type -> training.PlaceOrderRequest
-	29, // 64: training.TrainingService.CancelOrder:input_type -> training.CancelOrderRequest
-	31, // 65: training.TrainingService.CompleteSession:input_type -> training.CompleteSessionRequest
-	33, // 66: training.TrainingService.GetResult:input_type -> training.GetResultRequest
-	35, // 67: training.TrainingService.GetReplay:input_type -> training.GetReplayRequest
-	37, // 68: training.TrainingService.GetTrainingAccount:input_type -> training.GetTrainingAccountRequest
-	39, // 69: training.TrainingService.ResetTrainingAccount:input_type -> training.ResetTrainingAccountRequest
-	41, // 70: training.TrainingService.ListTrainingRecords:input_type -> training.ListTrainingRecordsRequest
-	43, // 71: training.TrainingService.GetTrainingHeatmap:input_type -> training.GetTrainingHeatmapRequest
-	13, // 72: training.TrainingService.CreateTraining:output_type -> training.CreateTrainingResponse
-	16, // 73: training.TrainingService.ListOpportunities:output_type -> training.ListOpportunitiesResponse
-	18, // 74: training.TrainingService.StartSession:output_type -> training.StartSessionResponse
-	20, // 75: training.TrainingService.GetSession:output_type -> training.GetSessionResponse
-	22, // 76: training.TrainingService.GetActiveSession:output_type -> training.GetActiveSessionResponse
-	24, // 77: training.TrainingService.ListSessionBars:output_type -> training.ListSessionBarsResponse
-	26, // 78: training.TrainingService.AdvanceStage:output_type -> training.AdvanceStageResponse
-	28, // 79: training.TrainingService.PlaceOrder:output_type -> training.PlaceOrderResponse
-	30, // 80: training.TrainingService.CancelOrder:output_type -> training.CancelOrderResponse
-	32, // 81: training.TrainingService.CompleteSession:output_type -> training.CompleteSessionResponse
-	34, // 82: training.TrainingService.GetResult:output_type -> training.GetResultResponse
-	36, // 83: training.TrainingService.GetReplay:output_type -> training.GetReplayResponse
-	38, // 84: training.TrainingService.GetTrainingAccount:output_type -> training.GetTrainingAccountResponse
-	40, // 85: training.TrainingService.ResetTrainingAccount:output_type -> training.ResetTrainingAccountResponse
-	42, // 86: training.TrainingService.ListTrainingRecords:output_type -> training.ListTrainingRecordsResponse
-	44, // 87: training.TrainingService.GetTrainingHeatmap:output_type -> training.GetTrainingHeatmapResponse
-	72, // [72:88] is the sub-list for method output_type
-	56, // [56:72] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	57, // 56: training.ChartPoint.values:type_name -> training.ChartPoint.ValuesEntry
+	55, // 57: training.ChartContextResponse.rows:type_name -> training.ChartPoint
+	54, // 58: training.TrainingService.ChartContext:input_type -> training.ChartContextRequest
+	12, // 59: training.TrainingService.CreateTraining:input_type -> training.CreateTrainingRequest
+	15, // 60: training.TrainingService.ListOpportunities:input_type -> training.ListOpportunitiesRequest
+	17, // 61: training.TrainingService.StartSession:input_type -> training.StartSessionRequest
+	19, // 62: training.TrainingService.GetSession:input_type -> training.GetSessionRequest
+	21, // 63: training.TrainingService.GetActiveSession:input_type -> training.GetActiveSessionRequest
+	23, // 64: training.TrainingService.ListSessionBars:input_type -> training.ListSessionBarsRequest
+	25, // 65: training.TrainingService.AdvanceStage:input_type -> training.AdvanceStageRequest
+	27, // 66: training.TrainingService.PlaceOrder:input_type -> training.PlaceOrderRequest
+	29, // 67: training.TrainingService.CancelOrder:input_type -> training.CancelOrderRequest
+	31, // 68: training.TrainingService.CompleteSession:input_type -> training.CompleteSessionRequest
+	33, // 69: training.TrainingService.GetResult:input_type -> training.GetResultRequest
+	35, // 70: training.TrainingService.GetReplay:input_type -> training.GetReplayRequest
+	37, // 71: training.TrainingService.GetTrainingAccount:input_type -> training.GetTrainingAccountRequest
+	39, // 72: training.TrainingService.ResetTrainingAccount:input_type -> training.ResetTrainingAccountRequest
+	41, // 73: training.TrainingService.ListTrainingRecords:input_type -> training.ListTrainingRecordsRequest
+	43, // 74: training.TrainingService.GetTrainingHeatmap:input_type -> training.GetTrainingHeatmapRequest
+	56, // 75: training.TrainingService.ChartContext:output_type -> training.ChartContextResponse
+	13, // 76: training.TrainingService.CreateTraining:output_type -> training.CreateTrainingResponse
+	16, // 77: training.TrainingService.ListOpportunities:output_type -> training.ListOpportunitiesResponse
+	18, // 78: training.TrainingService.StartSession:output_type -> training.StartSessionResponse
+	20, // 79: training.TrainingService.GetSession:output_type -> training.GetSessionResponse
+	22, // 80: training.TrainingService.GetActiveSession:output_type -> training.GetActiveSessionResponse
+	24, // 81: training.TrainingService.ListSessionBars:output_type -> training.ListSessionBarsResponse
+	26, // 82: training.TrainingService.AdvanceStage:output_type -> training.AdvanceStageResponse
+	28, // 83: training.TrainingService.PlaceOrder:output_type -> training.PlaceOrderResponse
+	30, // 84: training.TrainingService.CancelOrder:output_type -> training.CancelOrderResponse
+	32, // 85: training.TrainingService.CompleteSession:output_type -> training.CompleteSessionResponse
+	34, // 86: training.TrainingService.GetResult:output_type -> training.GetResultResponse
+	36, // 87: training.TrainingService.GetReplay:output_type -> training.GetReplayResponse
+	38, // 88: training.TrainingService.GetTrainingAccount:output_type -> training.GetTrainingAccountResponse
+	40, // 89: training.TrainingService.ResetTrainingAccount:output_type -> training.ResetTrainingAccountResponse
+	42, // 90: training.TrainingService.ListTrainingRecords:output_type -> training.ListTrainingRecordsResponse
+	44, // 91: training.TrainingService.GetTrainingHeatmap:output_type -> training.GetTrainingHeatmapResponse
+	75, // [75:92] is the sub-list for method output_type
+	58, // [58:75] is the sub-list for method input_type
+	58, // [58:58] is the sub-list for extension type_name
+	58, // [58:58] is the sub-list for extension extendee
+	0,  // [0:58] is the sub-list for field type_name
 }
 
 func init() { file_api_training_v1_training_proto_init() }
@@ -4666,7 +4871,7 @@ func file_api_training_v1_training_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_training_v1_training_proto_rawDesc), len(file_api_training_v1_training_proto_rawDesc)),
 			NumEnums:      8,
-			NumMessages:   46,
+			NumMessages:   50,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -12,7 +12,7 @@ import (
 
 func hasRawBlockDataset(dataset string) bool {
 	switch dataset {
-	case "tdx_index", "tdx_member", "tdx_daily", "sw_daily", "index_daily_major", "index_member_all", "index_weight", "index_weight_month":
+	case "cyq_perf", "margin_detail", "limit_list_d", "top_list", "tdx_index", "tdx_member", "tdx_daily", "sw_daily", "index_daily_major", "index_member_all", "index_weight", "index_weight_month":
 		return true
 	}
 	return false

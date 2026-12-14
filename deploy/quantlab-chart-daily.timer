@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule QuantLab chart daily outside the existing market jobs
+
+[Timer]
+OnCalendar=*-*-* 23:15:00 Asia/Shanghai
+Persistent=false
+Unit=quantlab-chart-daily.service
+
+[Install]
+WantedBy=timers.target

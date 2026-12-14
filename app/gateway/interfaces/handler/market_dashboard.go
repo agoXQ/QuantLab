@@ -78,5 +78,6 @@ func (h *Handler) registerMarketDashboards(m *gin.RouterGroup) {
 		return client.Intraday(c.Request.Context(), &pb.DashboardSymbolRequest{Code: c.Param("code"), Date: c.Query("date")})
 	}))
 	m.GET("/quotes/:code/history", history(false))
+	m.GET("/quotes/:code/chart-context", h.chartContext)
 	m.GET("/etfs/:code/history", history(true))
 }

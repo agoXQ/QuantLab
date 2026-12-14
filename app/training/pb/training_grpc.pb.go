@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	TrainingService_ChartContext_FullMethodName         = "/training.TrainingService/ChartContext"
 	TrainingService_CreateTraining_FullMethodName       = "/training.TrainingService/CreateTraining"
 	TrainingService_ListOpportunities_FullMethodName    = "/training.TrainingService/ListOpportunities"
 	TrainingService_StartSession_FullMethodName         = "/training.TrainingService/StartSession"
@@ -41,6 +42,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type TrainingServiceClient interface {
+	ChartContext(ctx context.Context, in *ChartContextRequest, opts ...grpc.CallOption) (*ChartContextResponse, error)
 	CreateTraining(ctx context.Context, in *CreateTrainingRequest, opts ...grpc.CallOption) (*CreateTrainingResponse, error)
 	ListOpportunities(ctx context.Context, in *ListOpportunitiesRequest, opts ...grpc.CallOption) (*ListOpportunitiesResponse, error)
 	StartSession(ctx context.Context, in *StartSessionRequest, opts ...grpc.CallOption) (*StartSessionResponse, error)
@@ -65,6 +67,16 @@ type trainingServiceClient struct {
 
 func NewTrainingServiceClient(cc grpc.ClientConnInterface) TrainingServiceClient {
 	return &trainingServiceClient{cc}
+}
+
+func (c *trainingServiceClient) ChartContext(ctx context.Context, in *ChartContextRequest, opts ...grpc.CallOption) (*ChartContextResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChartContextResponse)
+	err := c.cc.Invoke(ctx, TrainingService_ChartContext_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *trainingServiceClient) CreateTraining(ctx context.Context, in *CreateTrainingRequest, opts ...grpc.CallOption) (*CreateTrainingResponse, error) {
@@ -231,6 +243,7 @@ func (c *trainingServiceClient) GetTrainingHeatmap(ctx context.Context, in *GetT
 // All implementations must embed UnimplementedTrainingServiceServer
 // for forward compatibility.
 type TrainingServiceServer interface {
+	ChartContext(context.Context, *ChartContextRequest) (*ChartContextResponse, error)
 	CreateTraining(context.Context, *CreateTrainingRequest) (*CreateTrainingResponse, error)
 	ListOpportunities(context.Context, *ListOpportunitiesRequest) (*ListOpportunitiesResponse, error)
 	StartSession(context.Context, *StartSessionRequest) (*StartSessionResponse, error)
@@ -257,6 +270,9 @@ type TrainingServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedTrainingServiceServer struct{}
 
+func (UnimplementedTrainingServiceServer) ChartContext(context.Context, *ChartContextRequest) (*ChartContextResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChartContext not implemented")
+}
 func (UnimplementedTrainingServiceServer) CreateTraining(context.Context, *CreateTrainingRequest) (*CreateTrainingResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTraining not implemented")
 }
@@ -324,6 +340,24 @@ func RegisterTrainingServiceServer(s grpc.ServiceRegistrar, srv TrainingServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&TrainingService_ServiceDesc, srv)
+}
+
+func _TrainingService_ChartContext_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChartContextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TrainingServiceServer).ChartContext(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TrainingService_ChartContext_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TrainingServiceServer).ChartContext(ctx, req.(*ChartContextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _TrainingService_CreateTraining_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -621,6 +655,10 @@ var TrainingService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "training.TrainingService",
 	HandlerType: (*TrainingServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ChartContext",
+			Handler:    _TrainingService_ChartContext_Handler,
+		},
 		{
 			MethodName: "CreateTraining",
 			Handler:    _TrainingService_CreateTraining_Handler,
