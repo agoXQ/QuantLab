@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantLab · 多副图工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#18283e;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;--b:#295ce6;--l:#e4eaf2;--m:#65768e}
+button,input{font:inherit;color:inherit;border:1px solid transparent;background:white;border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap}button:hover:enabled,.on{background:#edf3ff;color:var(--b)}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus{outline:2px solid var(--b)}.row,header,nav,.bar,.legend,.item{display:flex;align-items:center;gap:8px}.spread,header,.bar{justify-content:space-between}header{height:62px;background:white;padding:0 2%;border-bottom:1px solid var(--l)}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand svg{width:31px}.brand small{border-left:1px solid var(--l);margin-left:10px;padding-left:17px;letter-spacing:0;font-size:15px}small,.muted{color:var(--m);font-size:12px}nav,.seg{background:#f1f4fa;border-radius:8px;padding:3px;display:flex;gap:2px}nav button,.seg button{background:none;color:var(--m);padding:4px 12px;font-size:13px}.active{background:white!important;box-shadow:0 1px 4px #152c5420;color:var(--b)!important;font-weight:600}
+main{max-width:1800px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:14px;padding:0 1.5%}article,aside,dialog{border:1px solid var(--l);border-radius:13px;background:white;overflow:hidden;box-shadow:0 3px 9px #283d6005}aside{position:sticky;top:10px;height:calc(100dvh - 98px);min-height:460px;display:flex;flex-direction:column}.pad{padding:17px 16px 12px}h2{font-size:17px;margin:0}input{width:100%;border-color:var(--l);background:#f7f9fc;cursor:text;padding:9px 12px;margin:14px 0 10px}.tags{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tags button{font-size:13px;padding:5px 0}.tags button:not(.on){color:var(--m)}.notice{background:#f6f9ff;padding:8px 16px;font-size:12px;color:#49618a}.notice button{padding:0 5px;color:var(--b);background:none}#list{overflow:auto;flex:1;padding:3px 10px 12px}.item{border-bottom:1px solid #eff2f8;gap:1px;padding:5px 0}.item button{padding:4px 6px;background:none}.item:hover{background:#f8faff}.item .pick{text-align:left;flex:1;min-width:0;font-weight:580;display:flex;align-items:center;gap:9px}.item small{display:block;font-weight:400;margin-top:2px}.chip{color:#90a0b5;border:1px solid #dce3ee;font-size:16px;width:22px;text-align:center;border-radius:6px;line-height:20px}.chosen{background:var(--b);color:white;border-color:var(--b);font-size:12px}.star{color:#97a6bc;font-size:19px}.gold{color:#e79b10}.info{color:var(--m);font-size:16px}
+.bar{padding:12px 16px;border-bottom:1px solid var(--l);flex-wrap:wrap}.price{font-size:24px;font-weight:680}.outline{border-color:var(--l)}.primary{background:var(--b);color:white}.toolbar{padding:9px 15px;font-size:13px}.toolbar .seg button{padding:4px 10px}.tools button{padding:4px 8px}.legend{min-height:34px;padding:5px 13px 0;flex-wrap:wrap;font-size:12px}.legend button{padding:2px 5px}.legend .name{font-weight:650;font-size:13px}.labels{gap:10px;flex-wrap:wrap}.end{margin-left:auto}.pane{border-top:1px solid var(--l)}.focus{box-shadow:inset 3px 0 var(--b);background:#f8fbff}canvas{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.axis{height:26px;position:relative;font-size:11px;color:var(--m)}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;padding:3px 5px}.axis .date{background:#23344e;color:white;border-radius:4px;z-index:1}footer{padding:10px 15px;color:var(--m);font-size:12px;background:#fafbfd;border-top:1px solid var(--l)}dialog{max-width:min(420px,92vw);padding:22px;color:inherit}dialog::backdrop,.shade{background:#12203955}dialog p{line-height:1.8}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 17px;color:white;background:#14273f;border-radius:9px;z-index:20;white-space:nowrap}.mobile,.shade{display:none}[hidden]{display:none!important}
+@media(max-width:980px){main{display:block;margin:10px auto}.mobile{display:inline-block}aside{display:none;position:fixed;top:auto;right:0;bottom:0;height:82dvh;min-height:0;width:min(420px,100%);z-index:10;border-radius:15px 15px 0 0}body.open aside{display:flex}body.open .shade{display:block;position:fixed;inset:0;z-index:9}body.open{overflow:hidden}.brand small{display:none}}
+@media(max-width:620px){header{height:auto;flex-wrap:wrap;padding:9px 12px}.brand{font-size:17px}.brand svg{width:25px}nav button{padding:4px 7px}.bar{padding:9px;gap:6px}.toolbar .seg button{padding:4px 8px}.legend{padding:5px 6px;gap:3px}.legend .labels{order:5;width:100%;gap:7px;font-size:11px;padding-left:5px}.price{font-size:19px}.desktop{display:none}.tools{gap:3px}.row{gap:5px}footer{padding:9px}.toolbar{font-size:12px}.toolbar button{padding:5px 7px}}
+.pane .legend{padding:0 9px;min-height:30px;gap:4px}
+.pane .legend button{min-height:28px;min-width:28px;padding:0 4px}
+@media(max-width:620px){
+ main{margin:4px auto;padding:0}
+ .bar{padding:5px 8px}
+ .bar:first-child{gap:0 6px}
+ .toolbar{gap:3px}
+ .legend{padding:2px 6px}
+ .pane .legend{padding:0 4px;gap:0 2px;min-height:28px}
+ .pane .legend .labels{order:0;flex:1 1 110px;width:auto;gap:0 6px;padding:0;line-height:15px}
+ .pane .labels span{white-space:nowrap}
+ .pane .labels span:only-child,.pane .labels span:not([style]){white-space:normal}
+ .pane .legend .name{font-size:12px}
+ .pane .legend .end{font-size:14px}
+ .pane .legend:has(.name + .info + button) .labels{flex-basis:100%;order:5}
+ .pane .legend .labels:has(span:nth-child(4)){flex-basis:100%;order:5}
+}
+#metrics{display:grid;grid-template-columns:repeat(8,1fr);padding:6px 12px;gap:4px;background:#f8faff;border-bottom:1px solid var(--l);margin:0}
+#metrics dt{font-size:11px;color:#5c6e87}
+#metrics dd{font-size:13px;margin:0;font-weight:600;white-space:nowrap}
+#plots>section:first-child .legend{padding:4px 9px;min-height:26px;gap:6px}
+#plots #label0{width:auto;gap:8px;padding:0}
+@media(max-width:1140px) and (min-width:981px),(max-width:760px){#metrics{grid-template-columns:repeat(4,1fr);padding:5px 9px}}
+@media(max-width:620px){#metrics{row-gap:3px}#metrics dd{font-size:12px}#metrics dt{line-height:14px}#plots #label0{gap:6px}#plots>section:first-child .legend{padding:3px 7px}}
+#boardToggle{font-size:13px;color:var(--b);background:#edf3ff;padding:6px 10px;font-weight:550}
+#boardToggle:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
+#boardToggle[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
+#step{margin-left:auto}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 12px;gap:12px;border-bottom:1px solid var(--l)}
+#board section+section{border-left:1px solid var(--l);padding-left:14px}
+#board h3{font-size:13px;display:flex;align-items:center;gap:6px;margin:0 0 5px}
+#board h3:before{content:'';background:var(--b);width:3px;height:12px;border-radius:4px}
+#board dl{display:grid;grid-template-columns:repeat(2,1fr);margin:0;gap:6px}
+#board dt{color:var(--m);font-size:12px}
+#board dd{margin:0;font-size:13px;font-weight:600}
+@media(max-width:740px){
+#step{order:3;flex-basis:100%;justify-content:space-between}
+#boardToggle{padding:6px 8px;font-size:12px}
+#board{grid-template-columns:1fr;padding:7px 9px;gap:7px}
+#board section+section{border:none;border-top:1px solid var(--l);padding:6px 0 0}
+#board dl{grid-template-columns:repeat(4,1fr);gap:4px}
+#board dt{font-size:11px}#board dd{font-size:12px}
+#board h3{margin-bottom:2px;font-size:12px}
+}
+@media(max-width:345px){#ticker{font-size:15px}.bar:first-child{column-gap:2px}.bar:first-child .row:first-child{gap:3px}.bar:first-child .price{font-size:16px}#quote{font-size:12px}#boardToggle{padding:6px 5px}#board dd{font-size:11px}}
+</style>
+<header><div class="row brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#295ce6"/><path d="M7 22V12M13 25V7M19 20V11M25 16V6" stroke="white" stroke-width="3"/></svg>QuantLab<small>多副图工作台</small></div><nav id="modes"></nav><small class="desktop">交互原型　·　模拟行情</small></header>
+<main><article>
+<div class="bar"><div class="row"><h2 id="ticker"></h2><small>模拟</small>　<span id="quote"></span></div><div class="row" id="step"></div><button id="boardToggle" aria-expanded="false" aria-controls="board" onclick="toggleBoard()">展开看板</button></div>
+<dl id="metrics" aria-label="当前 K 线行情"></dl><div id="board" role="region" aria-label="模拟行情明细" hidden></div><div class="bar toolbar"><div class="row"><b>日 K</b>　副图数量<div class="seg" id="counts"></div></div>
+<div class="row tools"><button onclick="zoom(1.25)" class="outline" aria-label="缩小">−</button><button onclick="zoom(.8)" class="outline" aria-label="放大">＋</button><button onclick="resetView()">复位</button><button onclick="preset()" class="on">三图示例</button><button class="primary mobile" onclick="library()">指标库</button></div></div>
+<div id="plots"></div><div class="axis" id="axis"></div>
+<footer>拖动平移 · 点击定位 · <span class="desktop">滚轮缩放 · </span>点副图名称替换指标　<span id="storage"></span></footer></article>
+<div class="shade" onclick="dismiss()"></div>
+<aside><div class="pad"><div class="row spread"><h2>指标库　<small>29 项</small></h2><div><small id="total"></small> <button class="mobile on" onclick="dismiss()">完成</button></div></div>
+<input autocomplete="off" id="query" type="search" placeholder="搜索指标名称或代码" aria-label="搜索指标"><div class="tags" id="tags"></div></div>
+<div class="notice row spread" id="hint"></div><div id="list"></div></aside></main>
+<dialog id="detail"></dialog><div hidden id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), names='VOL MACD KDJ RSI WR ATR CCI OBV BIAS ROC 突破回看 量价节奏 趋势效率 波动收缩 均线纠缠度 回撤深度 市场温度 相对强弱 分单资金博弈 主动买卖强度 换手热度 板块资金共振 板块情绪 历史估值水位 筹码集中度 获利盘比例 融资资金动向 涨停封板质量 龙虎榜异动'.split(' '),
+desc='成交量 指数平滑异同移动平均线 随机指标 相对强弱指标 威廉指标 平均真实波幅 顺势指标 能量潮 乖离率 变动率 突破后的相对距离 成交量与涨跌方向 趋势方向与连贯性 历史波动百分位 均线离散程度 距近期高点的跌幅 全市场均线宽度 对比大盘和行业 四档分单净额 内外盘差占比 自由流通换手百分位 个股与板块净流入率 板块涨跌家数差 估值历史百分位 成本区间相对宽度 估算获利筹码占比 融资买入减偿还 开板与封单事件 上榜净额与原因'.split(' '),
+groups=['全部','收藏','经典','趋势','资金','筹码','市场','事件'], cat=[...Array(10).fill(2),3,3,3,3,3,3,6,6,4,4,3,4,6,6,5,5,4,7,7],
+sources=['市场宽度','指数与行业日线','moneyflow_dc','bak_daily','daily_basic','moneyflow_ind_dc','dc_index','daily_basic','cyq_perf','cyq_perf','margin_detail','limit_list_d','top_list'],
+tips=['柱色表示涨跌，单位为万手。','12、26 日指数均线之差为 DIF，DEA 为 DIF 的 9 日指数均线。','9 日价格区间中的相对位置，K、D 分别平滑，J = 3K − 2D。','6、12、24 日涨幅与绝对变动的平滑比值。','14 日最高价到收盘价的距离占区间的比例。','14 日真实波幅的平滑均值。','典型价格偏离 14 日均值的程度。','按收盘涨跌累计有符号成交量。','收盘偏离 6、12、24 日均线的百分比。','相对 12 日前收盘的变化率。','突破此前 20 日高点后跟踪 5 日，基准固定。','相对此前 20 日均量的倍数。红橙为上涨，绿蓝为下跌，红绿为放量。','10 日净变动除以逐日绝对变动之和。','短期收益波动在近 120 日的位置。','5、10、20 日均线极差占收盘价的比例。','与近 60 日最高价相比的回撤。','全市场站上 5、20、60 日均线的股票占比。','个股近 20 日涨幅减同期基准涨幅，单位为百分点。','超大、大、中、小单净额，单位为万元。分单不代表账户身份。','外盘减内盘，再除以两者之和。','当日自由流通换手率在 120 日内的排名。','同日个股、行业、大盘净流入率对照。','上涨家数与下跌家数之差除以两者之和。','PE 与 PB 在历史窗口中的相对位置。','85% 与 15% 成本分位之差除以中位成本，供应商估算。','供应商估算的获利筹码占比。','柱为融资净买入，线为融资余额，分别展示。','仅在有封板记录时标注，点击事件查看详情。','按上榜日显示净额，点击事件查看原因。']
+</script>
+<script>
+let seed=527,rand=()=>((seed=seed*16807%2147483647)/2147483647),p=29,day=new Date('2025-01-01T00:00:00Z')
+const data=Array.from({length:440},(_,i)=>{
+do day.setUTCDate(day.getUTCDate()+1);while([0,6].includes(day.getUTCDay()))
+let o=p*(1+(rand()-.5)*.013),c=p=o*(1+(rand()-.49)*.038+.005*Math.sin(i/8)+.003*Math.cos(i/17)),h=Math.max(c,o)*(1+rand()*.012),l=Math.min(c,o)*(1-rand()*.012),v=12+rand()*40+Math.abs(o-c)*42
+return {o,c,h,l,v,date:day.toISOString().slice(0,10),z:rand()-.5}})
+const C=data.map(b=>b.c),H=data.map(b=>b.h),L=data.map(b=>b.l),V=data.map(b=>b.v),seq=f=>data.map((b,i)=>f(i,b)),sum=a=>a.reduce((s,x)=>s+x,0),win=(a,i,n)=>a.slice(Math.max(i-n+1,0),i+1),avg=a=>sum(a)/a.length,ma=(a,n)=>seq(i=>avg(win(a,i,n))),ema=(a,n,k=2/(n+1))=>{let v=a[0];return a.map(x=>v+=k*(x-v))},diff=(a,b)=>a.map((x,i)=>x-b[i]),pct=(a,b)=>100*(a/b-1),rank=a=>seq(i=>100*win(a,i,120).filter(x=>x<=a[i]).length/Math.min(i+1,120)),delta=seq(i=>C[i]-C[i-1]||0),abs=delta.map(Math.abs),dif=diff(ema(C,12),ema(C,26)),dea=ema(dif,9),pos=n=>seq(i=>{let l=Math.min(...win(L,i,n));return 100*(C[i]-l)/(Math.max(...win(H,i,n))-l)}),k=ema(pos(9),3,1/3),d=ema(k,3,1/3),tp=seq((i,b)=>(b.h+b.l+b.c)/3),ms=[5,10,20].map(n=>ma(C,n)),wave=(s,a=1,f=0)=>seq((i,b)=>f+a*(.6*Math.sin(i/(4+s)+s)+.26*Math.cos(i/3+s)+.4*b.z)),rsi=n=>{let a=ema(delta.map(x=>Math.max(x,0)),n,1/n),b=ema(abs,n,1/n);return a.map((x,i)=>100*x/b[i])}
+let ref=0,until=-1,ob=0
+const up='#e04452',down='#009b82',blue='#2962e6',amber='#d88b0b',purple='#8655d5',colors=[blue,amber,purple,down],line=(name,a,color,type='line',unit='')=>({name,a,color,type,unit}),lines=(ns,as,unit='')=>as.map((a,j)=>line(ns[j],a,colors[j],'line',unit)),bar=(name,a,u='',type='bar')=>line(name,a,blue,type,u),one=(name,a,u='%',color=blue)=>[line(name,a,color,'line',u)],flow=[wave(1,800),wave(2,500),wave(3,450)],volat=seq(i=>{let r=win(delta.map((v,j)=>v/C[j]),i,10);return Math.sqrt(avg(r.map(x=>(x-avg(r))**2)))})
+flow.push(seq(i=>-sum(flow.map(a=>a[i]))))
+const sets=[
+[bar('成交量',V,'万手','vol')],
+[bar('柱',diff(dif,dea).map(x=>x*2)),...lines(['DIF','DEA'],[dif,dea])],
+lines(['K','D','J'],[k,d,seq(i=>3*k[i]-2*d[i])]),
+lines(['6','12','24'],[6,12,24].map(rsi)),
+one('WR14',pos(14).map(x=>100-x)),
+one('ATR14',ema(seq((i,b)=>Math.max(b.h-b.l,Math.abs(b.h-C[i-1]||0),Math.abs(b.l-C[i-1]||0))),14,1/14),''),
+one('CCI14',seq(i=>{let a=win(tp,i,14),m=avg(a);return(tp[i]-m)/(.015*avg(a.map(v=>Math.abs(v-m))))}),''),
+one('OBV',seq(i=>ob+=V[i]*Math.sign(delta[i])),'万手'),
+lines(['6','12','24'],[6,12,24].map(n=>ma(C,n).map((x,i)=>pct(C[i],x))),'%'),
+one('ROC12',seq(i=>pct(C[i],C[i-12]))),
+[bar('距前高',seq(i=>{let h=Math.max(...win(H,i-1,20));if(i>=20&&i>until&&C[i]>h){ref=h;until=i+5}return i<=until?pct(C[i],ref):null}),'%')],
+[bar('量比',seq(i=>V[i]/avg(win(V,i-1,20))),'倍','rhythm')],
+one('效率',seq(i=>100*sum(win(delta,i,10))/sum(win(abs,i,10)))),
+one('分位',rank(volat),'%',purple),
+one('离散度',seq(i=>{let a=ms.map(m=>m[i]);return 100*(Math.max(...a)-Math.min(...a))/C[i]})),
+[bar('回撤',seq(i=>pct(C[i],Math.max(...win(H,i,60)))),'%')],
+lines(['MA5','MA20','MA60'],[wave(1,35,50),wave(5,29,50),wave(9,20,50)],'%'),
+lines(['相对沪深300','相对行业'],[1,2].map(n=>wave(n,6).map((x,i)=>pct(C[i],C[i-20])-x)),'点'),
+lines(['超大','大','中','小'],flow,'万'),
+[bar('强度',wave(3,34),'%')],
+one('换手分位',rank(V)),
+lines(['个股','行业','大盘'],[wave(1,14),wave(2,7),wave(4,5)],'%'),
+[bar('涨跌差占比',wave(2,85),'%')],
+lines(['PE','PB'],[wave(4,26,55),wave(7,30,49)],'%'),
+one('集中度',wave(7,6,12),'%',purple),
+one('获利盘',wave(3,42,50),'%',amber),
+[bar('净买入',wave(3,1600),'万'),line('余额',wave(7,3,24),blue,'right','亿')],
+[bar('开板',seq(i=>i%17===12?1+i%4:null),'次','event')],
+[bar('净额',seq((i,b)=>i%13===9?Math.round(12000*b.z):null),'万','event')]]
+const master=lines(['MA5','MA10','MA20'],ms);master[0].color=amber;master[1].color=blue
+let mode=0,end=439,last=439,size=innerWidth<620?48:100,hover=null,target=-1,filter=0,drag=null,period=1,locked=false,timer,mouse=null
+const key='quantlab-pane-demo-v1',prefs={slots:[[0],[0,1]],stars:[]}
+try{let q=JSON.parse(localStorage.getItem(key));if(q&&q.slots.length===2&&[...q.slots,q.stars].every(a=>Array.isArray(a)&&a.every(i=>names[i])))Object.assign(prefs,q)}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(prefs));$('storage').textContent='本机已保存'}catch{$('storage').textContent='仅当前页有效'}}
+const slots=()=>prefs.slots[+!!mode],button=(name,fn,cl='')=>'<button class="'+cl+'" onclick="'+fn+'">'+name+'</button>'
+function msg(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,1900)}
+function library(i=-1){target=i;filter=0;$('query').value='';document.body.classList.add('open');render();$('list').scrollTop=0}
+function dismiss(){target=-1;document.body.classList.remove('open');render()}
+function update(a){mouse=hover=null;locked=false;prefs.slots[+!!mode]=a;target=-1;save();render()}
+function count(n){let a=slots().slice(0,n);for(let j=0;a.length<n;j++)if(!a.includes(j))a.push(j);update(a)}
+function preset(){update([0,1,16])}
+function pick(i){let a=slots().slice(),j=a.indexOf(i)
+if(target>=0){if(j>=0&&j!==target)return msg('已在副图 '+(j+1)+' 中显示');a[target]=i;document.body.classList.remove('open')}
+else if(j>=0)a.splice(j,1)
+else if(a.length===4)return msg('最多 4 张，请点副图名称替换')
+else a.push(i)
+update(a)}
+function fav(i){let a=prefs.stars,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);save();list()}
+function info(i){$('detail').innerHTML='<h2>'+names[i]+' · '+desc[i]+'</h2><p>'+tips[i]+'</p><p class="muted">日 K　·　模拟数据<br>正式版拟用来源　'+(sources[i-16]||'K 线行情')+'</p>'+button('知道了',"$('detail').close()",'primary');$('detail').showModal()}
+function list(){
+$('tags').innerHTML=groups.map((n,i)=>button(n,'filter='+i+';list();document.getElementById(\'list\').scrollTop=0',filter===i?'on':'')).join('')
+$('hint').innerHTML=target<0?'点击 ＋ 添加，点击编号移除':'替换副图 '+(target+1)+' · '+names[slots()[target]]+button('取消','dismiss()')
+$('total').textContent='已选 '+slots().length+' / 4'
+let q=$('query').value.trim().toLowerCase()
+$('list').innerHTML=names.map((n,i)=>{let j=slots().indexOf(i),f=prefs.stars.includes(i)
+if((filter===1?!f:filter&&filter!==cat[i])||!(n+desc[i]).toLowerCase().includes(q))return ''
+return '<div class="item">'+button('<span class="chip '+(j<0?'':'chosen')+'">'+(j<0?'＋':j+1)+'</span><span>'+n+'<small>'+desc[i]+'</small></span>','pick('+i+')','pick')+'<button class="info" aria-label="'+n+'说明" onclick="info('+i+')">ⓘ</button><button aria-label="收藏'+n+'" class="star '+(f?'gold':'')+'" onclick="fav('+i+')">'+(f?'★':'☆')+'</button></div>'}).join('')||'<p class="pad muted">'+(filter===1&&!q?'点指标旁的 ☆ 添加收藏':'没有匹配的指标')+'</p>'}
+$('query').oninput=()=>{filter=0;list()}
+function change(m){document.body.classList.remove('open');mode=m;target=-1;last=m===1?397:439;resetView()}
+function resetView(){end=last;hover=mouse=null;locked=false;size=innerWidth<620?48:100;render()}
+function zoom(f,t=.5){let n=Math.max(20,Math.min(230,Math.round(size*f)));end=Math.min(last,Math.max(180+n-1,Math.round(end+(n-size)*(1-t))));size=n;hover=mouse=null;locked=false;draw()}
+function series(i){if(i<0)return master;if(i!==18||period===1)return sets[i];return sets[i].map(s=>({...s,a:seq(j=>sum(win(s.a,j,period)))}))}
+</script>
+<script>
+const fmt=v=>Number.isFinite(v)?v.toFixed(2):'—',ids=()=>[-1,...slots()]
+function render(){
+$('modes').innerHTML=['个股行情','训练','复盘'].map((n,i)=>button(n,'change('+i+')',mode===i?'active':'')).join('')
+$('ticker').textContent=mode===1?'匿名标的':'星海科技'
+$('step').innerHTML=mode===1?'<small>已推进 '+(last-397)+' / 42</small>'+(last===439?button('查看复盘','change(2)','primary'):button('下一日 →','last++;end=last;hover=mouse=null;locked=false;render()','primary')):'<small id="tradeDate"></small>'
+
+$('counts').innerHTML=[0,1,2,3,4].map(n=>button(n,'count('+n+')',n===slots().length?'active':'')).join('')
+$('plots').innerHTML=ids().map((i,j)=>'<section class="'+(j?'pane ':'')+(j&&target===j-1?'focus':'')+'"><div class="legend">'+(j?button(names[i]+' ▾','library('+(j-1)+')','name on')+button('ⓘ','info('+i+')','info'):'<b id="periodLabel">均线</b>')+(i===18?[1,5,20].map(n=>button(n+'日','period='+n+';render()',period===n?'on':'')).join(''):'')+'<div class="labels row" id="label'+j+'"></div>'+(j?'<button class="end" aria-label="关闭'+names[i]+'" onclick="pickClose('+i+')">✕</button>':'')+'</div><canvas id="cv'+j+'"></canvas></section>').join('')
+ids().forEach((i,j)=>bind($('cv'+j),j));list();draw()}
+function pickClose(i){target=-1;pick(i)}
+function bind(el,j){
+function locate(e){let r=el.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width-70,j}}
+function point(e){let a=locate(e);hover=Math.min(end,Math.max(end-size+1,end-size+1+Math.floor((a.x-8)*size/a.w)));mouse=a;draw()}
+el.onwheel=e=>{if(Math.abs(e.deltaY)<1)return;e.preventDefault();let a=locate(e);zoom(e.deltaY>0?1.12:.89,Math.min(1,Math.max(0,(a.x-8)/a.w)))}
+el.onpointerdown=e=>{drag={x:e.clientX,end,moved:false};el.setPointerCapture(e.pointerId)}
+el.onpointermove=e=>{if(drag){let dx=e.clientX-drag.x;if(Math.abs(dx)>5||drag.moved){drag.moved=true;locked=false;hover=mouse=null;end=Math.max(179+size,Math.min(last,drag.end-Math.round(dx*size/locate(e).w)));draw()}}else if(!locked&&e.pointerType!=='touch')point(e)}
+el.onpointerup=e=>{if(drag&&!drag.moved){let old=hover;point(e);locked=!locked||old!==hover;if(!locked){hover=mouse=null;draw()}}drag=null}
+el.onpointerleave=()=>{if(!locked&&!drag){hover=mouse=null;draw()}}
+el.onpointercancel=()=>drag=null}
+function toggleBoard(){
+ const panel=$('board'),btn=$('boardToggle')
+ panel.hidden=!panel.hidden
+ btn.setAttribute('aria-expanded',String(!panel.hidden))
+ btn.textContent=panel.hidden?'展开看板':'收起看板'
+ if(!panel.hidden) showQuote(hover??end)
+}
+function boardDetails(i){
+ const {v,c}=data[i],buy=v*(1+sets[19][0].a[i]/100)/2
+ const net=flow[0][i]+flow[1][i]
+ const signed=n=>(n>0?'+':'')+fmt(n)
+ const groups=[
+ ['交易明细',[['换手率',fmt(v/12)+'%'],['量比(20日)',fmt(sets[11][0].a[i])+'倍'],['外盘',fmt(buy)+'万手'],['内盘',fmt(v-buy)+'万手']]],
+ ['估值与市值',[['总市值',fmt(c*18)+'亿'],['流通市值',fmt(c*12)+'亿'],['市盈率 TTM',fmt(c/2.1)+'倍'],['市净率',fmt(c/14)+'倍']]],
+ ['资金动向',[['超大单净额',flow[0][i]],['大单净额',flow[1][i]],['两档合计',net],['融资净买入',sets[26][0].a[i]]]]
+ ]
+ return groups.map(([title,fields])=>'<section><h3>'+title+'</h3><dl>'+fields.map(([key,val])=>'<div><dt>'+key+'</dt><dd>'+(typeof val==='number'?'<span style="color:'+(val>=0?up:down)+'">'+signed(val)+'万</span>':val)+'</dd></div>').join('')+'</dl></section>').join('')
+}
+function showQuote(i){
+ if(!$('board').hidden)$('board').innerHTML=boardDetails(i)
+ const {o,h,l,c,v,date}=data[i],prev=C[i-1],chg=pct(c,prev)
+ const color=x=>x>prev?up:x<prev?down:'inherit'
+ const amount=v*(o+h+l+c)/4/100
+ const fields=[['开盘',fmt(o),color(o)],['最高',fmt(h),color(h)],['最低',fmt(l),color(l)],['收盘',fmt(c),color(c)],['昨收',fmt(prev)],['振幅',fmt((h-l)/prev*100)+'%'],['成交量',fmt(v)+'万手'],['成交额(估)',fmt(amount)+'亿']]
+ $('metrics').innerHTML=fields.map(([label,val,tint])=>'<div><dt>'+label+'</dt><dd style="color:'+(tint||'inherit')+'">'+val+'</dd></div>').join('')
+ $('quote').innerHTML='<span style="color:'+color(c)+'"><span class="price">'+fmt(c)+'</span>　'+(chg>0?'+':'')+fmt(chg)+'%</span>'
+ if(mode===1)$('periodLabel').textContent='第 '+(i+1)+' 根'
+ else $('tradeDate').textContent=date+'　'+(mode?'复盘样本':'模拟收盘')
+}
+function draw(){
+let start=end-size+1,idx=hover??end,W=$('plots').clientWidth,w=W-70,inc=w/size,X=i=>8+(i-start+.5)*inc,small=W<600,N=slots().length
+showQuote(idx)
+ids().forEach((id,j)=>{
+let el=$('cv'+j),h=j?(small?(N>=4?76:N===3?84:100):Math.max(80,Math.min(148,(innerHeight-550)/Math.max(1,N)-28))):Math.max(small?(N>=3?168:200):210,Math.min(520,innerHeight-(small?370:318)-N*120)),scale=window.devicePixelRatio||1
+h=Math.round(h);if(el.width!==Math.round(W*scale)||el.height!==Math.round(h*scale)){el.width=Math.round(W*scale);el.height=Math.round(h*scale);el.style.height=h+'px'}
+let ctx=el.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,W,h);ctx.font='11px -apple-system,sans-serif'
+let ss=series(id),vals=ss.filter(s=>s.type!=='right').flatMap(s=>s.a.slice(start,end+1)).filter(Number.isFinite)
+if(!j)vals.push(...H.slice(start,end+1),...L.slice(start,end+1))
+if(ss.some(s=>['bar','vol','event','rhythm'].includes(s.type)))vals.push(0)
+let min=Math.min(...vals),max=Math.max(...vals);if(min===max)max=min+1
+let Y=v=>h-(j?7:10)-(h-(j?15:22))*(v-min)/(max-min),stroke=(x,y,a,b,c)=>{ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+let b=data[idx],labels=ss.map(s=>'<span style="color:'+s.color+'">'+(small&&id===16?s.name.slice(2)+'日':s.name)+' '+(Number.isFinite(s.a[idx])?(small&&id===16?s.a[idx].toFixed(1):fmt(s.a[idx]))+s.unit:'—')+'</span>').join('')
+
+if(id===27&&ss[0].a[idx]!=null)labels+='<span>首封 09:48 · 末封 14:23 · 封单 1.2 亿 · 2 连板</span>'
+if(id===28&&ss[0].a[idx]!=null)labels+='<span>上榜原因 · 模拟换手异常</span>'
+$('label'+j).innerHTML=labels
+for(let n=0;n<=(j?2:4);n++){let v=min+(max-min)*n/(j?2:4),y=Y(v);stroke(8,y,W-61,y,'#eaf0f6');ctx.fillStyle='#718098';ctx.fillText(Math.abs(v)>=1000?v.toFixed(0):fmt(v),W-55,y+4)}
+for(let i=start;i<=end;i++){let x=X(i);if(i%Math.ceil(size/(small?4:8))===0)stroke(x,0,x,h,'#f1f4f8')
+if(!j){let {o,c,h:hi,l}=data[i],color=c>=o?up:down;stroke(x,Y(hi),x,Y(l),color);ctx.fillStyle=color;ctx.fillRect(x-inc*.34,Y(Math.max(o,c)),Math.max(1,inc*.68),Math.max(1,Math.abs(Y(o)-Y(c))))}}
+if(min<0&&max>0)stroke(8,Y(0),W-61,Y(0),'#b2c0d2')
+for(let s of ss){
+if(s.type==='line'||s.type==='right'){ctx.lineWidth=1.55;ctx.strokeStyle=s.color;ctx.beginPath();for(let i=start;i<=end;i++){let v=s.a[i];if(Number.isFinite(v))ctx.lineTo(X(i),s.type==='right'?h*(.5-(v-24)/9):Y(v))}ctx.stroke();ctx.lineWidth=1}
+else for(let i=start;i<=end;i++){let v=s.a[i];if(v==null)continue;let a=delta[i]>=0
+ctx.fillStyle=s.type==='rhythm'?(a?(v>=1?up:amber):(v>=1?down:blue)):s.type==='vol'?(C[i]>=data[i].o?up:down):v>=0?up:down
+let width=s.type==='event'?Math.max(6,inc*.8):Math.max(1,inc*.69);ctx.fillRect(X(i)-width/2,Math.min(Y(v),Y(0)),width,Math.max(1,Math.abs(Y(v)-Y(0))))}}
+if(!vals.some(v=>v!==0)){ctx.fillStyle='#7989a2';ctx.fillText('当前区间暂无事件',20,h/2-6)}
+if(hover!=null){let x=X(idx);ctx.setLineDash([4,3]);stroke(x,0,x,h,'#687993');if(mouse?.j===j)stroke(8,mouse.y,W-61,mouse.y,'#687993');ctx.setLineDash([]);for(let s of ss)if(s.type==='line'&&Number.isFinite(s.a[idx])){ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,Y(s.a[idx]),3,0,7);ctx.fill()}}
+})
+let axis='';for(let i=start;i<=end;i++)if(i%Math.ceil(size/(small?4:8))===0&&X(i)>24&&(hover==null||Math.abs(X(i)-X(idx))>70))axis+='<span style="left:'+X(i)+'px">'+(mode===1?i+1:data[i].date.slice(5))+'</span>'
+if(hover!=null)axis+='<span class="date" style="left:'+Math.max(42,X(idx))+'px">'+(mode===1?idx+1:data[idx].date)+'</span>'
+$('axis').innerHTML=axis}
+window.onresize=draw;document.onkeydown=e=>{if(e.key==='Escape'&&!$('detail').open){locked=false;hover=mouse=null;dismiss()}}
+render()
+</script></html>

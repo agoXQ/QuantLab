@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "change": "add-chart-subpanes",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-chart-subpanes",
+          "generation": 1,
+          "base": "a10712ab82c81aec9be718222cdbb57efa93e9b2",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-be/QuantLab",
+          "branch": "codex/add-chart-subpanes-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-chart-subpanes",
+          "generation": 2,
+          "base": "2627bc6b8317173f98d0c3fbcfeda47e020d096a",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-be-v2/QuantLab",
+          "branch": "codex/add-chart-subpanes-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes",
+          "reason": "2026-12-14 生产复核发现市场宽度 v9、形态选股和策略中心已发布，按实测快照 2627bc6 换代保留线上功能并重测。"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-chart-subpanes",
+          "generation": 3,
+          "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-be-v3/QuantLab",
+          "branch": "codex/add-chart-subpanes-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes",
+          "reason": "2026-12-15 用户选择「按最新 dev 重新整合、测试并验收」，两仓迁移至第三代，保留已核对的生产源码和原工作树。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "89d59990bb3e1dc2e3f67139c49cb7924878f042",
+          "tree": "b311ef5545aa2cfb93108c0082c8239d0fa3293c",
+          "digest": "7e6c0f67018d96c68ca5af13b129f16806ee0d8478920cd4f5a801e2b76363b9",
+          "generation": 1,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-89d5999-test-01",
+          "run": 1
+        },
+        {
+          "commit": "89d59990bb3e1dc2e3f67139c49cb7924878f042",
+          "tree": "b311ef5545aa2cfb93108c0082c8239d0fa3293c",
+          "digest": "7e6c0f67018d96c68ca5af13b129f16806ee0d8478920cd4f5a801e2b76363b9",
+          "generation": 1,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-89d5999-build-01",
+          "run": 2
+        },
+        {
+          "commit": "7de8d5fe7aceab07769a70dbc2da63b4a067cdb9",
+          "tree": "ef8db226e8cd1e77ad83ae188755737f89156879",
+          "digest": "5de9947148809db29e5dea82eb1e044435c337e02a8a8fef9fbb0651b037fc74",
+          "generation": 2,
+          "path": "/private/tmp/ql-pane-7de8d5f-test-v2",
+          "run": 3
+        },
+        {
+          "commit": "7de8d5fe7aceab07769a70dbc2da63b4a067cdb9",
+          "tree": "ef8db226e8cd1e77ad83ae188755737f89156879",
+          "digest": "5de9947148809db29e5dea82eb1e044435c337e02a8a8fef9fbb0651b037fc74",
+          "generation": 2,
+          "path": "/private/tmp/ql-pane-7de8d5f-build-v2",
+          "run": 4
+        },
+        {
+          "commit": "7c069fb283d55b684f2ded5f57d8305a41b31ce6",
+          "tree": "cb5a3c247b5b85ec0f7b3642d7a0968bee8b30a9",
+          "digest": "5de9947148809db29e5dea82eb1e044435c337e02a8a8fef9fbb0651b037fc74",
+          "generation": 3,
+          "path": "/private/tmp/ql-pane-7c069fb-gen3-test",
+          "run": 5
+        },
+        {
+          "commit": "7c069fb283d55b684f2ded5f57d8305a41b31ce6",
+          "tree": "cb5a3c247b5b85ec0f7b3642d7a0968bee8b30a9",
+          "digest": "5de9947148809db29e5dea82eb1e044435c337e02a8a8fef9fbb0651b037fc74",
+          "generation": 3,
+          "path": "/private/tmp/ql-pane-7c069fb-gen3-build",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "7c069fb283d55b684f2ded5f57d8305a41b31ce6",
+          "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+          "environment": "production",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "go test -tags breadthfeed -v -count=1 ./cmd/market-backfill ./app/market/internal/server ./app/training/internal/server ./app/gateway/interfaces/handler ./app/market/infrastructure/postgres/market_ingest ./app/training/internal/logic ./app/training/infrastructure/marketdata",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64\nmkdir bin\ngo build -buildvcs=false -trimpath -ldflags='-s -w' -o bin/ ./app/gateway ./app/training ./cmd/market-backfill\ngo build -tags breadthfeed -buildvcs=false -trimpath -ldflags='-s -w' -o bin/market ./app/market\nfile bin/*\nshasum -a 256 bin/* deploy/quantlab-chart-* > SHA256SUMS\nCOPYFILE_DISABLE=1 tar czf services.tar.gz bin deploy/quantlab-chart-* SHA256SUMS",
+          "dependencyLock": "go.sum SHA-256 3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+          "result": "pass",
+          "file": "services.tar.gz",
+          "artifact": "404a9abb1f29f8a2c77db25a5da4f6ffd364124220ce17dc76925218969bf33f",
+          "guard": "mutex",
+          "attempt": "panes-7c069fb-0de0924-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 应用交付回执及生产切换与验证 panes-7c069fb-0de0924-01",
+          "ingestion": {
+            "historyExit": 1,
+            "dailyExit": 1,
+            "initialComplete": 59,
+            "initialTotal": 60,
+            "pending": [
+              "2026-12-14 margin_detail",
+              "2026-12-14 etf_share_size"
+            ],
+            "fullHistory": "incomplete"
+          }
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-chart-subpanes",
+          "generation": 1,
+          "base": "d7026824f23e1fb36dbcc1c7a101f86a23d6aebc",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-fe/QuantLab-FE",
+          "branch": "codex/add-chart-subpanes-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-chart-subpanes",
+          "generation": 2,
+          "base": "67ff6270dd632b700a852114cc415766ebc8c9c9",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-fe-v2/QuantLab-FE",
+          "branch": "codex/add-chart-subpanes-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes",
+          "reason": "已发布训练页 67ff627 改变了共用图表，按已确认的保留训练布局与成本线要求换代，保留原工作树并复测。"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-chart-subpanes",
+          "generation": 3,
+          "base": "cee2935c1f758e7a48744c7408827674d7352864",
+          "path": "/Users/agoxq/.codex/worktrees/chart-panes-fe-v3/QuantLab-FE",
+          "branch": "codex/add-chart-subpanes-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-chart-subpanes",
+          "reason": "2026-12-15 用户选择「按最新 dev 重新整合、测试并验收」，两仓迁移至第三代，保留已核对的生产源码和原工作树。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "e698fd14f35a67e543c7f7ad8916b0d773ae57e1",
+          "tree": "baaf1f72273a7fb9a97341fbc1d91cb7ee64da0d",
+          "digest": "df4d70b165659d84ef8458c41b9dddcff20367d00875247ed7d95b88d8ebe5a5",
+          "generation": 2,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-FE-e698fd1-test-01",
+          "run": 1
+        },
+        {
+          "commit": "e698fd14f35a67e543c7f7ad8916b0d773ae57e1",
+          "tree": "baaf1f72273a7fb9a97341fbc1d91cb7ee64da0d",
+          "digest": "df4d70b165659d84ef8458c41b9dddcff20367d00875247ed7d95b88d8ebe5a5",
+          "generation": 2,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-FE-e698fd1-build-01",
+          "run": 2
+        },
+        {
+          "commit": "cc19bade1e6163858d0286f47c76f8b74af42569",
+          "tree": "2436ec0baa615ea9a8e10b5ceeacb187329cecd7",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 2,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-FE-cc19bad-test-02",
+          "run": 3
+        },
+        {
+          "commit": "cc19bade1e6163858d0286f47c76f8b74af42569",
+          "tree": "2436ec0baa615ea9a8e10b5ceeacb187329cecd7",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 2,
+          "path": "/private/tmp/add-chart-subpanes-QuantLab-FE-cc19bad-build-02",
+          "run": 4
+        },
+        {
+          "commit": "cc19bade1e6163858d0286f47c76f8b74af42569",
+          "tree": "2436ec0baa615ea9a8e10b5ceeacb187329cecd7",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 2,
+          "path": "/private/tmp/ql-pane-cc19bad-test-v2",
+          "run": 5
+        },
+        {
+          "commit": "cc19bade1e6163858d0286f47c76f8b74af42569",
+          "tree": "2436ec0baa615ea9a8e10b5ceeacb187329cecd7",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 2,
+          "path": "/private/tmp/ql-pane-cc19bad-build-v2",
+          "run": 6
+        },
+        {
+          "commit": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+          "tree": "ed6a2282f1d78e4c250c1bf0ef4c9767e8892be4",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 3,
+          "path": "/private/tmp/ql-pane-0de0924-gen3-test",
+          "run": 7
+        },
+        {
+          "commit": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+          "tree": "ed6a2282f1d78e4c250c1bf0ef4c9767e8892be4",
+          "digest": "7470236598ac60faa392b90b71b9bbb433016714ee5ce253efa5e92b2bc1c0d6",
+          "generation": 3,
+          "path": "/private/tmp/ql-pane-0de0924-gen3-build",
+          "run": 8
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+          "base": "cee2935c1f758e7a48744c7408827674d7352864",
+          "environment": "production",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/chart.test.mjs scripts/training-model.test.mjs\nPLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs node scripts/quote-layout.browser.mjs\nPLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs node scripts/chart.browser.mjs",
+          "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund\nVITE_MARKET_BREADTH=true npm run build\ntest -s dist/index.html\n(cd dist; find . -type f |LC_ALL=C sort |while read -r f;do shasum -a 256 \"$f\";done)>WEB.sha256\nCOPYFILE_DISABLE=1 tar czf web.tar.gz dist WEB.sha256",
+          "dependencyLock": "package-lock.json SHA-256 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web.tar.gz",
+          "artifact": "81f8d0fdd584451034c6b22a8134076438de1a07288066906770121397e3fc2a",
+          "guard": "mutex",
+          "attempt": "panes-7c069fb-0de0924-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 应用交付回执及生产切换与验证 panes-7c069fb-0de0924-01"
+        }
+      ]
+    }
+  }
+}

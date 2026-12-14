@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "change": "add-chart-subpanes",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户答复「可以，除了这些经典的指标外，我们能做一些特色副图吗」确认 PRD v1，限 0–4 张、10 种指标的原方案。",
+      "scope": "dc04d5a0f8ea39c5565a7da1a1fe1b3cac8d5cad023cc0b612bdf6261cc7fcf1"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户回复「可以可以，此外还可以看看我们的daoshare数据接口有哪些数据可以用于做特色指标」确认上轮提出的 10+8 项。DaoShare 新候选仅调研。",
+      "scope": "c7de4193c50235116d72e84e23fd0ee88e19da5f5d3eda02a55e92d335d65671"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户回复「可以，先列一下需要实现的副图」确认上一轮 29 项方案，本轮先列清单。",
+      "scope": "9d6a3d2db0ce79863368f04ea5842fcc7a9cd1ca5f478721cea16b8715028b0b"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户在展开看板原型展示后回复「可以，就按照这个改」，确认 v4 的紧凑布局、常显八项与可展开三组明细。",
+      "scope": "b7679a13be61e0e3aa813b93ab75b3f11dd8c2b21ef54bda8774dae0072dabd7"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户对「确认按此技术方案和四批任务开始正式开发吗？」回复「可以」，批准 TD v1、18 项任务及独立基线。",
+      "scope": "46495d959b744d4cdc363888b8dd08ac5b90e5e14523797f1a49fe740f2d25ad"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户回复「可以。验收通过」，对应前端 cc19bad 和本次报告。生产 67ff627 的 76 个清单项均已实测相符。",
+      "scope": "2c6e9a98292399eede853bdf915804c297f70a69a5ab5338510d3ac826374ef5"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户回复「可以，第三代验收通过，先做好备份，然后正式上线，把 DaoShare 的历史数据回填和每日增量采集也搞好。」对应第三代 7c069fb 和 0de0924 的 production 联合发布。",
+      "scope": "72cfc6c2855f14fc8960dd7a702afed1694dee8d7243d6085350b1b4cae8a8f3"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户回复「可以，第三代验收通过，先做好备份，然后正式上线，把 DaoShare 的历史数据回填和每日增量采集也搞好。」对应第三代 7c069fb 和 0de0924 的 production 联合发布。",
+      "scope": "b5155a407dd2ab6c3916164cbcdf122b118057edb4524d7aef7dd2df6d2bcebb"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户回复「可以，第三代验收通过，先做好备份，然后正式上线，把 DaoShare 的历史数据回填和每日增量采集也搞好。」对应第三代 7c069fb 和 0de0924 的 production 联合发布。",
+      "scope": "79fb45f70e8e7a71b0b132d50766262dab7340ba66a02f892381279382ef226e"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户回复「可以，第三代验收通过，先做好备份，然后正式上线，把 DaoShare 的历史数据回填和每日增量采集也搞好。」对应第三代 7c069fb 和 0de0924 的 production 联合发布。",
+      "scope": "8c9f6e54aedb20456780d0822450acc5375ec2ba7d36158a8b8e73a02f8d4a90"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "1.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项"
+    },
+    "1.5": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项"
+    },
+    "1.6": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.6 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项"
+    },
+    "3.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.6 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.4 项"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-10": "pass",
+    "AC-11": "pass",
+    "AC-12": "pass",
+    "AC-13": "pass",
+    "AC-14": "pass",
+    "AC-15": "pass",
+    "AC-16": "pass",
+    "AC-17": "pass",
+    "AC-18": "pass",
+    "AC-19": "pass",
+    "quote-layout": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "7c069fb283d55b684f2ded5f57d8305a41b31ce6",
+      "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+      "environment": "production",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "go test -tags breadthfeed -v -count=1 ./cmd/market-backfill ./app/market/internal/server ./app/training/internal/server ./app/gateway/interfaces/handler ./app/market/infrastructure/postgres/market_ingest ./app/training/internal/logic ./app/training/infrastructure/marketdata",
+      "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64\nmkdir bin\ngo build -buildvcs=false -trimpath -ldflags='-s -w' -o bin/ ./app/gateway ./app/training ./cmd/market-backfill\ngo build -tags breadthfeed -buildvcs=false -trimpath -ldflags='-s -w' -o bin/market ./app/market\nfile bin/*\nshasum -a 256 bin/* deploy/quantlab-chart-* > SHA256SUMS\nCOPYFILE_DISABLE=1 tar czf services.tar.gz bin deploy/quantlab-chart-* SHA256SUMS",
+      "dependencyLock": "go.sum SHA-256 3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+      "result": "pass",
+      "file": "services.tar.gz",
+      "artifact": "404a9abb1f29f8a2c77db25a5da4f6ffd364124220ce17dc76925218969bf33f",
+      "guard": "mutex",
+      "attempt": "panes-7c069fb-0de0924-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 应用交付回执及生产切换与验证 panes-7c069fb-0de0924-01",
+      "ingestion": {
+        "historyExit": 1,
+        "dailyExit": 1,
+        "initialComplete": 59,
+        "initialTotal": 60,
+        "pending": [
+          "2026-12-14 margin_detail",
+          "2026-12-14 etf_share_size"
+        ],
+        "fullHistory": "incomplete"
+      }
+    },
+    "QuantLab-FE": {
+      "commit": "0de0924e3781a2f36d710756a4b12aedc18d40a8",
+      "base": "cee2935c1f758e7a48744c7408827674d7352864",
+      "environment": "production",
+      "testRun": 7,
+      "buildRun": 8,
+      "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/chart.test.mjs scripts/training-model.test.mjs\nPLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs node scripts/quote-layout.browser.mjs\nPLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs node scripts/chart.browser.mjs",
+      "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund\nVITE_MARKET_BREADTH=true npm run build\ntest -s dist/index.html\n(cd dist; find . -type f |LC_ALL=C sort |while read -r f;do shasum -a 256 \"$f\";done)>WEB.sha256\nCOPYFILE_DISABLE=1 tar czf web.tar.gz dist WEB.sha256",
+      "dependencyLock": "package-lock.json SHA-256 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web.tar.gz",
+      "artifact": "81f8d0fdd584451034c6b22a8134076438de1a07288066906770121397e3fc2a",
+      "guard": "mutex",
+      "attempt": "panes-7c069fb-0de0924-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 应用交付回执及生产切换与验证 panes-7c069fb-0de0924-01"
+    }
+  }
+}
