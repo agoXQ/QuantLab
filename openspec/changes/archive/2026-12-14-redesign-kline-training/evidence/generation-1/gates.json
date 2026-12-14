@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "change": "redesign-kline-training",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户在确认原型最后两项修改后明确要求“那就按这版原型正式改造一下K线训练页面吧”。仅限该版正式页面交互，未批准技术选型或新增交易规则。",
+      "scope": "ca2b5fc15ec38088e9dfd1887dc90c501379a3b08f25509d560f100be9a0fa9b"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "用户回复“确认”，同意 TD v1、六项任务、前端基线和保留下一局。",
+      "scope": "60d11142a94f48541bfde72ded8a67f5a1fdf2c956318248fb1f918235932f48"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.6"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "unit": "pass",
+    "eslint-changed": "pass",
+    "browser": "pass",
+    "integration-memory": "pass",
+    "build": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "271009b527ff82f11db01f9b4f07e93be970e101",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "node --test scripts/*.test.mjs && node scripts/training-workspace.browser.cjs && python3 isolated.py live.cjs",
+      "buildCommand": "npm run build && tar -czf training-dist.tar.gz dist",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "training-dist.tar.gz",
+      "artifact": "cfcb86e6f447fce2a1e5bf924d7600caa38f64c17fb44b0da483fffe7b9ea23c"
+    }
+  }
+}

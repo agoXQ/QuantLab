@@ -1,0 +1,16 @@
+✔ cached and locally saved retired expressions are not offered (0.599375ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.187916ms)
+✔ formula editors expose the one supported execution profile without a selector (1.199292ms)
+✔ 1.1 ordered pool, active conditions only (1.640334ms)
+✔ 4.1 drafts win and activity precedes completion (0.135792ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.986125ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.687417ms)
+✔ both numeric and string terminal statuses finish training (0.231958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.031791

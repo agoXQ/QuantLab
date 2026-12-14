@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "redesign-kline-training",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "用户在确认原型最后两项修改后明确要求“那就按这版原型正式改造一下K线训练页面吧”。仅限该版正式页面交互，未批准技术选型或新增交易规则。",
+      "scope": "ca2b5fc15ec38088e9dfd1887dc90c501379a3b08f25509d560f100be9a0fa9b"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "用户回复“确认”，同意 TD v1、六项任务、前端基线和保留下一局。",
+      "scope": "60d11142a94f48541bfde72ded8a67f5a1fdf2c956318248fb1f918235932f48"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-14",
+      "repo": "QuantLab-FE",
+      "reference": "用户对“是否确认验收新版，并立即发布至原生产环境 43.139.151.228？”回复“确认”，仅限第二代前端 67ff627、构建 4、制品 c07c9d1e。",
+      "scope": "e48b72f4af2847a05a3b061657c018aa67e50aa3634c88ff97ac04538c21bff5"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-14",
+      "repo": "QuantLab-FE",
+      "reference": "用户对“是否确认验收新版，并立即发布至原生产环境 43.139.151.228？”回复“确认”，仅限第二代前端 67ff627、构建 4、制品 c07c9d1e。",
+      "scope": "c7f9b0217a5b736051165eccd1d16ca4b7294f5d5422c5ee54467b3c39a0100f"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.6"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "unit": "pass",
+    "eslint-changed": "pass",
+    "browser": "pass",
+    "integration-memory": "pass",
+    "build": "pass",
+    "full-lint": "pass",
+    "breadth": "pass",
+    "workspace-http": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "67ff6270dd632b700a852114cc415766ebc8c9c9",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "npm run lint && node --test scripts/*.test.mjs && node scripts/breadth.browser.mjs && node scripts/research.browser.mjs workspace-http 2.1 2.2 4.2 4.3 && node scripts/training-workspace.browser.cjs && python3 isolated.py live.cjs",
+      "buildCommand": "VITE_MARKET_BREADTH=true npm run build && tar -czf training-dist.tar.gz dist",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "training-dist.tar.gz",
+      "artifact": "c07c9d1e0f103e973b3f13215373a69e58a3473716063c73fcbed01844967480",
+      "base": "a6a41cb5be2688d5a85272e0797e4d4b3e888a07",
+      "environment": "production http://43.139.151.228",
+      "guard": "mutex",
+      "attempt": "training-67ff627-c07c9d1e-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "2026-12-14 23:25:06 CST /var/www/quantlab/releases/training-67ff627-c07c9d1e-01, evidence/production/deploy.log, old.log, routes.log, http-assets.log, smoke.log"
+    }
+  }
+}

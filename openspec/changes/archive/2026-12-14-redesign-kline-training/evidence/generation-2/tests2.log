@@ -1,0 +1,88 @@
+v26.9.0
+11.19.1
+
+added 287 packages in 2s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+✔ cached and locally saved retired expressions are not offered (0.379334ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.083042ms)
+✔ formula editors expose the one supported execution profile without a selector (0.302542ms)
+✔ frame and reverse drag (0.543166ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.06625ms)
+✔ clamp a captured drag outside either chart edge (0.048459ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.055209ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.062834ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.106708ms)
+✔ 1.1 ordered pool, active conditions only (2.378875ms)
+✔ 4.1 drafts win and activity precedes completion (0.524708ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.333709ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.758625ms)
+✔ both numeric and string terminal statuses finish training (0.156459ms)
+✔ 1.1 navigation and retained filters (0.91775ms)
+✔ 1.3 public boundary, last page and empty (0.087292ms)
+✔ 1.4 matching slot only and no mutation (0.110875ms)
+✔ 2.3 exact allocation (0.120125ms)
+✔ 2.5 version-specific cards (0.104084ms)
+✔ 3.1 late running event cannot replace finished job (0.390625ms)
+✔ 3.2 selection and comparability (0.060959ms)
+✔ 1.1 policy round trip (0.853583ms)
+✔ 1.1 reject invalid inputs (0.177292ms)
+✔ 2.1 no fabricated returns (0.053875ms)
+✔ 2.2 align dates, no filling gaps (0.099ms)
+✔ templates isolate users, dates and fields (0.493167ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.195625
+✔ scope, exclusions and mobile (1395.877375ms)
+✔ independent trend lines (1169.981584ms)
+✔ details and return (1646.401334ms)
+✔ delayed data and snapshot conflict (2002.19425ms)
+✔ roster date 360 (2050.931375ms)
+✔ roster date 1280 (2089.79925ms)
+✔ previous close stays dated in the panel and details (1096.191208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11473.032791
+✔ 2.1 (2850.763417ms)
+✔ 2.2 (2554.7345ms)
+✔ 4.2 (3560.962542ms)
+✔ 4.3 (910.864834ms)
+✔ workspace-http (2511.328625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12417.524
+977 PASS
+697 PASS
+390 PASS
+1366 PASS
+trainings 201 0 success
+sessions 201 0 success
+orders 201 0 success
+advance 200 0 success
+advance 200 0 success
+orders 201 0 success
+advance 200 0 success
+complete 200 0 success
+REAL SERVICES PASS

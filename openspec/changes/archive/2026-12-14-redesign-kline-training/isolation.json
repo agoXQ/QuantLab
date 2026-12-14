@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "change": "redesign-kline-training",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-kline-training",
+          "generation": 1,
+          "base": "c2ff96974273a7ff95c1f28d95ba154c59ae2bb0",
+          "path": "/Users/agoxq/.codex/worktrees/kline-training-1214/QuantLab-FE",
+          "branch": "codex/redesign-kline-training-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-kline-training"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-kline-training",
+          "generation": 2,
+          "base": "a6a41cb5be2688d5a85272e0797e4d4b3e888a07",
+          "path": "/Users/agoxq/.codex/worktrees/kline-training-1214-v2/QuantLab-FE",
+          "branch": "codex/redesign-kline-training-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-kline-training",
+          "reason": "用户要求“发布的时候先拉取最新的基线”，以已拉取的 origin/dev 和重建后逐项匹配现网的源码为新基线，仅迁入已核实的训练改动。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "271009b527ff82f11db01f9b4f07e93be970e101",
+          "tree": "770395ae2665ea3f32be42a21505a4dda9d40fcb",
+          "digest": "3d332de2c6c4e5ed17f6619d59922f1ec524e47b28a3b32b12451dbecbf64d49",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-redesign-kline-training-271009b-1",
+          "run": 1
+        },
+        {
+          "commit": "271009b527ff82f11db01f9b4f07e93be970e101",
+          "tree": "770395ae2665ea3f32be42a21505a4dda9d40fcb",
+          "digest": "3d332de2c6c4e5ed17f6619d59922f1ec524e47b28a3b32b12451dbecbf64d49",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-redesign-kline-training-271009b-2",
+          "run": 2
+        },
+        {
+          "commit": "67ff6270dd632b700a852114cc415766ebc8c9c9",
+          "tree": "2f3edaa331e33bf95ed4c996559b8de8c762ff24",
+          "digest": "3d332de2c6c4e5ed17f6619d59922f1ec524e47b28a3b32b12451dbecbf64d49",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-redesign-kline-training-67ff627-3",
+          "run": 3
+        },
+        {
+          "commit": "67ff6270dd632b700a852114cc415766ebc8c9c9",
+          "tree": "2f3edaa331e33bf95ed4c996559b8de8c762ff24",
+          "digest": "3d332de2c6c4e5ed17f6619d59922f1ec524e47b28a3b32b12451dbecbf64d49",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-redesign-kline-training-67ff627-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "67ff6270dd632b700a852114cc415766ebc8c9c9",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "npm run lint && node --test scripts/*.test.mjs && node scripts/breadth.browser.mjs && node scripts/research.browser.mjs workspace-http 2.1 2.2 4.2 4.3 && node scripts/training-workspace.browser.cjs && python3 isolated.py live.cjs",
+          "buildCommand": "VITE_MARKET_BREADTH=true npm run build && tar -czf training-dist.tar.gz dist",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "training-dist.tar.gz",
+          "artifact": "c07c9d1e0f103e973b3f13215373a69e58a3473716063c73fcbed01844967480",
+          "base": "a6a41cb5be2688d5a85272e0797e4d4b3e888a07",
+          "environment": "production http://43.139.151.228",
+          "guard": "mutex",
+          "attempt": "training-67ff627-c07c9d1e-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "2026-12-14 23:25:06 CST /var/www/quantlab/releases/training-67ff627-c07c9d1e-01, evidence/production/deploy.log, old.log, routes.log, http-assets.log, smoke.log"
+        }
+      ]
+    }
+  }
+}
