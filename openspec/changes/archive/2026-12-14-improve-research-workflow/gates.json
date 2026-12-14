@@ -31,6 +31,22 @@
       "status": "approved",
       "reference": "可以，本次版本验收通过，进入 Deploy 阶段，先提交本次优化相关的代码，做好发布准备。",
       "scope": "9980e285897ef042b5c6d5e714127d2617a617ceb7bacdb49371af7f0e928ff8"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "production",
+      "scope": "998494c6422f3dcbf9fe49f463ad097783466e78df307636d820433879b63415",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "可以，把前后端本次优化的代码推送到远端 dev 分支，然后按照发布方案部署到生产环境，发布前做好备份，发布后重点验证这三个页面的功能和交互体验。"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "production",
+      "scope": "753a1e55d3f4d627eed18e95ec9535d6b5b026dfdd043d8549a0ffb7277d58d2",
+      "status": "approved",
+      "date": "2026-12-14",
+      "reference": "可以，把前后端本次优化的代码推送到远端 dev 分支，然后按照发布方案部署到生产环境，发布前做好备份，发布后重点验证这三个页面的功能和交互体验。"
     }
   ],
   "tasks": {
@@ -210,11 +226,19 @@
   "deliveries": {
     "QuantLab": {
       "commit": "c307351a14765e41d23d53abd02670ec838e9d28",
-      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad"
+      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad",
+      "environment": "production 43.139.151.228:22",
+      "status": "success",
+      "smoke": "pass",
+      "deployedSubset": "bin/gateway + web/ sha256:031d956ae543b7ca6bb193b54292b668ccf53350026736ea3280a59befd80ce0"
     },
     "QuantLab-FE": {
       "commit": "c2ff96974273a7ff95c1f28d95ba154c59ae2bb0",
-      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad"
+      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad",
+      "environment": "production 43.139.151.228:22",
+      "status": "success",
+      "smoke": "pass",
+      "deployedSubset": "bin/gateway + web/ sha256:031d956ae543b7ca6bb193b54292b668ccf53350026736ea3280a59befd80ce0"
     }
   }
 }

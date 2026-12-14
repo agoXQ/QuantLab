@@ -1,0 +1,101 @@
+First run (production assets, fixture API)
+✔ seven (8041.256125ms)
+✔ blankReload (8034.811709ms)
+✔ touchControls (12393.900208ms)
+✔ lateTitle (4637.158625ms)
+✔ retryJobs (4849.889709ms)
+✔ twoDrafts (12138.151958ms)
+✔ untouched (3400.063417ms)
+✔ publishRetry (8615.533958ms)
+✔ advancedError (7611.535417ms)
+✖ poolLimit (5552.802833ms)
+✔ emptyRun (6516.032875ms)
+✔ foreign (7118.511625ms)
+/strategies/new [ 229.828125, 273.828125, 326.828125, 387.828125, 401 ]
+✖ reachable (11816.134792ms)
+✔ keyLinks (4903.052958ms)
+✔ versionRejected (3703.856416ms)
+✔ desktopKeys (4707.381834ms)
+✔ disabledStore (5051.739625ms)
+✔ resumeAndJobs (9973.997042ms)
+✔ zeroAndDate (6173.226542ms)
+✖ slowStorage (5551.344083ms)
+✔ rankingTap (5356.84025ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 18
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 146173.355209
+
+3 x page.goto: Timeout 5500ms exceeded.
+Navigation retries (25000 ms)
+✔ poolLimit (6925.111625ms)
+/strategies/new [ 229.828125, 273.828125, 326.828125, 387.828125, 401 ]
+/formulas/screener [ 176.125, 218.125, 287, 400, 401 ]
+✔ reachable (14073.053916ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21031.297291
+✔ slowStorage (19949.364333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19986.750542
+
+Public API and isolated account fixture
+return path ok /workspace
+return path ok /strategies/new
+return path ok /formulas/screener
+entry MIME and bytes OK
+/dashboard/metrics 200 0 -
+/rankings 200 0 -
+/rankings 200 0 -
+/formulas/functions 200 0 -
+/formulas/validate 200 0 -
+/formulas/functions 200 0 -
+/formulas/functions 200 0 -
+/formulas/screen 200 raw 1
+live APIs [
+  '/dashboard/metrics',
+  '/rankings',
+  '/formulas/functions',
+  '/formulas/validate',
+  '/formulas/screen'
+]
+✔ phone (15882.700542ms)
+/rankings 200 0 -
+/dashboard/metrics 200 0 -
+/rankings 200 0 -
+/formulas/functions 200 0 -
+/formulas/validate 200 0 -
+/formulas/functions 200 0 -
+/formulas/functions 200 0 -
+/formulas/screen 200 raw 1
+live APIs [
+  '/rankings',
+  '/dashboard/metrics',
+  '/formulas/functions',
+  '/formulas/validate',
+  '/formulas/screen'
+]
+✔ desktop (15845.621459ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38936.840167
