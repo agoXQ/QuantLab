@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "change": "improve-research-workflow",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "可以，就按这个方案来，进入技术设计阶段，帮我拆解一下具体的开发任务。",
+      "scope": "0e1005d1c31722eac8a113a9168ab61a82f9fbfec171468655aa7a129448126d"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-14",
+      "status": "approved",
+      "reference": "可以，就按这个技术方案和这 25 项任务来，进入 Coding 阶段，从公式选股优化开始，按顺序逐项开发和验证。同时优化代码组织",
+      "scope": "9b2e791771d443e24067ff7b2e23700be0e4d3caa94f7e249d2c1905d642fbdd"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-14",
+      "repo": "QuantLab",
+      "status": "approved",
+      "reference": "可以，本次版本验收通过，进入 Deploy 阶段，先提交本次优化相关的代码，做好发布准备。",
+      "scope": "76a06365a3c80e40e5afabc05e870c9abf3c73ccf2f7274d3d7328c0fe4e19eb"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-14",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "reference": "可以，本次版本验收通过，进入 Deploy 阶段，先提交本次优化相关的代码，做好发布准备。",
+      "scope": "9980e285897ef042b5c6d5e714127d2617a617ceb7bacdb49371af7f0e928ff8"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.6"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.2"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.3"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.4"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.5"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.1、WebKit 补测回流"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.2、WebKit 补测回流"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.3"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.4"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.5"
+    },
+    "3.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.6"
+    },
+    "3.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.7"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 4.2"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 4.3"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 4.4、WebKit 补测回流"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 5.1"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 5.2"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 5.3、WebKit 补测回流"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "AC-2.4": "pass",
+    "AC-2.5": "pass",
+    "AC-2.6": "pass",
+    "AC-3.1": "pass",
+    "AC-3.2": "pass",
+    "AC-3.3": "pass",
+    "AC-3.4": "pass",
+    "AC-4.1": "pass",
+    "AC-4.2": "pass",
+    "frontend-static": "pass",
+    "webkit-touch": "pass",
+    "chromium-touch": "pass",
+    "gateway-handler": "pass",
+    "isolated-e2e": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "c307351a14765e41d23d53abd02670ec838e9d28",
+      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad"
+    },
+    "QuantLab-FE": {
+      "commit": "c2ff96974273a7ff95c1f28d95ba154c59ae2bb0",
+      "artifact": "candidate.tar.gz sha256:f018c8e3b54deef92f548fa963e8eb2be6d94bc019e4a217249d55b44de775ad"
+    }
+  }
+}
