@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "change": "extend-mcp-research-coverage",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户“确认追加方案，按固定样本继续修复上线和实测”“确认并发处理方案和任务”。对应日历核验、固定三股样本、并发刷新互斥 2.1–2.3。",
+      "status": "approved",
+      "scope": "038582928844cc1a398b53126a2752c9b5729a15236d7bab1699d6e24cfcbbe2"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户“确认追加方案，按固定样本继续修复上线和实测”“确认并发处理方案和任务”。对应日历核验、固定三股样本、并发刷新互斥 2.1–2.3。 执行追加方案与任务。",
+      "status": "approved",
+      "scope": "426b719e33e0192a4112156bf143e9bceb46f9a62cfc4fccf36bad6c4502e890"
+    },
+    {
+      "action": "prepare-release",
+      "scope": "5fe9c8a9be98da560ce1b277a2bd0d642f5d1527c5e8d688c589703cf2ff1839",
+      "reference": "2026-12-16 用户“验收，立即上线并实测”，7f20c6b，59bdab3b，quantlab.wang Backtest 与 MCP，失败回切，两次固定样本测试。",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "scope": "55ad91f616d490c02d259fcab20281fe7cb85f8a80df75a351c7595cf923a033",
+      "reference": "2026-12-16 用户“验收，立即上线并实测”，7f20c6b，59bdab3b，quantlab.wang Backtest 与 MCP，失败回切，两次固定样本测试。",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.2"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.3"
+    }
+  },
+  "checks": {
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "7f20c6b11cae7da0b4a496b1e0ab59dabcc0428a",
+      "base": "0092a68b1fc9bec66fceb2f7592141e373eba615",
+      "environment": "quantlab.wang",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -count=1 ./app/mcp/... ./app/backtest/... ./app/market/infrastructure/postgres && sh app/mcp/test-postgres.sh",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/$svc ./app/$svc for mcp and backtest, tar czf coverage.tgz -C bin mcp backtest",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "coverage.tgz",
+      "artifact": "59bdab3b51a523e40f2279273a9a50b17c7827db9abf95367cc9823a15a4df86",
+      "guard": "mutex",
+      "attempt": "mcp-coverage-7f20c6b-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 02:59:00+08:00 SUCCESS mcp-coverage-7f20c6b-01"
+    }
+  }
+}

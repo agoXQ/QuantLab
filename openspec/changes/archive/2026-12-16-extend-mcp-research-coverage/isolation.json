@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "extend-mcp-research-coverage",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "extend-mcp-research-coverage",
+          "generation": 1,
+          "base": "0092a68b1fc9bec66fceb2f7592141e373eba615",
+          "path": "/Users/agoxq/.codex/worktrees/ql-coverage-1216/QuantLab",
+          "branch": "codex/extend-mcp-research-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/extend-mcp-research-coverage"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "7f20c6b11cae7da0b4a496b1e0ab59dabcc0428a",
+          "tree": "22e48873eddbf85213e8717a03c5731288e3eb31",
+          "digest": "af8f6471b480a59f6e05f1025a1d57187e3fa39a79ae14c46f479933389ca8c7",
+          "generation": 1,
+          "path": "/private/tmp/ql-coverage-1216/test",
+          "run": 1
+        },
+        {
+          "commit": "7f20c6b11cae7da0b4a496b1e0ab59dabcc0428a",
+          "tree": "22e48873eddbf85213e8717a03c5731288e3eb31",
+          "digest": "af8f6471b480a59f6e05f1025a1d57187e3fa39a79ae14c46f479933389ca8c7",
+          "generation": 1,
+          "path": "/private/tmp/ql-coverage-1216/build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "7f20c6b11cae7da0b4a496b1e0ab59dabcc0428a",
+          "base": "0092a68b1fc9bec66fceb2f7592141e373eba615",
+          "environment": "quantlab.wang",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 ./app/mcp/... ./app/backtest/... ./app/market/infrastructure/postgres && sh app/mcp/test-postgres.sh",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/$svc ./app/$svc for mcp and backtest, tar czf coverage.tgz -C bin mcp backtest",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "coverage.tgz",
+          "artifact": "59bdab3b51a523e40f2279273a9a50b17c7827db9abf95367cc9823a15a4df86",
+          "guard": "mutex",
+          "attempt": "mcp-coverage-7f20c6b-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 02:59:00+08:00 SUCCESS mcp-coverage-7f20c6b-01"
+        }
+      ]
+    }
+  }
+}
