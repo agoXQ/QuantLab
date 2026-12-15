@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
+	"fmt"
 	_ "github.com/lib/pq"
 	"net/url"
 	"os"
@@ -130,4 +131,76 @@ func (s Store) Issue(client, callback, challenge string, owner int64) (string, e
 		return "", e
 	}
 	return u.Query().Get("code"), nil
+}
+func TestAuditIsolation(t *testing.T) {
+	db, e := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	s := Store{db, []byte(strings.Repeat("a", 32)), "https://ql.example/mcp"}
+	if e = s.Migrate(); e != nil {
+		t.Fatal(e)
+	}
+	ctx := t.Context()
+	for i, owner := range []int64{91, 92, 91, 91} {
+		id := fmt.Sprintf("00000000-0000-0000-0000-%012d", i)
+		ok, e := s.Start(ctx, Principal{Owner: owner, Client: "c"}, id, "capabilities", 2)
+		if e != nil || ok != (i < 3) {
+			t.Fatal(ok, e)
+		}
+		if ok {
+			if e = s.Finish(ctx, id, "ok"); e != nil {
+				t.Fatal(e)
+			}
+		}
+	}
+	first, c, e := s.History(ctx, 91, "", "", 2)
+	if e != nil || len(first) != 2 || first[0].Outcome != "RATE_LIMITED" || c == "" {
+		t.Fatal(first, e)
+	}
+	for _, v := range []struct {
+		o    int64
+		f, c string
+	}{{92, "", c}, {91, "x", c}, {91, "", c + "1"}} {
+		if _, _, e = s.History(ctx, v.o, v.f, v.c, 2); e == nil {
+			t.Fatal("cursor reuse")
+		}
+	}
+	second, next, e := s.History(ctx, 91, "", c, 2)
+	if e != nil || len(second) != 1 || next != "" || second[0].Request == first[1].Request {
+		t.Fatal(second, e)
+	}
+}
+func TestAuditWriteRollback(t *testing.T) {
+	db, e := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	s := Store{db, []byte(strings.Repeat("a", 32)), "https://ql.example/mcp"}
+	if e = s.Migrate(); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Register("rollback", "https://test.example/"); e != nil {
+		t.Fatal(e)
+	}
+	tx, e := db.Begin()
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer tx.Rollback()
+	if _, e = tx.Exec("ALTER TABLE mcp.audit_events ADD CONSTRAINT block_test CHECK(owner_id<>999)"); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = tx.Exec(`INSERT INTO mcp.grants(id,owner_id,client_id,resource,scopes,expires_at) VALUES(gen_random_uuid(),999,'rollback','r','{}',now())`); e == nil || !strings.Contains(e.Error(), "block_test") {
+		t.Fatal("audit constraint did not abort grant creation", e)
+	}
+	if tx.Commit() == nil {
+		t.Fatal("grant committed")
+	}
+	var n int
+	if e = db.QueryRow("SELECT count(*) FROM mcp.grants WHERE owner_id=999").Scan(&n); e != nil || n != 0 {
+		t.Fatal(n, e)
+	}
 }

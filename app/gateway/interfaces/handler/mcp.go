@@ -72,12 +72,18 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 					return
 				}
 				out, e = client.DecideConsent(ctx, &pb.Decision{Subject: subject, Approve: *body.Approve, Scopes: body.Scopes, Minutes: body.Minutes, Tasks: body.Tasks})
+			case "audit":
+				out, e = client.ListAudit(ctx, &pb.AuditQuery{Owner: owner, Filter: c.Query("filter"), Cursor: c.Query("cursor"), Limit: 20})
 			case "grants":
 				out, e = client.ListGrants(ctx, subject)
 			case "revoke":
 				out, e = client.RevokeGrant(ctx, subject)
 			}
 			if e != nil {
+				if status.Code(e) == codes.InvalidArgument {
+					c.AbortWithStatus(400)
+					return
+				}
 				if status.Code(e) == codes.NotFound {
 					c.AbortWithStatus(404)
 				} else {
@@ -95,6 +101,7 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 	}
 	group.GET("/consents/:id", handle("consent"))
 	group.POST("/consents/:id/decision", handle("decide"))
+	group.GET("/audit", handle("audit"))
 	group.GET("/grants", handle("grants"))
 	group.POST("/grants/:id/revoke", handle("revoke"))
 }

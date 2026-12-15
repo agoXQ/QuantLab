@@ -62,10 +62,32 @@ func TestAuthorizedHTTPDiscovery(t *testing.T) {
 	if w := call(); w.Code != 200 || !strings.Contains(w.Body.String(), "***42") {
 		t.Fatal(w.Code, w.Body.String())
 	}
+	records, _, err := store.History(t.Context(), 42, "capabilities", "", 1)
+	if err != nil || len(records) != 1 || records[0].Outcome != "ok" || records[0].Request == "" {
+		t.Fatal("missing audit", records, err)
+	}
 	if _, err = db.Exec("UPDATE mcp.grants SET revoked_at=now() WHERE client_id='discovery'"); err != nil {
 		t.Fatal(err)
 	}
 	if w := call(); w.Code != 401 {
 		t.Fatal("revoked", w.Code)
+	}
+}
+
+func TestAuditSchema(t *testing.T) {
+	db, err := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err = (oauth.Store{DB: db}).Migrate(); err != nil {
+		t.Fatal(err)
+	}
+	var cols int
+	if err = db.QueryRow("SELECT count(*) FROM information_schema.columns WHERE table_schema='mcp' AND table_name='audit_events' AND column_name IN ('request_id','owner_id','action','outcome','client_id','usage_delta')").Scan(&cols); err != nil {
+		t.Fatal(err)
+	}
+	if cols != 6 {
+		t.Fatalf("audit columns=%d, want 6", cols)
 	}
 }

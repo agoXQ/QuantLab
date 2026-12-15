@@ -277,6 +277,7 @@ type Grant struct {
 	ExpiresAt     string                 `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
 	Revoked       bool                   `protobuf:"varint,5,opt,name=revoked,proto3" json:"revoked,omitempty"`
 	TaskLimit     int32                  `protobuf:"varint,6,opt,name=task_limit,json=taskLimit,proto3" json:"task_limit,omitempty"`
+	LastUsedAt    string                 `protobuf:"bytes,7,opt,name=last_used_at,json=lastUsedAt,proto3" json:"last_used_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -351,6 +352,13 @@ func (x *Grant) GetTaskLimit() int32 {
 		return x.TaskLimit
 	}
 	return 0
+}
+
+func (x *Grant) GetLastUsedAt() string {
+	if x != nil {
+		return x.LastUsedAt
+	}
+	return ""
 }
 
 type Grants struct {
@@ -441,6 +449,218 @@ func (x *Revocation) GetRevoked() bool {
 	return false
 }
 
+type AuditQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Owner         int64                  `protobuf:"varint,1,opt,name=owner,proto3" json:"owner,omitempty"`
+	Filter        string                 `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AuditQuery) Reset() {
+	*x = AuditQuery{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuditQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuditQuery) ProtoMessage() {}
+
+func (x *AuditQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuditQuery.ProtoReflect.Descriptor instead.
+func (*AuditQuery) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AuditQuery) GetOwner() int64 {
+	if x != nil {
+		return x.Owner
+	}
+	return 0
+}
+
+func (x *AuditQuery) GetFilter() string {
+	if x != nil {
+		return x.Filter
+	}
+	return ""
+}
+
+func (x *AuditQuery) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *AuditQuery) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type AuditEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	RequestId     string                 `protobuf:"bytes,1,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
+	ClientId      string                 `protobuf:"bytes,2,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	Action        string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	Outcome       string                 `protobuf:"bytes,4,opt,name=outcome,proto3" json:"outcome,omitempty"`
+	OccurredAt    string                 `protobuf:"bytes,5,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
+	UsageDelta    int32                  `protobuf:"varint,6,opt,name=usage_delta,json=usageDelta,proto3" json:"usage_delta,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AuditEntry) Reset() {
+	*x = AuditEntry{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuditEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuditEntry) ProtoMessage() {}
+
+func (x *AuditEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuditEntry.ProtoReflect.Descriptor instead.
+func (*AuditEntry) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AuditEntry) GetRequestId() string {
+	if x != nil {
+		return x.RequestId
+	}
+	return ""
+}
+
+func (x *AuditEntry) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *AuditEntry) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *AuditEntry) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
+func (x *AuditEntry) GetOccurredAt() string {
+	if x != nil {
+		return x.OccurredAt
+	}
+	return ""
+}
+
+func (x *AuditEntry) GetUsageDelta() int32 {
+	if x != nil {
+		return x.UsageDelta
+	}
+	return 0
+}
+
+type AuditPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*AuditEntry          `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=next_cursor,json=nextCursor,proto3" json:"next_cursor,omitempty"`
+	HasMore       bool                   `protobuf:"varint,3,opt,name=has_more,json=hasMore,proto3" json:"has_more,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AuditPage) Reset() {
+	*x = AuditPage{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuditPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuditPage) ProtoMessage() {}
+
+func (x *AuditPage) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuditPage.ProtoReflect.Descriptor instead.
+func (*AuditPage) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AuditPage) GetItems() []*AuditEntry {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *AuditPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+func (x *AuditPage) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
 var File_api_mcp_v1_control_proto protoreflect.FileDescriptor
 
 const file_api_mcp_v1_control_proto_rawDesc = "" +
@@ -463,7 +683,7 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"\aminutes\x18\x04 \x01(\x05R\aminutes\x12\x14\n" +
 	"\x05tasks\x18\x05 \x01(\x05R\x05tasks\"-\n" +
 	"\bRedirect\x12!\n" +
-	"\fredirect_uri\x18\x01 \x01(\tR\vredirectUri\"\xaf\x01\n" +
+	"\fredirect_uri\x18\x01 \x01(\tR\vredirectUri\"\xd1\x01\n" +
 	"\x05Grant\x12\x19\n" +
 	"\bgrant_id\x18\x01 \x01(\tR\agrantId\x12\x1b\n" +
 	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x16\n" +
@@ -472,17 +692,42 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"expires_at\x18\x04 \x01(\tR\texpiresAt\x12\x18\n" +
 	"\arevoked\x18\x05 \x01(\bR\arevoked\x12\x1d\n" +
 	"\n" +
-	"task_limit\x18\x06 \x01(\x05R\ttaskLimit\"6\n" +
+	"task_limit\x18\x06 \x01(\x05R\ttaskLimit\x12 \n" +
+	"\flast_used_at\x18\a \x01(\tR\n" +
+	"lastUsedAt\"6\n" +
 	"\x06Grants\x12,\n" +
 	"\x05items\x18\x01 \x03(\v2\x16.quantlab.mcp.v1.GrantR\x05items\"&\n" +
 	"\n" +
 	"Revocation\x12\x18\n" +
-	"\arevoked\x18\x01 \x01(\bR\arevoked2\x9c\x02\n" +
+	"\arevoked\x18\x01 \x01(\bR\arevoked\"h\n" +
+	"\n" +
+	"AuditQuery\x12\x14\n" +
+	"\x05owner\x18\x01 \x01(\x03R\x05owner\x12\x16\n" +
+	"\x06filter\x18\x02 \x01(\tR\x06filter\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"\xbc\x01\n" +
+	"\n" +
+	"AuditEntry\x12\x1d\n" +
+	"\n" +
+	"request_id\x18\x01 \x01(\tR\trequestId\x12\x1b\n" +
+	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12\x18\n" +
+	"\aoutcome\x18\x04 \x01(\tR\aoutcome\x12\x1f\n" +
+	"\voccurred_at\x18\x05 \x01(\tR\n" +
+	"occurredAt\x12\x1f\n" +
+	"\vusage_delta\x18\x06 \x01(\x05R\n" +
+	"usageDelta\"z\n" +
+	"\tAuditPage\x121\n" +
+	"\x05items\x18\x01 \x03(\v2\x1b.quantlab.mcp.v1.AuditEntryR\x05items\x12\x1f\n" +
+	"\vnext_cursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\x12\x19\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore2\xe2\x02\n" +
 	"\n" +
 	"MCPControl\x12@\n" +
 	"\n" +
 	"GetConsent\x12\x18.quantlab.mcp.v1.Subject\x1a\x18.quantlab.mcp.v1.Consent\x12E\n" +
-	"\rDecideConsent\x12\x19.quantlab.mcp.v1.Decision\x1a\x19.quantlab.mcp.v1.Redirect\x12?\n" +
+	"\rDecideConsent\x12\x19.quantlab.mcp.v1.Decision\x1a\x19.quantlab.mcp.v1.Redirect\x12D\n" +
+	"\tListAudit\x12\x1b.quantlab.mcp.v1.AuditQuery\x1a\x1a.quantlab.mcp.v1.AuditPage\x12?\n" +
 	"\n" +
 	"ListGrants\x12\x18.quantlab.mcp.v1.Subject\x1a\x17.quantlab.mcp.v1.Grants\x12D\n" +
 	"\vRevokeGrant\x12\x18.quantlab.mcp.v1.Subject\x1a\x1b.quantlab.mcp.v1.RevocationB&Z$github.com/agoXQ/QuantLab/app/mcp/pbb\x06proto3"
@@ -499,7 +744,7 @@ func file_api_mcp_v1_control_proto_rawDescGZIP() []byte {
 	return file_api_mcp_v1_control_proto_rawDescData
 }
 
-var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_api_mcp_v1_control_proto_goTypes = []any{
 	(*Subject)(nil),    // 0: quantlab.mcp.v1.Subject
 	(*Consent)(nil),    // 1: quantlab.mcp.v1.Consent
@@ -508,23 +753,29 @@ var file_api_mcp_v1_control_proto_goTypes = []any{
 	(*Grant)(nil),      // 4: quantlab.mcp.v1.Grant
 	(*Grants)(nil),     // 5: quantlab.mcp.v1.Grants
 	(*Revocation)(nil), // 6: quantlab.mcp.v1.Revocation
+	(*AuditQuery)(nil), // 7: quantlab.mcp.v1.AuditQuery
+	(*AuditEntry)(nil), // 8: quantlab.mcp.v1.AuditEntry
+	(*AuditPage)(nil),  // 9: quantlab.mcp.v1.AuditPage
 }
 var file_api_mcp_v1_control_proto_depIdxs = []int32{
 	0, // 0: quantlab.mcp.v1.Decision.subject:type_name -> quantlab.mcp.v1.Subject
 	4, // 1: quantlab.mcp.v1.Grants.items:type_name -> quantlab.mcp.v1.Grant
-	0, // 2: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
-	2, // 3: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
-	0, // 4: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
-	0, // 5: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
-	1, // 6: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
-	3, // 7: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
-	5, // 8: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
-	6, // 9: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
-	6, // [6:10] is the sub-list for method output_type
-	2, // [2:6] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	8, // 2: quantlab.mcp.v1.AuditPage.items:type_name -> quantlab.mcp.v1.AuditEntry
+	0, // 3: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
+	2, // 4: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
+	7, // 5: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
+	0, // 6: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
+	0, // 7: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
+	1, // 8: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
+	3, // 9: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
+	9, // 10: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
+	5, // 11: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
+	6, // 12: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
+	8, // [8:13] is the sub-list for method output_type
+	3, // [3:8] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_api_mcp_v1_control_proto_init() }
@@ -538,7 +789,7 @@ func file_api_mcp_v1_control_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_mcp_v1_control_proto_rawDesc), len(file_api_mcp_v1_control_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -238,6 +238,7 @@ type Repository interface {
 // MVP keeps it straightforward; ElasticSearch-backed full-text search is
 // out of scope here and slots in behind the same interface later.
 type ListQuery struct {
+	BeforeID   int64
 	AuthorID   int64
 	Status     valueobject.LifecycleStatus
 	Visibility valueobject.Visibility

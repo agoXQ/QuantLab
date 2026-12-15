@@ -28,5 +28,8 @@ func (l *GetStrategyLogic) GetStrategy(in *pb.GetStrategyRequest) (*pb.GetStrate
 	if err != nil {
 		return nil, err
 	}
+	if ownerView(l.ctx) && (userIDFromContext(l.ctx) <= 0 || st.AuthorID != userIDFromContext(l.ctx)) {
+		return nil, ownerMissing
+	}
 	return &pb.GetStrategyResponse{Strategy: strategyToProto(st)}, nil
 }

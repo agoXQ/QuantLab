@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	StrategyService_PreviewVersion_FullMethodName     = "/strategy.StrategyService/PreviewVersion"
 	StrategyService_CreateStrategy_FullMethodName     = "/strategy.StrategyService/CreateStrategy"
 	StrategyService_GetStrategy_FullMethodName        = "/strategy.StrategyService/GetStrategy"
 	StrategyService_RecordStrategyView_FullMethodName = "/strategy.StrategyService/RecordStrategyView"
@@ -39,6 +40,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StrategyServiceClient interface {
+	PreviewVersion(ctx context.Context, in *PreviewVersionRequest, opts ...grpc.CallOption) (*PreviewVersionResponse, error)
 	CreateStrategy(ctx context.Context, in *CreateStrategyRequest, opts ...grpc.CallOption) (*CreateStrategyResponse, error)
 	GetStrategy(ctx context.Context, in *GetStrategyRequest, opts ...grpc.CallOption) (*GetStrategyResponse, error)
 	RecordStrategyView(ctx context.Context, in *RecordStrategyViewRequest, opts ...grpc.CallOption) (*RecordStrategyViewResponse, error)
@@ -61,6 +63,16 @@ type strategyServiceClient struct {
 
 func NewStrategyServiceClient(cc grpc.ClientConnInterface) StrategyServiceClient {
 	return &strategyServiceClient{cc}
+}
+
+func (c *strategyServiceClient) PreviewVersion(ctx context.Context, in *PreviewVersionRequest, opts ...grpc.CallOption) (*PreviewVersionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewVersionResponse)
+	err := c.cc.Invoke(ctx, StrategyService_PreviewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *strategyServiceClient) CreateStrategy(ctx context.Context, in *CreateStrategyRequest, opts ...grpc.CallOption) (*CreateStrategyResponse, error) {
@@ -207,6 +219,7 @@ func (c *strategyServiceClient) CountStrategies(ctx context.Context, in *CountSt
 // All implementations must embed UnimplementedStrategyServiceServer
 // for forward compatibility.
 type StrategyServiceServer interface {
+	PreviewVersion(context.Context, *PreviewVersionRequest) (*PreviewVersionResponse, error)
 	CreateStrategy(context.Context, *CreateStrategyRequest) (*CreateStrategyResponse, error)
 	GetStrategy(context.Context, *GetStrategyRequest) (*GetStrategyResponse, error)
 	RecordStrategyView(context.Context, *RecordStrategyViewRequest) (*RecordStrategyViewResponse, error)
@@ -231,6 +244,9 @@ type StrategyServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedStrategyServiceServer struct{}
 
+func (UnimplementedStrategyServiceServer) PreviewVersion(context.Context, *PreviewVersionRequest) (*PreviewVersionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewVersion not implemented")
+}
 func (UnimplementedStrategyServiceServer) CreateStrategy(context.Context, *CreateStrategyRequest) (*CreateStrategyResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateStrategy not implemented")
 }
@@ -292,6 +308,24 @@ func RegisterStrategyServiceServer(s grpc.ServiceRegistrar, srv StrategyServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&StrategyService_ServiceDesc, srv)
+}
+
+func _StrategyService_PreviewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StrategyServiceServer).PreviewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StrategyService_PreviewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StrategyServiceServer).PreviewVersion(ctx, req.(*PreviewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _StrategyService_CreateStrategy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -553,6 +587,10 @@ var StrategyService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "strategy.StrategyService",
 	HandlerType: (*StrategyServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "PreviewVersion",
+			Handler:    _StrategyService_PreviewVersion_Handler,
+		},
 		{
 			MethodName: "CreateStrategy",
 			Handler:    _StrategyService_CreateStrategy_Handler,

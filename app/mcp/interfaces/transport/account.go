@@ -44,6 +44,8 @@ func AccountAuth(store oauth.Store, client userpb.UserServiceClient) func(http.H
 				w.WriteHeader(403)
 				return
 			}
+			a.Secret = store.Secret
+			a.Middleware = audit(store, p)
 			next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), verifiedKey{}, a)))
 		}))
 	}

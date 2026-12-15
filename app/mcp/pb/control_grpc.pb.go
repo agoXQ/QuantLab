@@ -21,6 +21,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	MCPControl_GetConsent_FullMethodName    = "/quantlab.mcp.v1.MCPControl/GetConsent"
 	MCPControl_DecideConsent_FullMethodName = "/quantlab.mcp.v1.MCPControl/DecideConsent"
+	MCPControl_ListAudit_FullMethodName     = "/quantlab.mcp.v1.MCPControl/ListAudit"
 	MCPControl_ListGrants_FullMethodName    = "/quantlab.mcp.v1.MCPControl/ListGrants"
 	MCPControl_RevokeGrant_FullMethodName   = "/quantlab.mcp.v1.MCPControl/RevokeGrant"
 )
@@ -31,6 +32,7 @@ const (
 type MCPControlClient interface {
 	GetConsent(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Consent, error)
 	DecideConsent(ctx context.Context, in *Decision, opts ...grpc.CallOption) (*Redirect, error)
+	ListAudit(ctx context.Context, in *AuditQuery, opts ...grpc.CallOption) (*AuditPage, error)
 	ListGrants(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Grants, error)
 	RevokeGrant(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Revocation, error)
 }
@@ -63,6 +65,16 @@ func (c *mCPControlClient) DecideConsent(ctx context.Context, in *Decision, opts
 	return out, nil
 }
 
+func (c *mCPControlClient) ListAudit(ctx context.Context, in *AuditQuery, opts ...grpc.CallOption) (*AuditPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AuditPage)
+	err := c.cc.Invoke(ctx, MCPControl_ListAudit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *mCPControlClient) ListGrants(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Grants, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Grants)
@@ -89,6 +101,7 @@ func (c *mCPControlClient) RevokeGrant(ctx context.Context, in *Subject, opts ..
 type MCPControlServer interface {
 	GetConsent(context.Context, *Subject) (*Consent, error)
 	DecideConsent(context.Context, *Decision) (*Redirect, error)
+	ListAudit(context.Context, *AuditQuery) (*AuditPage, error)
 	ListGrants(context.Context, *Subject) (*Grants, error)
 	RevokeGrant(context.Context, *Subject) (*Revocation, error)
 	mustEmbedUnimplementedMCPControlServer()
@@ -106,6 +119,9 @@ func (UnimplementedMCPControlServer) GetConsent(context.Context, *Subject) (*Con
 }
 func (UnimplementedMCPControlServer) DecideConsent(context.Context, *Decision) (*Redirect, error) {
 	return nil, status.Error(codes.Unimplemented, "method DecideConsent not implemented")
+}
+func (UnimplementedMCPControlServer) ListAudit(context.Context, *AuditQuery) (*AuditPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAudit not implemented")
 }
 func (UnimplementedMCPControlServer) ListGrants(context.Context, *Subject) (*Grants, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListGrants not implemented")
@@ -170,6 +186,24 @@ func _MCPControl_DecideConsent_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MCPControl_ListAudit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AuditQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MCPControlServer).ListAudit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MCPControl_ListAudit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MCPControlServer).ListAudit(ctx, req.(*AuditQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _MCPControl_ListGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Subject)
 	if err := dec(in); err != nil {
@@ -220,6 +254,10 @@ var MCPControl_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DecideConsent",
 			Handler:    _MCPControl_DecideConsent_Handler,
+		},
+		{
+			MethodName: "ListAudit",
+			Handler:    _MCPControl_ListAudit_Handler,
 		},
 		{
 			MethodName: "ListGrants",

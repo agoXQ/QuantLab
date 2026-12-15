@@ -81,7 +81,7 @@ func (r *StrategyRepository) List(_ context.Context, q domstrategy.ListQuery) ([
 	defer r.mu.RUnlock()
 	out := make([]*domstrategy.Strategy, 0, len(r.data))
 	for _, s := range r.data {
-		if !matches(s, q) {
+		if (q.BeforeID > 0 && s.ID >= q.BeforeID) || !matches(s, q) {
 			continue
 		}
 		cp := *s
@@ -174,6 +174,8 @@ func matches(s *domstrategy.Strategy, q domstrategy.ListQuery) bool {
 
 func sortStrategies(in []*domstrategy.Strategy, sortKey string) {
 	switch sortKey {
+	case "id_desc":
+		sort.Slice(in, func(i, j int) bool { return in[i].ID > in[j].ID })
 	case "favorite_count_desc":
 		sort.SliceStable(in, func(i, j int) bool { return in[i].FavoriteCount > in[j].FavoriteCount })
 	case "fork_count_desc":

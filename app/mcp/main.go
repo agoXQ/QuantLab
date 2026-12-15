@@ -3,8 +3,10 @@ package main
 
 import (
 	"database/sql"
+	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/control"
+	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"log"
 	"net/http"
 	"net/url"
@@ -61,6 +63,30 @@ func main() {
 		}
 		defer conn.Close()
 		config.Auth = transport.AccountAuth(store, userpb.NewUserServiceClient(conn))
+		if addr := os.Getenv("MCP_FORMULA_ADDR"); addr != "" {
+			creds, e := control.TLSCredentials(false, "quantlab-formula.internal")
+			if e != nil {
+				log.Fatal(e)
+			}
+			f, e := grpc.NewClient(addr, grpc.WithTransportCredentials(creds))
+			if e != nil {
+				log.Fatal(e)
+			}
+			defer f.Close()
+			config.Formula = formulapb.NewFormulaServiceClient(f)
+		}
+		if addr := os.Getenv("MCP_STRATEGY_ADDR"); addr != "" {
+			creds, e := control.TLSCredentials(false, "quantlab-strategy.internal")
+			if e != nil {
+				log.Fatal(e)
+			}
+			f, e := grpc.NewClient(addr, grpc.WithTransportCredentials(creds))
+			if e != nil {
+				log.Fatal(e)
+			}
+			defer f.Close()
+			config.Strategy = strategy.NewStrategyServiceClient(f)
+		}
 		routes.Handle("/oauth/", store.Handler())
 	}
 	routes.Handle("/", transport.Handler(config, nil))

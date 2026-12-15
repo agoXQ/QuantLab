@@ -3,13 +3,17 @@ package transport
 
 import (
 	"encoding/json"
+	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
+	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"net/http"
 	"strings"
 )
 
 type Config struct {
+	Strategy                 strategy.StrategyServiceClient
+	Formula                  pb.FormulaServiceClient
 	Enabled                  bool
 	Resource, Issuer, Origin string
 	Auth                     func(http.Handler) http.Handler
@@ -38,6 +42,11 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 	if c.Auth != nil {
 		protected = c.Auth(mcp.NewStreamableHTTPHandler(func(r *http.Request) *mcp.Server {
 			if a, ok := r.Context().Value(verifiedKey{}).(Access); ok {
+				a.Formula = c.Formula
+				a.Strategy = c.Strategy
+				if a.Strategy != nil {
+					a.Entitled = append(a.Entitled, "strategy:read")
+				}
 				return ResearchServer(a)
 			}
 			return server

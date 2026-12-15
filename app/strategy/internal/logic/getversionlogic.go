@@ -2,6 +2,7 @@ package logic
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/agoXQ/QuantLab/app/strategy/internal/svc"
 	"github.com/agoXQ/QuantLab/app/strategy/pb"
@@ -29,6 +30,15 @@ func (l *GetVersionLogic) GetVersion(in *pb.GetVersionRequest) (*pb.GetVersionRe
 	v, err := l.svcCtx.StrategySvc.GetVersion(l.ctx, in.VersionId)
 	if err != nil {
 		return nil, err
+	}
+	if ownerView(l.ctx) {
+		if fmt.Sprint(v.StrategyID) != requestField(l.ctx, "x-ql-strategy-id") {
+			return nil, ownerMissing
+		}
+		st, e := l.svcCtx.StrategySvc.Get(l.ctx, v.StrategyID)
+		if e != nil || userIDFromContext(l.ctx) <= 0 || st.AuthorID != userIDFromContext(l.ctx) {
+			return nil, ownerMissing
+		}
 	}
 	return &pb.GetVersionResponse{Version: versionToProto(v)}, nil
 }

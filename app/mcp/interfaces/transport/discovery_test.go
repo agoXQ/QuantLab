@@ -26,7 +26,7 @@ func TestDiscovery(t *testing.T) {
 	}
 	defer cs.Close()
 	tools, e := cs.ListTools(ctx, nil)
-	if e != nil || len(tools.Tools) != 1 || tools.Tools[0].Name != "capabilities" {
+	if e != nil || len(tools.Tools) != 2 || tools.Tools[1].Name != "research_guide" || tools.Tools[0].Name != "capabilities" {
 		t.Fatalf("expected capabilities, got %v %v", tools, e)
 	}
 	out, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: "capabilities", Arguments: map[string]any{}})

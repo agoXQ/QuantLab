@@ -5,8 +5,10 @@ import (
 	"context"
 	"crypto/tls"
 	"crypto/x509"
+	"database/sql"
 	"errors"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/mcp/domain/page"
 	"net"
 	"os"
 	"time"
@@ -46,7 +48,8 @@ func (s *Service) DecideConsent(_ context.Context, in *pb.Decision) (*pb.Redirec
 	return &pb.Redirect{RedirectUri: location}, nil
 }
 func (s *Service) ListGrants(ctx context.Context, in *pb.Subject) (*pb.Grants, error) {
-	rows, e := s.Store.DB.QueryContext(ctx, `SELECT g.id,g.client_id,g.scopes,g.expires_at,g.revoked_at IS NOT NULL,l.task_limit
+	rows, e := s.Store.DB.QueryContext(ctx, `SELECT g.id,g.client_id,g.scopes,g.expires_at,g.revoked_at IS NOT NULL,l.task_limit,
+ (SELECT max(occurred_at) FROM mcp.audit_events a WHERE a.owner_id=g.owner_id AND a.resource=g.resource AND a.client_id=g.client_id AND a.action NOT LIKE 'grant.%')
  FROM mcp.grants g JOIN mcp.authorization_limits l ON g.id=l.grant_id
  WHERE g.owner_id=$1 AND g.resource=$2 ORDER BY g.expires_at DESC,g.id`, in.Owner, s.Store.Resource)
 	if e != nil {
@@ -57,8 +60,12 @@ func (s *Service) ListGrants(ctx context.Context, in *pb.Subject) (*pb.Grants, e
 	for rows.Next() {
 		row := new(pb.Grant)
 		var expires time.Time
-		if e = rows.Scan(&row.GrantId, &row.ClientId, pq.Array(&row.Scopes), &expires, &row.Revoked, &row.TaskLimit); e != nil {
+		var last sql.NullTime
+		if e = rows.Scan(&row.GrantId, &row.ClientId, pq.Array(&row.Scopes), &expires, &row.Revoked, &row.TaskLimit, &last); e != nil {
 			return nil, unavailable
+		}
+		if last.Valid {
+			row.LastUsedAt = last.Time.UTC().Format(time.RFC3339)
 		}
 		row.ExpiresAt = expires.UTC().Format(time.RFC3339)
 		out.Items = append(out.Items, row)
@@ -121,4 +128,18 @@ func Serve(addr string, store oauth.Store) error {
 	server := grpc.NewServer(grpc.Creds(creds))
 	pb.RegisterMCPControlServer(server, &Service{Store: store})
 	return server.Serve(listener)
+}
+func (s *Service) ListAudit(ctx context.Context, in *pb.AuditQuery) (*pb.AuditPage, error) {
+	rows, next, e := s.Store.History(ctx, in.Owner, in.Filter, in.Cursor, int(in.Limit))
+	if errors.Is(e, page.Invalid) {
+		return nil, status.Error(codes.InvalidArgument, "invalid page")
+	}
+	if e != nil {
+		return nil, unavailable
+	}
+	out := &pb.AuditPage{NextCursor: next, HasMore: next != ""}
+	for _, v := range rows {
+		out.Items = append(out.Items, &pb.AuditEntry{RequestId: v.Request, ClientId: v.Client, Action: v.Action, Outcome: v.Outcome, OccurredAt: v.At.UTC().Format(time.RFC3339), UsageDelta: v.Delta})
+	}
+	return out, nil
 }

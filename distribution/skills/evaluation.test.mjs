@@ -20,3 +20,27 @@ test('five independent skill evaluation suites with six unique scenarios each',(
  }
  assert.equal(ids.size,30)
 })
+for (const suffix of ['generation','optimization']) {
+ test('formula '+suffix+' delivers runbook and checked example',()=>{
+  const dir=new URL('quantlab-formula-'+suffix+'/',root)
+  const files=readdirSync(dir)
+  assert.ok(files.includes('SKILL.md'),'missing runbook')
+  const guide=readFileSync(new URL('SKILL.md',dir),'utf8')
+  assert.ok(guide.startsWith('---\nname: quantlab-formula-'+suffix+'\n'))
+  const cases=JSON.parse(readFileSync(new URL('evaluation.json',dir)))
+  for(const tool of cases.required_tools)assert.ok(guide.includes(tool),tool)
+  const examples=readFileSync(new URL('examples/window.md',dir),'utf8')
+  const steps=readFileSync(new URL('references/validation.md',dir),'utf8')
+  assert.match(steps,/semantics_verified/)
+  if(suffix==='generation'){
+    assert.match(guide,/两轮/)
+    assert.match(examples,/REF\(HHV\(HIGH,60\),1\)/)
+    for(const phrase of ['相等','不足','名单'])assert.ok(examples.includes(phrase))
+  }else{
+    const [base,candidate]=examples.split('\n').filter(x=>x.startsWith('CLOSE'))
+    assert.equal(base.replace('20','30'),candidate)
+    assert.match(guide,/分别.*formula_check/)
+    assert.match(guide,/等价.*提速/)
+  }
+ })
+}

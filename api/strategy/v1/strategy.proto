@@ -8,6 +8,7 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service StrategyService {
+  rpc PreviewVersion(PreviewVersionRequest) returns (PreviewVersionResponse);
   rpc CreateStrategy(CreateStrategyRequest) returns (CreateStrategyResponse);
   rpc GetStrategy(GetStrategyRequest) returns (GetStrategyResponse);
   rpc RecordStrategyView(RecordStrategyViewRequest) returns (RecordStrategyViewResponse);
@@ -158,4 +159,20 @@ message VersionLabel {
   string version_no = 3;
   string title = 4;
   bool published = 5;
+}
+
+// A preview never allocates a strategy/version or changes the current pointer.
+message PreviewVersionRequest {
+  string title = 1;
+  StrategyVersion draft = 2;
+  string mode = 3;
+  int64 source_strategy_id = 4;
+  int64 source_version_id = 5;
+  int64 expected_current_id = 6;
+}
+message PreviewVersionResponse {
+  repeated string issues = 1;
+  map<string,string> sources = 2;
+  StrategyVersion baseline = 3;
+  string baseline_title = 4;
 }

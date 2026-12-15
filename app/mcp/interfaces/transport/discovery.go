@@ -3,13 +3,19 @@ package transport
 import (
 	"context"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
+	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"slices"
 	"sort"
 )
 
 type Access struct {
+	Strategy          strategy.StrategyServiceClient
+	Formula           pb.FormulaServiceClient
+	Secret            []byte
+	Middleware        mcp.Middleware
 	Owner             int64
 	Active            bool
 	Granted, Entitled []string
@@ -58,10 +64,30 @@ func ResearchServer(a Access) *mcp.Server {
 	if !a.allows() {
 		return srv
 	}
+	if a.Middleware != nil {
+		srv.AddReceivingMiddleware(a.Middleware)
+	}
 	catalog := contracts.Load()
 	caps := Capabilities{Hint: fmt.Sprintf("***%02d", a.Owner%100), SchemaVersion: "1.0", Protocol: catalog.Protocol,
 		GuideRevision: "unavailable", Scopes: a.scopeList(), Profiles: []string{"tdx_daily_v1"}, Available: []string{"capabilities"},
 		Unavailable: map[string]string{}, Remaining: a.Remaining, MaxInputBytes: 256 << 10}
+	if a.allows("research:guide") {
+		if a.Strategy != nil {
+			register(srv, catalog, "strategy_preview", "预览七项规则与私有保存影响。引用既有版本还需 strategy:read。无持久化。", a.preview)
+			caps.Available = append(caps.Available, "strategy_preview")
+		}
+		addGuide(srv, catalog)
+		if a.Formula != nil && len(a.Secret) >= 32 {
+			addFormula(srv, catalog, a)
+			caps.Available = append(caps.Available, "formula_functions", "formula_check")
+		}
+		caps.GuideRevision = revision
+		caps.Available = append(caps.Available, "research_guide")
+	}
+	if a.allows("strategy:read") && a.Strategy != nil && len(a.Secret) >= 32 {
+		addStrategy(srv, catalog, a)
+		caps.Available = append(caps.Available, "strategy_get", "strategy_list")
+	}
 	for name, spec := range catalog.Tools {
 		if slices.Contains(caps.Available, name) {
 			continue

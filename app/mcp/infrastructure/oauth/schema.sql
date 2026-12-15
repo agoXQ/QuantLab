@@ -27,3 +27,25 @@ CREATE TABLE IF NOT EXISTS mcp.oauth_transactions (
 CREATE TABLE IF NOT EXISTS mcp.authorization_limits (
  grant_id uuid PRIMARY KEY REFERENCES mcp.grants, task_limit integer NOT NULL CHECK(task_limit>=0)
 );
+
+CREATE TABLE IF NOT EXISTS mcp.audit_events (
+ seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ request_id uuid UNIQUE NOT NULL, owner_id bigint NOT NULL, client_id text NOT NULL,
+ resource text NOT NULL, action text NOT NULL, outcome text NOT NULL,
+ usage_delta integer NOT NULL DEFAULT 0, occurred_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS audit_by_owner ON mcp.audit_events(owner_id,resource,seq DESC);
+CREATE INDEX IF NOT EXISTS audit_rate ON mcp.audit_events(owner_id,occurred_at DESC);
+-- Consent and revocation must never commit without the corresponding receipt.
+CREATE OR REPLACE FUNCTION mcp.record_grant() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome)
+ VALUES(gen_random_uuid(),NEW.owner_id,NEW.client_id,NEW.resource,
+ CASE WHEN TG_OP='INSERT' THEN 'grant.create' ELSE 'grant.revoke' END,'ok');
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER grant_created AFTER INSERT ON mcp.grants
+ FOR EACH ROW EXECUTE FUNCTION mcp.record_grant();
+CREATE OR REPLACE TRIGGER grant_revoked AFTER UPDATE OF revoked_at ON mcp.grants
+ FOR EACH ROW WHEN (OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL)
+ EXECUTE FUNCTION mcp.record_grant();

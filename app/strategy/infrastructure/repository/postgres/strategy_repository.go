@@ -138,6 +138,10 @@ func (r *StrategyRepository) IncrementViewCount(ctx context.Context, id int64) (
 func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) ([]*domstrategy.Strategy, error) {
 	conditions := []string{"1 = 1"}
 	args := []any{}
+	if q.BeforeID > 0 {
+		args = append(args, q.BeforeID)
+		conditions = append(conditions, fmt.Sprintf("id < $%d", len(args)))
+	}
 	if q.AuthorID != 0 {
 		args = append(args, q.AuthorID)
 		conditions = append(conditions, fmt.Sprintf("author_id = $%d", len(args)))
@@ -173,6 +177,8 @@ func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) 
 
 	orderBy := "created_at DESC, id DESC"
 	switch q.Sort {
+	case "id_desc":
+		orderBy = "id DESC"
 	case "favorite_count_desc":
 		orderBy = "favorite_count DESC, id DESC"
 	case "fork_count_desc":
