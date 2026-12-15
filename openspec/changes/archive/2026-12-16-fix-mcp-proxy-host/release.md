@@ -1,0 +1,3 @@
+# ql-mcp-host-e65d480-01 待执行
+dev 复拉前后 042574a1c6272fbb0b9130c44fa546661a30b16c，线上 /etc/quantlab-mcp/public.inc 的 edbf078fd607f89ca35a5e1b4c621d6944ebb406825eabcb1b66a5ad0b61fd28 已按七处 HTTPS 与域名检查映射该基线。候选 e65d480f5fd263e4ffb908265efd718fa2ea7e65，制品 e4ecf2e3564e28032ff90213c0ffe47b82183eeafea8ffc62c73c63b92763c3c。仅 quantlab.wang 该片段。联合锁内重新核对版本、备份和原子替换，语法检查后平滑重载。握手或冒烟失败恢复原配置并重载。
+2026-12-16 02:09:30+08:00 SUCCESS ql-mcp-host-e65d480-01。锁内复拉 dev 仍为 042574a，备份 /etc/quantlab-mcp/host-e65d480.GCRgH791/original 及新配置校验通过。nginx -t、重载成功。匿名 POST 401，OAuth 发现及网页 200，Codex 0.139.0 初始化与 capabilities 成功，17 项可用，整次探测 10.02 秒。仅代理片段切换。回执 /private/tmp/ql-host-e65d480/receipt.log。

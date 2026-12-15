@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "change": "fix-mcp-proxy-host",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-mcp-proxy-host",
+          "generation": 1,
+          "base": "042574a1c6272fbb0b9130c44fa546661a30b16c",
+          "path": "/Users/agoxq/.codex/worktrees/ql-host-1216/QuantLab",
+          "branch": "codex/fix-mcp-proxy-host-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-mcp-proxy-host"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+          "tree": "f7ffb052d10abba113a047fdfcce56d4eb56c0cd",
+          "digest": "d8fb126d3d5ad947a9793963ead1b3b024c658e2ca9255e36710bedd449ebf4b",
+          "generation": 1,
+          "path": "/private/tmp/ql-host-e65d480/test",
+          "run": 1
+        },
+        {
+          "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+          "tree": "f7ffb052d10abba113a047fdfcce56d4eb56c0cd",
+          "digest": "d8fb126d3d5ad947a9793963ead1b3b024c658e2ca9255e36710bedd449ebf4b",
+          "generation": 1,
+          "path": "/private/tmp/ql-host-e65d480/build",
+          "run": 2
+        },
+        {
+          "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+          "tree": "f7ffb052d10abba113a047fdfcce56d4eb56c0cd",
+          "digest": "d8fb126d3d5ad947a9793963ead1b3b024c658e2ca9255e36710bedd449ebf4b",
+          "generation": 1,
+          "path": "/private/tmp/ql-host-e65d480/test2",
+          "run": 3
+        },
+        {
+          "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+          "tree": "f7ffb052d10abba113a047fdfcce56d4eb56c0cd",
+          "digest": "d8fb126d3d5ad947a9793963ead1b3b024c658e2ca9255e36710bedd449ebf4b",
+          "generation": 1,
+          "path": "/private/tmp/ql-host-e65d480/build2",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+          "base": "042574a1c6272fbb0b9130c44fa546661a30b16c",
+          "environment": "quantlab.wang",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -count=1 ./app/mcp/... + python3 deploy/production/mcp/test_release.py + sh ../fixture/test-proxy.sh",
+          "buildCommand": "取导出 public.inc 的精确 /mcp 段，接现网其余片段，验证单行差异",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44; nginx:1.28-alpine",
+          "result": "pass",
+          "file": "public.inc",
+          "artifact": "e4ecf2e3564e28032ff90213c0ffe47b82183eeafea8ffc62c73c63b92763c3c",
+          "guard": "mutex",
+          "attempt": "ql-mcp-host-e65d480-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 02:09:30+08:00 SUCCESS ql-mcp-host-e65d480-01"
+        }
+      ]
+    }
+  }
+}

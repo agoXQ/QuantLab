@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "change": "fix-mcp-proxy-host",
+  "approvals": [
+    {
+      "action": "td",
+      "repo": "QuantLab",
+      "date": "2026-12-16",
+      "status": "approved",
+      "scope": "0f19ded8c475bc32e06e42d57adbc0f0f9aa0df4291665995adcb500a09bbf9c",
+      "reference": "用户确认修复 Host 兼容性、保留安全防护、补代理回归并在上线后使用当前 Codex 无 Skills 实测。"
+    },
+    {
+      "action": "coding",
+      "scope": "da5430ba61308b7714622373165591869ffcc104c9160cfc3e6dfb45af07ddb6",
+      "reference": "2026-12-16 用户“确认，按此方案修复并上线后继续实测”，对应 v1 任务 1.1–1.2，仅调整 MCP 代理 Host，保留安全检查。",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "scope": "07d5771cc1c6418cf08aa30e672962528beb66aec795ec06f61222cd29230aea",
+      "reference": "2026-12-16 用户“验收该版本并立即上线”，e65d480，e4ecf2e3，quantlab.wang 仅代理片段，握手失败回切。",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "scope": "83d427c2a0de4bbfa728eecbcbd38d5fc0434e68f1823dfacdc9e9ab6d8e20a8",
+      "reference": "2026-12-16 用户“验收该版本并立即上线”，e65d480，e4ecf2e3，quantlab.wang 仅代理片段，握手失败回切。",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "e65d480f5fd263e4ffb908265efd718fa2ea7e65",
+      "base": "042574a1c6272fbb0b9130c44fa546661a30b16c",
+      "environment": "quantlab.wang",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "go test -count=1 ./app/mcp/... + python3 deploy/production/mcp/test_release.py + sh ../fixture/test-proxy.sh",
+      "buildCommand": "取导出 public.inc 的精确 /mcp 段，接现网其余片段，验证单行差异",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44; nginx:1.28-alpine",
+      "result": "pass",
+      "file": "public.inc",
+      "artifact": "e4ecf2e3564e28032ff90213c0ffe47b82183eeafea8ffc62c73c63b92763c3c",
+      "guard": "mutex",
+      "attempt": "ql-mcp-host-e65d480-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 02:09:30+08:00 SUCCESS ql-mcp-host-e65d480-01"
+    }
+  }
+}
