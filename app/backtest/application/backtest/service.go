@@ -68,6 +68,7 @@ type Service interface {
 
 // Dependencies bundles the ports the service needs.
 type Dependencies struct {
+	VerifyCoverage    func(context.Context, *backtestjob.BacktestJob) error
 	IndicatorVersions interface {
 		LatestIndicatorRevision(context.Context) (string, error)
 	}
@@ -125,62 +126,9 @@ func NewService(deps Dependencies) Service {
 
 // Create persists a new BacktestJob in the CREATED state.
 func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*CreateBacktestResult, error) {
-	if req.UserID <= 0 {
-		return nil, bterr.ErrInvalidJob
-	}
-	universe, err := s.resolveUniverse(ctx, req.Universe)
+	job, err := s.ResolveInputs(ctx, req)
 	if err != nil {
 		return nil, err
-	}
-	profile, err := formulaprofile.Parse(req.FormulaProfile)
-	if err != nil {
-		return nil, err
-	}
-	cfg := req.Config
-	cfg.Normalize()
-
-	job := &backtestjob.BacktestJob{
-		UserID:         req.UserID,
-		StrategyID:     req.StrategyID,
-		VersionID:      req.VersionID,
-		Name:           strings.TrimSpace(req.Name),
-		Formula:        strings.TrimSpace(req.Formula),
-		FormulaProfile: string(profile),
-		Universe:       universe,
-		Benchmark:      strings.TrimSpace(req.Benchmark),
-		DataVersion:    strings.TrimSpace(req.DataVersion),
-		InitialCapital: req.InitialCapital,
-		Range:          req.Range,
-		Config:         cfg,
-		Status:         valueobject.JobStatusCreated,
-		CreatedAt:      s.deps.Clock(),
-	}
-	if err := job.Validate(); err != nil {
-		return nil, err
-	}
-	if profile == formulaprofile.TDXDailyV1 && job.DataVersion == "" && s.deps.MarketVersions != nil {
-		job.DataVersion, err = s.deps.MarketVersions.LatestDataVersion(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("pin backtest price version: %w", err)
-		}
-	}
-	if profile == formulaprofile.TDXDailyV1 && s.deps.DailySnapshots != nil {
-		job.DailySnapshotID, err = s.deps.DailySnapshots.LatestDailySnapshot(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("pin backtest daily data: %w", err)
-		}
-	}
-	if profile == formulaprofile.TDXDailyV1 && job.UserID > 0 && s.deps.AccountSnapshots != nil {
-		job.AccountSnapshotID, err = s.deps.AccountSnapshots.LatestAccountSnapshot(ctx, job.UserID)
-		if err != nil {
-			return nil, fmt.Errorf("pin backtest account data: %w", err)
-		}
-	}
-	if profile == formulaprofile.TDXDailyV1 && s.deps.IndicatorVersions != nil {
-		job.IndicatorRevision, err = s.deps.IndicatorVersions.LatestIndicatorRevision(ctx)
-		if err != nil {
-			return nil, fmt.Errorf("pin backtest indicator library: %w", err)
-		}
 	}
 	if err := s.deps.Jobs.Create(ctx, job); err != nil {
 		return nil, err
@@ -336,4 +284,66 @@ func normaliseUniverse(in []string) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// ResolveInputs freezes the same normalized configuration and universe used by Create.
+func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) (*backtestjob.BacktestJob, error) {
+	if req.UserID <= 0 {
+		return nil, bterr.ErrInvalidJob
+	}
+	universe, err := s.resolveUniverse(ctx, req.Universe)
+	if err != nil {
+		return nil, err
+	}
+	profile, err := formulaprofile.Parse(req.FormulaProfile)
+	if err != nil {
+		return nil, err
+	}
+	cfg := req.Config
+	cfg.Normalize()
+
+	job := &backtestjob.BacktestJob{
+		UserID:         req.UserID,
+		StrategyID:     req.StrategyID,
+		VersionID:      req.VersionID,
+		Name:           strings.TrimSpace(req.Name),
+		Formula:        strings.TrimSpace(req.Formula),
+		FormulaProfile: string(profile),
+		Universe:       universe,
+		Benchmark:      strings.TrimSpace(req.Benchmark),
+		DataVersion:    strings.TrimSpace(req.DataVersion),
+		InitialCapital: req.InitialCapital,
+		Range:          req.Range,
+		Config:         cfg,
+		Status:         valueobject.JobStatusCreated,
+		CreatedAt:      s.deps.Clock(),
+	}
+	if err := job.Validate(); err != nil {
+		return nil, err
+	}
+	if profile == formulaprofile.TDXDailyV1 && job.DataVersion == "" && s.deps.MarketVersions != nil {
+		job.DataVersion, err = s.deps.MarketVersions.LatestDataVersion(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest price version: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && s.deps.DailySnapshots != nil {
+		job.DailySnapshotID, err = s.deps.DailySnapshots.LatestDailySnapshot(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest daily data: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && job.UserID > 0 && s.deps.AccountSnapshots != nil {
+		job.AccountSnapshotID, err = s.deps.AccountSnapshots.LatestAccountSnapshot(ctx, job.UserID)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest account data: %w", err)
+		}
+	}
+	if profile == formulaprofile.TDXDailyV1 && s.deps.IndicatorVersions != nil {
+		job.IndicatorRevision, err = s.deps.IndicatorVersions.LatestIndicatorRevision(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("pin backtest indicator library: %w", err)
+		}
+	}
+	return job, nil
 }

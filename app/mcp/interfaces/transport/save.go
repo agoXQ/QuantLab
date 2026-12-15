@@ -33,7 +33,27 @@ func (a Access) receipt(o oauth.Operation, e error) *mcp.CallToolResult {
 		data["confirm_url"] = a.Origin + "/mcp/confirm/" + o.Command
 		data["expires_at"] = o.Expires
 	}
-	if o.State == "succeeded" {
+	data["action"] = o.Action
+	if o.Action == "backtest_run" {
+		switch o.State {
+		case "succeeded":
+			data["reservation"] = "consumed"
+		case "rejected":
+			data["reservation"] = "released"
+		default:
+			data["reservation"] = "held"
+			data["retry_after_ms"] = 2000
+		}
+	}
+	if o.State == "succeeded" && o.Job > 0 {
+		data["job_id"] = fmt.Sprint(o.Job)
+		data["job_status"] = o.JobStatus
+		data["url"] = fmt.Sprintf("%s/backtests/%d", a.Origin, o.Job)
+		if o.Action == "backtest_run" {
+			data["usage_delta"] = 1
+			data["url"] = a.jobURL(o.Job)
+		}
+	} else if o.State == "succeeded" {
 		data["strategy_id"] = fmt.Sprint(o.Strategy)
 		data["version_id"] = fmt.Sprint(o.Version)
 		data["url"] = fmt.Sprintf("%s/strategies/%d/edit?version_id=%d", a.Origin, o.Strategy, o.Version)

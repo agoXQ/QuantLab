@@ -20,6 +20,8 @@ var Changed = errors.New("intent changed")
 
 type Operation struct {
 	Command, ID, Client, State, Digest, Reason string
+	Action, JobStatus                          string
+	Job                                        int64
 	Owner, Strategy, Version                   int64
 	Expires                                    time.Time
 	Payload                                    []byte
@@ -27,10 +29,10 @@ type Operation struct {
 }
 
 const opColumns = `o.command_id,o.operation_id,o.owner_id,o.client_id,o.state,o.digest,o.reason,o.expires_at,
- COALESCE(o.strategy_id,0),COALESCE(o.version_id,0),o.attempt`
+ COALESCE(o.strategy_id,0),COALESCE(o.version_id,0),o.attempt,o.action,COALESCE(o.job_id,0),o.job_status`
 
 func (o *Operation) fields() []any {
-	return []any{&o.Command, &o.ID, &o.Owner, &o.Client, &o.State, &o.Digest, &o.Reason, &o.Expires, &o.Strategy, &o.Version, &o.Attempt}
+	return []any{&o.Command, &o.ID, &o.Owner, &o.Client, &o.State, &o.Digest, &o.Reason, &o.Expires, &o.Strategy, &o.Version, &o.Attempt, &o.Action, &o.Job, &o.JobStatus}
 }
 func (s Store) crypt() (cipher.AEAD, error) {
 	if len(s.Secret) < 32 {
@@ -61,7 +63,7 @@ func (s Store) Lookup(ctx context.Context, p Principal, id string, hash []byte) 
 	err := s.DB.QueryRowContext(ctx, `SELECT `+opColumns+`,o.fingerprint FROM mcp.operations o JOIN mcp.grants g
  ON g.owner_id=o.owner_id AND g.client_id=o.client_id WHERE g.id=$1 AND o.operation_id=$2
  AND g.resource=$3 AND o.owner_id=$4 AND o.client_id=$5 AND g.revoked_at IS NULL AND g.expires_at>now()
- AND g.scopes @> ARRAY['research:guide','strategy:write'] AND (NOT o.needs_read OR 'strategy:read'=ANY(g.scopes))
+ AND ((o.action='strategy_save' AND g.scopes @> ARRAY['research:guide','strategy:write']) OR (o.action IN ('backtest_run','backtest_cancel') AND 'backtest:run'=ANY(g.scopes))) AND (NOT o.needs_read OR 'strategy:read'=ANY(g.scopes))
  AND (o.state<>'awaiting_confirmation' OR g.id=o.grant_id)`, p.Grant, id, s.Resource, p.Owner, p.Client).Scan(append(o.fields(), &saved)...)
 	if err != nil {
 		return Operation{}, err
@@ -163,13 +165,14 @@ func (s Store) Intent(ctx context.Context, owner int64, key string, decision *bo
 	return o, nil
 }
 
-func (s Store) Claim(ctx context.Context) (Operation, error) {
+func (s Store) Claim(ctx context.Context) (Operation, error) { return s.claim(ctx, false) }
+func (s Store) claim(ctx context.Context, compute bool) (Operation, error) {
 	var o Operation
 	var data []byte
 	e := s.DB.QueryRowContext(ctx, `UPDATE mcp.operations o SET attempt=attempt+1,state='dispatching',due=now()+interval '30 seconds'
- WHERE command_id=(SELECT command_id FROM mcp.operations WHERE action='strategy_save' AND due<=now()
+ WHERE command_id=(SELECT command_id FROM mcp.operations WHERE ((NOT $1 AND action='strategy_save') OR ($1 AND action IN ('backtest_run','backtest_cancel'))) AND due<=now()
  ORDER BY due LIMIT 1 FOR UPDATE SKIP LOCKED)
- RETURNING `+opColumns+`,payload`).Scan(append(o.fields(), &data)...)
+ RETURNING `+opColumns+`,payload`, compute).Scan(append(o.fields(), &data)...)
 	if e != nil {
 		return Operation{}, e
 	}
@@ -193,12 +196,12 @@ func (s Store) Resolve(ctx context.Context, o Operation, st, ver int64, reason s
 		}
 	} else if reason != "" {
 		state = "rejected"
-	} else if st < 1 || ver < 1 {
+	} else if o.Action == "strategy_save" && (st < 1 || ver < 1) || o.Action != "strategy_save" && o.Job < 1 {
 		return fmt.Errorf("missing version receipt")
 	}
-	_, e := s.DB.ExecContext(ctx, `UPDATE mcp.operations SET state=$3,strategy_id=NULLIF($4::bigint,0),version_id=NULLIF($5::bigint,0),reason=$6,
+	_, e := s.DB.ExecContext(ctx, `UPDATE mcp.operations SET job_id=NULLIF($8::bigint,0),job_status=$9,state=$3,strategy_id=NULLIF($4::bigint,0),version_id=NULLIF($5::bigint,0),reason=$6,
  due=now()+$7::integer*interval '1 second',payload=CASE WHEN $3='reconciling' THEN payload END
- WHERE command_id=$1 AND attempt=$2 AND state='dispatching'`, o.Command, o.Attempt, state, st, ver, reason, delay)
+ WHERE command_id=$1 AND attempt=$2 AND state='dispatching'`, o.Command, o.Attempt, state, st, ver, reason, delay, o.Job, o.JobStatus)
 	return e
 }
 func (s Store) Expire(ctx context.Context) error {

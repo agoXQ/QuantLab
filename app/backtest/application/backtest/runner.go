@@ -214,7 +214,34 @@ func (s *service) executeJob(ctx context.Context, requested *backtestjob.Backtes
 	defer s.closeRun(job.ID, run)
 	s.publish(ctx, domevent.EventBacktestStarted, job.ID, domevent.BacktestStartedPayload{JobID: job.ID})
 
-	result, runErr := s.runJob(run.ctx, job)
+	outputCtx := run.ctx
+	if job.Generation > 0 {
+		store, ok := s.deps.Jobs.(interface {
+			BeginOutput(context.Context, *backtestjob.BacktestJob) (context.Context, func(), error)
+		})
+		if !ok {
+			return nil, bterr.ErrInvalidStateTransition
+		}
+		var cleanup func()
+		outputCtx, cleanup, err = store.BeginOutput(run.ctx, job)
+		if err != nil {
+			return nil, s.finishRun(ctx, run, job, err)
+		}
+		defer cleanup()
+		ctx = outputCtx
+	}
+	if job.Generation > 0 {
+		if s.deps.VerifyCoverage == nil {
+			return nil, s.finishRun(ctx, run, job, bterr.ErrInvalidConfig)
+		}
+		if err = s.deps.VerifyCoverage(outputCtx, job); err != nil {
+			return nil, s.finishRun(ctx, run, job, err)
+		}
+	}
+	result, runErr := s.runJob(outputCtx, job)
+	if runErr == nil && job.Generation > 0 {
+		runErr = s.deps.VerifyCoverage(outputCtx, job)
+	}
 	runErr = s.finishRun(ctx, run, job, runErr)
 	if errors.Is(runErr, errJobCancelled) {
 		// The cancelling request owns the persisted reason and event.
@@ -472,6 +499,13 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			loadStart, loadEnd := calendar[windowStart], calendar[windowEnd-1]
 			if windowStart == 0 && !job.Range.Start.IsZero() {
 				loadStart = job.Range.Start
+				if job.Generation > 0 {
+					warmup, err := valueobject.ParseDate(job.Config.WarmupStart)
+					if err != nil || warmup.After(loadStart) {
+						return nil, bterr.ErrInvalidConfig
+					}
+					loadStart = warmup
+				}
 			} else if windowStart > 0 {
 				loadStart = calendar[windowStart-1].AddDate(0, 0, 1)
 			}

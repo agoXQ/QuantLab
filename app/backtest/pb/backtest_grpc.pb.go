@@ -19,6 +19,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BacktestService_Preflight_FullMethodName           = "/backtest.BacktestService/Preflight"
+	BacktestService_CreateFromPreview_FullMethodName   = "/backtest.BacktestService/CreateFromPreview"
+	BacktestService_CancelByCommand_FullMethodName     = "/backtest.BacktestService/CancelByCommand"
+	BacktestService_GetCommandResult_FullMethodName    = "/backtest.BacktestService/GetCommandResult"
+	BacktestService_ResearchJobs_FullMethodName        = "/backtest.BacktestService/ResearchJobs"
 	BacktestService_CreateBacktest_FullMethodName      = "/backtest.BacktestService/CreateBacktest"
 	BacktestService_GetBacktest_FullMethodName         = "/backtest.BacktestService/GetBacktest"
 	BacktestService_CancelBacktest_FullMethodName      = "/backtest.BacktestService/CancelBacktest"
@@ -37,6 +42,11 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BacktestServiceClient interface {
+	Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error)
+	CreateFromPreview(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
+	CancelByCommand(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
+	GetCommandResult(ctx context.Context, in *ReceiptQuery, opts ...grpc.CallOption) (*ResearchReceipt, error)
+	ResearchJobs(ctx context.Context, in *ResearchFilter, opts ...grpc.CallOption) (*ResearchPage, error)
 	CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error)
 	GetBacktest(ctx context.Context, in *GetBacktestRequest, opts ...grpc.CallOption) (*GetBacktestResponse, error)
 	CancelBacktest(ctx context.Context, in *CancelBacktestRequest, opts ...grpc.CallOption) (*CancelBacktestResponse, error)
@@ -57,6 +67,56 @@ type backtestServiceClient struct {
 
 func NewBacktestServiceClient(cc grpc.ClientConnInterface) BacktestServiceClient {
 	return &backtestServiceClient{cc}
+}
+
+func (c *backtestServiceClient) Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreflightResult)
+	err := c.cc.Invoke(ctx, BacktestService_Preflight_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) CreateFromPreview(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResearchReceipt)
+	err := c.cc.Invoke(ctx, BacktestService_CreateFromPreview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) CancelByCommand(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResearchReceipt)
+	err := c.cc.Invoke(ctx, BacktestService_CancelByCommand_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) GetCommandResult(ctx context.Context, in *ReceiptQuery, opts ...grpc.CallOption) (*ResearchReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResearchReceipt)
+	err := c.cc.Invoke(ctx, BacktestService_GetCommandResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) ResearchJobs(ctx context.Context, in *ResearchFilter, opts ...grpc.CallOption) (*ResearchPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResearchPage)
+	err := c.cc.Invoke(ctx, BacktestService_ResearchJobs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *backtestServiceClient) CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error) {
@@ -183,6 +243,11 @@ func (c *backtestServiceClient) GetDashboardMetrics(ctx context.Context, in *Get
 // All implementations must embed UnimplementedBacktestServiceServer
 // for forward compatibility.
 type BacktestServiceServer interface {
+	Preflight(context.Context, *ResearchPreview) (*PreflightResult, error)
+	CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error)
+	CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error)
+	GetCommandResult(context.Context, *ReceiptQuery) (*ResearchReceipt, error)
+	ResearchJobs(context.Context, *ResearchFilter) (*ResearchPage, error)
 	CreateBacktest(context.Context, *CreateBacktestRequest) (*CreateBacktestResponse, error)
 	GetBacktest(context.Context, *GetBacktestRequest) (*GetBacktestResponse, error)
 	CancelBacktest(context.Context, *CancelBacktestRequest) (*CancelBacktestResponse, error)
@@ -205,6 +270,21 @@ type BacktestServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBacktestServiceServer struct{}
 
+func (UnimplementedBacktestServiceServer) Preflight(context.Context, *ResearchPreview) (*PreflightResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method Preflight not implemented")
+}
+func (UnimplementedBacktestServiceServer) CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateFromPreview not implemented")
+}
+func (UnimplementedBacktestServiceServer) CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelByCommand not implemented")
+}
+func (UnimplementedBacktestServiceServer) GetCommandResult(context.Context, *ReceiptQuery) (*ResearchReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCommandResult not implemented")
+}
+func (UnimplementedBacktestServiceServer) ResearchJobs(context.Context, *ResearchFilter) (*ResearchPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResearchJobs not implemented")
+}
 func (UnimplementedBacktestServiceServer) CreateBacktest(context.Context, *CreateBacktestRequest) (*CreateBacktestResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateBacktest not implemented")
 }
@@ -260,6 +340,96 @@ func RegisterBacktestServiceServer(s grpc.ServiceRegistrar, srv BacktestServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BacktestService_ServiceDesc, srv)
+}
+
+func _BacktestService_Preflight_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResearchPreview)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).Preflight(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_Preflight_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).Preflight(ctx, req.(*ResearchPreview))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_CreateFromPreview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResearchCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).CreateFromPreview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_CreateFromPreview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).CreateFromPreview(ctx, req.(*ResearchCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_CancelByCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResearchCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).CancelByCommand(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_CancelByCommand_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).CancelByCommand(ctx, req.(*ResearchCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_GetCommandResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReceiptQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).GetCommandResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_GetCommandResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).GetCommandResult(ctx, req.(*ReceiptQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_ResearchJobs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResearchFilter)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).ResearchJobs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_ResearchJobs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).ResearchJobs(ctx, req.(*ResearchFilter))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BacktestService_CreateBacktest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -485,6 +655,26 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "backtest.BacktestService",
 	HandlerType: (*BacktestServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Preflight",
+			Handler:    _BacktestService_Preflight_Handler,
+		},
+		{
+			MethodName: "CreateFromPreview",
+			Handler:    _BacktestService_CreateFromPreview_Handler,
+		},
+		{
+			MethodName: "CancelByCommand",
+			Handler:    _BacktestService_CancelByCommand_Handler,
+		},
+		{
+			MethodName: "GetCommandResult",
+			Handler:    _BacktestService_GetCommandResult_Handler,
+		},
+		{
+			MethodName: "ResearchJobs",
+			Handler:    _BacktestService_ResearchJobs_Handler,
+		},
 		{
 			MethodName: "CreateBacktest",
 			Handler:    _BacktestService_CreateBacktest_Handler,

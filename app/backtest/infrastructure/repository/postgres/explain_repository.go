@@ -71,7 +71,7 @@ func (r *ExplainRepository) BulkInsert(ctx context.Context, logs []explain.Daily
 		if err != nil {
 			return fmt.Errorf("marshal trades: %w", err)
 		}
-		if _, err := r.db.ExecContext(ctx, stmt,
+		if _, err := output(ctx, r.db).ExecContext(ctx, stmt,
 			log.JobID, log.TradeDate, log.UniverseSize, log.Evaluated, log.ExecutionMode, nullableString(log.RebalanceReason),
 			buySignals, sellSignals, rankingSignals, submittedOrders, matchedOrders, trades,
 			log.PortfolioSnapshot.Cash, log.PortfolioSnapshot.MarketValue, log.PortfolioSnapshot.TotalAsset, log.PortfolioSnapshot.PositionCount,

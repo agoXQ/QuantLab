@@ -1,0 +1,382 @@
+//go:build integration
+
+package tests
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"fmt"
+	app "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/security"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
+	"github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
+	queue "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory"
+	pg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/server"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
+	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/interfaces/handler"
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	mp "github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
+	"github.com/agoXQ/QuantLab/app/mcp/interfaces/transport"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
+	"github.com/google/uuid"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/test/bufconn"
+	"net"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+	"time"
+)
+
+func check(t *testing.T, e error) {
+	t.Helper()
+	if e != nil {
+		t.Fatal(e)
+	}
+}
+func setupBudget(t *testing.T, db *sql.DB, owner int64, n int) (oauth.Store, oauth.Principal) {
+	s := oauth.Store{DB: db, Resource: "https://ql.example/mcp", Secret: []byte(strings.Repeat("k", 32))}
+	p := oauth.Principal{Owner: owner, Client: uuid.NewString(), Grant: uuid.NewString(), Scopes: []string{"strategy:read", "backtest:run", "backtest:read"}}
+	check(t, s.Register(p.Client, "https://host.example/cb"))
+	_, e := db.Exec("INSERT INTO mcp.compute_limits VALUES($1,$2,now()+interval '1 hour')", owner, n)
+	check(t, e)
+	_, e = db.Exec("INSERT INTO mcp.grants(id,owner_id,client_id,resource,scopes,expires_at) VALUES($1,$2,$3,$4,'{strategy:read,backtest:run,backtest:read}',now()+interval '1 hour')", p.Grant, p.Owner, p.Client, s.Resource)
+	check(t, e)
+	_, e = db.Exec("INSERT INTO mcp.authorization_limits VALUES($1,$2)", p.Grant, n)
+	check(t, e)
+	return s, p
+}
+func TestResearchBudget(t *testing.T) {
+	ctx := t.Context()
+	db := researchDB(t)
+	s, p := setupBudget(t, db, 912, 1)
+	accept := func() error {
+		id := uuid.NewString()
+		if e := s.Remember(ctx, p, id, "digest", time.Now().Add(time.Minute).UnixMilli()); e != nil {
+			return e
+		}
+		_, e := s.Accept(ctx, p, uuid.NewString(), []byte(id), oauth.Compute{Preview: id, Digest: "digest"})
+		return e
+	}
+	ch := make(chan error, 2)
+	for range 2 {
+		go func() { ch <- accept() }()
+	}
+	a, b := <-ch, <-ch
+	if a != nil {
+		a, b = b, a
+	}
+	if a != nil || b != oauth.Budget {
+		t.Fatal(a, b)
+	}
+	o, e := s.ClaimCompute(ctx)
+	check(t, e)
+	check(t, s.Resolve(ctx, o, 0, 0, "UNKNOWN"))
+	_, e = db.Exec("UPDATE mcp.usage_ledger SET period=period-1,created_at=now()-interval '6 minutes' WHERE owner_id=912")
+	check(t, e)
+	if n, e := s.Overdue(ctx); e != nil || n != 1 {
+		t.Fatal(n, e)
+	}
+	if e = accept(); e != oauth.Budget {
+		t.Fatal("grant reset overnight", e)
+	}
+	_, e = db.Exec("UPDATE mcp.operations SET due=now() WHERE command_id=$1", o.Command)
+	check(t, e)
+	o, e = s.ClaimCompute(ctx)
+	check(t, e)
+	check(t, s.Resolve(ctx, o, 0, 0, "REJECTED"))
+	o.Job = 99
+	check(t, s.Resolve(ctx, o, 0, 0, ""))
+	if n, e := s.Balance(ctx, p); n != 1 || e != nil {
+		t.Fatal(n, e)
+	}
+	_, e = db.Exec("UPDATE mcp.compute_limits SET expires_at=now() WHERE owner_id=912")
+	check(t, e)
+	if e = accept(); e != oauth.Budget {
+		t.Fatal("expired budget", e)
+	}
+}
+
+type researchSource struct {
+	v *strategysync.StrategySnapshot
+}
+
+func (r researchSource) Resolve(_ context.Context, _, _ int64) (*strategysync.StrategySnapshot, error) {
+	return r.v, nil
+}
+func (r researchSource) LatestDataVersion(context.Context) (string, error) { return "price-test", nil }
+
+type dropped struct {
+	bt.BacktestServiceClient
+	calls int
+}
+
+func (d *dropped) CreateFromPreview(ctx context.Context, q *bt.ResearchCommand, opts ...grpc.CallOption) (*bt.ResearchReceipt, error) {
+	d.calls++
+	r, e := d.BacktestServiceClient.CreateFromPreview(ctx, q, opts...)
+	if e == nil && r.State == "committed" {
+		return nil, errors.New("reply lost")
+	}
+	return r, e
+}
+func TestResearchRun(t *testing.T) {
+	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("s", 32))
+	ctx := t.Context()
+	db := researchDB(t)
+	s, p := setupBudget(t, db, 913, 5)
+	check(t, market.EnsureSchema(ctx, db))
+	runSQL := func(q string, a ...any) { t.Helper(); _, e := db.Exec(q, a...); check(t, e) }
+	runSQL(`INSERT INTO security(stock_code,listing_date) VALUES('000001','2023-01-01'),('000002','2025-01-01');
+ INSERT INTO trading_calendar SELECT d,true,now() FROM generate_series('2024-01-01'::date,'2024-04-12'::date,'1 day') d;
+ INSERT INTO market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version)
+ SELECT '000001',trade_date,'day',10,11,9,10,CASE WHEN trade_date='2024-04-02' THEN 0 ELSE 100 END,'price-test' FROM trading_calendar`)
+	cov := &mp.CoverageRequest{Codes: []string{"000001", "000002"}, Start: "2024-04-01", End: "2024-04-12", Warmup: 60, DataVersion: "price-test"}
+	c, e := market.CheckResearchCoverage(ctx, db, cov)
+	check(t, e)
+	if !c.Ready || c.Suspended != 1 || c.Unlisted != 72 || c.OptionalMissing != 72 {
+		t.Fatal(c)
+	}
+	cov.Required = []string{"amount"}
+	c, e = market.CheckResearchCoverage(ctx, db, cov)
+	check(t, e)
+	if c.Ready || c.Missing != 72 {
+		t.Fatal(c)
+	}
+	cov.Required = nil
+	cov.Warmup = 120
+	c, e = market.CheckResearchCoverage(ctx, db, cov)
+	check(t, e)
+	if c.Reason != "CALENDAR_GAP" {
+		t.Fatal(c)
+	}
+	fx := newFixture(t)
+	calendar := daily(time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC), 12)
+	bars := linearBars(calendar, 25, 0.4)
+	fx.provider.SetBars("000001", bars)
+	fx.provider.SetCalendar(calendar)
+	fx.formula.SetBars("000001", formulaBars(bars))
+	source := researchSource{&strategysync.StrategySnapshot{StrategyID: 1, VersionID: 2, AuthorID: p.Owner, FormulaText: "CLOSE > 1", FormulaProfile: "tdx_daily_v1"}}
+	repo := pg.NewJobRepository(db)
+	engine := app.NewService(app.Dependencies{VerifyCoverage: svc.VerifyCoverage(db, "pre"), Jobs: repo, Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db), Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db), Explains: pg.NewExplainRepository(db), Executor: fx.executor, Matching: matching.NewNextOpenEngine(matching.EngineConfig{}), MarketData: fx.provider, MarketVersions: source, Securities: security.StaticSource{Codes: []string{"000001"}}})
+	l := bufconn.Listen(1 << 20)
+	g := grpc.NewServer()
+	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(&svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}))
+	go g.Serve(l)
+	defer g.Stop()
+	conn, e := grpc.NewClient("passthrough:///local", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return l.Dial() }))
+	check(t, e)
+	defer conn.Close()
+	client := bt.NewBacktestServiceClient(conn)
+	type obj = map[string]any
+	connect := func() *mcp.ClientSession {
+		srv := transport.ResearchServer(transport.Access{Backtest: client, Owner: p.Owner, Active: true, Principal: p, Origin: "https://ql.example", Store: &s, Granted: p.Scopes, Entitled: p.Scopes, Secret: s.Secret})
+		a, b := mcp.NewInMemoryTransports()
+		ss, e := srv.Connect(ctx, a, nil)
+		check(t, e)
+		t.Cleanup(func() { ss.Close() })
+		cs, e := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, b, nil)
+		check(t, e)
+		t.Cleanup(func() { cs.Close() })
+		return cs
+	}
+	cs := connect()
+	call := func(name string, in obj) obj {
+		t.Helper()
+		r, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: in})
+		check(t, e)
+		if r.IsError {
+			t.Fatal(name, r.StructuredContent)
+		}
+		return r.StructuredContent.(obj)
+	}
+	args := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End}
+	preview := func() obj { return call("backtest_preview", args) }
+	args["version_id"] = "99"
+	if preview()["reason"] != "NOT_FOUND" {
+		t.Fatal("mismatched version")
+	}
+	args["version_id"] = "2"
+	source.v.FormulaProfile = "quantlab_v1"
+	if preview()["reason"] != "PROFILE_RETIRED" {
+		t.Fatal("legacy")
+	}
+	source.v.FormulaProfile = "tdx_daily_v1"
+	source.v.TradingPlan = &tradingplan.Plan{Version: 2}
+	args["options"] = obj{"execution_mode": "trading"}
+	if preview()["reason"] != "PLAN_CONFLICT" {
+		t.Fatal("override")
+	}
+	delete(args, "options")
+	source.v.TradingPlan = &tradingplan.Plan{Version: 2, EntryMode: "direct", ExitMode: "external", PositionMode: "equal", MaxPositions: 3, BuySteps: []*tradingplan.Step{{Ratio: 1}}}
+	if r := preview(); r["valid"] != true {
+		t.Fatal("plan", r)
+	}
+	source.v.TradingPlan = nil
+	source.v.FormulaText = "CLOSE > REF(HHV(HIGH,80),1)"
+	if r := preview(); r["coverage"].(obj)["warmup_start"] != "2024-01-11" {
+		t.Error("long expression truncated to default 60 bars")
+	}
+	source.v.FormulaText = "CLOSE > 1"
+	submit := func() obj {
+		v := preview()
+		if v["valid"] != true || v["can_submit"] != true || v["remaining"].(float64) < 1 {
+			t.Fatal(v)
+		}
+		in := obj{"operation_id": uuid.NewString(), "preview_id": v["preview_id"], "digest": v["digest"]}
+		if r := call("backtest_run", in); r["state"] != "accepted" {
+			t.Fatal(r)
+		}
+		return in
+	}
+	op := func(in obj) obj { return call("operation_get", obj{"operation_id": in["operation_id"]}) }
+	drift := submit()
+	if _, e = s.Accept(ctx, p, uuid.NewString(), []byte("duplicate"), oauth.Compute{Preview: drift["preview_id"].(string), Digest: drift["digest"].(string)}); e != oauth.Stale {
+		t.Fatal("preview reused", e)
+	}
+	runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
+	check(t, transport.DispatchCompute(ctx, s, client))
+	if r := op(drift); r["reason"] != "SNAPSHOT_UNAVAILABLE" || r["reservation"] != "released" {
+		t.Fatal(r)
+	}
+	if n, e := s.Balance(ctx, p); n != 5 || e != nil {
+		t.Fatal(n, e)
+	}
+	expired := submit()
+	runSQL("UPDATE backtest_preflight SET expires_at=now()-interval '1 hour' WHERE id=$1", expired["preview_id"])
+	check(t, transport.DispatchCompute(ctx, s, client))
+	if r := op(expired); r["state"] != "rejected" {
+		t.Fatal(r)
+	}
+	in := submit()
+	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])
+	lost := &dropped{BacktestServiceClient: client}
+	check(t, transport.DispatchCompute(ctx, s, lost))
+	cs.Close()
+	cs = connect()
+	if r := op(in); r["state"] != "reconciling" || r["reservation"] != "held" {
+		t.Fatal(r)
+	}
+	runSQL("UPDATE mcp.operations SET due=now() WHERE operation_id=$1", in["operation_id"])
+	check(t, transport.DispatchCompute(ctx, s, lost))
+	saved := op(in)
+	if lost.calls != 1 || saved["reservation"] != "consumed" || saved["usage_delta"] != float64(1) || call("backtest_run", in)["job_id"] != saved["job_id"] {
+		t.Fatal(saved)
+	}
+	if r := call("backtest_list", obj{"operation_id": in["operation_id"]}); r["count"] != float64(1) {
+		t.Fatal(r)
+	}
+	status := func(r obj) obj { return call("backtest_status", obj{"job_id": r["job_id"]}) }
+	if r := status(saved); r["report_state"] != "REPORT_PENDING" || r["status"] != "created" {
+		t.Fatal(r)
+	}
+	id, e := repo.NextDelivery(ctx)
+	check(t, e)
+	if fmt.Sprint(id) != saved["job_id"] {
+		t.Fatal(id, saved)
+	}
+	runSQL("UPDATE backtest_dispatch SET due=now() WHERE job_id=$1", id)
+	if again, e := pg.NewJobRepository(db).NextDelivery(ctx); e != nil || again != id {
+		t.Fatal("lost queue", again, e)
+	}
+	check(t, engine.RunQueued(ctx, id))
+	check(t, engine.RunQueued(ctx, id))
+	if r := status(saved); r["status"] != "completed" || r["report_ready"] != true {
+		t.Fatal(r)
+	}
+	late := obj{"operation_id": uuid.NewString(), "job_id": saved["job_id"]}
+	call("backtest_cancel", late)
+	check(t, transport.DispatchCompute(ctx, s, client))
+	if r := op(late); r["job_status"] != "completed" || r["usage_delta"] != float64(0) {
+		t.Fatal(r)
+	}
+	committed, e := pg.NewReportRepository(db).Get(ctx, id)
+	check(t, e)
+	for _, cancel := range []bool{false, true} {
+		run := submit()
+		check(t, transport.DispatchCompute(ctx, s, client))
+		row := op(run)
+		id, e = repo.NextDelivery(ctx)
+		check(t, e)
+		j, e := repo.Get(ctx, id)
+		check(t, e)
+		check(t, j.MarkRunning(time.Now()))
+		ok, e := repo.ClaimRun(ctx, j)
+		check(t, e)
+		if !ok {
+			t.Fatal("claim")
+		}
+		if again, e := repo.ClaimRun(ctx, j); e != nil || again {
+			t.Fatal("duplicate claim", e)
+		}
+		check(t, repo.Renew(ctx, id, j.Generation))
+		out, closeOut, e := repo.BeginOutput(ctx, j)
+		check(t, e)
+		committed.JobID = id
+		check(t, pg.NewReportRepository(db).Save(out, committed))
+		var visible bool
+		check(t, db.QueryRow("SELECT EXISTS(SELECT FROM backtest_report WHERE job_id=$1)", id).Scan(&visible))
+		if visible {
+			t.Fatal("uncommitted report leaked")
+		}
+		want := "failed"
+		if cancel {
+			want = "cancelled"
+			args := obj{"operation_id": uuid.NewString(), "job_id": row["job_id"]}
+			call("backtest_cancel", args)
+			check(t, transport.DispatchCompute(ctx, s, client))
+			if op(args)["usage_delta"] != float64(0) {
+				t.Fatal(op(args))
+			}
+		} else {
+			runSQL("UPDATE backtest_dispatch SET lease_until=now() WHERE job_id=$1", id)
+			_, e = repo.NextDelivery(ctx)
+			check(t, e)
+		}
+		check(t, j.MarkCompleted(time.Now()))
+		if e = repo.Update(out, j); e == nil {
+			t.Fatal("late completion")
+		}
+		closeOut()
+		check(t, db.QueryRow("SELECT EXISTS(SELECT FROM backtest_report WHERE job_id=$1)", id).Scan(&visible))
+		if visible {
+			t.Fatal("stale report survived")
+		}
+		if r := status(row); r["status"] != want || r["usage_delta"] != float64(1) || r["report_ready"] == true {
+			t.Fatal(r)
+		}
+	}
+	if n, e := s.Balance(ctx, p); e != nil || n != 2 {
+		t.Fatal(n, e)
+	}
+	first := call("backtest_list", obj{"page": obj{"limit": 1}})
+	second := call("backtest_list", obj{"page": obj{"limit": 1, "cursor": first["next_cursor"]}})
+	if first["items"].([]any)[0].(obj)["job_id"] == second["items"].([]any)[0].(obj)["job_id"] {
+		t.Fatal("cursor repeated a job")
+	}
+	runSQL("UPDATE mcp.grants SET revoked_at=now() WHERE id=$1", p.Grant)
+	if _, e = s.Lookup(ctx, p, in["operation_id"].(string), nil); e != sql.ErrNoRows {
+		t.Fatal("revoked access", e)
+	}
+	webctx := metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", fmt.Sprint(p.Owner)))
+	if root := os.Getenv("MCP_BROWSER_ROOT"); root != "" {
+		web := httptest.NewServer(handler.ResearchFixture(client, p.Owner))
+		defer web.Close()
+		cmd := exec.CommandContext(ctx, "node", "scripts/mcp.save.mjs", web.URL, fmt.Sprintf("/backtests/%d?source=mcp", id))
+		cmd.Dir = root
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatal(string(out), err)
+		}
+	}
+	if r, e := client.GetBacktest(webctx, &bt.GetBacktestRequest{JobId: id}); e != nil || r.Job.Id != id {
+		t.Fatal(r, e)
+	}
+}

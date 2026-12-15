@@ -3,6 +3,7 @@ package transport
 import (
 	"context"
 	"fmt"
+	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
@@ -13,6 +14,8 @@ import (
 )
 
 type Access struct {
+	Backtest          bt.BacktestServiceClient
+	StopRuns          bool
 	Store             *oauth.Store
 	Principal         oauth.Principal
 	Origin            string
@@ -86,8 +89,7 @@ func ResearchServer(a Access) *mcp.Server {
 				caps.Available = append(caps.Available, "strategy_save")
 				register(srv, catalog, "strategy_save", "仅发起私有保存确认。必须由用户在网页决定，重试复用 operation_id。", a.save)
 			}
-			register(srv, catalog, "operation_get", "按操作原权限读取保存状态与版本回执。", a.operation)
-			caps.Available = append(caps.Available, "operation_get")
+
 		}
 		addGuide(srv, catalog)
 		if a.Formula != nil && len(a.Secret) >= 32 {
@@ -101,6 +103,7 @@ func ResearchServer(a Access) *mcp.Server {
 		addStrategy(srv, catalog, a)
 		caps.Available = append(caps.Available, "strategy_get", "strategy_list")
 	}
+	a.addCompute(srv, catalog, &caps)
 	for name, spec := range catalog.Tools {
 		if slices.Contains(caps.Available, name) {
 			continue

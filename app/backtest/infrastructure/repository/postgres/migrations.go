@@ -66,6 +66,21 @@ CREATE TABLE IF NOT EXISTS backtest_replay_migration (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS backtest_preflight(
+ id uuid PRIMARY KEY,owner_id bigint NOT NULL,client_id text NOT NULL,grant_id uuid NOT NULL,digest text NOT NULL,
+ body bytea,created_at timestamptz NOT NULL DEFAULT now(),expires_at timestamptz NOT NULL,command_id uuid UNIQUE
+);
+CREATE TABLE IF NOT EXISTS backtest_command_receipt(
+ command_id uuid PRIMARY KEY,owner_id bigint NOT NULL,fingerprint bytea NOT NULL,
+ job_id bigint NOT NULL,job_status text NOT NULL,reason text NOT NULL,action text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS backtest_dispatch(
+ job_id bigint PRIMARY KEY REFERENCES backtest_job ON DELETE CASCADE, due timestamptz DEFAULT now(),
+ generation bigint NOT NULL DEFAULT 0, lease_until timestamptz, input_digest text NOT NULL, coverage text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS dispatch_due ON backtest_dispatch(due) WHERE due IS NOT NULL;
 CREATE TABLE IF NOT EXISTS backtest_order (
     id              BIGSERIAL PRIMARY KEY,
     job_id          BIGINT NOT NULL REFERENCES backtest_job(id) ON DELETE CASCADE,

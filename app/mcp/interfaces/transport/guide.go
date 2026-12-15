@@ -42,6 +42,10 @@ func failure(id, code string, after int) *mcp.CallToolResult {
 		detail["next_action"] = "request_minimum_scope"
 	case "BASE_CHANGED":
 		detail["next_action"] = "refresh_and_preview"
+	case "QUOTA_EXCEEDED":
+		detail["next_action"] = "review_remaining_budget"
+	case "PREVIEW_EXPIRED_OR_USED":
+		detail["next_action"] = "check_existing_operation_then_preview"
 	case "PROFILE_RETIRED":
 		detail["next_action"] = "review_migration"
 	}

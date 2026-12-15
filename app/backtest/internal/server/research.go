@@ -1,0 +1,369 @@
+package server
+
+import (
+	"bytes"
+	"context"
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	app "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
+	vo "github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	pg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
+	"os"
+
+	"time"
+
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
+	"github.com/google/uuid"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+	"strconv"
+)
+
+var denied = status.Error(codes.PermissionDenied, "research unavailable")
+var unavailable = status.Error(codes.Unavailable, "research temporarily unavailable")
+
+func (s *BacktestServiceServer) owner(ctx context.Context, in proto.Message) int64 {
+	v := metadata.ValueFromIncomingContext(ctx, "x-user-id")
+	if len(v) != 1 || s.svcCtx.DB == nil {
+		return 0
+	}
+	id, e := strconv.ParseInt(v[0], 10, 64)
+	if e != nil || !privatecommand.Valid(ctx, id, in) {
+		return 0
+	}
+	return id
+}
+func cryptPreview() (cipher.AEAD, error) {
+	key := sha256.Sum256([]byte("backtest/preview/v1/" + os.Getenv("MCP_BACKTEST_SECRET")))
+	b, e := aes.NewCipher(key[:])
+	if e != nil {
+		return nil, e
+	}
+	return cipher.NewGCMWithRandomNonce(b)
+}
+
+const engine = "daily-v1/plan-2"
+
+type frozen struct {
+	Job                       *job.BacktestJob
+	Coverage, Version, Engine string
+}
+
+func fingerprint(v any) string {
+	b, _ := json.Marshal(v)
+	return fmt.Sprintf("sha256:%x", sha256.Sum256(b))
+}
+
+type resolver interface {
+	ResolveInputs(context.Context, app.CreateBacktestRequest) (*job.BacktestJob, error)
+}
+
+func config(q *pb.ResearchPreview, v *strategysync.StrategySnapshot) (job.Config, error) {
+	c := job.DefaultConfig()
+	c.BuyRule = v.BuyRule
+	c.SellRule = v.SellRule
+	c.PositionRule = v.PositionRule
+	c.RankingRule = v.RankingRule
+	c.RebalanceRule = v.RebalanceRule
+	c.RiskRule = v.RiskRule
+	if v.TradingPlan != nil {
+		if v.TradingPlan.Version != 2 || q.RebalancePeriod != "" || q.ExecutionMode != "" {
+			return c, denied
+		}
+		c.TradingPlan = v.TradingPlan.Clone()
+	} else {
+		var e error
+		if q.ExecutionMode != "" {
+			c.ExecutionMode, e = vo.ParseExecutionMode(q.ExecutionMode)
+			if e != nil {
+				return c, e
+			}
+		}
+		if q.RebalancePeriod != "" {
+			c.RebalanceFrequency, e = vo.ParseRebalanceFrequency(q.RebalancePeriod)
+			if e != nil {
+				return c, e
+			}
+		}
+	}
+	c.Normalize()
+	return c, nil
+}
+func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPreview) (*pb.PreflightResult, error) {
+	owner := s.owner(ctx, q)
+	if owner == 0 || uuid.Validate(q.GrantId) != nil || q.ClientId == "" {
+		return nil, denied
+	}
+	sc := s.svcCtx
+	resolve, ok := sc.BacktestSvc.(resolver)
+	if !ok || sc.Queue == nil || sc.StrategyResolver == nil || sc.MarketDataDB == nil {
+		return nil, unavailable
+	}
+	fail := func(reason string) (*pb.PreflightResult, error) { return &pb.PreflightResult{Reason: reason}, nil }
+	a, e := vo.ParseDate(q.Start)
+	b, e2 := vo.ParseDate(q.End)
+	if e != nil || e2 != nil || a.After(b) {
+		return fail("INVALID_RANGE")
+	}
+	v, e := sc.StrategyResolver.Resolve(ctx, q.StrategyId, q.VersionId)
+	if e != nil || v == nil || v.AuthorID != owner || v.StrategyID != q.StrategyId || v.VersionID != q.VersionId {
+		return fail("NOT_FOUND")
+	}
+	if v.FormulaProfile != "tdx_daily_v1" {
+		return fail("PROFILE_RETIRED")
+	}
+	cfg, e := config(q, v)
+	if e != nil {
+		return fail("PLAN_CONFLICT")
+	}
+	j, e := resolve.ResolveInputs(ctx, app.CreateBacktestRequest{UserID: owner, StrategyID: v.StrategyID, VersionID: v.VersionID, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg, Range: vo.DateRange{Start: a, End: b}, InitialCapital: 1000000, Benchmark: "000300"})
+	if e != nil || j.DataVersion == "" {
+		return fail("INPUT_UNAVAILABLE")
+	}
+	if reason := svc.PrepareCoverage(ctx, j, sc.Config.MarketData.Adjustment); reason != "" {
+		return fail(reason)
+	}
+	cov, e := market.CheckResearchCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	if e != nil {
+		return nil, unavailable
+	}
+	j.Config.WarmupStart = cov.WarmupStart
+	j.Config.CoverageDigest = cov.Fingerprint
+	sources := map[string]string{"selection": "version", "ranking": "default", "buy": "default", "sell": "default", "position": "default", "rebalance": "default", "risk": "disabled", "fees": "platform", "capital": "platform", "adjustment": "platform", "execution": "platform"}
+	for field, rule := range map[string]string{"ranking": cfg.RankingRule, "buy": cfg.BuyRule, "sell": cfg.SellRule, "position": cfg.PositionRule, "rebalance": cfg.RebalanceRule, "risk": cfg.RiskRule} {
+		if rule != "" {
+			sources[field] = "version"
+		}
+	}
+	if plan := cfg.TradingPlan; plan != nil {
+		sources["buy"] = "plan"
+		sources["sell"] = "plan"
+		sources["position"] = "plan"
+		if plan.Rebalance != "" || plan.Period != "" {
+			sources["rebalance"] = "plan"
+		}
+		if plan.FreezeDrawdown > 0 || plan.LiquidateDrawdown > 0 {
+			sources["risk"] = "plan"
+		}
+	}
+	if q.RebalancePeriod != "" {
+		sources["rebalance"] = "options"
+	}
+	if q.ExecutionMode != "" {
+		sources["execution"] = "options"
+	}
+	summary := map[string]any{"sources": sources, "require_plan_version": cfg.TradingPlan.GetVersion(), "dependencies": svc.Coverage(j).Required, "coverage": cov, "config": j.Config, "capital": j.InitialCapital, "benchmark": j.Benchmark, "engine": engine, "price_version": j.DataVersion, "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision, "universe_count": len(j.Universe), "universe_digest": fingerprint(j.Universe), "sample_warning": "当前上市股票池，存在历史样本偏差", "execution": "次日开盘撮合", "task_count": 1, "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "start": q.Start, "end": q.End, "profile": j.FormulaProfile, "selection": j.Formula}
+	raw, e := json.Marshal(summary)
+	if e != nil {
+		return nil, unavailable
+	}
+	result := &pb.PreflightResult{SummaryJson: string(raw), Reason: cov.Reason}
+	if !cov.Ready {
+		return result, nil
+	}
+	input := frozen{j, cov.Fingerprint, fingerprint(v), engine}
+	data, e := json.Marshal(input)
+	if e != nil {
+		return nil, unavailable
+	}
+	id := uuid.NewString()
+	digest := fingerprint(input)
+	aead, e := cryptPreview()
+	if e != nil {
+		return nil, unavailable
+	}
+	var expires time.Time
+	e = sc.DB.QueryRowContext(ctx, `INSERT INTO backtest_preflight(id,owner_id,client_id,grant_id,digest,body,expires_at) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()+interval '10 minutes') RETURNING expires_at`, id, owner, q.ClientId, q.GrantId, digest, aead.Seal(nil, nil, data, []byte(id+digest))).Scan(&expires)
+	if e != nil {
+		return nil, unavailable
+	}
+	result.ExpiresMs = expires.UnixMilli()
+	result.Digest = digest
+	result.PreviewId = id
+	return result, nil
+}
+
+type rowReader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+func receipt(ctx context.Context, db rowReader, owner int64, key string, hash []byte) (*pb.ResearchReceipt, error) {
+	var saved []byte
+	r := &pb.ResearchReceipt{State: "committed"}
+	err := db.QueryRowContext(ctx, "SELECT fingerprint,job_id,job_status,reason FROM backtest_command_receipt WHERE command_id=$1 AND owner_id=$2", key, owner).Scan(&saved, &r.JobId, &r.JobStatus, &r.Reason)
+	if err == sql.ErrNoRows {
+		return &pb.ResearchReceipt{State: "unknown"}, nil
+	}
+	if err != nil {
+		return nil, unavailable
+	}
+	if hash != nil && !bytes.Equal(saved, hash) {
+		return nil, denied
+	}
+	if r.Reason != "" {
+		r.State = "rejected"
+	}
+	return r, nil
+}
+func (s *BacktestServiceServer) GetCommandResult(ctx context.Context, q *pb.ReceiptQuery) (*pb.ResearchReceipt, error) {
+	owner := s.owner(ctx, q)
+	if owner == 0 || uuid.Validate(q.CommandId) != nil {
+		return nil, denied
+	}
+	return receipt(ctx, s.svcCtx.DB, owner, q.CommandId, nil)
+}
+func (s *BacktestServiceServer) CreateFromPreview(ctx context.Context, q *pb.ResearchCommand) (*pb.ResearchReceipt, error) {
+	return s.command(ctx, q, "backtest_run")
+}
+func (s *BacktestServiceServer) CancelByCommand(ctx context.Context, q *pb.ResearchCommand) (*pb.ResearchReceipt, error) {
+	return s.command(ctx, q, "backtest_cancel")
+}
+func (s *BacktestServiceServer) command(ctx context.Context, q *pb.ResearchCommand, action string) (*pb.ResearchReceipt, error) {
+	owner := s.owner(ctx, q)
+	if owner == 0 || q.Action != action || uuid.Validate(q.CommandId) != nil {
+		return nil, denied
+	}
+	tx, e := s.svcCtx.DB.BeginTx(ctx, nil)
+	if e != nil {
+		return nil, unavailable
+	}
+	defer tx.Rollback()
+	if _, e = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(hashtextextended($1,0))", q.CommandId); e != nil {
+		return nil, unavailable
+	}
+	hash := []byte(fingerprint(q))
+	r, e := receipt(ctx, tx, owner, q.CommandId, hash)
+	if e != nil || r.State != "unknown" {
+		return r, e
+	}
+	if action == "backtest_run" {
+		r, e = s.create(ctx, tx, owner, q)
+	} else {
+		r = &pb.ResearchReceipt{JobId: q.JobId}
+		e = tx.QueryRowContext(ctx, "SELECT status FROM backtest_job WHERE id=$1 AND user_id=$2 FOR NO KEY UPDATE", q.JobId, owner).Scan(&r.JobStatus)
+		if e == sql.ErrNoRows {
+			e = nil
+			r.Reason = "NOT_FOUND"
+			r.JobId = 0
+		} else if e == nil && (r.JobStatus == "CREATED" || r.JobStatus == "QUEUED" || r.JobStatus == "RUNNING") {
+			_, e = tx.ExecContext(ctx, "UPDATE backtest_job SET status='CANCELLED',finished_at=now(),error_message='cancelled by owner' WHERE id=$1", q.JobId)
+			r.JobStatus = "CANCELLED"
+		}
+	}
+	if e != nil {
+		return nil, unavailable
+	}
+	r.State = "committed"
+	if r.Reason != "" {
+		r.State = "rejected"
+	}
+	_, e = tx.ExecContext(ctx, `INSERT INTO backtest_command_receipt(command_id,owner_id,fingerprint,job_id,job_status,reason,action) VALUES($1,$2,$3,$4,$5,$6,$7)`, q.CommandId, owner, hash, r.JobId, r.JobStatus, r.Reason, action)
+	if e != nil || tx.Commit() != nil {
+		return nil, unavailable
+	}
+	return r, nil
+}
+func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner int64, q *pb.ResearchCommand) (*pb.ResearchReceipt, error) {
+	reject := func(reason string) (*pb.ResearchReceipt, error) { return &pb.ResearchReceipt{Reason: reason}, nil }
+	if uuid.Validate(q.PreviewId) != nil || uuid.Validate(q.GrantId) != nil {
+		return reject("PREVIEW_INVALID")
+	}
+	var data []byte
+	e := tx.QueryRowContext(ctx, `UPDATE backtest_preflight SET command_id=$1 WHERE id=$2 AND owner_id=$3 AND grant_id=$4 AND client_id=$5 AND digest=$6 AND command_id IS NULL
+ AND $7::timestamptz>=date_trunc('milliseconds',created_at) AND $7<expires_at AND $7<=clock_timestamp() RETURNING body`, q.CommandId, q.PreviewId, owner, q.GrantId, q.ClientId, q.Digest, time.UnixMilli(q.AcceptedMs)).Scan(&data)
+	if e == sql.ErrNoRows {
+		return reject("PREVIEW_EXPIRED_OR_USED")
+	}
+	if e != nil {
+		return nil, e
+	}
+	a, e := cryptPreview()
+	if e != nil {
+		return nil, e
+	}
+	b, e := a.Open(nil, nil, data, []byte(q.PreviewId+q.Digest))
+	if e != nil {
+		return reject("SNAPSHOT_UNAVAILABLE")
+	}
+	var f frozen
+	if json.Unmarshal(b, &f) != nil || f.Job == nil || f.Engine != engine || fingerprint(f) != q.Digest {
+		return reject("PREVIEW_CHANGED")
+	}
+	j := f.Job
+	if j.UserID != owner || j.Validate() != nil {
+		return reject("INVALID_JOB")
+	}
+	sc := s.svcCtx
+	if sc.Queue == nil || sc.StrategyResolver == nil || sc.MarketDataDB == nil {
+		return nil, unavailable
+	}
+	v, e := sc.StrategyResolver.Resolve(ctx, j.StrategyID, j.VersionID)
+	if e != nil {
+		return nil, e
+	}
+	if v == nil || v.AuthorID != owner || fingerprint(v) != f.Version {
+		return reject("BASE_CHANGED")
+	}
+	if j.Config.Adjustment != svc.Adjustment(sc.Config.MarketData.Adjustment) {
+		return reject("PREVIEW_CHANGED")
+	}
+	cov, e := market.CheckResearchCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	if e != nil {
+		return nil, e
+	}
+	if !cov.Ready || cov.Fingerprint != f.Coverage {
+		return reject("SNAPSHOT_UNAVAILABLE")
+	}
+	j.CreatedAt = time.UnixMilli(q.AcceptedMs).UTC()
+	if _, e = tx.ExecContext(ctx, "UPDATE backtest_preflight SET body=NULL WHERE id=$1", q.PreviewId); e != nil {
+		return nil, e
+	}
+	if e = pg.InsertJob(ctx, tx, j); e != nil {
+		return nil, e
+	}
+	_, e = tx.ExecContext(ctx, "INSERT INTO backtest_dispatch(job_id,input_digest,coverage) VALUES($1,$2,$3)", j.ID, q.Digest, f.Coverage)
+	return &pb.ResearchReceipt{JobId: j.ID, JobStatus: string(j.Status)}, e
+}
+func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.ResearchFilter) (*pb.ResearchPage, error) {
+	owner := s.owner(ctx, q)
+	if owner == 0 || q.Count < 1 || q.Count > 101 {
+		return nil, denied
+	}
+	rows, e := s.svcCtx.DB.QueryContext(ctx, `SELECT j.id,coalesce(j.strategy_id,0),coalesce(j.version_id,0),lower(j.status),coalesce(j.progress,0),
+ j.status='COMPLETED' AND EXISTS(SELECT FROM backtest_report WHERE job_id=j.id),d.job_id IS NOT NULL,
+ to_char(j.start_date,'YYYY-MM-DD'),to_char(j.end_date,'YYYY-MM-DD'),extract(epoch from j.created_at)::bigint,
+ CASE WHEN j.status='FAILED' THEN 'EXECUTION_FAILED' WHEN j.status IN ('CREATED','QUEUED') AND d.created_at<now()-interval '5 minutes' THEN 'DISPATCH_DELAYED' ELSE '' END
+ FROM backtest_job j LEFT JOIN backtest_dispatch d ON d.job_id=j.id WHERE user_id=$1 AND ($2::bigint=0 OR j.id=$2)
+ AND ($3::bigint=0 OR j.version_id=$3) AND ($4::bigint=0 OR j.id<$4)
+ AND ($5::text='' OR (j.created_at AT TIME ZONE 'Asia/Shanghai')::date>=NULLIF($5,'')::date)
+ AND ($6::text='' OR (j.created_at AT TIME ZONE 'Asia/Shanghai')::date<=NULLIF($6,'')::date)
+ ORDER BY j.id DESC LIMIT $7`, owner, q.JobId, q.VersionId, q.Before, q.Start, q.End, q.Count)
+	if e != nil {
+		return nil, unavailable
+	}
+	defer rows.Close()
+	out := &pb.ResearchPage{}
+	for rows.Next() {
+		v := new(pb.ResearchRow)
+		if e = rows.Scan(&v.Id, &v.StrategyId, &v.VersionId, &v.Status, &v.Progress, &v.ReportReady, &v.Charged, &v.Start, &v.End, &v.Created, &v.Reason); e != nil {
+			return nil, unavailable
+		}
+		out.Jobs = append(out.Jobs, v)
+	}
+	if rows.Err() != nil {
+		return nil, unavailable
+	}
+	return out, nil
+}

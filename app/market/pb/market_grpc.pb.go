@@ -19,20 +19,22 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MarketDataService_GetSecurity_FullMethodName    = "/market.MarketDataService/GetSecurity"
-	MarketDataService_ListSecurities_FullMethodName = "/market.MarketDataService/ListSecurities"
-	MarketDataService_GetBars_FullMethodName        = "/market.MarketDataService/GetBars"
-	MarketDataService_GetFinancials_FullMethodName  = "/market.MarketDataService/GetFinancials"
-	MarketDataService_GetFactors_FullMethodName     = "/market.MarketDataService/GetFactors"
-	MarketDataService_GetIndex_FullMethodName       = "/market.MarketDataService/GetIndex"
-	MarketDataService_GetCalendar_FullMethodName    = "/market.MarketDataService/GetCalendar"
-	MarketDataService_GetVersions_FullMethodName    = "/market.MarketDataService/GetVersions"
+	MarketDataService_CheckResearchCoverage_FullMethodName = "/market.MarketDataService/CheckResearchCoverage"
+	MarketDataService_GetSecurity_FullMethodName           = "/market.MarketDataService/GetSecurity"
+	MarketDataService_ListSecurities_FullMethodName        = "/market.MarketDataService/ListSecurities"
+	MarketDataService_GetBars_FullMethodName               = "/market.MarketDataService/GetBars"
+	MarketDataService_GetFinancials_FullMethodName         = "/market.MarketDataService/GetFinancials"
+	MarketDataService_GetFactors_FullMethodName            = "/market.MarketDataService/GetFactors"
+	MarketDataService_GetIndex_FullMethodName              = "/market.MarketDataService/GetIndex"
+	MarketDataService_GetCalendar_FullMethodName           = "/market.MarketDataService/GetCalendar"
+	MarketDataService_GetVersions_FullMethodName           = "/market.MarketDataService/GetVersions"
 )
 
 // MarketDataServiceClient is the client API for MarketDataService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MarketDataServiceClient interface {
+	CheckResearchCoverage(ctx context.Context, in *CoverageRequest, opts ...grpc.CallOption) (*CoverageResult, error)
 	GetSecurity(ctx context.Context, in *GetSecurityRequest, opts ...grpc.CallOption) (*GetSecurityResponse, error)
 	ListSecurities(ctx context.Context, in *ListSecuritiesRequest, opts ...grpc.CallOption) (*ListSecuritiesResponse, error)
 	GetBars(ctx context.Context, in *GetBarsRequest, opts ...grpc.CallOption) (*GetBarsResponse, error)
@@ -49,6 +51,16 @@ type marketDataServiceClient struct {
 
 func NewMarketDataServiceClient(cc grpc.ClientConnInterface) MarketDataServiceClient {
 	return &marketDataServiceClient{cc}
+}
+
+func (c *marketDataServiceClient) CheckResearchCoverage(ctx context.Context, in *CoverageRequest, opts ...grpc.CallOption) (*CoverageResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CoverageResult)
+	err := c.cc.Invoke(ctx, MarketDataService_CheckResearchCoverage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *marketDataServiceClient) GetSecurity(ctx context.Context, in *GetSecurityRequest, opts ...grpc.CallOption) (*GetSecurityResponse, error) {
@@ -135,6 +147,7 @@ func (c *marketDataServiceClient) GetVersions(ctx context.Context, in *GetVersio
 // All implementations must embed UnimplementedMarketDataServiceServer
 // for forward compatibility.
 type MarketDataServiceServer interface {
+	CheckResearchCoverage(context.Context, *CoverageRequest) (*CoverageResult, error)
 	GetSecurity(context.Context, *GetSecurityRequest) (*GetSecurityResponse, error)
 	ListSecurities(context.Context, *ListSecuritiesRequest) (*ListSecuritiesResponse, error)
 	GetBars(context.Context, *GetBarsRequest) (*GetBarsResponse, error)
@@ -153,6 +166,9 @@ type MarketDataServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedMarketDataServiceServer struct{}
 
+func (UnimplementedMarketDataServiceServer) CheckResearchCoverage(context.Context, *CoverageRequest) (*CoverageResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckResearchCoverage not implemented")
+}
 func (UnimplementedMarketDataServiceServer) GetSecurity(context.Context, *GetSecurityRequest) (*GetSecurityResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSecurity not implemented")
 }
@@ -196,6 +212,24 @@ func RegisterMarketDataServiceServer(s grpc.ServiceRegistrar, srv MarketDataServ
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&MarketDataService_ServiceDesc, srv)
+}
+
+func _MarketDataService_CheckResearchCoverage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CoverageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketDataServiceServer).CheckResearchCoverage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketDataService_CheckResearchCoverage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketDataServiceServer).CheckResearchCoverage(ctx, req.(*CoverageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _MarketDataService_GetSecurity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -349,6 +383,10 @@ var MarketDataService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "market.MarketDataService",
 	HandlerType: (*MarketDataServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CheckResearchCoverage",
+			Handler:    _MarketDataService_CheckResearchCoverage_Handler,
+		},
 		{
 			MethodName: "GetSecurity",
 			Handler:    _MarketDataService_GetSecurity_Handler,

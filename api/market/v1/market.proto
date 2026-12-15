@@ -7,6 +7,7 @@ option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
 import "api/common/v1/common.proto";
 
 service MarketDataService {
+  rpc CheckResearchCoverage(CoverageRequest) returns (CoverageResult);
   rpc GetSecurity(GetSecurityRequest) returns (GetSecurityResponse);
   rpc ListSecurities(ListSecuritiesRequest) returns (ListSecuritiesResponse);
   rpc GetBars(GetBarsRequest) returns (GetBarsResponse);
@@ -153,4 +154,25 @@ message GetCalendarResponse {
 message GetVersionsRequest {}
 message GetVersionsResponse {
   repeated DataVersion versions = 1;
+}
+
+message CoverageRequest {
+ repeated string codes=1;
+ string start=2;
+ string end=3;
+ int32 warmup=4;
+ string data_version=5;
+ repeated string required=6;
+}
+message CoverageResult {
+ bool ready=1;
+ string warmup_start=2;
+ int64 sessions=3;
+ int64 suspended=4;
+ int64 unlisted=5;
+ int64 missing=6;
+ int64 optional_missing=7;
+ string reason=8;
+ string fingerprint=9;
+ string suggestion=10;
 }

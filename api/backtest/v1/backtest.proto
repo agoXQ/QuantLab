@@ -8,6 +8,11 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service BacktestService {
+  rpc Preflight(ResearchPreview) returns (PreflightResult);
+  rpc CreateFromPreview(ResearchCommand) returns (ResearchReceipt);
+  rpc CancelByCommand(ResearchCommand) returns (ResearchReceipt);
+  rpc GetCommandResult(ReceiptQuery) returns (ResearchReceipt);
+  rpc ResearchJobs(ResearchFilter) returns (ResearchPage);
   rpc CreateBacktest(CreateBacktestRequest) returns (CreateBacktestResponse);
   rpc GetBacktest(GetBacktestRequest) returns (GetBacktestResponse);
   rpc CancelBacktest(CancelBacktestRequest) returns (CancelBacktestResponse);
@@ -42,6 +47,7 @@ message BacktestJob {
   string daily_snapshot_id = 17;
   string account_snapshot_id = 18;
   ReplayMigration replay_migration = 19;
+  bool mcp_charged = 20;
 }
 
 message ReplayMigration {
@@ -308,3 +314,36 @@ message RunSummary {
   string status = 9;
   bool has_report = 10;
 }
+
+message ResearchPreview {
+ int64 strategy_id=1;
+ int64 version_id=2;
+ string start=3;
+ string end=4;
+ string client_id=5;
+ string grant_id=6;
+ string execution_mode=7;
+ string rebalance_period=8;
+}
+message PreflightResult {
+ string preview_id=1;
+ string digest=2;
+ string summary_json=3;
+ int64 expires_ms=4;
+ string reason=5;
+}
+message ResearchCommand {
+ string command_id=1;
+ string client_id=2;
+ string grant_id=3;
+ string preview_id=4;
+ string digest=5;
+ int64 accepted_ms=6;
+ int64 job_id=7;
+ string action=8;
+}
+message ReceiptQuery { string command_id=1; }
+message ResearchReceipt { string state=1; string reason=2; int64 job_id=3; string job_status=4; }
+message ResearchFilter { int64 job_id=1; int64 version_id=2; string start=3; string end=4; int64 before=5; int32 count=6; }
+message ResearchRow { int64 id=1; int64 strategy_id=2; int64 version_id=3; string status=4; double progress=5; bool report_ready=6; bool charged=7; string start=8; string end=9; int64 created=10; string reason=11; }
+message ResearchPage { repeated ResearchRow jobs=1; }

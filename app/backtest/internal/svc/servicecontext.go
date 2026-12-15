@@ -166,6 +166,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	indicatorVersions, _ := indicatorSource.(formulaLibrary.IndicatorVersions)
 	svc := appBacktest.NewService(appBacktest.Dependencies{
+		VerifyCoverage:    VerifyCoverage(stack.db, c.MarketData.Adjustment),
 		IndicatorVersions: indicatorVersions,
 		Jobs:              jobs,
 		Orders:            orders,
@@ -257,6 +258,15 @@ func NewServiceContext(c config.Config) *ServiceContext {
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
+					if repo, ok := jobs.(*infraPg.JobRepository); ok {
+						id, e := repo.NextDelivery(ctx)
+						if e == nil && id > 0 {
+							e = queueImpl.Enqueue(ctx, domqueue.Job{ID: id})
+						}
+						if e != nil && ctx.Err() == nil {
+							log.Print("[backtest] durable dispatch delayed")
+						}
+					}
 					id, err := replay.NextReplayDelivery(ctx)
 					if err == nil && id != 0 {
 						err = queueImpl.Enqueue(ctx, domqueue.Job{ID: id})

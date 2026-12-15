@@ -44,6 +44,7 @@ type BacktestJob struct {
 	DailySnapshotId   string                 `protobuf:"bytes,17,opt,name=daily_snapshot_id,json=dailySnapshotId,proto3" json:"daily_snapshot_id,omitempty"`
 	AccountSnapshotId string                 `protobuf:"bytes,18,opt,name=account_snapshot_id,json=accountSnapshotId,proto3" json:"account_snapshot_id,omitempty"`
 	ReplayMigration   *ReplayMigration       `protobuf:"bytes,19,opt,name=replay_migration,json=replayMigration,proto3" json:"replay_migration,omitempty"`
+	McpCharged        bool                   `protobuf:"varint,20,opt,name=mcp_charged,json=mcpCharged,proto3" json:"mcp_charged,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -209,6 +210,13 @@ func (x *BacktestJob) GetReplayMigration() *ReplayMigration {
 		return x.ReplayMigration
 	}
 	return nil
+}
+
+func (x *BacktestJob) GetMcpCharged() bool {
+	if x != nil {
+		return x.McpCharged
+	}
+	return false
 }
 
 type ReplayMigration struct {
@@ -2843,11 +2851,651 @@ func (x *RunSummary) GetHasReport() bool {
 	return false
 }
 
+type ResearchPreview struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	StrategyId      int64                  `protobuf:"varint,1,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId       int64                  `protobuf:"varint,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Start           string                 `protobuf:"bytes,3,opt,name=start,proto3" json:"start,omitempty"`
+	End             string                 `protobuf:"bytes,4,opt,name=end,proto3" json:"end,omitempty"`
+	ClientId        string                 `protobuf:"bytes,5,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	GrantId         string                 `protobuf:"bytes,6,opt,name=grant_id,json=grantId,proto3" json:"grant_id,omitempty"`
+	ExecutionMode   string                 `protobuf:"bytes,7,opt,name=execution_mode,json=executionMode,proto3" json:"execution_mode,omitempty"`
+	RebalancePeriod string                 `protobuf:"bytes,8,opt,name=rebalance_period,json=rebalancePeriod,proto3" json:"rebalance_period,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ResearchPreview) Reset() {
+	*x = ResearchPreview{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchPreview) ProtoMessage() {}
+
+func (x *ResearchPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchPreview.ProtoReflect.Descriptor instead.
+func (*ResearchPreview) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ResearchPreview) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+func (x *ResearchPreview) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *ResearchPreview) GetStart() string {
+	if x != nil {
+		return x.Start
+	}
+	return ""
+}
+
+func (x *ResearchPreview) GetEnd() string {
+	if x != nil {
+		return x.End
+	}
+	return ""
+}
+
+func (x *ResearchPreview) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *ResearchPreview) GetGrantId() string {
+	if x != nil {
+		return x.GrantId
+	}
+	return ""
+}
+
+func (x *ResearchPreview) GetExecutionMode() string {
+	if x != nil {
+		return x.ExecutionMode
+	}
+	return ""
+}
+
+func (x *ResearchPreview) GetRebalancePeriod() string {
+	if x != nil {
+		return x.RebalancePeriod
+	}
+	return ""
+}
+
+type PreflightResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PreviewId     string                 `protobuf:"bytes,1,opt,name=preview_id,json=previewId,proto3" json:"preview_id,omitempty"`
+	Digest        string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	SummaryJson   string                 `protobuf:"bytes,3,opt,name=summary_json,json=summaryJson,proto3" json:"summary_json,omitempty"`
+	ExpiresMs     int64                  `protobuf:"varint,4,opt,name=expires_ms,json=expiresMs,proto3" json:"expires_ms,omitempty"`
+	Reason        string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreflightResult) Reset() {
+	*x = PreflightResult{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreflightResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreflightResult) ProtoMessage() {}
+
+func (x *PreflightResult) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreflightResult.ProtoReflect.Descriptor instead.
+func (*PreflightResult) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *PreflightResult) GetPreviewId() string {
+	if x != nil {
+		return x.PreviewId
+	}
+	return ""
+}
+
+func (x *PreflightResult) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *PreflightResult) GetSummaryJson() string {
+	if x != nil {
+		return x.SummaryJson
+	}
+	return ""
+}
+
+func (x *PreflightResult) GetExpiresMs() int64 {
+	if x != nil {
+		return x.ExpiresMs
+	}
+	return 0
+}
+
+func (x *PreflightResult) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ResearchCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	ClientId      string                 `protobuf:"bytes,2,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	GrantId       string                 `protobuf:"bytes,3,opt,name=grant_id,json=grantId,proto3" json:"grant_id,omitempty"`
+	PreviewId     string                 `protobuf:"bytes,4,opt,name=preview_id,json=previewId,proto3" json:"preview_id,omitempty"`
+	Digest        string                 `protobuf:"bytes,5,opt,name=digest,proto3" json:"digest,omitempty"`
+	AcceptedMs    int64                  `protobuf:"varint,6,opt,name=accepted_ms,json=acceptedMs,proto3" json:"accepted_ms,omitempty"`
+	JobId         int64                  `protobuf:"varint,7,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Action        string                 `protobuf:"bytes,8,opt,name=action,proto3" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResearchCommand) Reset() {
+	*x = ResearchCommand{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchCommand) ProtoMessage() {}
+
+func (x *ResearchCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchCommand.ProtoReflect.Descriptor instead.
+func (*ResearchCommand) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *ResearchCommand) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *ResearchCommand) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *ResearchCommand) GetGrantId() string {
+	if x != nil {
+		return x.GrantId
+	}
+	return ""
+}
+
+func (x *ResearchCommand) GetPreviewId() string {
+	if x != nil {
+		return x.PreviewId
+	}
+	return ""
+}
+
+func (x *ResearchCommand) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *ResearchCommand) GetAcceptedMs() int64 {
+	if x != nil {
+		return x.AcceptedMs
+	}
+	return 0
+}
+
+func (x *ResearchCommand) GetJobId() int64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *ResearchCommand) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+type ReceiptQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReceiptQuery) Reset() {
+	*x = ReceiptQuery{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReceiptQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReceiptQuery) ProtoMessage() {}
+
+func (x *ReceiptQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReceiptQuery.ProtoReflect.Descriptor instead.
+func (*ReceiptQuery) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *ReceiptQuery) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+type ResearchReceipt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	JobId         int64                  `protobuf:"varint,3,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	JobStatus     string                 `protobuf:"bytes,4,opt,name=job_status,json=jobStatus,proto3" json:"job_status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResearchReceipt) Reset() {
+	*x = ResearchReceipt{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchReceipt) ProtoMessage() {}
+
+func (x *ResearchReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchReceipt.ProtoReflect.Descriptor instead.
+func (*ResearchReceipt) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *ResearchReceipt) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ResearchReceipt) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ResearchReceipt) GetJobId() int64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *ResearchReceipt) GetJobStatus() string {
+	if x != nil {
+		return x.JobStatus
+	}
+	return ""
+}
+
+type ResearchFilter struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         int64                  `protobuf:"varint,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	VersionId     int64                  `protobuf:"varint,2,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Start         string                 `protobuf:"bytes,3,opt,name=start,proto3" json:"start,omitempty"`
+	End           string                 `protobuf:"bytes,4,opt,name=end,proto3" json:"end,omitempty"`
+	Before        int64                  `protobuf:"varint,5,opt,name=before,proto3" json:"before,omitempty"`
+	Count         int32                  `protobuf:"varint,6,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResearchFilter) Reset() {
+	*x = ResearchFilter{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchFilter) ProtoMessage() {}
+
+func (x *ResearchFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchFilter.ProtoReflect.Descriptor instead.
+func (*ResearchFilter) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *ResearchFilter) GetJobId() int64 {
+	if x != nil {
+		return x.JobId
+	}
+	return 0
+}
+
+func (x *ResearchFilter) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *ResearchFilter) GetStart() string {
+	if x != nil {
+		return x.Start
+	}
+	return ""
+}
+
+func (x *ResearchFilter) GetEnd() string {
+	if x != nil {
+		return x.End
+	}
+	return ""
+}
+
+func (x *ResearchFilter) GetBefore() int64 {
+	if x != nil {
+		return x.Before
+	}
+	return 0
+}
+
+func (x *ResearchFilter) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+type ResearchRow struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	StrategyId    int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId     int64                  `protobuf:"varint,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"`
+	Progress      float64                `protobuf:"fixed64,5,opt,name=progress,proto3" json:"progress,omitempty"`
+	ReportReady   bool                   `protobuf:"varint,6,opt,name=report_ready,json=reportReady,proto3" json:"report_ready,omitempty"`
+	Charged       bool                   `protobuf:"varint,7,opt,name=charged,proto3" json:"charged,omitempty"`
+	Start         string                 `protobuf:"bytes,8,opt,name=start,proto3" json:"start,omitempty"`
+	End           string                 `protobuf:"bytes,9,opt,name=end,proto3" json:"end,omitempty"`
+	Created       int64                  `protobuf:"varint,10,opt,name=created,proto3" json:"created,omitempty"`
+	Reason        string                 `protobuf:"bytes,11,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResearchRow) Reset() {
+	*x = ResearchRow{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchRow) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchRow) ProtoMessage() {}
+
+func (x *ResearchRow) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchRow.ProtoReflect.Descriptor instead.
+func (*ResearchRow) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ResearchRow) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *ResearchRow) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+func (x *ResearchRow) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *ResearchRow) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ResearchRow) GetProgress() float64 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
+func (x *ResearchRow) GetReportReady() bool {
+	if x != nil {
+		return x.ReportReady
+	}
+	return false
+}
+
+func (x *ResearchRow) GetCharged() bool {
+	if x != nil {
+		return x.Charged
+	}
+	return false
+}
+
+func (x *ResearchRow) GetStart() string {
+	if x != nil {
+		return x.Start
+	}
+	return ""
+}
+
+func (x *ResearchRow) GetEnd() string {
+	if x != nil {
+		return x.End
+	}
+	return ""
+}
+
+func (x *ResearchRow) GetCreated() int64 {
+	if x != nil {
+		return x.Created
+	}
+	return 0
+}
+
+func (x *ResearchRow) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type ResearchPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Jobs          []*ResearchRow         `protobuf:"bytes,1,rep,name=jobs,proto3" json:"jobs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResearchPage) Reset() {
+	*x = ResearchPage{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResearchPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResearchPage) ProtoMessage() {}
+
+func (x *ResearchPage) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResearchPage.ProtoReflect.Descriptor instead.
+func (*ResearchPage) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ResearchPage) GetJobs() []*ResearchRow {
+	if x != nil {
+		return x.Jobs
+	}
+	return nil
+}
+
 var File_api_backtest_v1_backtest_proto protoreflect.FileDescriptor
 
 const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\n" +
-	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1dapi/tradingplan/v1/plan.proto\x1a\x1aapi/common/v1/common.proto\"\x89\x05\n" +
+	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1dapi/tradingplan/v1/plan.proto\x1a\x1aapi/common/v1/common.proto\"\xaa\x05\n" +
 	"\vBacktestJob\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
@@ -2873,7 +3521,9 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x0fformula_profile\x18\x10 \x01(\tR\x0eformulaProfile\x12*\n" +
 	"\x11daily_snapshot_id\x18\x11 \x01(\tR\x0fdailySnapshotId\x12.\n" +
 	"\x13account_snapshot_id\x18\x12 \x01(\tR\x11accountSnapshotId\x12D\n" +
-	"\x10replay_migration\x18\x13 \x01(\v2\x19.backtest.ReplayMigrationR\x0freplayMigration\"\x89\x01\n" +
+	"\x10replay_migration\x18\x13 \x01(\v2\x19.backtest.ReplayMigrationR\x0freplayMigration\x12\x1f\n" +
+	"\vmcp_charged\x18\x14 \x01(\bR\n" +
+	"mcpCharged\"\x89\x01\n" +
 	"\x0fReplayMigration\x12\"\n" +
 	"\rsource_job_id\x18\x01 \x01(\x03R\vsourceJobId\x12\"\n" +
 	"\rtarget_job_id\x18\x02 \x01(\x03R\vtargetJobId\x12\x16\n" +
@@ -3108,8 +3758,79 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x06status\x18\t \x01(\tR\x06status\x12\x1d\n" +
 	"\n" +
 	"has_report\x18\n" +
-	" \x01(\bR\thasReport2\xdd\a\n" +
-	"\x0fBacktestService\x12S\n" +
+	" \x01(\bR\thasReport\"\x83\x02\n" +
+	"\x0fResearchPreview\x12\x1f\n" +
+	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
+	"strategyId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x02 \x01(\x03R\tversionId\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\tR\x05start\x12\x10\n" +
+	"\x03end\x18\x04 \x01(\tR\x03end\x12\x1b\n" +
+	"\tclient_id\x18\x05 \x01(\tR\bclientId\x12\x19\n" +
+	"\bgrant_id\x18\x06 \x01(\tR\agrantId\x12%\n" +
+	"\x0eexecution_mode\x18\a \x01(\tR\rexecutionMode\x12)\n" +
+	"\x10rebalance_period\x18\b \x01(\tR\x0frebalancePeriod\"\xa2\x01\n" +
+	"\x0fPreflightResult\x12\x1d\n" +
+	"\n" +
+	"preview_id\x18\x01 \x01(\tR\tpreviewId\x12\x16\n" +
+	"\x06digest\x18\x02 \x01(\tR\x06digest\x12!\n" +
+	"\fsummary_json\x18\x03 \x01(\tR\vsummaryJson\x12\x1d\n" +
+	"\n" +
+	"expires_ms\x18\x04 \x01(\x03R\texpiresMs\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\"\xef\x01\n" +
+	"\x0fResearchCommand\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\x12\x1b\n" +
+	"\tclient_id\x18\x02 \x01(\tR\bclientId\x12\x19\n" +
+	"\bgrant_id\x18\x03 \x01(\tR\agrantId\x12\x1d\n" +
+	"\n" +
+	"preview_id\x18\x04 \x01(\tR\tpreviewId\x12\x16\n" +
+	"\x06digest\x18\x05 \x01(\tR\x06digest\x12\x1f\n" +
+	"\vaccepted_ms\x18\x06 \x01(\x03R\n" +
+	"acceptedMs\x12\x15\n" +
+	"\x06job_id\x18\a \x01(\x03R\x05jobId\x12\x16\n" +
+	"\x06action\x18\b \x01(\tR\x06action\"-\n" +
+	"\fReceiptQuery\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\"u\n" +
+	"\x0fResearchReceipt\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x15\n" +
+	"\x06job_id\x18\x03 \x01(\x03R\x05jobId\x12\x1d\n" +
+	"\n" +
+	"job_status\x18\x04 \x01(\tR\tjobStatus\"\x9c\x01\n" +
+	"\x0eResearchFilter\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\x03R\x05jobId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x02 \x01(\x03R\tversionId\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\tR\x05start\x12\x10\n" +
+	"\x03end\x18\x04 \x01(\tR\x03end\x12\x16\n" +
+	"\x06before\x18\x05 \x01(\x03R\x06before\x12\x14\n" +
+	"\x05count\x18\x06 \x01(\x05R\x05count\"\xa8\x02\n" +
+	"\vResearchRow\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
+	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
+	"strategyId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x03 \x01(\x03R\tversionId\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\x12\x1a\n" +
+	"\bprogress\x18\x05 \x01(\x01R\bprogress\x12!\n" +
+	"\freport_ready\x18\x06 \x01(\bR\vreportReady\x12\x18\n" +
+	"\acharged\x18\a \x01(\bR\acharged\x12\x14\n" +
+	"\x05start\x18\b \x01(\tR\x05start\x12\x10\n" +
+	"\x03end\x18\t \x01(\tR\x03end\x12\x18\n" +
+	"\acreated\x18\n" +
+	" \x01(\x03R\acreated\x12\x16\n" +
+	"\x06reason\x18\v \x01(\tR\x06reason\"9\n" +
+	"\fResearchPage\x12)\n" +
+	"\x04jobs\x18\x01 \x03(\v2\x15.backtest.ResearchRowR\x04jobs2\xbd\n" +
+	"\n" +
+	"\x0fBacktestService\x12A\n" +
+	"\tPreflight\x12\x19.backtest.ResearchPreview\x1a\x19.backtest.PreflightResult\x12I\n" +
+	"\x11CreateFromPreview\x12\x19.backtest.ResearchCommand\x1a\x19.backtest.ResearchReceipt\x12G\n" +
+	"\x0fCancelByCommand\x12\x19.backtest.ResearchCommand\x1a\x19.backtest.ResearchReceipt\x12E\n" +
+	"\x10GetCommandResult\x12\x16.backtest.ReceiptQuery\x1a\x19.backtest.ResearchReceipt\x12@\n" +
+	"\fResearchJobs\x12\x18.backtest.ResearchFilter\x1a\x16.backtest.ResearchPage\x12S\n" +
 	"\x0eCreateBacktest\x12\x1f.backtest.CreateBacktestRequest\x1a .backtest.CreateBacktestResponse\x12J\n" +
 	"\vGetBacktest\x12\x1c.backtest.GetBacktestRequest\x1a\x1d.backtest.GetBacktestResponse\x12S\n" +
 	"\x0eCancelBacktest\x12\x1f.backtest.CancelBacktestRequest\x1a .backtest.CancelBacktestResponse\x12P\n" +
@@ -3135,7 +3856,7 @@ func file_api_backtest_v1_backtest_proto_rawDescGZIP() []byte {
 	return file_api_backtest_v1_backtest_proto_rawDescData
 }
 
-var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
+var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
 var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*BacktestJob)(nil),                 // 0: backtest.BacktestJob
 	(*ReplayMigration)(nil),             // 1: backtest.ReplayMigration
@@ -3176,12 +3897,20 @@ var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*GetDashboardMetricsRequest)(nil),  // 36: backtest.GetDashboardMetricsRequest
 	(*GetDashboardMetricsResponse)(nil), // 37: backtest.GetDashboardMetricsResponse
 	(*RunSummary)(nil),                  // 38: backtest.RunSummary
-	(*tradingplan.Plan)(nil),            // 39: tradingplan.Plan
-	(*v1.Cursor)(nil),                   // 40: common.Cursor
+	(*ResearchPreview)(nil),             // 39: backtest.ResearchPreview
+	(*PreflightResult)(nil),             // 40: backtest.PreflightResult
+	(*ResearchCommand)(nil),             // 41: backtest.ResearchCommand
+	(*ReceiptQuery)(nil),                // 42: backtest.ReceiptQuery
+	(*ResearchReceipt)(nil),             // 43: backtest.ResearchReceipt
+	(*ResearchFilter)(nil),              // 44: backtest.ResearchFilter
+	(*ResearchRow)(nil),                 // 45: backtest.ResearchRow
+	(*ResearchPage)(nil),                // 46: backtest.ResearchPage
+	(*tradingplan.Plan)(nil),            // 47: tradingplan.Plan
+	(*v1.Cursor)(nil),                   // 48: common.Cursor
 }
 var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	1,  // 0: backtest.BacktestJob.replay_migration:type_name -> backtest.ReplayMigration
-	39, // 1: backtest.BacktestConfig.trading_plan:type_name -> tradingplan.Plan
+	47, // 1: backtest.BacktestConfig.trading_plan:type_name -> tradingplan.Plan
 	2,  // 2: backtest.BacktestConfig.decision_policy:type_name -> backtest.DecisionPolicy
 	5,  // 3: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
 	2,  // 4: backtest.CreateBacktestRequest.decision_policy:type_name -> backtest.DecisionPolicy
@@ -3189,12 +3918,12 @@ var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	3,  // 6: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
 	0,  // 7: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
 	4,  // 8: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
-	40, // 9: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
-	40, // 10: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
+	48, // 9: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
+	48, // 10: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
 	7,  // 11: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
-	40, // 12: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
+	48, // 12: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
 	6,  // 13: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
-	40, // 14: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
+	48, // 14: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
 	8,  // 15: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
 	25, // 16: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
 	25, // 17: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
@@ -3204,39 +3933,50 @@ var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	27, // 21: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
 	28, // 22: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
 	29, // 23: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
-	40, // 24: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
+	48, // 24: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
 	38, // 25: backtest.ListBacktestsResponse.summaries:type_name -> backtest.RunSummary
 	0,  // 26: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
-	40, // 27: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
-	9,  // 28: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
-	11, // 29: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
-	13, // 30: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
-	15, // 31: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
-	17, // 32: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
-	20, // 33: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
-	19, // 34: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
-	23, // 35: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
-	30, // 36: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
-	32, // 37: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
-	34, // 38: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
-	36, // 39: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
-	10, // 40: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
-	12, // 41: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
-	14, // 42: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
-	16, // 43: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
-	18, // 44: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
-	21, // 45: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
-	22, // 46: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
-	24, // 47: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
-	31, // 48: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
-	33, // 49: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
-	35, // 50: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
-	37, // 51: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
-	40, // [40:52] is the sub-list for method output_type
-	28, // [28:40] is the sub-list for method input_type
-	28, // [28:28] is the sub-list for extension type_name
-	28, // [28:28] is the sub-list for extension extendee
-	0,  // [0:28] is the sub-list for field type_name
+	48, // 27: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
+	45, // 28: backtest.ResearchPage.jobs:type_name -> backtest.ResearchRow
+	39, // 29: backtest.BacktestService.Preflight:input_type -> backtest.ResearchPreview
+	41, // 30: backtest.BacktestService.CreateFromPreview:input_type -> backtest.ResearchCommand
+	41, // 31: backtest.BacktestService.CancelByCommand:input_type -> backtest.ResearchCommand
+	42, // 32: backtest.BacktestService.GetCommandResult:input_type -> backtest.ReceiptQuery
+	44, // 33: backtest.BacktestService.ResearchJobs:input_type -> backtest.ResearchFilter
+	9,  // 34: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
+	11, // 35: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
+	13, // 36: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
+	15, // 37: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
+	17, // 38: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
+	20, // 39: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
+	19, // 40: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
+	23, // 41: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
+	30, // 42: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
+	32, // 43: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
+	34, // 44: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
+	36, // 45: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
+	40, // 46: backtest.BacktestService.Preflight:output_type -> backtest.PreflightResult
+	43, // 47: backtest.BacktestService.CreateFromPreview:output_type -> backtest.ResearchReceipt
+	43, // 48: backtest.BacktestService.CancelByCommand:output_type -> backtest.ResearchReceipt
+	43, // 49: backtest.BacktestService.GetCommandResult:output_type -> backtest.ResearchReceipt
+	46, // 50: backtest.BacktestService.ResearchJobs:output_type -> backtest.ResearchPage
+	10, // 51: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
+	12, // 52: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
+	14, // 53: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
+	16, // 54: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
+	18, // 55: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
+	21, // 56: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
+	22, // 57: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
+	24, // 58: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
+	31, // 59: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
+	33, // 60: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
+	35, // 61: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
+	37, // 62: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
+	46, // [46:63] is the sub-list for method output_type
+	29, // [29:46] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_api_backtest_v1_backtest_proto_init() }
@@ -3250,7 +3990,7 @@ func file_api_backtest_v1_backtest_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_backtest_v1_backtest_proto_rawDesc), len(file_api_backtest_v1_backtest_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   39,
+			NumMessages:   47,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

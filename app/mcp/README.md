@@ -87,3 +87,51 @@ a local Playwright index.mjs with Chromium installed. Run sh app/mcp/test-postgr
 The test uses local gRPC transports and a fixture login. It runs Chromium
 through the Gateway for the decision and immutable version lookup. Without
 MCP_BROWSER_ROOT it exercises the same routes directly in Go.
+
+## Backtest pilot
+
+Keep execution disabled outside an isolated pilot. Apply the additive MCP and
+Backtest PostgreSQL schemas before deploying the updated services. Configure
+MCP_BACKTEST_ADDR with a trusted TLS endpoint for quantlab-backtest.internal.
+Supply a separate MCP_BACKTEST_SECRET of at least 32 random bytes to MCP and
+Backtest. The key signs service calls and protects preview payloads. Retain it
+until outstanding commands and their previews have been reconciled.
+
+Backtest requires its durable job database, queue workers, the Strategy resolver
+and the Market database. Allow enough connections for each worker's output
+transaction plus independent renewal, dispatch and control queries. The worker
+renews every 15 seconds with a 60 second lease. Lost wakeups are retried after
+15 seconds. A lost execution lease fails that job without starting another.
+Queued jobs must be drained before disabling workers.
+
+MCP_RUN_ENABLED=true permits new previews and runs only with a live row in
+mcp.compute_limits for the account and a granted task budget. An operator sets
+owner_id, daily_limit and expires_at under the pilot policy. There is no
+implicit allowance. Account days use Asia/Shanghai. Grant limits span days.
+Turning the flag off retains recovery, status and cancellation. Investigate
+held reservations older than five minutes and MANUAL_REVIEW by the original
+command receipt. A timeout alone does not release a reservation.
+
+Use backtest_preview with strategy_id and version_id as decimal strings and
+start and end as ISO dates. Optional execution_mode and rebalance_period
+apply only without a V2 plan. Verify valid, can_submit, coverage and remaining.
+The listed-stock universe is a current sample. The pilot admits a conservative
+subset of daily price and volume expressions with bounded history. The same
+Market implementation serves the coverage RPC and the colocated Backtest
+adapter. An explicit valid zero-volume bar counts as a halt proxy. An absent
+bar for a listed security blocks the preview. Complete calendar rows are
+required, including closed dates. Results are checked against the pinned
+coverage fingerprint before and after execution.
+
+Use backtest_run once with preview_id, digest and a UUID operation_id.
+Poll operation_get with that UUID. A succeeded operation means a job exists.
+Read backtest_status by job_id, or use backtest_list with operation_id to
+recover after reconnecting. Use backtest_cancel with a separate operation_id
+and the original job_id. A completed or failed job keeps its actual status.
+A rejected creation releases the hold. Failure or cancellation after creation
+retains the single charge. The website link is independent of the client grant.
+
+The disposable database script also runs the Backtest PostgreSQL regression
+and TestResearch cases. With MCP_BROWSER_ROOT and PLAYWRIGHT_MODULE set, it
+opens the cancelled task in Chromium after the fixture grant is revoked.
+These tests use a fixture resolver and synthetic prices.

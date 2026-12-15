@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
 	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/control"
@@ -96,6 +97,23 @@ func main() {
 				config.DrainOnly = !config.SaveEnabled
 				go transport.RunDispatcher(context.Background(), store, config.Strategy)
 			}
+		}
+		if addr := os.Getenv("MCP_BACKTEST_ADDR"); addr != "" {
+			if len(os.Getenv("MCP_BACKTEST_SECRET")) < 32 {
+				log.Fatal("MCP_BACKTEST_SECRET required")
+			}
+			creds, e := control.TLSCredentials(false, "quantlab-backtest.internal")
+			if e != nil {
+				log.Fatal(e)
+			}
+			conn, e := grpc.NewClient(addr, grpc.WithTransportCredentials(creds))
+			if e != nil {
+				log.Fatal(e)
+			}
+			defer conn.Close()
+			config.Backtest = bt.NewBacktestServiceClient(conn)
+			config.StopRuns = os.Getenv("MCP_RUN_ENABLED") != "true"
+			go transport.RunCompute(context.Background(), store, config.Backtest)
 		}
 		routes.Handle("/oauth/", store.Handler())
 	}

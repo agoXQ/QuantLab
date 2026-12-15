@@ -82,3 +82,36 @@ BEGIN
 END $$;
 CREATE OR REPLACE TRIGGER operation_audit AFTER INSERT OR UPDATE ON mcp.operations
  FOR EACH ROW EXECUTE FUNCTION mcp.record_operation();
+
+-- Explicit pilot entitlements. Missing rows never grant new compute.
+CREATE TABLE IF NOT EXISTS mcp.compute_limits(
+ owner_id bigint PRIMARY KEY, daily_limit integer NOT NULL CHECK(daily_limit>=0), expires_at timestamptz NOT NULL
+);
+ALTER TABLE mcp.operations ADD COLUMN IF NOT EXISTS job_id bigint,
+ ADD COLUMN IF NOT EXISTS accepted_at timestamptz DEFAULT clock_timestamp(),
+ ADD COLUMN IF NOT EXISTS job_status text NOT NULL DEFAULT '';
+CREATE TABLE IF NOT EXISTS mcp.run_preview(
+ id uuid PRIMARY KEY, grant_id uuid NOT NULL REFERENCES mcp.grants, digest text NOT NULL,
+ expires_at timestamptz NOT NULL, command_id uuid UNIQUE
+);
+CREATE TABLE IF NOT EXISTS mcp.usage_ledger(
+ command_id uuid PRIMARY KEY REFERENCES mcp.operations, owner_id bigint NOT NULL,
+ grant_id uuid NOT NULL, period date NOT NULL, state text NOT NULL CHECK(state IN ('held','consumed','released')),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(), settled_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS account_period ON mcp.usage_ledger(owner_id,period);
+CREATE INDEX IF NOT EXISTS grant_usage ON mcp.usage_ledger(grant_id);
+CREATE OR REPLACE FUNCTION mcp.settle_run() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ UPDATE mcp.usage_ledger SET state=CASE WHEN NEW.state='succeeded' THEN 'consumed' ELSE 'released' END,
+ settled_at=clock_timestamp() WHERE command_id=NEW.command_id AND state='held';
+ IF NOT FOUND THEN RAISE EXCEPTION 'missing reservation'; END IF;
+ IF NEW.state='succeeded' THEN
+ INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome,usage_delta)
+ SELECT gen_random_uuid(),NEW.owner_id,NEW.client_id,resource,'backtest_run','charged',1 FROM mcp.grants WHERE id=NEW.grant_id;
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER settle_run AFTER UPDATE OF state ON mcp.operations FOR EACH ROW
+ WHEN (NEW.action='backtest_run' AND OLD.state='dispatching' AND NEW.state IN ('succeeded','rejected'))
+ EXECUTE FUNCTION mcp.settle_run();

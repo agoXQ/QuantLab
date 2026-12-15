@@ -18,6 +18,7 @@ import (
 
 // BacktestJob is the aggregate root for one configured backtest run.
 type BacktestJob struct {
+	Generation        int64                 `json:"-"`
 	ReplayMigration   *ReplayMigration      `json:"replay_migration,omitempty"`
 	IndicatorRevision string                `json:"indicator_revision,omitempty"`
 	DailySnapshotID   string                `json:"daily_snapshot_id,omitempty"`
@@ -54,6 +55,10 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
+	WarmupStart        string                         `json:"warmup_start,omitempty"`
+	Adjustment         string                         `json:"adjustment,omitempty"`
+	CoverageDigest     string                         `json:"coverage_digest,omitempty"`
+	RequiresAmount     bool                           `json:"requires_amount,omitempty"`
 	DecisionPolicy     *DecisionPolicy                `json:"decision_policy,omitempty"`
 	CommissionRate     float64                        `json:"commission_rate"`
 	SlippageRate       float64                        `json:"slippage_rate"`

@@ -228,3 +228,12 @@ func maxInt(a, b int) int {
 	}
 	return b
 }
+
+// RequiredDailyBars reports a finite history requirement for a compiled daily
+// expression. Recursive or dynamic windows must not be silently truncated.
+func (r *CompileResult) RequiredDailyBars() (int, bool) {
+	if r == nil || !r.Valid || r.Plan == nil {
+		return 0, false
+	}
+	return inferLookbackBars(r.Plan.Root, true)
+}

@@ -3,6 +3,7 @@ package transport
 
 import (
 	"encoding/json"
+	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
 	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
@@ -12,6 +13,8 @@ import (
 )
 
 type Config struct {
+	Backtest                 bt.BacktestServiceClient
+	StopRuns                 bool
 	DrainOnly                bool
 	SaveEnabled              bool
 	Strategy                 strategy.StrategyServiceClient
@@ -45,6 +48,18 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 		protected = c.Auth(mcp.NewStreamableHTTPHandler(func(r *http.Request) *mcp.Server {
 			if a, ok := r.Context().Value(verifiedKey{}).(Access); ok {
 				a.Formula = c.Formula
+				a.Backtest = c.Backtest
+				a.StopRuns = c.StopRuns
+				if c.Backtest != nil && a.Store != nil {
+					a.Entitled = append(a.Entitled, "backtest:read", "backtest:run", "strategy:read")
+					if a.allows("backtest:run") {
+						if n, e := a.Store.Balance(r.Context(), a.Principal); e == nil {
+							a.Remaining = &n
+						} else {
+							a.StopRuns = true
+						}
+					}
+				}
 				a.Strategy = c.Strategy
 				a.Origin = c.Origin
 				a.DrainOnly = c.DrainOnly

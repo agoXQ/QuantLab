@@ -54,7 +54,7 @@ func (r *ReportRepository) Save(ctx context.Context, rep *report.PerformanceRepo
 			trade_count     = EXCLUDED.trade_count,
 			equity_curve    = EXCLUDED.equity_curve,
 			generated_at    = EXCLUDED.generated_at`
-	if _, err := r.db.ExecContext(ctx, stmt,
+	if _, err := output(ctx, r.db).ExecContext(ctx, stmt,
 		rep.JobID, rep.StartDate, rep.EndDate,
 		rep.InitialCapital, rep.FinalAsset,
 		rep.TotalReturn, rep.AnnualReturn, rep.Volatility, rep.SharpeRatio,

@@ -25,7 +25,7 @@ func (r *OrderRepository) BulkInsert(ctx context.Context, orders []*order.Order)
 	if len(orders) == 0 {
 		return nil
 	}
-	tx, err := r.db.BeginTx(ctx, nil)
+	tx, err := beginBatch(ctx, r.db)
 	if err != nil {
 		return fmt.Errorf("begin tx: %w", err)
 	}
@@ -60,7 +60,7 @@ func (r *OrderRepository) BulkUpdateStatus(ctx context.Context, orders []*order.
 	if len(orders) == 0 {
 		return nil
 	}
-	tx, err := r.db.BeginTx(ctx, nil)
+	tx, err := beginBatch(ctx, r.db)
 	if err != nil {
 		return fmt.Errorf("begin tx: %w", err)
 	}

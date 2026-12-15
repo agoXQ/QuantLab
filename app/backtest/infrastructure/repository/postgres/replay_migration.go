@@ -251,6 +251,10 @@ func (r *JobRepository) ClaimRun(ctx context.Context, job *backtestjob.BacktestJ
 	if err != nil || n != 1 {
 		return false, err
 	}
+	err = tx.QueryRowContext(ctx, "UPDATE backtest_dispatch SET generation=generation+1,lease_until=clock_timestamp()+interval '60 seconds',due=NULL WHERE job_id=$1 RETURNING generation", job.ID).Scan(&job.Generation)
+	if err != nil && err != sql.ErrNoRows {
+		return false, err
+	}
 	if job.Config.DecisionPolicy != nil || (job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID) {
 		for _, table := range []string{"backtest_trade", "backtest_order", "backtest_portfolio_snapshot", "backtest_report", "backtest_explain_log"} {
 			if _, err := tx.ExecContext(ctx, `DELETE FROM `+table+` WHERE job_id=$1`, job.ID); err != nil {

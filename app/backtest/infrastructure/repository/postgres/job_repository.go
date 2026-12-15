@@ -28,6 +28,11 @@ func NewJobRepository(db *sql.DB) *JobRepository {
 // Create inserts a new job and assigns the generated ID back onto the
 // aggregate so the caller can reference it without an extra round trip.
 func (r *JobRepository) Create(ctx context.Context, job *backtestjob.BacktestJob) error {
+	return InsertJob(ctx, r.db, job)
+}
+func InsertJob(ctx context.Context, db interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}, job *backtestjob.BacktestJob) error {
 	if job == nil {
 		return bterr.ErrInvalidJob
 	}
@@ -48,7 +53,7 @@ func (r *JobRepository) Create(ctx context.Context, job *backtestjob.BacktestJob
 			$18, $19, $20, $21, $22
 		) RETURNING id`
 	var id int64
-	err = r.db.QueryRowContext(ctx, stmt,
+	err = db.QueryRowContext(ctx, stmt,
 		nullableInt64(job.UserID),
 		nullableInt64(job.StrategyID),
 		nullableInt64(job.VersionID),
@@ -94,15 +99,25 @@ func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob
 			started_at    = $5,
 			finished_at   = $6,
 			progress      = $7
-		WHERE id = $1`
-	res, err := r.db.ExecContext(ctx, stmt,
+		WHERE id = $1 AND (NOT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=$1)
+ OR ($2='CANCELLED' AND status IN ('CREATED','QUEUED','RUNNING'))
+ OR (status='RUNNING' AND $2 IN ('FAILED','RUNNING','COMPLETED') AND EXISTS(
+ SELECT FROM backtest_dispatch WHERE job_id=$1 AND generation=$8 AND lease_until>clock_timestamp())))`
+	db := writer(r.db)
+	if job.Generation > 0 && job.Status == valueobject.JobStatusCompleted {
+		if _, ok := ctx.Value(outputKey{}).(*sql.Tx); !ok {
+			return bterr.ErrInvalidStateTransition
+		}
+		db = output(ctx, r.db)
+	}
+	res, err := db.ExecContext(ctx, stmt,
 		job.ID,
 		string(job.Status),
 		nullableString(job.ErrorMessage),
 		cfgJSON,
 		job.StartedAt,
 		job.FinishedAt,
-		job.Progress,
+		job.Progress, job.Generation,
 	)
 	if err != nil {
 		return fmt.Errorf("update backtest_job: %w", err)
@@ -110,6 +125,9 @@ func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob
 	n, _ := res.RowsAffected()
 	if n == 0 {
 		return bterr.ErrJobNotFound
+	}
+	if job.Generation > 0 && job.Status == valueobject.JobStatusCompleted {
+		return ctx.Value(outputKey{}).(*sql.Tx).Commit()
 	}
 	return nil
 }
@@ -139,6 +157,7 @@ func (r *JobRepository) Get(ctx context.Context, id int64) (*backtestjob.Backtes
 func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*backtestjob.BacktestJob, error) {
 	conditions := []string{"NOT EXISTS (SELECT 1 FROM backtest_replay_migration m WHERE m.target_job_id=backtest_job.id)"}
 	if q.ExecutableOnly {
+		conditions = append(conditions, "NOT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=backtest_job.id)")
 		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
 	}
 	args := []any{}

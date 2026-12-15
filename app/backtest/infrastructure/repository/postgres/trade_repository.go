@@ -24,7 +24,7 @@ func (r *TradeRepository) BulkInsert(ctx context.Context, trades []*trade.Trade)
 	if len(trades) == 0 {
 		return nil
 	}
-	tx, err := r.db.BeginTx(ctx, nil)
+	tx, err := beginBatch(ctx, r.db)
 	if err != nil {
 		return fmt.Errorf("begin tx: %w", err)
 	}
