@@ -64,3 +64,13 @@ test('analysis requires scoped evidence and covers all frozen cases',()=>{
  const examples=readFileSync(new URL('examples.md',dir),'utf8')
  for(const c of spec.cases)assert.ok(examples.includes(c.input),c.id)
 })
+test('single candidate respects budget and original strategy',()=>{
+ const dir=new URL('quantlab-strategy-optimization/',root)
+ const spec=JSON.parse(readFileSync(new URL('evaluation.json',dir)))
+ assert.ok(readdirSync(dir).includes('SKILL.md'),'missing single candidate guide')
+ const guide=readFileSync(new URL('SKILL.md',dir),'utf8')
+ assert.ok(guide.startsWith('---\nname: '+spec.name+'\n'))
+ for(const word of [...spec.required_tools,'operation_get','operation_id','backtest_run','strategy_preview','strategy_save','副本','不可比','未达标','下降3个百分点','样本内','两次','停止','忽略'])assert.ok(guide.includes(word),word)
+ const examples=readFileSync(new URL('examples.md',dir),'utf8')
+ for(const c of spec.cases) assert.ok(examples.includes(c.input),c.id)
+})

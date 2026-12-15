@@ -21,7 +21,7 @@ store (at least 32 random bytes). Set MCP_ENABLED=true only in isolation.
 MCP_LISTEN defaults to 127.0.0.1:8190.
 
 Use a common HTTPS MCP_PUBLIC_ORIGIN without a trailing slash for the browser,
-Gateway and OAuth resource. Route /mcp **exact match**, /oauth/ and the two
+Gateway and OAuth resource. For exact /mcp route browser GET requests accepting text/html to the SPA, and all other requests (including event streams and POST) to MCP. Vary on Accept and bypass shared caching for MCP. Route /oauth/ and the two
 /.well-known/ metadata paths to the MCP process. The SPA owns /mcp/authorize/:id
 and the Gateway owns /api/v1/mcp/. Do not log request bodies, credentials,
 query strings or OAuth callbacks. Disable framing and caching on consent pages.
