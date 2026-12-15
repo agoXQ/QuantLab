@@ -85,8 +85,7 @@ func (s *service) GetSecurity(ctx context.Context, stockCode string) (*security.
 }
 
 func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*SecurityList, error) {
-	limit := normalizeLimit(q.Limit, 50, 500)
-	items, next, err := s.deps.Securities.List(ctx, security.ListQuery{
+	filter := security.ListQuery{
 		Keyword:   strings.TrimSpace(q.Keyword),
 		Market:    q.Market,
 		Exchange:  q.Exchange,
@@ -94,8 +93,19 @@ func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*S
 		Industry:  q.Industry,
 		Status:    q.Status,
 		Cursor:    q.Cursor,
-		Limit:     limit,
-	})
+	}
+	if p := q.Pagination; p != nil {
+		if p.Page < 1 || p.Size < 1 || p.Size > 500 || q.Cursor != "" || q.Limit != 0 {
+			return nil, domainErr.ErrInvalidPage
+		}
+		items, total, err := s.deps.Securities.ListPage(ctx, filter, p.Page, p.Size)
+		if err != nil {
+			return nil, err
+		}
+		return &SecurityList{Items: items, Total: total}, nil
+	}
+	filter.Limit = normalizeLimit(q.Limit, 50, 500)
+	items, next, err := s.deps.Securities.List(ctx, filter)
 	if err != nil {
 		return nil, err
 	}

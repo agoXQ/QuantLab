@@ -87,10 +87,12 @@ message ListSecuritiesRequest {
   common.Cursor cursor = 1;
   int32 limit = 2;
   string keyword = 3;
+  common.PageRequest pagination = 4;
 }
 message ListSecuritiesResponse {
   repeated Security securities = 1;
   common.Cursor cursor = 2;
+  common.PageResponse pagination = 3;
 }
 
 message GetBarsRequest {

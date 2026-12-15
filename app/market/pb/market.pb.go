@@ -671,6 +671,7 @@ type ListSecuritiesRequest struct {
 	Cursor        *v1.Cursor             `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
 	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	Keyword       string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	Pagination    *v1.PageRequest        `protobuf:"bytes,4,opt,name=pagination,proto3" json:"pagination,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -726,10 +727,18 @@ func (x *ListSecuritiesRequest) GetKeyword() string {
 	return ""
 }
 
+func (x *ListSecuritiesRequest) GetPagination() *v1.PageRequest {
+	if x != nil {
+		return x.Pagination
+	}
+	return nil
+}
+
 type ListSecuritiesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Securities    []*Security            `protobuf:"bytes,1,rep,name=securities,proto3" json:"securities,omitempty"`
 	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Pagination    *v1.PageResponse       `protobuf:"bytes,3,opt,name=pagination,proto3" json:"pagination,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -774,6 +783,13 @@ func (x *ListSecuritiesResponse) GetSecurities() []*Security {
 func (x *ListSecuritiesResponse) GetCursor() *v1.Cursor {
 	if x != nil {
 		return x.Cursor
+	}
+	return nil
+}
+
+func (x *ListSecuritiesResponse) GetPagination() *v1.PageResponse {
+	if x != nil {
+		return x.Pagination
 	}
 	return nil
 }
@@ -1535,16 +1551,22 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\"C\n" +
 	"\x13GetSecurityResponse\x12,\n" +
-	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"o\n" +
+	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"\xa4\x01\n" +
 	"\x15ListSecuritiesRequest\x12&\n" +
 	"\x06cursor\x18\x01 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x18\n" +
-	"\akeyword\x18\x03 \x01(\tR\akeyword\"r\n" +
+	"\akeyword\x18\x03 \x01(\tR\akeyword\x123\n" +
+	"\n" +
+	"pagination\x18\x04 \x01(\v2\x13.common.PageRequestR\n" +
+	"pagination\"\xa8\x01\n" +
 	"\x16ListSecuritiesResponse\x120\n" +
 	"\n" +
 	"securities\x18\x01 \x03(\v2\x10.market.SecurityR\n" +
 	"securities\x12&\n" +
-	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\"\xdf\x01\n" +
+	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\x124\n" +
+	"\n" +
+	"pagination\x18\x03 \x01(\v2\x14.common.PageResponseR\n" +
+	"pagination\"\xdf\x01\n" +
 	"\x0eGetBarsRequest\x12\x1d\n" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\x12\x1d\n" +
@@ -1650,45 +1672,49 @@ var file_api_market_v1_market_proto_goTypes = []any{
 	(*GetVersionsRequest)(nil),     // 21: market.GetVersionsRequest
 	(*GetVersionsResponse)(nil),    // 22: market.GetVersionsResponse
 	(*v1.Cursor)(nil),              // 23: common.Cursor
+	(*v1.PageRequest)(nil),         // 24: common.PageRequest
+	(*v1.PageResponse)(nil),        // 25: common.PageResponse
 }
 var file_api_market_v1_market_proto_depIdxs = []int32{
 	0,  // 0: market.GetSecurityResponse.security:type_name -> market.Security
 	23, // 1: market.ListSecuritiesRequest.cursor:type_name -> common.Cursor
-	0,  // 2: market.ListSecuritiesResponse.securities:type_name -> market.Security
-	23, // 3: market.ListSecuritiesResponse.cursor:type_name -> common.Cursor
-	23, // 4: market.GetBarsRequest.cursor:type_name -> common.Cursor
-	1,  // 5: market.GetBarsResponse.bars:type_name -> market.MarketBar
-	23, // 6: market.GetBarsResponse.cursor:type_name -> common.Cursor
-	23, // 7: market.GetFinancialsRequest.cursor:type_name -> common.Cursor
-	2,  // 8: market.GetFinancialsResponse.statements:type_name -> market.FinancialStatement
-	23, // 9: market.GetFinancialsResponse.cursor:type_name -> common.Cursor
-	23, // 10: market.GetFactorsRequest.cursor:type_name -> common.Cursor
-	3,  // 11: market.GetFactorsResponse.factors:type_name -> market.FactorData
-	23, // 12: market.GetFactorsResponse.cursor:type_name -> common.Cursor
-	4,  // 13: market.GetIndexResponse.bars:type_name -> market.IndexBar
-	5,  // 14: market.GetCalendarResponse.days:type_name -> market.TradingCalendar
-	6,  // 15: market.GetVersionsResponse.versions:type_name -> market.DataVersion
-	7,  // 16: market.MarketDataService.GetSecurity:input_type -> market.GetSecurityRequest
-	9,  // 17: market.MarketDataService.ListSecurities:input_type -> market.ListSecuritiesRequest
-	11, // 18: market.MarketDataService.GetBars:input_type -> market.GetBarsRequest
-	13, // 19: market.MarketDataService.GetFinancials:input_type -> market.GetFinancialsRequest
-	15, // 20: market.MarketDataService.GetFactors:input_type -> market.GetFactorsRequest
-	17, // 21: market.MarketDataService.GetIndex:input_type -> market.GetIndexRequest
-	19, // 22: market.MarketDataService.GetCalendar:input_type -> market.GetCalendarRequest
-	21, // 23: market.MarketDataService.GetVersions:input_type -> market.GetVersionsRequest
-	8,  // 24: market.MarketDataService.GetSecurity:output_type -> market.GetSecurityResponse
-	10, // 25: market.MarketDataService.ListSecurities:output_type -> market.ListSecuritiesResponse
-	12, // 26: market.MarketDataService.GetBars:output_type -> market.GetBarsResponse
-	14, // 27: market.MarketDataService.GetFinancials:output_type -> market.GetFinancialsResponse
-	16, // 28: market.MarketDataService.GetFactors:output_type -> market.GetFactorsResponse
-	18, // 29: market.MarketDataService.GetIndex:output_type -> market.GetIndexResponse
-	20, // 30: market.MarketDataService.GetCalendar:output_type -> market.GetCalendarResponse
-	22, // 31: market.MarketDataService.GetVersions:output_type -> market.GetVersionsResponse
-	24, // [24:32] is the sub-list for method output_type
-	16, // [16:24] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	24, // 2: market.ListSecuritiesRequest.pagination:type_name -> common.PageRequest
+	0,  // 3: market.ListSecuritiesResponse.securities:type_name -> market.Security
+	23, // 4: market.ListSecuritiesResponse.cursor:type_name -> common.Cursor
+	25, // 5: market.ListSecuritiesResponse.pagination:type_name -> common.PageResponse
+	23, // 6: market.GetBarsRequest.cursor:type_name -> common.Cursor
+	1,  // 7: market.GetBarsResponse.bars:type_name -> market.MarketBar
+	23, // 8: market.GetBarsResponse.cursor:type_name -> common.Cursor
+	23, // 9: market.GetFinancialsRequest.cursor:type_name -> common.Cursor
+	2,  // 10: market.GetFinancialsResponse.statements:type_name -> market.FinancialStatement
+	23, // 11: market.GetFinancialsResponse.cursor:type_name -> common.Cursor
+	23, // 12: market.GetFactorsRequest.cursor:type_name -> common.Cursor
+	3,  // 13: market.GetFactorsResponse.factors:type_name -> market.FactorData
+	23, // 14: market.GetFactorsResponse.cursor:type_name -> common.Cursor
+	4,  // 15: market.GetIndexResponse.bars:type_name -> market.IndexBar
+	5,  // 16: market.GetCalendarResponse.days:type_name -> market.TradingCalendar
+	6,  // 17: market.GetVersionsResponse.versions:type_name -> market.DataVersion
+	7,  // 18: market.MarketDataService.GetSecurity:input_type -> market.GetSecurityRequest
+	9,  // 19: market.MarketDataService.ListSecurities:input_type -> market.ListSecuritiesRequest
+	11, // 20: market.MarketDataService.GetBars:input_type -> market.GetBarsRequest
+	13, // 21: market.MarketDataService.GetFinancials:input_type -> market.GetFinancialsRequest
+	15, // 22: market.MarketDataService.GetFactors:input_type -> market.GetFactorsRequest
+	17, // 23: market.MarketDataService.GetIndex:input_type -> market.GetIndexRequest
+	19, // 24: market.MarketDataService.GetCalendar:input_type -> market.GetCalendarRequest
+	21, // 25: market.MarketDataService.GetVersions:input_type -> market.GetVersionsRequest
+	8,  // 26: market.MarketDataService.GetSecurity:output_type -> market.GetSecurityResponse
+	10, // 27: market.MarketDataService.ListSecurities:output_type -> market.ListSecuritiesResponse
+	12, // 28: market.MarketDataService.GetBars:output_type -> market.GetBarsResponse
+	14, // 29: market.MarketDataService.GetFinancials:output_type -> market.GetFinancialsResponse
+	16, // 30: market.MarketDataService.GetFactors:output_type -> market.GetFactorsResponse
+	18, // 31: market.MarketDataService.GetIndex:output_type -> market.GetIndexResponse
+	20, // 32: market.MarketDataService.GetCalendar:output_type -> market.GetCalendarResponse
+	22, // 33: market.MarketDataService.GetVersions:output_type -> market.GetVersionsResponse
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_api_market_v1_market_proto_init() }

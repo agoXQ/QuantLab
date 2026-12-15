@@ -38,6 +38,7 @@ var (
 
 // 1xxxx — Validation errors specific to market data inputs.
 var (
+	ErrInvalidPage       = New(10015, "invalid securities pagination")
 	ErrInvalidStockCode  = New(10010, "invalid stock code")
 	ErrInvalidPeriod     = New(10011, "invalid period")
 	ErrInvalidAdjustment = New(10012, "invalid adjustment")

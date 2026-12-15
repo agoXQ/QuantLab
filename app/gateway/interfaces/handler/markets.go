@@ -2,8 +2,11 @@ package handler
 
 import (
 	"sort"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	marketpb "github.com/agoXQ/QuantLab/app/market/pb"
@@ -40,11 +43,37 @@ func (h *Handler) marketGetSecurity(c *gin.Context) {
 }
 
 func (h *Handler) marketListSecurities(c *gin.Context) {
-	out, err := h.svc.Market.ListSecurities(c.Request.Context(), &marketpb.ListSecuritiesRequest{
-		Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c), Keyword: c.Query("keyword"),
-	})
+	params := c.Request.URL.Query()
+	req := &marketpb.ListSecuritiesRequest{Keyword: c.Query("keyword")}
+	if params.Has("page") || params.Has("page_size") {
+		page, errPage := strconv.ParseUint(params.Get("page"), 10, 31)
+		size, errSize := strconv.ParseUint(params.Get("page_size"), 10, 31)
+		if len(params["page"]) != 1 || len(params["page_size"]) != 1 || params.Has("cursor") || params.Has("limit") ||
+			errPage != nil || errSize != nil || page == 0 || size == 0 || size > 500 {
+			grpcErr(c, status.Error(codes.InvalidArgument, "invalid securities pagination"))
+			return
+		}
+		req.Pagination = &commonpb.PageRequest{Page: int32(page), PageSize: int32(size)}
+	} else {
+		req.Cursor = &commonpb.Cursor{NextCursor: queryCursor(c)}
+		req.Limit = queryLimit(c)
+	}
+	out, err := h.svc.Market.ListSecurities(c.Request.Context(), req)
 	if err != nil {
 		grpcErr(c, err)
+		return
+	}
+	if p := req.Pagination; p != nil {
+		meta := out.GetPagination()
+		if meta == nil || meta.Page != p.Page || meta.PageSize != p.PageSize || meta.Total < 0 {
+			grpcErr(c, status.Error(codes.Unavailable, "securities pagination unavailable"))
+			return
+		}
+		items := out.Securities
+		if items == nil {
+			items = []*marketpb.Security{}
+		}
+		response.OK(c, gin.H{"items": items, "total": meta.Total, "page": meta.Page, "page_size": meta.PageSize})
 		return
 	}
 	response.OKWithMeta(c, gin.H{"items": out.Securities}, out.Cursor)

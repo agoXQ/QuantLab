@@ -147,6 +147,9 @@ func ListQueryFromPB(req *pb.ListSecuritiesRequest) appMarket.ListSecuritiesQuer
 	if c := req.GetCursor(); c != nil {
 		q.Cursor = c.GetNextCursor()
 	}
+	if p := req.GetPagination(); p != nil {
+		q.Pagination = &appMarket.SecurityPage{Page: p.Page, Size: p.PageSize}
+	}
 	return q
 }
 

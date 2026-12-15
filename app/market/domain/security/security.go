@@ -52,6 +52,7 @@ func (s *Security) IsActive(at time.Time) bool {
 type Repository interface {
 	GetByCode(ctx context.Context, stockCode string) (*Security, error)
 	List(ctx context.Context, query ListQuery) ([]*Security, string, error)
+	ListPage(ctx context.Context, query ListQuery, page, size int32) ([]*Security, int32, error)
 	Upsert(ctx context.Context, sec *Security) error
 	BulkUpsert(ctx context.Context, list []*Security) error
 }

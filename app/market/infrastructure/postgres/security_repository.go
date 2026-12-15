@@ -52,62 +52,11 @@ func (r *SecurityRepository) List(ctx context.Context, q security.ListQuery) ([]
 		return nil, "", fmt.Errorf("decode cursor: %w", err)
 	}
 
-	args := []any{cursorID}
-	conditions := []string{"id > $1"}
-	if q.Market != "" {
-		args = append(args, string(q.Market))
-		conditions = append(conditions, fmt.Sprintf("market = $%d", len(args)))
-	}
-	if q.Exchange != "" {
-		args = append(args, strings.ToUpper(q.Exchange))
-		conditions = append(conditions, fmt.Sprintf("exchange = $%d", len(args)))
-	}
-	if q.AssetType != "" {
-		args = append(args, string(q.AssetType))
-		conditions = append(conditions, fmt.Sprintf("asset_type = $%d", len(args)))
-	}
-	if q.Industry != "" {
-		args = append(args, q.Industry)
-		conditions = append(conditions, fmt.Sprintf("industry = $%d", len(args)))
-	}
-	if q.Status != "" {
-		args = append(args, string(q.Status))
-		conditions = append(conditions, fmt.Sprintf("status = $%d", len(args)))
-	}
-	if q.Keyword != "" {
-		args = append(args, q.Keyword)
-		conditions = append(conditions, fmt.Sprintf(
-			"(strpos(lower(stock_code), lower($%[1]d)) > 0 OR strpos(lower(stock_name), lower($%[1]d)) > 0)", len(args),
-		))
-	}
-	args = append(args, limit+1)
-
-	query := fmt.Sprintf(`
-		SELECT id, stock_code, stock_name, market, exchange, asset_type,
-		       industry, listing_date, delisting_date, status
-		FROM security
-		WHERE %s
-		ORDER BY id ASC
-		LIMIT $%d`, strings.Join(conditions, " AND "), len(args))
-
-	rows, err := r.db.QueryContext(ctx, query, args...)
+	conditions, args := securityFilters(q, cursorID)
+	out, err := securityRows(ctx, r.db, conditions, args, limit+1, 0)
 	if err != nil {
-		return nil, "", fmt.Errorf("list securities: %w", err)
-	}
-	defer rows.Close()
-
-	out := make([]*security.Security, 0, limit)
-	for rows.Next() {
-		sec, scanErr := scanSecurity(rows)
-		if scanErr != nil {
-			return nil, "", fmt.Errorf("scan security: %w", scanErr)
-		}
-		out = append(out, sec)
-	}
-	if err := rows.Err(); err != nil {
 		return nil, "", err
 	}
-
 	next := ""
 	if len(out) > limit {
 		next = encodeCursor(out[limit-1].ID)
@@ -204,4 +153,99 @@ func nullDate(t time.Time) any {
 		return nil
 	}
 	return t
+}
+
+func securityFilters(q security.ListQuery, after int64) ([]string, []any) {
+	args := []any{after}
+	conditions := []string{"id > $1"}
+	if q.Market != "" {
+		args = append(args, string(q.Market))
+		conditions = append(conditions, fmt.Sprintf("market = $%d", len(args)))
+	}
+	if q.Exchange != "" {
+		args = append(args, strings.ToUpper(q.Exchange))
+		conditions = append(conditions, fmt.Sprintf("exchange = $%d", len(args)))
+	}
+	if q.AssetType != "" {
+		args = append(args, string(q.AssetType))
+		conditions = append(conditions, fmt.Sprintf("asset_type = $%d", len(args)))
+	}
+	if q.Industry != "" {
+		args = append(args, q.Industry)
+		conditions = append(conditions, fmt.Sprintf("industry = $%d", len(args)))
+	}
+	if q.Status != "" {
+		args = append(args, string(q.Status))
+		conditions = append(conditions, fmt.Sprintf("status = $%d", len(args)))
+	}
+	if q.Keyword != "" {
+		args = append(args, q.Keyword)
+		conditions = append(conditions, fmt.Sprintf(
+			"(strpos(lower(stock_code), lower($%[1]d)) > 0 OR strpos(lower(stock_name), lower($%[1]d)) > 0)", len(args),
+		))
+	}
+	return conditions, args
+}
+
+type securityReader interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}
+
+func securityRows(ctx context.Context, db securityReader, conditions []string, args []any, limit int, offset int64) ([]*security.Security, error) {
+	args = append(args, limit)
+
+	query := fmt.Sprintf(`
+		SELECT id, stock_code, stock_name, market, exchange, asset_type,
+		       industry, listing_date, delisting_date, status
+		FROM security
+		WHERE %s
+		ORDER BY id ASC
+		LIMIT $%d`, strings.Join(conditions, " AND "), len(args))
+	if offset > 0 {
+		args = append(args, offset)
+		query += fmt.Sprintf(" OFFSET $%d", len(args))
+	}
+
+	rows, err := db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("list securities: %w", err)
+	}
+	defer rows.Close()
+
+	out := make([]*security.Security, 0, limit)
+	for rows.Next() {
+		sec, scanErr := scanSecurity(rows)
+		if scanErr != nil {
+			return nil, fmt.Errorf("scan security: %w", scanErr)
+		}
+		out = append(out, sec)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return out, nil
+}
+
+// ListPage reads the count and rows from one snapshot, even during an import.
+func (r *SecurityRepository) ListPage(ctx context.Context, q security.ListQuery, page, size int32) ([]*security.Security, int32, error) {
+	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if err != nil {
+		return nil, 0, err
+	}
+	defer tx.Rollback()
+	conditions, args := securityFilters(q, 0)
+	var total int32
+	if err := tx.QueryRowContext(ctx, "SELECT count(*) FROM security WHERE "+strings.Join(conditions, " AND "), args...).Scan(&total); err != nil {
+		return nil, 0, fmt.Errorf("count securities: %w", err)
+	}
+	offset := int64(page-1) * int64(size)
+	var items []*security.Security
+	if offset < int64(total) {
+		items, err = securityRows(ctx, tx, conditions, args, int(size), offset)
+		if err != nil {
+			return nil, 0, err
+		}
+	}
+	return items, total, tx.Commit()
 }

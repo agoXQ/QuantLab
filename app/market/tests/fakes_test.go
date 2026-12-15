@@ -41,6 +41,13 @@ func (r *fakeSecurityRepo) GetByCode(_ context.Context, code string) (*security.
 	return &cp, nil
 }
 
+func (r *fakeSecurityRepo) ListPage(ctx context.Context, q security.ListQuery, page, size int32) ([]*security.Security, int32, error) {
+	items, _, err := r.List(ctx, q)
+	total := int32(len(items))
+	start := min(len(items), int(page-1)*int(size))
+	return items[start:min(len(items), start+int(size))], total, err
+}
+
 func (r *fakeSecurityRepo) List(_ context.Context, q security.ListQuery) ([]*security.Security, string, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()

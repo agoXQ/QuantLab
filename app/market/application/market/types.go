@@ -12,20 +12,25 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
 
+// SecurityPage requests a one-based page instead of cursor traversal.
+type SecurityPage struct{ Page, Size int32 }
+
 // ListSecuritiesQuery describes the application input for listing securities.
 type ListSecuritiesQuery struct {
-	Keyword   string
-	Market    valueobject.Market
-	Exchange  string
-	AssetType valueobject.AssetType
-	Industry  string
-	Status    valueobject.SecurityStatus
-	Cursor    string
-	Limit     int
+	Pagination *SecurityPage
+	Keyword    string
+	Market     valueobject.Market
+	Exchange   string
+	AssetType  valueobject.AssetType
+	Industry   string
+	Status     valueobject.SecurityStatus
+	Cursor     string
+	Limit      int
 }
 
 // SecurityList is the paginated result of ListSecurities.
 type SecurityList struct {
+	Total      int32
 	Items      []*security.Security
 	NextCursor string
 	HasMore    bool
