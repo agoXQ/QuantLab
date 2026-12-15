@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "change": "default-mcp-daily-budget",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户已接受默认每日 20 次 MCP 回测建议，覆盖 AC-4.1、4.2。",
+      "status": "approved",
+      "scope": "23ab4afcd63cb83da065f03844cf27cd06e7e7cfadb5eb6433662f3a8d335920"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“确认，按此方案开发并发布”，确认默认 20、显式配置优先、账号锁与现有授权上限，任务 1.1–1.2。",
+      "status": "approved",
+      "scope": "b5664b94bb1ad0c99df00ca04dd7970f488b9ab23f75d787fbcd53ce04d7598a"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“验收该版本并立即上线”，确认 d0a7f20 及制品 01ab67d8，生产 MCP 备份、替换、重启和异常回切。",
+      "status": "approved",
+      "scope": "5e8ea5d11e8708935910bb3095c72263bb3f0bb57bf1878b48bbd239149755fc"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“验收该版本并立即上线”，确认 d0a7f20 及制品 01ab67d8，生产 MCP 备份、替换、重启和异常回切。",
+      "status": "approved",
+      "scope": "5f61d22306e387f09477e49877770233c53fdd2961bb14c71f54fd7da417fea6"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第一批 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第一批 1.2"
+    }
+  },
+  "checks": {
+    "AC-4.1": "pass",
+    "AC-4.2": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "d0a7f208bbbd860528b0bf116bea1f66f50233ec",
+      "base": "876ef6020d34e644edc924784b84807474bb2343",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test ./app/mcp/... ./app/backtest/tests && go vet -tags integration ./app/mcp/... ./app/backtest/tests && GIN_MODE=release sh app/mcp/test-postgres.sh",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o mcp-linux-amd64 ./app/mcp",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "mcp-linux-amd64",
+      "artifact": "01ab67d8d86e6ff6b478dee089c3dbf63b94dbb4f533e3b6e0aa1dd674c1715f",
+      "attempt": "daily-d0a7f20-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-16T01:06:12+08:00 DAILY_OK"
+    }
+  }
+}
