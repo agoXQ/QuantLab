@@ -6,6 +6,7 @@ import "github.com/gin-gonic/gin"
 // entry point calls this once after wiring middleware; each resource
 // file owns its own group so adding a service is one method call here.
 func (h *Handler) RegisterAll(rg *gin.RouterGroup) {
+	h.registerMCP(rg)
 	h.registerDashboard(rg)
 	h.registerUsers(rg)
 	h.registerStrategies(rg)

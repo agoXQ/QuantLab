@@ -1,0 +1,13 @@
+#!/bin/sh
+# Fresh database for this invocation. No application data or volumes are mounted.
+set -eu
+password=$(openssl rand -hex 24)
+container=$(docker run --rm -d -e POSTGRES_PASSWORD="$password" -p 127.0.0.1::5432 postgres:16-alpine)
+trap 'docker stop "$container" >/dev/null' EXIT
+port=$(docker port "$container" 5432/tcp | cut -d: -f2)
+for i in $(seq 1 30); do
+ if docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null; then break; fi
+ sleep 1
+done
+export MCP_TEST_DSN="postgres://postgres:$password@127.0.0.1:$port/postgres?sslmode=disable"
+go test -p 1 -tags=integration -count=1 ./app/mcp/...

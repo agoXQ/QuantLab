@@ -1,0 +1,69 @@
+// Command mcp starts the QuantLab remote research endpoint.
+package main
+
+import (
+	"database/sql"
+	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
+	"github.com/agoXQ/QuantLab/app/mcp/interfaces/control"
+	"log"
+	"net/http"
+	"net/url"
+	"os"
+	"time"
+
+	"github.com/agoXQ/QuantLab/app/mcp/interfaces/transport"
+	userpb "github.com/agoXQ/QuantLab/app/user/pb"
+	"google.golang.org/grpc"
+)
+
+func main() {
+	base := os.Getenv("MCP_PUBLIC_ORIGIN")
+	u, err := url.Parse(base)
+	if err != nil || u.Scheme != "https" || u.Host == "" || base != "https://"+u.Host {
+		log.Fatal("MCP_PUBLIC_ORIGIN must be an HTTPS origin")
+	}
+	addr := os.Getenv("MCP_LISTEN")
+	if addr == "" {
+		addr = "127.0.0.1:8190"
+	}
+	config := transport.Config{Enabled: os.Getenv("MCP_ENABLED") == "true", Origin: base, Issuer: base, Resource: base + "/mcp"}
+
+	routes := http.NewServeMux()
+	if config.Enabled {
+		secret := os.Getenv("MCP_TOKEN_SECRET")
+		dsn := os.Getenv("MCP_DB_DSN")
+		if len(secret) < 32 || dsn == "" {
+			log.Fatal("MCP_TOKEN_SECRET (32 bytes minimum) and MCP_DB_DSN required")
+		}
+		db, err := sql.Open("postgres", dsn)
+		if err != nil {
+			log.Fatal("MCP database configuration invalid")
+		}
+		defer db.Close()
+		if db.Ping() != nil {
+			log.Fatal("MCP database unreachable")
+		}
+		store := oauth.Store{DB: db, Secret: []byte(secret), Resource: config.Resource}
+		if target := os.Getenv("MCP_CONTROL_ADDR"); target != "" {
+			go func() { log.Fatal(control.Serve(target, store)) }()
+		}
+		creds, err := control.TLSCredentials(false, "quantlab-user.internal")
+		if err != nil {
+			log.Fatal(err)
+		}
+		address := os.Getenv("MCP_USER_ADDR")
+		if address == "" {
+			log.Fatal("MCP_USER_ADDR is required")
+		}
+		conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(creds))
+		if err != nil {
+			log.Fatal(err)
+		}
+		defer conn.Close()
+		config.Auth = transport.AccountAuth(store, userpb.NewUserServiceClient(conn))
+		routes.Handle("/oauth/", store.Handler())
+	}
+	routes.Handle("/", transport.Handler(config, nil))
+	srv := http.Server{Addr: addr, Handler: routes, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
+	log.Fatal(srv.ListenAndServe())
+}

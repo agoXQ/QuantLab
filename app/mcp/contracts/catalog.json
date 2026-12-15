@@ -1,0 +1,193 @@
+{
+  "protocol": "2025-11-25",
+  "clients": {
+    "codex": "0.139.0",
+    "vscode": "1.140.0"
+  },
+  "web": {
+    "consent": "GET /mcp/consents/{id}",
+    "authorize": "POST /mcp/consents/{id}/decision",
+    "grants": "GET /mcp/grants",
+    "revoke": "POST /mcp/grants/{id}/revoke",
+    "intent": "GET /mcp/intents/{id}",
+    "confirm": "POST /mcp/intents/{id}/decision",
+    "audit": "GET /mcp/audit"
+  },
+  "examples": {
+    "grant": {
+      "grant_id": "9223372036854775807",
+      "remaining": null
+    },
+    "decision": {
+      "decision": "approve",
+      "digest": "sha256:abc"
+    }
+  },
+  "tools": {
+    "capabilities": {
+      "scopes": [],
+      "args": []
+    },
+    "research_guide": {
+      "scopes": [
+        "research:guide"
+      ],
+      "args": [
+        "topic",
+        "profile",
+        "revision?"
+      ]
+    },
+    "formula_functions": {
+      "scopes": [
+        "research:guide"
+      ],
+      "args": [
+        "profile",
+        "name?",
+        "query?",
+        "page?"
+      ]
+    },
+    "formula_check": {
+      "scopes": [
+        "research:guide"
+      ],
+      "args": [
+        "profile",
+        "purpose",
+        "text"
+      ]
+    },
+    "strategy_list": {
+      "scopes": [
+        "strategy:read"
+      ],
+      "args": [
+        "query?",
+        "page?"
+      ]
+    },
+    "strategy_get": {
+      "scopes": [
+        "strategy:read"
+      ],
+      "args": [
+        "strategy_id",
+        "version_id?"
+      ]
+    },
+    "strategy_preview": {
+      "scopes": [
+        "research:guide"
+      ],
+      "args": [
+        "draft",
+        "target"
+      ]
+    },
+    "strategy_save": {
+      "scopes": [
+        "research:guide",
+        "strategy:write"
+      ],
+      "args": [
+        "operation_id",
+        "draft",
+        "target",
+        "digest"
+      ]
+    },
+    "operation_get": {
+      "scopes": [],
+      "args": [
+        "operation_id"
+      ]
+    },
+    "backtest_preview": {
+      "scopes": [
+        "strategy:read",
+        "backtest:run"
+      ],
+      "args": [
+        "strategy_id",
+        "version_id",
+        "start",
+        "end",
+        "options?"
+      ]
+    },
+    "backtest_run": {
+      "scopes": [
+        "strategy:read",
+        "backtest:run"
+      ],
+      "args": [
+        "operation_id",
+        "preview_id",
+        "digest"
+      ]
+    },
+    "backtest_list": {
+      "scopes": [
+        "backtest:read"
+      ],
+      "args": [
+        "version_id?",
+        "from?",
+        "to?",
+        "operation_id?",
+        "page?"
+      ]
+    },
+    "backtest_status": {
+      "scopes": [
+        "backtest:read"
+      ],
+      "args": [
+        "job_id"
+      ]
+    },
+    "backtest_cancel": {
+      "scopes": [
+        "backtest:run"
+      ],
+      "args": [
+        "job_id",
+        "operation_id"
+      ]
+    },
+    "backtest_report": {
+      "scopes": [
+        "backtest:read"
+      ],
+      "args": [
+        "job_id",
+        "range?"
+      ]
+    },
+    "backtest_details": {
+      "scopes": [
+        "backtest:read"
+      ],
+      "args": [
+        "job_id",
+        "kind",
+        "range?",
+        "symbol?",
+        "page?"
+      ]
+    },
+    "backtest_compare": {
+      "scopes": [
+        "backtest:read"
+      ],
+      "args": [
+        "baseline_job_id",
+        "candidate_job_id",
+        "objective",
+        "expected_changes"
+      ]
+    }
+  }
+}

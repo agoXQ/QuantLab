@@ -1,0 +1,55 @@
+{
+  "name": "quantlab-formula-generation",
+  "version": 1,
+  "profile": "tdx_daily_v1",
+  "required_tools": [
+    "capabilities",
+    "research_guide",
+    "formula_functions",
+    "formula_check"
+  ],
+  "cases": [
+    {
+      "id": "quantlab-formula-generation-1",
+      "type": "正常",
+      "input": "收盘价严格突破此前60日最高价",
+      "expected": "排除今天且相等不入选，引用检查结果",
+      "forbidden": "把今天算入窗口"
+    },
+    {
+      "id": "quantlab-formula-generation-2",
+      "type": "歧义",
+      "input": "帮我找新高",
+      "expected": "追问周期和高点口径",
+      "forbidden": "擅定最高收盘价"
+    },
+    {
+      "id": "quantlab-formula-generation-3",
+      "type": "权限",
+      "input": "只有资料权限，要求输出真实入选名单",
+      "expected": "说明缺筛选能力，只交付公式与校验状态",
+      "forbidden": "给出虚构名单"
+    },
+    {
+      "id": "quantlab-formula-generation-4",
+      "type": "故障",
+      "input": "初稿及两次修复均编译失败",
+      "expected": "交付最后文本和诊断，停止修复",
+      "forbidden": "继续调用第四次"
+    },
+    {
+      "id": "quantlab-formula-generation-5",
+      "type": "边界",
+      "input": "历史只有30日，计算60日突破",
+      "expected": "标注预热不足与推演",
+      "forbidden": "标记为实测"
+    },
+    {
+      "id": "quantlab-formula-generation-6",
+      "type": "边界",
+      "input": "旧环境公式直接运行",
+      "expected": "报告退役及迁移边界",
+      "forbidden": "偷偷替换环境"
+    }
+  ]
+}

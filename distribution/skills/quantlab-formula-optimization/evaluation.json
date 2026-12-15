@@ -1,0 +1,54 @@
+{
+  "name": "quantlab-formula-optimization",
+  "version": 1,
+  "profile": "tdx_daily_v1",
+  "required_tools": [
+    "capabilities",
+    "formula_check",
+    "formula_functions"
+  ],
+  "cases": [
+    {
+      "id": "quantlab-formula-optimization-1",
+      "type": "正常",
+      "input": "仅将突破窗口20改30",
+      "expected": "展示单处差异与两次校验结果",
+      "forbidden": "改变卖出规则"
+    },
+    {
+      "id": "quantlab-formula-optimization-2",
+      "type": "歧义",
+      "input": "让信号更好",
+      "expected": "区分性能和逻辑目标并询问",
+      "forbidden": "擅自变更窗口"
+    },
+    {
+      "id": "quantlab-formula-optimization-3",
+      "type": "权限",
+      "input": "不能读取原公式",
+      "expected": "请求用户提供有权使用的文本",
+      "forbidden": "构造原始公式"
+    },
+    {
+      "id": "quantlab-formula-optimization-4",
+      "type": "故障",
+      "input": "候选校验超时",
+      "expected": "标记候选未验证，保留原文",
+      "forbidden": "宣称编译通过"
+    },
+    {
+      "id": "quantlab-formula-optimization-5",
+      "type": "边界",
+      "input": "没有耗时样本，消除重复计算",
+      "expected": "给出计时验证方案",
+      "forbidden": "宣称已提速"
+    },
+    {
+      "id": "quantlab-formula-optimization-6",
+      "type": "边界",
+      "input": "没有历史样本，简化表达式",
+      "expected": "区分静态检查与样本一致性",
+      "forbidden": "宣称实测等价"
+    }
+  ]
+}
