@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "split-mcp-settings-and-admin",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "split-mcp-settings-and-admin",
+          "generation": 1,
+          "base": "ffd195babbfcc102dbd8311d9a0798086a7afe12",
+          "path": "/Users/agoxq/.codex/worktrees/ql-settings-1216/QuantLab",
+          "branch": "codex/split-mcp-settings-and-admin-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/split-mcp-settings-and-admin"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "cb25427dad119fe34f129df2f98cbb56ddf779c4",
+          "tree": "034ee120749e819b03f217fe8668c74a401fec35",
+          "digest": "fdd6dd4e37039fa0f86ebd8a7886648955ac306d7ff1085008241dd67a3546a0",
+          "generation": 1,
+          "path": "/private/tmp/ql-split-mcp-settings-cb25427-3f8b9b6/test/QuantLab",
+          "run": 1
+        },
+        {
+          "commit": "cb25427dad119fe34f129df2f98cbb56ddf779c4",
+          "tree": "034ee120749e819b03f217fe8668c74a401fec35",
+          "digest": "fdd6dd4e37039fa0f86ebd8a7886648955ac306d7ff1085008241dd67a3546a0",
+          "generation": 1,
+          "path": "/private/tmp/ql-split-mcp-settings-cb25427-3f8b9b6/build/QuantLab",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "cb25427dad119fe34f129df2f98cbb56ddf779c4",
+          "base": "ffd195babbfcc102dbd8311d9a0798086a7afe12",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "GIN_MODE=release go test ./app/user/... ./app/mcp/... ./app/gateway/... && go vet -tags integration ./app/mcp/... ./app/user/internal/server ./app/gateway/interfaces/handler && GIN_MODE=release sh app/mcp/test-postgres.sh",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin;for svc in gateway mcp; do go build -trimpath -o bin/$svc ./app/$svc || exit 1;done;tar czf settings-cb25427.tgz -C bin .",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "settings-cb25427.tgz",
+          "artifact": "8cc001b18f15f129de661c9c3d478539c96e0cee2abff3e3d90ddbb183a6a525",
+          "attempt": "settings-cb25427-3f8b9b6-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T01:37:40+08:00 SETTINGS_OK"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "split-mcp-settings-and-admin",
+          "generation": 1,
+          "base": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+          "path": "/Users/agoxq/.codex/worktrees/ql-settings-1216/QuantLab-FE",
+          "branch": "codex/split-mcp-settings-and-admin-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/split-mcp-settings-and-admin"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+          "tree": "7b3f9ade45aa610b3a9f166a31d5ca7c0830b161",
+          "digest": "b6dc4fe34266cdce4fdceb72bbab02f33ff033e4eaa02df0ed243c02a044912b",
+          "generation": 1,
+          "path": "/private/tmp/ql-split-mcp-settings-cb25427-3f8b9b6/test/QuantLab-FE",
+          "run": 1
+        },
+        {
+          "commit": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+          "tree": "7b3f9ade45aa610b3a9f166a31d5ca7c0830b161",
+          "digest": "b6dc4fe34266cdce4fdceb72bbab02f33ff033e4eaa02df0ed243c02a044912b",
+          "generation": 1,
+          "path": "/private/tmp/ql-split-mcp-settings-cb25427-3f8b9b6/build/QuantLab-FE",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+          "base": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "npm ci --offline --no-audit --no-fund && bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh && npm run lint && npm run test:formula && node --test scripts/mcp.test.mjs && PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" node --test scripts/mcp.browser.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && test -s dist/index.html && (cd dist && find . -type f | LC_ALL=C sort | while read -r f; do shasum -a 256 \"$f\"; done) >WEB.sha256 && COPYFILE_DISABLE=1 tar czf web-3f8b9b6.tgz -C dist .",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-3f8b9b6.tgz",
+          "artifact": "d0e4eb14fa48f22fe49f2bf261a62c5e091d539c9b3fce6ee20e49d8822de8fb",
+          "attempt": "settings-cb25427-3f8b9b6-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T01:37:40+08:00 SETTINGS_OK"
+        }
+      ]
+    }
+  }
+}
