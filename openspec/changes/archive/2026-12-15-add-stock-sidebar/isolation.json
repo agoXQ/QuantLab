@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "change": "add-stock-sidebar",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-stock-sidebar",
+          "generation": 1,
+          "base": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "path": "/Users/agoxq/.codex/worktrees/stock-sidebar-1215/QuantLab-FE",
+          "branch": "codex/add-stock-sidebar-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-stock-sidebar"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "53226cbc853f4df2170da368e00dfd0cc478e071",
+          "tree": "e5c1c5747a53cfed63fc0380ea52a5831b019684",
+          "digest": "65e8f417ce151af0c788fae731b6a0be78071867d2d55d955a9b4a472293b7ab",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-stock-sidebar-53226cb-test1",
+          "run": 1
+        },
+        {
+          "commit": "53226cbc853f4df2170da368e00dfd0cc478e071",
+          "tree": "e5c1c5747a53cfed63fc0380ea52a5831b019684",
+          "digest": "65e8f417ce151af0c788fae731b6a0be78071867d2d55d955a9b4a472293b7ab",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-stock-sidebar-53226cb-build2",
+          "run": 2
+        },
+        {
+          "commit": "53226cbc853f4df2170da368e00dfd0cc478e071",
+          "tree": "e5c1c5747a53cfed63fc0380ea52a5831b019684",
+          "digest": "65e8f417ce151af0c788fae731b6a0be78071867d2d55d955a9b4a472293b7ab",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-stock-sidebar-53226cb-build3",
+          "run": 3
+        },
+        {
+          "commit": "55b5bedc8dd2b896109725eaca726e46672a4227",
+          "tree": "9c5ba1f6f1368a18481d3cc988dce2a22bce779b",
+          "digest": "080614eb2454a0d32a4e1d9379885670ed7faa3895f1e4abe005effa5b16fe53",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-stock-sidebar-55b5bed-test4",
+          "run": 4
+        },
+        {
+          "commit": "55b5bedc8dd2b896109725eaca726e46672a4227",
+          "tree": "9c5ba1f6f1368a18481d3cc988dce2a22bce779b",
+          "digest": "080614eb2454a0d32a4e1d9379885670ed7faa3895f1e4abe005effa5b16fe53",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-stock-sidebar-55b5bed-build5",
+          "run": 5
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "55b5bedc8dd2b896109725eaca726e46672a4227",
+          "testRun": 4,
+          "buildRun": 5,
+          "testCommand": "export VITE_MARKET_BREADTH=true && npm run lint && node --test scripts/stock-sidebar.test.mjs scripts/chart.test.mjs && SHOTS=shots node scripts/stock-sidebar.browser.mjs && node scripts/chart.browser.mjs",
+          "buildCommand": "npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-55b5bed.tar.gz -C dist .",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-55b5bed.tar.gz",
+          "artifact": "82eb4eeb962149fd73e0938aebe5b5c39ea07b8410ab36578aa678650c243510",
+          "base": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "web-55b5bed-20261215-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 55b5bed 生产回执，2026-12-15T20:43:17+08:00，web-55b5bed-20261215-01"
+        }
+      ]
+    }
+  }
+}

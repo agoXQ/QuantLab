@@ -1,0 +1,31 @@
+{
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "unit": "pass",
+    "eslint": "pass",
+    "chart-browser": "pass",
+    "sidebar-browser": "pass",
+    "build": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "53226cbc853f4df2170da368e00dfd0cc478e071",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "node --test scripts/stock-sidebar.test.mjs scripts/chart.test.mjs && SHOTS=shots node scripts/stock-sidebar.browser.mjs && node scripts/chart.browser.mjs",
+      "buildCommand": "npm run build && COPYFILE_DISABLE=1 tar -czf web-53226cb.tar.gz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-53226cb.tar.gz",
+      "artifact": "ba2f45645627526e9db18bde0d19372f9e07159c286b5feeac732f0130ca8b46",
+      "base": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+      "environment": "prod",
+      "guard": "mutex",
+      "attempt": "web-53226cb-20261215-01"
+    }
+  },
+  "report": "test-report-53226cb.md"
+}

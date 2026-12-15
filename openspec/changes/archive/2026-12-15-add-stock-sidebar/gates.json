@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "change": "add-stock-sidebar",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "用户回复「可以，做一个原型图先」，确认 PRD v1，先看原型",
+      "scope": "489c0d828a128e835a2f0073695758b2cf1877f3ce088717b32739e1f4470f40"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「可以」确认 TD v1、任务 1.1–1.5 与前端基线 d3555ec",
+      "scope": "4518b7492cd4f4074c94af7ef24c1cd7c4acfaac41cdbfd922b37a6e4583b459"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「可以，验收通过，把 53226cb 发布到生产环境吧」",
+      "scope": "25ccfcb0f11824ff794b7daea11658cf38f7d010d7930fec8b143202563105d9"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "status": "revoked",
+      "date": "2026-12-15",
+      "reference": "暂停发布，先修复 lint 并重新验收新提交",
+      "scope": "25ccfcb0f11824ff794b7daea11658cf38f7d010d7930fec8b143202563105d9"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「是的」确认验收通过，并授权将 55b5bed 发布到生产环境",
+      "scope": "99734a64de76e8bc045fa01dd6e9477b6faedefd5f5337ae6c9dad5c3aa18811"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「是的」确认验收通过，并授权将 55b5bed 发布到生产环境",
+      "scope": "75ca1f8947fd63027e2c58747936414b89aa6a0c2e835d0c48da57cfd380a204"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "unit": "pass",
+    "full-lint": "pass",
+    "chart-browser": "pass",
+    "sidebar-browser": "pass",
+    "build": "pass",
+    "preview": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "55b5bedc8dd2b896109725eaca726e46672a4227",
+      "testRun": 4,
+      "buildRun": 5,
+      "testCommand": "export VITE_MARKET_BREADTH=true && npm run lint && node --test scripts/stock-sidebar.test.mjs scripts/chart.test.mjs && SHOTS=shots node scripts/stock-sidebar.browser.mjs && node scripts/chart.browser.mjs",
+      "buildCommand": "npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-55b5bed.tar.gz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-55b5bed.tar.gz",
+      "artifact": "82eb4eeb962149fd73e0938aebe5b5c39ea07b8410ab36578aa678650c243510",
+      "base": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+      "environment": "prod",
+      "guard": "mutex",
+      "attempt": "web-55b5bed-20261215-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 55b5bed 生产回执，2026-12-15T20:43:17+08:00，web-55b5bed-20261215-01"
+    }
+  }
+}
