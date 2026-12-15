@@ -19,6 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BacktestService_QueryEvidence_FullMethodName       = "/backtest.BacktestService/QueryEvidence"
+	BacktestService_CompareReports_FullMethodName      = "/backtest.BacktestService/CompareReports"
 	BacktestService_Preflight_FullMethodName           = "/backtest.BacktestService/Preflight"
 	BacktestService_CreateFromPreview_FullMethodName   = "/backtest.BacktestService/CreateFromPreview"
 	BacktestService_CancelByCommand_FullMethodName     = "/backtest.BacktestService/CancelByCommand"
@@ -42,6 +44,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BacktestServiceClient interface {
+	QueryEvidence(ctx context.Context, in *EvidenceQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
+	CompareReports(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
 	Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error)
 	CreateFromPreview(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
 	CancelByCommand(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
@@ -67,6 +71,26 @@ type backtestServiceClient struct {
 
 func NewBacktestServiceClient(cc grpc.ClientConnInterface) BacktestServiceClient {
 	return &backtestServiceClient{cc}
+}
+
+func (c *backtestServiceClient) QueryEvidence(ctx context.Context, in *EvidenceQuery, opts ...grpc.CallOption) (*EvidenceResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvidenceResult)
+	err := c.cc.Invoke(ctx, BacktestService_QueryEvidence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) CompareReports(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvidenceResult)
+	err := c.cc.Invoke(ctx, BacktestService_CompareReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *backtestServiceClient) Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error) {
@@ -243,6 +267,8 @@ func (c *backtestServiceClient) GetDashboardMetrics(ctx context.Context, in *Get
 // All implementations must embed UnimplementedBacktestServiceServer
 // for forward compatibility.
 type BacktestServiceServer interface {
+	QueryEvidence(context.Context, *EvidenceQuery) (*EvidenceResult, error)
+	CompareReports(context.Context, *ComparisonQuery) (*EvidenceResult, error)
 	Preflight(context.Context, *ResearchPreview) (*PreflightResult, error)
 	CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error)
 	CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error)
@@ -270,6 +296,12 @@ type BacktestServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBacktestServiceServer struct{}
 
+func (UnimplementedBacktestServiceServer) QueryEvidence(context.Context, *EvidenceQuery) (*EvidenceResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryEvidence not implemented")
+}
+func (UnimplementedBacktestServiceServer) CompareReports(context.Context, *ComparisonQuery) (*EvidenceResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompareReports not implemented")
+}
 func (UnimplementedBacktestServiceServer) Preflight(context.Context, *ResearchPreview) (*PreflightResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method Preflight not implemented")
 }
@@ -340,6 +372,42 @@ func RegisterBacktestServiceServer(s grpc.ServiceRegistrar, srv BacktestServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BacktestService_ServiceDesc, srv)
+}
+
+func _BacktestService_QueryEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvidenceQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).QueryEvidence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_QueryEvidence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).QueryEvidence(ctx, req.(*EvidenceQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_CompareReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ComparisonQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).CompareReports(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_CompareReports_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).CompareReports(ctx, req.(*ComparisonQuery))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BacktestService_Preflight_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -655,6 +723,14 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "backtest.BacktestService",
 	HandlerType: (*BacktestServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "QueryEvidence",
+			Handler:    _BacktestService_QueryEvidence_Handler,
+		},
+		{
+			MethodName: "CompareReports",
+			Handler:    _BacktestService_CompareReports_Handler,
+		},
 		{
 			MethodName: "Preflight",
 			Handler:    _BacktestService_Preflight_Handler,

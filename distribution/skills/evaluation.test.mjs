@@ -54,3 +54,13 @@ test('strategy generation covers consent and receipt recovery',()=>{
  const cases=readFileSync(new URL('examples.md',dir),'utf8')
  for(const c of scenarios.cases)assert.ok(cases.includes(c.input),c.id)
 })
+test('analysis requires scoped evidence and covers all frozen cases',()=>{
+ const dir=new URL('quantlab-backtest-analysis/',root)
+ assert.ok(readdirSync(dir).includes('SKILL.md'),'missing analysis runbook')
+ const guide=readFileSync(new URL('SKILL.md',dir),'utf8')
+ const spec=JSON.parse(readFileSync(new URL('evaluation.json',dir)))
+ assert.ok(guide.startsWith('---\nname: '+spec.name+'\n'))
+ for(const word of [...spec.required_tools,'REPORT_PENDING','job_id','峰值','谷底','恢复','事实','假设','证据缺口','年度','next_cursor'])assert.ok(guide.includes(word),word)
+ const examples=readFileSync(new URL('examples.md',dir),'utf8')
+ for(const c of spec.cases)assert.ok(examples.includes(c.input),c.id)
+})

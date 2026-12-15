@@ -80,6 +80,10 @@ CREATE TABLE IF NOT EXISTS backtest_dispatch(
  generation bigint NOT NULL DEFAULT 0, lease_until timestamptz, input_digest text NOT NULL, coverage text NOT NULL,
  created_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE backtest_dispatch ADD COLUMN IF NOT EXISTS engine_version text;
+CREATE TABLE IF NOT EXISTS backtest_evidence_access (
+ owner_id bigint PRIMARY KEY, kinds text[] NOT NULL, expires_at timestamptz NOT NULL
+);
 CREATE INDEX IF NOT EXISTS dispatch_due ON backtest_dispatch(due) WHERE due IS NOT NULL;
 CREATE TABLE IF NOT EXISTS backtest_order (
     id              BIGSERIAL PRIMARY KEY,

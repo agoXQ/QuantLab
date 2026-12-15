@@ -278,6 +278,7 @@ func TestResearchRun(t *testing.T) {
 	if r := status(saved); r["report_state"] != "REPORT_PENDING" || r["status"] != "created" {
 		t.Fatal(r)
 	}
+	expectEvidenceError(t, cs, "backtest_report", obj{"job_id": saved["job_id"]}, "REPORT_PENDING")
 	id, e := repo.NextDelivery(ctx)
 	check(t, e)
 	if fmt.Sprint(id) != saved["job_id"] {
@@ -292,6 +293,7 @@ func TestResearchRun(t *testing.T) {
 	if r := status(saved); r["status"] != "completed" || r["report_ready"] != true {
 		t.Fatal(r)
 	}
+	verifyEvidence(t, cs, db, client, id)
 	late := obj{"operation_id": uuid.NewString(), "job_id": saved["job_id"]}
 	call("backtest_cancel", late)
 	check(t, transport.DispatchCompute(ctx, s, client))

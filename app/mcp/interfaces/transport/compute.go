@@ -43,6 +43,9 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 	}
 	add("backtest_cancel", "取消本人未终结任务，不退还已用额度。", a.compute)
 	add("backtest_list", "按创建日期、版本或原操作号分页列出本人回测。", a.jobs)
+	add("backtest_report", "本人已完成任务的报告。range={start,end} 仅计算完整区间内的回撤。", a.evidence)
+	add("backtest_details", "按 kind=orders/trades/positions/explanations、range={start,end}、symbol、page 分页取证。", a.evidence)
+	add("backtest_compare", `核验可比性。expected_changes 为规则字段名数组。objective 示例 {"metric":"max_drawdown","direction":"lower","constraints":[{"metric":"annual_return","direction":"higher","min_delta":"-2"}]}。比例差用百分点。`, a.compare)
 	add("backtest_status", "读取本人任务状态与报告就绪标记。", a.jobs)
 }
 func positive(v any) int64 {

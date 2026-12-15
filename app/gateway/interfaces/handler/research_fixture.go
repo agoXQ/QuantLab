@@ -13,6 +13,6 @@ import (
 func ResearchFixture(client bt.BacktestServiceClient, owner int64) http.Handler {
 	router := gin.New()
 	h := NewHandler(&svc.ServiceContext{Backtest: client})
-	router.GET("/api/v1/backtests/:id", func(c *gin.Context) { c.Set("gateway_caller_id", owner) }, h.backtestGet)
+	h.registerBacktests(router.Group("/api/v1", func(c *gin.Context) { c.Set("gateway_caller_id", owner) }))
 	return router
 }

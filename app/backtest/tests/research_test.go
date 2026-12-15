@@ -38,7 +38,7 @@ func TestResearchContracts(t *testing.T) {
 	if market.MarketDataService_ServiceDesc.Methods == nil {
 		t.Fatal("market unavailable")
 	}
-	for _, name := range []string{"CheckResearchCoverage", "Preflight", "CreateFromPreview", "GetCommandResult", "CancelByCommand", "ResearchJobs"} {
+	for _, name := range []string{"CheckResearchCoverage", "Preflight", "CreateFromPreview", "GetCommandResult", "CancelByCommand", "ResearchJobs", "QueryEvidence", "CompareReports"} {
 		found := false
 		methods := bt.BacktestService_ServiceDesc.Methods
 		if name == "CheckResearchCoverage" {
@@ -82,7 +82,7 @@ func TestResearchTools(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, name := range []string{"backtest_preview", "backtest_run", "backtest_cancel", "backtest_status", "backtest_list", "operation_get"} {
+	for _, name := range []string{"backtest_preview", "backtest_run", "backtest_cancel", "backtest_status", "backtest_list", "operation_get", "backtest_report", "backtest_details", "backtest_compare"} {
 		found := false
 		for _, tool := range list.Tools {
 			if tool.Name == name {

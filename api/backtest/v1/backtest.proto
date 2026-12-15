@@ -8,6 +8,8 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service BacktestService {
+  rpc QueryEvidence(EvidenceQuery) returns (EvidenceResult);
+  rpc CompareReports(ComparisonQuery) returns (EvidenceResult);
   rpc Preflight(ResearchPreview) returns (PreflightResult);
   rpc CreateFromPreview(ResearchCommand) returns (ResearchReceipt);
   rpc CancelByCommand(ResearchCommand) returns (ResearchReceipt);
@@ -347,3 +349,21 @@ message ResearchReceipt { string state=1; string reason=2; int64 job_id=3; strin
 message ResearchFilter { int64 job_id=1; int64 version_id=2; string start=3; string end=4; int64 before=5; int32 count=6; }
 message ResearchRow { int64 id=1; int64 strategy_id=2; int64 version_id=3; string status=4; double progress=5; bool report_ready=6; bool charged=7; string start=8; string end=9; int64 created=10; string reason=11; }
 message ResearchPage { repeated ResearchRow jobs=1; }
+
+message EvidenceQuery {
+ int64 job_id=1;
+ string kind=2;
+ string start=3;
+ string end=4;
+ string symbol=5;
+ int32 limit=6;
+ string cursor=7;
+ string client_id=8;
+}
+message ComparisonQuery {
+ int64 baseline=1;
+ int64 candidate=2;
+ repeated string expected_changes=3;
+ string objective_json=4;
+}
+message EvidenceResult { string data_json=1; string reason=2; }

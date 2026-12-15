@@ -135,3 +135,11 @@ The disposable database script also runs the Backtest PostgreSQL regression
 and TestResearch cases. With MCP_BROWSER_ROOT and PLAYWRIGHT_MODULE set, it
 opens the cancelled task in Chromium after the fixture grant is revoked.
 These tests use a fixture resolver and synthetic prices.
+
+### 回测取证与比较
+
+使用本人 job_id 字符串，先查 backtest_status。backtest_report 默认给出全程指标，显式 range 只计算该范围内最大回撤，格式为 {"start":"2024-01-01","end":"2024-12-31"}。缺失净值或交易日历时区间值为空。
+
+Backtest 迁移新增 backtest_dispatch.engine_version 和 backtest_evidence_access。明细需同时具备读取权限和有效数据许可，默认拒绝。授权数据由平台侧维护，owner_id 对应账号，kinds 为获准的类别数组，expires_at 为截止时间。用 backtest_details 指定 orders、trades、positions 或 explanations，支持 range、symbol 和 page.limit（1 至 100），将 next_cursor 放回相同筛选的 page.cursor。引用 source.row 时同时保留 job_id。
+
+backtest_compare 传 baseline_job_id、candidate_job_id、expected_changes（如 ["formula_text"]）及 objective。示例 {"metric":"max_drawdown","direction":"lower","constraints":[{"metric":"annual_return","direction":"higher","min_delta":"-2"}]} 要求回撤严格下降且年化下降不超过两个百分点。差值为候选减基准，夏普比率直接相减。higher 配 min_delta，lower 配 max_delta，含边界。先读 comparability 和 reasons，历史引擎未知或缺少必要快照时不判定达标。

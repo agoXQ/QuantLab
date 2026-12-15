@@ -333,7 +333,7 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	if e = pg.InsertJob(ctx, tx, j); e != nil {
 		return nil, e
 	}
-	_, e = tx.ExecContext(ctx, "INSERT INTO backtest_dispatch(job_id,input_digest,coverage) VALUES($1,$2,$3)", j.ID, q.Digest, f.Coverage)
+	_, e = tx.ExecContext(ctx, "INSERT INTO backtest_dispatch(job_id,input_digest,coverage,engine_version) VALUES($1,$2,$3,$4)", j.ID, q.Digest, f.Coverage, f.Engine)
 	return &pb.ResearchReceipt{JobId: j.ID, JobStatus: string(j.Status)}, e
 }
 func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.ResearchFilter) (*pb.ResearchPage, error) {
