@@ -43,7 +43,7 @@ func (t Tool) Input() *jsonschema.Schema {
 		case "page":
 			p = &jsonschema.Schema{Type: "object", AdditionalProperties: &jsonschema.Schema{Not: &jsonschema.Schema{}}, Properties: map[string]*jsonschema.Schema{"cursor": {Type: "string"}, "limit": {Type: "integer", Minimum: ptr(1.0), Maximum: ptr(100.0)}}}
 		case "draft", "target", "objective", "range", "options":
-			p = &jsonschema.Schema{Type: "object"}
+			p = nested(k)
 		case "expected_changes":
 			p = &jsonschema.Schema{Type: "array", Items: &jsonschema.Schema{Type: "string"}}
 		case "operation_id":

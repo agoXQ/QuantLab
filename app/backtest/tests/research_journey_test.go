@@ -3,6 +3,7 @@
 package tests
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -51,6 +52,15 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 	}
 	web := httptest.NewServer(handler.ConfirmationFixture(cp.NewMCPControlClient(conn), h.principal.Owner))
 	defer web.Close()
+	guide := call("research_guide", obj{"topic": "strategy", "profile": "tdx_daily_v1"})
+	_, raw, found := strings.Cut(guide["text"].(string), "\n")
+	var example obj
+	if !found || json.Unmarshal([]byte(raw), &example) != nil {
+		t.Fatal("strategy guide lacks runnable JSON")
+	}
+	if v := call("strategy_preview", example); v["valid"] != true || v["persisted"] != false {
+		t.Fatal(v)
+	}
 	worker := sp.NewStrategyServiceClient(conn)
 	client := bt.NewBacktestServiceClient(conn)
 	if call("capabilities", obj{})["remaining"] != float64(2) {

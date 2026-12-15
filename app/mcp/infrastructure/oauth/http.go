@@ -100,7 +100,13 @@ func (s Store) exchangeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "authorization_code":
 		p, err = s.Exchange(q.Get("client_id"), q.Get("redirect_uri"), q.Get("resource"), q.Get("code"), q.Get("code_verifier"))
 	case "refresh_token":
-		p, err = s.Refresh(q.Get("client_id"), q.Get("resource"), q.Get("refresh_token"))
+		// Single-resource grants may omit the indicator during refresh.
+		// Explicit empty or mismatched values still fail. redeem checks the stored binding.
+		resource := q.Get("resource")
+		if !q.Has("resource") {
+			resource = s.Resource
+		}
+		p, err = s.Refresh(q.Get("client_id"), resource, q.Get("refresh_token"))
 	default:
 		fail(w, "unsupported_grant_type")
 		return

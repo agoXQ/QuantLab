@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/agoXQ/QuantLab/pkg/serveraddr"
 
@@ -37,7 +38,7 @@ func main() {
 	// gRPC server: kept for the eventual queued worker path. The MVP
 	// surface is HTTP, but we keep the goctl-generated gRPC server alive
 	// so service discovery (etcd) can still register the backtest service.
-	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
+	s := zrpc.MustNewServer(researchRPC(c.RpcServerConf), func(grpcServer *grpc.Server) {
 		pb.RegisterBacktestServiceServer(grpcServer, server.NewBacktestServiceServer(ctx))
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
@@ -78,4 +79,12 @@ func main() {
 
 	fmt.Printf("Starting rpc server at %s...\n", c.ListenOn)
 	s.Start()
+}
+
+// Coverage is rechecked at commit time. Keep other RPC deadlines unchanged.
+func researchRPC(c zrpc.RpcServerConf) zrpc.RpcServerConf {
+	for _, method := range []string{pb.BacktestService_Preflight_FullMethodName, pb.BacktestService_CreateFromPreview_FullMethodName} {
+		c.MethodTimeouts = append(c.MethodTimeouts, zrpc.MethodTimeoutConf{FullMethod: method, Timeout: 45 * time.Second})
+	}
+	return c
 }

@@ -33,6 +33,7 @@ import (
 	"os"
 	"os/exec"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -80,6 +81,11 @@ func TestResearchBudget(t *testing.T) {
 	}
 	o, e := s.ClaimCompute(ctx)
 	check(t, e)
+	var protected bool
+	check(t, db.QueryRow("SELECT due>clock_timestamp()+interval '55 seconds' FROM mcp.operations WHERE command_id=$1", o.Command).Scan(&protected))
+	if !protected {
+		t.Fatal("claim expires before dispatch deadline")
+	}
 	check(t, s.Resolve(ctx, o, 0, 0, "UNKNOWN"))
 	_, e = db.Exec("UPDATE mcp.usage_ledger SET period=period-1,created_at=now()-interval '6 minutes' WHERE owner_id=912")
 	check(t, e)
@@ -172,7 +178,28 @@ func TestResearchRun(t *testing.T) {
 	repo := pg.NewJobRepository(db)
 	engine := app.NewService(app.Dependencies{VerifyCoverage: svc.VerifyCoverage(db, "pre"), Jobs: repo, Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db), Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db), Explains: pg.NewExplainRepository(db), Executor: fx.executor, Matching: matching.NewNextOpenEngine(matching.EngineConfig{}), MarketData: fx.provider, MarketVersions: source, Securities: security.StaticSource{Codes: []string{"000001"}}})
 	l := bufconn.Listen(1 << 20)
-	g := grpc.NewServer()
+	// Exercise one slow call per path, without changing subsequent retries.
+	delayed := map[string]bool{bt.BacktestService_Preflight_FullMethodName: true, bt.BacktestService_CreateFromPreview_FullMethodName: true}
+	var mu sync.Mutex
+	g := grpc.NewServer(grpc.UnaryInterceptor(func(ctx context.Context, req any, info *grpc.UnaryServerInfo, next grpc.UnaryHandler) (any, error) {
+		mu.Lock()
+		slow := delayed[info.FullMethod]
+		delete(delayed, info.FullMethod)
+		mu.Unlock()
+		if slow {
+			if info.FullMethod == bt.BacktestService_Preflight_FullMethodName {
+				if deadline, ok := ctx.Deadline(); !ok || time.Until(deadline) < 45*time.Second {
+					t.Errorf("insufficient preflight budget: %v", deadline)
+				}
+			}
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case <-time.After(2100 * time.Millisecond):
+			}
+		}
+		return next(ctx, req)
+	}))
 	registerJourney(t, g, journey)
 	sc := &svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}
 	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(sc))

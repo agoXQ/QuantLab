@@ -13,6 +13,8 @@ import (
 	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"github.com/google/uuid"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"log"
 	"strconv"
 	"strings"
@@ -70,9 +72,12 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if q.StrategyId == 0 || q.VersionId == 0 {
 		return failure("", "INVALID_INPUT", 0)
 	}
-	ctx, cancel := context.WithTimeout(ctx, 12*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 50*time.Second)
 	defer cancel()
 	r, e := a.Backtest.Preflight(privatecommand.Sign(ctx, a.Owner, q), q)
+	if status.Code(e) == codes.DeadlineExceeded {
+		return failure("", "PREFLIGHT_TIMEOUT", 1000)
+	}
 	if e != nil {
 		return lookupFailure(e)
 	}
@@ -278,7 +283,7 @@ func RunCompute(ctx context.Context, s oauth.Store, client bt.BacktestServiceCli
 				log.Printf("MCP reservation audit requires attention, overdue=%d", n)
 			}
 		case <-tick.C:
-			c, cancel := context.WithTimeout(ctx, 20*time.Second)
+			c, cancel := context.WithTimeout(ctx, 55*time.Second)
 			e := DispatchCompute(c, s, client)
 			cancel()
 			if e != nil && e != sql.ErrNoRows {

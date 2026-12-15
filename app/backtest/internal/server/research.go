@@ -137,6 +137,9 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	}
 	cov, e := market.CheckResearchCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
 	if e != nil {
+		if ctx.Err() != nil {
+			return nil, status.FromContextError(ctx.Err()).Err()
+		}
 		return nil, unavailable
 	}
 	j.Config.WarmupStart = cov.WarmupStart

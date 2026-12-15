@@ -6,8 +6,10 @@ import (
 	"crypto/sha256"
 	"database/sql"
 	"encoding/base64"
+	"encoding/json"
 	"fmt"
 	_ "github.com/lib/pq"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"strings"
@@ -58,6 +60,34 @@ func TestLifecycle(t *testing.T) {
 	if id, e := s.Owner(p.Access); e != nil || id != 42 {
 		t.Fatal(id, e)
 	}
+	refresh := func(id string, resource ...string) *httptest.ResponseRecorder {
+		vals := url.Values{"grant_type": {"refresh_token"}, "client_id": {id}, "refresh_token": {p.Refresh}}
+		if resource != nil {
+			vals["resource"] = resource
+		}
+		req := httptest.NewRequest("POST", "/oauth/token", strings.NewReader(vals.Encode()))
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		w := httptest.NewRecorder()
+		s.exchangeHTTP(w, req)
+		return w
+	}
+	for _, bad := range []*httptest.ResponseRecorder{refresh("other"), refresh(client, ""), refresh(client, "wrong"), refresh(client, s.Resource, s.Resource)} {
+		if bad.Code != 400 {
+			t.Fatal("accepted invalid refresh", bad.Code)
+		}
+	}
+	w := refresh(client)
+	if w.Code != 200 {
+		t.Fatal("single-resource refresh without resource", w.Code)
+	}
+	var tokens map[string]any
+	if err := json.Unmarshal(w.Body.Bytes(), &tokens); err != nil {
+		t.Fatal(err)
+	}
+	if tokens["refresh_token"] == p.Refresh {
+		t.Fatal("missing rotation")
+	}
+	p.Refresh = tokens["refresh_token"].(string)
 	next, e := s.Refresh(client, s.Resource, p.Refresh)
 	if e != nil || next.Refresh == p.Refresh {
 		t.Fatal(e)
@@ -95,6 +125,20 @@ func TestExpiryAndLogin(t *testing.T) {
 	}
 	if _, e = s.Exchange(client, cb, s.Resource, code, v); e == nil {
 		t.Fatal("expired code")
+	}
+	code, e = s.Issue(client, cb, cc, 42)
+	if e != nil {
+		t.Fatal(e)
+	}
+	pair, e := s.Exchange(client, cb, s.Resource, code, v)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if _, e = db.Exec("UPDATE mcp.tokens SET expires_at=now() WHERE digest=$1", digest(pair.Refresh)); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.Refresh(client, s.Resource, pair.Refresh); e == nil {
+		t.Fatal("expired refresh accepted")
 	}
 	var ready bool
 	if e = db.QueryRow("SELECT to_regclass('mcp.oauth_transactions') IS NOT NULL").Scan(&ready); e != nil {

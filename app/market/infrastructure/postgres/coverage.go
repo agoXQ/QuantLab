@@ -37,6 +37,7 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
  b.volume=0 AS halted,b.amount IS NULL AS optional,
  md5(row(p.code,d.trade_date,p.listing_date,p.delisting_date,b.open_price,b.high_price,b.low_price,b.close_price,b.volume,b.amount,b.adj_factor)::text) AS stamp
  FROM pool p CROSS JOIN cal d LEFT JOIN market_bar b ON b.stock_code=p.code AND b.trade_date=d.trade_date AND b.period='day' AND b.data_version=$5
+ AND b.trade_date BETWEEN (SELECT lo FROM bounds) AND $2::date
  ), daily AS (
  SELECT trade_date,count(*) FILTER(WHERE outside) unlisted,count(*) FILTER(WHERE NOT outside AND gap) missing,
  count(*) FILTER(WHERE NOT outside AND NOT gap AND halted) suspended,

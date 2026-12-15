@@ -96,7 +96,7 @@ func researchServer(a Access, opts *mcp.ServerOptions) *mcp.Server {
 		Unavailable: map[string]string{}, Remaining: a.Remaining, MaxInputBytes: 256 << 10}
 	if a.allows("research:guide") {
 		if a.Strategy != nil {
-			register(srv, catalog, "strategy_preview", "预览七项规则与私有保存影响。引用既有版本还需 strategy:read。无持久化。", a.preview)
+			register(srv, catalog, "strategy_preview", "预览七项规则与私有保存影响。先用 research_guide 的 strategy 主题获取完整交易计划 V2 示例。引用既有版本还需 strategy:read。无持久化。", a.preview)
 			caps.Available = append(caps.Available, "strategy_preview")
 		}
 		if a.Store != nil && a.Strategy != nil && a.allows("strategy:write") && a.Owner == a.Principal.Owner && a.Origin != "" {

@@ -203,7 +203,7 @@ func (s Store) Claim(ctx context.Context) (Operation, error) { return s.claim(ct
 func (s Store) claim(ctx context.Context, compute bool) (Operation, error) {
 	var o Operation
 	var data []byte
-	e := s.DB.QueryRowContext(ctx, `UPDATE mcp.operations o SET attempt=attempt+1,state='dispatching',due=now()+interval '30 seconds'
+	e := s.DB.QueryRowContext(ctx, `UPDATE mcp.operations o SET attempt=attempt+1,state='dispatching',due=now()+CASE WHEN action='backtest_run' THEN interval '65 seconds' ELSE interval '30 seconds' END
  WHERE command_id=(SELECT command_id FROM mcp.operations WHERE ((NOT $1 AND action='strategy_save') OR ($1 AND action IN ('backtest_run','backtest_cancel'))) AND due<=now()
  ORDER BY due LIMIT 1 FOR UPDATE SKIP LOCKED)
  RETURNING `+opColumns+`,payload`, compute).Scan(append(o.fields(), &data)...)

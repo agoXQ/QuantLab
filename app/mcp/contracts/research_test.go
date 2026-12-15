@@ -1,0 +1,18 @@
+package contracts
+
+import "testing"
+
+func TestResearchSchema(t *testing.T) {
+	for _, tool := range []string{"strategy_preview", "strategy_save"} {
+		p := Load().Tools[tool].Input().Properties
+		plan := p["draft"].Properties["trading_plan"]
+		if plan == nil || plan.Properties["buy_steps"] == nil || plan.Properties["buy_steps"].Items.Properties["ratio"] == nil || p["target"].Properties["mode"] == nil {
+			t.Error(tool, "missing plan or target details")
+		}
+	}
+	for tool, k := range map[string]string{"backtest_preview": "options", "backtest_compare": "objective", "backtest_report": "range"} {
+		if len(Load().Tools[tool].Input().Properties[k].Properties) == 0 {
+			t.Error(tool, k)
+		}
+	}
+}
