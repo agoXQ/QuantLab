@@ -1,9 +1,9 @@
 """Build immutable, offline QuantLab skill packages using the Python standard library."""
+import argparse
 import hashlib
 import io
 import json
 import re
-import sys
 import zipfile
 from pathlib import Path
 
@@ -113,10 +113,57 @@ def build(version, base):
             dest.write_bytes(data)
     index = base / 'releases.json'
     versions = json.loads(index.read_text())['versions'] if index.exists() else []
-    tmp = base / 'releases.json.tmp'
+    select(index, version, versions)
+
+
+def select(index, version, versions):
+    tmp = index.with_suffix('.json.tmp')
     tmp.write_bytes(encode(dict(current=version, versions=[version]+[v for v in versions if v != version])))
     tmp.replace(index)
 
 
+def rollback(version, base):
+    """Check existing packages in the trusted staging directory, never rebuild them."""
+    index = base / 'releases.json'
+    versions = json.loads(index.read_text())['versions']
+    if not re.fullmatch(VERSION, version) or version not in versions:
+        raise ValueError('Unknown release')
+    folder = base / version
+
+    def read(filename):
+        path = folder / filename
+        if folder.is_symlink() or path.is_symlink() or not path.is_file():
+            raise ValueError('Missing or linked release file')
+        return path.read_bytes()
+
+    metadata = read('manifest.json')
+    manifest = json.loads(metadata)
+    packages = manifest['packages']
+    if manifest['version'] != version or len(packages) != 6:
+        raise ValueError('Wrong release or package count')
+    digests = {'manifest.json': hashlib.sha256(metadata).hexdigest()}
+    for package in packages:
+        name = package['name']
+        if name != 'all' and not re.fullmatch(r'quantlab-[a-z-]+', name):
+            raise ValueError('Invalid skill name')
+        filename = 'quantlab-skills.zip' if name == 'all' else name + '.zip'
+        if filename != package['file'] or filename in digests:
+            raise ValueError('Invalid release contents')
+        digest = hashlib.sha256(read(filename)).hexdigest()
+        if digest != package['sha256']:
+            raise ValueError('Archive checksum mismatch')
+        digests[filename] = digest
+    checksums = ''.join(digest + '  ' + name + '\n' for name, digest in sorted(digests.items()))
+    if not any(p['name'] == 'all' for p in packages) or read('SHA256SUMS') != checksums.encode():
+        raise ValueError('Release checksum mismatch')
+    select(index, version, versions)
+
+
 if __name__ == '__main__':
-    build(sys.argv[1].removeprefix('skills-v'), Path(sys.argv[2]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rollback', action='store_true', help='select a verified existing release')
+    parser.add_argument('version')
+    parser.add_argument('directory', type=Path)
+    args = parser.parse_args()
+    action = rollback if args.rollback else build
+    action(args.version.removeprefix('skills-v'), args.directory)

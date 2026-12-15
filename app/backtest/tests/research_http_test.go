@@ -17,18 +17,23 @@ import (
 	"time"
 
 	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
+	fp "github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/transport"
+	sp "github.com/agoXQ/QuantLab/app/strategy/pb"
 	user "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/google/uuid"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"google.golang.org/grpc"
 )
 
-type localAccount struct{ user.UserServiceClient }
+type localAccount struct {
+	user.UserServiceClient
+	owner int64
+}
 
-func (localAccount) GetUser(context.Context, *user.GetUserRequest, ...grpc.CallOption) (*user.GetUserResponse, error) {
-	return &user.GetUserResponse{User: &user.User{Id: 913, Status: 1}}, nil
+func (a localAccount) GetUser(context.Context, *user.GetUserRequest, ...grpc.CallOption) (*user.GetUserResponse, error) {
+	return &user.GetUserResponse{User: &user.User{Id: a.owner, Status: 1}}, nil
 }
 
 type localBearer struct {
@@ -46,7 +51,7 @@ func (b localBearer) RoundTrip(r *http.Request) (*http.Response, error) {
 }
 
 // Use the stock Go SDK as a transport probe. Neither Host behavior nor human
-// approval is simulated as acceptance evidence. Only synthetic account 913 exists here.
+// approval is simulated as acceptance evidence. Only synthetic test accounts are used.
 type researchHTTPS struct {
 	store     oauth.Store
 	principal oauth.Principal
@@ -55,7 +60,7 @@ type researchHTTPS struct {
 	access    string
 }
 
-func researchTLS(t *testing.T, db *sql.DB) *researchHTTPS {
+func researchTLS(t *testing.T, db *sql.DB, owner int64, tasks int) *researchHTTPS {
 	t.Helper()
 	h := &researchHTTPS{}
 	mux := http.NewServeMux()
@@ -64,8 +69,8 @@ func researchTLS(t *testing.T, db *sql.DB) *researchHTTPS {
 	s := oauth.Store{DB: db, Resource: h.server.URL + "/mcp", Secret: []byte(strings.Repeat("k", 32))}
 	h.store = s
 	mux.Handle("/oauth/", s.Handler())
-	p := oauth.Principal{Owner: 913, Client: uuid.NewString(), Scopes: []string{"research:guide", "strategy:read", "backtest:run", "backtest:read"}}
-	_, e := db.Exec("INSERT INTO mcp.compute_limits VALUES($1,5,now()+interval '1 hour')", p.Owner)
+	p := oauth.Principal{Owner: owner, Client: uuid.NewString(), Scopes: []string{"research:guide", "strategy:read", "strategy:write", "backtest:run", "backtest:read"}}
+	_, e := db.Exec("INSERT INTO mcp.compute_limits VALUES($1,$2,now()+interval '1 hour')", p.Owner, tasks)
 	check(t, e)
 	const callback = "http://127.0.0.1:9101/callback"
 	check(t, s.Register(p.Client, callback))
@@ -75,7 +80,7 @@ func researchTLS(t *testing.T, db *sql.DB) *researchHTTPS {
 	check(t, e)
 	_, e = s.Bind(id, p.Owner)
 	check(t, e)
-	dest, e := s.Decide(id, p.Owner, oauth.Decision{Approve: true, Minutes: 15, Tasks: 5, Scopes: p.Scopes})
+	dest, e := s.Decide(id, p.Owner, oauth.Decision{Approve: true, Minutes: 15, Tasks: tasks, Scopes: p.Scopes})
 	check(t, e)
 	u, e := url.Parse(dest)
 	check(t, e)
@@ -94,11 +99,13 @@ func researchTLS(t *testing.T, db *sql.DB) *researchHTTPS {
 	h.principal = p
 	return h
 }
-func (h *researchHTTPS) serve(t *testing.T, client bt.BacktestServiceClient) func() *mcp.ClientSession {
+func (h *researchHTTPS) serve(t *testing.T, client bt.BacktestServiceClient, conn *grpc.ClientConn) func() *mcp.ClientSession {
 	s := h.store
-	cfg := transport.Config{Enabled: true, Resource: s.Resource, Origin: h.server.URL, Issuer: h.server.URL, Backtest: client, Auth: transport.AccountAuth(s, localAccount{})}
+	cfg := transport.Config{Formula: fp.NewFormulaServiceClient(conn), Strategy: sp.NewStrategyServiceClient(conn), SaveEnabled: true, Enabled: true, Resource: s.Resource, Origin: h.server.URL, Issuer: h.server.URL, Backtest: client, Auth: transport.AccountAuth(s, localAccount{owner: h.principal.Owner})}
 	normal := transport.Handler(cfg, nil)
 	cfg.StopRuns = true
+	cfg.SaveEnabled = false
+	cfg.DrainOnly = true
 	drain := transport.Handler(cfg, nil)
 	h.server.Config.Handler.(*http.ServeMux).HandleFunc("/mcp", func(w http.ResponseWriter, r *http.Request) {
 		if h.stopped.Load() {

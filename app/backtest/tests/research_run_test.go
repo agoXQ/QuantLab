@@ -129,10 +129,12 @@ func (d *dropped) CreateFromPreview(ctx context.Context, q *bt.ResearchCommand, 
 	return r, e
 }
 func TestResearchRun(t *testing.T) {
+	t.Setenv("MCP_SAVE_SECRET", strings.Repeat("m", 32))
 	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("s", 32))
 	ctx := t.Context()
 	db := researchDB(t)
-	wire := researchTLS(t, db)
+	wire := researchTLS(t, db, 913, 5)
+	journey := researchTLS(t, db, 914, 2)
 	s, p := wire.store, wire.principal
 	check(t, market.EnsureSchema(ctx, db))
 	runSQL := func(q string, a ...any) { t.Helper(); _, e := db.Exec(q, a...); check(t, e) }
@@ -170,7 +172,9 @@ func TestResearchRun(t *testing.T) {
 	engine := app.NewService(app.Dependencies{VerifyCoverage: svc.VerifyCoverage(db, "pre"), Jobs: repo, Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db), Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db), Explains: pg.NewExplainRepository(db), Executor: fx.executor, Matching: matching.NewNextOpenEngine(matching.EngineConfig{}), MarketData: fx.provider, MarketVersions: source, Securities: security.StaticSource{Codes: []string{"000001"}}})
 	l := bufconn.Listen(1 << 20)
 	g := grpc.NewServer()
-	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(&svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}))
+	registerJourney(t, g, journey)
+	sc := &svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}
+	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(sc))
 	go g.Serve(l)
 	defer g.Stop()
 	conn, e := grpc.NewClient("passthrough:///local", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return l.Dial() }))
@@ -178,7 +182,7 @@ func TestResearchRun(t *testing.T) {
 	defer conn.Close()
 	client := bt.NewBacktestServiceClient(conn)
 	type obj = map[string]any
-	connect := wire.serve(t, client)
+	connect := wire.serve(t, client, conn)
 	cs := connect()
 	call := func(name string, in obj) obj {
 		t.Helper()
@@ -261,7 +265,7 @@ func TestResearchRun(t *testing.T) {
 	listed, err := cs.ListTools(ctx, nil)
 	check(t, err)
 	for _, tool := range listed.Tools {
-		if tool.Name == "backtest_run" || tool.Name == "backtest_preview" {
+		if tool.Name == "backtest_run" || tool.Name == "backtest_preview" || tool.Name == "strategy_save" {
 			t.Fatal("new runs active during drain")
 		}
 	}
@@ -388,4 +392,22 @@ func TestResearchRun(t *testing.T) {
 	if r, e := client.GetBacktest(webctx, &bt.GetBacktestRequest{JobId: id}); e != nil || r.Job.Id != id {
 		t.Fatal(r, e)
 	}
+
+	runSQL("INSERT INTO backtest_evidence_access VALUES (914,'{explanations}',now()+interval '1 hour')")
+	cs = journey.serve(t, client, conn)()
+	expectEvidenceError(t, cs, "backtest_report", obj{"job_id": saved["job_id"]}, "NOT_FOUND")
+	tools, err := cs.ListTools(ctx, nil)
+	check(t, err)
+	available := map[string]bool{}
+	for _, tool := range tools.Tools {
+		available[tool.Name] = true
+	}
+	for _, name := range []string{"formula_check", "strategy_preview", "strategy_save", "strategy_get", "operation_get", "backtest_run", "backtest_compare"} {
+		if !available[name] {
+			t.Errorf("missing %s in same authorized session", name)
+		}
+	}
+	runJourney(t, journey, conn, sc, call)
+
+	journey.revoke(t, cs)
 }

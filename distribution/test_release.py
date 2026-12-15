@@ -63,6 +63,31 @@ class Release(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build('../bad', second)
 
+    def test_rollback_checks_offline_artifacts_before_switching(self):
+        from distribution import release
+        self.assertTrue(hasattr(release, 'rollback'), 'missing verified release rollback')
+        with TemporaryDirectory() as temp:
+            base = Path(temp)
+            old, current = '1.0.0-rc.1', '1.0.0-rc.2'
+            release.build(old, base)
+            release.build(current, base)
+            index = base / 'releases.json'
+            before = index.read_bytes()
+            target = base / old / 'quantlab-skills.zip'
+            original = target.read_bytes()
+            target.write_bytes(b'truncated')
+            with self.assertRaises(ValueError):
+                release.rollback(old, base)
+            self.assertEqual(index.read_bytes(), before)
+            target.write_bytes(original)
+            release.rollback(old, base)
+            self.assertEqual(json.loads(index.read_text()), dict(current=old, versions=[old,current]))
+            self.assertEqual(target.read_bytes(), original)
+            release.rollback(current, base)
+            self.assertEqual(index.read_bytes(), before)
+            with self.assertRaises(ValueError):
+                release.rollback('../escape', base)
+
     def test_unsafe_input(self):
         from distribution.release import validate
         for name, data in [('run.sh', 'echo unsafe'), ('../guide.md','hello'),
