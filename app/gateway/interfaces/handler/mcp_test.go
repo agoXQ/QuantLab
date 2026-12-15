@@ -20,3 +20,15 @@ func TestMCPRequiresWebsiteSession(t *testing.T) {
 		}
 	}
 }
+
+func TestMCPIntentRequiresSession(t *testing.T) {
+	router := gin.New()
+	mountControl(router.Group("/api/v1"), nil, "https://ql.example")
+	for _, pair := range [][2]string{{"GET", "/intents/abc"}, {"POST", "/intents/abc/decision"}} {
+		w := httptest.NewRecorder()
+		router.ServeHTTP(w, httptest.NewRequest(pair[0], "/api/v1/mcp"+pair[1], nil))
+		if w.Code != 401 {
+			t.Errorf("intent route returned %d, want 401", w.Code)
+		}
+	}
+}

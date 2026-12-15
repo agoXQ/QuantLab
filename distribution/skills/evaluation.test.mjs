@@ -44,3 +44,13 @@ for (const suffix of ['generation','optimization']) {
   }
  })
 }
+test('strategy generation covers consent and receipt recovery',()=>{
+ const dir=new URL('quantlab-strategy-generation/',root)
+ assert.ok(readdirSync(dir).includes('SKILL.md'),'missing strategy runbook')
+ const guide=readFileSync(new URL('SKILL.md',dir),'utf8')
+ const scenarios=JSON.parse(readFileSync(new URL('evaluation.json',dir)))
+ assert.ok(guide.startsWith('---\nname: '+scenarios.name+'\n'))
+ for(const word of [...scenarios.required_tools,'strategy_save','operation_get','operation_id','version_id','BASE_CHANGED','拒绝','草稿','合并','选股','排序','买入','卖出','仓位','调仓','风险'])assert.ok(guide.includes(word),word)
+ const cases=readFileSync(new URL('examples.md',dir),'utf8')
+ for(const c of scenarios.cases)assert.ok(cases.includes(c.input),c.id)
+})

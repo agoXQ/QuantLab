@@ -19,27 +19,31 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	StrategyService_PreviewVersion_FullMethodName     = "/strategy.StrategyService/PreviewVersion"
-	StrategyService_CreateStrategy_FullMethodName     = "/strategy.StrategyService/CreateStrategy"
-	StrategyService_GetStrategy_FullMethodName        = "/strategy.StrategyService/GetStrategy"
-	StrategyService_RecordStrategyView_FullMethodName = "/strategy.StrategyService/RecordStrategyView"
-	StrategyService_UpdateStrategy_FullMethodName     = "/strategy.StrategyService/UpdateStrategy"
-	StrategyService_DeleteStrategy_FullMethodName     = "/strategy.StrategyService/DeleteStrategy"
-	StrategyService_PublishStrategy_FullMethodName    = "/strategy.StrategyService/PublishStrategy"
-	StrategyService_ArchiveStrategy_FullMethodName    = "/strategy.StrategyService/ArchiveStrategy"
-	StrategyService_ForkStrategy_FullMethodName       = "/strategy.StrategyService/ForkStrategy"
-	StrategyService_CreateVersion_FullMethodName      = "/strategy.StrategyService/CreateVersion"
-	StrategyService_ListVersions_FullMethodName       = "/strategy.StrategyService/ListVersions"
-	StrategyService_GetVersion_FullMethodName         = "/strategy.StrategyService/GetVersion"
-	StrategyService_SearchStrategies_FullMethodName   = "/strategy.StrategyService/SearchStrategies"
-	StrategyService_ListStrategies_FullMethodName     = "/strategy.StrategyService/ListStrategies"
-	StrategyService_CountStrategies_FullMethodName    = "/strategy.StrategyService/CountStrategies"
+	StrategyService_CommitPrivateVersion_FullMethodName = "/strategy.StrategyService/CommitPrivateVersion"
+	StrategyService_GetCommandResult_FullMethodName     = "/strategy.StrategyService/GetCommandResult"
+	StrategyService_PreviewVersion_FullMethodName       = "/strategy.StrategyService/PreviewVersion"
+	StrategyService_CreateStrategy_FullMethodName       = "/strategy.StrategyService/CreateStrategy"
+	StrategyService_GetStrategy_FullMethodName          = "/strategy.StrategyService/GetStrategy"
+	StrategyService_RecordStrategyView_FullMethodName   = "/strategy.StrategyService/RecordStrategyView"
+	StrategyService_UpdateStrategy_FullMethodName       = "/strategy.StrategyService/UpdateStrategy"
+	StrategyService_DeleteStrategy_FullMethodName       = "/strategy.StrategyService/DeleteStrategy"
+	StrategyService_PublishStrategy_FullMethodName      = "/strategy.StrategyService/PublishStrategy"
+	StrategyService_ArchiveStrategy_FullMethodName      = "/strategy.StrategyService/ArchiveStrategy"
+	StrategyService_ForkStrategy_FullMethodName         = "/strategy.StrategyService/ForkStrategy"
+	StrategyService_CreateVersion_FullMethodName        = "/strategy.StrategyService/CreateVersion"
+	StrategyService_ListVersions_FullMethodName         = "/strategy.StrategyService/ListVersions"
+	StrategyService_GetVersion_FullMethodName           = "/strategy.StrategyService/GetVersion"
+	StrategyService_SearchStrategies_FullMethodName     = "/strategy.StrategyService/SearchStrategies"
+	StrategyService_ListStrategies_FullMethodName       = "/strategy.StrategyService/ListStrategies"
+	StrategyService_CountStrategies_FullMethodName      = "/strategy.StrategyService/CountStrategies"
 )
 
 // StrategyServiceClient is the client API for StrategyService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type StrategyServiceClient interface {
+	CommitPrivateVersion(ctx context.Context, in *PrivateCommand, opts ...grpc.CallOption) (*CommandResult, error)
+	GetCommandResult(ctx context.Context, in *CommandQuery, opts ...grpc.CallOption) (*CommandResult, error)
 	PreviewVersion(ctx context.Context, in *PreviewVersionRequest, opts ...grpc.CallOption) (*PreviewVersionResponse, error)
 	CreateStrategy(ctx context.Context, in *CreateStrategyRequest, opts ...grpc.CallOption) (*CreateStrategyResponse, error)
 	GetStrategy(ctx context.Context, in *GetStrategyRequest, opts ...grpc.CallOption) (*GetStrategyResponse, error)
@@ -63,6 +67,26 @@ type strategyServiceClient struct {
 
 func NewStrategyServiceClient(cc grpc.ClientConnInterface) StrategyServiceClient {
 	return &strategyServiceClient{cc}
+}
+
+func (c *strategyServiceClient) CommitPrivateVersion(ctx context.Context, in *PrivateCommand, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, StrategyService_CommitPrivateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *strategyServiceClient) GetCommandResult(ctx context.Context, in *CommandQuery, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, StrategyService_GetCommandResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *strategyServiceClient) PreviewVersion(ctx context.Context, in *PreviewVersionRequest, opts ...grpc.CallOption) (*PreviewVersionResponse, error) {
@@ -219,6 +243,8 @@ func (c *strategyServiceClient) CountStrategies(ctx context.Context, in *CountSt
 // All implementations must embed UnimplementedStrategyServiceServer
 // for forward compatibility.
 type StrategyServiceServer interface {
+	CommitPrivateVersion(context.Context, *PrivateCommand) (*CommandResult, error)
+	GetCommandResult(context.Context, *CommandQuery) (*CommandResult, error)
 	PreviewVersion(context.Context, *PreviewVersionRequest) (*PreviewVersionResponse, error)
 	CreateStrategy(context.Context, *CreateStrategyRequest) (*CreateStrategyResponse, error)
 	GetStrategy(context.Context, *GetStrategyRequest) (*GetStrategyResponse, error)
@@ -244,6 +270,12 @@ type StrategyServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedStrategyServiceServer struct{}
 
+func (UnimplementedStrategyServiceServer) CommitPrivateVersion(context.Context, *PrivateCommand) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitPrivateVersion not implemented")
+}
+func (UnimplementedStrategyServiceServer) GetCommandResult(context.Context, *CommandQuery) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCommandResult not implemented")
+}
 func (UnimplementedStrategyServiceServer) PreviewVersion(context.Context, *PreviewVersionRequest) (*PreviewVersionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewVersion not implemented")
 }
@@ -308,6 +340,42 @@ func RegisterStrategyServiceServer(s grpc.ServiceRegistrar, srv StrategyServiceS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&StrategyService_ServiceDesc, srv)
+}
+
+func _StrategyService_CommitPrivateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PrivateCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StrategyServiceServer).CommitPrivateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StrategyService_CommitPrivateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StrategyServiceServer).CommitPrivateVersion(ctx, req.(*PrivateCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _StrategyService_GetCommandResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommandQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StrategyServiceServer).GetCommandResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StrategyService_GetCommandResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StrategyServiceServer).GetCommandResult(ctx, req.(*CommandQuery))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _StrategyService_PreviewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -587,6 +655,14 @@ var StrategyService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "strategy.StrategyService",
 	HandlerType: (*StrategyServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CommitPrivateVersion",
+			Handler:    _StrategyService_CommitPrivateVersion_Handler,
+		},
+		{
+			MethodName: "GetCommandResult",
+			Handler:    _StrategyService_GetCommandResult_Handler,
+		},
 		{
 			MethodName: "PreviewVersion",
 			Handler:    _StrategyService_PreviewVersion_Handler,

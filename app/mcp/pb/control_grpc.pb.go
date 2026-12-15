@@ -19,6 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	MCPControl_GetIntent_FullMethodName     = "/quantlab.mcp.v1.MCPControl/GetIntent"
+	MCPControl_DecideIntent_FullMethodName  = "/quantlab.mcp.v1.MCPControl/DecideIntent"
 	MCPControl_GetConsent_FullMethodName    = "/quantlab.mcp.v1.MCPControl/GetConsent"
 	MCPControl_DecideConsent_FullMethodName = "/quantlab.mcp.v1.MCPControl/DecideConsent"
 	MCPControl_ListAudit_FullMethodName     = "/quantlab.mcp.v1.MCPControl/ListAudit"
@@ -30,6 +32,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MCPControlClient interface {
+	GetIntent(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Intent, error)
+	DecideIntent(ctx context.Context, in *IntentDecision, opts ...grpc.CallOption) (*Intent, error)
 	GetConsent(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Consent, error)
 	DecideConsent(ctx context.Context, in *Decision, opts ...grpc.CallOption) (*Redirect, error)
 	ListAudit(ctx context.Context, in *AuditQuery, opts ...grpc.CallOption) (*AuditPage, error)
@@ -43,6 +47,26 @@ type mCPControlClient struct {
 
 func NewMCPControlClient(cc grpc.ClientConnInterface) MCPControlClient {
 	return &mCPControlClient{cc}
+}
+
+func (c *mCPControlClient) GetIntent(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Intent, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Intent)
+	err := c.cc.Invoke(ctx, MCPControl_GetIntent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *mCPControlClient) DecideIntent(ctx context.Context, in *IntentDecision, opts ...grpc.CallOption) (*Intent, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Intent)
+	err := c.cc.Invoke(ctx, MCPControl_DecideIntent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *mCPControlClient) GetConsent(ctx context.Context, in *Subject, opts ...grpc.CallOption) (*Consent, error) {
@@ -99,6 +123,8 @@ func (c *mCPControlClient) RevokeGrant(ctx context.Context, in *Subject, opts ..
 // All implementations must embed UnimplementedMCPControlServer
 // for forward compatibility.
 type MCPControlServer interface {
+	GetIntent(context.Context, *Subject) (*Intent, error)
+	DecideIntent(context.Context, *IntentDecision) (*Intent, error)
 	GetConsent(context.Context, *Subject) (*Consent, error)
 	DecideConsent(context.Context, *Decision) (*Redirect, error)
 	ListAudit(context.Context, *AuditQuery) (*AuditPage, error)
@@ -114,6 +140,12 @@ type MCPControlServer interface {
 // pointer dereference when methods are called.
 type UnimplementedMCPControlServer struct{}
 
+func (UnimplementedMCPControlServer) GetIntent(context.Context, *Subject) (*Intent, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetIntent not implemented")
+}
+func (UnimplementedMCPControlServer) DecideIntent(context.Context, *IntentDecision) (*Intent, error) {
+	return nil, status.Error(codes.Unimplemented, "method DecideIntent not implemented")
+}
 func (UnimplementedMCPControlServer) GetConsent(context.Context, *Subject) (*Consent, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetConsent not implemented")
 }
@@ -148,6 +180,42 @@ func RegisterMCPControlServer(s grpc.ServiceRegistrar, srv MCPControlServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&MCPControl_ServiceDesc, srv)
+}
+
+func _MCPControl_GetIntent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Subject)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MCPControlServer).GetIntent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MCPControl_GetIntent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MCPControlServer).GetIntent(ctx, req.(*Subject))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MCPControl_DecideIntent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IntentDecision)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MCPControlServer).DecideIntent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MCPControl_DecideIntent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MCPControlServer).DecideIntent(ctx, req.(*IntentDecision))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _MCPControl_GetConsent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -247,6 +315,14 @@ var MCPControl_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "quantlab.mcp.v1.MCPControl",
 	HandlerType: (*MCPControlServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetIntent",
+			Handler:    _MCPControl_GetIntent_Handler,
+		},
+		{
+			MethodName: "DecideIntent",
+			Handler:    _MCPControl_DecideIntent_Handler,
+		},
 		{
 			MethodName: "GetConsent",
 			Handler:    _MCPControl_GetConsent_Handler,

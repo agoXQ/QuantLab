@@ -3,6 +3,7 @@ package handler
 import (
 	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 
@@ -233,6 +234,8 @@ func strategyVersionPayload(v *strategypb.StrategyVersion, canViewFormula bool) 
 		"id":                   v.GetId(),
 		"strategy_id":          v.GetStrategyId(),
 		"version_no":           v.GetVersionNo(),
+		"version_ref":          strconv.FormatInt(v.GetId(), 10),
+		"strategy_ref":         strconv.FormatInt(v.GetStrategyId(), 10),
 		"formula_text":         formulaText,
 		"formula_profile":      profile,
 		"buy_rule":             buyRule,

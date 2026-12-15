@@ -49,3 +49,36 @@ CREATE OR REPLACE TRIGGER grant_created AFTER INSERT ON mcp.grants
 CREATE OR REPLACE TRIGGER grant_revoked AFTER UPDATE OF revoked_at ON mcp.grants
  FOR EACH ROW WHEN (OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL)
  EXECUTE FUNCTION mcp.record_grant();
+
+-- A save intent and its dispatch lease share one durable row. Only the
+-- website may transition awaiting_confirmation to accepted.
+CREATE TABLE IF NOT EXISTS mcp.operations (
+ command_id uuid PRIMARY KEY, operation_id uuid NOT NULL,
+ owner_id bigint NOT NULL, client_id text NOT NULL, grant_id uuid NOT NULL REFERENCES mcp.grants,
+ action text NOT NULL, fingerprint bytea NOT NULL, digest text NOT NULL, needs_read boolean NOT NULL,
+ payload bytea, expires_at timestamptz NOT NULL, state text NOT NULL,
+ attempt int NOT NULL DEFAULT 0, due timestamptz, strategy_id bigint, version_id bigint,
+ reason text NOT NULL DEFAULT '', UNIQUE(owner_id,client_id,operation_id)
+);
+CREATE INDEX IF NOT EXISTS operation_due ON mcp.operations(due) WHERE due IS NOT NULL;
+CREATE INDEX IF NOT EXISTS operation_wait ON mcp.operations(grant_id,expires_at) WHERE state='awaiting_confirmation';
+CREATE OR REPLACE FUNCTION mcp.cancel_pending() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ UPDATE mcp.operations SET state='rejected', reason='REVOKED',payload=NULL
+ WHERE grant_id=NEW.id AND state='awaiting_confirmation';
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER cancel_intents AFTER UPDATE OF revoked_at ON mcp.grants
+ FOR EACH ROW WHEN (OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL)
+ EXECUTE FUNCTION mcp.cancel_pending();
+CREATE OR REPLACE FUNCTION mcp.record_operation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF TG_OP='INSERT' OR OLD.state IS DISTINCT FROM NEW.state THEN
+ INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome)
+ SELECT CASE WHEN TG_OP='INSERT' THEN NEW.command_id ELSE gen_random_uuid() END,NEW.owner_id,NEW.client_id,resource,NEW.action,NEW.state
+ FROM mcp.grants WHERE id=NEW.grant_id;
+ END IF;
+ RETURN NEW;
+END $$;
+CREATE OR REPLACE TRIGGER operation_audit AFTER INSERT OR UPDATE ON mcp.operations
+ FOR EACH ROW EXECUTE FUNCTION mcp.record_operation();

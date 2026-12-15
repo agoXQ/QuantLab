@@ -1955,13 +1955,15 @@ func (x *PreviewVersionRequest) GetExpectedCurrentId() int64 {
 }
 
 type PreviewVersionResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Issues        []string               `protobuf:"bytes,1,rep,name=issues,proto3" json:"issues,omitempty"`
-	Sources       map[string]string      `protobuf:"bytes,2,rep,name=sources,proto3" json:"sources,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Baseline      *StrategyVersion       `protobuf:"bytes,3,opt,name=baseline,proto3" json:"baseline,omitempty"`
-	BaselineTitle string                 `protobuf:"bytes,4,opt,name=baseline_title,json=baselineTitle,proto3" json:"baseline_title,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Issues         []string               `protobuf:"bytes,1,rep,name=issues,proto3" json:"issues,omitempty"`
+	Sources        map[string]string      `protobuf:"bytes,2,rep,name=sources,proto3" json:"sources,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Baseline       *StrategyVersion       `protobuf:"bytes,3,opt,name=baseline,proto3" json:"baseline,omitempty"`
+	BaselineTitle  string                 `protobuf:"bytes,4,opt,name=baseline_title,json=baselineTitle,proto3" json:"baseline_title,omitempty"`
+	BaseVisibility string                 `protobuf:"bytes,5,opt,name=base_visibility,json=baseVisibility,proto3" json:"base_visibility,omitempty"`
+	BaseStatus     string                 `protobuf:"bytes,6,opt,name=base_status,json=baseStatus,proto3" json:"base_status,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PreviewVersionResponse) Reset() {
@@ -2018,6 +2020,216 @@ func (x *PreviewVersionResponse) GetBaseline() *StrategyVersion {
 func (x *PreviewVersionResponse) GetBaselineTitle() string {
 	if x != nil {
 		return x.BaselineTitle
+	}
+	return ""
+}
+
+func (x *PreviewVersionResponse) GetBaseVisibility() string {
+	if x != nil {
+		return x.BaseVisibility
+	}
+	return ""
+}
+
+func (x *PreviewVersionResponse) GetBaseStatus() string {
+	if x != nil {
+		return x.BaseStatus
+	}
+	return ""
+}
+
+type PrivateCommand struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CommandId      string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Preview        *PreviewVersionRequest `protobuf:"bytes,2,opt,name=preview,proto3" json:"preview,omitempty"`
+	Digest         string                 `protobuf:"bytes,3,opt,name=digest,proto3" json:"digest,omitempty"`
+	BaseTitle      string                 `protobuf:"bytes,4,opt,name=base_title,json=baseTitle,proto3" json:"base_title,omitempty"`
+	BaseVisibility string                 `protobuf:"bytes,5,opt,name=base_visibility,json=baseVisibility,proto3" json:"base_visibility,omitempty"`
+	BaseStatus     string                 `protobuf:"bytes,6,opt,name=base_status,json=baseStatus,proto3" json:"base_status,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PrivateCommand) Reset() {
+	*x = PrivateCommand{}
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivateCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivateCommand) ProtoMessage() {}
+
+func (x *PrivateCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivateCommand.ProtoReflect.Descriptor instead.
+func (*PrivateCommand) Descriptor() ([]byte, []int) {
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *PrivateCommand) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *PrivateCommand) GetPreview() *PreviewVersionRequest {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
+}
+
+func (x *PrivateCommand) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *PrivateCommand) GetBaseTitle() string {
+	if x != nil {
+		return x.BaseTitle
+	}
+	return ""
+}
+
+func (x *PrivateCommand) GetBaseVisibility() string {
+	if x != nil {
+		return x.BaseVisibility
+	}
+	return ""
+}
+
+func (x *PrivateCommand) GetBaseStatus() string {
+	if x != nil {
+		return x.BaseStatus
+	}
+	return ""
+}
+
+type CommandQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandQuery) Reset() {
+	*x = CommandQuery{}
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandQuery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandQuery) ProtoMessage() {}
+
+func (x *CommandQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandQuery.ProtoReflect.Descriptor instead.
+func (*CommandQuery) Descriptor() ([]byte, []int) {
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *CommandQuery) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+type CommandResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	State         string                 `protobuf:"bytes,1,opt,name=state,proto3" json:"state,omitempty"`
+	StrategyId    int64                  `protobuf:"varint,2,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId     int64                  `protobuf:"varint,3,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommandResult) Reset() {
+	*x = CommandResult{}
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CommandResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CommandResult) ProtoMessage() {}
+
+func (x *CommandResult) ProtoReflect() protoreflect.Message {
+	mi := &file_api_strategy_v1_strategy_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CommandResult.ProtoReflect.Descriptor instead.
+func (*CommandResult) Descriptor() ([]byte, []int) {
+	return file_api_strategy_v1_strategy_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CommandResult) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *CommandResult) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+func (x *CommandResult) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
+func (x *CommandResult) GetReason() string {
+	if x != nil {
+		return x.Reason
 	}
 	return ""
 }
@@ -2190,17 +2402,41 @@ const file_api_strategy_v1_strategy_proto_rawDesc = "" +
 	"\x04mode\x18\x03 \x01(\tR\x04mode\x12,\n" +
 	"\x12source_strategy_id\x18\x04 \x01(\x03R\x10sourceStrategyId\x12*\n" +
 	"\x11source_version_id\x18\x05 \x01(\x03R\x0fsourceVersionId\x12.\n" +
-	"\x13expected_current_id\x18\x06 \x01(\x03R\x11expectedCurrentId\"\x93\x02\n" +
+	"\x13expected_current_id\x18\x06 \x01(\x03R\x11expectedCurrentId\"\xdd\x02\n" +
 	"\x16PreviewVersionResponse\x12\x16\n" +
 	"\x06issues\x18\x01 \x03(\tR\x06issues\x12G\n" +
 	"\asources\x18\x02 \x03(\v2-.strategy.PreviewVersionResponse.SourcesEntryR\asources\x125\n" +
 	"\bbaseline\x18\x03 \x01(\v2\x19.strategy.StrategyVersionR\bbaseline\x12%\n" +
-	"\x0ebaseline_title\x18\x04 \x01(\tR\rbaselineTitle\x1a:\n" +
+	"\x0ebaseline_title\x18\x04 \x01(\tR\rbaselineTitle\x12'\n" +
+	"\x0fbase_visibility\x18\x05 \x01(\tR\x0ebaseVisibility\x12\x1f\n" +
+	"\vbase_status\x18\x06 \x01(\tR\n" +
+	"baseStatus\x1a:\n" +
 	"\fSourcesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\x83\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xeb\x01\n" +
+	"\x0ePrivateCommand\x12\x1d\n" +
 	"\n" +
-	"\x0fStrategyService\x12S\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\x129\n" +
+	"\apreview\x18\x02 \x01(\v2\x1f.strategy.PreviewVersionRequestR\apreview\x12\x16\n" +
+	"\x06digest\x18\x03 \x01(\tR\x06digest\x12\x1d\n" +
+	"\n" +
+	"base_title\x18\x04 \x01(\tR\tbaseTitle\x12'\n" +
+	"\x0fbase_visibility\x18\x05 \x01(\tR\x0ebaseVisibility\x12\x1f\n" +
+	"\vbase_status\x18\x06 \x01(\tR\n" +
+	"baseStatus\"-\n" +
+	"\fCommandQuery\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\"}\n" +
+	"\rCommandResult\x12\x14\n" +
+	"\x05state\x18\x01 \x01(\tR\x05state\x12\x1f\n" +
+	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
+	"strategyId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\x03 \x01(\x03R\tversionId\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason2\x93\v\n" +
+	"\x0fStrategyService\x12I\n" +
+	"\x14CommitPrivateVersion\x12\x18.strategy.PrivateCommand\x1a\x17.strategy.CommandResult\x12C\n" +
+	"\x10GetCommandResult\x12\x16.strategy.CommandQuery\x1a\x17.strategy.CommandResult\x12S\n" +
 	"\x0ePreviewVersion\x12\x1f.strategy.PreviewVersionRequest\x1a .strategy.PreviewVersionResponse\x12S\n" +
 	"\x0eCreateStrategy\x12\x1f.strategy.CreateStrategyRequest\x1a .strategy.CreateStrategyResponse\x12J\n" +
 	"\vGetStrategy\x12\x1c.strategy.GetStrategyRequest\x1a\x1d.strategy.GetStrategyResponse\x12_\n" +
@@ -2230,7 +2466,7 @@ func file_api_strategy_v1_strategy_proto_rawDescGZIP() []byte {
 	return file_api_strategy_v1_strategy_proto_rawDescData
 }
 
-var file_api_strategy_v1_strategy_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
+var file_api_strategy_v1_strategy_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_api_strategy_v1_strategy_proto_goTypes = []any{
 	(*Strategy)(nil),                   // 0: strategy.Strategy
 	(*StrategyVersion)(nil),            // 1: strategy.StrategyVersion
@@ -2265,66 +2501,74 @@ var file_api_strategy_v1_strategy_proto_goTypes = []any{
 	(*VersionLabel)(nil),               // 30: strategy.VersionLabel
 	(*PreviewVersionRequest)(nil),      // 31: strategy.PreviewVersionRequest
 	(*PreviewVersionResponse)(nil),     // 32: strategy.PreviewVersionResponse
-	nil,                                // 33: strategy.PreviewVersionResponse.SourcesEntry
-	(v1.Status)(0),                     // 34: common.Status
-	(v1.Visibility)(0),                 // 35: common.Visibility
-	(*tradingplan.Plan)(nil),           // 36: tradingplan.Plan
-	(*v1.Cursor)(nil),                  // 37: common.Cursor
+	(*PrivateCommand)(nil),             // 33: strategy.PrivateCommand
+	(*CommandQuery)(nil),               // 34: strategy.CommandQuery
+	(*CommandResult)(nil),              // 35: strategy.CommandResult
+	nil,                                // 36: strategy.PreviewVersionResponse.SourcesEntry
+	(v1.Status)(0),                     // 37: common.Status
+	(v1.Visibility)(0),                 // 38: common.Visibility
+	(*tradingplan.Plan)(nil),           // 39: tradingplan.Plan
+	(*v1.Cursor)(nil),                  // 40: common.Cursor
 }
 var file_api_strategy_v1_strategy_proto_depIdxs = []int32{
-	34, // 0: strategy.Strategy.status:type_name -> common.Status
-	35, // 1: strategy.Strategy.visibility:type_name -> common.Visibility
-	36, // 2: strategy.StrategyVersion.trading_plan:type_name -> tradingplan.Plan
+	37, // 0: strategy.Strategy.status:type_name -> common.Status
+	38, // 1: strategy.Strategy.visibility:type_name -> common.Visibility
+	39, // 2: strategy.StrategyVersion.trading_plan:type_name -> tradingplan.Plan
 	0,  // 3: strategy.GetStrategyResponse.strategy:type_name -> strategy.Strategy
-	36, // 4: strategy.CreateVersionRequest.trading_plan:type_name -> tradingplan.Plan
+	39, // 4: strategy.CreateVersionRequest.trading_plan:type_name -> tradingplan.Plan
 	1,  // 5: strategy.ListVersionsResponse.versions:type_name -> strategy.StrategyVersion
 	1,  // 6: strategy.GetVersionResponse.version:type_name -> strategy.StrategyVersion
-	37, // 7: strategy.SearchStrategiesRequest.cursor:type_name -> common.Cursor
+	40, // 7: strategy.SearchStrategiesRequest.cursor:type_name -> common.Cursor
 	0,  // 8: strategy.SearchStrategiesResponse.strategies:type_name -> strategy.Strategy
-	37, // 9: strategy.SearchStrategiesResponse.cursor:type_name -> common.Cursor
-	34, // 10: strategy.ListStrategiesRequest.status:type_name -> common.Status
-	37, // 11: strategy.ListStrategiesRequest.cursor:type_name -> common.Cursor
+	40, // 9: strategy.SearchStrategiesResponse.cursor:type_name -> common.Cursor
+	37, // 10: strategy.ListStrategiesRequest.status:type_name -> common.Status
+	40, // 11: strategy.ListStrategiesRequest.cursor:type_name -> common.Cursor
 	30, // 12: strategy.ListStrategiesResponse.labels:type_name -> strategy.VersionLabel
 	0,  // 13: strategy.ListStrategiesResponse.strategies:type_name -> strategy.Strategy
-	37, // 14: strategy.ListStrategiesResponse.cursor:type_name -> common.Cursor
+	40, // 14: strategy.ListStrategiesResponse.cursor:type_name -> common.Cursor
 	1,  // 15: strategy.PreviewVersionRequest.draft:type_name -> strategy.StrategyVersion
-	33, // 16: strategy.PreviewVersionResponse.sources:type_name -> strategy.PreviewVersionResponse.SourcesEntry
+	36, // 16: strategy.PreviewVersionResponse.sources:type_name -> strategy.PreviewVersionResponse.SourcesEntry
 	1,  // 17: strategy.PreviewVersionResponse.baseline:type_name -> strategy.StrategyVersion
-	31, // 18: strategy.StrategyService.PreviewVersion:input_type -> strategy.PreviewVersionRequest
-	2,  // 19: strategy.StrategyService.CreateStrategy:input_type -> strategy.CreateStrategyRequest
-	4,  // 20: strategy.StrategyService.GetStrategy:input_type -> strategy.GetStrategyRequest
-	6,  // 21: strategy.StrategyService.RecordStrategyView:input_type -> strategy.RecordStrategyViewRequest
-	8,  // 22: strategy.StrategyService.UpdateStrategy:input_type -> strategy.UpdateStrategyRequest
-	10, // 23: strategy.StrategyService.DeleteStrategy:input_type -> strategy.DeleteStrategyRequest
-	12, // 24: strategy.StrategyService.PublishStrategy:input_type -> strategy.PublishStrategyRequest
-	14, // 25: strategy.StrategyService.ArchiveStrategy:input_type -> strategy.ArchiveStrategyRequest
-	16, // 26: strategy.StrategyService.ForkStrategy:input_type -> strategy.ForkStrategyRequest
-	18, // 27: strategy.StrategyService.CreateVersion:input_type -> strategy.CreateVersionRequest
-	20, // 28: strategy.StrategyService.ListVersions:input_type -> strategy.ListVersionsRequest
-	22, // 29: strategy.StrategyService.GetVersion:input_type -> strategy.GetVersionRequest
-	24, // 30: strategy.StrategyService.SearchStrategies:input_type -> strategy.SearchStrategiesRequest
-	26, // 31: strategy.StrategyService.ListStrategies:input_type -> strategy.ListStrategiesRequest
-	28, // 32: strategy.StrategyService.CountStrategies:input_type -> strategy.CountStrategiesRequest
-	32, // 33: strategy.StrategyService.PreviewVersion:output_type -> strategy.PreviewVersionResponse
-	3,  // 34: strategy.StrategyService.CreateStrategy:output_type -> strategy.CreateStrategyResponse
-	5,  // 35: strategy.StrategyService.GetStrategy:output_type -> strategy.GetStrategyResponse
-	7,  // 36: strategy.StrategyService.RecordStrategyView:output_type -> strategy.RecordStrategyViewResponse
-	9,  // 37: strategy.StrategyService.UpdateStrategy:output_type -> strategy.UpdateStrategyResponse
-	11, // 38: strategy.StrategyService.DeleteStrategy:output_type -> strategy.DeleteStrategyResponse
-	13, // 39: strategy.StrategyService.PublishStrategy:output_type -> strategy.PublishStrategyResponse
-	15, // 40: strategy.StrategyService.ArchiveStrategy:output_type -> strategy.ArchiveStrategyResponse
-	17, // 41: strategy.StrategyService.ForkStrategy:output_type -> strategy.ForkStrategyResponse
-	19, // 42: strategy.StrategyService.CreateVersion:output_type -> strategy.CreateVersionResponse
-	21, // 43: strategy.StrategyService.ListVersions:output_type -> strategy.ListVersionsResponse
-	23, // 44: strategy.StrategyService.GetVersion:output_type -> strategy.GetVersionResponse
-	25, // 45: strategy.StrategyService.SearchStrategies:output_type -> strategy.SearchStrategiesResponse
-	27, // 46: strategy.StrategyService.ListStrategies:output_type -> strategy.ListStrategiesResponse
-	29, // 47: strategy.StrategyService.CountStrategies:output_type -> strategy.CountStrategiesResponse
-	33, // [33:48] is the sub-list for method output_type
-	18, // [18:33] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	31, // 18: strategy.PrivateCommand.preview:type_name -> strategy.PreviewVersionRequest
+	33, // 19: strategy.StrategyService.CommitPrivateVersion:input_type -> strategy.PrivateCommand
+	34, // 20: strategy.StrategyService.GetCommandResult:input_type -> strategy.CommandQuery
+	31, // 21: strategy.StrategyService.PreviewVersion:input_type -> strategy.PreviewVersionRequest
+	2,  // 22: strategy.StrategyService.CreateStrategy:input_type -> strategy.CreateStrategyRequest
+	4,  // 23: strategy.StrategyService.GetStrategy:input_type -> strategy.GetStrategyRequest
+	6,  // 24: strategy.StrategyService.RecordStrategyView:input_type -> strategy.RecordStrategyViewRequest
+	8,  // 25: strategy.StrategyService.UpdateStrategy:input_type -> strategy.UpdateStrategyRequest
+	10, // 26: strategy.StrategyService.DeleteStrategy:input_type -> strategy.DeleteStrategyRequest
+	12, // 27: strategy.StrategyService.PublishStrategy:input_type -> strategy.PublishStrategyRequest
+	14, // 28: strategy.StrategyService.ArchiveStrategy:input_type -> strategy.ArchiveStrategyRequest
+	16, // 29: strategy.StrategyService.ForkStrategy:input_type -> strategy.ForkStrategyRequest
+	18, // 30: strategy.StrategyService.CreateVersion:input_type -> strategy.CreateVersionRequest
+	20, // 31: strategy.StrategyService.ListVersions:input_type -> strategy.ListVersionsRequest
+	22, // 32: strategy.StrategyService.GetVersion:input_type -> strategy.GetVersionRequest
+	24, // 33: strategy.StrategyService.SearchStrategies:input_type -> strategy.SearchStrategiesRequest
+	26, // 34: strategy.StrategyService.ListStrategies:input_type -> strategy.ListStrategiesRequest
+	28, // 35: strategy.StrategyService.CountStrategies:input_type -> strategy.CountStrategiesRequest
+	35, // 36: strategy.StrategyService.CommitPrivateVersion:output_type -> strategy.CommandResult
+	35, // 37: strategy.StrategyService.GetCommandResult:output_type -> strategy.CommandResult
+	32, // 38: strategy.StrategyService.PreviewVersion:output_type -> strategy.PreviewVersionResponse
+	3,  // 39: strategy.StrategyService.CreateStrategy:output_type -> strategy.CreateStrategyResponse
+	5,  // 40: strategy.StrategyService.GetStrategy:output_type -> strategy.GetStrategyResponse
+	7,  // 41: strategy.StrategyService.RecordStrategyView:output_type -> strategy.RecordStrategyViewResponse
+	9,  // 42: strategy.StrategyService.UpdateStrategy:output_type -> strategy.UpdateStrategyResponse
+	11, // 43: strategy.StrategyService.DeleteStrategy:output_type -> strategy.DeleteStrategyResponse
+	13, // 44: strategy.StrategyService.PublishStrategy:output_type -> strategy.PublishStrategyResponse
+	15, // 45: strategy.StrategyService.ArchiveStrategy:output_type -> strategy.ArchiveStrategyResponse
+	17, // 46: strategy.StrategyService.ForkStrategy:output_type -> strategy.ForkStrategyResponse
+	19, // 47: strategy.StrategyService.CreateVersion:output_type -> strategy.CreateVersionResponse
+	21, // 48: strategy.StrategyService.ListVersions:output_type -> strategy.ListVersionsResponse
+	23, // 49: strategy.StrategyService.GetVersion:output_type -> strategy.GetVersionResponse
+	25, // 50: strategy.StrategyService.SearchStrategies:output_type -> strategy.SearchStrategiesResponse
+	27, // 51: strategy.StrategyService.ListStrategies:output_type -> strategy.ListStrategiesResponse
+	29, // 52: strategy.StrategyService.CountStrategies:output_type -> strategy.CountStrategiesResponse
+	36, // [36:53] is the sub-list for method output_type
+	19, // [19:36] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_api_strategy_v1_strategy_proto_init() }
@@ -2338,7 +2582,7 @@ func file_api_strategy_v1_strategy_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_strategy_v1_strategy_proto_rawDesc), len(file_api_strategy_v1_strategy_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   34,
+			NumMessages:   37,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

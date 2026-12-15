@@ -1,0 +1,208 @@
+package oauth
+
+import (
+	"context"
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/hmac"
+	"crypto/sha256"
+	"crypto/subtle"
+	"database/sql"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/google/uuid"
+)
+
+var Conflict = errors.New("operation content conflict")
+var Changed = errors.New("intent changed")
+
+type Operation struct {
+	Command, ID, Client, State, Digest, Reason string
+	Owner, Strategy, Version                   int64
+	Expires                                    time.Time
+	Payload                                    []byte
+	Attempt                                    int
+}
+
+const opColumns = `o.command_id,o.operation_id,o.owner_id,o.client_id,o.state,o.digest,o.reason,o.expires_at,
+ COALESCE(o.strategy_id,0),COALESCE(o.version_id,0),o.attempt`
+
+func (o *Operation) fields() []any {
+	return []any{&o.Command, &o.ID, &o.Owner, &o.Client, &o.State, &o.Digest, &o.Reason, &o.Expires, &o.Strategy, &o.Version, &o.Attempt}
+}
+func (s Store) crypt() (cipher.AEAD, error) {
+	if len(s.Secret) < 32 {
+		return nil, invalid
+	}
+	k := hmac.New(sha256.New, s.Secret)
+	k.Write([]byte("quantlab/intent/v1"))
+	block, e := aes.NewCipher(k.Sum(nil))
+	if e != nil {
+		return nil, e
+	}
+	return cipher.NewGCMWithRandomNonce(block)
+}
+func (s Store) open(o Operation, data []byte) (Operation, error) {
+	if len(data) == 0 {
+		return o, nil
+	}
+	a, e := s.crypt()
+	if e != nil {
+		return Operation{}, e
+	}
+	o.Payload, e = a.Open(nil, nil, data, []byte(o.Command))
+	return o, e
+}
+func (s Store) Lookup(ctx context.Context, p Principal, id string, hash []byte) (Operation, error) {
+	var o Operation
+	var saved []byte
+	err := s.DB.QueryRowContext(ctx, `SELECT `+opColumns+`,o.fingerprint FROM mcp.operations o JOIN mcp.grants g
+ ON g.owner_id=o.owner_id AND g.client_id=o.client_id WHERE g.id=$1 AND o.operation_id=$2
+ AND g.resource=$3 AND o.owner_id=$4 AND o.client_id=$5 AND g.revoked_at IS NULL AND g.expires_at>now()
+ AND g.scopes @> ARRAY['research:guide','strategy:write'] AND (NOT o.needs_read OR 'strategy:read'=ANY(g.scopes))
+ AND (o.state<>'awaiting_confirmation' OR g.id=o.grant_id)`, p.Grant, id, s.Resource, p.Owner, p.Client).Scan(append(o.fields(), &saved)...)
+	if err != nil {
+		return Operation{}, err
+	}
+	if hash != nil && subtle.ConstantTimeCompare(saved, hash) != 1 {
+		return Operation{}, Conflict
+	}
+	if o.State == "awaiting_confirmation" && !time.Now().Before(o.Expires) {
+		o.State = "rejected"
+		o.Reason = "EXPIRED"
+	}
+	return o, nil
+}
+func (s Store) RequestSave(ctx context.Context, p Principal, id, summary string, hash, body []byte, read bool) (Operation, error) {
+	tx, e := s.DB.BeginTx(ctx, nil)
+	if e != nil {
+		return Operation{}, e
+	}
+	defer tx.Rollback()
+	var ok bool
+	e = tx.QueryRowContext(ctx, `SELECT scopes @> ARRAY['research:guide','strategy:write'] AND (NOT $5::boolean OR 'strategy:read'=ANY(scopes))
+ FROM mcp.grants WHERE id=$1 AND resource=$2 AND owner_id=$3 AND client_id=$4
+ AND revoked_at IS NULL AND expires_at>now() FOR UPDATE`, p.Grant, s.Resource, p.Owner, p.Client, read).Scan(&ok)
+	if e != nil {
+		return Operation{}, e
+	}
+	if !ok {
+		return Operation{}, sql.ErrNoRows
+	}
+	key := uuid.NewString()
+	a, e := s.crypt()
+	if e != nil {
+		return Operation{}, e
+	}
+	encrypted := a.Seal(nil, nil, body, []byte(key))
+	_, e = tx.ExecContext(ctx, `INSERT INTO mcp.operations(command_id,operation_id,owner_id,client_id,grant_id,action,fingerprint,digest,needs_read,payload,expires_at,state)
+ VALUES($1,$2,$3,$4,$5,'strategy_save',$6,$7,$8,$9,now()+interval '10 minutes','awaiting_confirmation')
+ ON CONFLICT(owner_id,client_id,operation_id) DO NOTHING`, key, id, p.Owner, p.Client, p.Grant, hash, summary, read, encrypted)
+	if e != nil {
+		return Operation{}, e
+	}
+	if e = tx.Commit(); e != nil {
+		return Operation{}, e
+	}
+	return s.Lookup(ctx, p, id, hash)
+}
+
+// Intent only returns the body to the account holding the original grant.
+// Lock grant before command, matching the revocation trigger's lock order.
+func (s Store) Intent(ctx context.Context, owner int64, key string, decision *bool, summary string) (Operation, error) {
+	tx, e := s.DB.BeginTx(ctx, nil)
+	if e != nil {
+		return Operation{}, e
+	}
+	defer tx.Rollback()
+	var o Operation
+	var data []byte
+	var expired bool
+	e = tx.QueryRowContext(ctx, `SELECT g.id FROM mcp.grants g JOIN mcp.operations o ON o.grant_id=g.id
+ WHERE o.command_id=$1 AND o.owner_id=$2 AND g.owner_id=$2 AND g.resource=$3 AND g.client_id=o.client_id
+ AND g.revoked_at IS NULL AND g.expires_at>now() AND g.scopes @> ARRAY['research:guide','strategy:write']
+ AND (NOT o.needs_read OR 'strategy:read'=ANY(g.scopes)) FOR UPDATE OF g`, key, owner, s.Resource).Scan(new(string))
+	if e != nil {
+		return Operation{}, e
+	}
+	e = tx.QueryRowContext(ctx, `SELECT `+opColumns+`,o.payload,o.expires_at<=clock_timestamp() FROM mcp.operations o WHERE command_id=$1 FOR UPDATE`, key).Scan(append(o.fields(), &data, &expired)...)
+	if e != nil {
+		return Operation{}, e
+	}
+	if decision == nil && expired && o.State == "awaiting_confirmation" {
+		o.State = "rejected"
+		o.Reason = "EXPIRED"
+		return o, nil
+	}
+	if decision != nil && o.Digest != summary {
+		return Operation{}, Changed
+	}
+	if o.State == "awaiting_confirmation" && (expired || decision != nil) {
+		o.State = "rejected"
+		o.Reason = "DECLINED"
+		if expired {
+			o.Reason = "EXPIRED"
+		} else if *decision {
+			o.State = "accepted"
+			o.Reason = ""
+		}
+		_, e = tx.ExecContext(ctx, `UPDATE mcp.operations SET state=$2,reason=$3,
+ payload=CASE WHEN $2='accepted' THEN payload END,due=CASE WHEN $2='accepted' THEN now() END WHERE command_id=$1`, key, o.State, o.Reason)
+		if e != nil {
+			return Operation{}, e
+		}
+	}
+	if e = tx.Commit(); e != nil {
+		return Operation{}, e
+	}
+	if o.State == "awaiting_confirmation" {
+		return s.open(o, data)
+	}
+	return o, nil
+}
+
+func (s Store) Claim(ctx context.Context) (Operation, error) {
+	var o Operation
+	var data []byte
+	e := s.DB.QueryRowContext(ctx, `UPDATE mcp.operations o SET attempt=attempt+1,state='dispatching',due=now()+interval '30 seconds'
+ WHERE command_id=(SELECT command_id FROM mcp.operations WHERE action='strategy_save' AND due<=now()
+ ORDER BY due LIMIT 1 FOR UPDATE SKIP LOCKED)
+ RETURNING `+opColumns+`,payload`).Scan(append(o.fields(), &data)...)
+	if e != nil {
+		return Operation{}, e
+	}
+	opened, err := s.open(o, data)
+	if err != nil {
+		if resolveErr := s.Resolve(ctx, o, 0, 0, "UNKNOWN"); resolveErr != nil {
+			return Operation{}, resolveErr
+		}
+	}
+	return opened, err
+}
+func (s Store) Resolve(ctx context.Context, o Operation, st, ver int64, reason string) error {
+	state := "succeeded"
+	var delay any
+	if reason == "UNKNOWN" {
+		state = "reconciling"
+		if o.Attempt < 10 {
+			delay = min(60, 1<<min(o.Attempt-1, 6))
+		} else {
+			reason = "MANUAL_REVIEW"
+		}
+	} else if reason != "" {
+		state = "rejected"
+	} else if st < 1 || ver < 1 {
+		return fmt.Errorf("missing version receipt")
+	}
+	_, e := s.DB.ExecContext(ctx, `UPDATE mcp.operations SET state=$3,strategy_id=NULLIF($4::bigint,0),version_id=NULLIF($5::bigint,0),reason=$6,
+ due=now()+$7::integer*interval '1 second',payload=CASE WHEN $3='reconciling' THEN payload END
+ WHERE command_id=$1 AND attempt=$2 AND state='dispatching'`, o.Command, o.Attempt, state, st, ver, reason, delay)
+	return e
+}
+func (s Store) Expire(ctx context.Context) error {
+	_, e := s.DB.ExecContext(ctx, `UPDATE mcp.operations SET state='rejected',reason='EXPIRED',payload=NULL
+ WHERE state='awaiting_confirmation' AND expires_at<=now()`)
+	return e
+}

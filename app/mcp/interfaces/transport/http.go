@@ -12,6 +12,8 @@ import (
 )
 
 type Config struct {
+	DrainOnly                bool
+	SaveEnabled              bool
 	Strategy                 strategy.StrategyServiceClient
 	Formula                  pb.FormulaServiceClient
 	Enabled                  bool
@@ -44,6 +46,11 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 			if a, ok := r.Context().Value(verifiedKey{}).(Access); ok {
 				a.Formula = c.Formula
 				a.Strategy = c.Strategy
+				a.Origin = c.Origin
+				a.DrainOnly = c.DrainOnly
+				if (c.SaveEnabled || c.DrainOnly) && a.Strategy != nil {
+					a.Entitled = append(a.Entitled, "strategy:write")
+				}
 				if a.Strategy != nil {
 					a.Entitled = append(a.Entitled, "strategy:read")
 				}

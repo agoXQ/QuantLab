@@ -56,6 +56,20 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 			var out proto.Message
 			var e error
 			switch action {
+			case "intent":
+				out, e = client.GetIntent(ctx, subject)
+			case "confirm":
+				var body struct {
+					Approve *bool  `json:"approve"`
+					Digest  string `json:"digest"`
+				}
+				decoder := json.NewDecoder(http.MaxBytesReader(c.Writer, c.Request.Body, 1024))
+				decoder.DisallowUnknownFields()
+				if decoder.Decode(&body) != nil || decoder.Decode(new(any)) != io.EOF || body.Approve == nil || body.Digest == "" {
+					c.AbortWithStatus(400)
+					return
+				}
+				out, e = client.DecideIntent(ctx, &pb.IntentDecision{Subject: subject, Approve: *body.Approve, Digest: body.Digest})
 			case "consent":
 				out, e = client.GetConsent(ctx, subject)
 			case "decide":
@@ -80,6 +94,10 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 				out, e = client.RevokeGrant(ctx, subject)
 			}
 			if e != nil {
+				if status.Code(e) == codes.FailedPrecondition {
+					c.AbortWithStatus(409)
+					return
+				}
 				if status.Code(e) == codes.InvalidArgument {
 					c.AbortWithStatus(400)
 					return
@@ -101,6 +119,8 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 	}
 	group.GET("/consents/:id", handle("consent"))
 	group.POST("/consents/:id/decision", handle("decide"))
+	group.GET("/intents/:id", handle("intent"))
+	group.POST("/intents/:id/decision", handle("confirm"))
 	group.GET("/audit", handle("audit"))
 	group.GET("/grants", handle("grants"))
 	group.POST("/grants/:id/revoke", handle("revoke"))

@@ -64,22 +64,9 @@ func (a Access) preview(ctx context.Context, in object) *mcp.CallToolResult {
 	if decode(in["draft"], &d) != nil || decode(in["target"], &t) != nil {
 		return failure("", "INVALID_INPUT", 0)
 	}
-	req := &pb.PreviewVersionRequest{Title: d.Title, Mode: t.Mode, Draft: &pb.StrategyVersion{FormulaText: d.Text, FormulaProfile: d.Profile, RankingRule: d.Ranking, BuyRule: d.Buy, SellRule: d.Sell, PositionRule: d.Position, RebalanceRule: d.Rebalance, RiskRule: d.Risk, TradingPlan: d.Plan}}
-	if t.Mode == "new" {
-		if t.Strategy != "" || t.Version != "" || t.Current != "" {
-			return failure("", "INVALID_TARGET", 0)
-		}
-	} else {
-		if !a.allows("strategy:read") {
-			return failure("", "PERMISSION_REQUIRED", 0)
-		}
-		for id, raw := range map[*int64]string{&req.SourceStrategyId: t.Strategy, &req.SourceVersionId: t.Version, &req.ExpectedCurrentId: t.Current} {
-			n, e := strconv.ParseInt(raw, 10, 64)
-			if e != nil || n <= 0 {
-				return failure("", "INVALID_TARGET", 0)
-			}
-			*id = n
-		}
+	req, problem := previewRequest(d, t, a.allows("strategy:read"))
+	if problem != nil {
+		return problem
 	}
 	ctx, cancel := a.rpc(ctx)
 	defer cancel()
@@ -100,8 +87,34 @@ func (a Access) preview(ctx context.Context, in object) *mcp.CallToolResult {
 		base = draft{r.BaselineTitle, v.FormulaProfile, v.FormulaText, v.RankingRule, v.BuyRule, v.SellRule, v.PositionRule, v.RebalanceRule, v.RiskRule, v.TradingPlan}
 	}
 	data := object{"target": t, "draft": d, "sources": r.Sources, "issues": append([]string{}, r.Issues...), "valid": len(r.Issues) == 0, "diff": changes(base, d), "visibility": "private", "changes_source_pointer": t.Mode == "append", "persisted": false, "rule_revision": revision, "semantics_verified": false}
+	if t.Mode != "new" {
+		data["base_title"] = r.BaselineTitle
+		data["base_visibility"] = r.BaseVisibility
+		data["base_status"] = r.BaseStatus
+	}
 	if len(r.Issues) == 0 {
 		data["digest"] = fmt.Sprintf("sha256:%x", sha256.Sum256(canonical(data)))
 	}
 	return result(data)
+}
+
+func previewRequest(d draft, t target, read bool) (*pb.PreviewVersionRequest, *mcp.CallToolResult) {
+	req := &pb.PreviewVersionRequest{Title: d.Title, Mode: t.Mode, Draft: &pb.StrategyVersion{FormulaText: d.Text, FormulaProfile: d.Profile, RankingRule: d.Ranking, BuyRule: d.Buy, SellRule: d.Sell, PositionRule: d.Position, RebalanceRule: d.Rebalance, RiskRule: d.Risk, TradingPlan: d.Plan}}
+	if t.Mode == "new" {
+		if t.Strategy != "" || t.Version != "" || t.Current != "" {
+			return nil, failure("", "INVALID_TARGET", 0)
+		}
+	} else {
+		if !read {
+			return nil, failure("", "PERMISSION_REQUIRED", 0)
+		}
+		for id, raw := range map[*int64]string{&req.SourceStrategyId: t.Strategy, &req.SourceVersionId: t.Version, &req.ExpectedCurrentId: t.Current} {
+			n, e := strconv.ParseInt(raw, 10, 64)
+			if e != nil || n <= 0 {
+				return nil, failure("", "INVALID_TARGET", 0)
+			}
+			*id = n
+		}
+	}
+	return req, nil
 }

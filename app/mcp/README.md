@@ -61,3 +61,29 @@ and restricts reads, and the MCP boundary independently rechecks ownership.
 strategy_preview accepts draft and target; use mode=new or pass source_strategy_id,
 source_version_id and expected_current_id as strings with mode=copy or append.
 Preview checks the V2 plan without saving or changing the active version.
+
+## Private strategy saves
+
+Apply the PostgreSQL schema in Strategy's postgres/migrations.go and the MCP
+schema before enabling writes. Strategy and MCP need the same dedicated
+MCP_SAVE_SECRET (at least 32 random bytes). Keep it separate from MCP_TOKEN_SECRET.
+The service signature binds the subject, RPC type and immutable command over
+the trusted TLS connection. No save secret belongs in Gateway, a Host or a Skill.
+Set MCP_SAVE_ENABLED=true on MCP only after configuring the website and Strategy.
+The worker can drain accepted commands with the flag off. Keep the token secret
+available until all encrypted operations have terminated.
+
+Submit the exact preview inputs, digest and a fresh UUID to strategy_save.
+Only the signed-in owner can decide at confirm_url within ten minutes.
+Poll operation_get with the original UUID. After an ambiguous reply, keep that
+UUID. The worker checks Strategy receipts before redelivery. MANUAL_REVIEW
+requires operator reconciliation against the command receipt before resuming.
+The transaction queues a unique version event in strategy_event_outbox.
+External event delivery and production alerting are outside this local test.
+
+For a browser-backed integration test set MCP_BROWSER_ROOT to the absolute
+QuantLab-FE checkout with npm dependencies installed and PLAYWRIGHT_MODULE to
+a local Playwright index.mjs with Chromium installed. Run sh app/mcp/test-postgres.sh.
+The test uses local gRPC transports and a fixture login. It runs Chromium
+through the Gateway for the decision and immutable version lookup. Without
+MCP_BROWSER_ROOT it exercises the same routes directly in Go.

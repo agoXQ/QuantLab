@@ -10,4 +10,5 @@ for i in $(seq 1 30); do
  sleep 1
 done
 export MCP_TEST_DSN="postgres://postgres:$password@127.0.0.1:$port/postgres?sslmode=disable"
-go test -p 1 -tags=integration -count=1 ./app/mcp/...
+export STRATEGY_TEST_DSN="$MCP_TEST_DSN"
+go test -p 1 -tags=integration -count=1 ./app/mcp/... ./app/strategy/tests ./app/gateway/interfaces/handler

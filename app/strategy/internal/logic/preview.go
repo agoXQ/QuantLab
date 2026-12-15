@@ -41,10 +41,12 @@ func PreviewVersion(ctx context.Context, sc *svc.ServiceContext, in *pb.PreviewV
 		}
 		out.Baseline = versionToProto(v)
 		out.BaselineTitle = st.Title
+		out.BaseVisibility = string(st.Visibility)
+		out.BaseStatus = string(st.Status)
 	default:
 		return nil, status.Error(codes.InvalidArgument, "invalid target")
 	}
-	v := version.StrategyVersion{FormulaText: d.FormulaText, FormulaProfile: d.FormulaProfile, RankingRule: d.RankingRule, BuyRule: d.BuyRule, SellRule: d.SellRule, PositionRule: d.PositionRule, RiskRule: d.RiskRule, RebalanceRule: d.RebalanceRule, TradingPlan: d.TradingPlan}
+	v := draftVersion(d)
 	out.Sources, out.Issues = v.Preview()
 	if strings.TrimSpace(in.Title) == "" {
 		out.Issues = append(out.Issues, "title required")
@@ -53,4 +55,18 @@ func PreviewVersion(ctx context.Context, sc *svc.ServiceContext, in *pb.PreviewV
 		out.Issues = append(out.Issues, "title too long")
 	}
 	return out, nil
+}
+
+func draftVersion(d *pb.StrategyVersion) version.StrategyVersion {
+	return version.StrategyVersion{
+		FormulaText:    d.FormulaText,
+		FormulaProfile: d.FormulaProfile,
+		RankingRule:    d.RankingRule,
+		BuyRule:        d.BuyRule,
+		SellRule:       d.SellRule,
+		PositionRule:   d.PositionRule,
+		RiskRule:       d.RiskRule,
+		RebalanceRule:  d.RebalanceRule,
+		TradingPlan:    d.TradingPlan,
+	}
 }

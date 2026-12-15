@@ -2,6 +2,8 @@ syntax="proto3";
 package quantlab.mcp.v1;
 option go_package="github.com/agoXQ/QuantLab/app/mcp/pb";
 service MCPControl {
+ rpc GetIntent(Subject) returns (Intent);
+ rpc DecideIntent(IntentDecision) returns (Intent);
  rpc GetConsent(Subject) returns (Consent);
  rpc DecideConsent(Decision) returns (Redirect);
  rpc ListAudit(AuditQuery) returns (AuditPage);
@@ -18,3 +20,6 @@ message Revocation { bool revoked=1; }
 message AuditQuery { int64 owner=1; string filter=2; string cursor=3; int32 limit=4; }
 message AuditEntry { string request_id=1; string client_id=2; string action=3; string outcome=4; string occurred_at=5; int32 usage_delta=6; }
 message AuditPage { repeated AuditEntry items=1; string next_cursor=2; bool has_more=3; }
+
+message IntentDecision { Subject subject=1; bool approve=2; string digest=3; }
+message Intent { string client_id=1; string state=2; string digest=3; string expires_at=4; string preview_json=5; string reason=6; int64 strategy_id=7; int64 version_id=8; }

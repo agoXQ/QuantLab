@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
+	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"slices"
@@ -12,6 +13,10 @@ import (
 )
 
 type Access struct {
+	Store             *oauth.Store
+	Principal         oauth.Principal
+	Origin            string
+	DrainOnly         bool
 	Strategy          strategy.StrategyServiceClient
 	Formula           pb.FormulaServiceClient
 	Secret            []byte
@@ -75,6 +80,14 @@ func ResearchServer(a Access) *mcp.Server {
 		if a.Strategy != nil {
 			register(srv, catalog, "strategy_preview", "预览七项规则与私有保存影响。引用既有版本还需 strategy:read。无持久化。", a.preview)
 			caps.Available = append(caps.Available, "strategy_preview")
+		}
+		if a.Store != nil && a.Strategy != nil && a.allows("strategy:write") && a.Owner == a.Principal.Owner && a.Origin != "" {
+			if !a.DrainOnly {
+				caps.Available = append(caps.Available, "strategy_save")
+				register(srv, catalog, "strategy_save", "仅发起私有保存确认。必须由用户在网页决定，重试复用 operation_id。", a.save)
+			}
+			register(srv, catalog, "operation_get", "按操作原权限读取保存状态与版本回执。", a.operation)
+			caps.Available = append(caps.Available, "operation_get")
 		}
 		addGuide(srv, catalog)
 		if a.Formula != nil && len(a.Secret) >= 32 {

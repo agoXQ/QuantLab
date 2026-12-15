@@ -661,6 +661,166 @@ func (x *AuditPage) GetHasMore() bool {
 	return false
 }
 
+type IntentDecision struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Subject       *Subject               `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
+	Approve       bool                   `protobuf:"varint,2,opt,name=approve,proto3" json:"approve,omitempty"`
+	Digest        string                 `protobuf:"bytes,3,opt,name=digest,proto3" json:"digest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IntentDecision) Reset() {
+	*x = IntentDecision{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IntentDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IntentDecision) ProtoMessage() {}
+
+func (x *IntentDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IntentDecision.ProtoReflect.Descriptor instead.
+func (*IntentDecision) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *IntentDecision) GetSubject() *Subject {
+	if x != nil {
+		return x.Subject
+	}
+	return nil
+}
+
+func (x *IntentDecision) GetApprove() bool {
+	if x != nil {
+		return x.Approve
+	}
+	return false
+}
+
+func (x *IntentDecision) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+type Intent struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ClientId      string                 `protobuf:"bytes,1,opt,name=client_id,json=clientId,proto3" json:"client_id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Digest        string                 `protobuf:"bytes,3,opt,name=digest,proto3" json:"digest,omitempty"`
+	ExpiresAt     string                 `protobuf:"bytes,4,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	PreviewJson   string                 `protobuf:"bytes,5,opt,name=preview_json,json=previewJson,proto3" json:"preview_json,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	StrategyId    int64                  `protobuf:"varint,7,opt,name=strategy_id,json=strategyId,proto3" json:"strategy_id,omitempty"`
+	VersionId     int64                  `protobuf:"varint,8,opt,name=version_id,json=versionId,proto3" json:"version_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Intent) Reset() {
+	*x = Intent{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Intent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Intent) ProtoMessage() {}
+
+func (x *Intent) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Intent.ProtoReflect.Descriptor instead.
+func (*Intent) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *Intent) GetClientId() string {
+	if x != nil {
+		return x.ClientId
+	}
+	return ""
+}
+
+func (x *Intent) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *Intent) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *Intent) GetExpiresAt() string {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return ""
+}
+
+func (x *Intent) GetPreviewJson() string {
+	if x != nil {
+		return x.PreviewJson
+	}
+	return ""
+}
+
+func (x *Intent) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *Intent) GetStrategyId() int64 {
+	if x != nil {
+		return x.StrategyId
+	}
+	return 0
+}
+
+func (x *Intent) GetVersionId() int64 {
+	if x != nil {
+		return x.VersionId
+	}
+	return 0
+}
+
 var File_api_mcp_v1_control_proto protoreflect.FileDescriptor
 
 const file_api_mcp_v1_control_proto_rawDesc = "" +
@@ -721,9 +881,27 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2\x1b.quantlab.mcp.v1.AuditEntryR\x05items\x12\x1f\n" +
 	"\vnext_cursor\x18\x02 \x01(\tR\n" +
 	"nextCursor\x12\x19\n" +
-	"\bhas_more\x18\x03 \x01(\bR\ahasMore2\xe2\x02\n" +
+	"\bhas_more\x18\x03 \x01(\bR\ahasMore\"v\n" +
+	"\x0eIntentDecision\x122\n" +
+	"\asubject\x18\x01 \x01(\v2\x18.quantlab.mcp.v1.SubjectR\asubject\x12\x18\n" +
+	"\aapprove\x18\x02 \x01(\bR\aapprove\x12\x16\n" +
+	"\x06digest\x18\x03 \x01(\tR\x06digest\"\xed\x01\n" +
+	"\x06Intent\x12\x1b\n" +
+	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06digest\x18\x03 \x01(\tR\x06digest\x12\x1d\n" +
 	"\n" +
-	"MCPControl\x12@\n" +
+	"expires_at\x18\x04 \x01(\tR\texpiresAt\x12!\n" +
+	"\fpreview_json\x18\x05 \x01(\tR\vpreviewJson\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\x12\x1f\n" +
+	"\vstrategy_id\x18\a \x01(\x03R\n" +
+	"strategyId\x12\x1d\n" +
+	"\n" +
+	"version_id\x18\b \x01(\x03R\tversionId2\xec\x03\n" +
+	"\n" +
+	"MCPControl\x12>\n" +
+	"\tGetIntent\x12\x18.quantlab.mcp.v1.Subject\x1a\x17.quantlab.mcp.v1.Intent\x12H\n" +
+	"\fDecideIntent\x12\x1f.quantlab.mcp.v1.IntentDecision\x1a\x17.quantlab.mcp.v1.Intent\x12@\n" +
 	"\n" +
 	"GetConsent\x12\x18.quantlab.mcp.v1.Subject\x1a\x18.quantlab.mcp.v1.Consent\x12E\n" +
 	"\rDecideConsent\x12\x19.quantlab.mcp.v1.Decision\x1a\x19.quantlab.mcp.v1.Redirect\x12D\n" +
@@ -744,38 +922,45 @@ func file_api_mcp_v1_control_proto_rawDescGZIP() []byte {
 	return file_api_mcp_v1_control_proto_rawDescData
 }
 
-var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_api_mcp_v1_control_proto_goTypes = []any{
-	(*Subject)(nil),    // 0: quantlab.mcp.v1.Subject
-	(*Consent)(nil),    // 1: quantlab.mcp.v1.Consent
-	(*Decision)(nil),   // 2: quantlab.mcp.v1.Decision
-	(*Redirect)(nil),   // 3: quantlab.mcp.v1.Redirect
-	(*Grant)(nil),      // 4: quantlab.mcp.v1.Grant
-	(*Grants)(nil),     // 5: quantlab.mcp.v1.Grants
-	(*Revocation)(nil), // 6: quantlab.mcp.v1.Revocation
-	(*AuditQuery)(nil), // 7: quantlab.mcp.v1.AuditQuery
-	(*AuditEntry)(nil), // 8: quantlab.mcp.v1.AuditEntry
-	(*AuditPage)(nil),  // 9: quantlab.mcp.v1.AuditPage
+	(*Subject)(nil),        // 0: quantlab.mcp.v1.Subject
+	(*Consent)(nil),        // 1: quantlab.mcp.v1.Consent
+	(*Decision)(nil),       // 2: quantlab.mcp.v1.Decision
+	(*Redirect)(nil),       // 3: quantlab.mcp.v1.Redirect
+	(*Grant)(nil),          // 4: quantlab.mcp.v1.Grant
+	(*Grants)(nil),         // 5: quantlab.mcp.v1.Grants
+	(*Revocation)(nil),     // 6: quantlab.mcp.v1.Revocation
+	(*AuditQuery)(nil),     // 7: quantlab.mcp.v1.AuditQuery
+	(*AuditEntry)(nil),     // 8: quantlab.mcp.v1.AuditEntry
+	(*AuditPage)(nil),      // 9: quantlab.mcp.v1.AuditPage
+	(*IntentDecision)(nil), // 10: quantlab.mcp.v1.IntentDecision
+	(*Intent)(nil),         // 11: quantlab.mcp.v1.Intent
 }
 var file_api_mcp_v1_control_proto_depIdxs = []int32{
-	0, // 0: quantlab.mcp.v1.Decision.subject:type_name -> quantlab.mcp.v1.Subject
-	4, // 1: quantlab.mcp.v1.Grants.items:type_name -> quantlab.mcp.v1.Grant
-	8, // 2: quantlab.mcp.v1.AuditPage.items:type_name -> quantlab.mcp.v1.AuditEntry
-	0, // 3: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
-	2, // 4: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
-	7, // 5: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
-	0, // 6: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
-	0, // 7: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
-	1, // 8: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
-	3, // 9: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
-	9, // 10: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
-	5, // 11: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
-	6, // 12: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
-	8, // [8:13] is the sub-list for method output_type
-	3, // [3:8] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0,  // 0: quantlab.mcp.v1.Decision.subject:type_name -> quantlab.mcp.v1.Subject
+	4,  // 1: quantlab.mcp.v1.Grants.items:type_name -> quantlab.mcp.v1.Grant
+	8,  // 2: quantlab.mcp.v1.AuditPage.items:type_name -> quantlab.mcp.v1.AuditEntry
+	0,  // 3: quantlab.mcp.v1.IntentDecision.subject:type_name -> quantlab.mcp.v1.Subject
+	0,  // 4: quantlab.mcp.v1.MCPControl.GetIntent:input_type -> quantlab.mcp.v1.Subject
+	10, // 5: quantlab.mcp.v1.MCPControl.DecideIntent:input_type -> quantlab.mcp.v1.IntentDecision
+	0,  // 6: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
+	2,  // 7: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
+	7,  // 8: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
+	0,  // 9: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
+	0,  // 10: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
+	11, // 11: quantlab.mcp.v1.MCPControl.GetIntent:output_type -> quantlab.mcp.v1.Intent
+	11, // 12: quantlab.mcp.v1.MCPControl.DecideIntent:output_type -> quantlab.mcp.v1.Intent
+	1,  // 13: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
+	3,  // 14: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
+	9,  // 15: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
+	5,  // 16: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
+	6,  // 17: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
+	11, // [11:18] is the sub-list for method output_type
+	4,  // [4:11] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_api_mcp_v1_control_proto_init() }
@@ -789,7 +974,7 @@ func file_api_mcp_v1_control_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_mcp_v1_control_proto_rawDesc), len(file_api_mcp_v1_control_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -2,11 +2,13 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	formulapb "github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/control"
 	strategy "github.com/agoXQ/QuantLab/app/strategy/pb"
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"log"
 	"net/http"
 	"net/url"
@@ -86,6 +88,14 @@ func main() {
 			}
 			defer f.Close()
 			config.Strategy = strategy.NewStrategyServiceClient(f)
+			config.SaveEnabled = os.Getenv("MCP_SAVE_ENABLED") == "true"
+			if config.SaveEnabled && !privatecommand.Enabled() {
+				log.Fatal("MCP_SAVE_SECRET required for strategy writes")
+			}
+			if privatecommand.Enabled() {
+				config.DrainOnly = !config.SaveEnabled
+				go transport.RunDispatcher(context.Background(), store, config.Strategy)
+			}
 		}
 		routes.Handle("/oauth/", store.Handler())
 	}
