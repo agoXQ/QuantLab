@@ -478,6 +478,9 @@ func TestResearchDailyShared(t *testing.T) {
 	if a != nil || b != oauth.Budget {
 		t.Fatalf("last slot: %v, %v", a, b)
 	}
+	if v, e := s.MyQuota(ctx, q.Owner); e != nil || v.Used != 20 || v.Remaining != 0 || v.Limit != 20 {
+		t.Fatal(v, e)
+	}
 	if n, e := s.Balance(ctx, q); e != nil || n != 0 {
 		t.Fatal(n, e)
 	}

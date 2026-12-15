@@ -75,3 +75,43 @@ func TestQuotaAdminBoundaries(t *testing.T) {
 		t.Fatal(m.last)
 	}
 }
+
+func (m *mockQuotaControl) GetMyQuota(_ context.Context, in *pb.Subject, _ ...grpc.CallOption) (*pb.QuotaView, error) {
+	m.last = &pb.QuotaRequest{Actor: in.Owner}
+	return &pb.QuotaView{Limit: 20, Used: 5, Remaining: 15, Source: "default", Version: 25}, nil
+}
+
+func TestMyQuota(t *testing.T) {
+	u := &mockQuotaUser{active: 1}
+	m := new(mockQuotaControl)
+	r := gin.New()
+	actor := int64(0)
+	r.Use(func(c *gin.Context) { c.Set("gateway_caller_id", actor) })
+	NewHandler(&svc.ServiceContext{User: u}).mountQuota(r.Group(""), m, "https://ql.example")
+	call := func(want int) string {
+		t.Helper()
+		w := httptest.NewRecorder()
+		req := httptest.NewRequest("GET", "/mcp/quota?owner=100", nil)
+		req.Header.Set("X-User-Id", "100")
+		r.ServeHTTP(w, req)
+		if w.Code != want {
+			t.Fatalf("expected %d, got %d", want, w.Code)
+		}
+		if w.Header().Get("Cache-Control") != "no-store" {
+			t.Fatal("cacheable quota")
+		}
+		return w.Body.String()
+	}
+	call(401)
+	actor = 7
+	u.active = 2
+	call(403)
+	if m.last != nil {
+		t.Fatal("read quota before authorization")
+	}
+	u.active = 1
+	body := call(200)
+	if m.last.Actor != 7 || !strings.Contains(body, `"remaining":15`) || strings.Contains(body, "version") {
+		t.Fatal(body, m.last)
+	}
+}

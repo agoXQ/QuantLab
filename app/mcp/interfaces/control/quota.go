@@ -35,3 +35,15 @@ func (s *Service) ManageQuota(ctx context.Context, in *pb.QuotaRequest) (*pb.Quo
 		return nil, unavailable
 	}
 }
+
+// GetMyQuota uses only the authenticated subject supplied by Gateway.
+func (s *Service) GetMyQuota(ctx context.Context, subject *pb.Subject) (*pb.QuotaView, error) {
+	if subject.GetOwner() <= 0 || subject.GetId() != "" {
+		return nil, status.Error(codes.PermissionDenied, "invalid subject")
+	}
+	q, err := s.Store.MyQuota(ctx, subject.Owner)
+	if err != nil {
+		return nil, unavailable
+	}
+	return &pb.QuotaView{Limit: q.Limit, Used: q.Used, Remaining: q.Remaining, Source: q.Source}, nil
+}

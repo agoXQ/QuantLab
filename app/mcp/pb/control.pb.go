@@ -1079,9 +1079,11 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"\x04used\x18\x02 \x01(\x03R\x04used\x12\x1c\n" +
 	"\tremaining\x18\x03 \x01(\x03R\tremaining\x12\x18\n" +
 	"\aversion\x18\x04 \x01(\x03R\aversion\x12\x16\n" +
-	"\x06source\x18\x05 \x01(\tR\x06source2\xb6\x04\n" +
+	"\x06source\x18\x05 \x01(\tR\x06source2\xfa\x04\n" +
 	"\n" +
-	"MCPControl\x12H\n" +
+	"MCPControl\x12B\n" +
+	"\n" +
+	"GetMyQuota\x12\x18.quantlab.mcp.v1.Subject\x1a\x1a.quantlab.mcp.v1.QuotaView\x12H\n" +
 	"\vManageQuota\x12\x1d.quantlab.mcp.v1.QuotaRequest\x1a\x1a.quantlab.mcp.v1.QuotaView\x12>\n" +
 	"\tGetIntent\x12\x18.quantlab.mcp.v1.Subject\x1a\x17.quantlab.mcp.v1.Intent\x12H\n" +
 	"\fDecideIntent\x12\x1f.quantlab.mcp.v1.IntentDecision\x1a\x17.quantlab.mcp.v1.Intent\x12@\n" +
@@ -1127,24 +1129,26 @@ var file_api_mcp_v1_control_proto_depIdxs = []int32{
 	4,  // 1: quantlab.mcp.v1.Grants.items:type_name -> quantlab.mcp.v1.Grant
 	8,  // 2: quantlab.mcp.v1.AuditPage.items:type_name -> quantlab.mcp.v1.AuditEntry
 	0,  // 3: quantlab.mcp.v1.IntentDecision.subject:type_name -> quantlab.mcp.v1.Subject
-	12, // 4: quantlab.mcp.v1.MCPControl.ManageQuota:input_type -> quantlab.mcp.v1.QuotaRequest
-	0,  // 5: quantlab.mcp.v1.MCPControl.GetIntent:input_type -> quantlab.mcp.v1.Subject
-	10, // 6: quantlab.mcp.v1.MCPControl.DecideIntent:input_type -> quantlab.mcp.v1.IntentDecision
-	0,  // 7: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
-	2,  // 8: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
-	7,  // 9: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
-	0,  // 10: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
-	0,  // 11: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
-	13, // 12: quantlab.mcp.v1.MCPControl.ManageQuota:output_type -> quantlab.mcp.v1.QuotaView
-	11, // 13: quantlab.mcp.v1.MCPControl.GetIntent:output_type -> quantlab.mcp.v1.Intent
-	11, // 14: quantlab.mcp.v1.MCPControl.DecideIntent:output_type -> quantlab.mcp.v1.Intent
-	1,  // 15: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
-	3,  // 16: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
-	9,  // 17: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
-	5,  // 18: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
-	6,  // 19: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
+	0,  // 4: quantlab.mcp.v1.MCPControl.GetMyQuota:input_type -> quantlab.mcp.v1.Subject
+	12, // 5: quantlab.mcp.v1.MCPControl.ManageQuota:input_type -> quantlab.mcp.v1.QuotaRequest
+	0,  // 6: quantlab.mcp.v1.MCPControl.GetIntent:input_type -> quantlab.mcp.v1.Subject
+	10, // 7: quantlab.mcp.v1.MCPControl.DecideIntent:input_type -> quantlab.mcp.v1.IntentDecision
+	0,  // 8: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
+	2,  // 9: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
+	7,  // 10: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
+	0,  // 11: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
+	0,  // 12: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
+	13, // 13: quantlab.mcp.v1.MCPControl.GetMyQuota:output_type -> quantlab.mcp.v1.QuotaView
+	13, // 14: quantlab.mcp.v1.MCPControl.ManageQuota:output_type -> quantlab.mcp.v1.QuotaView
+	11, // 15: quantlab.mcp.v1.MCPControl.GetIntent:output_type -> quantlab.mcp.v1.Intent
+	11, // 16: quantlab.mcp.v1.MCPControl.DecideIntent:output_type -> quantlab.mcp.v1.Intent
+	1,  // 17: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
+	3,  // 18: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
+	9,  // 19: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
+	5,  // 20: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
+	6,  // 21: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name

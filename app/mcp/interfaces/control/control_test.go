@@ -98,3 +98,28 @@ func TestWebsiteConsent(t *testing.T) {
 		t.Fatal(e)
 	}
 }
+
+func TestPersonalQuota(t *testing.T) {
+	db, e := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	s := Service{Store: oauth.Store{DB: db}}
+	if e = s.Store.Migrate(); e != nil {
+		t.Fatal(e)
+	}
+	ctx := t.Context()
+	if _, err := s.GetMyQuota(ctx, &pb.Subject{Owner: 758, Id: "759"}); err == nil {
+		t.Fatal("target override")
+	}
+	if _, e = db.Exec("INSERT INTO mcp.compute_limits VALUES(759,0,'infinity')"); e != nil {
+		t.Fatal(e)
+	}
+	for id, want := range map[int64]int64{758: 20, 759: 0} {
+		v, err := s.GetMyQuota(ctx, &pb.Subject{Owner: id})
+		if err != nil || v.Remaining != want || v.Used != 0 || v.Limit != want {
+			t.Fatal(v, err)
+		}
+	}
+}

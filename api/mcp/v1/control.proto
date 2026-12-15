@@ -2,6 +2,7 @@ syntax="proto3";
 package quantlab.mcp.v1;
 option go_package="github.com/agoXQ/QuantLab/app/mcp/pb";
 service MCPControl {
+  rpc GetMyQuota(Subject) returns (QuotaView);
   rpc ManageQuota(QuotaRequest) returns (QuotaView);
  rpc GetIntent(Subject) returns (Intent);
  rpc DecideIntent(IntentDecision) returns (Intent);

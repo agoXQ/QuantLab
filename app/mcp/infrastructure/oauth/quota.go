@@ -30,7 +30,19 @@ func lockQuota(ctx context.Context, tx *sql.Tx, owner int64) error {
 	return err
 }
 
-func readQuota(ctx context.Context, tx *sql.Tx, owner int64) (Quota, error) {
+// MyQuota shares the account ledger calculation without taking a write lock.
+func (s Store) MyQuota(ctx context.Context, owner int64) (Quota, error) {
+	if owner <= 0 {
+		return Quota{}, InvalidQuota
+	}
+	return readQuota(ctx, s.DB, owner)
+}
+
+type quotaReader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+func readQuota(ctx context.Context, tx quotaReader, owner int64) (Quota, error) {
 	var q Quota
 	err := tx.QueryRowContext(ctx, `SELECT coalesce(c.daily_limit,20),
  CASE WHEN c.owner_id IS NULL THEN 'default' WHEN c.expires_at<=statement_timestamp() THEN 'expired' ELSE 'custom' END,

@@ -19,6 +19,34 @@ func quotaFailure(c *gin.Context, code int, msg string) {
 	c.AbortWithStatusJSON(code, gin.H{"code": code, "message": msg})
 }
 func (h *Handler) mountQuota(r *gin.RouterGroup, client pb.MCPControlClient, origin string) {
+	r.GET("/mcp/quota", func(c *gin.Context) {
+		c.Header("Cache-Control", "no-store")
+		owner, ok := requireLogin(c)
+		if !ok {
+			return
+		}
+		if h.svc.User == nil || client == nil {
+			quotaFailure(c, 503, "额度暂不可用")
+			return
+		}
+		ctx, cancel := context.WithTimeout(middleware.Outgoing(c), 5*time.Second)
+		defer cancel()
+		u, err := h.svc.User.GetUser(ctx, &user.GetUserRequest{UserId: owner})
+		if err != nil {
+			quotaFailure(c, 503, "账号状态暂不可用")
+			return
+		}
+		if u.GetUser().GetId() != owner || u.GetUser().GetStatus() != 1 {
+			quotaFailure(c, 403, "账号不可用")
+			return
+		}
+		q, err := client.GetMyQuota(ctx, &pb.Subject{Owner: owner})
+		if err != nil || q == nil {
+			quotaFailure(c, 503, "额度暂不可用")
+			return
+		}
+		c.JSON(200, gin.H{"code": 0, "data": gin.H{"limit": q.Limit, "used": q.Used, "remaining": q.Remaining, "source": q.Source}})
+	})
 	g := r.Group("/mcp/quota-admin")
 	g.Use(func(c *gin.Context) {
 		c.Header("Cache-Control", "no-store")
