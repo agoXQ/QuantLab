@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "change": "manage-mcp-account-quotas",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“确认，使用指定的 ID 1，继续做管理端”，确认 AC-5.1–5.3，仅指定账号可管理。",
+      "status": "approved",
+      "scope": "1d810e12b6a34514092e6c1a74bdc6cc783bce9ab62752d87df7f0d648577ff7"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户“用用户邮箱改吧”，沿用已确认管理需求，仅改按注册邮箱检索。",
+      "status": "approved",
+      "scope": "6addd9d1f048b2cc8e5f7b7c7158e905889d3832344d6e2b0a7d154afd15097f"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户先确认设计和任务，针对 v1.1 明确“我的意思是，管理员按照邮箱去查找需要重置的账号”，按该目标查找方式实施，管理员仍固定 ID 1。",
+      "status": "approved",
+      "scope": "ba48ce55d504df3837cd83dd13334304e9640c83a502452e9626f29578d45fa3"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“验收并立即上线管理端”，同意 quantlab.wang 后端 1b85da5（8cb11f4a）及前端 99e7a08（eb059916），备份试恢复、建审计表、ID 1 唯一管理员、三个服务和网站切换，异常回切。 QuantLab",
+      "status": "approved",
+      "scope": "dec6963e314de4cf216ce12f4ac217ebc8f1cb31e12d64dc43393a9c673f86f6"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-16",
+      "repo": "QuantLab-FE",
+      "reference": "2026-12-16 用户原话“验收并立即上线管理端”，同意 quantlab.wang 后端 1b85da5（8cb11f4a）及前端 99e7a08（eb059916），备份试恢复、建审计表、ID 1 唯一管理员、三个服务和网站切换，异常回切。 QuantLab-FE",
+      "status": "approved",
+      "scope": "212f391c5e180a60de235f0fe4de66c5b01b9bd93f104b980be0799b912fae26"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-16",
+      "repo": "QuantLab",
+      "reference": "2026-12-16 用户原话“验收并立即上线管理端”，同意 quantlab.wang 后端 1b85da5（8cb11f4a）及前端 99e7a08（eb059916），备份试恢复、建审计表、ID 1 唯一管理员、三个服务和网站切换，异常回切。 QuantLab",
+      "status": "approved",
+      "scope": "9885874a90e380c822bc7283220e1c7a0bc8dab8691e18ec3347e2bbe84af53a"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-16",
+      "repo": "QuantLab-FE",
+      "reference": "2026-12-16 用户原话“验收并立即上线管理端”，同意 quantlab.wang 后端 1b85da5（8cb11f4a）及前端 99e7a08（eb059916），备份试恢复、建审计表、ID 1 唯一管理员、三个服务和网站切换，异常回切。 QuantLab-FE",
+      "status": "approved",
+      "scope": "e55b687a34040e566d4b8d1b13846010a792ff9d8890931f8c0a590a1a10bf79"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-5.1": "pass",
+    "AC-5.2": "pass",
+    "AC-5.3": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "1b85da503fed05b439d25919607c6453b04a3438",
+      "base": "b34fe75015919e4133585393b44f3c5391a2af93",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "GIN_MODE=release go test ./app/user/... ./app/mcp/... ./app/gateway/... && go vet -tags integration ./app/mcp/... ./app/user/internal/server ./app/gateway/interfaces/handler && GIN_MODE=release sh app/mcp/test-postgres.sh",
+      "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin;for svc in user gateway mcp; do go build -trimpath -o bin/$svc ./app/$svc || exit 1;done;sed -n '/^CREATE TABLE IF NOT EXISTS mcp.quota_audit/,$p' app/mcp/infrastructure/oauth/schema.sql >bin/audit.sql;test -s bin/audit.sql && tar czf quota-1b85da5.tgz -C bin .",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "quota-1b85da5.tgz",
+      "artifact": "8cb11f4a685b89e20e20ebe6580b398caf194410277acfd6f8bee9582c2faff8",
+      "attempt": "quota-1b85da5-99e7a08-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-16T01:19:15+08:00 QUOTA_ADMIN_OK"
+    },
+    "QuantLab-FE": {
+      "commit": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+      "base": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline --no-audit --no-fund && bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh && npm run lint && npm run test:formula && node --test scripts/mcp.test.mjs && PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" node --test scripts/mcp.browser.mjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && test -s dist/index.html && (cd dist && find . -type f | LC_ALL=C sort | while read -r f; do shasum -a 256 \"$f\"; done) >WEB.sha256 && COPYFILE_DISABLE=1 tar czf web-99e7a08.tgz -C dist .",
+      "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-99e7a08.tgz",
+      "artifact": "eb0599165a7431c4d4d25398c3a2503444cf1041da21cb6717e4c2c3c700c426",
+      "attempt": "quota-1b85da5-99e7a08-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-16T01:19:15+08:00 QUOTA_ADMIN_OK"
+    }
+  }
+}

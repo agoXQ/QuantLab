@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "manage-mcp-account-quotas",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "manage-mcp-account-quotas",
+          "generation": 1,
+          "base": "b34fe75015919e4133585393b44f3c5391a2af93",
+          "path": "/Users/agoxq/.codex/worktrees/ql-qadmin-1216/QuantLab",
+          "branch": "codex/manage-mcp-account-quotas-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-mcp-account-quotas"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "1b85da503fed05b439d25919607c6453b04a3438",
+          "tree": "5bba1edfd286c4d0e4dfdb704132f338b7bf592b",
+          "digest": "5eb0ef6f3adda915863827793ffe67e9eb248b90e28035515452d97f5ec6e35c",
+          "generation": 1,
+          "path": "/private/tmp/manage-mcp-account-quotas-1b85da5-99e7a08/test/QuantLab",
+          "run": 1
+        },
+        {
+          "commit": "1b85da503fed05b439d25919607c6453b04a3438",
+          "tree": "5bba1edfd286c4d0e4dfdb704132f338b7bf592b",
+          "digest": "5eb0ef6f3adda915863827793ffe67e9eb248b90e28035515452d97f5ec6e35c",
+          "generation": 1,
+          "path": "/private/tmp/manage-mcp-account-quotas-1b85da5-99e7a08/build/QuantLab",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "1b85da503fed05b439d25919607c6453b04a3438",
+          "base": "b34fe75015919e4133585393b44f3c5391a2af93",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "GIN_MODE=release go test ./app/user/... ./app/mcp/... ./app/gateway/... && go vet -tags integration ./app/mcp/... ./app/user/internal/server ./app/gateway/interfaces/handler && GIN_MODE=release sh app/mcp/test-postgres.sh",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin;for svc in user gateway mcp; do go build -trimpath -o bin/$svc ./app/$svc || exit 1;done;sed -n '/^CREATE TABLE IF NOT EXISTS mcp.quota_audit/,$p' app/mcp/infrastructure/oauth/schema.sql >bin/audit.sql;test -s bin/audit.sql && tar czf quota-1b85da5.tgz -C bin .",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "quota-1b85da5.tgz",
+          "artifact": "8cb11f4a685b89e20e20ebe6580b398caf194410277acfd6f8bee9582c2faff8",
+          "attempt": "quota-1b85da5-99e7a08-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T01:19:15+08:00 QUOTA_ADMIN_OK"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "manage-mcp-account-quotas",
+          "generation": 1,
+          "base": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-qadmin-1216/QuantLab-FE",
+          "branch": "codex/manage-mcp-account-quotas-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-mcp-account-quotas"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+          "tree": "5075fbd83a7be1969789a435df172cd78ab9b7e8",
+          "digest": "67eb4de454d41aacea089b6ad6bf12802c080e958f3d1332b881bace9598e8f7",
+          "generation": 1,
+          "path": "/private/tmp/manage-mcp-account-quotas-1b85da5-99e7a08/test/QuantLab-FE",
+          "run": 1
+        },
+        {
+          "commit": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+          "tree": "5075fbd83a7be1969789a435df172cd78ab9b7e8",
+          "digest": "67eb4de454d41aacea089b6ad6bf12802c080e958f3d1332b881bace9598e8f7",
+          "generation": 1,
+          "path": "/private/tmp/manage-mcp-account-quotas-1b85da5-99e7a08/build/QuantLab-FE",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "99e7a083bf18cf4f2f910c137dad9a6d70c0da20",
+          "base": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "npm ci --offline --no-audit --no-fund && bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh && npm run lint && npm run test:formula && node --test scripts/mcp.test.mjs && PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" node --test scripts/mcp.browser.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && test -s dist/index.html && (cd dist && find . -type f | LC_ALL=C sort | while read -r f; do shasum -a 256 \"$f\"; done) >WEB.sha256 && COPYFILE_DISABLE=1 tar czf web-99e7a08.tgz -C dist .",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-99e7a08.tgz",
+          "artifact": "eb0599165a7431c4d4d25398c3a2503444cf1041da21cb6717e4c2c3c700c426",
+          "attempt": "quota-1b85da5-99e7a08-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T01:19:15+08:00 QUOTA_ADMIN_OK"
+        }
+      ]
+    }
+  }
+}
