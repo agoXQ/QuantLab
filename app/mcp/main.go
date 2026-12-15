@@ -105,6 +105,7 @@ func main() {
 			defer f.Close()
 			config.Strategy = strategy.NewStrategyServiceClient(f)
 			config.SaveEnabled = !recovery && os.Getenv("MCP_SAVE_ENABLED") == "true"
+			config.DialogEnabled = config.SaveEnabled && os.Getenv("MCP_DIALOG_ENABLED") == "true"
 			if config.SaveEnabled && !privatecommand.Enabled() {
 				log.Fatal("MCP_SAVE_SECRET required for strategy writes")
 			}
@@ -138,5 +139,8 @@ func main() {
 	}
 	routes := routesFor(config, store, recovery)
 	srv := http.Server{Addr: addr, Handler: routes, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
+	if config.DialogEnabled {
+		srv.WriteTimeout = 150 * time.Second
+	}
 	log.Fatal(srv.ListenAndServe())
 }

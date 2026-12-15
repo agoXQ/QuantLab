@@ -74,3 +74,14 @@ test('single candidate respects budget and original strategy',()=>{
  const examples=readFileSync(new URL('examples.md',dir),'utf8')
  for(const c of spec.cases) assert.ok(examples.includes(c.input),c.id)
 })
+
+test('strategy workflows require a single decision and explicit web fallback',()=>{
+ for(const suite of ['generation','optimization']){
+ const dir='quantlab-strategy-'+suite+'/'
+ const guide=readFileSync(new URL(dir+'SKILL.md',root),'utf8')
+ for(const word of ['客户端对话框','confirm_url','取消','超时','operation_get'])assert.ok(guide.includes(word),word)
+ const spec=JSON.parse(readFileSync(new URL(dir+'evaluation.json',root)))
+ assert.equal(spec.version,2)
+ assert.ok(spec.cases.some(c=>c.expected.includes('对话框')))
+ }
+})

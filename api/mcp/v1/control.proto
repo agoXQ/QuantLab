@@ -12,7 +12,7 @@ service MCPControl {
 }
 message Subject { int64 owner=1; string id=2; }
 message Consent { string client_id=1; string redirect_uri=2; repeated string scopes=3; string expires_at=4; string account_hint=5; }
-message Decision { Subject subject=1; bool approve=2; repeated string scopes=3; int32 minutes=4; int32 tasks=5; }
+message Decision { Subject subject=1; bool approve=2; repeated string scopes=3; int32 minutes=4; int32 tasks=5; int32 confirmation_version=6; }
 message Redirect { string redirect_uri=1; }
 message Grant { string grant_id=1; string client_id=2; repeated string scopes=3; string expires_at=4; bool revoked=5; int32 task_limit=6; string last_used_at=7; }
 message Grants { repeated Grant items=1; }

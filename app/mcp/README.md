@@ -105,7 +105,26 @@ The worker can drain accepted commands with the flag off. Keep the token secret
 available until all encrypted operations have terminated.
 
 Submit the exact preview inputs, digest and a fresh UUID to strategy_save.
-Only the signed-in owner can decide at confirm_url within ten minutes.
+Enable MCP_DIALOG_ENABLED=true alongside MCP_SAVE_ENABLED after applying the
+additive schema, updating Gateway, MCP and the consent page, and verifying
+POST SSE forwarding without buffering. Allow 150 seconds for the save request
+and forward authenticated POST replies and DELETE with Mcp-Session-Id to
+the same MCP process. Never log session IDs or form contents. The SDK closes
+idle sessions after five minutes. Limits are 16 per account, 1024 per process.
+
+The owner grants write permission on the updated website. A Host with form
+elicitation may then relay decisions. Trust only clients that actually ask the
+user. Old grants (including refreshed tokens) need a new authorization to use
+dialogs. A form has two minutes to receive accept with approve=true. Decline,
+cancel, malformed responses and timeout cannot authorize a write. Only an
+unsupported client can switch a pending form to web confirmation, without
+extending the deadline. Use the returned expires_at. Web-only intents last
+ten minutes. Only the owner may decide at confirm_url.
+
+To disable dialogs, turn MCP_DIALOG_ENABLED off and restart. New saves use
+web confirmation. Prior form intents cannot be approved on the website.
+Wait for pending forms to expire before rolling back the server binary.
+Keep the dispatcher and secrets available for previously accepted saves.
 Poll operation_get with the original UUID. After an ambiguous reply, keep that
 UUID. The worker checks Strategy receipts before redelivery. MANUAL_REVIEW
 requires operator reconciliation against the command receipt before resuming.

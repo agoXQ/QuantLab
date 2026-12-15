@@ -118,10 +118,11 @@ func (s Store) exchangeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 type Principal struct {
-	Owner         int64
-	Grant, Client string
-	Scopes        []string
-	Expires       time.Time
+	ConfirmationVersion int32
+	Owner               int64
+	Grant, Client       string
+	Scopes              []string
+	Expires             time.Time
 }
 type principalKey struct{}
 
@@ -131,9 +132,9 @@ func Current(ctx context.Context) (Principal, bool) {
 }
 func (s Store) principal(ctx context.Context, access string) (Principal, error) {
 	var a Principal
-	e := s.DB.QueryRowContext(ctx, `SELECT g.owner_id,g.id,g.client_id,g.scopes,t.expires_at
+	e := s.DB.QueryRowContext(ctx, `SELECT g.owner_id,g.id,g.client_id,g.scopes,t.expires_at,g.confirmation_version
  FROM mcp.tokens t JOIN mcp.grants g ON g.id=t.grant_id WHERE t.digest=$1 AND t.kind='access'
- AND t.expires_at>now() AND g.expires_at>now() AND g.resource=$2 AND g.revoked_at IS NULL`, digest(access), s.Resource).Scan(&a.Owner, &a.Grant, &a.Client, pq.Array(&a.Scopes), &a.Expires)
+ AND t.expires_at>now() AND g.expires_at>now() AND g.resource=$2 AND g.revoked_at IS NULL`, digest(access), s.Resource).Scan(&a.Owner, &a.Grant, &a.Client, pq.Array(&a.Scopes), &a.Expires, &a.ConfirmationVersion)
 	return a, e
 }
 func (s Store) Authenticate(next http.Handler) http.Handler {

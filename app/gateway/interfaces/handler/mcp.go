@@ -74,10 +74,11 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 				out, e = client.GetConsent(ctx, subject)
 			case "decide":
 				var body struct {
-					Approve *bool    `json:"approve"`
-					Scopes  []string `json:"scopes"`
-					Minutes int32    `json:"minutes"`
-					Tasks   int32    `json:"tasks"`
+					Approve             *bool    `json:"approve"`
+					Scopes              []string `json:"scopes"`
+					Minutes             int32    `json:"minutes"`
+					Tasks               int32    `json:"tasks"`
+					ConfirmationVersion int32    `json:"confirmation_version"`
 				}
 				decoder := json.NewDecoder(http.MaxBytesReader(c.Writer, c.Request.Body, 16384))
 				decoder.DisallowUnknownFields()
@@ -85,7 +86,7 @@ func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string)
 					c.AbortWithStatus(400)
 					return
 				}
-				out, e = client.DecideConsent(ctx, &pb.Decision{Subject: subject, Approve: *body.Approve, Scopes: body.Scopes, Minutes: body.Minutes, Tasks: body.Tasks})
+				out, e = client.DecideConsent(ctx, &pb.Decision{Subject: subject, Approve: *body.Approve, Scopes: body.Scopes, Minutes: body.Minutes, Tasks: body.Tasks, ConfirmationVersion: body.ConfirmationVersion})
 			case "audit":
 				out, e = client.ListAudit(ctx, &pb.AuditQuery{Owner: owner, Filter: c.Query("filter"), Cursor: c.Query("cursor"), Limit: 20})
 			case "grants":

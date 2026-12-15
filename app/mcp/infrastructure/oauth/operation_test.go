@@ -4,7 +4,9 @@ package oauth
 
 import (
 	"database/sql"
+	"encoding/base64"
 	"github.com/google/uuid"
+	"net/url"
 	"os"
 	"strings"
 	"testing"
@@ -213,4 +215,90 @@ func TestCommandRecovery(t *testing.T) {
 			t.Fatal("legacy receipt missing", err)
 		}
 	})
+}
+
+func TestFormGrantAndDeadline(t *testing.T) {
+	ctx := t.Context()
+	db, err := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	must := func(err error) {
+		t.Helper()
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	must(err)
+	defer db.Close()
+	s := Store{db, []byte(strings.Repeat("e", 32)), "https://ql.example/mcp"}
+	must(s.Migrate())
+	const client = "dialog-migration"
+	const cb = "https://host.example/dialog"
+	must(s.Register(client, cb))
+	// Each authorization is refreshed before use, including the old web-only grant.
+	login := func(version int32) Principal {
+		t.Helper()
+		verifier := strings.Repeat("q", 48)
+		id, e := s.Begin(Login{Client: client, Callback: cb, State: "state", Resource: s.Resource, Challenge: base64.RawURLEncoding.EncodeToString(digest(verifier)), Scopes: []string{"research:guide", "strategy:write"}})
+		must(e)
+		_, e = s.Bind(id, 901)
+		must(e)
+		result, e := s.Decide(id, 901, Decision{Approve: true, Minutes: 10, Scopes: []string{"research:guide", "strategy:write"}, ConfirmationVersion: version})
+		must(e)
+		u, e := url.Parse(result)
+		must(e)
+		pair, e := s.Exchange(client, cb, s.Resource, u.Query().Get("code"), verifier)
+		must(e)
+		pair, e = s.Refresh(client, s.Resource, pair.Refresh)
+		must(e)
+		p, e := s.principal(ctx, pair.Access)
+		must(e)
+		if p.ConfirmationVersion != version {
+			t.Fatal("refresh changed approval mode")
+		}
+		return p
+	}
+	legacy, p := login(0), login(1)
+	must(s.Migrate())
+	create := func(pr Principal, id string) (Operation, error) {
+		return s.CreateIntent(ctx, pr, id, "digest", []byte("hash"), []byte("data"), false, true)
+	}
+	if _, e := create(legacy, uuid.NewString()); e != sql.ErrNoRows {
+		t.Fatal("legacy grant initiated a dialog", e)
+	}
+	id := uuid.NewString()
+	o, e := create(p, id)
+	must(e)
+	again, e := create(p, id)
+	must(e)
+	if !o.Created || again.Created || o.Command != again.Command || !again.FormPending {
+		t.Fatal("duplicate dialog")
+	}
+	yes := true
+	if _, e = s.Intent(ctx, p.Owner, o.Command, &yes, o.Digest); e != sql.ErrNoRows {
+		t.Fatal("website approved dialog", e)
+	}
+	if _, e = s.ResolveForm(ctx, legacy, o.Command, o.Digest, "APPROVE"); e != sql.ErrNoRows {
+		t.Fatal("other grant approved dialog", e)
+	}
+	if _, e = s.ResolveForm(ctx, p, o.Command, "changed", "APPROVE"); e != Changed {
+		t.Fatal("changed summary", e)
+	}
+	_, e = db.Exec("UPDATE mcp.operations SET expires_at=now() WHERE command_id=$1", o.Command)
+	must(e)
+	late, e := s.ResolveForm(ctx, p, o.Command, o.Digest, "APPROVE")
+	must(e)
+	if late.State != "rejected" || late.Reason != "EXPIRED" {
+		t.Fatal("late approval")
+	}
+	pending, e := create(p, uuid.NewString())
+	must(e)
+	_, e = db.Exec("UPDATE mcp.grants SET revoked_at=now() WHERE id=$1", p.Grant)
+	must(e)
+	if _, e = s.ResolveForm(ctx, p, pending.Command, pending.Digest, "APPROVE"); e != sql.ErrNoRows {
+		t.Fatal("revoked dialog approved", e)
+	}
+	var clean bool
+	must(db.QueryRow("SELECT count(*)=2 AND bool_and(state='rejected' AND payload IS NULL AND due IS NULL) FROM mcp.operations WHERE grant_id=$1", p.Grant).Scan(&clean))
+	if !clean {
+		t.Fatal("unapproved payload retained or queued")
+	}
 }

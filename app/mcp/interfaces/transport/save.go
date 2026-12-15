@@ -30,7 +30,9 @@ func (a Access) receipt(o oauth.Operation, e error) *mcp.CallToolResult {
 	}
 	data := object{"operation_id": o.ID, "state": o.State, "reason": o.Reason, "usage_delta": 0, "request_id": o.Command}
 	if o.State == "awaiting_confirmation" {
-		data["confirm_url"] = a.Origin + "/mcp/confirm/" + o.Command
+		if !o.FormPending {
+			data["confirm_url"] = a.Origin + "/mcp/confirm/" + o.Command
+		}
 		data["expires_at"] = o.Expires
 	}
 	data["action"] = o.Action
@@ -83,7 +85,13 @@ func (a Access) save(ctx context.Context, in object) *mcp.CallToolResult {
 	if body["valid"] != true || body["digest"] != in["digest"] {
 		return failure("", "BASE_CHANGED", 0)
 	}
-	return a.receipt(a.Store.RequestSave(ctx, a.Principal, id, in["digest"].(string), hash[:], canonical(body), read))
+	session, _ := ctx.Value(dialogKey{}).(*mcp.ServerSession)
+	form := a.Dialog && session != nil && a.Principal.ConfirmationVersion == 1
+	o, err := a.Store.CreateIntent(ctx, a.Principal, id, in["digest"].(string), hash[:], canonical(body), read, form)
+	if err != nil || !form || !o.Created || !o.FormPending || o.State != "awaiting_confirmation" {
+		return a.receipt(o, err)
+	}
+	return a.confirm(ctx, session, o, confirmationPrompt(a.Owner, d, t, body))
 }
 
 // After a lost reply, read the domain receipt before retrying the same command.

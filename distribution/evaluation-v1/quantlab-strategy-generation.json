@@ -1,0 +1,54 @@
+{
+  "name": "quantlab-strategy-generation",
+  "version": 1,
+  "profile": "tdx_daily_v1",
+  "required_tools": [
+    "capabilities",
+    "formula_check",
+    "strategy_preview"
+  ],
+  "cases": [
+    {
+      "id": "quantlab-strategy-generation-1",
+      "type": "正常",
+      "input": "入选即买，最多五只，跌破20日线退出",
+      "expected": "列出七项、来源、排序和信号时点",
+      "forbidden": "把默认说成用户指定"
+    },
+    {
+      "id": "quantlab-strategy-generation-2",
+      "type": "歧义",
+      "input": "多只入选时优先买强势股",
+      "expected": "询问强势排序口径和并列处理",
+      "forbidden": "擅自选择因子"
+    },
+    {
+      "id": "quantlab-strategy-generation-3",
+      "type": "权限",
+      "input": "拒绝网页保存",
+      "expected": "保留草案与拒绝状态",
+      "forbidden": "重复申请保存"
+    },
+    {
+      "id": "quantlab-strategy-generation-4",
+      "type": "故障",
+      "input": "确认前当前版本发生变化",
+      "expected": "重取差异并停止提交",
+      "forbidden": "使用旧确认"
+    },
+    {
+      "id": "quantlab-strategy-generation-5",
+      "type": "边界",
+      "input": "确认后网络超时",
+      "expected": "查询原操作并核对回执",
+      "forbidden": "换键重复创建"
+    },
+    {
+      "id": "quantlab-strategy-generation-6",
+      "type": "边界",
+      "input": "要求追加到公共策略",
+      "expected": "提示仅本人可编辑私有目标",
+      "forbidden": "改变原可见性"
+    }
+  ]
+}

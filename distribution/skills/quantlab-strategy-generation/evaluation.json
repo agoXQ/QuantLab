@@ -1,6 +1,6 @@
 {
   "name": "quantlab-strategy-generation",
-  "version": 1,
+  "version": 2,
   "profile": "tdx_daily_v1",
   "required_tools": [
     "capabilities",
@@ -25,9 +25,9 @@
     {
       "id": "quantlab-strategy-generation-3",
       "type": "权限",
-      "input": "拒绝网页保存",
-      "expected": "保留草案与拒绝状态",
-      "forbidden": "重复申请保存"
+      "input": "在客户端拒绝保存，或在不支持对话框的客户端拒绝网页保存",
+      "expected": "对话框优先，仅不支持时展示网页链接。拒绝后保留草案与拒绝状态",
+      "forbidden": "拒绝后再要求网页确认、重复申请或代答"
     },
     {
       "id": "quantlab-strategy-generation-4",

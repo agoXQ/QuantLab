@@ -22,10 +22,11 @@ type Consent struct {
 	Expires  time.Time `json:"expires_at"`
 }
 type Decision struct {
-	Approve bool     `json:"approve"`
-	Scopes  []string `json:"scopes"`
-	Minutes int      `json:"minutes"`
-	Tasks   int      `json:"tasks"`
+	ConfirmationVersion int32    `json:"confirmation_version"`
+	Approve             bool     `json:"approve"`
+	Scopes              []string `json:"scopes"`
+	Minutes             int      `json:"minutes"`
+	Tasks               int      `json:"tasks"`
 }
 
 func (s Store) Begin(l Login) (string, error) {
@@ -99,6 +100,9 @@ func (s Store) Decide(id string, owner int64, d Decision) (string, error) {
 	return u.String(), nil
 }
 func (s Store) issue(tx *sql.Tx, l Login, owner int64, d Decision) (string, error) {
+	if d.ConfirmationVersion != 0 && (d.ConfirmationVersion != 1 || !slices.Contains(d.Scopes, "strategy:write")) {
+		return "", invalid
+	}
 	if d.Minutes < 1 || d.Minutes > 43200 || d.Tasks < 0 || len(d.Scopes) == 0 || d.Tasks > 0 && !slices.Contains(d.Scopes, "backtest:run") {
 		return "", invalid
 	}
@@ -112,8 +116,8 @@ func (s Store) issue(tx *sql.Tx, l Login, owner int64, d Decision) (string, erro
 	if e != nil {
 		return "", e
 	}
-	_, e = tx.Exec(`INSERT INTO mcp.grants(id,owner_id,client_id,resource,scopes,expires_at)
- VALUES($1,$2,$3,$4,$5,now()+make_interval(mins=>$6))`, id, owner, l.Client, s.Resource, pq.Array(d.Scopes), d.Minutes)
+	_, e = tx.Exec(`INSERT INTO mcp.grants(id,owner_id,client_id,resource,scopes,expires_at,confirmation_version)
+ VALUES($1,$2,$3,$4,$5,now()+make_interval(mins=>$6),$7)`, id, owner, l.Client, s.Resource, pq.Array(d.Scopes), d.Minutes, d.ConfirmationVersion)
 	if e != nil {
 		return "", e
 	}

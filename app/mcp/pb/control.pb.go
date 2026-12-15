@@ -150,14 +150,15 @@ func (x *Consent) GetAccountHint() string {
 }
 
 type Decision struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Subject       *Subject               `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
-	Approve       bool                   `protobuf:"varint,2,opt,name=approve,proto3" json:"approve,omitempty"`
-	Scopes        []string               `protobuf:"bytes,3,rep,name=scopes,proto3" json:"scopes,omitempty"`
-	Minutes       int32                  `protobuf:"varint,4,opt,name=minutes,proto3" json:"minutes,omitempty"`
-	Tasks         int32                  `protobuf:"varint,5,opt,name=tasks,proto3" json:"tasks,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Subject             *Subject               `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
+	Approve             bool                   `protobuf:"varint,2,opt,name=approve,proto3" json:"approve,omitempty"`
+	Scopes              []string               `protobuf:"bytes,3,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	Minutes             int32                  `protobuf:"varint,4,opt,name=minutes,proto3" json:"minutes,omitempty"`
+	Tasks               int32                  `protobuf:"varint,5,opt,name=tasks,proto3" json:"tasks,omitempty"`
+	ConfirmationVersion int32                  `protobuf:"varint,6,opt,name=confirmation_version,json=confirmationVersion,proto3" json:"confirmation_version,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Decision) Reset() {
@@ -221,6 +222,13 @@ func (x *Decision) GetMinutes() int32 {
 func (x *Decision) GetTasks() int32 {
 	if x != nil {
 		return x.Tasks
+	}
+	return 0
+}
+
+func (x *Decision) GetConfirmationVersion() int32 {
+	if x != nil {
+		return x.ConfirmationVersion
 	}
 	return 0
 }
@@ -835,13 +843,14 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"\x06scopes\x18\x03 \x03(\tR\x06scopes\x12\x1d\n" +
 	"\n" +
 	"expires_at\x18\x04 \x01(\tR\texpiresAt\x12!\n" +
-	"\faccount_hint\x18\x05 \x01(\tR\vaccountHint\"\xa0\x01\n" +
+	"\faccount_hint\x18\x05 \x01(\tR\vaccountHint\"\xd3\x01\n" +
 	"\bDecision\x122\n" +
 	"\asubject\x18\x01 \x01(\v2\x18.quantlab.mcp.v1.SubjectR\asubject\x12\x18\n" +
 	"\aapprove\x18\x02 \x01(\bR\aapprove\x12\x16\n" +
 	"\x06scopes\x18\x03 \x03(\tR\x06scopes\x12\x18\n" +
 	"\aminutes\x18\x04 \x01(\x05R\aminutes\x12\x14\n" +
-	"\x05tasks\x18\x05 \x01(\x05R\x05tasks\"-\n" +
+	"\x05tasks\x18\x05 \x01(\x05R\x05tasks\x121\n" +
+	"\x14confirmation_version\x18\x06 \x01(\x05R\x13confirmationVersion\"-\n" +
 	"\bRedirect\x12!\n" +
 	"\fredirect_uri\x18\x01 \x01(\tR\vredirectUri\"\xd1\x01\n" +
 	"\x05Grant\x12\x19\n" +

@@ -99,7 +99,7 @@ def build(version, base):
         add(folder.name, data, permissions)
     add('all', bundle, {k:v for p in packages for k,v in p['tools'].items()})
     files['manifest.json'] = encode(dict(version=version, packages=packages, contract='1.0',
-        profile='tdx_daily_v1', tested_clients=[], changes='五项研究技能，包含单候选预算检查和区间回撤取证。'))
+        profile='tdx_daily_v1', tested_clients=[], changes='私有策略保存优先在客户端对话框确认，不支持时使用网页。拒绝或取消后停止。'))
     files['SHA256SUMS'] = ''.join(hashlib.sha256(data).hexdigest()+'  '+n+'\n'
                                   for n, data in sorted(files.items())).encode()
     folder = base / version

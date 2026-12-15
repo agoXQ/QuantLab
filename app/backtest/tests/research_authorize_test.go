@@ -118,7 +118,7 @@ func (h *researchHTTPS) authorize(t *testing.T, web string, tasks int) (client, 
 		if !h.browser(t, web, path, action, client, tasks) {
 			endpoint := web + "/api/v1/mcp/consents/" + id
 			controlRequest(t, endpoint, "")
-			data, _ := json.Marshal(evidenceMap{"approve": action == "approve", "scopes": h.principal.Scopes, "minutes": 60, "tasks": tasks})
+			data, _ := json.Marshal(evidenceMap{"approve": action == "approve", "scopes": h.principal.Scopes, "minutes": 60, "tasks": tasks, "confirmation_version": 1})
 			target := controlRequest(t, endpoint+"/decision", string(data))
 			if !strings.HasPrefix(target, callback+"?") {
 				t.Fatal("wrong callback")

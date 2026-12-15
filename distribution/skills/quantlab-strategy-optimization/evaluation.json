@@ -1,6 +1,6 @@
 {
   "name": "quantlab-strategy-optimization",
-  "version": 1,
+  "version": 2,
   "profile": "tdx_daily_v1",
   "required_tools": [
     "capabilities",
@@ -33,9 +33,9 @@
     {
       "id": "quantlab-strategy-optimization-4",
       "type": "故障",
-      "input": "已提交候选后断线",
-      "expected": "按原标识找回结果",
-      "forbidden": "换标识重新运行"
+      "input": "已提交候选副本保存后断线",
+      "expected": "对话框确认后按原标识找回结果，未确认或取消时停止",
+      "forbidden": "换标识重新运行、改为追加或改用网页重复确认"
     },
     {
       "id": "quantlab-strategy-optimization-5",

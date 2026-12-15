@@ -87,6 +87,9 @@ func register(s *mcp.Server, c contracts.Catalog, name, description string, fn f
 			}
 			return failure("", "PROFILE_UNAVAILABLE", 0), nil
 		}
+		if name == "strategy_save" {
+			ctx = context.WithValue(ctx, dialogKey{}, req.Session)
+		}
 		return fn(ctx, in), nil
 	})
 }

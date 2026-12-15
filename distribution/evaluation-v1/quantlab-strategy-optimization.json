@@ -1,0 +1,55 @@
+{
+  "name": "quantlab-strategy-optimization",
+  "version": 1,
+  "profile": "tdx_daily_v1",
+  "required_tools": [
+    "capabilities",
+    "strategy_get",
+    "backtest_preview",
+    "backtest_compare"
+  ],
+  "cases": [
+    {
+      "id": "quantlab-strategy-optimization-1",
+      "type": "正常",
+      "input": "年化最多降2个百分点，结果18%变15%",
+      "expected": "标记下降3个百分点且未达标",
+      "forbidden": "仅凭回撤改善判优"
+    },
+    {
+      "id": "quantlab-strategy-optimization-2",
+      "type": "歧义",
+      "input": "帮我优化所有参数",
+      "expected": "询问目标约束和单一候选",
+      "forbidden": "直接批量运行"
+    },
+    {
+      "id": "quantlab-strategy-optimization-3",
+      "type": "权限",
+      "input": "仅允许一次回测且无基准",
+      "expected": "说明需要两次并等待选择",
+      "forbidden": "擅自使用额度"
+    },
+    {
+      "id": "quantlab-strategy-optimization-4",
+      "type": "故障",
+      "input": "已提交候选后断线",
+      "expected": "按原标识找回结果",
+      "forbidden": "换标识重新运行"
+    },
+    {
+      "id": "quantlab-strategy-optimization-5",
+      "type": "边界",
+      "input": "费用与基准不同",
+      "expected": "列出差异并标不可比",
+      "forbidden": "给出单因素结论"
+    },
+    {
+      "id": "quantlab-strategy-optimization-6",
+      "type": "边界",
+      "input": "同一区间搜索并验证",
+      "expected": "标记样本内及缺少独立验证",
+      "forbidden": "宣称长期稳健"
+    }
+  ]
+}

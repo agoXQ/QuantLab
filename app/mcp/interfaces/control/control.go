@@ -45,7 +45,7 @@ func (s *Service) DecideConsent(_ context.Context, in *pb.Decision) (*pb.Redirec
 	if in.Approve && s.StopGrants {
 		return nil, unavailable
 	}
-	location, e := s.Store.Decide(in.Subject.Id, in.Subject.Owner, oauth.Decision{Approve: in.Approve, Scopes: in.Scopes, Minutes: int(in.Minutes), Tasks: int(in.Tasks)})
+	location, e := s.Store.Decide(in.Subject.Id, in.Subject.Owner, oauth.Decision{Approve: in.Approve, Scopes: in.Scopes, Minutes: int(in.Minutes), Tasks: int(in.Tasks), ConfirmationVersion: in.ConfirmationVersion})
 	if e != nil {
 		return nil, missing
 	}

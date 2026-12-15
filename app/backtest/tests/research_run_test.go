@@ -411,6 +411,7 @@ func TestResearchRun(t *testing.T) {
 		}
 	}
 	runJourney(t, journey, conn, sc, call)
+	verifyForms(t, journey, conn)
 
 	journey.revokeWebsite(t, webControl, cs)
 }

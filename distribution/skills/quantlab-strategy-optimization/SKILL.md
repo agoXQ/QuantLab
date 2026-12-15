@@ -11,7 +11,7 @@ description: 对 QuantLab 私有策略提出一个可解释的候选，按明确
 
 ## 执行一个候选
 
-4. 用 research_guide 复核规则，formula_check 检查表达式。用 strategy_preview 预览完整草稿，target.mode 固定 copy，绑定来源策略、版本和预期当前版本。对照差异和默认值。仅在用户要求保存时用 strategy_save 提交原草稿、目标、摘要和唯一 operation_id。让用户亲自在网页确认。用 operation_get 取得成功回执及副本版本。已拒绝、过期、基线变化或无权限时停止，提供草稿。禁止追加到原策略或自动替换。
+4. 用 research_guide 复核规则，formula_check 检查表达式。用 strategy_preview 预览完整草稿，target.mode 固定 copy，绑定来源策略、版本和预期当前版本。对照差异和默认值。仅在用户要求保存时用 strategy_save 提交原草稿、目标、摘要和唯一 operation_id。优先由用户在客户端对话框中核对目标、差异与当前版本影响。只有 awaiting_confirmation 且返回 confirm_url 时才请用户打开该网页确认。禁止代答表单或把聊天文本作为批准。拒绝、取消后停止并保留草稿。超时或断线先用原 operation_id 查 operation_get，不换键、不另发网页确认。用 operation_get 取得成功回执及副本版本。已拒绝、过期、基线变化或无权限时停止，提供草稿。禁止追加到原策略或自动替换。
 5. 仅按授权执行缺少的基准及一个候选。每次先复核剩余授权和服务额度，再用 backtest_preview 核验冻结输入、覆盖及计费。条件变化先停止。用新的独立 operation_id、preview_id 和 digest 调用 backtest_run，受理后扣减共享预算，失败或取消不退款。断线按原 operation_id 查 operation_get，状态不明停止，禁止换键重跑。按 backtest_status 等待终态，报告就绪才读 backtest_report。
 6. 用 backtest_compare 提交 baseline_job_id、candidate_job_id、expected_changes 和 objective。不可比时列出 reasons 及待补证据，禁止归因。可比时逐项列出任务号、版本、指标出处、基准、候选、差值与判定。比例差用候选减基准乘 100。年化从 18% 到 15% 下降3个百分点，若最多允许下降两点，即使回撤改善也未达标。报告样本内、独立样本外或未知，重复使用同区间只能算样本内。交付副本及剩余预算，不推断未来收益。
 

@@ -4,7 +4,7 @@
 
     node --test distribution/skills/evaluation.test.mjs
     python3 -m unittest distribution/test_release.py
-    python3 distribution/release.py skills-v1.0.0-rc.1 ../QuantLab-FE/public/skills
+    python3 distribution/release.py skills-v1.0.0-rc.2 ../QuantLab-FE/public/skills
 
 输出目录必须由构建方控制，不能指向安装目录。按顺序构建，保留旧版本目录及 releases.json。校验源码不含私有资料，再从独立目录重建并比较。构建器只收录约定的 Markdown，拒绝软链接、越界引用、脚本文件及常见凭证和个人信息格式。模式检查无法替代人工复核。
 

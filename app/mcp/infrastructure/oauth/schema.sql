@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS mcp.grants (
  client_id text NOT NULL REFERENCES mcp.clients, resource text NOT NULL,
  scopes text[] NOT NULL, expires_at timestamptz NOT NULL, revoked_at timestamptz
 );
+ALTER TABLE mcp.grants ADD COLUMN IF NOT EXISTS confirmation_version integer NOT NULL DEFAULT 0;
 CREATE INDEX IF NOT EXISTS grants_owner ON mcp.grants(owner_id,expires_at);
 CREATE TABLE IF NOT EXISTS mcp.codes (
  digest bytea PRIMARY KEY, grant_id uuid NOT NULL REFERENCES mcp.grants,
@@ -50,8 +51,8 @@ CREATE OR REPLACE TRIGGER grant_revoked AFTER UPDATE OF revoked_at ON mcp.grants
  FOR EACH ROW WHEN (OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL)
  EXECUTE FUNCTION mcp.record_grant();
 
--- A save intent and its dispatch lease share one durable row. Only the
--- website may transition awaiting_confirmation to accepted.
+-- A save intent and its dispatch lease share one durable row. Only the selected
+-- confirmation channel may transition awaiting_confirmation to accepted.
 CREATE TABLE IF NOT EXISTS mcp.operations (
  command_id uuid PRIMARY KEY, operation_id uuid NOT NULL,
  owner_id bigint NOT NULL, client_id text NOT NULL, grant_id uuid NOT NULL REFERENCES mcp.grants,
@@ -60,6 +61,8 @@ CREATE TABLE IF NOT EXISTS mcp.operations (
  attempt int NOT NULL DEFAULT 0, due timestamptz, strategy_id bigint, version_id bigint,
  reason text NOT NULL DEFAULT '', UNIQUE(owner_id,client_id,operation_id)
 );
+-- A pending operation has exactly one confirmation channel.
+ALTER TABLE mcp.operations ADD COLUMN IF NOT EXISTS form_pending boolean NOT NULL DEFAULT false;
 CREATE INDEX IF NOT EXISTS operation_due ON mcp.operations(due) WHERE due IS NOT NULL;
 CREATE INDEX IF NOT EXISTS operation_wait ON mcp.operations(grant_id,expires_at) WHERE state='awaiting_confirmation';
 CREATE OR REPLACE FUNCTION mcp.cancel_pending() RETURNS trigger LANGUAGE plpgsql AS $$

@@ -14,6 +14,7 @@ import (
 )
 
 type Access struct {
+	Dialog            bool
 	Backtest          bt.BacktestServiceClient
 	StopCompare       bool
 	StopRuns          bool
@@ -66,10 +67,12 @@ type Capabilities struct {
 	MaxInputBytes int               `json:"max_input_bytes"`
 }
 
-// ResearchServer is scoped to one authenticated HTTP request. Never share a
-// principal's discovery surface with another request.
+// ResearchServer builds a discovery surface for one authenticated principal.
 func ResearchServer(a Access) *mcp.Server {
-	srv := mcp.NewServer(&mcp.Implementation{Name: "quantlab", Version: "1.0.0"}, nil)
+	return researchServer(a, nil)
+}
+func researchServer(a Access, opts *mcp.ServerOptions) *mcp.Server {
+	srv := mcp.NewServer(&mcp.Implementation{Name: "quantlab", Version: "1.0.0"}, opts)
 	if !a.allows() {
 		return srv
 	}
@@ -78,7 +81,7 @@ func ResearchServer(a Access) *mcp.Server {
 	}
 	catalog := contracts.Load()
 	// The SDK also supports older revisions. Offer the one revision accepted
-	// by the stateless HTTP endpoint so clients can agree or stop at initialize.
+	// by the HTTP endpoint so clients can agree or stop at initialize.
 	srv.AddReceivingMiddleware(func(next mcp.MethodHandler) mcp.MethodHandler {
 		return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
 			out, err := next(ctx, method, req)
@@ -99,7 +102,7 @@ func ResearchServer(a Access) *mcp.Server {
 		if a.Store != nil && a.Strategy != nil && a.allows("strategy:write") && a.Owner == a.Principal.Owner && a.Origin != "" {
 			if !a.DrainOnly {
 				caps.Available = append(caps.Available, "strategy_save")
-				register(srv, catalog, "strategy_save", "仅发起私有保存确认。必须由用户在网页决定，重试复用 operation_id。", a.save)
+				register(srv, catalog, "strategy_save", "保存私有策略。优先由客户端表单逐次确认，仅返回 confirm_url 时请用户打开网页。拒绝或取消后停止，断线用原 operation_id 查单。", a.save)
 			}
 
 		}
@@ -127,8 +130,15 @@ func ResearchServer(a Access) *mcp.Server {
 		}
 	}
 	mcp.AddTool(srv, &mcp.Tool{Name: "capabilities", Description: "核对当前账号、有效权限、工具可用性及任务额度。不会创建资产。", InputSchema: catalog.Tools["capabilities"].Input()},
-		func(context.Context, *mcp.CallToolRequest, struct{}) (*mcp.CallToolResult, Capabilities, error) {
-			return nil, caps, nil
+		func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, Capabilities, error) {
+			fresh := caps
+			if a.Dialog && a.Backtest != nil && a.allows("backtest:run") {
+				fresh.Remaining = nil
+				if n, err := a.Store.Balance(ctx, a.Principal); err == nil {
+					fresh.Remaining = &n
+				}
+			}
+			return nil, fresh, nil
 		})
 	return srv
 }

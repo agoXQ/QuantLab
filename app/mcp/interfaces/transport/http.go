@@ -1,4 +1,4 @@
-// Package transport serves the stateless MCP boundary. User state lives outside the SDK.
+// Package transport serves the MCP boundary. User state lives outside the SDK.
 package transport
 
 import (
@@ -13,6 +13,7 @@ import (
 )
 
 type Config struct {
+	DialogEnabled            bool
 	Backtest                 bt.BacktestServiceClient
 	StopCompare              bool
 	StopRuns                 bool
@@ -46,35 +47,7 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 	}))
 	var protected http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusUnauthorized) })
 	if c.Auth != nil {
-		protected = c.Auth(mcp.NewStreamableHTTPHandler(func(r *http.Request) *mcp.Server {
-			if a, ok := r.Context().Value(verifiedKey{}).(Access); ok {
-				a.Formula = c.Formula
-				a.Backtest = c.Backtest
-				a.StopRuns = c.StopRuns
-				a.StopCompare = c.StopCompare
-				if c.Backtest != nil && a.Store != nil {
-					a.Entitled = append(a.Entitled, "backtest:read", "backtest:run", "strategy:read")
-					if a.allows("backtest:run") {
-						if n, e := a.Store.Balance(r.Context(), a.Principal); e == nil {
-							a.Remaining = &n
-						} else {
-							a.StopRuns = true
-						}
-					}
-				}
-				a.Strategy = c.Strategy
-				a.Origin = c.Origin
-				a.DrainOnly = c.DrainOnly
-				if (c.SaveEnabled || c.DrainOnly) && a.Strategy != nil {
-					a.Entitled = append(a.Entitled, "strategy:write")
-				}
-				if a.Strategy != nil {
-					a.Entitled = append(a.Entitled, "strategy:read")
-				}
-				return ResearchServer(a)
-			}
-			return server
-		}, &mcp.StreamableHTTPOptions{Stateless: true, JSONResponse: true}))
+		protected = c.Auth(sessions(c, server))
 	}
 	catalog := contracts.Load()
 	routes.HandleFunc("/mcp", func(w http.ResponseWriter, r *http.Request) {
@@ -82,7 +55,7 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 			http.Error(w, "origin denied", 403)
 			return
 		}
-		if r.Method != "POST" {
+		if r.Method != "POST" && !(c.DialogEnabled && r.Method == http.MethodDelete) {
 			w.Header().Set("Allow", "POST")
 			w.WriteHeader(405)
 			return
@@ -101,4 +74,31 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 		protected.ServeHTTP(w, r)
 	})
 	return routes
+}
+
+func (c Config) access(r *http.Request, a Access) Access {
+	a.Formula = c.Formula
+	a.Backtest = c.Backtest
+	a.StopRuns = c.StopRuns
+	a.StopCompare = c.StopCompare
+	if c.Backtest != nil && a.Store != nil {
+		a.Entitled = append(a.Entitled, "backtest:read", "backtest:run", "strategy:read")
+		if a.allows("backtest:run") {
+			if n, e := a.Store.Balance(r.Context(), a.Principal); e == nil {
+				a.Remaining = &n
+			} else {
+				a.StopRuns = true
+			}
+		}
+	}
+	a.Strategy = c.Strategy
+	a.Origin = c.Origin
+	a.DrainOnly = c.DrainOnly
+	if (c.SaveEnabled || c.DrainOnly) && a.Strategy != nil {
+		a.Entitled = append(a.Entitled, "strategy:write")
+	}
+	if a.Strategy != nil {
+		a.Entitled = append(a.Entitled, "strategy:read")
+	}
+	return a
 }

@@ -108,10 +108,15 @@ func (h *researchHTTPS) login(t *testing.T, tasks int, web string) {
 	h.access = pair.Access
 	check(t, s.DB.QueryRow("SELECT id FROM mcp.grants WHERE client_id=$1", p.Client).Scan(&p.Grant))
 	h.principal = p
+	var version int
+	check(t, s.DB.QueryRow("SELECT COALESCE((to_jsonb(g)->>'confirmation_version')::int,0) FROM mcp.grants g WHERE id=$1", p.Grant).Scan(&version))
+	if (web != "") != (version == 1) {
+		t.Error("write consent version mismatch", version)
+	}
 }
 func (h *researchHTTPS) serve(t *testing.T, client bt.BacktestServiceClient, conn *grpc.ClientConn) func() *mcp.ClientSession {
 	s := h.store
-	cfg := transport.Config{Formula: fp.NewFormulaServiceClient(conn), Strategy: sp.NewStrategyServiceClient(conn), SaveEnabled: true, Enabled: true, Resource: s.Resource, Origin: h.server.URL, Issuer: h.server.URL, Backtest: client, Auth: transport.AccountAuth(s, localAccount{owner: h.principal.Owner})}
+	cfg := transport.Config{Formula: fp.NewFormulaServiceClient(conn), Strategy: sp.NewStrategyServiceClient(conn), SaveEnabled: true, DialogEnabled: true, Enabled: true, Resource: s.Resource, Origin: h.server.URL, Issuer: h.server.URL, Backtest: client, Auth: transport.AccountAuth(s, localAccount{owner: h.principal.Owner})}
 	normal := transport.Handler(cfg, nil)
 	cfg.StopCompare = true
 	cfg.StopRuns = true
