@@ -32,6 +32,7 @@ func (h *Handler) registerMCP(r *gin.RouterGroup) {
 		client = pb.NewMCPControlClient(conn)
 	}
 	mountControl(r, client, os.Getenv("MCP_PUBLIC_ORIGIN"))
+	h.mountQuota(r, client, os.Getenv("MCP_PUBLIC_ORIGIN"))
 }
 func mountControl(r *gin.RouterGroup, client pb.MCPControlClient, origin string) {
 	group := r.Group("/mcp")

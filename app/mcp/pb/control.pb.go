@@ -829,6 +829,166 @@ func (x *Intent) GetVersionId() int64 {
 	return 0
 }
 
+type QuotaRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Actor         int64                  `protobuf:"varint,1,opt,name=actor,proto3" json:"actor,omitempty"`
+	Target        int64                  `protobuf:"varint,2,opt,name=target,proto3" json:"target,omitempty"`
+	Mode          string                 `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
+	Limit         int64                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	Version       int64                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuotaRequest) Reset() {
+	*x = QuotaRequest{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuotaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuotaRequest) ProtoMessage() {}
+
+func (x *QuotaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuotaRequest.ProtoReflect.Descriptor instead.
+func (*QuotaRequest) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *QuotaRequest) GetActor() int64 {
+	if x != nil {
+		return x.Actor
+	}
+	return 0
+}
+
+func (x *QuotaRequest) GetTarget() int64 {
+	if x != nil {
+		return x.Target
+	}
+	return 0
+}
+
+func (x *QuotaRequest) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *QuotaRequest) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *QuotaRequest) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *QuotaRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type QuotaView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         int64                  `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"`
+	Used          int64                  `protobuf:"varint,2,opt,name=used,proto3" json:"used,omitempty"`
+	Remaining     int64                  `protobuf:"varint,3,opt,name=remaining,proto3" json:"remaining,omitempty"`
+	Version       int64                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	Source        string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuotaView) Reset() {
+	*x = QuotaView{}
+	mi := &file_api_mcp_v1_control_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuotaView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuotaView) ProtoMessage() {}
+
+func (x *QuotaView) ProtoReflect() protoreflect.Message {
+	mi := &file_api_mcp_v1_control_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuotaView.ProtoReflect.Descriptor instead.
+func (*QuotaView) Descriptor() ([]byte, []int) {
+	return file_api_mcp_v1_control_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *QuotaView) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *QuotaView) GetUsed() int64 {
+	if x != nil {
+		return x.Used
+	}
+	return 0
+}
+
+func (x *QuotaView) GetRemaining() int64 {
+	if x != nil {
+		return x.Remaining
+	}
+	return 0
+}
+
+func (x *QuotaView) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *QuotaView) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
 var File_api_mcp_v1_control_proto protoreflect.FileDescriptor
 
 const file_api_mcp_v1_control_proto_rawDesc = "" +
@@ -906,9 +1066,23 @@ const file_api_mcp_v1_control_proto_rawDesc = "" +
 	"\vstrategy_id\x18\a \x01(\x03R\n" +
 	"strategyId\x12\x1d\n" +
 	"\n" +
-	"version_id\x18\b \x01(\x03R\tversionId2\xec\x03\n" +
+	"version_id\x18\b \x01(\x03R\tversionId\"\x98\x01\n" +
+	"\fQuotaRequest\x12\x14\n" +
+	"\x05actor\x18\x01 \x01(\x03R\x05actor\x12\x16\n" +
+	"\x06target\x18\x02 \x01(\x03R\x06target\x12\x12\n" +
+	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x03R\x05limit\x12\x18\n" +
+	"\aversion\x18\x05 \x01(\x03R\aversion\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\"\x85\x01\n" +
+	"\tQuotaView\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\x03R\x05limit\x12\x12\n" +
+	"\x04used\x18\x02 \x01(\x03R\x04used\x12\x1c\n" +
+	"\tremaining\x18\x03 \x01(\x03R\tremaining\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\x03R\aversion\x12\x16\n" +
+	"\x06source\x18\x05 \x01(\tR\x06source2\xb6\x04\n" +
 	"\n" +
-	"MCPControl\x12>\n" +
+	"MCPControl\x12H\n" +
+	"\vManageQuota\x12\x1d.quantlab.mcp.v1.QuotaRequest\x1a\x1a.quantlab.mcp.v1.QuotaView\x12>\n" +
 	"\tGetIntent\x12\x18.quantlab.mcp.v1.Subject\x1a\x17.quantlab.mcp.v1.Intent\x12H\n" +
 	"\fDecideIntent\x12\x1f.quantlab.mcp.v1.IntentDecision\x1a\x17.quantlab.mcp.v1.Intent\x12@\n" +
 	"\n" +
@@ -931,7 +1105,7 @@ func file_api_mcp_v1_control_proto_rawDescGZIP() []byte {
 	return file_api_mcp_v1_control_proto_rawDescData
 }
 
-var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_api_mcp_v1_control_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_api_mcp_v1_control_proto_goTypes = []any{
 	(*Subject)(nil),        // 0: quantlab.mcp.v1.Subject
 	(*Consent)(nil),        // 1: quantlab.mcp.v1.Consent
@@ -945,28 +1119,32 @@ var file_api_mcp_v1_control_proto_goTypes = []any{
 	(*AuditPage)(nil),      // 9: quantlab.mcp.v1.AuditPage
 	(*IntentDecision)(nil), // 10: quantlab.mcp.v1.IntentDecision
 	(*Intent)(nil),         // 11: quantlab.mcp.v1.Intent
+	(*QuotaRequest)(nil),   // 12: quantlab.mcp.v1.QuotaRequest
+	(*QuotaView)(nil),      // 13: quantlab.mcp.v1.QuotaView
 }
 var file_api_mcp_v1_control_proto_depIdxs = []int32{
 	0,  // 0: quantlab.mcp.v1.Decision.subject:type_name -> quantlab.mcp.v1.Subject
 	4,  // 1: quantlab.mcp.v1.Grants.items:type_name -> quantlab.mcp.v1.Grant
 	8,  // 2: quantlab.mcp.v1.AuditPage.items:type_name -> quantlab.mcp.v1.AuditEntry
 	0,  // 3: quantlab.mcp.v1.IntentDecision.subject:type_name -> quantlab.mcp.v1.Subject
-	0,  // 4: quantlab.mcp.v1.MCPControl.GetIntent:input_type -> quantlab.mcp.v1.Subject
-	10, // 5: quantlab.mcp.v1.MCPControl.DecideIntent:input_type -> quantlab.mcp.v1.IntentDecision
-	0,  // 6: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
-	2,  // 7: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
-	7,  // 8: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
-	0,  // 9: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
-	0,  // 10: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
-	11, // 11: quantlab.mcp.v1.MCPControl.GetIntent:output_type -> quantlab.mcp.v1.Intent
-	11, // 12: quantlab.mcp.v1.MCPControl.DecideIntent:output_type -> quantlab.mcp.v1.Intent
-	1,  // 13: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
-	3,  // 14: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
-	9,  // 15: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
-	5,  // 16: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
-	6,  // 17: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
-	11, // [11:18] is the sub-list for method output_type
-	4,  // [4:11] is the sub-list for method input_type
+	12, // 4: quantlab.mcp.v1.MCPControl.ManageQuota:input_type -> quantlab.mcp.v1.QuotaRequest
+	0,  // 5: quantlab.mcp.v1.MCPControl.GetIntent:input_type -> quantlab.mcp.v1.Subject
+	10, // 6: quantlab.mcp.v1.MCPControl.DecideIntent:input_type -> quantlab.mcp.v1.IntentDecision
+	0,  // 7: quantlab.mcp.v1.MCPControl.GetConsent:input_type -> quantlab.mcp.v1.Subject
+	2,  // 8: quantlab.mcp.v1.MCPControl.DecideConsent:input_type -> quantlab.mcp.v1.Decision
+	7,  // 9: quantlab.mcp.v1.MCPControl.ListAudit:input_type -> quantlab.mcp.v1.AuditQuery
+	0,  // 10: quantlab.mcp.v1.MCPControl.ListGrants:input_type -> quantlab.mcp.v1.Subject
+	0,  // 11: quantlab.mcp.v1.MCPControl.RevokeGrant:input_type -> quantlab.mcp.v1.Subject
+	13, // 12: quantlab.mcp.v1.MCPControl.ManageQuota:output_type -> quantlab.mcp.v1.QuotaView
+	11, // 13: quantlab.mcp.v1.MCPControl.GetIntent:output_type -> quantlab.mcp.v1.Intent
+	11, // 14: quantlab.mcp.v1.MCPControl.DecideIntent:output_type -> quantlab.mcp.v1.Intent
+	1,  // 15: quantlab.mcp.v1.MCPControl.GetConsent:output_type -> quantlab.mcp.v1.Consent
+	3,  // 16: quantlab.mcp.v1.MCPControl.DecideConsent:output_type -> quantlab.mcp.v1.Redirect
+	9,  // 17: quantlab.mcp.v1.MCPControl.ListAudit:output_type -> quantlab.mcp.v1.AuditPage
+	5,  // 18: quantlab.mcp.v1.MCPControl.ListGrants:output_type -> quantlab.mcp.v1.Grants
+	6,  // 19: quantlab.mcp.v1.MCPControl.RevokeGrant:output_type -> quantlab.mcp.v1.Revocation
+	12, // [12:20] is the sub-list for method output_type
+	4,  // [4:12] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -983,7 +1161,7 @@ func file_api_mcp_v1_control_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_mcp_v1_control_proto_rawDesc), len(file_api_mcp_v1_control_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

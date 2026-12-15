@@ -19,25 +19,27 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UserService_Register_FullMethodName       = "/user.UserService/Register"
-	UserService_Login_FullMethodName          = "/user.UserService/Login"
-	UserService_GetUser_FullMethodName        = "/user.UserService/GetUser"
-	UserService_GetProfile_FullMethodName     = "/user.UserService/GetProfile"
-	UserService_UpdateProfile_FullMethodName  = "/user.UserService/UpdateProfile"
-	UserService_Follow_FullMethodName         = "/user.UserService/Follow"
-	UserService_Unfollow_FullMethodName       = "/user.UserService/Unfollow"
-	UserService_GetFollowers_FullMethodName   = "/user.UserService/GetFollowers"
-	UserService_GetFollowing_FullMethodName   = "/user.UserService/GetFollowing"
-	UserService_RefreshToken_FullMethodName   = "/user.UserService/RefreshToken"
-	UserService_ChangePassword_FullMethodName = "/user.UserService/ChangePassword"
-	UserService_UpdateAccount_FullMethodName  = "/user.UserService/UpdateAccount"
-	UserService_CountCreators_FullMethodName  = "/user.UserService/CountCreators"
+	UserService_ResolveQuotaTarget_FullMethodName = "/user.UserService/ResolveQuotaTarget"
+	UserService_Register_FullMethodName           = "/user.UserService/Register"
+	UserService_Login_FullMethodName              = "/user.UserService/Login"
+	UserService_GetUser_FullMethodName            = "/user.UserService/GetUser"
+	UserService_GetProfile_FullMethodName         = "/user.UserService/GetProfile"
+	UserService_UpdateProfile_FullMethodName      = "/user.UserService/UpdateProfile"
+	UserService_Follow_FullMethodName             = "/user.UserService/Follow"
+	UserService_Unfollow_FullMethodName           = "/user.UserService/Unfollow"
+	UserService_GetFollowers_FullMethodName       = "/user.UserService/GetFollowers"
+	UserService_GetFollowing_FullMethodName       = "/user.UserService/GetFollowing"
+	UserService_RefreshToken_FullMethodName       = "/user.UserService/RefreshToken"
+	UserService_ChangePassword_FullMethodName     = "/user.UserService/ChangePassword"
+	UserService_UpdateAccount_FullMethodName      = "/user.UserService/UpdateAccount"
+	UserService_CountCreators_FullMethodName      = "/user.UserService/CountCreators"
 )
 
 // UserServiceClient is the client API for UserService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type UserServiceClient interface {
+	ResolveQuotaTarget(ctx context.Context, in *QuotaEmail, opts ...grpc.CallOption) (*QuotaTarget, error)
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*RegisterResponse, error)
 	Login(ctx context.Context, in *LoginRequest, opts ...grpc.CallOption) (*LoginResponse, error)
 	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*GetUserResponse, error)
@@ -59,6 +61,16 @@ type userServiceClient struct {
 
 func NewUserServiceClient(cc grpc.ClientConnInterface) UserServiceClient {
 	return &userServiceClient{cc}
+}
+
+func (c *userServiceClient) ResolveQuotaTarget(ctx context.Context, in *QuotaEmail, opts ...grpc.CallOption) (*QuotaTarget, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QuotaTarget)
+	err := c.cc.Invoke(ctx, UserService_ResolveQuotaTarget_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *userServiceClient) Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*RegisterResponse, error) {
@@ -195,6 +207,7 @@ func (c *userServiceClient) CountCreators(ctx context.Context, in *CountCreators
 // All implementations must embed UnimplementedUserServiceServer
 // for forward compatibility.
 type UserServiceServer interface {
+	ResolveQuotaTarget(context.Context, *QuotaEmail) (*QuotaTarget, error)
 	Register(context.Context, *RegisterRequest) (*RegisterResponse, error)
 	Login(context.Context, *LoginRequest) (*LoginResponse, error)
 	GetUser(context.Context, *GetUserRequest) (*GetUserResponse, error)
@@ -218,6 +231,9 @@ type UserServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedUserServiceServer struct{}
 
+func (UnimplementedUserServiceServer) ResolveQuotaTarget(context.Context, *QuotaEmail) (*QuotaTarget, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveQuotaTarget not implemented")
+}
 func (UnimplementedUserServiceServer) Register(context.Context, *RegisterRequest) (*RegisterResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Register not implemented")
 }
@@ -276,6 +292,24 @@ func RegisterUserServiceServer(s grpc.ServiceRegistrar, srv UserServiceServer) {
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&UserService_ServiceDesc, srv)
+}
+
+func _UserService_ResolveQuotaTarget_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuotaEmail)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UserServiceServer).ResolveQuotaTarget(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: UserService_ResolveQuotaTarget_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UserServiceServer).ResolveQuotaTarget(ctx, req.(*QuotaEmail))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _UserService_Register_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -519,6 +553,10 @@ var UserService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "user.UserService",
 	HandlerType: (*UserServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ResolveQuotaTarget",
+			Handler:    _UserService_ResolveQuotaTarget_Handler,
+		},
 		{
 			MethodName: "Register",
 			Handler:    _UserService_Register_Handler,

@@ -126,3 +126,11 @@ END $$;
 CREATE OR REPLACE TRIGGER settle_run AFTER UPDATE OF state ON mcp.operations FOR EACH ROW
  WHEN (NEW.action='backtest_run' AND OLD.state='dispatching' AND NEW.state IN ('succeeded','rejected'))
  EXECUTE FUNCTION mcp.settle_run();
+
+CREATE TABLE IF NOT EXISTS mcp.quota_audit(
+ owner_id bigint NOT NULL, version bigint NOT NULL, actor_id bigint NOT NULL,
+ old_limit integer NOT NULL, old_source text NOT NULL,
+ new_limit integer NOT NULL, new_source text NOT NULL,
+ reason text NOT NULL, changed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(owner_id,version)
+);

@@ -1466,6 +1466,94 @@ func (x *UpdateAccountResponse) GetUser() *User {
 	return nil
 }
 
+type QuotaEmail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Email         string                 `protobuf:"bytes,1,opt,name=email,proto3" json:"email,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuotaEmail) Reset() {
+	*x = QuotaEmail{}
+	mi := &file_api_user_v1_user_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuotaEmail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuotaEmail) ProtoMessage() {}
+
+func (x *QuotaEmail) ProtoReflect() protoreflect.Message {
+	mi := &file_api_user_v1_user_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuotaEmail.ProtoReflect.Descriptor instead.
+func (*QuotaEmail) Descriptor() ([]byte, []int) {
+	return file_api_user_v1_user_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *QuotaEmail) GetEmail() string {
+	if x != nil {
+		return x.Email
+	}
+	return ""
+}
+
+type QuotaTarget struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuotaTarget) Reset() {
+	*x = QuotaTarget{}
+	mi := &file_api_user_v1_user_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuotaTarget) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuotaTarget) ProtoMessage() {}
+
+func (x *QuotaTarget) ProtoReflect() protoreflect.Message {
+	mi := &file_api_user_v1_user_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuotaTarget.ProtoReflect.Descriptor instead.
+func (*QuotaTarget) Descriptor() ([]byte, []int) {
+	return file_api_user_v1_user_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *QuotaTarget) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
 var File_api_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_api_user_v1_user_proto_rawDesc = "" +
@@ -1566,8 +1654,14 @@ const file_api_user_v1_user_proto_rawDesc = "" +
 	"\x0fmembership_tier\x18\x05 \x01(\tR\x0emembershipTier\"7\n" +
 	"\x15UpdateAccountResponse\x12\x1e\n" +
 	"\x04user\x18\x01 \x01(\v2\n" +
-	".user.UserR\x04user2\xe3\x06\n" +
+	".user.UserR\x04user\"\"\n" +
+	"\n" +
+	"QuotaEmail\x12\x14\n" +
+	"\x05email\x18\x01 \x01(\tR\x05email\"\x1d\n" +
+	"\vQuotaTarget\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id2\x9e\a\n" +
 	"\vUserService\x129\n" +
+	"\x12ResolveQuotaTarget\x12\x10.user.QuotaEmail\x1a\x11.user.QuotaTarget\x129\n" +
 	"\bRegister\x12\x15.user.RegisterRequest\x1a\x16.user.RegisterResponse\x120\n" +
 	"\x05Login\x12\x12.user.LoginRequest\x1a\x13.user.LoginResponse\x126\n" +
 	"\aGetUser\x12\x14.user.GetUserRequest\x1a\x15.user.GetUserResponse\x12?\n" +
@@ -1595,7 +1689,7 @@ func file_api_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_api_user_v1_user_proto_rawDescData
 }
 
-var file_api_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_api_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_api_user_v1_user_proto_goTypes = []any{
 	(*CountCreatorsRequest)(nil),   // 0: user.CountCreatorsRequest
 	(*CountCreatorsResponse)(nil),  // 1: user.CountCreatorsResponse
@@ -1624,46 +1718,50 @@ var file_api_user_v1_user_proto_goTypes = []any{
 	(*ChangePasswordResponse)(nil), // 24: user.ChangePasswordResponse
 	(*UpdateAccountRequest)(nil),   // 25: user.UpdateAccountRequest
 	(*UpdateAccountResponse)(nil),  // 26: user.UpdateAccountResponse
-	(*v1.Cursor)(nil),              // 27: common.Cursor
+	(*QuotaEmail)(nil),             // 27: user.QuotaEmail
+	(*QuotaTarget)(nil),            // 28: user.QuotaTarget
+	(*v1.Cursor)(nil),              // 29: common.Cursor
 }
 var file_api_user_v1_user_proto_depIdxs = []int32{
 	6,  // 0: user.GetUserResponse.user:type_name -> user.User
 	6,  // 1: user.GetProfileResponse.user:type_name -> user.User
-	27, // 2: user.GetFollowersRequest.cursor:type_name -> common.Cursor
+	29, // 2: user.GetFollowersRequest.cursor:type_name -> common.Cursor
 	6,  // 3: user.GetFollowersResponse.followers:type_name -> user.User
-	27, // 4: user.GetFollowersResponse.cursor:type_name -> common.Cursor
-	27, // 5: user.GetFollowingRequest.cursor:type_name -> common.Cursor
+	29, // 4: user.GetFollowersResponse.cursor:type_name -> common.Cursor
+	29, // 5: user.GetFollowingRequest.cursor:type_name -> common.Cursor
 	6,  // 6: user.GetFollowingResponse.following:type_name -> user.User
-	27, // 7: user.GetFollowingResponse.cursor:type_name -> common.Cursor
+	29, // 7: user.GetFollowingResponse.cursor:type_name -> common.Cursor
 	6,  // 8: user.UpdateAccountResponse.user:type_name -> user.User
-	2,  // 9: user.UserService.Register:input_type -> user.RegisterRequest
-	4,  // 10: user.UserService.Login:input_type -> user.LoginRequest
-	7,  // 11: user.UserService.GetUser:input_type -> user.GetUserRequest
-	9,  // 12: user.UserService.GetProfile:input_type -> user.GetProfileRequest
-	11, // 13: user.UserService.UpdateProfile:input_type -> user.UpdateProfileRequest
-	13, // 14: user.UserService.Follow:input_type -> user.FollowRequest
-	15, // 15: user.UserService.Unfollow:input_type -> user.UnfollowRequest
-	17, // 16: user.UserService.GetFollowers:input_type -> user.GetFollowersRequest
-	19, // 17: user.UserService.GetFollowing:input_type -> user.GetFollowingRequest
-	21, // 18: user.UserService.RefreshToken:input_type -> user.RefreshTokenRequest
-	23, // 19: user.UserService.ChangePassword:input_type -> user.ChangePasswordRequest
-	25, // 20: user.UserService.UpdateAccount:input_type -> user.UpdateAccountRequest
-	0,  // 21: user.UserService.CountCreators:input_type -> user.CountCreatorsRequest
-	3,  // 22: user.UserService.Register:output_type -> user.RegisterResponse
-	5,  // 23: user.UserService.Login:output_type -> user.LoginResponse
-	8,  // 24: user.UserService.GetUser:output_type -> user.GetUserResponse
-	10, // 25: user.UserService.GetProfile:output_type -> user.GetProfileResponse
-	12, // 26: user.UserService.UpdateProfile:output_type -> user.UpdateProfileResponse
-	14, // 27: user.UserService.Follow:output_type -> user.FollowResponse
-	16, // 28: user.UserService.Unfollow:output_type -> user.UnfollowResponse
-	18, // 29: user.UserService.GetFollowers:output_type -> user.GetFollowersResponse
-	20, // 30: user.UserService.GetFollowing:output_type -> user.GetFollowingResponse
-	22, // 31: user.UserService.RefreshToken:output_type -> user.RefreshTokenResponse
-	24, // 32: user.UserService.ChangePassword:output_type -> user.ChangePasswordResponse
-	26, // 33: user.UserService.UpdateAccount:output_type -> user.UpdateAccountResponse
-	1,  // 34: user.UserService.CountCreators:output_type -> user.CountCreatorsResponse
-	22, // [22:35] is the sub-list for method output_type
-	9,  // [9:22] is the sub-list for method input_type
+	27, // 9: user.UserService.ResolveQuotaTarget:input_type -> user.QuotaEmail
+	2,  // 10: user.UserService.Register:input_type -> user.RegisterRequest
+	4,  // 11: user.UserService.Login:input_type -> user.LoginRequest
+	7,  // 12: user.UserService.GetUser:input_type -> user.GetUserRequest
+	9,  // 13: user.UserService.GetProfile:input_type -> user.GetProfileRequest
+	11, // 14: user.UserService.UpdateProfile:input_type -> user.UpdateProfileRequest
+	13, // 15: user.UserService.Follow:input_type -> user.FollowRequest
+	15, // 16: user.UserService.Unfollow:input_type -> user.UnfollowRequest
+	17, // 17: user.UserService.GetFollowers:input_type -> user.GetFollowersRequest
+	19, // 18: user.UserService.GetFollowing:input_type -> user.GetFollowingRequest
+	21, // 19: user.UserService.RefreshToken:input_type -> user.RefreshTokenRequest
+	23, // 20: user.UserService.ChangePassword:input_type -> user.ChangePasswordRequest
+	25, // 21: user.UserService.UpdateAccount:input_type -> user.UpdateAccountRequest
+	0,  // 22: user.UserService.CountCreators:input_type -> user.CountCreatorsRequest
+	28, // 23: user.UserService.ResolveQuotaTarget:output_type -> user.QuotaTarget
+	3,  // 24: user.UserService.Register:output_type -> user.RegisterResponse
+	5,  // 25: user.UserService.Login:output_type -> user.LoginResponse
+	8,  // 26: user.UserService.GetUser:output_type -> user.GetUserResponse
+	10, // 27: user.UserService.GetProfile:output_type -> user.GetProfileResponse
+	12, // 28: user.UserService.UpdateProfile:output_type -> user.UpdateProfileResponse
+	14, // 29: user.UserService.Follow:output_type -> user.FollowResponse
+	16, // 30: user.UserService.Unfollow:output_type -> user.UnfollowResponse
+	18, // 31: user.UserService.GetFollowers:output_type -> user.GetFollowersResponse
+	20, // 32: user.UserService.GetFollowing:output_type -> user.GetFollowingResponse
+	22, // 33: user.UserService.RefreshToken:output_type -> user.RefreshTokenResponse
+	24, // 34: user.UserService.ChangePassword:output_type -> user.ChangePasswordResponse
+	26, // 35: user.UserService.UpdateAccount:output_type -> user.UpdateAccountResponse
+	1,  // 36: user.UserService.CountCreators:output_type -> user.CountCreatorsResponse
+	23, // [23:37] is the sub-list for method output_type
+	9,  // [9:23] is the sub-list for method input_type
 	9,  // [9:9] is the sub-list for extension type_name
 	9,  // [9:9] is the sub-list for extension extendee
 	0,  // [0:9] is the sub-list for field type_name
@@ -1680,7 +1778,7 @@ func file_api_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_user_v1_user_proto_rawDesc), len(file_api_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   27,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

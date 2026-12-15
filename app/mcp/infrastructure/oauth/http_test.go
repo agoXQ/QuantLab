@@ -65,3 +65,63 @@ func TestHTTPFlow(t *testing.T) {
 		t.Fatal("exchange failed", w.Code)
 	}
 }
+
+func TestQuotaAuditSchema(t *testing.T) {
+	db, e := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	if e = (Store{DB: db}).Migrate(); e != nil {
+		t.Fatal(e)
+	}
+	var ok bool
+	if e = db.QueryRow("select to_regclass('mcp.quota_audit') is not null").Scan(&ok); e != nil || !ok {
+		t.Fatal("missing quota audit table", e)
+	}
+}
+
+func TestQuotaEdit(t *testing.T) {
+	db, e := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	ctx := t.Context()
+	s := Store{DB: db}
+	if e = s.Migrate(); e != nil {
+		t.Fatal(e)
+	}
+	current, e := s.AccountQuota(ctx, 7, 48561, nil)
+	if e != nil || current.Limit != 20 {
+		t.Fatal(current, e)
+	}
+	ch := make(chan error, 2)
+	for range 2 {
+		go func() {
+			_, err := s.AccountQuota(ctx, 7, 48561, &QuotaEdit{Version: current.Version, Reason: "pause"})
+			ch <- err
+		}()
+	}
+	a, b := <-ch, <-ch
+	if a != nil {
+		a, b = b, a
+	}
+	if a != nil || b != Conflict {
+		t.Fatal(a, b)
+	}
+	paused, e := s.AccountQuota(ctx, 7, 48561, nil)
+	if e != nil || paused.Limit != 0 || paused.Source != "custom" {
+		t.Fatal(paused, e)
+	}
+	restored, e := s.AccountQuota(ctx, 7, 48561, &QuotaEdit{Version: paused.Version, Reset: true, Reason: "restore"})
+	if e != nil || restored.Source != "default" || restored.Remaining != 20 || restored.Version != current.Version+2 {
+		t.Fatal(restored, e)
+	}
+	if _, err := s.AccountQuota(ctx, 7, 48561, &QuotaEdit{Version: restored.Version, Limit: 5, Reason: "invalid\x00reason"}); err == nil {
+		t.Fatal("expected audit error")
+	}
+	if q, e := s.AccountQuota(ctx, 7, 48561, nil); e != nil || q != restored {
+		t.Fatal("quota must roll back", q, e)
+	}
+}

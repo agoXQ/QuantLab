@@ -32,3 +32,15 @@ func TestMCPIntentRequiresSession(t *testing.T) {
 		}
 	}
 }
+
+func TestQuotaAdminLogin(t *testing.T) {
+	r := gin.New()
+	NewHandler(&svc.ServiceContext{}).RegisterAll(r.Group("/api/v1"))
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest("POST", "/api/v1/mcp/quota-admin/lookup", nil)
+	req.Header.Set("X-User-Id", "1")
+	r.ServeHTTP(w, req)
+	if w.Code != 401 {
+		t.Fatal("login required", w.Code)
+	}
+}

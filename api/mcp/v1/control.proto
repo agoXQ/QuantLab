@@ -2,6 +2,7 @@ syntax="proto3";
 package quantlab.mcp.v1;
 option go_package="github.com/agoXQ/QuantLab/app/mcp/pb";
 service MCPControl {
+  rpc ManageQuota(QuotaRequest) returns (QuotaView);
  rpc GetIntent(Subject) returns (Intent);
  rpc DecideIntent(IntentDecision) returns (Intent);
  rpc GetConsent(Subject) returns (Consent);
@@ -23,3 +24,6 @@ message AuditPage { repeated AuditEntry items=1; string next_cursor=2; bool has_
 
 message IntentDecision { Subject subject=1; bool approve=2; string digest=3; }
 message Intent { string client_id=1; string state=2; string digest=3; string expires_at=4; string preview_json=5; string reason=6; int64 strategy_id=7; int64 version_id=8; }
+
+message QuotaRequest {int64 actor=1;int64 target=2;string mode=3;int64 limit=4;int64 version=5;string reason=6;}
+message QuotaView {int64 limit=1;int64 used=2;int64 remaining=3;int64 version=4;string source=5;}

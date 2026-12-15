@@ -60,12 +60,7 @@ func (s Store) Accept(ctx context.Context, p Principal, id string, hash []byte, 
 	action := "backtest_cancel"
 	if run {
 		action = "backtest_run"
-		// A default account has no row to lock. Use the two-int lock space
-		// (separate from operation keys) across every grant for the owner.
-		if _, e = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(1296257056, hashint8($1::bigint))", p.Owner); e != nil {
-			return Operation{}, e
-		}
-		if _, e = tx.ExecContext(ctx, "SELECT owner_id FROM mcp.compute_limits WHERE owner_id=$1 FOR UPDATE", p.Owner); e != nil {
+		if e = lockQuota(ctx, tx, p.Owner); e != nil {
 			return Operation{}, e
 		}
 	}

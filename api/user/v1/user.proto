@@ -7,6 +7,7 @@ option go_package = "github.com/agoXQ/QuantLab/app/user/pb";
 import "api/common/v1/common.proto";
 
 service UserService {
+  rpc ResolveQuotaTarget(QuotaEmail) returns (QuotaTarget);
   rpc Register(RegisterRequest) returns (RegisterResponse);
   rpc Login(LoginRequest) returns (LoginResponse);
   rpc GetUser(GetUserRequest) returns (GetUserResponse);
@@ -153,3 +154,6 @@ message UpdateAccountRequest {
 message UpdateAccountResponse {
   User user = 1;
 }
+
+message QuotaEmail {string email=1;}
+message QuotaTarget {int64 id=1;}
