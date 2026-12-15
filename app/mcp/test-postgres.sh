@@ -10,6 +10,10 @@ for i in $(seq 1 30); do
  sleep 1
 done
 export MCP_TEST_DSN="postgres://postgres:$password@127.0.0.1:$port/postgres?sslmode=disable"
+if [ "${MCP_PLAN_PROBE:-0}" = 1 ]; then
+ go test -timeout=180s -tags=integration -count=1 -v ./app/backtest/internal/server -run '^(TestEvidencePlans|TestEvidenceProbeWiring)$'
+ exit 0
+fi
 export STRATEGY_TEST_DSN="$MCP_TEST_DSN"
 go test -p 1 -tags=integration -count=1 ./app/mcp/... ./app/strategy/tests ./app/gateway/interfaces/handler
 BACKTEST_TEST_DSN="$MCP_TEST_DSN" go test -count=1 ./app/backtest/tests -run '^TestPostgres'

@@ -162,3 +162,21 @@ schema, repeats 0003_mcp.sql and checks that old jobs stay unscheduled.
 Bootstrap embeds the same three scripts. The new trading-day indexes use
 ordinary CREATE INDEX. Review build time and write locking on large order
 and trade tables before any non-test rollout.
+
+### Evidence SQL comparison
+
+Run `MCP_PLAN_PROBE=1 sh app/mcp/test-postgres.sh` separately. This mode runs
+only the PostgreSQL 16 plan probe in a disposable container. Each trial uses a
+new schema in a rolled-back transaction. The probe inserts 100,000 synthetic
+orders and 100,000 matching trades into a single job on one day. It compares
+the window query from 4ed9c11 with the current page query, with and without
+the two evidence indexes. It checks the first and final pages including the
+cursor watermark, and asserts bounded forward and backward scans for this
+specific fixture. Different symbol filters and day distributions can yield
+different plans.
+
+The read median uses five alternating EXPLAIN ANALYZE samples after one
+warm-up per variant. The write median uses six fresh bulk inserts per arm
+with alternating order. Times are PostgreSQL execution times excluding
+commit, RPC, application work and transport. WAL bytes refer to log generation,
+not retained storage. Use the separate MCP_LOCAL_SCALE run for HTTPS latency.

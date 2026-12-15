@@ -71,14 +71,7 @@ func (s *BacktestServiceServer) details(ctx context.Context, x *evidence, q *pb.
 			return reason("INVALID_CURSOR")
 		}
 	}
-	// The only interpolated SQL is one of the four static projections above.
-	query := `WITH evidence AS (` + projection + `), bounded AS NOT MATERIALIZED (
- SELECT * FROM evidence WHERE day BETWEEN $2 AND $3 AND ($4='' OR symbol=$4)
- AND (day,k)>($5::date,$6::bigint) AND (day,k)<=($7::date,$8::bigint))
- SELECT p.day,p.k,p.symbol,p.body,last.day,last.k
- FROM (SELECT * FROM bounded ORDER BY day,k LIMIT $9) p
- CROSS JOIN (SELECT day,k FROM bounded ORDER BY day DESC,k DESC LIMIT 1) last
- ORDER BY p.day,p.k`
+	query := evidenceQuery(projection)
 	rows, e := db.QueryContext(ctx, query, q.JobId, start, end, q.Symbol, a.Day, a.Key, a.Last, a.Max, q.Limit+1)
 	if e != nil {
 		return nil, unavailable
@@ -127,4 +120,15 @@ func (s *BacktestServiceServer) details(ctx context.Context, x *evidence, q *pb.
 		}
 	}
 	return response(fields{"job_id": fmt.Sprint(q.JobId), "kind": q.Kind, "availability": availability, "items": items, "count": len(items), "has_more": next != "", "next_cursor": next, "truncated": next != "", "units": fields{"quantity": "shares", "price": "CNY/share", "money": "CNY"}})
+}
+
+func evidenceQuery(projection string) string {
+	// The only interpolated SQL is one of the four static projections above.
+	return `WITH evidence AS (` + projection + `), bounded AS NOT MATERIALIZED (
+ SELECT * FROM evidence WHERE day BETWEEN $2 AND $3 AND ($4='' OR symbol=$4)
+ AND (day,k)>($5::date,$6::bigint) AND (day,k)<=($7::date,$8::bigint))
+ SELECT p.day,p.k,p.symbol,p.body,last.day,last.k
+ FROM (SELECT * FROM bounded ORDER BY day,k LIMIT $9) p
+ CROSS JOIN (SELECT day,k FROM bounded ORDER BY day DESC,k DESC LIMIT 1) last
+ ORDER BY p.day,p.k`
 }
