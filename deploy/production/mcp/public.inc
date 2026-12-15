@@ -1,4 +1,6 @@
 location = /mcp {
+    if ($scheme != https) { return 403; }
+    if ($host != quantlab.wang) { return 403; }
     access_log off;
     error_log /dev/null;
     add_header Cache-Control "private, no-store" always;
@@ -10,7 +12,7 @@ location = /mcp {
     set $browser "$request_method:$http_accept";
     if ($browser ~* "^GET:.*text/html") { return 418; }
     proxy_pass http://127.0.0.1:8190;
-    proxy_set_header Host $host;
+    proxy_set_header Host $proxy_host;
     proxy_set_header X-Forwarded-Proto https;
     proxy_set_header X-Forwarded-For $remote_addr;
     proxy_set_header X-User-Id "";
