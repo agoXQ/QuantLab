@@ -21,10 +21,11 @@ type Compute struct {
 }
 
 const balance = `SELECT greatest(0,least(
- c.daily_limit-(SELECT count(*) FROM mcp.usage_ledger WHERE owner_id=c.owner_id AND period=($3::timestamptz AT TIME ZONE 'Asia/Shanghai')::date AND state!='released'),
+ COALESCE(c.daily_limit,20)-(SELECT count(*) FROM mcp.usage_ledger WHERE owner_id=g.owner_id AND period=($3::timestamptz AT TIME ZONE 'Asia/Shanghai')::date AND state!='released'),
  a.task_limit-(SELECT count(*) FROM mcp.usage_ledger WHERE grant_id=a.grant_id AND state!='released')))
- FROM mcp.compute_limits c,mcp.authorization_limits a JOIN mcp.grants g ON g.id=a.grant_id
- WHERE c.owner_id=$1 AND a.grant_id=$2 AND c.expires_at>$3 AND g.owner_id=$1 AND g.revoked_at IS NULL AND g.expires_at>$3`
+ FROM mcp.authorization_limits a JOIN mcp.grants g ON g.id=a.grant_id
+ LEFT JOIN mcp.compute_limits c ON c.owner_id=g.owner_id
+ WHERE a.grant_id=$2 AND (c.owner_id IS NULL OR c.expires_at>$3) AND g.owner_id=$1 AND g.revoked_at IS NULL AND g.expires_at>$3`
 
 func (s Store) Balance(ctx context.Context, p Principal) (int, error) {
 	var n int
@@ -59,9 +60,12 @@ func (s Store) Accept(ctx context.Context, p Principal, id string, hash []byte, 
 	action := "backtest_cancel"
 	if run {
 		action = "backtest_run"
-		if e = tx.QueryRowContext(ctx, "SELECT daily_limit FROM mcp.compute_limits WHERE owner_id=$1 FOR UPDATE", p.Owner).Scan(new(int)); e == sql.ErrNoRows {
-			return Operation{}, Budget
-		} else if e != nil {
+		// A default account has no row to lock. Use the two-int lock space
+		// (separate from operation keys) across every grant for the owner.
+		if _, e = tx.ExecContext(ctx, "SELECT pg_advisory_xact_lock(1296257056, hashint8($1::bigint))", p.Owner); e != nil {
+			return Operation{}, e
+		}
+		if _, e = tx.ExecContext(ctx, "SELECT owner_id FROM mcp.compute_limits WHERE owner_id=$1 FOR UPDATE", p.Owner); e != nil {
 			return Operation{}, e
 		}
 	}

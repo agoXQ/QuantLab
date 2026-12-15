@@ -415,3 +415,77 @@ func TestResearchRun(t *testing.T) {
 
 	journey.revokeWebsite(t, webControl, cs)
 }
+
+func TestResearchDailyBalance(t *testing.T) {
+	ctx := t.Context()
+	db := researchDB(t)
+	s, p := setupBudget(t, db, 9521, 30)
+	_, err := db.Exec("DELETE FROM mcp.compute_limits WHERE owner_id=$1", p.Owner)
+	check(t, err)
+	want := func(n int) {
+		t.Helper()
+		if got, e := s.Balance(ctx, p); e != nil || got != n {
+			t.Fatalf("remaining = %d, %v; want %d", got, e, n)
+		}
+	}
+	want(20)
+	_, err = db.Exec("INSERT INTO mcp.compute_limits VALUES($1,0,now()+interval '1 day')", p.Owner)
+	check(t, err)
+	want(0)
+	_, err = db.Exec("UPDATE mcp.compute_limits SET daily_limit=42 WHERE owner_id=$1", p.Owner)
+	check(t, err)
+	want(30)
+}
+
+func TestResearchDailyShared(t *testing.T) {
+	ctx := t.Context()
+	db := researchDB(t)
+	s, p := setupBudget(t, db, 9522, 50)
+	_, err := db.Exec("DELETE FROM mcp.compute_limits WHERE owner_id=$1", p.Owner)
+	check(t, err)
+	q := p
+	q.Client, q.Grant = uuid.NewString(), uuid.NewString()
+	check(t, s.Register(q.Client, "https://host.example/cb"))
+	_, err = db.Exec("INSERT INTO mcp.grants(id,owner_id,client_id,resource,scopes,expires_at) VALUES($1,$2,$3,$4,'{strategy:read,backtest:run}',now()+interval '1 hour')", q.Grant, q.Owner, q.Client, s.Resource)
+	check(t, err)
+	_, err = db.Exec("INSERT INTO mcp.authorization_limits VALUES($1,50)", q.Grant)
+	check(t, err)
+	submit := func(who oauth.Principal) func() error {
+		id, op := uuid.NewString(), uuid.NewString()
+		check(t, s.Remember(ctx, who, id, "digest", time.Now().Add(time.Minute).UnixMilli()))
+		return func() error {
+			_, e := s.Accept(ctx, who, op, []byte(id), oauth.Compute{Preview: id, Digest: "digest"})
+			return e
+		}
+	}
+	first := submit(p)
+	check(t, first())
+	check(t, first())
+	for range 18 {
+		check(t, submit(p)())
+	}
+	ch := make(chan error, 2)
+	start := make(chan struct{})
+	for _, who := range []oauth.Principal{p, q} {
+		run := submit(who)
+		go func() { <-start; ch <- run() }()
+	}
+	close(start)
+	a, b := <-ch, <-ch
+	if a != nil {
+		a, b = b, a
+	}
+	if a != nil || b != oauth.Budget {
+		t.Fatalf("last slot: %v, %v", a, b)
+	}
+	if n, e := s.Balance(ctx, q); e != nil || n != 0 {
+		t.Fatal(n, e)
+	}
+	_, err = db.Exec("UPDATE mcp.usage_ledger SET period=period-1 WHERE owner_id=$1", p.Owner)
+	check(t, err)
+	if n, e := s.Balance(ctx, p); e != nil || n != 20 {
+		t.Fatal(n, e)
+	}
+	_, err = db.Exec("UPDATE mcp.operations SET state='rejected',payload=NULL WHERE owner_id=$1", p.Owner)
+	check(t, err)
+}

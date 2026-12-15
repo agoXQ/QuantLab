@@ -154,10 +154,13 @@ renews every 15 seconds with a 60 second lease. Lost wakeups are retried after
 15 seconds. A lost execution lease fails that job without starting another.
 Queued jobs must be drained before disabling workers.
 
-MCP_RUN_ENABLED=true permits new previews and runs only with a live row in
-mcp.compute_limits for the account and a granted task budget. An operator sets
-owner_id, daily_limit and expires_at under the pilot policy. There is no
-implicit allowance. Account days use Asia/Shanghai. Grant limits span days.
+MCP_RUN_ENABLED=true allows active registered accounts with a valid grant
+to use up to 20 MCP backtests per Asia/Shanghai calendar day by default.
+All clients share the account limit. The website is counted separately.
+The grant task budget still applies across days. An explicit mcp.compute_limits
+row replaces the daily default. Zero or expired rows block new runs. Removing
+the override restores the default without clearing usage. Coordinate changes
+with the account transaction lock pg_advisory_xact_lock(1296257056, hashint8(owner_id)).
 Turning the flag off retains recovery, status and cancellation. Investigate
 held reservations older than five minutes and MANUAL_REVIEW by the original
 command receipt. A timeout alone does not release a reservation.
