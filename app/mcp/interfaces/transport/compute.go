@@ -16,6 +16,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"log"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -62,13 +63,15 @@ func positive(v any) int64 {
 }
 func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	var opts struct {
-		Mode   string `json:"execution_mode"`
-		Period string `json:"rebalance_period"`
+		Universe []string `json:"universe"`
+		Mode     string   `json:"execution_mode"`
+		Period   string   `json:"rebalance_period"`
 	}
 	if decode(in["options"], &opts) != nil {
 		return failure("", "INVALID_OPTIONS", 0)
 	}
-	q := &bt.ResearchPreview{StrategyId: positive(in["strategy_id"]), VersionId: positive(in["version_id"]), Start: in["start"].(string), End: in["end"].(string), ClientId: a.Principal.Client, GrantId: a.Principal.Grant, ExecutionMode: opts.Mode, RebalancePeriod: opts.Period}
+	slices.Sort(opts.Universe)
+	q := &bt.ResearchPreview{Universe: opts.Universe, StrategyId: positive(in["strategy_id"]), VersionId: positive(in["version_id"]), Start: in["start"].(string), End: in["end"].(string), ClientId: a.Principal.Client, GrantId: a.Principal.Grant, ExecutionMode: opts.Mode, RebalancePeriod: opts.Period}
 	if q.StrategyId == 0 || q.VersionId == 0 {
 		return failure("", "INVALID_INPUT", 0)
 	}
@@ -84,6 +87,12 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	data := object{}
 	if r.SummaryJson != "" && json.Unmarshal([]byte(r.SummaryJson), &data) != nil {
 		return failure("", "INVALID_RESULT", 0)
+	}
+	if len(opts.Universe) > 0 && r.Reason == "" {
+		var echoed []string
+		if decode(data["universe"], &echoed) != nil || !slices.Equal(opts.Universe, echoed) {
+			return failure("", "UNIVERSE_MISMATCH", 0)
+		}
 	}
 	data["valid"] = r.Reason == ""
 	data["reason"] = r.Reason

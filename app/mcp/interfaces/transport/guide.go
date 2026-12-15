@@ -9,7 +9,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const revision = "2026-12-16.1"
+const revision = "2026-12-16.2"
 const profile = "tdx_daily_v1"
 
 const strategyExample = `{"target":{"mode":"new"},"draft":{"title":"双均线示例","formula_profile":"tdx_daily_v1","formula_text":"CROSS(MA(CLOSE,5),MA(CLOSE,20))","sell_rule":"CROSS(MA(CLOSE,20),MA(CLOSE,5))","trading_plan":{"version":2,"entry_mode":"direct","buy_steps":[{"ratio":1}],"exit_mode":"clear","position_mode":"equal","max_positions":10}}}`
@@ -19,7 +19,7 @@ var topics = map[string]string{
 	"functions": "使用 formula_functions 查询当前部署的函数。name 精确匹配，query 搜索名称与说明，二者不能同时给出。按 next_cursor 翻页。缺失函数请勿用相近名称替换。",
 	"examples":  "收盘价高于此前 60 日最高价：CLOSE > REF(HHV(HIGH,60),1)。等于前高不符合。至少需要此前 60 日历史。此例不等同于上穿事件，不代表已执行选股。",
 	"strategy":  "先用 capabilities 查授权和 profile，调用 formula_check 校验选股、卖出表达式。strategy_preview 参数示例见下方。仅 valid=true 时可用原 draft、target、返回的 digest 和新的 UUID operation_id 请求 strategy_save。逐次确认，拒绝即停止，受理后按原 operation_id 查 operation_get。\n" + strategyExample,
-	"execution": "回测需绑定确定的策略及版本。backtest_preview 使用字符串 strategy_id、version_id 以及 YYYY-MM-DD 的 start、end，V2 省略 options。仅 can_submit 为真时提交 preview_id、digest、新 UUID operation_id。通过 operation_get 查 job_id，再用 backtest_status 确认 report_ready。比较时 expected_changes 列出全部改变的规则。核对信号日、实际成交日和执行规则，委托不等于成交。任务创建不等于已排队。仅终态成功且报告就绪后引用最终指标。",
+	"execution": "回测需绑定确定的策略及版本。backtest_preview 使用字符串 strategy_id、version_id 以及 YYYY-MM-DD 的 start、end，可用 options.universe 明确指定六位股票代码数组，两次比较须使用相同样本。V2 禁止覆盖执行和调仓参数。仅 can_submit 为真时提交 preview_id、digest、新 UUID operation_id。通过 operation_get 查 job_id，再用 backtest_status 确认 report_ready。比较时 expected_changes 列出全部改变的规则。核对信号日、实际成交日和执行规则，委托不等于成交。任务创建不等于已排队。仅终态成功且报告就绪后引用最终指标。",
 	"fees":      "使用回测实际成交与费用配置，分别核对手续费、税费和滑点。缺少配置时标未知，不能推断为零。不同费用口径的结果不可直接归因于规则变化。",
 	"metrics":   "回撤按净值相对运行峰值的损失幅度展示。区间统计须有该区间完整证据。年化收益 18% 降至 15% 相差负 3 个百分点。缺失值与零分开，不以全程数据替代年度值。",
 }

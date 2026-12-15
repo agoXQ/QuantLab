@@ -25,7 +25,7 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
 			return out, nil
 		}
 	}
-	var calendarOK, tradable bool
+	var enoughHistory, calendarOK, tradable bool
 	err = db.QueryRowContext(ctx, `
  WITH prior AS (SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date<$1::date ORDER BY trade_date DESC LIMIT $3),
  bounds AS (SELECT coalesce(min(trade_date),$1::date) lo,count(*) n FROM prior),
@@ -43,16 +43,22 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
  count(*) FILTER(WHERE NOT outside AND NOT gap AND halted) suspended,
  count(*) FILTER(WHERE NOT outside AND NOT gap AND optional) opt,
  md5(string_agg(stamp,'' ORDER BY code)) stamp FROM sample GROUP BY trade_date)
- SELECT to_char(lo,'YYYY-MM-DD'), n=$3 AND (SELECT count(*) FROM trading_calendar WHERE trade_date BETWEEN lo AND $2::date)=($2::date-lo+1),
+ SELECT to_char(lo,'YYYY-MM-DD'), n=$3, (SELECT count(*) FROM trading_calendar WHERE trade_date BETWEEN lo AND $2::date)=($2::date-lo+1),
  coalesce(bool_or(d.unlisted+d.suspended+d.missing<cardinality($4::text[])) FILTER(WHERE d.trade_date>=$1),false),
  count(d.trade_date) FILTER(WHERE d.trade_date >=$1),coalesce(sum(unlisted),0),coalesce(sum(missing),0),coalesce(sum(suspended),0),coalesce(sum(opt),0),
  md5(coalesce(string_agg(stamp,'' ORDER BY d.trade_date),''))
- FROM bounds LEFT JOIN daily d ON true GROUP BY lo,n`, q.Start, q.End, q.Warmup, pq.Array(q.Codes), q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")).Scan(&out.WarmupStart, &calendarOK, &tradable, &out.Sessions, &out.Unlisted, &out.Missing, &out.Suspended, &out.OptionalMissing, &out.Fingerprint)
+ FROM bounds LEFT JOIN daily d ON true GROUP BY lo,n`, q.Start, q.End, q.Warmup, pq.Array(q.Codes), q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")).Scan(&out.WarmupStart, &enoughHistory, &calendarOK, &tradable, &out.Sessions, &out.Unlisted, &out.Missing, &out.Suspended, &out.OptionalMissing, &out.Fingerprint)
 	if err != nil {
 		return nil, err
 	}
+	if enoughHistory && !calendarOK && out.Sessions > 0 {
+		calendarOK, err = verifySparseCalendar(ctx, db, out.WarmupStart, q.End)
+		if err != nil {
+			return nil, err
+		}
+	}
 	switch {
-	case !calendarOK || out.Sessions == 0:
+	case !enoughHistory || !calendarOK || out.Sessions == 0:
 		out.Reason = "CALENDAR_GAP"
 	case out.Missing > 0:
 		out.Reason = "PRICE_GAP"
@@ -63,4 +69,34 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
 		out.Suggestion = ""
 	}
 	return out, nil
+}
+
+// Some installations materialize only open days. Require one authoritative
+// boolean per calendar date and exact agreement on all open days. Never fill
+// a missing session, infer weekends, or manufacture a price bar.
+func verifySparseCalendar(ctx context.Context, db *sql.DB, start, end string) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, `SELECT to_regclass('market_ingest.daily_revision') IS NOT NULL
+ AND to_regclass('market_ingest.daily_revision_row') IS NOT NULL`).Scan(&ok)
+	if err != nil || !ok {
+		return false, err
+	}
+	err = db.QueryRowContext(ctx, `
+ WITH latest AS MATERIALIZED (
+ SELECT DISTINCT ON(trade_date) trade_date,id,withdrawn
+ FROM market_ingest.daily_revision
+ WHERE source='daoshare' AND dataset='trade_cal' AND visible_at<=now()
+ AND trade_date BETWEEN $1::date AND $2::date
+ ORDER BY trade_date,visible_at DESC,id DESC
+ ), evidence AS (
+ SELECT l.trade_date,l.withdrawn,o.payload->'is_open' AS opened,c.is_open
+ FROM latest l
+ LEFT JOIN LATERAL (SELECT payload FROM market_ingest.daily_revision_row
+ WHERE revision_id=l.id LIMIT 2) o ON true
+ LEFT JOIN trading_calendar c ON c.trade_date=l.trade_date
+ )
+ SELECT count(DISTINCT trade_date)=$2::date-$1::date+1 AND count(*)=count(DISTINCT trade_date)
+ AND coalesce(bool_and(withdrawn IS FALSE AND opened IS NOT DISTINCT FROM to_jsonb(coalesce(is_open,false))),false)
+ FROM evidence`, start, end).Scan(&ok)
+	return ok, err
 }

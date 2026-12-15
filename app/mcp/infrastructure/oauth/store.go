@@ -12,12 +12,14 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/lib/pq"
 	"github.com/ory/fosite"
 	"github.com/ory/fosite/token/hmac"
 )
 
 //go:embed schema.sql
 var schema string
+var refreshBusy = errors.New("refresh already in progress")
 var invalid = errors.New("invalid_grant")
 var verifierFormat = regexp.MustCompile(`^[a-zA-Z0-9._~-]{43,128}$`)
 
@@ -91,7 +93,12 @@ func (s Store) redeem(client, raw, callback, challenge string) (Pair, error) {
  AND callback=$2 AND challenge=$3 AND expires_at>now() FOR UPDATE`, digest(raw), callback, challenge).Scan(&id, &used)
 	} else {
 		e = tx.QueryRow(`SELECT grant_id,used_at IS NOT NULL FROM mcp.tokens WHERE digest=$1
- AND kind='refresh' AND expires_at>now() FOR UPDATE`, digest(raw)).Scan(&id, &used)
+ AND kind='refresh' AND expires_at>now() FOR UPDATE NOWAIT`, digest(raw)).Scan(&id, &used)
+		// Only a live lock conflict is retryable. A committed reuse still revokes the family.
+		var pgErr *pq.Error
+		if errors.As(e, &pgErr) && pgErr.Code == "55P03" {
+			return Pair{}, refreshBusy
+		}
 	}
 	if e != nil {
 		return Pair{}, e

@@ -16,3 +16,15 @@ func TestResearchSchema(t *testing.T) {
 		}
 	}
 }
+
+func TestExplicitPool(t *testing.T) {
+	schema, err := Load().Tools["backtest_preview"].Input().Properties["options"].Resolve(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, codes := range []any{nil, []any{}, []any{"000001", "000001"}, []any{"000001.SZ"}, []any{1.0}} {
+		if schema.Validate(map[string]any{"universe": codes}) == nil {
+			t.Errorf("accepted invalid pool %v", codes)
+		}
+	}
+}

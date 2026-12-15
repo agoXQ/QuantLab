@@ -107,6 +107,11 @@ func (s Store) exchangeHTTP(w http.ResponseWriter, r *http.Request) {
 			resource = s.Resource
 		}
 		p, err = s.Refresh(q.Get("client_id"), resource, q.Get("refresh_token"))
+		if err == refreshBusy {
+			w.Header().Set("Retry-After", "1")
+			reply(w, http.StatusServiceUnavailable, map[string]string{"error": "temporarily_unavailable"})
+			return
+		}
 	default:
 		fail(w, "unsupported_grant_type")
 		return

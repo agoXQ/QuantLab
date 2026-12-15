@@ -326,6 +326,7 @@ message ResearchPreview {
  string grant_id=6;
  string execution_mode=7;
  string rebalance_period=8;
+ repeated string universe=9;
 }
 message PreflightResult {
  string preview_id=1;

@@ -2861,6 +2861,7 @@ type ResearchPreview struct {
 	GrantId         string                 `protobuf:"bytes,6,opt,name=grant_id,json=grantId,proto3" json:"grant_id,omitempty"`
 	ExecutionMode   string                 `protobuf:"bytes,7,opt,name=execution_mode,json=executionMode,proto3" json:"execution_mode,omitempty"`
 	RebalancePeriod string                 `protobuf:"bytes,8,opt,name=rebalance_period,json=rebalancePeriod,proto3" json:"rebalance_period,omitempty"`
+	Universe        []string               `protobuf:"bytes,9,rep,name=universe,proto3" json:"universe,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -2949,6 +2950,13 @@ func (x *ResearchPreview) GetRebalancePeriod() string {
 		return x.RebalancePeriod
 	}
 	return ""
+}
+
+func (x *ResearchPreview) GetUniverse() []string {
+	if x != nil {
+		return x.Universe
+	}
+	return nil
 }
 
 type PreflightResult struct {
@@ -3978,7 +3986,7 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x06status\x18\t \x01(\tR\x06status\x12\x1d\n" +
 	"\n" +
 	"has_report\x18\n" +
-	" \x01(\bR\thasReport\"\x83\x02\n" +
+	" \x01(\bR\thasReport\"\x9f\x02\n" +
 	"\x0fResearchPreview\x12\x1f\n" +
 	"\vstrategy_id\x18\x01 \x01(\x03R\n" +
 	"strategyId\x12\x1d\n" +
@@ -3989,7 +3997,8 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\tclient_id\x18\x05 \x01(\tR\bclientId\x12\x19\n" +
 	"\bgrant_id\x18\x06 \x01(\tR\agrantId\x12%\n" +
 	"\x0eexecution_mode\x18\a \x01(\tR\rexecutionMode\x12)\n" +
-	"\x10rebalance_period\x18\b \x01(\tR\x0frebalancePeriod\"\xa2\x01\n" +
+	"\x10rebalance_period\x18\b \x01(\tR\x0frebalancePeriod\x12\x1a\n" +
+	"\buniverse\x18\t \x03(\tR\buniverse\"\xa2\x01\n" +
 	"\x0fPreflightResult\x12\x1d\n" +
 	"\n" +
 	"preview_id\x18\x01 \x01(\tR\tpreviewId\x12\x16\n" +

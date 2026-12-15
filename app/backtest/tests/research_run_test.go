@@ -155,6 +155,27 @@ func TestResearchRun(t *testing.T) {
 	if !c.Ready || c.Suspended != 1 || c.Unlisted != 72 || c.OptionalMissing != 72 {
 		t.Fatal(c)
 	}
+	runSQL(`CREATE SCHEMA IF NOT EXISTS market_ingest;
+ CREATE TABLE market_ingest.daily_revision(id bigint PRIMARY KEY, source text, dataset text, trade_date date, withdrawn boolean,visible_at timestamptz default now());
+ CREATE TABLE market_ingest.daily_revision_row(revision_id bigint,payload jsonb);
+ INSERT INTO market_ingest.daily_revision(id,source,dataset,trade_date,withdrawn) SELECT row_number() over(order by d),'daoshare','trade_cal',d,false FROM generate_series('2024-01-01'::date,'2024-04-13'::date,'1 day') d;
+ INSERT INTO market_ingest.daily_revision_row SELECT id,jsonb_build_object('is_open',trade_date<'2024-04-13') FROM market_ingest.daily_revision;`)
+	cov.End = "2024-04-13"
+	verified, err := market.CheckResearchCoverage(ctx, db, cov)
+	check(t, err)
+	if !verified.Ready || verified.Fingerprint != c.Fingerprint {
+		t.Error("confirmed closed day not recognized", verified)
+	}
+	runSQL("UPDATE market_ingest.daily_revision SET withdrawn=true WHERE trade_date='2024-04-13'")
+	if bad, err := market.CheckResearchCoverage(ctx, db, cov); err != nil || bad.Reason != "CALENDAR_GAP" {
+		t.Fatal("withdrawn day", bad, err)
+	}
+	runSQL("UPDATE market_ingest.daily_revision SET withdrawn=false")
+	runSQL(`UPDATE market_ingest.daily_revision_row SET payload='{"is_open":true}'`)
+	if bad, err := market.CheckResearchCoverage(ctx, db, cov); err != nil || bad.Reason != "CALENDAR_GAP" {
+		t.Fatal("missing open day", bad, err)
+	}
+	cov.End = "2024-04-12"
 	cov.Required = []string{"amount"}
 	c, e = market.CheckResearchCoverage(ctx, db, cov)
 	check(t, e)
@@ -226,6 +247,12 @@ func TestResearchRun(t *testing.T) {
 	}
 	args := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End}
 	preview := func() obj { return call("backtest_preview", args) }
+	explicit := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End, "options": obj{"universe": []string{"000002", "000001"}}}
+	response, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_preview", Arguments: explicit})
+	check(t, err)
+	if response.IsError || response.StructuredContent.(obj)["universe_count"] != float64(2) {
+		t.Error("explicit universe missing", response.StructuredContent)
+	}
 	args["version_id"] = "99"
 	if preview()["reason"] != "NOT_FOUND" {
 		t.Fatal("mismatched version")

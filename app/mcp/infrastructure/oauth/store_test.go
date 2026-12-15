@@ -14,6 +14,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestLifecycle(t *testing.T) {
@@ -75,6 +76,27 @@ func TestLifecycle(t *testing.T) {
 		if bad.Code != 400 {
 			t.Fatal("accepted invalid refresh", bad.Code)
 		}
+	}
+	tx, err := db.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	if _, err = tx.Exec("SELECT digest FROM mcp.tokens WHERE digest=$1 FOR UPDATE", digest(p.Refresh)); err != nil {
+		t.Fatal(err)
+	}
+	result := make(chan *httptest.ResponseRecorder, 1)
+	go func() { result <- refresh(client) }()
+	select {
+	case blocked := <-result:
+		if blocked.Code != 503 || blocked.Header().Get("Retry-After") == "" || strings.Contains(blocked.Body.String(), "access_token") {
+			t.Fatal("bad busy response", blocked.Code)
+		}
+	case <-time.After(time.Second):
+		t.Fatal("concurrent refresh waits on used token")
+	}
+	if err = tx.Rollback(); err != nil {
+		t.Fatal(err)
 	}
 	w := refresh(client)
 	if w.Code != 200 {

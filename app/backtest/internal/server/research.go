@@ -28,6 +28,7 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
+	"regexp"
 	"strconv"
 )
 
@@ -101,6 +102,9 @@ func config(q *pb.ResearchPreview, v *strategysync.StrategySnapshot) (job.Config
 	c.Normalize()
 	return c, nil
 }
+
+var stockCode = regexp.MustCompile("^[0-9]{6}$")
+
 func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPreview) (*pb.PreflightResult, error) {
 	owner := s.owner(ctx, q)
 	if owner == 0 || uuid.Validate(q.GrantId) != nil || q.ClientId == "" {
@@ -128,7 +132,12 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if e != nil {
 		return fail("PLAN_CONFLICT")
 	}
-	j, e := resolve.ResolveInputs(ctx, app.CreateBacktestRequest{UserID: owner, StrategyID: v.StrategyID, VersionID: v.VersionID, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg, Range: vo.DateRange{Start: a, End: b}, InitialCapital: 1000000, Benchmark: "000300"})
+	for i, code := range q.Universe {
+		if !stockCode.MatchString(code) || i > 0 && q.Universe[i-1] >= code {
+			return fail("INVALID_UNIVERSE")
+		}
+	}
+	j, e := resolve.ResolveInputs(ctx, app.CreateBacktestRequest{Universe: q.Universe, UserID: owner, StrategyID: v.StrategyID, VersionID: v.VersionID, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg, Range: vo.DateRange{Start: a, End: b}, InitialCapital: 1000000, Benchmark: "000300"})
 	if e != nil || j.DataVersion == "" {
 		return fail("INPUT_UNAVAILABLE")
 	}
@@ -168,6 +177,10 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		sources["execution"] = "options"
 	}
 	summary := map[string]any{"sources": sources, "require_plan_version": cfg.TradingPlan.GetVersion(), "dependencies": svc.Coverage(j).Required, "coverage": cov, "config": j.Config, "capital": j.InitialCapital, "benchmark": j.Benchmark, "engine": engine, "price_version": j.DataVersion, "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision, "universe_count": len(j.Universe), "universe_digest": fingerprint(j.Universe), "sample_warning": "当前上市股票池，存在历史样本偏差", "execution": "次日开盘撮合", "task_count": 1, "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "start": q.Start, "end": q.End, "profile": j.FormulaProfile, "selection": j.Formula}
+	if len(q.Universe) > 0 {
+		summary["universe"] = j.Universe
+		summary["sample_warning"] = "指定股票池，结果仅适用于所选样本"
+	}
 	raw, e := json.Marshal(summary)
 	if e != nil {
 		return nil, unavailable

@@ -131,8 +131,8 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 	}
 	run := func(saved obj) (string, string) {
 		t.Helper()
-		preview := call("backtest_preview", obj{"strategy_id": saved["strategy_id"], "version_id": saved["version_id"], "start": "2024-04-01", "end": "2024-04-12"})
-		if preview["can_submit"] != true {
+		preview := call("backtest_preview", obj{"strategy_id": saved["strategy_id"], "version_id": saved["version_id"], "start": "2024-04-01", "end": "2024-04-12", "options": obj{"universe": []string{"000001"}}})
+		if preview["can_submit"] != true || fmt.Sprint(preview["universe"]) != "[000001]" {
 			t.Fatal(preview)
 		}
 		op := uuid.NewString()
