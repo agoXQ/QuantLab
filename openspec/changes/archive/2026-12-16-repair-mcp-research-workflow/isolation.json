@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "repair-mcp-research-workflow",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "repair-mcp-research-workflow",
+          "generation": 1,
+          "base": "fa519aadf769efe9dfad5f4bbbec2f6426340c3e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-research-1216/QuantLab",
+          "branch": "codex/repair-mcp-research-workflow-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/repair-mcp-research-workflow"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "5702596431610825b236b36d808a9746984e481e",
+          "tree": "ff0485642a0fe00d0eca46f431f499bde3fbe2ad",
+          "digest": "1cf11419cce8a4f00f839bbcda82c932dfaab3dbefd1219e6f62a9ca1e7e4c2d",
+          "generation": 1,
+          "path": "/private/tmp/ql-workflow-1216/test",
+          "run": 1
+        },
+        {
+          "commit": "5702596431610825b236b36d808a9746984e481e",
+          "tree": "ff0485642a0fe00d0eca46f431f499bde3fbe2ad",
+          "digest": "1cf11419cce8a4f00f839bbcda82c932dfaab3dbefd1219e6f62a9ca1e7e4c2d",
+          "generation": 1,
+          "path": "/private/tmp/ql-workflow-1216/build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "5702596431610825b236b36d808a9746984e481e",
+          "base": "fa519aadf769efe9dfad5f4bbbec2f6426340c3e",
+          "environment": "quantlab.wang",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 ./app/mcp/... ./app/backtest/... ./app/market/infrastructure/postgres && sh app/mcp/test-postgres.sh",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o bin/$svc ./app/$svc for mcp and backtest, tar czf mcp-research.tgz -C bin mcp backtest",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "mcp-research.tgz",
+          "artifact": "11347c06e941f9992ac1e83fabcd523149e5772a1cedea28138df2f90cb2ee2a",
+          "guard": "mutex",
+          "attempt": "mcp-research-5702596-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 02:35:50+08:00 SUCCESS mcp-research-5702596-01，仅部署健康检查通过，客户端续期和行情验证另记"
+        }
+      ]
+    }
+  }
+}
