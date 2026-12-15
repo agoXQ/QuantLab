@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "align-stock-board-panels",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "align-stock-board-panels",
+          "generation": 1,
+          "base": "55b5bedc8dd2b896109725eaca726e46672a4227",
+          "path": "/Users/agoxq/.codex/worktrees/stock-align-1215/QuantLab-FE",
+          "branch": "codex/align-stock-board-panels-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-board-panels"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+          "tree": "3df2c0dda41f173f928a2396414e63ec5f76ef58",
+          "digest": "e403e23a6ec167ec5553d998df83f5bc3a2f8964dc4c3a41dd333905e850f555",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-align-stock-board-panels-a14b76a-test1",
+          "run": 1
+        },
+        {
+          "commit": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+          "tree": "3df2c0dda41f173f928a2396414e63ec5f76ef58",
+          "digest": "e403e23a6ec167ec5553d998df83f5bc3a2f8964dc4c3a41dd333905e850f555",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-align-stock-board-panels-a14b76a-build2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "export VITE_MARKET_BREADTH=true && npm run lint && node --test scripts/stock-sidebar.test.mjs scripts/chart.test.mjs && SHOTS=shots node scripts/stock-sidebar.browser.mjs && node scripts/chart.browser.mjs",
+          "buildCommand": "npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-a14b76a.tar.gz -C dist .",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-a14b76a.tar.gz",
+          "artifact": "4d4d585a8b423fed4db8fdeca060cc76c45483d1749123f1dddcc1405693c3fd",
+          "base": "55b5bedc8dd2b896109725eaca726e46672a4227",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "web-a14b76a-20261215-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-15T21:02:30+08:00，web-a14b76a-20261215-01"
+        }
+      ]
+    }
+  }
+}

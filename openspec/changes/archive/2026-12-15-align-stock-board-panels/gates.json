@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "change": "align-stock-board-panels",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "对，就是左右面板上下对齐，每行一只股票，显示数量根据窗口高度自适应，按这个方案做吧",
+      "scope": "9c89c8ee36e6f3d9c5a930865a3843e0a83717f425990e8ae984d447bb13d6ba"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-15",
+      "status": "approved",
+      "scope": "5de768f867bdaaee726228b195c1a19f209d7a770b00d88478e2c1c786ed6664",
+      "reference": "用户回复「可以」确认 TD v1、任务 1.1–1.3 及前端基线 55b5bed"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「可以」确认验收通过，并将 a14b76a 发布到生产环境",
+      "scope": "2020e15d315f71f32bb6226196e979e5b531dd9e27055829acc7f5337c16ae3c"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-15",
+      "reference": "用户回复「可以」确认验收通过，并将 a14b76a 发布到生产环境",
+      "scope": "d7021147a2be7d6ecc3ab0b06974880a10063e2d4c0e6c1cd6c9d3acae733997"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "unit": "pass",
+    "lint": "pass",
+    "sidebar-browser": "pass",
+    "chart-browser": "pass",
+    "build": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "export VITE_MARKET_BREADTH=true && npm run lint && node --test scripts/stock-sidebar.test.mjs scripts/chart.test.mjs && SHOTS=shots node scripts/stock-sidebar.browser.mjs && node scripts/chart.browser.mjs",
+      "buildCommand": "npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-a14b76a.tar.gz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-a14b76a.tar.gz",
+      "artifact": "4d4d585a8b423fed4db8fdeca060cc76c45483d1749123f1dddcc1405693c3fd",
+      "base": "55b5bedc8dd2b896109725eaca726e46672a4227",
+      "environment": "prod",
+      "guard": "mutex",
+      "attempt": "web-a14b76a-20261215-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-15T21:02:30+08:00，web-a14b76a-20261215-01"
+    }
+  }
+}
