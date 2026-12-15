@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "change": "paginate-stock-sidebar",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "方案 B 吧，按这个方案做",
+      "scope": "68eebc3246b5b7deb6414fd4b6792fd883bc488f6173d3c3a9db97e00878ea5c"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-15",
+      "reference": "是的",
+      "status": "approved",
+      "scope": "c3e40d0dbb273288d9de474f109c6941bc9182dd3ae3e009060ccb42018aa05b"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-15",
+      "repo": "QuantLab",
+      "scope": "56f34b82c7b26c993a85879c74c379eea3fd0fe296dd68e8e193355840ee89d6",
+      "reference": "通过",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-15",
+      "repo": "QuantLab-FE",
+      "scope": "eeeb5566b29ec5b7510d28177ca1950a49d4587904c919df7c32ab6866cc444e",
+      "reference": "通过",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-15",
+      "repo": "QuantLab",
+      "scope": "edf53474289edcdc9d8724627c6709284adf3d663b6a35a41c383628436cec22",
+      "reference": "嗯",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-15",
+      "repo": "QuantLab-FE",
+      "scope": "badf27e4c32669120ff2fef4eae1aed1e4e12f7d7ddf1fcad91d1592e8ce4fb1",
+      "reference": "嗯",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "sidebar-postgres": "pass",
+    "sidebar-rpc": "pass",
+    "sidebar-gateway": "pass",
+    "sidebar-live": "pass",
+    "market-gateway-vet": "pass",
+    "frontend-lint": "pass",
+    "frontend-unit": "pass",
+    "sidebar-browser": "pass",
+    "quote-layout": "pass",
+    "chart": "pass",
+    "backend-build": "pass",
+    "frontend-build": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "go test -tags breadthfeed -count=1 -v ./app/market/... ./app/gateway/... && go vet -tags breadthfeed ./app/market/... ./app/gateway/... && GOFLAGS=-tags=breadthfeed python3 /Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar/integration/run.py /private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test3 /private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-test1",
+      "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64; mkdir -p bin && go build -tags breadthfeed -trimpath -o bin/market ./app/market && go build -trimpath -o bin/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf services-ed08f03.tar.gz -C bin market gateway",
+      "dependencyLock": "3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+      "result": "pass",
+      "file": "services-ed08f03.tar.gz",
+      "artifact": "e15d9ac6d51aeac6be50d00da1107b72ab53e6626035412a5f3022f63c0ec080",
+      "environment": "production",
+      "base": "33bca1a9bf28332933e29dd6c5ffef695cf292e6",
+      "guard": "mutex",
+      "attempt": "pages-ed08f03-81d0431-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 生产回执 pages-ed08f03-81d0431-01 QuantLab"
+    },
+    "QuantLab-FE": {
+      "commit": "81d04316f67af47d053f614183cb74de52296fef",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "export VITE_MARKET_BREADTH=true SHOTS=shots; mkdir -p shots; export PLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs; npm ci --offline --no-audit --no-fund && npm run lint && node --test scripts/*.test.mjs && node --test scripts/stock-sidebar.browser.mjs && python3 /Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar/integration/run.py /private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test1 /private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-test1 && node scripts/quote-layout.browser.mjs && node scripts/chart.browser.mjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-81d0431.tar.gz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-81d0431.tar.gz",
+      "artifact": "e24a48fc460a1922ea488875c1f0b3adb9f94f8fc134480a23e6fb5743f4bfa5",
+      "environment": "production",
+      "base": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+      "guard": "mutex",
+      "attempt": "pages-ed08f03-81d0431-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 生产回执 pages-ed08f03-81d0431-01 QuantLab-FE"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "change": "paginate-stock-sidebar",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "paginate-stock-sidebar",
+          "generation": 1,
+          "base": "33bca1a9bf28332933e29dd6c5ffef695cf292e6",
+          "path": "/Users/agoxq/.codex/worktrees/sidebar-pages-1215/QuantLab",
+          "branch": "codex/paginate-stock-sidebar-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+          "tree": "d2e8a3223f2da034e4901974aa7cfbffb2ee636f",
+          "digest": "1188ed15889ac535811e65730eaec5cd2ea84a76d62b9277690cf1f1957f0258",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test1",
+          "run": 1
+        },
+        {
+          "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+          "tree": "d2e8a3223f2da034e4901974aa7cfbffb2ee636f",
+          "digest": "1188ed15889ac535811e65730eaec5cd2ea84a76d62b9277690cf1f1957f0258",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-build2",
+          "run": 2
+        },
+        {
+          "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+          "tree": "d2e8a3223f2da034e4901974aa7cfbffb2ee636f",
+          "digest": "1188ed15889ac535811e65730eaec5cd2ea84a76d62b9277690cf1f1957f0258",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test3",
+          "run": 3
+        },
+        {
+          "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+          "tree": "d2e8a3223f2da034e4901974aa7cfbffb2ee636f",
+          "digest": "1188ed15889ac535811e65730eaec5cd2ea84a76d62b9277690cf1f1957f0258",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-build4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "ed08f03b8e844cf9f55d0da6162ef39f264eab2f",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -tags breadthfeed -count=1 -v ./app/market/... ./app/gateway/... && go vet -tags breadthfeed ./app/market/... ./app/gateway/... && GOFLAGS=-tags=breadthfeed python3 /Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar/integration/run.py /private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test3 /private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-test1",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64; mkdir -p bin && go build -tags breadthfeed -trimpath -o bin/market ./app/market && go build -trimpath -o bin/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf services-ed08f03.tar.gz -C bin market gateway",
+          "dependencyLock": "3f28ece6e588e2455e73e4a4ccb1f52cc05a0208fc22fc94038102f3c437de70",
+          "result": "pass",
+          "file": "services-ed08f03.tar.gz",
+          "artifact": "e15d9ac6d51aeac6be50d00da1107b72ab53e6626035412a5f3022f63c0ec080",
+          "environment": "production",
+          "base": "33bca1a9bf28332933e29dd6c5ffef695cf292e6",
+          "guard": "mutex",
+          "attempt": "pages-ed08f03-81d0431-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执 pages-ed08f03-81d0431-01 QuantLab"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "paginate-stock-sidebar",
+          "generation": 1,
+          "base": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+          "path": "/Users/agoxq/.codex/worktrees/sidebar-pages-1215/QuantLab-FE",
+          "branch": "codex/paginate-stock-sidebar-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "81d04316f67af47d053f614183cb74de52296fef",
+          "tree": "f2096220fed337716eaf4f9981d2c97fbaa66434",
+          "digest": "5a9c28dc5b7ee643022a2af9382115b1e94cbe12d52b3b0f5d84bac43bb86eaa",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-test1",
+          "run": 1
+        },
+        {
+          "commit": "81d04316f67af47d053f614183cb74de52296fef",
+          "tree": "f2096220fed337716eaf4f9981d2c97fbaa66434",
+          "digest": "5a9c28dc5b7ee643022a2af9382115b1e94cbe12d52b3b0f5d84bac43bb86eaa",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-build2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "81d04316f67af47d053f614183cb74de52296fef",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "export VITE_MARKET_BREADTH=true SHOTS=shots; mkdir -p shots; export PLAYWRIGHT_MODULE=/Users/agoxq/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs; npm ci --offline --no-audit --no-fund && npm run lint && node --test scripts/*.test.mjs && node --test scripts/stock-sidebar.browser.mjs && python3 /Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-stock-sidebar/integration/run.py /private/tmp/QuantLab-paginate-stock-sidebar-ed08f03-test1 /private/tmp/QuantLab-FE-paginate-stock-sidebar-81d0431-test1 && node scripts/quote-layout.browser.mjs && node scripts/chart.browser.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web-81d0431.tar.gz -C dist .",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-81d0431.tar.gz",
+          "artifact": "e24a48fc460a1922ea488875c1f0b3adb9f94f8fc134480a23e6fb5743f4bfa5",
+          "environment": "production",
+          "base": "a14b76a533b47aefb6229ee0bce018df673d5dfb",
+          "guard": "mutex",
+          "attempt": "pages-ed08f03-81d0431-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执 pages-ed08f03-81d0431-01 QuantLab-FE"
+        }
+      ]
+    }
+  }
+}
