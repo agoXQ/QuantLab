@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "change": "add-quantlab-mcp-skills",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-15",
+      "scope": "72ca7e819a08ae0459b63b4c9f4e977bc9c76f078396e608a6c88f3d8b2877a0",
+      "reference": "2026-12-15 用户原话“这三个决策就先按你的建议来，PRD确认，接下来帮我写一份详细的技术设计文档，并拆解开发任务。”"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-15",
+      "status": "approved",
+      "reference": "2026-12-15 用户原话“技术设计和开发任务确认，就按这个方案开始开发吧。”",
+      "scope": "86946d3095c197257526eb792d3dc6bb972c15823ebc87623e8aef59c15c2672"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-16",
+      "scope": "5c9139781bea442cc800e56c1e5b4d34d9cc06ee0c8668c155a29298690f2c41",
+      "reference": "PRD v0.2 仅调整保存确认优先级。用户原话“可以，就按这个方案改吧，优先在 Agent 对话框里确认保存，不支持的客户端再走网页确认。”"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-16",
+      "status": "approved",
+      "reference": "2026-12-16 TD v0.2 第 4.1 节及任务 8.1–8.5，用户原话“确认新版设计与任务，按上述方案开发”。",
+      "scope": "5dad0e6427f45d88b5f57c3358dfa127c609fc9c5e2d9198d52c6aa9b4ee8861"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-16",
+      "status": "approved",
+      "reference": "2026-12-16 用户原话“确认 v0.3 与任务，采用本机 Nginx 方案”",
+      "scope": "24833140dde2540182111f896848c785975050a0f80a4849c0d475a1aa4f865f"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-16",
+      "reference": "2026-12-16 用户原话“验收这两个版本，按上述范围直接发布”。QuantLab 1802450 (8ca79e5f)、QuantLab-FE 749021e (0f7af089)，quantlab.wang 生产，按 v0.3 测试报告及备份试恢复、独立 OAuth 库、迁移、Nginx mTLS、相关服务重启和前端切换范围授权，失败停止并安全回切。",
+      "scope": "862fdacc69bcc84950e23126427be2ee2265349fac35aeccda56d0d3438ce83d",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-16",
+      "reference": "2026-12-16 用户原话“验收这两个版本，按上述范围直接发布”。QuantLab 1802450 (8ca79e5f)、QuantLab-FE 749021e (0f7af089)，quantlab.wang 生产，按 v0.3 测试报告及备份试恢复、独立 OAuth 库、迁移、Nginx mTLS、相关服务重启和前端切换范围授权，失败停止并安全回切。",
+      "scope": "bb74fe19e5d0ca9c2d11a9f6422a4fe8ec47f438933dd3c975e833cbafffa3d2",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-16",
+      "reference": "2026-12-16 用户原话“验收这两个版本，按上述范围直接发布”。QuantLab 1802450 (8ca79e5f)、QuantLab-FE 749021e (0f7af089)，quantlab.wang 生产，按 v0.3 测试报告及备份试恢复、独立 OAuth 库、迁移、Nginx mTLS、相关服务重启和前端切换范围授权，失败停止并安全回切。",
+      "scope": "c74724a6054ba97b9b54c9df8c9527236181ec8ffdf059f6406cca5978d50060",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-16",
+      "reference": "2026-12-16 用户原话“验收这两个版本，按上述范围直接发布”。QuantLab 1802450 (8ca79e5f)、QuantLab-FE 749021e (0f7af089)，quantlab.wang 生产，按 v0.3 测试报告及备份试恢复、独立 OAuth 库、迁移、Nginx mTLS、相关服务重启和前端切换范围授权，失败停止并安全回切。",
+      "scope": "309b9a9e1a52d0eeba3f2470c1018f0a40e3d0c0c4e4e8789e2ee2dfd7039767",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项及第十二批"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.6 项"
+    },
+    "6.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 6.1 项"
+    },
+    "1.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 1.7 项"
+    },
+    "1.8": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 1.8 项及第十二批"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 2.3 项"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 2.4 项"
+    },
+    "6.2": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 6.2 项"
+    },
+    "6.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二批 第 6.4 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 3.3 项"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 3.4 项及第十二批"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 3.5 项"
+    },
+    "6.3": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第三批 第 6.3 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.2 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.3 项"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.4 项"
+    },
+    "4.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.5 项"
+    },
+    "4.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.6 项"
+    },
+    "4.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第四批 第 4.7 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第五批 第 5.1 项"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第五批 第 5.2 项"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第五批 第 5.3 项"
+    },
+    "5.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第五批 第 5.4 项"
+    },
+    "6.5": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第五批 第 6.5 项"
+    },
+    "6.6": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第六批 第 6.6 项"
+    },
+    "6.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第六批 第 6.7 项"
+    },
+    "6.8": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第六批 第 6.8 项"
+    },
+    "8.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十三批 第 8.1 项"
+    },
+    "8.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十三批 第 8.2 项"
+    },
+    "8.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十三批 第 8.3 项"
+    },
+    "8.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十三批 第 8.4 项"
+    },
+    "8.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十三批 第 8.5 项"
+    },
+    "7.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十四批 第 7.1 项"
+    },
+    "7.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十四批 第 7.2 项"
+    },
+    "7.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十四批 第 7.3 项"
+    },
+    "7.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十四批 第 7.4 项"
+    },
+    "9.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第十四批 第 9.1 项"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "AC-1.5": "pass",
+    "AC-1.6": "pass",
+    "AC-1.7": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "AC-2.4": "pass",
+    "AC-2.5": "pass",
+    "AC-2.6": "pass",
+    "AC-2.7": "pass",
+    "AC-2.8": "pass",
+    "AC-2.9": "pass",
+    "AC-3.1": "pass",
+    "AC-3.2": "pass",
+    "AC-3.3": "pass",
+    "AC-3.4": "pass",
+    "AC-3.5": "pass",
+    "AC-3.6": "pass",
+    "AC-3.7": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "18024504e66dd588996fac0c664ada5068d13591",
+      "base": "020d71f7f183929b23d007ebde826dda6adfecd6",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "sh .devflow/skills/deploy/scripts/test-baseline.sh && python3 deploy/production/mcp/test_release.py && bash deploy/production/mcp/test-bootstrap.sh && sh deploy/production/mcp/test-proxy.sh && go test -tags breadthfeed ./app/market/... && go test ./app/mcp/... ./app/backtest/... ./app/gateway/... ./app/strategy/... ./app/formula/... ./pkg/privatecommand && go vet -tags=integration ./app/mcp/... ./app/backtest/tests ./app/gateway/interfaces/handler && node --test distribution/skills/evaluation.test.mjs && python3 -m unittest distribution.test_release distribution.test_score && GIN_MODE=release MCP_BROWSER_ROOT=\"$(cd ../QuantLab-FE && pwd)\" PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" sh app/mcp/test-postgres.sh",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1; mkdir -p stage/bin && go build -trimpath -tags breadthfeed -o stage/bin/market ./app/market && for s in strategy backtest gateway mcp; do go build -trimpath -o stage/bin/$s ./app/$s || exit 1; done && cp -R deploy/production/mcp stage/ && cp app/backtest/migrations/0003_mcp.sql app/mcp/infrastructure/oauth/schema.sql stage/mcp/ && tar czf mcp-1802450.tgz -C stage .",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "mcp-1802450.tgz",
+      "artifact": "8ca79e5f089e3bb4b6a4f1ab68c90c4c3120b63d107c3bea7ad7a4aee6c5f709",
+      "attempt": "mcp-1802450-749021e-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-16T00:50:00+08:00 mcp-1802450-749021e-01 CUTOVER_OK"
+    },
+    "QuantLab-FE": {
+      "commit": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+      "base": "81d04316f67af47d053f614183cb74de52296fef",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline --no-audit --no-fund && sh .devflow/skills/deploy/scripts/test-baseline.sh && bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh && node --test scripts/mcp.test.mjs scripts/stock-sidebar.test.mjs && PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" node --test scripts/mcp.browser.mjs && npm run test:formula",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && test -s dist/index.html && (cd dist && find . -type f | LC_ALL=C sort | while read -r f; do shasum -a 256 \"$f\"; done) >WEB.sha256 && COPYFILE_DISABLE=1 tar czf web-749021e.tgz -C dist .",
+      "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web-749021e.tgz",
+      "artifact": "0f7af089ee6af5fa84f11722f1bf69ac3f0931078ab4f1da4061e5ba1c4cfef2",
+      "attempt": "mcp-1802450-749021e-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-16T00:50:00+08:00 mcp-1802450-749021e-01 CUTOVER_OK"
+    }
+  }
+}

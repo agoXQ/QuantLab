@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "change": "add-quantlab-mcp-skills",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-quantlab-mcp-skills",
+          "generation": 1,
+          "base": "452edca6738adffef5eec5128668761be89f2915",
+          "path": "/Users/agoxq/.codex/worktrees/ql-mcp-1215/QuantLab",
+          "branch": "codex/add-quantlab-mcp-skills-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-quantlab-mcp-skills"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-quantlab-mcp-skills",
+          "generation": 2,
+          "base": "020d71f7f183929b23d007ebde826dda6adfecd6",
+          "path": "/Users/agoxq/.codex/worktrees/ql-mcp-1216/QuantLab",
+          "branch": "codex/add-quantlab-mcp-skills-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-quantlab-mcp-skills",
+          "reason": "按用户决定将 MCP 前后端已复核提交迁入最新 origin/dev，保留线上股票分页"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "18024504e66dd588996fac0c664ada5068d13591",
+          "tree": "f2c30947497d7a3755857df2b02f3ad2764ee0ba",
+          "digest": "1c7556c37c3afbe413ab99e271235f1884e7b25bec7b062bf9b8438c5e13ad53",
+          "generation": 2,
+          "path": "/private/tmp/add-quantlab-mcp-skills-1802450-749021e/test/QuantLab",
+          "run": 1
+        },
+        {
+          "commit": "18024504e66dd588996fac0c664ada5068d13591",
+          "tree": "f2c30947497d7a3755857df2b02f3ad2764ee0ba",
+          "digest": "1c7556c37c3afbe413ab99e271235f1884e7b25bec7b062bf9b8438c5e13ad53",
+          "generation": 2,
+          "path": "/private/tmp/add-quantlab-mcp-skills-1802450-749021e/build/QuantLab",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "18024504e66dd588996fac0c664ada5068d13591",
+          "base": "020d71f7f183929b23d007ebde826dda6adfecd6",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "sh .devflow/skills/deploy/scripts/test-baseline.sh && python3 deploy/production/mcp/test_release.py && bash deploy/production/mcp/test-bootstrap.sh && sh deploy/production/mcp/test-proxy.sh && go test -tags breadthfeed ./app/market/... && go test ./app/mcp/... ./app/backtest/... ./app/gateway/... ./app/strategy/... ./app/formula/... ./pkg/privatecommand && go vet -tags=integration ./app/mcp/... ./app/backtest/tests ./app/gateway/interfaces/handler && node --test distribution/skills/evaluation.test.mjs && python3 -m unittest distribution.test_release distribution.test_score && GIN_MODE=release MCP_BROWSER_ROOT=\"$(cd ../QuantLab-FE && pwd)\" PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" sh app/mcp/test-postgres.sh",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1; mkdir -p stage/bin && go build -trimpath -tags breadthfeed -o stage/bin/market ./app/market && for s in strategy backtest gateway mcp; do go build -trimpath -o stage/bin/$s ./app/$s || exit 1; done && cp -R deploy/production/mcp stage/ && cp app/backtest/migrations/0003_mcp.sql app/mcp/infrastructure/oauth/schema.sql stage/mcp/ && tar czf mcp-1802450.tgz -C stage .",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "mcp-1802450.tgz",
+          "artifact": "8ca79e5f089e3bb4b6a4f1ab68c90c4c3120b63d107c3bea7ad7a4aee6c5f709",
+          "attempt": "mcp-1802450-749021e-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T00:50:00+08:00 mcp-1802450-749021e-01 CUTOVER_OK"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-quantlab-mcp-skills",
+          "generation": 1,
+          "base": "d3555ec5f42ee85bd53f4b5adb5207adc88c4a53",
+          "path": "/Users/agoxq/.codex/worktrees/ql-mcp-1215/QuantLab-FE",
+          "branch": "codex/add-quantlab-mcp-skills-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-quantlab-mcp-skills"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-quantlab-mcp-skills",
+          "generation": 2,
+          "base": "81d04316f67af47d053f614183cb74de52296fef",
+          "path": "/Users/agoxq/.codex/worktrees/ql-mcp-1216/QuantLab-FE",
+          "branch": "codex/add-quantlab-mcp-skills-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-quantlab-mcp-skills",
+          "reason": "按用户决定将 MCP 前后端已复核提交迁入最新 origin/dev，保留线上股票分页"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+          "tree": "3991b1bff531733a4464fd6351a2676063aa1f1b",
+          "digest": "4771c52b256924325ea3d296f7e99e37a4e409374688dae0f3a4ff48f3b8292c",
+          "generation": 2,
+          "path": "/private/tmp/add-quantlab-mcp-skills-1802450-749021e/test/QuantLab-FE",
+          "run": 1
+        },
+        {
+          "commit": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+          "tree": "3991b1bff531733a4464fd6351a2676063aa1f1b",
+          "digest": "4771c52b256924325ea3d296f7e99e37a4e409374688dae0f3a4ff48f3b8292c",
+          "generation": 2,
+          "path": "/private/tmp/add-quantlab-mcp-skills-1802450-749021e/build/QuantLab-FE",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "749021e2ad04340d9ecd1db60d1ec76cbae6bb1a",
+          "base": "81d04316f67af47d053f614183cb74de52296fef",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "npm ci --offline --no-audit --no-fund && sh .devflow/skills/deploy/scripts/test-baseline.sh && bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh && node --test scripts/mcp.test.mjs scripts/stock-sidebar.test.mjs && PLAYWRIGHT_MODULE=\"$HOME/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs\" node --test scripts/mcp.browser.mjs && npm run test:formula",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run lint && VITE_MARKET_BREADTH=true npm run build && test -s dist/index.html && (cd dist && find . -type f | LC_ALL=C sort | while read -r f; do shasum -a 256 \"$f\"; done) >WEB.sha256 && COPYFILE_DISABLE=1 tar czf web-749021e.tgz -C dist .",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web-749021e.tgz",
+          "artifact": "0f7af089ee6af5fa84f11722f1bf69ac3f0931078ab4f1da4061e5ba1c4cfef2",
+          "attempt": "mcp-1802450-749021e-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-16T00:50:00+08:00 mcp-1802450-749021e-01 CUTOVER_OK"
+        }
+      ]
+    }
+  }
+}
