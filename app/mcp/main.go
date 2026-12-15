@@ -21,6 +21,21 @@ import (
 	"google.golang.org/grpc"
 )
 
+// During emergency recovery the control channel and workers keep running.
+// Only revocation remains exposed over HTTP.
+func routesFor(config transport.Config, store oauth.Store, recovery bool) http.Handler {
+	routes := http.NewServeMux()
+	if config.Enabled {
+		if recovery {
+			routes.Handle("POST /oauth/revoke", store.Handler())
+			return routes
+		}
+		routes.Handle("/oauth/", store.Handler())
+	}
+	routes.Handle("/", transport.Handler(config, nil))
+	return routes
+}
+
 func main() {
 	base := os.Getenv("MCP_PUBLIC_ORIGIN")
 	u, err := url.Parse(base)
@@ -33,7 +48,8 @@ func main() {
 	}
 	config := transport.Config{Enabled: os.Getenv("MCP_ENABLED") == "true", Origin: base, Issuer: base, Resource: base + "/mcp"}
 
-	routes := http.NewServeMux()
+	recovery := os.Getenv("MCP_RECOVERY_ONLY") == "true"
+	var store oauth.Store
 	if config.Enabled {
 		secret := os.Getenv("MCP_TOKEN_SECRET")
 		dsn := os.Getenv("MCP_DB_DSN")
@@ -48,35 +64,34 @@ func main() {
 		if db.Ping() != nil {
 			log.Fatal("MCP database unreachable")
 		}
-		store := oauth.Store{DB: db, Secret: []byte(secret), Resource: config.Resource}
-		if target := os.Getenv("MCP_CONTROL_ADDR"); target != "" {
-			go func() { log.Fatal(control.Serve(target, store)) }()
-		}
-		creds, err := control.TLSCredentials(false, "quantlab-user.internal")
-		if err != nil {
-			log.Fatal(err)
-		}
-		address := os.Getenv("MCP_USER_ADDR")
-		if address == "" {
-			log.Fatal("MCP_USER_ADDR is required")
-		}
-		conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(creds))
-		if err != nil {
-			log.Fatal(err)
-		}
-		defer conn.Close()
-		config.Auth = transport.AccountAuth(store, userpb.NewUserServiceClient(conn))
-		if addr := os.Getenv("MCP_FORMULA_ADDR"); addr != "" {
-			creds, e := control.TLSCredentials(false, "quantlab-formula.internal")
-			if e != nil {
-				log.Fatal(e)
+		store = oauth.Store{DB: db, Secret: []byte(secret), Resource: config.Resource}
+		if !recovery {
+			creds, err := control.TLSCredentials(false, "quantlab-user.internal")
+			if err != nil {
+				log.Fatal(err)
 			}
-			f, e := grpc.NewClient(addr, grpc.WithTransportCredentials(creds))
-			if e != nil {
-				log.Fatal(e)
+			address := os.Getenv("MCP_USER_ADDR")
+			if address == "" {
+				log.Fatal("MCP_USER_ADDR is required")
 			}
-			defer f.Close()
-			config.Formula = formulapb.NewFormulaServiceClient(f)
+			conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(creds))
+			if err != nil {
+				log.Fatal(err)
+			}
+			defer conn.Close()
+			config.Auth = transport.AccountAuth(store, userpb.NewUserServiceClient(conn))
+			if addr := os.Getenv("MCP_FORMULA_ADDR"); addr != "" {
+				creds, e := control.TLSCredentials(false, "quantlab-formula.internal")
+				if e != nil {
+					log.Fatal(e)
+				}
+				f, e := grpc.NewClient(addr, grpc.WithTransportCredentials(creds))
+				if e != nil {
+					log.Fatal(e)
+				}
+				defer f.Close()
+				config.Formula = formulapb.NewFormulaServiceClient(f)
+			}
 		}
 		if addr := os.Getenv("MCP_STRATEGY_ADDR"); addr != "" {
 			creds, e := control.TLSCredentials(false, "quantlab-strategy.internal")
@@ -89,7 +104,7 @@ func main() {
 			}
 			defer f.Close()
 			config.Strategy = strategy.NewStrategyServiceClient(f)
-			config.SaveEnabled = os.Getenv("MCP_SAVE_ENABLED") == "true"
+			config.SaveEnabled = !recovery && os.Getenv("MCP_SAVE_ENABLED") == "true"
 			if config.SaveEnabled && !privatecommand.Enabled() {
 				log.Fatal("MCP_SAVE_SECRET required for strategy writes")
 			}
@@ -112,12 +127,16 @@ func main() {
 			}
 			defer conn.Close()
 			config.Backtest = bt.NewBacktestServiceClient(conn)
+			config.StopCompare = os.Getenv("MCP_COMPARE_ENABLED") != "true"
 			config.StopRuns = os.Getenv("MCP_RUN_ENABLED") != "true"
 			go transport.RunCompute(context.Background(), store, config.Backtest)
 		}
-		routes.Handle("/oauth/", store.Handler())
+		if target := os.Getenv("MCP_CONTROL_ADDR"); target != "" {
+			service := &control.Service{Store: store, StopGrants: recovery, StopSaves: !config.SaveEnabled}
+			go func() { log.Fatal(control.Serve(target, service)) }()
+		}
 	}
-	routes.Handle("/", transport.Handler(config, nil))
+	routes := routesFor(config, store, recovery)
 	srv := http.Server{Addr: addr, Handler: routes, ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
 	log.Fatal(srv.ListenAndServe())
 }

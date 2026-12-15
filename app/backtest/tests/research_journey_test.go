@@ -44,6 +44,11 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 	ctx := t.Context()
 	s := h.store
 	sc.StrategyResolver = syncsvc.NewGRPCResolver(journeyConn{conn})
+	var refused bool
+	check(t, s.DB.QueryRowContext(ctx, "SELECT count(*)=2 FROM mcp.oauth_transactions WHERE client_id=$1 AND decided_at IS NOT NULL", h.principal.Client).Scan(&refused))
+	if !refused {
+		t.Error("missing decline before new consent")
+	}
 	web := httptest.NewServer(handler.ConfirmationFixture(cp.NewMCPControlClient(conn), h.principal.Owner))
 	defer web.Close()
 	worker := sp.NewStrategyServiceClient(conn)
@@ -96,6 +101,9 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		h.stopped.Store(true)
 		paused := call("capabilities", obj{})
 		for _, name := range paused["available"].([]any) {
+			if name == "backtest_compare" {
+				t.Error("compare exposed during independent rollback")
+			}
 			if name == "strategy_save" || name == "backtest_run" || name == "backtest_preview" {
 				t.Fatal("write tool enabled while draining", name)
 			}

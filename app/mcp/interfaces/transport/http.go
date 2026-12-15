@@ -14,6 +14,7 @@ import (
 
 type Config struct {
 	Backtest                 bt.BacktestServiceClient
+	StopCompare              bool
 	StopRuns                 bool
 	DrainOnly                bool
 	SaveEnabled              bool
@@ -50,6 +51,7 @@ func Handler(c Config, server *mcp.Server) http.Handler {
 				a.Formula = c.Formula
 				a.Backtest = c.Backtest
 				a.StopRuns = c.StopRuns
+				a.StopCompare = c.StopCompare
 				if c.Backtest != nil && a.Store != nil {
 					a.Entitled = append(a.Entitled, "backtest:read", "backtest:run", "strategy:read")
 					if a.allows("backtest:run") {

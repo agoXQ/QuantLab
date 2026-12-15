@@ -72,19 +72,30 @@ func researchTLS(t *testing.T, db *sql.DB, owner int64, tasks int) *researchHTTP
 	p := oauth.Principal{Owner: owner, Client: uuid.NewString(), Scopes: []string{"research:guide", "strategy:read", "strategy:write", "backtest:run", "backtest:read"}}
 	_, e := db.Exec("INSERT INTO mcp.compute_limits VALUES($1,$2,now()+interval '1 hour')", p.Owner, tasks)
 	check(t, e)
-	const callback = "http://127.0.0.1:9101/callback"
-	check(t, s.Register(p.Client, callback))
-	v := strings.Repeat("X", 48)
-	digest := sha256.Sum256([]byte(v))
-	id, e := s.Begin(oauth.Login{Client: p.Client, Callback: callback, Resource: s.Resource, State: "state", Challenge: base64.RawURLEncoding.EncodeToString(digest[:]), Scopes: p.Scopes})
-	check(t, e)
-	_, e = s.Bind(id, p.Owner)
-	check(t, e)
-	dest, e := s.Decide(id, p.Owner, oauth.Decision{Approve: true, Minutes: 15, Tasks: tasks, Scopes: p.Scopes})
-	check(t, e)
-	u, e := url.Parse(dest)
-	check(t, e)
-	res, e := h.server.Client().PostForm(h.server.URL+"/oauth/token", url.Values{"grant_type": {"authorization_code"}, "client_id": {p.Client}, "redirect_uri": {callback}, "resource": {s.Resource}, "code_verifier": {v}, "code": {u.Query().Get("code")}})
+	h.principal = p
+	return h
+}
+func (h *researchHTTPS) login(t *testing.T, tasks int, web string) {
+	s, p := h.store, h.principal
+	callback := "http://127.0.0.1:9101/callback"
+	var code, v string
+	if web != "" {
+		p.Client, callback, v, code = h.authorize(t, web, tasks)
+	} else {
+		check(t, s.Register(p.Client, callback))
+		v = strings.Repeat("X", 48)
+		digest := sha256.Sum256([]byte(v))
+		id, e := s.Begin(oauth.Login{Client: p.Client, Callback: callback, Resource: s.Resource, State: "state", Challenge: base64.RawURLEncoding.EncodeToString(digest[:]), Scopes: p.Scopes})
+		check(t, e)
+		_, e = s.Bind(id, p.Owner)
+		check(t, e)
+		dest, e := s.Decide(id, p.Owner, oauth.Decision{Approve: true, Minutes: 15, Tasks: tasks, Scopes: p.Scopes})
+		check(t, e)
+		u, e := url.Parse(dest)
+		check(t, e)
+		code = u.Query().Get("code")
+	}
+	res, e := h.server.Client().PostForm(h.server.URL+"/oauth/token", url.Values{"grant_type": {"authorization_code"}, "client_id": {p.Client}, "redirect_uri": {callback}, "resource": {s.Resource}, "code_verifier": {v}, "code": {code}})
 	check(t, e)
 	defer res.Body.Close()
 	var pair struct {
@@ -95,14 +106,14 @@ func researchTLS(t *testing.T, db *sql.DB, owner int64, tasks int) *researchHTTP
 		t.Fatal("code exchange failed", res.StatusCode)
 	}
 	h.access = pair.Access
-	check(t, db.QueryRow("SELECT id FROM mcp.grants WHERE client_id=$1", p.Client).Scan(&p.Grant))
+	check(t, s.DB.QueryRow("SELECT id FROM mcp.grants WHERE client_id=$1", p.Client).Scan(&p.Grant))
 	h.principal = p
-	return h
 }
 func (h *researchHTTPS) serve(t *testing.T, client bt.BacktestServiceClient, conn *grpc.ClientConn) func() *mcp.ClientSession {
 	s := h.store
 	cfg := transport.Config{Formula: fp.NewFormulaServiceClient(conn), Strategy: sp.NewStrategyServiceClient(conn), SaveEnabled: true, Enabled: true, Resource: s.Resource, Origin: h.server.URL, Issuer: h.server.URL, Backtest: client, Auth: transport.AccountAuth(s, localAccount{owner: h.principal.Owner})}
 	normal := transport.Handler(cfg, nil)
+	cfg.StopCompare = true
 	cfg.StopRuns = true
 	cfg.SaveEnabled = false
 	cfg.DrainOnly = true

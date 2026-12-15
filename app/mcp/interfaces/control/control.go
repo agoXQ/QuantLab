@@ -24,7 +24,8 @@ import (
 
 type Service struct {
 	pb.UnimplementedMCPControlServer
-	Store oauth.Store
+	Store                 oauth.Store
+	StopGrants, StopSaves bool
 }
 
 var unavailable = status.Error(codes.Unavailable, "control temporarily unavailable")
@@ -40,6 +41,9 @@ func (s *Service) GetConsent(_ context.Context, in *pb.Subject) (*pb.Consent, er
 func (s *Service) DecideConsent(_ context.Context, in *pb.Decision) (*pb.Redirect, error) {
 	if in.Subject == nil {
 		return nil, missing
+	}
+	if in.Approve && s.StopGrants {
+		return nil, unavailable
 	}
 	location, e := s.Store.Decide(in.Subject.Id, in.Subject.Owner, oauth.Decision{Approve: in.Approve, Scopes: in.Scopes, Minutes: int(in.Minutes), Tasks: int(in.Tasks)})
 	if e != nil {
@@ -116,7 +120,7 @@ func TLSCredentials(server bool, host string) (credentials.TransportCredentials,
 	}
 	return credentials.NewTLS(cfg), nil
 }
-func Serve(addr string, store oauth.Store) error {
+func Serve(addr string, service *Service) error {
 	creds, e := Credentials(true)
 	if e != nil {
 		return e
@@ -126,7 +130,7 @@ func Serve(addr string, store oauth.Store) error {
 		return e
 	}
 	server := grpc.NewServer(grpc.Creds(creds))
-	pb.RegisterMCPControlServer(server, &Service{Store: store})
+	pb.RegisterMCPControlServer(server, service)
 	return server.Serve(listener)
 }
 func (s *Service) ListAudit(ctx context.Context, in *pb.AuditQuery) (*pb.AuditPage, error) {

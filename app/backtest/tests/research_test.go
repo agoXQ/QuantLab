@@ -68,30 +68,35 @@ func TestResearchTools(t *testing.T) {
 	ctx := t.Context()
 	scopes := []string{"backtest:run", "backtest:read", "strategy:read"}
 	access := transport.Access{Backtest: bt.NewBacktestServiceClient(nil), Owner: 8, Active: true, Granted: scopes, Entitled: scopes, Principal: oauth.Principal{Owner: 8}, Store: &oauth.Store{}, Origin: "https://ql.example", Secret: make([]byte, 32)}
-	a, b := mcp.NewInMemoryTransports()
-	ss, e := transport.ResearchServer(access).Connect(ctx, a, nil)
-	if e != nil {
-		t.Fatal(e)
-	}
-	defer ss.Close()
-	cs, e := mcp.NewClient(&mcp.Implementation{Name: "research", Version: "1"}, nil).Connect(ctx, b, nil)
-	if e != nil {
-		t.Fatal(e)
-	}
-	defer cs.Close()
-	list, e := cs.ListTools(ctx, nil)
-	if e != nil {
-		t.Fatal(e)
-	}
-	for _, name := range []string{"backtest_preview", "backtest_run", "backtest_cancel", "backtest_status", "backtest_list", "operation_get", "backtest_report", "backtest_details", "backtest_compare"} {
-		found := false
-		for _, tool := range list.Tools {
-			if tool.Name == name {
-				found = true
-			}
+	discover := func(access transport.Access) map[string]bool {
+		t.Helper()
+		a, b := mcp.NewInMemoryTransports()
+		ss, e := transport.ResearchServer(access).Connect(ctx, a, nil)
+		if e != nil {
+			t.Fatal(e)
 		}
-		if !found {
-			t.Errorf("missing %s", name)
+		defer ss.Close()
+		cs, e := mcp.NewClient(&mcp.Implementation{Name: "research", Version: "1"}, nil).Connect(ctx, b, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer cs.Close()
+		list, e := cs.ListTools(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		seen := map[string]bool{}
+		for _, tool := range list.Tools {
+			seen[tool.Name] = true
+		}
+		return seen
+	}
+	all := discover(access)
+	access.StopCompare = true
+	limited := discover(access)
+	for _, name := range []string{"backtest_preview", "backtest_run", "backtest_cancel", "backtest_status", "backtest_list", "operation_get", "backtest_report", "backtest_details", "backtest_compare"} {
+		if !all[name] || limited[name] != (name != "backtest_compare") {
+			t.Errorf("%s available=%v after stopping comparison=%v", name, all[name], limited[name])
 		}
 	}
 }

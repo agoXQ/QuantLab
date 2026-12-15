@@ -126,6 +126,14 @@ func TestSaveRecovery(t *testing.T) {
 	if pending["state"] != "awaiting_confirmation" {
 		t.Fatal(pending)
 	}
+	paused := control.Service{Store: s, StopSaves: true}
+	subject := &cp.Subject{Owner: p.Owner, Id: key}
+	if _, err := paused.DecideIntent(ctx, &cp.IntentDecision{Subject: subject, Approve: true, Digest: view["digest"].(string)}); err == nil {
+		t.Fatal("old confirmation accepted after saves stopped")
+	}
+	if state, err := paused.GetIntent(ctx, subject); err != nil || state.State != "awaiting_confirmation" {
+		t.Fatal("pending state changed during rollback", err)
+	}
 	router := gin.New()
 	api := router.Group("/api/v1", func(c *gin.Context) { c.Set("gateway_caller_id", p.Owner) })
 	mountControl(api, cp.NewMCPControlClient(conn), "https://ql.example")
@@ -171,6 +179,9 @@ func TestSaveRecovery(t *testing.T) {
 			t.Fatal(w.Code, w.Body.String())
 		}
 	}
+	if state, err := paused.DecideIntent(ctx, &cp.IntentDecision{Subject: subject, Approve: true, Digest: view["digest"].(string)}); err != nil || state.State != "accepted" {
+		t.Fatal("accepted decision lost during rollback", err)
+	}
 	worker := &loseReply{StrategyServiceClient: client}
 	must(transport.DispatchOne(ctx, s, worker))
 	op := func() obj { return call("operation_get", obj{"operation_id": id}) }
@@ -198,5 +209,11 @@ func TestSaveRecovery(t *testing.T) {
 	}
 	if os.Getenv("MCP_BROWSER_ROOT") != "" {
 		browse(strings.TrimPrefix(saved["url"].(string), "https://ql.example"))
+	}
+	args["operation_id"] = uuid.NewString()
+	second := call("strategy_save", args)
+	declined, err := paused.DecideIntent(ctx, &cp.IntentDecision{Subject: &cp.Subject{Owner: p.Owner, Id: second["request_id"].(string)}, Digest: view["digest"].(string)})
+	if err != nil || declined.State != "rejected" || declined.Reason != "DECLINED" {
+		t.Fatal("decline unavailable during rollback", err)
 	}
 }

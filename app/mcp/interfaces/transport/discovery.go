@@ -15,6 +15,7 @@ import (
 
 type Access struct {
 	Backtest          bt.BacktestServiceClient
+	StopCompare       bool
 	StopRuns          bool
 	Store             *oauth.Store
 	Principal         oauth.Principal

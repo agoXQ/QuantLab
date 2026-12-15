@@ -15,6 +15,21 @@ func (s *Service) GetIntent(ctx context.Context, in *pb.Subject) (*pb.Intent, er
 	return s.intent(ctx, in, nil, "")
 }
 func (s *Service) DecideIntent(ctx context.Context, in *pb.IntentDecision) (*pb.Intent, error) {
+	if in.Approve && s.StopSaves {
+		// Old links cannot turn a pending intent into a command during rollback.
+		// A completed decision remains readable on an idempotent retry.
+		current, err := s.intent(ctx, in.Subject, nil, "")
+		if err != nil {
+			return nil, err
+		}
+		if current.State == "awaiting_confirmation" {
+			return nil, unavailable
+		}
+		if current.Digest != in.Digest {
+			return nil, status.Error(codes.FailedPrecondition, "digest changed")
+		}
+		return current, nil
+	}
 	return s.intent(ctx, in.Subject, &in.Approve, in.Digest)
 }
 func (s *Service) intent(ctx context.Context, in *pb.Subject, approve *bool, digest string) (*pb.Intent, error) {

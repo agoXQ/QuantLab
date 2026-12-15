@@ -33,9 +33,27 @@ quantlab-mcp.internal. The MCP certificate also needs client authentication.
 MCP_USER_ADDR must point to a trusted TLS endpoint for the User service with
 SAN quantlab-user.internal. A plaintext zrpc listener is insufficient.
 
+## Rollback switches
+
+Restart all MCP replicas after changing these settings. Keep the database,
+secrets, internal control listener and downstream connections available.
+
+- Set MCP_COMPARE_ENABLED=true to expose comparison to eligible readers.
+  It defaults to off. Disabling comparison leaves runs and reports available.
+- MCP_RUN_ENABLED=false stops new previews and runs. Keep Backtest connected
+  for status, cancellation and reconciliation.
+- MCP_SAVE_ENABLED=false also blocks approvals from already opened pages.
+  Keep MCP_SAVE_SECRET and the Strategy connection for accepted commands.
+  Pending requests can still be read or declined.
+- With MCP_ENABLED=true, MCP_RECOVERY_ONLY=true restricts public HTTP to
+  POST /oauth/revoke. Internal control still allows rejection and revocation.
+  Workers continue processing accepted operations with their dependencies.
+  This does not revoke grants automatically. Revoke affected grants before
+  restoring normal access. MCP_ENABLED=false shuts down these paths too.
+
 ## Verification limits
 
-The browser test uses fixtures. PostgreSQL tests cover actual grant state,
+Standalone browser tests use fixtures. PostgreSQL tests cover actual grant state,
 one-use codes, refresh reuse and authenticated HTTP discovery, with a stub
 User service. Verify actual certificates, reverse proxy, account status and
 client compatibility separately. No client release or public endpoint is ready.
@@ -134,6 +152,10 @@ retains the single charge. The website link is independent of the client grant.
 The disposable database script also runs the Backtest PostgreSQL regression
 and TestResearch cases. With MCP_BROWSER_ROOT and PLAYWRIGHT_MODULE set, it
 opens the cancelled task in Chromium after the fixture grant is revoked.
+TestResearchRun also registers a client, denies and then approves consent,
+checks state at a loopback callback, exchanges the PKCE code and revokes
+access from settings. Chromium uses a synthetic login through a test proxy.
+Without browser configuration Go drives the Gateway routes directly.
 These tests use a fixture resolver and synthetic prices.
 
 ### 回测取证与比较

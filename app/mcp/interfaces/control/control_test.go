@@ -51,6 +51,13 @@ func TestWebsiteConsent(t *testing.T) {
 			t.Fatal("escalation")
 		}
 		d.Scopes = []string{"research:guide"}
+		if client == "deny" {
+			paused := Service{Store: s, StopGrants: true}
+			if _, err := paused.DecideConsent(ctx, d); err == nil {
+				t.Fatal("consent approved after access stopped")
+			}
+		}
+		srv.StopGrants = client == "deny"
 		d.Approve = client != "deny"
 		r, e := srv.DecideConsent(ctx, d)
 		if e != nil {
@@ -69,6 +76,7 @@ func TestWebsiteConsent(t *testing.T) {
 		}
 		tokens = append(tokens, p.Access)
 	}
+	srv.StopGrants = true
 	grants, e := srv.ListGrants(ctx, &pb.Subject{Owner: 72})
 	if e != nil || len(grants.Items) != 2 {
 		t.Fatal(e)

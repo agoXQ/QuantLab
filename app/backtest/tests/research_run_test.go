@@ -135,6 +135,7 @@ func TestResearchRun(t *testing.T) {
 	db := researchDB(t)
 	wire := researchTLS(t, db, 913, 5)
 	journey := researchTLS(t, db, 914, 2)
+	wire.login(t, 5, "")
 	s, p := wire.store, wire.principal
 	check(t, market.EnsureSchema(ctx, db))
 	runSQL := func(q string, a ...any) { t.Helper(); _, e := db.Exec(q, a...); check(t, e) }
@@ -394,6 +395,8 @@ func TestResearchRun(t *testing.T) {
 	}
 
 	runSQL("INSERT INTO backtest_evidence_access VALUES (914,'{explanations}',now()+interval '1 hour')")
+	webControl := journey.gateway(t, conn)
+	journey.login(t, 2, webControl)
 	cs = journey.serve(t, client, conn)()
 	expectEvidenceError(t, cs, "backtest_report", obj{"job_id": saved["job_id"]}, "NOT_FOUND")
 	tools, err := cs.ListTools(ctx, nil)
@@ -409,5 +412,5 @@ func TestResearchRun(t *testing.T) {
 	}
 	runJourney(t, journey, conn, sc, call)
 
-	journey.revoke(t, cs)
+	journey.revokeWebsite(t, webControl, cs)
 }
