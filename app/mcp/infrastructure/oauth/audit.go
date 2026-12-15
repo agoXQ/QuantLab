@@ -3,8 +3,11 @@ package oauth
 import (
 	"context"
 	"fmt"
-	"github.com/agoXQ/QuantLab/app/mcp/domain/page"
+	"strings"
 	"time"
+
+	"github.com/agoXQ/QuantLab/app/mcp/domain/page"
+	"github.com/google/uuid"
 )
 
 type Event struct {
@@ -54,9 +57,13 @@ func (s Store) History(ctx context.Context, owner int64, filter, cursor string, 
 	if e != nil {
 		return nil, "", e
 	}
+	var identifier *uuid.UUID
+	if id, err := uuid.Parse(filter); err == nil && strings.EqualFold(id.String(), filter) {
+		identifier = &id
+	}
 	rows, e := s.DB.QueryContext(ctx, `SELECT seq,request_id,client_id,action,outcome,occurred_at,usage_delta
- FROM mcp.audit_events WHERE owner_id=$1 AND resource=$2 AND ($3='' OR request_id::text=$3 OR action=$3)
- AND ($4::bigint=0 OR seq<$4) ORDER BY seq DESC LIMIT $5`, owner, s.Resource, filter, before, limit+1)
+ FROM mcp.audit_events WHERE owner_id=$1 AND resource=$2 AND ($3='' OR request_id=$6::uuid OR operation_id=$6::uuid OR action=$3)
+ AND ($4::bigint=0 OR seq<$4) ORDER BY seq DESC LIMIT $5`, owner, s.Resource, filter, before, limit+1, identifier)
 	if e != nil {
 		return nil, "", e
 	}

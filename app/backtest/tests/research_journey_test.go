@@ -119,7 +119,7 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		}
 		return saved
 	}
-	run := func(saved obj) string {
+	run := func(saved obj) (string, string) {
 		t.Helper()
 		preview := call("backtest_preview", obj{"strategy_id": saved["strategy_id"], "version_id": saved["version_id"], "start": "2024-04-01", "end": "2024-04-12"})
 		if preview["can_submit"] != true {
@@ -134,6 +134,20 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		receipt := call("operation_get", obj{"operation_id": op})
 		if receipt["state"] != "succeeded" || receipt["usage_delta"] != float64(1) {
 			t.Fatal(receipt)
+		}
+		rows, next, e := s.History(ctx, h.principal.Owner, op, "", 20)
+		check(t, e)
+		states := map[string]int{}
+		var delta int32
+		for _, row := range rows {
+			if row.Action != "backtest_run" || row.Client != h.principal.Client {
+				t.Fatal("unexpected audit event")
+			}
+			states[row.Outcome]++
+			delta += row.Delta
+		}
+		if next != "" || states["accepted"] != 1 || states["succeeded"] != 1 || states["charged"] != 1 || delta != 1 {
+			t.Fatalf("incorrect run audit: %v, delta %d", states, delta)
 		}
 		id, e := pg.NewJobRepository(s.DB).NextDelivery(ctx)
 		check(t, e)
@@ -152,13 +166,13 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		if call("backtest_details", obj{"job_id": key, "kind": "explanations"})["availability"] != "available" {
 			t.Fatal("missing explanations")
 		}
-		return key
+		return key, op
 	}
 	if call("research_guide", obj{"profile": "tdx_daily_v1", "topic": "strategy"})["digest"] == nil {
 		t.Fatal("missing strategy guide")
 	}
 	original := save("CLOSE > 5", obj{"mode": "new"})
-	baseline := run(original)
+	baseline, _ := run(original)
 	candidateVersion := save("CLOSE > 6", obj{"mode": "copy", "source_strategy_id": original["strategy_id"], "source_version_id": original["version_id"], "expected_current_id": original["version_id"]})
 	if candidateVersion["strategy_id"] == original["strategy_id"] {
 		t.Fatal("source overwritten")
@@ -166,7 +180,8 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 	if call("capabilities", obj{})["remaining"] != float64(1) {
 		t.Fatal("copy spent compute quota")
 	}
-	candidate := run(candidateVersion)
+	candidate, candidateOp := run(candidateVersion)
+	h.browser(t, web.URL, "/settings/mcp", "audit", candidateOp, 0)
 	diff := call("backtest_compare", obj{"baseline_job_id": baseline, "candidate_job_id": candidate, "expected_changes": []string{"formula_text"}, "objective": obj{"metric": "max_drawdown", "direction": "lower"}})
 	if diff["comparability"] != "comparable" || diff["verdict"] != "unmet" {
 		t.Fatal(diff)

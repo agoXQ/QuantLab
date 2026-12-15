@@ -58,6 +58,19 @@ one-use codes, refresh reuse and authenticated HTTP discovery, with a stub
 User service. Verify actual certificates, reverse proxy, account status and
 client compatibility separately. No client release or public endpoint is ready.
 
+## Audit lookup by operation
+
+Apply infrastructure/oauth/schema.sql before updating the server. The script
+adds a nullable operation_id to audit_events and links new lifecycle and charge
+events in the operation transaction. It can recover only the initial event of
+an older operation using its command ID. Older transitions and charges remain
+in the account history without an operation link.
+
+In /settings/mcp, enter an exact operation UUID, request UUID or tool name.
+Check the client on each row if multiple clients used the same operation ID.
+A successful run receipt means that a job was created. Check backtest_status
+for completion. The separate charged row records the quota consumed.
+
 ## Formula and audit update
 
 Reapply the idempotent OAuth schema before starting this version. Grant changes

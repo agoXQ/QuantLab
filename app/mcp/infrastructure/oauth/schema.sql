@@ -71,11 +71,19 @@ END $$;
 CREATE OR REPLACE TRIGGER cancel_intents AFTER UPDATE OF revoked_at ON mcp.grants
  FOR EACH ROW WHEN (OLD.revoked_at IS NULL AND NEW.revoked_at IS NOT NULL)
  EXECUTE FUNCTION mcp.cancel_pending();
+-- Only the initial event of a legacy operation has a deterministic request ID.
+ALTER TABLE mcp.audit_events ADD COLUMN IF NOT EXISTS operation_id uuid;
+UPDATE mcp.audit_events a SET operation_id=o.operation_id
+ FROM mcp.operations o JOIN mcp.grants g ON g.id=o.grant_id
+ WHERE a.operation_id IS NULL AND a.request_id=o.command_id
+ AND a.owner_id=o.owner_id AND a.client_id=o.client_id AND a.resource=g.resource AND a.action=o.action;
+CREATE INDEX IF NOT EXISTS audit_by_operation ON mcp.audit_events(owner_id,resource,operation_id,seq DESC)
+ WHERE operation_id IS NOT NULL;
 CREATE OR REPLACE FUNCTION mcp.record_operation() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_OP='INSERT' OR OLD.state IS DISTINCT FROM NEW.state THEN
- INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome)
- SELECT CASE WHEN TG_OP='INSERT' THEN NEW.command_id ELSE gen_random_uuid() END,NEW.owner_id,NEW.client_id,resource,NEW.action,NEW.state
+ INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome,operation_id)
+ SELECT CASE WHEN TG_OP='INSERT' THEN NEW.command_id ELSE gen_random_uuid() END,NEW.owner_id,NEW.client_id,resource,NEW.action,NEW.state,NEW.operation_id
  FROM mcp.grants WHERE id=NEW.grant_id;
  END IF;
  RETURN NEW;
@@ -107,8 +115,8 @@ BEGIN
  settled_at=clock_timestamp() WHERE command_id=NEW.command_id AND state='held';
  IF NOT FOUND THEN RAISE EXCEPTION 'missing reservation'; END IF;
  IF NEW.state='succeeded' THEN
- INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome,usage_delta)
- SELECT gen_random_uuid(),NEW.owner_id,NEW.client_id,resource,'backtest_run','charged',1 FROM mcp.grants WHERE id=NEW.grant_id;
+ INSERT INTO mcp.audit_events(request_id,owner_id,client_id,resource,action,outcome,usage_delta,operation_id)
+ SELECT gen_random_uuid(),NEW.owner_id,NEW.client_id,resource,'backtest_run','charged',1,NEW.operation_id FROM mcp.grants WHERE id=NEW.grant_id;
  END IF;
  RETURN NEW;
 END $$;

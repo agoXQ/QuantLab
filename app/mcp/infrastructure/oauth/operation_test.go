@@ -158,4 +158,59 @@ func TestCommandRecovery(t *testing.T) {
 	if _, e = s.Intent(ctx, 89, pending.Command, &yes, "digest"); e != sql.ErrNoRows {
 		t.Fatal("revoked")
 	}
+
+	byRequest, _, err := s.History(ctx, p.Owner, first.Command, "", 2)
+	if err != nil || len(byRequest) != 1 || byRequest[0].Request != first.Command {
+		t.Fatal("request id lookup", err)
+	}
+	byAction, _, err := s.History(ctx, p.Owner, "strategy_save", "", 2)
+	if err != nil || len(byAction) != 2 || byAction[0].Action != "strategy_save" {
+		t.Fatal("tool lookup", err)
+	}
+	events, cursor, e := s.History(ctx, p.Owner, id, "", 2)
+	if e != nil || len(events) != 2 || cursor == "" || events[0].Outcome != "succeeded" {
+		t.Fatalf("missing save audit page: %d events, %v", len(events), e)
+	}
+	rest, next, e := s.History(ctx, p.Owner, id, cursor, 10)
+	if e != nil || len(rest) == 0 || next != "" || rest[len(rest)-1].Request != first.Command || rest[0].Seq >= events[1].Seq {
+		t.Fatal("incorrect save audit continuation", e)
+	}
+	for _, event := range append(events, rest...) {
+		if event.Client != p.Client || event.Action != "strategy_save" || event.Delta != 0 || event.Outcome == "rejected" {
+			t.Fatal("unrelated save audit event")
+		}
+	}
+	if _, _, e := s.History(ctx, p.Owner, pending.ID, cursor, 2); e == nil {
+		t.Fatal("cursor crossed operation boundary")
+	}
+	for _, owner := range []int64{p.Owner, p.Owner + 1} {
+		rows, _, err := s.History(ctx, owner, pending.ID, "", 10)
+		if err != nil || owner == p.Owner && (len(rows) != 2 || rows[0].Outcome != "rejected") || owner != p.Owner && len(rows) != 0 {
+			t.Fatal("incorrect revoked intent audit", err)
+		}
+	}
+
+	t.Run("legacy initial event only", func(t *testing.T) {
+		tx, err := db.BeginTx(ctx, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tx.Rollback()
+		if _, err = tx.Exec("UPDATE mcp.audit_events SET operation_id=NULL WHERE operation_id=$1", id); err != nil {
+			t.Fatal(err)
+		}
+		for range 2 {
+			if _, err = tx.Exec(schema); err != nil {
+				t.Fatal(err)
+			}
+		}
+		var recovered int
+		if err = tx.QueryRow("SELECT count(*) FROM mcp.audit_events WHERE operation_id=$1", id).Scan(&recovered); err != nil || recovered != 1 {
+			t.Fatal("ambiguous historical audit", recovered, err)
+		}
+		var initial string
+		if err = tx.QueryRow("SELECT operation_id FROM mcp.audit_events WHERE request_id=$1", first.Command).Scan(&initial); err != nil || initial != id {
+			t.Fatal("legacy receipt missing", err)
+		}
+	})
 }
