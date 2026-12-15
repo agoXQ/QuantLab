@@ -26,16 +26,23 @@ type object = map[string]any
 
 func result(data object) *mcp.CallToolResult {
 	b, err := json.Marshal(data)
-	if err != nil || len(b) > 512<<10 {
-		data = object{"error": object{"code": "RESULT_TOO_LARGE", "retryable": false, "next_action": "narrow_query"}}
-		b, _ = json.Marshal(data)
-		return &mcp.CallToolResult{IsError: true, StructuredContent: data, Content: []mcp.Content{&mcp.TextContent{Text: string(b)}}}
+	const maxPayload = (512 << 10) - 1024 // allow for JSON-RPC framing and request metadata
+	if err == nil && len(b)*2 <= maxPayload {
+		out := &mcp.CallToolResult{StructuredContent: data, Content: []mcp.Content{&mcp.TextContent{Text: string(b)}}}
+		// The text copy escapes JSON again. A single encoded length misses that expansion.
+		if wire, e := json.Marshal(out); e == nil && len(wire) <= maxPayload {
+			return out
+		}
 	}
-	return &mcp.CallToolResult{StructuredContent: data, Content: []mcp.Content{&mcp.TextContent{Text: string(b)}}}
+	detail := object{"error": object{"code": "RESULT_TOO_LARGE", "retryable": false, "next_action": "narrow_query"}}
+	msg, _ := json.Marshal(detail)
+	return &mcp.CallToolResult{IsError: true, StructuredContent: detail, Content: []mcp.Content{&mcp.TextContent{Text: string(msg)}}}
 }
 func failure(id, code string, after int) *mcp.CallToolResult {
 	detail := object{"code": code, "retryable": after > 0, "retry_after_ms": after, "next_action": "correct_input"}
 	switch code {
+	case "RESULT_TOO_LARGE":
+		detail["next_action"] = "narrow_query"
 	case "NOT_FOUND":
 		detail["next_action"] = "verify_object_reference"
 	case "PERMISSION_REQUIRED":

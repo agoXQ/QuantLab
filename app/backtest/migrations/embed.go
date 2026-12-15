@@ -1,0 +1,15 @@
+// Package migrations shares the operator upgrade scripts with local bootstrap.
+package migrations
+
+import _ "embed"
+
+//go:embed 0001_init.sql
+var initial string
+
+//go:embed 0002_daily_replay.sql
+var replay string
+
+//go:embed 0003_mcp.sql
+var research string
+
+func Schema() string { return initial + "\n" + replay + "\n" + research }

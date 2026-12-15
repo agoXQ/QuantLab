@@ -76,6 +76,17 @@ func ResearchServer(a Access) *mcp.Server {
 		srv.AddReceivingMiddleware(a.Middleware)
 	}
 	catalog := contracts.Load()
+	// The SDK also supports older revisions. Offer the one revision accepted
+	// by the stateless HTTP endpoint so clients can agree or stop at initialize.
+	srv.AddReceivingMiddleware(func(next mcp.MethodHandler) mcp.MethodHandler {
+		return func(ctx context.Context, method string, req mcp.Request) (mcp.Result, error) {
+			out, err := next(ctx, method, req)
+			if init, ok := out.(*mcp.InitializeResult); ok && init != nil && err == nil {
+				init.ProtocolVersion = catalog.Protocol
+			}
+			return out, err
+		}
+	})
 	caps := Capabilities{Hint: fmt.Sprintf("***%02d", a.Owner%100), SchemaVersion: "1.0", Protocol: catalog.Protocol,
 		GuideRevision: "unavailable", Scopes: a.scopeList(), Profiles: []string{"tdx_daily_v1"}, Available: []string{"capabilities"},
 		Unavailable: map[string]string{}, Remaining: a.Remaining, MaxInputBytes: 256 << 10}

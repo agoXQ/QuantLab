@@ -86,3 +86,23 @@ func TestHistoricalProfile(t *testing.T) {
 		t.Fatal("legacy formula migrated silently")
 	}
 }
+
+func TestResultWireBudget(t *testing.T) {
+	for _, text := range []string{strings.Repeat("a", 270000), strings.Repeat("\"", 110000)} {
+		out := result(object{"items": text})
+		body, e := json.Marshal(out)
+		if e != nil || len(body) > 512<<10 || !out.IsError {
+			t.Fatalf("dual representation exceeds response budget: %d", len(body))
+		}
+		if out.StructuredContent.(object)["error"].(object)["next_action"] != "narrow_query" {
+			t.Fatal("missing size recovery hint")
+		}
+	}
+	out := failure("rid", "RESULT_TOO_LARGE", 0)
+	if out.StructuredContent.(object)["error"].(object)["next_action"] != "narrow_query" {
+		t.Fatal("missing RPC size hint")
+	}
+	if result(object{"items": strings.Repeat("a", 240000)}).IsError {
+		t.Fatal("ordinary page rejected")
+	}
+}

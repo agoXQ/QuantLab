@@ -132,7 +132,8 @@ func TestResearchRun(t *testing.T) {
 	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("s", 32))
 	ctx := t.Context()
 	db := researchDB(t)
-	s, p := setupBudget(t, db, 913, 5)
+	wire := researchTLS(t, db)
+	s, p := wire.store, wire.principal
 	check(t, market.EnsureSchema(ctx, db))
 	runSQL := func(q string, a ...any) { t.Helper(); _, e := db.Exec(q, a...); check(t, e) }
 	runSQL(`INSERT INTO security(stock_code,listing_date) VALUES('000001','2023-01-01'),('000002','2025-01-01');
@@ -177,17 +178,7 @@ func TestResearchRun(t *testing.T) {
 	defer conn.Close()
 	client := bt.NewBacktestServiceClient(conn)
 	type obj = map[string]any
-	connect := func() *mcp.ClientSession {
-		srv := transport.ResearchServer(transport.Access{Backtest: client, Owner: p.Owner, Active: true, Principal: p, Origin: "https://ql.example", Store: &s, Granted: p.Scopes, Entitled: p.Scopes, Secret: s.Secret})
-		a, b := mcp.NewInMemoryTransports()
-		ss, e := srv.Connect(ctx, a, nil)
-		check(t, e)
-		t.Cleanup(func() { ss.Close() })
-		cs, e := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "1"}, nil).Connect(ctx, b, nil)
-		check(t, e)
-		t.Cleanup(func() { cs.Close() })
-		return cs
-	}
+	connect := wire.serve(t, client)
 	cs := connect()
 	call := func(name string, in obj) obj {
 		t.Helper()
@@ -197,6 +188,9 @@ func TestResearchRun(t *testing.T) {
 			t.Fatal(name, r.StructuredContent)
 		}
 		return r.StructuredContent.(obj)
+	}
+	if call("research_guide", obj{"topic": "execution", "profile": "tdx_daily_v1"})["digest"] == nil {
+		t.Fatal("tool-only guide missing")
 	}
 	args := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End}
 	preview := func() obj { return call("backtest_preview", args) }
@@ -260,14 +254,24 @@ func TestResearchRun(t *testing.T) {
 	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])
 	lost := &dropped{BacktestServiceClient: client}
 	check(t, transport.DispatchCompute(ctx, s, lost))
+	wire.stopped.Store(true)
+	check(t, s.Migrate())
 	cs.Close()
 	cs = connect()
+	listed, err := cs.ListTools(ctx, nil)
+	check(t, err)
+	for _, tool := range listed.Tools {
+		if tool.Name == "backtest_run" || tool.Name == "backtest_preview" {
+			t.Fatal("new runs active during drain")
+		}
+	}
 	if r := op(in); r["state"] != "reconciling" || r["reservation"] != "held" {
 		t.Fatal(r)
 	}
 	runSQL("UPDATE mcp.operations SET due=now() WHERE operation_id=$1", in["operation_id"])
 	check(t, transport.DispatchCompute(ctx, s, lost))
 	saved := op(in)
+	wire.stopped.Store(false)
 	if lost.calls != 1 || saved["reservation"] != "consumed" || saved["usage_delta"] != float64(1) || call("backtest_run", in)["job_id"] != saved["job_id"] {
 		t.Fatal(saved)
 	}
@@ -364,7 +368,10 @@ func TestResearchRun(t *testing.T) {
 	if first["items"].([]any)[0].(obj)["job_id"] == second["items"].([]any)[0].(obj)["job_id"] {
 		t.Fatal("cursor repeated a job")
 	}
-	runSQL("UPDATE mcp.grants SET revoked_at=now() WHERE id=$1", p.Grant)
+	if os.Getenv("MCP_LOCAL_SCALE") == "1" {
+		localEvidenceBurst(t, db, cs, saved["job_id"].(string))
+	}
+	wire.revoke(t, cs)
 	if _, e = s.Lookup(ctx, p, in["operation_id"].(string), nil); e != sql.ErrNoRows {
 		t.Fatal("revoked access", e)
 	}

@@ -143,3 +143,22 @@ These tests use a fixture resolver and synthetic prices.
 Backtest 迁移新增 backtest_dispatch.engine_version 和 backtest_evidence_access。明细需同时具备读取权限和有效数据许可，默认拒绝。授权数据由平台侧维护，owner_id 对应账号，kinds 为获准的类别数组，expires_at 为截止时间。用 backtest_details 指定 orders、trades、positions 或 explanations，支持 range、symbol 和 page.limit（1 至 100），将 next_cursor 放回相同筛选的 page.cursor。引用 source.row 时同时保留 job_id。
 
 backtest_compare 传 baseline_job_id、candidate_job_id、expected_changes（如 ["formula_text"]）及 objective。示例 {"metric":"max_drawdown","direction":"lower","constraints":[{"metric":"annual_return","direction":"higher","min_delta":"-2"}]} 要求回撤严格下降且年化下降不超过两个百分点。差值为候选减基准，夏普比率直接相减。higher 配 min_delta，lower 配 max_delta，含边界。先读 comparability 和 reasons，历史引擎未知或缺少必要快照时不判定达标。
+
+## Isolated transport and migration checks
+
+Run `MCP_LOCAL_SCALE=1 sh app/mcp/test-postgres.sh` for the optional order-page
+burst. The script creates a disposable PostgreSQL instance. Never point the
+integration tests at persistent application databases. The burst inserts
+100,000 synthetic orders on a completed job and issues 20 concurrent first-page
+requests from one test account. Percentiles cover SDK calls including local TLS,
+authentication and audit. The reported size is the encoded CallToolResult.
+This short probe does not establish sustained capacity or a website baseline.
+
+TestResearchRun uses a local TLS server and the Go MCP SDK. Registration,
+account lookup and consent use fixtures. Code exchange, HTTP tool calls,
+drain-only operation recovery and revocation exercise the service code.
+TestResearchUpgrade applies the operator scripts in a transaction-scoped
+schema, repeats 0003_mcp.sql and checks that old jobs stay unscheduled.
+Bootstrap embeds the same three scripts. The new trading-day indexes use
+ordinary CREATE INDEX. Review build time and write locking on large order
+and trade tables before any non-test rollout.
