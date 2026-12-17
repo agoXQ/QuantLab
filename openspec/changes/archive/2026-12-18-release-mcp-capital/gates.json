@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "change": "release-mcp-capital",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "0fbb3402db52c78012055d2b3dc92a43311326baae51ed0bdcee5f4307ebab86",
+      "date": "2026-12-18",
+      "reference": "可以，确认两服务最小上线方案及 4995614 基线，优先完成 MCP 自定义回测本金、预检参数回显和签名校验，测试通过后尽快上线。允许必要的停机操作，其他未完成的功能暂缓。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "f7969fd86b327d1635f1f93718535f5e72e5f349e93d5baeff7db9b67d9f95b0",
+      "date": "2026-12-18",
+      "reference": "可以，确认两服务最小上线方案及 4995614 基线，优先完成 MCP 自定义回测本金、预检参数回显和签名校验，测试通过后尽快上线。允许必要的停机操作，其他未完成的功能暂缓。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "8aa8b6090b2d7e153aff382ace01e5da6f9f6a288f34b82941438621233923d7",
+      "date": "2026-12-18",
+      "reference": "可以，确认验收 195fb49 版本，授权你按上述方案立即上线 MCP 和 Backtest 两个服务，允许必要的停机操作，完成上线后的验证。数据库迁移、补数及其他未完成功能暂缓，不要动数据库备份。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "0502a7afdd5abe002bd689217a9a6881d9735e934d8a7432544e98c337f72c33",
+      "date": "2026-12-18",
+      "reference": "可以，确认验收 195fb49 版本，授权你按上述方案立即上线 MCP 和 Backtest 两个服务，允许必要的停机操作，完成上线后的验证。数据库迁移、补数及其他未完成功能暂缓，不要动数据库备份。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "6bdab2d93664b9706747e8a276f78a2d894a6dedcc93bf42ba48e2669e210fd5",
+      "date": "2026-12-18",
+      "reference": "可以，授权第二次发布，临时将磁盘空间保护下限调整至 9 GiB，继续上线 195fb49 版本的 MCP 和 Backtest 两个服务，允许必要的停机操作，完成上线后的验证。不要动数据库备份。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "go-test": "pass",
+    "go-vet": "pass",
+    "postgres": "pass",
+    "rollback-files": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "195fb494da24d4fd0df8d0a1d21f205a297de6d1",
+      "base": "499561478e5a9ed385bc8cdb8e993f8813e0a292",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 3 -count=1 ./app/mcp/... ./app/backtest/... && go vet -p 3 ./app/mcp/... ./app/backtest/... && sh app/mcp/test-postgres.sh",
+      "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin; for s in mcp backtest; do go build -trimpath -o bin/$s ./app/$s; done; tar -czf capital.tgz -C bin mcp backtest",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "capital.tgz",
+      "artifact": "940c9d4a05c5408e6492f474909b82a44b208fb6437126eb929362714c8a0753",
+      "attempt": "mcp-capital-195fb494-02",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#attempt-02"
+    }
+  }
+}

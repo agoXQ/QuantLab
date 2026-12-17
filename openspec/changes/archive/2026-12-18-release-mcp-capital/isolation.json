@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "change": "release-mcp-capital",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "release-mcp-capital",
+          "generation": 1,
+          "base": "499561478e5a9ed385bc8cdb8e993f8813e0a292",
+          "path": "/Users/agoxq/.codex/worktrees/ql-capital-1218/QuantLab",
+          "branch": "codex/release-mcp-capital-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-mcp-capital"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "195fb494da24d4fd0df8d0a1d21f205a297de6d1",
+          "tree": "06f73ef850cd54d17060d03c5d7e06abc4ceed22",
+          "digest": "e4f918c518688c6fee8fd0c0dfc0dc71485412dcf3986e6a9bdc58f92dad20a8",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-mcp-capital-195fb494-test-1",
+          "run": 1
+        },
+        {
+          "commit": "195fb494da24d4fd0df8d0a1d21f205a297de6d1",
+          "tree": "06f73ef850cd54d17060d03c5d7e06abc4ceed22",
+          "digest": "e4f918c518688c6fee8fd0c0dfc0dc71485412dcf3986e6a9bdc58f92dad20a8",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-mcp-capital-195fb494-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "195fb494da24d4fd0df8d0a1d21f205a297de6d1",
+          "base": "499561478e5a9ed385bc8cdb8e993f8813e0a292",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 3 -count=1 ./app/mcp/... ./app/backtest/... && go vet -p 3 ./app/mcp/... ./app/backtest/... && sh app/mcp/test-postgres.sh",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin; for s in mcp backtest; do go build -trimpath -o bin/$s ./app/$s; done; tar -czf capital.tgz -C bin mcp backtest",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "capital.tgz",
+          "artifact": "940c9d4a05c5408e6492f474909b82a44b208fb6437126eb929362714c8a0753",
+          "attempt": "mcp-capital-195fb494-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "untested",
+          "receipt": "release.md#attempt-01",
+          "recovery": "2026-12-18T01:17:33+08:00 旧版 4995614 未切换，两进程原 SHA-256 和 HTTP 200 已核对。",
+          "observed": "499561478e5a9ed385bc8cdb8e993f8813e0a292"
+        },
+        {
+          "commit": "195fb494da24d4fd0df8d0a1d21f205a297de6d1",
+          "base": "499561478e5a9ed385bc8cdb8e993f8813e0a292",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 3 -count=1 ./app/mcp/... ./app/backtest/... && go vet -p 3 ./app/mcp/... ./app/backtest/... && sh app/mcp/test-postgres.sh",
+          "buildCommand": "export CGO_ENABLED=0 GOOS=linux GOARCH=amd64 COPYFILE_DISABLE=1; mkdir bin; for s in mcp backtest; do go build -trimpath -o bin/$s ./app/$s; done; tar -czf capital.tgz -C bin mcp backtest",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "capital.tgz",
+          "artifact": "940c9d4a05c5408e6492f474909b82a44b208fb6437126eb929362714c8a0753",
+          "attempt": "mcp-capital-195fb494-02",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#attempt-02"
+        }
+      ]
+    }
+  }
+}
