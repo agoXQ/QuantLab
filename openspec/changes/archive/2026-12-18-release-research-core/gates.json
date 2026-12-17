@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "change": "release-research-core",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "68cceb366846c152e81b15678315a370f5a2fb92df9222624f1b7aad772f86ad",
+      "date": "2026-12-18",
+      "reference": "可以，确认上述方案及六项任务，继续并行开发，授权你对生产环境进行只读核查，优先解决代码冲突和服务版本问题，将不依赖数据库迁移和历史补数的功能拆分出来，完成开发和测试后尽快上线。暂时不要动数据库备份。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "0f5532023840d669454420cb57557fd17f0f291e0e12ca46829f4c5f53e9fd21",
+      "date": "2026-12-18",
+      "reference": "可以，确认上述方案及六项任务，继续并行开发，授权你对生产环境进行只读核查，优先解决代码冲突和服务版本问题，将不依赖数据库迁移和历史补数的功能拆分出来，完成开发和测试后尽快上线。暂时不要动数据库备份。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "53616fbe006f086a9e8baff7a8df2aa39457ccfe10a0d8e54a12064780c0a6ad",
+      "date": "2026-12-18",
+      "reference": "我们的需求已经对清楚了，后续的方案、测试、上线都一步到位，直接给你授权了，然后你现在建议立即执行并并行推进的工作里面的工作项我需要直接完成上线。如果遇到磁盘的问题，可以迁移行情数据到新的磁盘里面去，那些数据可以通过接口获取，可以不用备份，现在线上没有使用，可以直接完成数据迁移。如果磁盘不是阻塞项的话，直接把这些任务完成开发并测试并上线。然后上线后列出我们接近的问题和未解决的问题",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "ac662f0798645c60c0f9edeb32f60e51ae2d19de811ca1f70a494402ac438a4b",
+      "date": "2026-12-18",
+      "reference": "我们的需求已经对清楚了，后续的方案、测试、上线都一步到位，直接给你授权了，然后你现在建议立即执行并并行推进的工作里面的工作项我需要直接完成上线。如果遇到磁盘的问题，可以迁移行情数据到新的磁盘里面去，那些数据可以通过接口获取，可以不用备份，现在线上没有使用，可以直接完成数据迁移。如果磁盘不是阻塞项的话，直接把这些任务完成开发并测试并上线。然后上线后列出我们接近的问题和未解决的问题",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    },
+    "1.6": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.6"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "postgres": "pass",
+    "frontend": "pass",
+    "race": "pass",
+    "rollback-files": "pass",
+    "vet": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "a95551b551b537a75f673263d8a99345d88c1e07",
+      "base": "7b44942899364b7aa4ddcf6a5e6545728c59bcbd",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in strategy backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;tar --no-xattrs -czf research.tgz -C bin strategy backtest mcp",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "research.tgz",
+      "artifact": "c3e06ebab4a06f1285f6c2059b429099f03b81e318f3e16f8ac137cbfe475e60",
+      "attempt": "research-core-a95551b-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#research-core-a95551b-01"
+    }
+  }
+}

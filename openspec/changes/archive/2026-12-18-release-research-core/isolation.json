@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "release-research-core",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "release-research-core",
+          "generation": 1,
+          "base": "7b44942899364b7aa4ddcf6a5e6545728c59bcbd",
+          "path": "/Users/agoxq/.codex/worktrees/ql-core-1218/QuantLab",
+          "branch": "codex/release-research-core-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-research-core"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a95551b551b537a75f673263d8a99345d88c1e07",
+          "tree": "e4d96bf0d4ac45df88f374827b8b86639b9c164b",
+          "digest": "5fa827a0c28432b572a4c7394cf3ff53ab5fa2a4dcf3b2c87a706b17795fe278",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-research-core-a95551b-test-1",
+          "run": 1
+        },
+        {
+          "commit": "a95551b551b537a75f673263d8a99345d88c1e07",
+          "tree": "e4d96bf0d4ac45df88f374827b8b86639b9c164b",
+          "digest": "5fa827a0c28432b572a4c7394cf3ff53ab5fa2a4dcf3b2c87a706b17795fe278",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-research-core-a95551b-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "a95551b551b537a75f673263d8a99345d88c1e07",
+          "base": "7b44942899364b7aa4ddcf6a5e6545728c59bcbd",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in strategy backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;tar --no-xattrs -czf research.tgz -C bin strategy backtest mcp",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "research.tgz",
+          "artifact": "c3e06ebab4a06f1285f6c2059b429099f03b81e318f3e16f8ac137cbfe475e60",
+          "attempt": "research-core-a95551b-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#research-core-a95551b-01"
+        }
+      ]
+    }
+  }
+}
