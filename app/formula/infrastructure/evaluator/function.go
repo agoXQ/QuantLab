@@ -2,10 +2,9 @@ package evaluator
 
 import (
 	"fmt"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"strings"
 	"time"
-
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
 	domainAST "github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domainErrors "github.com/agoXQ/QuantLab/app/formula/domain/errors"
@@ -13,6 +12,7 @@ import (
 	domainFunc "github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // evalFunctionCall resolves the function in the indicator library, evaluates
@@ -23,6 +23,16 @@ import (
 // minimal coercion needed (Number stays Number, Bool stays Bool, Series stays
 // Series). Indicators broadcast scalars internally where it makes sense.
 func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCall) (value, error) {
+	if domainFunc.IsSection(strings.ToUpper(call.Name)) {
+		vals, ok := c.sections[call]
+		if !ok {
+			return value{}, fmt.Errorf("CONTEXT_NOT_ALLOWED: nested section")
+		}
+		return numberValue(vals[c.stockCode]), nil
+	}
+	if domainFunc.IsReference(call.Name) {
+		return evalReference(c, call)
+	}
 	tdx := c.runtime != nil && formulaprofile.FromContext(c.runtime.ctx) == formulaprofile.TDXDailyV1
 	if tdx && domainFunc.IsTDXControl(call.Name) {
 		return e.evalTDXControl(c, call)
@@ -144,6 +154,13 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 	if name == "TFILT" && c.runtime != nil && len(args) == 5 && args[3].Kind == domainInd.ArgKindNumber && args[3].Number > float64(domainFunc.TDExchangeDate(c.runtime.request.AsOfDate)) {
 		// An empty interval suppresses samples until the specified end is visible.
 		args[1] = domainInd.NumberArg(args[3].Number + 1)
+	}
+	if name == "TDX_FILTER" && len(args) > 0 {
+		if cache, rule := replaydata.Attempt(c.runtime.ctx); cache != nil && rule != "" {
+			key := [4]string{c.runtime.request.DataVersion, c.stockCode, rule, functionCacheKey(c, call)}
+			cursor, _ := cache.LoadOrStore(key, new(domainInd.FilterCursor))
+			args[0].Filter = cursor.(*domainInd.FilterCursor)
+		}
 	}
 	out, err := fn(args)
 	if err != nil {

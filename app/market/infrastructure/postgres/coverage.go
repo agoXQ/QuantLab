@@ -3,6 +3,7 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/lib/pq"
 	"slices"
@@ -12,7 +13,30 @@ import (
 // CheckResearchCoverage uses the same calendar and versioned day bars as
 // the runner. Missing rows alone are never evidence of a suspension.
 func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*pb.CoverageResult, error) {
-	out := &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}
+	report, err := CheckResearchCoverageWithDetails(ctx, db, q)
+	if err != nil {
+		return nil, err
+	}
+	return report.CoverageResult, nil
+}
+
+type GapExample struct {
+	Symbol string `json:"symbol"`
+	Date   string `json:"date"`
+	Field  string `json:"field"`
+	Reason string `json:"reason"`
+}
+
+type CoverageDetails struct {
+	*pb.CoverageResult
+	Examples []GapExample `json:"examples,omitempty"`
+}
+
+// CheckResearchCoverageWithDetails samples at most eight missing security-days
+// from the same statement snapshot as the counts. No second market scan.
+func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
+	var sample []byte
+	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
 	if db == nil || e != nil || err != nil || start.After(end) || len(q.Codes) == 0 || q.DataVersion == "" || q.Warmup < 0 {
@@ -33,21 +57,34 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
  pool AS (SELECT c.code,s.listing_date,s.delisting_date,s.id FROM unnest($4::text[]) c(code) LEFT JOIN security s ON s.stock_code=c.code),
  sample AS (
  SELECT p.code,d.trade_date,p.id IS NOT NULL AND (d.trade_date<p.listing_date OR d.trade_date>=p.delisting_date) IS TRUE AS outside,
- p.id IS NULL OR b.stock_code IS NULL OR NOT coalesce(b.open_price>0 AND b.close_price>0 AND b.low_price>0 AND b.high_price>=b.low_price AND b.volume>=0 AND (NOT $6 OR b.adj_factor>0) AND (NOT $7 OR b.amount IS NOT NULL),false) AS gap,
+ CASE WHEN p.id IS NULL THEN 'security'
+ WHEN b.stock_code IS NULL THEN 'bar'
+ WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
+ WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
+ WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
+ WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
+ WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
+ WHEN $6 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
+ WHEN $7 AND b.amount IS NULL THEN 'amount' END AS gap,
  b.volume=0 AS halted,b.amount IS NULL AS optional,
  md5(row(p.code,d.trade_date,p.listing_date,p.delisting_date,b.open_price,b.high_price,b.low_price,b.close_price,b.volume,b.amount,b.adj_factor)::text) AS stamp
  FROM pool p CROSS JOIN cal d LEFT JOIN market_bar b ON b.stock_code=p.code AND b.trade_date=d.trade_date AND b.period='day' AND b.data_version=$5
  AND b.trade_date BETWEEN (SELECT lo FROM bounds) AND $2::date
  ), daily AS (
- SELECT trade_date,count(*) FILTER(WHERE outside) unlisted,count(*) FILTER(WHERE NOT outside AND gap) missing,
- count(*) FILTER(WHERE NOT outside AND NOT gap AND halted) suspended,
- count(*) FILTER(WHERE NOT outside AND NOT gap AND optional) opt,
+ SELECT trade_date,count(*) FILTER(WHERE outside) unlisted,count(*) FILTER(WHERE NOT outside AND gap IS NOT NULL) missing,
+ count(*) FILTER(WHERE NOT outside AND gap IS NULL AND halted) suspended,
+ count(*) FILTER(WHERE NOT outside AND gap IS NULL AND optional) opt,
+ (array_agg(json_build_object('symbol',code,'date',to_char(trade_date,'YYYY-MM-DD'),'field',gap,
+ 'reason',CASE gap WHEN 'security' THEN 'UNKNOWN_SECURITY' WHEN 'bar' THEN 'MISSING_BAR'
+ WHEN 'adj_factor' THEN 'INVALID_ADJUSTMENT' WHEN 'amount' THEN 'MISSING_AMOUNT' ELSE 'INVALID_FIELD' END)
+ ORDER BY code) FILTER(WHERE NOT outside AND gap IS NOT NULL))[1:8] AS examples,
  md5(string_agg(stamp,'' ORDER BY code)) stamp FROM sample GROUP BY trade_date)
  SELECT to_char(lo,'YYYY-MM-DD'), n=$3, (SELECT count(*) FROM trading_calendar WHERE trade_date BETWEEN lo AND $2::date)=($2::date-lo+1),
  coalesce(bool_or(d.unlisted+d.suspended+d.missing<cardinality($4::text[])) FILTER(WHERE d.trade_date>=$1),false),
  count(d.trade_date) FILTER(WHERE d.trade_date >=$1),coalesce(sum(unlisted),0),coalesce(sum(missing),0),coalesce(sum(suspended),0),coalesce(sum(opt),0),
- md5(coalesce(string_agg(stamp,'' ORDER BY d.trade_date),''))
- FROM bounds LEFT JOIN daily d ON true GROUP BY lo,n`, q.Start, q.End, q.Warmup, pq.Array(q.Codes), q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")).Scan(&out.WarmupStart, &enoughHistory, &calendarOK, &tradable, &out.Sessions, &out.Unlisted, &out.Missing, &out.Suspended, &out.OptionalMissing, &out.Fingerprint)
+ md5(coalesce(string_agg(stamp,'' ORDER BY d.trade_date),'')),
+ to_json((array_agg(to_json(examples) ORDER BY d.trade_date) FILTER(WHERE missing>0))[1:8])
+ FROM bounds LEFT JOIN daily d ON true GROUP BY lo,n`, q.Start, q.End, q.Warmup, pq.Array(q.Codes), q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")).Scan(&out.WarmupStart, &enoughHistory, &calendarOK, &tradable, &out.Sessions, &out.Unlisted, &out.Missing, &out.Suspended, &out.OptionalMissing, &out.Fingerprint, &sample)
 	if err != nil {
 		return nil, err
 	}
@@ -62,6 +99,17 @@ func CheckResearchCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageReques
 		out.Reason = "CALENDAR_GAP"
 	case out.Missing > 0:
 		out.Reason = "PRICE_GAP"
+		var days [][]GapExample
+		if err := json.Unmarshal(sample, &days); err != nil {
+			return nil, err
+		}
+		for _, day := range days {
+			out.Examples = append(out.Examples, day[:min(len(day), 8-len(out.Examples))]...)
+			if len(out.Examples) == 8 {
+				break
+			}
+		}
+
 	case !tradable:
 		out.Reason = "NO_TRADABLE_SAMPLE"
 	default:

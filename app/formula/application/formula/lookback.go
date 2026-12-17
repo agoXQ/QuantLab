@@ -61,6 +61,9 @@ func inferLookback(node domainAST.Node, locals map[string]lookbackResult, tdxDai
 
 func inferFunctionLookback(call *domainAST.FunctionCall, locals map[string]lookbackResult, tdxDaily bool) lookbackResult {
 	name := strings.ToUpper(call.Name)
+	if function.IsReference(name) {
+		return knownLookback(1)
+	}
 	if _, company := function.TDXCompany(name); tdxDaily && company {
 		return unknownLookback()
 	}

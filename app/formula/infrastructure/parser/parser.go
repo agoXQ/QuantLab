@@ -194,8 +194,7 @@ func (p *parser) parsePrefix() (domainAST.Node, error) {
 	case domainLexer.TOKEN_IDENTIFIER:
 		p.nextToken()
 		if p.currentIs(domainLexer.TOKEN_LPAREN) {
-			switch name := strings.ToUpper(tok.Literal); name {
-			case "REFX", "REFXV", "BARSNEXT", "BACKSET", "XMA", "ZIG", "ZIGA", "PEAK", "PEAKBARS", "TROUGH", "TROUGHBARS":
+			if name := strings.ToUpper(tok.Literal); domainFunc.IsFutureReference(name) {
 				return nil, domainErrors.NewErrorWithPos(domainErrors.ErrFutureFunction,
 					fmt.Sprintf("前视函数 %s 不可用", name), tok.Pos)
 			}

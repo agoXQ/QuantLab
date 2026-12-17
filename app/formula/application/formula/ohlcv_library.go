@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	"github.com/agoXQ/QuantLab/app/formula/domain/library"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
@@ -23,6 +24,9 @@ func WithOHLCVLibrary(inner LibraryService, compiler Service) LibraryService {
 }
 
 func (s *ohlcvLibrary) validate(ctx context.Context, expression, profile string) error {
+	if err := tradingrules.Check("indicator", expression); err != nil {
+		return err
+	}
 	ctx, err := formulaprofile.With(ctx, profile)
 	if err != nil {
 		return err

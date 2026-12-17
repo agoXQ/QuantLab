@@ -47,6 +47,9 @@ func audit(store oauth.Store, p oauth.Principal) mcp.Middleware {
 				if out.IsError {
 					outcome = "failed"
 				}
+				if action == "backtest_preview" && err == nil {
+					outcome = previewOutcome(out, outcome)
+				}
 				if out.Meta == nil {
 					out.Meta = mcp.Meta{}
 				}
@@ -60,4 +63,28 @@ func audit(store oauth.Store, p oauth.Principal) mcp.Middleware {
 			return result, err
 		}
 	}
+}
+
+// Do not store free text or tool inputs in the audit history.
+func previewOutcome(out *mcp.CallToolResult, fallback string) string {
+	data, _ := out.StructuredContent.(object)
+	if out.IsError {
+		detail, _ := data["error"].(object)
+		if detail["code"] == "PREFLIGHT_TIMEOUT" {
+			return "PREFLIGHT_TIMEOUT"
+		}
+		return fallback
+	}
+	if data["can_submit"] != false {
+		return fallback
+	}
+	reason, _ := data["reason"].(string)
+	switch reason {
+	case "CONTEXT_NOT_ALLOWED", "PRICE_GAP", "CALENDAR_GAP", "NO_TRADABLE_SAMPLE", "DEPENDENCY_UNVERIFIED", "REFERENCE_UNVERIFIED", "FORMULA_INVALID", "INVALID_RANGE", "INVALID_OPTIONS", "INPUT_UNAVAILABLE", "PROFILE_RETIRED", "PLAN_CONFLICT", "NOT_FOUND":
+		return reason
+	}
+	if data["budget_reason"] == "QUOTA_EXCEEDED" {
+		return "QUOTA_EXCEEDED"
+	}
+	return "rejected"
 }

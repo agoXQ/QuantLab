@@ -276,12 +276,46 @@ func TestResearchRun(t *testing.T) {
 	if preview()["capital"] != float64(1000000) {
 		t.Fatal("legacy default")
 	}
+	runSQL("UPDATE market_bar SET data_version='other' WHERE trade_date='2024-04-03'")
+	gap := preview()
+	runSQL("UPDATE market_bar SET data_version='price-test' WHERE trade_date='2024-04-03'")
+	if gap["reason"] != "PRICE_GAP" || gap["can_submit"] != false || gap["preview_id"] != nil {
+		t.Fatal("gap must block without a credential", gap)
+	}
+	var outcome string
+	check(t, db.QueryRow("SELECT outcome FROM mcp.audit_events WHERE owner_id=$1 AND action='backtest_preview' ORDER BY seq DESC LIMIT 1", p.Owner).Scan(&outcome))
+	if outcome != "PRICE_GAP" {
+		t.Errorf("expected PRICE_GAP audit, got %q", outcome)
+	}
+	examples, _ := gap["coverage"].(obj)["examples"].([]any)
+	if len(examples) != 1 || examples[0].(obj)["symbol"] != "000001" || examples[0].(obj)["date"] != "2024-04-03" || examples[0].(obj)["field"] != "bar" || examples[0].(obj)["reason"] != "MISSING_BAR" {
+		t.Fatal("missing actionable gap example", gap["coverage"])
+	}
+	args["options"] = obj{"initial_capital": 100000.01, "commission_rate": 0.0002, "min_commission": 2.5, "slippage_rate": 0.0005, "stamp_duty_rate": 0.0006}
+	feePreview := preview()
+	feeConfig, _ := feePreview["config"].(obj)
+	if feePreview["valid"] != true || feePreview["capital"] != 100000.01 || feeConfig["commission_rate"] != 0.0002 || feeConfig["min_commission"] != 2.5 || feeConfig["slippage_rate"] != 0.0005 || feeConfig["stamp_duty_rate"] != 0.0006 {
+		t.Fatal("signed fee configuration", feePreview)
+	}
+	args["options"] = obj{"stamp_duty_mode": "historical"}
+	if r := preview(); r["valid"] != true || r["config"].(obj)["stamp_duty_version"] != "cn-a-duty-20261216.1" {
+		t.Fatal("historical duty not frozen", r)
+	}
 	args["options"] = obj{"initial_capital": 100000.01}
 	if got := preview(); got["capital"] != 100000.01 || got["valid"] != true {
 		t.Fatal("V2 cents", got)
 	}
 	delete(args, "options")
 	source.v.TradingPlan = nil
+	source.v.FormulaText = "FILTER(CLOSE > 1,3)"
+	if r := preview(); r["valid"] != false || r["can_submit"] != false {
+		t.Fatal("unproved start", r)
+	}
+	runSQL("UPDATE security SET listing_date='2024-01-01' WHERE stock_code='000001'")
+	if r := preview(); r["valid"] != true || r["coverage"].(obj)["warmup_start"] != "2024-01-01" {
+		t.Fatal("verified FILTER", r)
+	}
+	runSQL("UPDATE security SET listing_date='2023-01-01' WHERE stock_code='000001'")
 	source.v.FormulaText = "CLOSE > REF(HHV(HIGH,80),1)"
 	if r := preview(); r["coverage"].(obj)["warmup_start"] != "2024-01-11" {
 		t.Error("long expression truncated to default 60 bars")
@@ -322,6 +356,9 @@ func TestResearchRun(t *testing.T) {
 	custom := preview()
 	if custom["capital"] != float64(100000) || custom["sources"].(obj)["capital"] != "options" || custom["digest"] == original["digest"] {
 		t.Fatal("unbound capital", custom)
+	}
+	if os.Getenv("MCP_HOLD_PROBE") == "1" {
+		args["options"] = obj{"initial_capital": 100000, "stamp_duty_mode": "historical", "min_commission": 2.5, "commission_rate": 0.0002, "slippage_rate": 0.0005}
 	}
 	in := submit()
 	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])

@@ -48,6 +48,12 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 	if full["config"].(obj)["initial_capital"] != float64(100000) {
 		t.Fatal("report capital mismatch")
 	}
+	if os.Getenv("MCP_HOLD_PROBE") == "1" {
+		c := full["config"].(obj)
+		if c["stamp_duty_mode"] != "historical" || c["stamp_duty_version"] != "cn-a-duty-20261216.1" || c["stamp_duty_rate"] != nil || c["commission_rate"] != 0.0002 || c["min_commission"] != 2.5 || c["slippage_rate"] != 0.0005 {
+			t.Fatal("actual report fees", c)
+		}
+	}
 	if full["scope"] != "full" || strings.Contains(fmt.Sprint(full), "CLOSE >") {
 		t.Fatal(full)
 	}

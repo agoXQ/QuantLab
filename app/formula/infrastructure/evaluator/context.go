@@ -22,6 +22,7 @@ type runtimeContext struct {
 // stockContext bundles all per-stock data the evaluator needs to walk an AST
 // without going back to the data port mid-traversal.
 type stockContext struct {
+	sections  sectionResults
 	stockCode string
 	bars      []series.Bar
 	// Cached series lazily derived from bars.

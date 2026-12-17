@@ -73,7 +73,12 @@ func nested(k string) *schema {
 	case "objective":
 		return objectiveSchema(true)
 	case "options":
-		return record("V2 可指定 universe 和 initial_capital，不得覆盖交易计划。", fields{
+		return record("V2 可指定 universe、initial_capital、费用和滑点，不得覆盖交易计划。", fields{
+			"commission_rate": {Type: "number", Minimum: ptr(0.000001), Maximum: ptr(1.0), Description: "佣金率，正小数，最多六位小数。"},
+			"min_commission":  {Type: "number", Minimum: ptr(0.0), Maximum: ptr(1e12), Description: "单笔最低佣金（元），最多两位小数。"},
+			"stamp_duty_rate": {Type: "number", Minimum: ptr(0.0), Maximum: ptr(1.0), Description: "固定卖出印花税率，最多六位小数。"},
+			"stamp_duty_mode": {Type: "string", Enum: []any{"fixed", "historical"}, Description: "fixed 必须提供 stamp_duty_rate。historical 仅支持 2020-01-01 至 2026-12-16，不得指定固定税率。"},
+			"slippage_rate":   {Type: "number", Minimum: ptr(0.0), Maximum: ptr(0.999999), Description: "滑点率，最多六位小数。"},
 			"initial_capital": {Type: "number", Minimum: ptr(0.01), Maximum: ptr(1e12), Description: "初始本金（元），最多两位小数。省略时使用 100 万元。"},
 			"universe":        {Type: "array", MinItems: ptr(1), UniqueItems: true, Description: "固定股票池，传入不重复的六位代码。省略则使用当前上市股票池。", Items: &schema{Type: "string", Pattern: "^[0-9]{6}$"}},
 			"execution_mode":  textField("执行模式 trading 或 rebalance"), "rebalance_period": textField("调仓周期 daily、weekly 或 monthly")})

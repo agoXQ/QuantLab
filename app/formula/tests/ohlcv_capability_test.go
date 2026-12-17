@@ -40,7 +40,7 @@ func TestOHLCVBlocksRetiredExpressionsEvenWithCachedValidation(t *testing.T) {
 		})
 	}
 	defs, err := public.ListFunctions(ctx)
-	if err != nil || len(defs) != 119 {
+	if err != nil || len(defs) != 119+9 {
 		t.Fatalf("catalog: %d %v", len(defs), err)
 	}
 	if def, err := public.GetFunction(ctx, "kdj"); err != nil || def != nil {

@@ -22,7 +22,32 @@ func tdxFilter(args []domainInd.Arg) (series.Series, error) {
 	known := allowHistory(args[0], -1)
 	period, cooldown, zeros := int(n), 0, 0
 	permanent, started := false, false
-	for i := range out {
+	start := 0
+	cur := args[0].Filter
+	if cur != nil && known {
+		cur.Mu.Lock()
+		defer cur.Mu.Unlock()
+		// Revisions and retroactive adjustments invalidate the previous prefix.
+		if cur.Period == period && cur.Input.Len() <= s.Len() {
+			start = cur.Input.Len()
+			for i := 0; i < start; i++ {
+				if !cur.Input.TimeAt(i).Equal(s.TimeAt(i)) || math.Float64bits(cur.Input.At(i)) != math.Float64bits(s.At(i)) {
+					start = 0
+					break
+				}
+			}
+			if start > 0 {
+				copy(out, cur.Output)
+				cooldown, zeros, permanent, started, known = cur.Cooldown, cur.Zeros, cur.Permanent, cur.Started, cur.Known
+			}
+		}
+		cur.Advanced += s.Len() - start
+		defer func() {
+			cur.Input, cur.Output = s, out
+			cur.Period, cur.Cooldown, cur.Zeros, cur.Permanent, cur.Started, cur.Known = period, cooldown, zeros, permanent, started, known
+		}()
+	}
+	for i := start; i < len(out); i++ {
 		x := s.At(i)
 		if permanent {
 			out[i] = 0

@@ -6,10 +6,12 @@ import (
 )
 
 type Signal struct {
-	StockCode string  `json:"stock_code"`
-	Action    string  `json:"action"`
-	Score     float64 `json:"score"`
-	Reason    string  `json:"reason,omitempty"`
+	Context      map[string]float64 `json:"context,omitempty"`
+	ContextUnits map[string]string  `json:"context_units,omitempty"`
+	StockCode    string             `json:"stock_code"`
+	Action       string             `json:"action"`
+	Score        float64            `json:"score"`
+	Reason       string             `json:"reason,omitempty"`
 }
 
 type OrderEvent struct {

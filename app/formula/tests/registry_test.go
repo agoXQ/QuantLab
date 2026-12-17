@@ -11,8 +11,18 @@ import (
 func TestFunctionRegistry_BuiltinsCount(t *testing.T) {
 	r := infraFunc.NewRegistry()
 	fns := r.ListFunctions()
-	if len(fns) != 165 {
-		t.Errorf("expected 45 existing and 115 compatible built-in functions, got %d", len(fns))
+	for _, name := range []string{"RANK", "PERCENT_RANK", "INDUSTRY_RANK", "INDUSTRY_AVG", "UNIVERSE_AVG", "ADVANCE_RATIO", "LIMIT_UP_COUNT"} {
+		if !r.Exists(name) {
+			t.Errorf("missing section function %s", name)
+		}
+	}
+	for _, name := range []string{"INDEX_CLOSE", "SECURITY"} {
+		if !r.Exists(name) {
+			t.Errorf("missing %s", name)
+		}
+	}
+	if len(fns) != 165+9 {
+		t.Errorf("expected 165 existing and 9 additional built-in functions, got %d", len(fns))
 	}
 }
 
@@ -167,8 +177,13 @@ func TestFunctionRegistry_ListFunctionsStableOrder(t *testing.T) {
 func TestVariableRegistry_BuiltinsCount(t *testing.T) {
 	r := infraVar.NewRegistry()
 	vars := r.ListVariables()
-	if len(vars) != 45 {
-		t.Errorf("expected 45 built-in variables, got %d", len(vars))
+	for _, name := range []string{"ENTRY_DATE", "ENTRY_PRICE", "AVG_COST", "HOLD_DAYS", "POSITION_QTY", "AVAILABLE_QTY", "POSITION_WEIGHT", "PCT_PROFIT", "MAX_PROFIT", "MAX_LOSS", "HIGH_SINCE_ENTRY", "LOW_SINCE_ENTRY", "DRAWDOWN_FROM_PEAK", "CASH", "PORTFOLIO_DD"} {
+		if d, ok := r.GetVariable(name); !ok || d.Category != "TradingContext" {
+			t.Errorf("missing trading variable %s", name)
+		}
+	}
+	if len(vars) != 45+15 {
+		t.Errorf("expected 45 existing and 15 trading variables, got %d", len(vars))
 	}
 }
 

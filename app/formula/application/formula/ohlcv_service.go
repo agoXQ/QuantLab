@@ -6,8 +6,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
-
 	"github.com/agoXQ/QuantLab/app/formula/domain/ast"
 	domerr "github.com/agoXQ/QuantLab/app/formula/domain/errors"
 	"github.com/agoXQ/QuantLab/app/formula/domain/function"
@@ -17,6 +15,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/variable"
+	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 // This is the public release surface, not the internal indicator library.
@@ -49,7 +48,7 @@ func (s *ohlcvService) availableFunction(name string) bool {
 	}
 	_, stateFunction := function.TDXDailyStateType(name)
 	_, stringFunction := function.TDXStringArity(name)
-	if stateFunction || stringFunction || function.IsTDXControl(name) || name == "FILTER" || function.IsTDXDailyBasic(name) || function.IsTDXDailyHistory(name) {
+	if function.IsSection(name) || function.IsReference(name) || stateFunction || stringFunction || function.IsTDXControl(name) || name == "FILTER" || function.IsTDXDailyBasic(name) || function.IsTDXDailyHistory(name) {
 		return true
 	}
 	switch name {

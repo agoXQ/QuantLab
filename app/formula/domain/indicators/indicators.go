@@ -9,6 +9,7 @@ package indicators
 
 import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	"sync"
 )
 
 // Indicator is the canonical signature for built-in technical indicators.
@@ -36,6 +37,7 @@ type Arg struct {
 	// HistoryStart verifies a window can reach the start of the instrument history.
 	// It is provided only for history-sensitive compatible calls.
 	HistoryStart func(sample int) bool
+	Filter       *FilterCursor
 }
 
 // ArgKind enumerates the supported argument shapes.
@@ -68,4 +70,13 @@ func BoolArg(v bool) Arg { return Arg{Kind: ArgKindBool, Bool: v} }
 // (mapped to the formula error code 1002).
 type Library interface {
 	Get(name string) (Indicator, bool)
+}
+
+// FilterCursor tracks work performed during a single replay attempt.
+type FilterCursor struct {
+	Mu                                sync.Mutex
+	Advanced, Period, Cooldown, Zeros int
+	Started, Permanent, Known         bool
+	Input                             series.Series
+	Output                            []float64
 }

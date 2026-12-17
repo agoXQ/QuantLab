@@ -3,7 +3,9 @@ package version
 import (
 	"context"
 	"fmt"
+
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	infraFunc "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
 	infraLexer "github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
 	infraOptimizer "github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer"
@@ -30,6 +32,9 @@ func newCompiler() appFormula.Service {
 }
 
 func (v *StrategyVersion) validatePlan() error {
+	if err := tradingrules.CheckRules(v.FormulaText, v.RankingRule, v.BuyRule, v.SellRule, v.RiskRule, v.PositionRule, v.RebalanceRule, v.TradingPlan); err != nil {
+		return fmt.Errorf("%w: %v", stratErr.ErrInvalidVersion, err)
+	}
 	p := v.TradingPlan
 	if p == nil {
 		return nil

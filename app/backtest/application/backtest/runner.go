@@ -9,8 +9,6 @@ import (
 	"sort"
 	"time"
 
-	"github.com/google/uuid"
-
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
@@ -23,7 +21,10 @@ import (
 	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/google/uuid"
 )
 
 // Run executes the job synchronously in the calling goroutine. The
@@ -416,6 +417,7 @@ func minInt(a, b int) int {
 // small helper methods so each step is independently testable and easy to
 // swap (e.g. a different rebalance trigger).
 func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*RunResult, error) {
+	ctx = replaydata.With(ctx, job.Config.ReplayData)
 	market := s.deps.MarketData
 	indicatorAt := job.CreatedAt
 	if source, ok := s.deps.Jobs.(interface {
@@ -475,6 +477,11 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		decisions = newDecisionRun(job)
 	}
 	port := domportfolio.New(job.ID, job.InitialCapital)
+	scope, err := sectionScopeFor(job)
+	if err != nil {
+		return nil, err
+	}
+	closing := closeBook{peak: job.InitialCapital, positions: map[string]*cycle{}}
 	pendingOrders := make([]*domorder.Order, 0)
 	allOrders := make([]*domorder.Order, 0)
 	allTrades := make([]*domtrade.Trade, 0)
@@ -557,8 +564,17 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 
 			// Step 1: match orders queued the previous day at this day's open.
 			if len(pendingOrders) > 0 {
+				for code, pos := range port.Positions {
+					if pos != nil {
+						closing.positions[code].syncFactor(pos, pos.Quantity)
+					}
+				}
 				barSnapshot := buildBarSnapshot(barIndex, bars, day, pendingOrders)
-				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, matchingCosts(job.Config))
+				costs, err := matchingCosts(job.Config, day)
+				if err != nil {
+					return nil, err
+				}
+				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, costs)
 				if decisions != nil {
 					var extra []*domorder.Order
 					fills, extra, err = decisions.settle(pendingOrders, fills, port.Cash)
@@ -569,6 +585,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				}
 				for _, t := range fills {
 					port.ApplyTrade(t)
+					closing.fill(t, i, day)
 				}
 				if err := s.deps.Orders.BulkUpdateStatus(ctx, pendingOrders); err != nil {
 					return nil, err
@@ -589,6 +606,14 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			port.MarkToMarket(closePrices)
 			snapshot := port.Snapshot(day)
 			snapshots = append(snapshots, snapshot)
+			view := closing.mark(snapshot, i, barIndex, bars)
+			if err := scope.bind(ctx, market, view, job, day.Format(time.DateOnly)); err != nil {
+				return nil, err
+			}
+			dayCtx := trading.With(ctx, view)
+			if s.deps.Explains != nil {
+				dayCtx = trading.WithTrace(dayCtx, trading.SectionTrace{})
+			}
 
 			// Step 3: evaluate strategy. Trading mode is signal-driven and runs
 			// every day so sell rules / risk exits can fire promptly. Rebalance
@@ -600,7 +625,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			var orders []*domorder.Order
 			var reasons map[string]string
 			if decisions != nil {
-				result, e := s.decide(ctx, decisions, job, port, day, closePrices, bars)
+				result, e := s.decide(dayCtx, decisions, job, port, day, closePrices, bars)
 				if e != nil {
 					return nil, e
 				}
@@ -608,18 +633,18 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				orders, buySignals, sellSignals, rankingSignals, rebalanceReason = result.orders, result.buy, result.sell, result.ranking, result.reason
 			} else if evaluated {
 				runtimeCache := make(map[string]any)
-				buySignals, err = s.executeStrategy(ctx, job, job.Formula, day, bars, runtimeCache)
+				buySignals, err = s.executeStrategy(dayCtx, job, job.Formula, day, bars, runtimeCache)
 				if err != nil {
 					return nil, err
 				}
 				if job.Config.RankingRule != "" && len(buySignals) > 0 {
-					rankingSignals, err = s.executeStrategy(ctx, job, job.Config.RankingRule, day, bars, runtimeCache)
+					rankingSignals, err = s.executeStrategy(dayCtx, job, job.Config.RankingRule, day, bars, runtimeCache)
 					if err != nil {
 						return nil, err
 					}
 					buySignals = applyRankingScores(buySignals, rankingSignals)
 				}
-				sellSignals, err = s.executeSellStrategy(ctx, job, day, bars, runtimeCache)
+				sellSignals, err = s.executeSellStrategy(dayCtx, job, day, bars, runtimeCache)
 				if err != nil {
 					return nil, err
 				}
@@ -658,6 +683,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 						submittedOrders[k].Reason = fmt.Sprintf("%s target=%d", o.Reason, decisions.book[o.StockCode].Shares+delta)
 					}
 				}
+				annotateSections(buyLog, trading.Trace(dayCtx))
+				sellLog := signalsToExplain(sellSignals, "sell_rule", explainLimit)
+				annotateClosing(sellLog, job.Config.SellRule, trading.From(dayCtx))
 				explainLogs = append(explainLogs, domexplain.DailyLog{
 					JobID:             job.ID,
 					TradeDate:         normalizeDate(day),
@@ -666,7 +694,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 					ExecutionMode:     string(job.Config.ExecutionMode),
 					RebalanceReason:   rebalanceReason,
 					BuySignals:        buyLog,
-					SellSignals:       signalsToExplain(sellSignals, "sell_rule", explainLimit),
+					SellSignals:       sellLog,
 					RankingSignals:    signalsToExplain(rankingSignals, "ranking_rule", explainLimit),
 					SubmittedOrders:   submittedOrders,
 					MatchedOrders:     matchedOrders,
@@ -1157,13 +1185,17 @@ func explainRebalanceReason(job *backtestjob.BacktestJob, dayIndex int, evaluate
 	return "scheduled_rebalance"
 }
 
-func matchingCosts(cfg backtestjob.Config) dommatch.CostConfig {
+func matchingCosts(cfg backtestjob.Config, day time.Time) (dommatch.CostConfig, error) {
+	rate, err := cfg.SellDutyRate(day)
+	if err != nil {
+		return dommatch.CostConfig{}, err
+	}
 	return dommatch.CostConfig{
 		CommissionRate: cfg.CommissionRate,
-		StampDutyRate:  cfg.StampDutyRate,
+		StampDutyRate:  rate,
 		MinCommission:  cfg.MinCommission,
 		SlippageRate:   cfg.SlippageRate,
-	}
+	}, nil
 }
 
 const (

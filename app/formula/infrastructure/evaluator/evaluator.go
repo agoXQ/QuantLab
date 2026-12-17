@@ -24,6 +24,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/function"
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
@@ -240,13 +241,30 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 	if hasCompanyData(companyQuery) {
 		company = newCompanyEvaluation(ctx, deps, req, bars, companyQuery)
 	}
+	aligned, filter := false, false
+	walkAST(plan.Root, func(n domainAST.Node) {
+		if c, ok := n.(*domainAST.FunctionCall); ok && function.IsReference(c.Name) {
+			aligned = true
+		} else if ok && c.Name == "FILTER" {
+			filter = true
+		}
+	})
+	if aligned || filter {
+		bars, err = alignReferences(ctx, plan.Root, bars, req.AsOfDate, req.DataVersion)
+		if err != nil {
+			return nil, err
+		}
+	}
 	var historyInsufficient, stringConversionFailed []string
 	stocks := make([]string, 0, len(req.Universe))
 	values := make([]value, 0, len(req.Universe))
-	for _, code := range req.Universe {
-		if err := ctx.Err(); err != nil {
-			return nil, err
+	hasSections := false
+	walkAST(plan.Root, func(n domainAST.Node) {
+		if c, ok := n.(*domainAST.FunctionCall); ok && function.IsSection(strings.ToUpper(c.Name)) {
+			hasSections = true
 		}
+	})
+	makeStock := func(code string) *stockContext {
 		stockBars := tailBars(bars[code], req.LookbackBars)
 		// We accept stocks with insufficient history; indicators surface NaN
 		// and the reducer drops them. This keeps a single missing security
@@ -264,6 +282,34 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 				return len(ctxStock.bars) > 0 && coverage.HasHistoryStart(ctx, barRequest, code, ctxStock.bars[0].Timestamp)
 			}
 		}
+		return ctxStock
+	}
+	var contexts []*stockContext
+	var section sectionResults
+	if hasSections {
+		for _, code := range req.Universe {
+			contexts = append(contexts, makeStock(code))
+		}
+		section, err = e.sections(plan.Root, contexts)
+		if err != nil {
+			return nil, err
+		}
+	}
+	for i, code := range req.Universe {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+		if aligned && len(bars[code]) == 0 {
+			continue
+		}
+		var ctxStock *stockContext
+		if hasSections {
+			ctxStock = contexts[i]
+			ctxStock.sections = section
+		} else {
+			ctxStock = makeStock(code)
+		}
+		stockBars := ctxStock.bars
 		v, evalErr := e.evalNode(ctxStock, plan.Root)
 		if errors.Is(evalErr, errTestSkip) {
 			v = numberValue(math.NaN())
@@ -367,6 +413,12 @@ func (e *evaluator) evalAssignment(c *stockContext, a *domainAST.Assignment) (va
 
 func (e *evaluator) evalIdentifier(c *stockContext, id *domainAST.Identifier) (value, error) {
 	upper := strings.ToUpper(id.Name)
+	if trading.Reserved(upper) {
+		if c.runtime == nil || trading.From(c.runtime.ctx) == nil {
+			return value{}, fmt.Errorf("CONTEXT_UNVERIFIED: %s", upper)
+		}
+		return numberValue(trading.From(c.runtime.ctx).Value(c.stockCode, upper)), nil
+	}
 	if upper == "TRUE" {
 		return boolValue(true), nil
 	}

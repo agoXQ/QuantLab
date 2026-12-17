@@ -18,14 +18,19 @@ import (
 // expected: providers must apply the configured adjustment mode before
 // returning so the engine never re-adjusts mid-replay.
 type Bar struct {
-	StockCode string    `json:"stock_code"`
-	TradeDate time.Time `json:"trade_date"`
-	Open      float64   `json:"open"`
-	High      float64   `json:"high"`
-	Low       float64   `json:"low"`
-	Close     float64   `json:"close"`
-	Volume    int64     `json:"volume"`
-	Amount    float64   `json:"amount"`
+	// Historical observations supplied with the same frozen security-day.
+	Industry   string    `json:"industry,omitempty"`
+	PreClose   float64   `json:"pre_close,omitempty"`
+	UpperLimit float64   `json:"upper_limit,omitempty"`
+	LimitKnown bool      `json:"limit_known,omitempty"`
+	StockCode  string    `json:"stock_code"`
+	TradeDate  time.Time `json:"trade_date"`
+	Open       float64   `json:"open"`
+	High       float64   `json:"high"`
+	Low        float64   `json:"low"`
+	Close      float64   `json:"close"`
+	Volume     int64     `json:"volume"`
+	Amount     float64   `json:"amount"`
 }
 
 // Provider is the read side the engine depends on.

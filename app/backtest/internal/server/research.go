@@ -9,27 +9,25 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"os"
+	"regexp"
+	"strconv"
+	"time"
+
 	app "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
 	vo "github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	pg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
-	"os"
-
-	"time"
-
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
-
 	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
-	"regexp"
-	"strconv"
 )
 
 var denied = status.Error(codes.PermissionDenied, "research unavailable")
@@ -128,17 +126,14 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if v.FormulaProfile != "tdx_daily_v1" {
 		return fail("PROFILE_RETIRED")
 	}
-	capital := float64(1_000_000)
-	if o := q.RunOptions; o != nil {
-		fen := o.GetInitialCapitalFen()
-		if o.Version != 1 || len(o.ProtoReflect().GetUnknown()) != 0 || fen <= 0 || fen > 100_000_000_000_000 {
-			return fail("INVALID_OPTIONS")
-		}
-		capital = float64(fen) / 100
-	}
 	cfg, e := config(q, v)
 	if e != nil {
 		return fail("PLAN_CONFLICT")
+	}
+	optionSources := map[string]string{}
+	capital, validOptions := applyResearchOptions(q.RunOptions, &cfg, a, b, optionSources)
+	if !validOptions {
+		return fail("INVALID_OPTIONS")
 	}
 	for i, code := range q.Universe {
 		if !stockCode.MatchString(code) || i > 0 && q.Universe[i-1] >= code {
@@ -149,10 +144,18 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if e != nil || j.DataVersion == "" {
 		return fail("INPUT_UNAVAILABLE")
 	}
-	if reason := svc.PrepareCoverage(ctx, j, sc.Config.MarketData.Adjustment); reason != "" {
-		return fail(reason)
+	report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, j, sc.Config.MarketData.Adjustment)
+	if proofErr != nil {
+		return nil, unavailable
 	}
-	cov, e := market.CheckResearchCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	if reason != "" {
+		raw, err := json.Marshal(report)
+		if err != nil {
+			return nil, unavailable
+		}
+		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
+	}
+	cov, e := market.CheckResearchCoverageWithDetails(ctx, sc.MarketDataDB, svc.Coverage(j))
 	if e != nil {
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()
@@ -162,8 +165,8 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	j.Config.WarmupStart = cov.WarmupStart
 	j.Config.CoverageDigest = cov.Fingerprint
 	sources := map[string]string{"selection": "version", "ranking": "default", "buy": "default", "sell": "default", "position": "default", "rebalance": "default", "risk": "disabled", "fees": "platform", "capital": "platform", "adjustment": "platform", "execution": "platform"}
-	if q.RunOptions != nil {
-		sources["capital"] = "options"
+	for k, v := range optionSources {
+		sources[k] = v
 	}
 	for field, rule := range map[string]string{"ranking": cfg.RankingRule, "buy": cfg.BuyRule, "sell": cfg.SellRule, "position": cfg.PositionRule, "rebalance": cfg.RebalanceRule, "risk": cfg.RiskRule} {
 		if rule != "" {
@@ -188,6 +191,16 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		sources["execution"] = "options"
 	}
 	summary := map[string]any{"sources": sources, "require_plan_version": cfg.TradingPlan.GetVersion(), "dependencies": svc.Coverage(j).Required, "coverage": cov, "config": j.Config, "capital": j.InitialCapital, "benchmark": j.Benchmark, "engine": engine, "price_version": j.DataVersion, "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision, "universe_count": len(j.Universe), "universe_digest": fingerprint(j.Universe), "sample_warning": "当前上市股票池，存在历史样本偏差", "execution": "次日开盘撮合", "task_count": 1, "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "start": q.Start, "end": q.End, "profile": j.FormulaProfile, "selection": j.Formula}
+	publicConfig := j.Config
+	publicConfig.ReplayData = nil
+	summary["config"] = publicConfig
+	if j.Config.ReplayData != nil {
+		summary["replay_data_digest"] = fingerprint(j.Config.ReplayData)
+		if len(j.Config.ReplayData.Exclusions) > 0 {
+			summary["reference_exclusions"] = j.Config.ReplayData.Exclusions
+		}
+	}
+	report.AddTo(summary)
 	if len(q.Universe) > 0 {
 		summary["universe"] = j.Universe
 		summary["sample_warning"] = "指定股票池，结果仅适用于所选样本"
@@ -343,6 +356,20 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	if v == nil || v.AuthorID != owner || fingerprint(v) != f.Version {
 		return reject("BASE_CHANGED")
 	}
+	if j.Config.DependencyDigest != "" {
+		candidate := *j
+		candidate.Config.ReplayData = nil
+		report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment)
+		if proofErr != nil {
+			return nil, unavailable
+		}
+		if fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
+			return reject("PREVIEW_CHANGED")
+		}
+		if reason != "" || report.Digest != j.Config.DependencyDigest {
+			return reject("PREVIEW_CHANGED")
+		}
+	}
 	if j.Config.Adjustment != svc.Adjustment(sc.Config.MarketData.Adjustment) {
 		return reject("PREVIEW_CHANGED")
 	}
@@ -393,4 +420,68 @@ func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.Research
 		return nil, unavailable
 	}
 	return out, nil
+}
+
+// Match MCP precision at the private RPC boundary, including explicit zeroes.
+func applyResearchOptions(o *pb.ResearchRunOptions, c *job.Config, start, end time.Time, sources map[string]string) (float64, bool) {
+	capital := float64(1_000_000)
+	if o == nil {
+		return capital, true
+	}
+	if o.Version != 1 || len(o.ProtoReflect().GetUnknown()) != 0 {
+		return 0, false
+	}
+	if o.InitialCapitalFen != nil {
+		fen := *o.InitialCapitalFen
+		if fen <= 0 || fen > 1e14 {
+			return 0, false
+		}
+		capital = float64(fen) / 100
+		sources["capital"] = "options"
+	}
+	if o.StampDutyMode != nil {
+		switch *o.StampDutyMode {
+		case "fixed":
+			if o.StampDutyPpm == nil {
+				return 0, false
+			}
+		case "historical":
+			if o.StampDutyPpm != nil || !job.ValidStampDutyRange(start, end) {
+				return 0, false
+			}
+			c.StampDutyVersion = job.HistoricalStampDutyVersion
+			c.StampDutyRate = 0
+		default:
+			return 0, false
+		}
+		sources["stamp_duty_mode"] = "options"
+		sources["fees"] = "options"
+		c.StampDutyMode = *o.StampDutyMode
+	} else if o.StampDutyPpm != nil {
+		return 0, false
+	}
+	for _, item := range []struct {
+		key      string
+		value    *int64
+		target   *float64
+		scale    float64
+		min, max int64
+	}{
+		{"commission_rate", o.CommissionPpm, &c.CommissionRate, 1e6, 1, 1e6},
+		{"min_commission", o.MinCommissionFen, &c.MinCommission, 100, 0, 1e14},
+		{"slippage_rate", o.SlippagePpm, &c.SlippageRate, 1e6, 0, 999999},
+		{"stamp_duty_rate", o.StampDutyPpm, &c.StampDutyRate, 1e6, 0, 1e6},
+	} {
+		if item.value == nil {
+			continue
+		}
+		v := *item.value
+		if v < item.min || v > item.max {
+			return 0, false
+		}
+		*item.target = float64(v) / item.scale
+		sources[item.key] = "options"
+		sources["fees"] = "options"
+	}
+	return capital, len(sources) > 0
 }

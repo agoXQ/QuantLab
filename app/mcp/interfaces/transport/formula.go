@@ -10,7 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
+	"github.com/agoXQ/QuantLab/app/formula/research"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
 	"github.com/agoXQ/QuantLab/app/mcp/domain/page"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -65,7 +67,7 @@ func (a Access) functions(ctx context.Context, in object) *mcp.CallToolResult {
 	if err != nil {
 		return failure("", "INVALID_RESULT", 0)
 	}
-	binding := fmt.Sprintf("functions:%d:%s:%q:%q:%x", a.Owner, profile, name, q, sha256.Sum256(raw))
+	binding := fmt.Sprintf("functions:%d:%s:%q:%q:%x", a.Owner, profile, name, q, sha256.Sum256(append(raw, research.Version...)))
 	start, e := page.Parse(a.Secret, binding, cursor)
 	if e != nil || start > int64(len(defs)) {
 		return failure("", "INVALID_CURSOR", 0)
@@ -77,7 +79,7 @@ func (a Access) functions(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	items := []object{}
 	for _, d := range defs[start:end] {
-		items = append(items, object{"name": d.Name, "category": d.Category, "description": d.Description, "params": d.Params, "return_type": d.ReturnType, "data_dependencies": d.DataDependencies})
+		items = append(items, object{"name": d.Name, "category": d.Category, "description": d.Description, "params": d.Params, "return_type": d.ReturnType, "data_dependencies": d.DataDependencies, "capability": research.CapabilityFor(d.Name), "capability_version": research.Version})
 	}
 	return result(object{"items": items, "profile": profile, "count": len(items), "has_more": next != "", "next_cursor": next, "truncated": false})
 }
@@ -93,9 +95,26 @@ func (a Access) check(ctx context.Context, in object) *mcp.CallToolResult {
 	if e != nil || v.GetFormulaProfile() != profile {
 		return failure("", "TEMPORARY_UNAVAILABLE", 1000)
 	}
-	out := object{"profile": profile, "purpose": in["purpose"], "validate": "failed", "compile": "skipped", "semantics_verified": false, "result_type": "unknown", "issues": []object{}}
+	out := object{"backtest_ready": false, "profile": profile, "purpose": in["purpose"], "validate": "failed", "compile": "skipped", "semantics_verified": false, "result_type": "unknown", "issues": []object{}}
+	purpose, _ := in["purpose"].(string)
+	report := research.Analyze(ctx, profile, []research.Rule{{Path: purpose, Text: text}})
+	report.AddTo(out)
 	issue := func(stage string, code int32, message string) *mcp.CallToolResult {
+		out["backtest_ready"] = false
 		out["issues"] = []object{{"stage": stage, "code": code, "message": message, "position": nil}}
+		return result(out)
+	}
+	path, _ := in["purpose"].(string)
+	if err := tradingrules.Check(path, text); err != nil {
+		return issue("validate", 1004, err.Error())
+	}
+	// The standalone formula service can predate trading-context variables.
+	// For these rules the strategy and replay services both use the embedded
+	// daily compiler that produced this report. Never override ordinary errors.
+	if !v.Valid && report.Ready && tradingrules.Check("selection", text) != nil {
+		out["validate"] = "passed"
+		out["compile"] = "passed"
+		out["compiler"] = "embedded_daily"
 		return result(out)
 	}
 	if !v.Valid {

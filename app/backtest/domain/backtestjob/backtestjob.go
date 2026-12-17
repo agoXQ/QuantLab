@@ -9,11 +9,12 @@ package backtestjob
 
 import (
 	"context"
-	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"time"
 
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 )
 
 // BacktestJob is the aggregate root for one configured backtest run.
@@ -55,13 +56,17 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
+	ReplayData         *replaydata.Snapshot           `json:"replay_data,omitempty"`
 	WarmupStart        string                         `json:"warmup_start,omitempty"`
 	Adjustment         string                         `json:"adjustment,omitempty"`
+	DependencyDigest   string                         `json:"dependency_digest,omitempty"`
 	CoverageDigest     string                         `json:"coverage_digest,omitempty"`
 	RequiresAmount     bool                           `json:"requires_amount,omitempty"`
 	DecisionPolicy     *DecisionPolicy                `json:"decision_policy,omitempty"`
 	CommissionRate     float64                        `json:"commission_rate"`
 	SlippageRate       float64                        `json:"slippage_rate"`
+	StampDutyMode      string                         `json:"stamp_duty_mode,omitempty"`
+	StampDutyVersion   string                         `json:"stamp_duty_version,omitempty"`
 	StampDutyRate      float64                        `json:"stamp_duty_rate"`
 	MinCommission      float64                        `json:"min_commission"`
 	MaxPositionCount   int                            `json:"max_position_count"`
@@ -128,7 +133,7 @@ func (j *BacktestJob) Validate() error {
 	if j == nil {
 		return bterr.ErrInvalidJob
 	}
-	if !j.Config.ValidPolicy() {
+	if !j.Config.ValidPolicy() || !j.Config.validDuty(j.Range.Start, j.Range.End) {
 		return bterr.ErrInvalidConfig
 	}
 	if j.Formula == "" {

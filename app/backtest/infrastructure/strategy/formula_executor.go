@@ -7,7 +7,6 @@ package strategy
 import (
 	"context"
 	"fmt"
-	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
 	"sort"
 	"strings"
 	"sync"
@@ -19,6 +18,8 @@ import (
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 // FormulaExecutor wraps formula.EvaluatorService and a DataPort. The
@@ -206,13 +207,17 @@ func marketBarsToSeries(bars []dommarket.Bar) []series.Bar {
 	out := make([]series.Bar, len(bars))
 	for i, bar := range bars {
 		out[i] = series.Bar{
-			Timestamp: bar.TradeDate,
-			Open:      bar.Open,
-			High:      bar.High,
-			Low:       bar.Low,
-			Close:     bar.Close,
-			Volume:    float64(bar.Volume),
-			Amount:    bar.Amount,
+			Timestamp:  bar.TradeDate,
+			Industry:   bar.Industry,
+			PreClose:   bar.PreClose,
+			UpperLimit: bar.UpperLimit,
+			LimitKnown: bar.LimitKnown,
+			Open:       bar.Open,
+			High:       bar.High,
+			Low:        bar.Low,
+			Close:      bar.Close,
+			Volume:     float64(bar.Volume),
+			Amount:     bar.Amount,
 		}
 	}
 	return out
@@ -371,6 +376,9 @@ func mapResult(r *domainEval.Result) *domexec.Result {
 }
 
 func (p replayDataPort) HasHistoryStart(ctx context.Context, req domainEval.BarsRequest, code string, first time.Time) bool {
+	if data := replaydata.Get(ctx); data != nil && len(data.HistoryStart) > 0 {
+		return data.Version == req.DataVersion && data.HistoryStart[code] == first.Format(time.DateOnly)
+	}
 	if p.archived {
 		return false
 	}

@@ -39,3 +39,26 @@ func TestTDXStateAfterMissingSamples(t *testing.T) {
 		})
 	}
 }
+
+func TestFilterAdvancesOnce(t *testing.T) {
+	cursor := new(domainInd.FilterCursor)
+	for i, n := range []int{1, 2, 3, 3, 4, 5} {
+		a := domainInd.SeriesArg(series.FromValues([]float64{1, 1, 1, 1, 1}[:n]))
+		a.HistoryStart = func(int) bool { return true }
+		a.Filter = cursor
+		out, err := tdxFilter([]domainInd.Arg{a, domainInd.NumberArg(3)})
+		if err != nil || (out.Last() == 1) != (n == 1 || n == 5) {
+			t.Fatalf("step %d: %v %v", i, out, err)
+		}
+	}
+	if cursor.Advanced != 5 {
+		t.Errorf("advanced %d, expected only five distinct observations", cursor.Advanced)
+	}
+	a := domainInd.SeriesArg(series.FromValues([]float64{0, 1, 1, 1, 1}))
+	a.HistoryStart = func(int) bool { return true }
+	a.Filter = cursor
+	out, err := tdxFilter([]domainInd.Arg{a, domainInd.NumberArg(3)})
+	if err != nil || out.Last() != 0 || out.At(1) != 1 {
+		t.Fatal("stale state reused", out, err)
+	}
+}

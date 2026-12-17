@@ -43,3 +43,18 @@ func TestCapitalSchema(t *testing.T) {
 		}
 	}
 }
+
+func TestFeeOptionsSchema(t *testing.T) {
+	s, e := Load().Tools["backtest_preview"].Input().Properties["options"].Resolve(nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e := s.Validate(map[string]any{"commission_rate": 0.0002, "slippage_rate": 0.0, "min_commission": 0.0, "stamp_duty_rate": 0.0005, "stamp_duty_mode": "fixed"}); e != nil {
+		t.Fatal(e)
+	}
+	for _, bad := range []map[string]any{{"commission_rate": 0.0}, {"slippage_rate": 1.0}, {"min_commission": -0.01}, {"stamp_duty_rate": 1.1}, {"stamp_duty_mode": "wrong"}} {
+		if s.Validate(bad) == nil {
+			t.Fatal("accepted", bad)
+		}
+	}
+}

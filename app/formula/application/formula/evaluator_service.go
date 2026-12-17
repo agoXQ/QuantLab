@@ -11,6 +11,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/library"
 	infraEval "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 // EvaluatorService is the application-level use case that turns a DSL
@@ -72,6 +73,7 @@ func NewEvaluatorService(svc Service, eval domainEval.Evaluator) EvaluatorServic
 }
 
 func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*EvaluateResult, error) {
+	ctx = replaydata.WithRule(ctx, req.Formula)
 	if req.Formula == "" {
 		return nil, fmt.Errorf("evaluator_service: formula is required")
 	}
@@ -99,7 +101,7 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	if compiled.Plan == nil {
 		return nil, fmt.Errorf("evaluator_service: compiled plan is nil")
 	}
-	if inferred, ok := inferLookbackBars(compiled.Plan.Root, formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1); ok && inferred > 0 {
+	if inferred, ok := inferLookbackBars(compiled.Plan.Root, formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1); replaydata.Get(ctx) == nil && ok && inferred > 0 {
 		if req.LookbackBars <= 0 || inferred < req.LookbackBars {
 			req.LookbackBars = inferred
 		}

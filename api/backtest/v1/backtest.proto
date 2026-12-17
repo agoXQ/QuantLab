@@ -332,6 +332,11 @@ message ResearchPreview {
 message ResearchRunOptions {
  uint32 version=1;
  optional int64 initial_capital_fen=2;
+ optional int64 commission_ppm=4;
+ optional int64 min_commission_fen=5;
+ optional int64 slippage_ppm=6;
+ optional string stamp_duty_mode=8;
+ optional int64 stamp_duty_ppm=9;
 }
 message PreflightResult {
  string preview_id=1;

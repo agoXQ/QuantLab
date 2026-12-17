@@ -199,6 +199,11 @@ func (v *validator) validateUnaryExpr(expr *domainAST.UnaryExpression) []domainV
 func (v *validator) validateFunctionCall(call *domainAST.FunctionCall) []domainValidator.ValidationError {
 	var errs []domainValidator.ValidationError
 
+	if domainFunc.IsReference(call.Name) {
+		if _, err := domainFunc.ReferenceKey(call); err != nil {
+			return []domainValidator.ValidationError{{Code: domainErrors.ErrTypeError, CodeStr: "AMBIGUOUS_SECURITY", Message: err.Error(), Severity: domainValidator.SeverityError}}
+		}
+	}
 	if isTimeframeFunction(call.Name) {
 		return v.validateTimeframeCall(call)
 	}

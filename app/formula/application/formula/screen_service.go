@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	domainCompiler "github.com/agoXQ/QuantLab/app/formula/domain/compiler"
 	domainEval "github.com/agoXQ/QuantLab/app/formula/domain/evaluator"
 	"github.com/agoXQ/QuantLab/app/market/domain/security"
@@ -81,6 +82,9 @@ func NewScreenService(evaluator EvaluatorService, source SecuritySource, dataPor
 }
 
 func (s *screenService) Screen(ctx context.Context, req ScreenRequest) (*ScreenResult, error) {
+	if err := tradingrules.Check("selection", req.Formula); err != nil {
+		return nil, err
+	}
 	if req.Formula == "" {
 		return nil, fmt.Errorf("公式不能为空")
 	}

@@ -105,7 +105,14 @@ func (x *evidence) summary() fields {
 		config["warmup_start"] = c.WarmupStart
 		config["commission_rate"] = c.CommissionRate
 		config["slippage_rate"] = c.SlippageRate
-		config["stamp_duty_rate"] = c.StampDutyRate
+		if c.StampDutyMode != "" {
+			config["stamp_duty_mode"] = c.StampDutyMode
+		}
+		if c.StampDutyMode == "historical" {
+			config["stamp_duty_version"] = c.StampDutyVersion
+		} else {
+			config["stamp_duty_rate"] = c.StampDutyRate
+		}
 		config["min_commission"] = c.MinCommission
 		config["execution_mode"] = c.ExecutionMode
 		config["rebalance_frequency"] = c.RebalanceFrequency
@@ -202,6 +209,18 @@ func compareInputs(a, b *evidence, expected []string) ([]string, []string) {
 		}
 	}
 	left, right := a.summary()["config"].(fields), b.summary()["config"].(fields)
+	// Legacy requests implicitly used a fixed rate. Normalize only the
+	// comparison copies and compare the schedule in both directions.
+	for _, config := range []fields{left, right} {
+		if _, ok := config["stamp_duty_mode"]; !ok && config["stamp_duty_rate"] != nil {
+			config["stamp_duty_mode"] = "fixed"
+		}
+	}
+	for k := range right {
+		if _, ok := left[k]; !ok {
+			reasons = append(reasons, "config:"+k)
+		}
+	}
 	for k, v := range left {
 		// Only the verified daily-bar engine certifies these snapshots as unused.
 		if (k == "daily_snapshot" || k == "account_snapshot" || k == "indicator_revision") && a.engine == engine && b.engine == engine {

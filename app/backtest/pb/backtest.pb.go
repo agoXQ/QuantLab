@@ -2971,6 +2971,11 @@ type ResearchRunOptions struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Version           uint32                 `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
 	InitialCapitalFen *int64                 `protobuf:"varint,2,opt,name=initial_capital_fen,json=initialCapitalFen,proto3,oneof" json:"initial_capital_fen,omitempty"`
+	CommissionPpm     *int64                 `protobuf:"varint,4,opt,name=commission_ppm,json=commissionPpm,proto3,oneof" json:"commission_ppm,omitempty"`
+	MinCommissionFen  *int64                 `protobuf:"varint,5,opt,name=min_commission_fen,json=minCommissionFen,proto3,oneof" json:"min_commission_fen,omitempty"`
+	SlippagePpm       *int64                 `protobuf:"varint,6,opt,name=slippage_ppm,json=slippagePpm,proto3,oneof" json:"slippage_ppm,omitempty"`
+	StampDutyMode     *string                `protobuf:"bytes,8,opt,name=stamp_duty_mode,json=stampDutyMode,proto3,oneof" json:"stamp_duty_mode,omitempty"`
+	StampDutyPpm      *int64                 `protobuf:"varint,9,opt,name=stamp_duty_ppm,json=stampDutyPpm,proto3,oneof" json:"stamp_duty_ppm,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -3015,6 +3020,41 @@ func (x *ResearchRunOptions) GetVersion() uint32 {
 func (x *ResearchRunOptions) GetInitialCapitalFen() int64 {
 	if x != nil && x.InitialCapitalFen != nil {
 		return *x.InitialCapitalFen
+	}
+	return 0
+}
+
+func (x *ResearchRunOptions) GetCommissionPpm() int64 {
+	if x != nil && x.CommissionPpm != nil {
+		return *x.CommissionPpm
+	}
+	return 0
+}
+
+func (x *ResearchRunOptions) GetMinCommissionFen() int64 {
+	if x != nil && x.MinCommissionFen != nil {
+		return *x.MinCommissionFen
+	}
+	return 0
+}
+
+func (x *ResearchRunOptions) GetSlippagePpm() int64 {
+	if x != nil && x.SlippagePpm != nil {
+		return *x.SlippagePpm
+	}
+	return 0
+}
+
+func (x *ResearchRunOptions) GetStampDutyMode() string {
+	if x != nil && x.StampDutyMode != nil {
+		return *x.StampDutyMode
+	}
+	return ""
+}
+
+func (x *ResearchRunOptions) GetStampDutyPpm() int64 {
+	if x != nil && x.StampDutyPpm != nil {
+		return *x.StampDutyPpm
 	}
 	return 0
 }
@@ -4061,11 +4101,21 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\buniverse\x18\t \x03(\tR\buniverse\x12=\n" +
 	"\vrun_options\x18\n" +
 	" \x01(\v2\x1c.backtest.ResearchRunOptionsR\n" +
-	"runOptions\"{\n" +
+	"runOptions\"\xbc\x03\n" +
 	"\x12ResearchRunOptions\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\rR\aversion\x123\n" +
-	"\x13initial_capital_fen\x18\x02 \x01(\x03H\x00R\x11initialCapitalFen\x88\x01\x01B\x16\n" +
-	"\x14_initial_capital_fen\"\xa2\x01\n" +
+	"\x13initial_capital_fen\x18\x02 \x01(\x03H\x00R\x11initialCapitalFen\x88\x01\x01\x12*\n" +
+	"\x0ecommission_ppm\x18\x04 \x01(\x03H\x01R\rcommissionPpm\x88\x01\x01\x121\n" +
+	"\x12min_commission_fen\x18\x05 \x01(\x03H\x02R\x10minCommissionFen\x88\x01\x01\x12&\n" +
+	"\fslippage_ppm\x18\x06 \x01(\x03H\x03R\vslippagePpm\x88\x01\x01\x12+\n" +
+	"\x0fstamp_duty_mode\x18\b \x01(\tH\x04R\rstampDutyMode\x88\x01\x01\x12)\n" +
+	"\x0estamp_duty_ppm\x18\t \x01(\x03H\x05R\fstampDutyPpm\x88\x01\x01B\x16\n" +
+	"\x14_initial_capital_fenB\x11\n" +
+	"\x0f_commission_ppmB\x15\n" +
+	"\x13_min_commission_fenB\x0f\n" +
+	"\r_slippage_ppmB\x12\n" +
+	"\x10_stamp_duty_modeB\x11\n" +
+	"\x0f_stamp_duty_ppm\"\xa2\x01\n" +
 	"\x0fPreflightResult\x12\x1d\n" +
 	"\n" +
 	"preview_id\x18\x01 \x01(\tR\tpreviewId\x12\x16\n" +

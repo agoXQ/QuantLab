@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strconv"
 
+	"github.com/agoXQ/QuantLab/app/formula/research"
 	"github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
@@ -87,6 +88,7 @@ func (a Access) preview(ctx context.Context, in object) *mcp.CallToolResult {
 		base = draft{r.BaselineTitle, v.FormulaProfile, v.FormulaText, v.RankingRule, v.BuyRule, v.SellRule, v.PositionRule, v.RebalanceRule, v.RiskRule, v.TradingPlan}
 	}
 	data := object{"target": t, "draft": d, "sources": r.Sources, "issues": append([]string{}, r.Issues...), "valid": len(r.Issues) == 0, "diff": changes(base, d), "visibility": "private", "changes_source_pointer": t.Mode == "append", "persisted": false, "rule_revision": revision, "semantics_verified": false}
+	research.Analyze(ctx, d.Profile, research.Rules(d.Text, d.Buy, d.Sell, d.Risk, d.Rebalance, d.Position, d.Ranking, d.Plan)).AddTo(data)
 	if t.Mode != "new" {
 		data["base_title"] = r.BaselineTitle
 		data["base_visibility"] = r.BaseVisibility

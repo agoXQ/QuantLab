@@ -41,7 +41,7 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 		}
 	}
 	if !a.StopRuns {
-		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）及 universe。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
+		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）、费用、滑点及 universe。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
 		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建即消耗一个名额。", a.compute)
 	}
 	add("backtest_cancel", "取消本人未终结任务，不退还已用额度。", a.compute)
@@ -63,6 +63,7 @@ func positive(v any) int64 {
 }
 func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	var opts struct {
+		FeeOptions
 		Capital  json.RawMessage `json:"initial_capital"`
 		Universe []string        `json:"universe"`
 		Mode     string          `json:"execution_mode"`
@@ -80,6 +81,9 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 		}
 		q.RunOptions = &bt.ResearchRunOptions{Version: 1, InitialCapitalFen: &fen}
 	}
+	if !opts.FeeOptions.apply(q) {
+		return failure("", "INVALID_OPTIONS", 0)
+	}
 	if q.StrategyId == 0 || q.VersionId == 0 {
 		return failure("", "INVALID_INPUT", 0)
 	}
@@ -96,8 +100,11 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if r.SummaryJson != "" && json.Unmarshal([]byte(r.SummaryJson), &data) != nil {
 		return failure("", "INVALID_RESULT", 0)
 	}
-	if r.Reason == "" && q.RunOptions != nil && !capitalConfirmed(data, q.RunOptions.GetInitialCapitalFen()) {
+	if r.Reason == "" && q.RunOptions != nil && q.RunOptions.InitialCapitalFen != nil && !capitalConfirmed(data, q.RunOptions.GetInitialCapitalFen()) {
 		return failure("", "CAPITAL_MISMATCH", 0)
+	}
+	if r.Reason == "" && !feesConfirmed(data, q.RunOptions) {
+		return failure("", "FEE_MISMATCH", 0)
 	}
 	if len(opts.Universe) > 0 && r.Reason == "" {
 		var echoed []string
@@ -126,7 +133,7 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 			"PLAN_CONFLICT": "移除覆盖参数并核对原版本计划", "FORMULA_INVALID": "检查公式后另存新版本",
 			"DEPENDENCY_UNVERIFIED": "核对公式依赖和历史窗口，当前无法验证",
 			"INVALID_RANGE":         "核对起止日期", "INPUT_UNAVAILABLE": "核对股票池、版本和交易计划",
-			"PRICE_GAP": "补齐关键日线或调整区间后重新预检", "CALENDAR_GAP": "核对交易日历与预热期",
+			"CONTEXT_NOT_ALLOWED": "持仓变量仅可用于卖出、仓位和风险规则", "REFERENCE_UNVERIFIED": "检查引用证券、指数历史行情及交易日对齐", "INVALID_OPTIONS": "核对本金、费率及历史模式起止日期", "PRICE_GAP": "检查 coverage.examples 的证券、日期和字段，补齐关键日线或明确调整样本后重新预检", "CALENDAR_GAP": "核对交易日历与预热期",
 			"NO_TRADABLE_SAMPLE": "核对日期和股票池",
 		}[r.Reason]
 		return result(data)

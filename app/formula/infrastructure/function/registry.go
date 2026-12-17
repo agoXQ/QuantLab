@@ -433,6 +433,8 @@ func (r *registry) registerBuiltins() {
 		Description: "TR(high, low, close): max(high-low, abs(high-previous close), abs(low-previous close)); first bar is unknown",
 		Args:        []domainFunc.ArgDef{{Name: "high", ArgType: "Series", Required: true}, {Name: "low", ArgType: "Series", Required: true}, {Name: "close", ArgType: "Series", Required: true}},
 	})
+	builtins = append(builtins, domainFunc.SectionFunctions()...)
+	builtins = append(builtins, domainFunc.ReferenceFunctions()...)
 	builtins = append(builtins, domainFunc.TDXDailyHistory()...)
 	builtins = append(builtins, domainFunc.TDXDailyState()...)
 	builtins = append(builtins, domainFunc.TDXDailyControls()...)

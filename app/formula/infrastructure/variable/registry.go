@@ -4,6 +4,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 )
 
@@ -78,6 +79,9 @@ func (r *registry) registerBuiltins() {
 		{Name: "ProfitGrowth", VarType: domainVar.TypeNumber, Category: "Growth", Description: "Profit growth rate"},
 		{Name: "MarketCap", VarType: domainVar.TypeNumber, Category: "MarketCap", Description: "Total market capitalization"},
 		{Name: "FloatMarketCap", VarType: domainVar.TypeNumber, Category: "MarketCap", Description: "Float market capitalization"},
+	}
+	for _, name := range trading.Names() {
+		builtins = append(builtins, domainVar.VariableDefinition{Name: name, VarType: domainVar.TypeNumber, Category: "TradingContext"})
 	}
 	for _, def := range append(builtins, domainVar.ListDailyFields()...) {
 		r.byLower[strings.ToLower(def.Name)] = def

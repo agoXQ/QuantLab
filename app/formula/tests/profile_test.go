@@ -163,7 +163,7 @@ func TestFormulaProfilePublicContract(t *testing.T) {
 		Profile   string            `json:"formula_profile"`
 		Functions []json.RawMessage `json:"functions"`
 	}
-	if err := json.Unmarshal(w.Body.Bytes(), &catalogue); err != nil || w.Code != 200 || catalogue.Profile != "tdx_daily_v1" || len(catalogue.Functions) != 159 {
+	if err := json.Unmarshal(w.Body.Bytes(), &catalogue); err != nil || w.Code != 200 || catalogue.Profile != "tdx_daily_v1" || len(catalogue.Functions) != 159+9 {
 		t.Fatalf("unexpected default catalogue: status %d, count %d, profile %q (%v)", w.Code, len(catalogue.Functions), catalogue.Profile, err)
 	}
 	w = executeRequest(router, "GET", "/api/v1/formula/functions?formula_profile=quantlab_v1", "")

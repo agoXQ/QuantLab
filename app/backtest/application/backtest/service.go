@@ -13,8 +13,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/google/uuid"
-
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
@@ -29,7 +27,9 @@ import (
 	domsecurity "github.com/agoXQ/QuantLab/app/backtest/domain/security"
 	domtrade "github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+	"github.com/google/uuid"
 )
 
 // Service is the application-level interface for the Backtest Engine.
@@ -300,6 +300,7 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		return nil, err
 	}
 	cfg := req.Config
+	cfg.ReplayData = nil // Only the signed server preflight may attach historical evidence.
 	cfg.Normalize()
 
 	job := &backtestjob.BacktestJob{
@@ -317,6 +318,9 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		Config:         cfg,
 		Status:         valueobject.JobStatusCreated,
 		CreatedAt:      s.deps.Clock(),
+	}
+	if err := tradingrules.CheckRules(job.Formula, cfg.RankingRule, cfg.BuyRule, cfg.SellRule, cfg.RiskRule, cfg.PositionRule, cfg.RebalanceRule, cfg.TradingPlan); err != nil {
+		return nil, err
 	}
 	if err := job.Validate(); err != nil {
 		return nil, err

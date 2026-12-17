@@ -69,7 +69,7 @@ func collectFinancialIdentifiers(node domainAST.Node, vars domainVar.Registry) [
 		if !found {
 			return
 		}
-		if def.VarType != domainVar.TypeNumber {
+		if def.Category == "TradingContext" || def.VarType != domainVar.TypeNumber {
 			return
 		}
 		seen[def.Name] = struct{}{}

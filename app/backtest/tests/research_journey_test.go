@@ -73,7 +73,15 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 			t.Fatal(validated)
 		}
 		args := obj{"draft": obj{"title": "Journey " + target["mode"].(string), "formula_profile": "tdx_daily_v1", "formula_text": text, "trading_plan": obj{"version": 2, "entry_mode": "direct", "exit_mode": "external", "max_positions": 3, "position_mode": "equal", "buy_steps": []obj{{"ratio": 1}}}}, "target": target}
+		if os.Getenv("MCP_HOLD_PROBE") == "1" {
+			draft := args["draft"].(obj)
+			draft["sell_rule"] = "HOLD_DAYS>=4"
+			draft["trading_plan"].(obj)["exit_mode"] = "clear"
+		}
 		preview := call("strategy_preview", args)
+		if os.Getenv("MCP_HOLD_PROBE") == "1" && preview["backtest_ready"] != true {
+			t.Fatal("holding rule not ready", preview)
+		}
 		if preview["valid"] != true || preview["changes_source_pointer"] != false {
 			t.Fatal(preview)
 		}
@@ -197,6 +205,9 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		t.Fatal(diff)
 	}
 	source := call("strategy_get", obj{"strategy_id": original["strategy_id"]})
+	if os.Getenv("MCP_HOLD_PROBE") == "1" && source["rules"].(obj)["sell_rule"] != "HOLD_DAYS>=4" {
+		t.Fatal("holding rule lost")
+	}
 	if source["version_id"] != original["version_id"] || source["rules"].(obj)["formula_text"] != "CLOSE > 5" {
 		t.Fatal("source changed")
 	}
