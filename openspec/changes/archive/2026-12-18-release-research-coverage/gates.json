@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "change": "release-research-coverage",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "7ce773fb60a3eef5bbba221110069f2d1cd6cf13b382a34c00563d681b6cfcea",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进剩余的第一优先级任务，优先解决行情缺失阻断回测和全市场预检超时问题，方案、开发、测试和上线直接授权给你。如果磁盘空间不足，可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。需要补充数据的话，可以去查看baoshare的接口能不能满足要求"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "bd758718fceccc98af504f66663cb1bfdc6381ca57d32469ed9578a55a9f6988",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进剩余的第一优先级任务，优先解决行情缺失阻断回测和全市场预检超时问题，方案、开发、测试和上线直接授权给你。如果磁盘空间不足，可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。需要补充数据的话，可以去查看baoshare的接口能不能满足要求"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "b740615b87af170a18b7732996e23fc214e86c0d2208f6e5b5801b86a41d61d1",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进剩余的第一优先级任务，优先解决行情缺失阻断回测和全市场预检超时问题，方案、开发、测试和上线直接授权给你。如果磁盘空间不足，可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。需要补充数据的话，可以去查看baoshare的接口能不能满足要求",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "09d39e562ae8cdf6087aae242edaa32b36f020929446ea45464510d31ca3aa82",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进剩余的第一优先级任务，优先解决行情缺失阻断回测和全市场预检超时问题，方案、开发、测试和上线直接授权给你。如果磁盘空间不足，可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。需要补充数据的话，可以去查看baoshare的接口能不能满足要求",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "postgres": "pass",
+    "race": "pass",
+    "rollback-files": "pass",
+    "vet": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "0b2e92ff595e12fcd91d406c62caa02844438702",
+      "base": "32c502a3719c8426974ff597bb361a12c901282f",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;tar --no-xattrs -czf coverage.tgz -C bin backtest mcp",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "coverage.tgz",
+      "artifact": "931f0672126ca99c6e78b7a5842cc5e9d141f6d6251d477e1b8ba0c48e6f4a2f",
+      "attempt": "research-coverage-0b2e92f-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#research-coverage-0b2e92f-01"
+    }
+  }
+}

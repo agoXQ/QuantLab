@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "release-research-coverage",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "release-research-coverage",
+          "generation": 1,
+          "base": "32c502a3719c8426974ff597bb361a12c901282f",
+          "path": "/Users/agoxq/.codex/worktrees/ql-coverage-1218/QuantLab",
+          "branch": "codex/release-research-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-research-coverage"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "0b2e92ff595e12fcd91d406c62caa02844438702",
+          "tree": "829c5161f1f1280c21fd45383f73577764595df7",
+          "digest": "68eedc00ae8628387ea53998a0b58d7ac580d8bd08d38f585c8f67e9e5b7fffd",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-research-coverage-0b2e92ff-test-1",
+          "run": 1
+        },
+        {
+          "commit": "0b2e92ff595e12fcd91d406c62caa02844438702",
+          "tree": "829c5161f1f1280c21fd45383f73577764595df7",
+          "digest": "68eedc00ae8628387ea53998a0b58d7ac580d8bd08d38f585c8f67e9e5b7fffd",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-research-coverage-0b2e92ff-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "0b2e92ff595e12fcd91d406c62caa02844438702",
+          "base": "32c502a3719c8426974ff597bb361a12c901282f",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;tar --no-xattrs -czf coverage.tgz -C bin backtest mcp",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "coverage.tgz",
+          "artifact": "931f0672126ca99c6e78b7a5842cc5e9d141f6d6251d477e1b8ba0c48e6f4a2f",
+          "attempt": "research-coverage-0b2e92f-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#research-coverage-0b2e92f-01"
+        }
+      ]
+    }
+  }
+}
