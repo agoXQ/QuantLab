@@ -28,3 +28,18 @@ func TestExplicitPool(t *testing.T) {
 		}
 	}
 }
+
+func TestCapitalSchema(t *testing.T) {
+	s, err := Load().Tools["backtest_preview"].Input().Properties["options"].Resolve(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Validate(map[string]any{"initial_capital": 100000.01}); err != nil {
+		t.Fatal("valid capital rejected", err)
+	}
+	for _, x := range []any{nil, 0.0, -1.0, 1e13, "10000"} {
+		if s.Validate(map[string]any{"initial_capital": x}) == nil {
+			t.Fatalf("accepted %v", x)
+		}
+	}
+}

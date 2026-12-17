@@ -128,6 +128,14 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if v.FormulaProfile != "tdx_daily_v1" {
 		return fail("PROFILE_RETIRED")
 	}
+	capital := float64(1_000_000)
+	if o := q.RunOptions; o != nil {
+		fen := o.GetInitialCapitalFen()
+		if o.Version != 1 || len(o.ProtoReflect().GetUnknown()) != 0 || fen <= 0 || fen > 100_000_000_000_000 {
+			return fail("INVALID_OPTIONS")
+		}
+		capital = float64(fen) / 100
+	}
 	cfg, e := config(q, v)
 	if e != nil {
 		return fail("PLAN_CONFLICT")
@@ -137,7 +145,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 			return fail("INVALID_UNIVERSE")
 		}
 	}
-	j, e := resolve.ResolveInputs(ctx, app.CreateBacktestRequest{Universe: q.Universe, UserID: owner, StrategyID: v.StrategyID, VersionID: v.VersionID, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg, Range: vo.DateRange{Start: a, End: b}, InitialCapital: 1000000, Benchmark: "000300"})
+	j, e := resolve.ResolveInputs(ctx, app.CreateBacktestRequest{Universe: q.Universe, UserID: owner, StrategyID: v.StrategyID, VersionID: v.VersionID, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg, Range: vo.DateRange{Start: a, End: b}, InitialCapital: capital, Benchmark: "000300"})
 	if e != nil || j.DataVersion == "" {
 		return fail("INPUT_UNAVAILABLE")
 	}
@@ -154,6 +162,9 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	j.Config.WarmupStart = cov.WarmupStart
 	j.Config.CoverageDigest = cov.Fingerprint
 	sources := map[string]string{"selection": "version", "ranking": "default", "buy": "default", "sell": "default", "position": "default", "rebalance": "default", "risk": "disabled", "fees": "platform", "capital": "platform", "adjustment": "platform", "execution": "platform"}
+	if q.RunOptions != nil {
+		sources["capital"] = "options"
+	}
 	for field, rule := range map[string]string{"ranking": cfg.RankingRule, "buy": cfg.BuyRule, "sell": cfg.SellRule, "position": cfg.PositionRule, "rebalance": cfg.RebalanceRule, "risk": cfg.RiskRule} {
 		if rule != "" {
 			sources[field] = "version"

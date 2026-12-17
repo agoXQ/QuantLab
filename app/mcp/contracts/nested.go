@@ -73,9 +73,10 @@ func nested(k string) *schema {
 	case "objective":
 		return objectiveSchema(true)
 	case "options":
-		return record("V2 仅可指定 universe，不得覆盖交易计划。", fields{
-			"universe":       {Type: "array", MinItems: ptr(1), UniqueItems: true, Description: "固定股票池，传入不重复的六位代码。省略则使用当前上市股票池。", Items: &schema{Type: "string", Pattern: "^[0-9]{6}$"}},
-			"execution_mode": textField("执行模式 trading 或 rebalance"), "rebalance_period": textField("调仓周期 daily、weekly 或 monthly")})
+		return record("V2 可指定 universe 和 initial_capital，不得覆盖交易计划。", fields{
+			"initial_capital": {Type: "number", Minimum: ptr(0.01), Maximum: ptr(1e12), Description: "初始本金（元），最多两位小数。省略时使用 100 万元。"},
+			"universe":        {Type: "array", MinItems: ptr(1), UniqueItems: true, Description: "固定股票池，传入不重复的六位代码。省略则使用当前上市股票池。", Items: &schema{Type: "string", Pattern: "^[0-9]{6}$"}},
+			"execution_mode":  textField("执行模式 trading 或 rebalance"), "rebalance_period": textField("调仓周期 daily、weekly 或 monthly")})
 	case "range":
 		return record("完整区间", fields{"start": textField("开始日期 YYYY-MM-DD"), "end": textField("结束日期 YYYY-MM-DD")}, "start", "end")
 	}

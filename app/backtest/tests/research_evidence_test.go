@@ -45,6 +45,9 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 	}
 	key := fmt.Sprint(id)
 	full := call("backtest_report", obj{"job_id": key})
+	if full["config"].(obj)["initial_capital"] != float64(100000) {
+		t.Fatal("report capital mismatch")
+	}
 	if full["scope"] != "full" || strings.Contains(fmt.Sprint(full), "CLOSE >") {
 		t.Fatal(full)
 	}

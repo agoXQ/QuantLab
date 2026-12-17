@@ -41,7 +41,7 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 		}
 	}
 	if !a.StopRuns {
-		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。仅支持 execution_mode 和 rebalance_period 选项，V2 不允许覆盖。", a.preflight)
+		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）及 universe。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
 		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建即消耗一个名额。", a.compute)
 	}
 	add("backtest_cancel", "取消本人未终结任务，不退还已用额度。", a.compute)
@@ -63,15 +63,23 @@ func positive(v any) int64 {
 }
 func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	var opts struct {
-		Universe []string `json:"universe"`
-		Mode     string   `json:"execution_mode"`
-		Period   string   `json:"rebalance_period"`
+		Capital  json.RawMessage `json:"initial_capital"`
+		Universe []string        `json:"universe"`
+		Mode     string          `json:"execution_mode"`
+		Period   string          `json:"rebalance_period"`
 	}
 	if decode(in["options"], &opts) != nil {
 		return failure("", "INVALID_OPTIONS", 0)
 	}
 	slices.Sort(opts.Universe)
 	q := &bt.ResearchPreview{Universe: opts.Universe, StrategyId: positive(in["strategy_id"]), VersionId: positive(in["version_id"]), Start: in["start"].(string), End: in["end"].(string), ClientId: a.Principal.Client, GrantId: a.Principal.Grant, ExecutionMode: opts.Mode, RebalancePeriod: opts.Period}
+	if len(opts.Capital) > 0 {
+		fen, ok := parseFen(opts.Capital)
+		if !ok {
+			return failure("", "INVALID_OPTIONS", 0)
+		}
+		q.RunOptions = &bt.ResearchRunOptions{Version: 1, InitialCapitalFen: &fen}
+	}
 	if q.StrategyId == 0 || q.VersionId == 0 {
 		return failure("", "INVALID_INPUT", 0)
 	}
@@ -87,6 +95,9 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	data := object{}
 	if r.SummaryJson != "" && json.Unmarshal([]byte(r.SummaryJson), &data) != nil {
 		return failure("", "INVALID_RESULT", 0)
+	}
+	if r.Reason == "" && q.RunOptions != nil && !capitalConfirmed(data, q.RunOptions.GetInitialCapitalFen()) {
+		return failure("", "CAPITAL_MISMATCH", 0)
 	}
 	if len(opts.Universe) > 0 && r.Reason == "" {
 		var echoed []string

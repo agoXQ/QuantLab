@@ -327,6 +327,11 @@ message ResearchPreview {
  string execution_mode=7;
  string rebalance_period=8;
  repeated string universe=9;
+ ResearchRunOptions run_options=10;
+}
+message ResearchRunOptions {
+ uint32 version=1;
+ optional int64 initial_capital_fen=2;
 }
 message PreflightResult {
  string preview_id=1;

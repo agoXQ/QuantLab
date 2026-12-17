@@ -273,6 +273,14 @@ func TestResearchRun(t *testing.T) {
 	if r := preview(); r["valid"] != true {
 		t.Fatal("plan", r)
 	}
+	if preview()["capital"] != float64(1000000) {
+		t.Fatal("legacy default")
+	}
+	args["options"] = obj{"initial_capital": 100000.01}
+	if got := preview(); got["capital"] != 100000.01 || got["valid"] != true {
+		t.Fatal("V2 cents", got)
+	}
+	delete(args, "options")
 	source.v.TradingPlan = nil
 	source.v.FormulaText = "CLOSE > REF(HHV(HIGH,80),1)"
 	if r := preview(); r["coverage"].(obj)["warmup_start"] != "2024-01-11" {
@@ -308,6 +316,12 @@ func TestResearchRun(t *testing.T) {
 	check(t, transport.DispatchCompute(ctx, s, client))
 	if r := op(expired); r["state"] != "rejected" {
 		t.Fatal(r)
+	}
+	original := preview()
+	args["options"] = obj{"initial_capital": 100000}
+	custom := preview()
+	if custom["capital"] != float64(100000) || custom["sources"].(obj)["capital"] != "options" || custom["digest"] == original["digest"] {
+		t.Fatal("unbound capital", custom)
 	}
 	in := submit()
 	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])
@@ -355,6 +369,11 @@ func TestResearchRun(t *testing.T) {
 	check(t, engine.RunQueued(ctx, id))
 	if r := status(saved); r["status"] != "completed" || r["report_ready"] != true {
 		t.Fatal(r)
+	}
+	var actual float64
+	check(t, db.QueryRow("SELECT initial_capital FROM backtest_job WHERE id=$1", id).Scan(&actual))
+	if actual != 100000 {
+		t.Fatal("stored capital", actual)
 	}
 	verifyEvidence(t, cs, db, client, id)
 	late := obj{"operation_id": uuid.NewString(), "job_id": saved["job_id"]}
