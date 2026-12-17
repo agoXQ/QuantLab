@@ -70,8 +70,9 @@ func previewOutcome(out *mcp.CallToolResult, fallback string) string {
 	data, _ := out.StructuredContent.(object)
 	if out.IsError {
 		detail, _ := data["error"].(object)
-		if detail["code"] == "PREFLIGHT_TIMEOUT" {
-			return "PREFLIGHT_TIMEOUT"
+		switch detail["code"] {
+		case "PREFLIGHT_EXPIRED", "PREFLIGHT_BUSY", "PREFLIGHT_TIMEOUT":
+			return detail["code"].(string)
 		}
 		return fallback
 	}
@@ -80,7 +81,7 @@ func previewOutcome(out *mcp.CallToolResult, fallback string) string {
 	}
 	reason, _ := data["reason"].(string)
 	switch reason {
-	case "CONTEXT_NOT_ALLOWED", "PRICE_GAP", "CALENDAR_GAP", "NO_TRADABLE_SAMPLE", "DEPENDENCY_UNVERIFIED", "REFERENCE_UNVERIFIED", "FORMULA_INVALID", "INVALID_RANGE", "INVALID_OPTIONS", "INPUT_UNAVAILABLE", "PROFILE_RETIRED", "PLAN_CONFLICT", "NOT_FOUND":
+	case "REFERENCE_GAP", "REFERENCE_WARMUP_GAP", "NO_COMPLETE_SAMPLE", "PREFLIGHT_PENDING", "CONTEXT_NOT_ALLOWED", "PRICE_GAP", "CALENDAR_GAP", "NO_TRADABLE_SAMPLE", "DEPENDENCY_UNVERIFIED", "REFERENCE_UNVERIFIED", "FORMULA_INVALID", "INVALID_RANGE", "INVALID_OPTIONS", "INPUT_UNAVAILABLE", "PROFILE_RETIRED", "PLAN_CONFLICT", "NOT_FOUND":
 		return reason
 	}
 	if data["budget_reason"] == "QUOTA_EXCEEDED" {

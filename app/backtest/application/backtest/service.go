@@ -300,6 +300,7 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		return nil, err
 	}
 	cfg := req.Config
+	cfg.Sample = nil     // Only the signed preflight can narrow a frozen pool.
 	cfg.ReplayData = nil // Only the signed server preflight may attach historical evidence.
 	cfg.Normalize()
 

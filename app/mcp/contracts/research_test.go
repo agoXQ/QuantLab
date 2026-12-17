@@ -58,3 +58,18 @@ func TestFeeOptionsSchema(t *testing.T) {
 		}
 	}
 }
+
+func TestPreflightPollingAndQuality(t *testing.T) {
+	schema, e := Load().Tools["backtest_preview"].Input().Properties["options"].Resolve(nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e := schema.Validate(map[string]any{"preflight_id": "430f67a5-335f-4c50-a5b9-976abc326396", "data_quality_mode": "research"}); e != nil {
+		t.Fatal(e)
+	}
+	for _, bad := range []map[string]any{{"data_quality_mode": "repair"}, {"data_quality_mode": nil}, {"preflight_id": "bad"}} {
+		if schema.Validate(bad) == nil {
+			t.Fatal(bad)
+		}
+	}
+}

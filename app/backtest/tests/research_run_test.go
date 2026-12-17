@@ -208,6 +208,10 @@ func TestResearchRun(t *testing.T) {
 		delete(delayed, info.FullMethod)
 		mu.Unlock()
 		if slow {
+			delay := 2100 * time.Millisecond
+			if os.Getenv("MCP_RESEARCH_PROBE") == "1" && info.FullMethod == bt.BacktestService_Preflight_FullMethodName {
+				delay = 9 * time.Second
+			}
 			if info.FullMethod == bt.BacktestService_Preflight_FullMethodName {
 				if deadline, ok := ctx.Deadline(); !ok || time.Until(deadline) < 45*time.Second {
 					t.Errorf("insufficient preflight budget: %v", deadline)
@@ -216,7 +220,7 @@ func TestResearchRun(t *testing.T) {
 			select {
 			case <-ctx.Done():
 				return nil, ctx.Err()
-			case <-time.After(2100 * time.Millisecond):
+			case <-time.After(delay):
 			}
 		}
 		return next(ctx, req)
@@ -250,8 +254,51 @@ func TestResearchRun(t *testing.T) {
 	explicit := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End, "options": obj{"universe": []string{"000002", "000001"}}}
 	response, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_preview", Arguments: explicit})
 	check(t, err)
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		pending := response.StructuredContent.(obj)
+		if pending["status"] != "PENDING" || pending["can_submit"] != false || pending["preview_id"] != nil || pending["usage_delta"] != float64(0) {
+			t.Fatal("unsafe pending", pending)
+		}
+		explicit["options"].(obj)["preflight_id"] = pending["preflight_id"].(string)
+		for i := 0; i < 8; i++ {
+			time.Sleep(500 * time.Millisecond)
+			response, err = cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_preview", Arguments: explicit})
+			check(t, err)
+			if response.IsError {
+				t.Fatal("poll", response.StructuredContent)
+			}
+			if response.StructuredContent.(obj)["status"] != "PENDING" {
+				break
+			}
+		}
+		if response.StructuredContent.(obj)["can_submit"] != true {
+			t.Fatal("lost receipt", response.StructuredContent)
+		}
+		repeat, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_preview", Arguments: explicit})
+		check(t, e)
+		if !repeat.IsError || repeat.StructuredContent.(obj)["error"].(obj)["code"] != "PREFLIGHT_EXPIRED" {
+			t.Fatal("poll replay", repeat.StructuredContent)
+		}
+	}
 	if response.IsError || response.StructuredContent.(obj)["universe_count"] != float64(2) {
 		t.Error("explicit universe missing", response.StructuredContent)
+	}
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		runSQL("INSERT INTO security(stock_code,listing_date) VALUES ('000003','2023-01-01')")
+		args["options"] = obj{"universe": []string{"000001", "000003"}}
+		if strict := preview(); strict["reason"] != "PRICE_GAP" || strict["can_submit"] != false {
+			t.Fatal("strict changed", strict)
+		}
+		args["options"] = obj{"universe": []string{"000003"}, "data_quality_mode": "research"}
+		if empty := preview(); empty["reason"] != "NO_COMPLETE_SAMPLE" || empty["can_submit"] != false || empty["preview_id"] != nil {
+			t.Fatal("empty pool accepted", empty)
+		}
+		args["options"] = obj{"universe": []string{"000001", "000003"}, "data_quality_mode": "research"}
+		r := preview()
+		if r["valid"] != true || r["can_submit"] != true || r["data_quality_mode"] != "research" || r["excluded_count"] != float64(1) || r["excluded_symbols"].([]any)[0] != "000003" || r["requested_universe_count"] != float64(2) || r["universe_count"] != float64(1) || r["universe"].([]any)[0] != "000001" || r["quality_warning"] == nil {
+			t.Fatal("missing research consent", r)
+		}
+		delete(args, "options")
 	}
 	args["version_id"] = "99"
 	if preview()["reason"] != "NOT_FOUND" {
@@ -333,11 +380,19 @@ func TestResearchRun(t *testing.T) {
 		return in
 	}
 	op := func(in obj) obj { return call("operation_get", obj{"operation_id": in["operation_id"]}) }
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		args["options"] = obj{"universe": []string{"000001", "000003"}, "data_quality_mode": "research"}
+	}
 	drift := submit()
 	if _, e = s.Accept(ctx, p, uuid.NewString(), []byte("duplicate"), oauth.Compute{Preview: drift["preview_id"].(string), Digest: drift["digest"].(string)}); e != oauth.Stale {
 		t.Fatal("preview reused", e)
 	}
-	runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		runSQL("INSERT INTO market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) VALUES('000003','2024-04-01','day',10,11,9,10,100,'price-test')")
+		delete(args, "options")
+	} else {
+		runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
+	}
 	check(t, transport.DispatchCompute(ctx, s, client))
 	if r := op(drift); r["reason"] != "SNAPSHOT_UNAVAILABLE" || r["reservation"] != "released" {
 		t.Fatal(r)
@@ -359,6 +414,9 @@ func TestResearchRun(t *testing.T) {
 	}
 	if os.Getenv("MCP_HOLD_PROBE") == "1" {
 		args["options"] = obj{"initial_capital": 100000, "stamp_duty_mode": "historical", "min_commission": 2.5, "commission_rate": 0.0002, "slippage_rate": 0.0005}
+	}
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		args["options"] = obj{"initial_capital": 100000, "universe": []string{"000001", "000003"}, "data_quality_mode": "research"}
 	}
 	in := submit()
 	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])

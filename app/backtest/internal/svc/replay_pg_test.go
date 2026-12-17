@@ -13,7 +13,7 @@ import (
 func TestVerifiedHistorySQL(t *testing.T) {
 	dsn := os.Getenv("REPLAY_TEST_DSN")
 	if dsn == "" {
-		t.Skip("requires isolated database without market_ingest")
+		t.Skip("requires a fresh disposable database without market_ingest")
 	}
 	db, err := sql.Open("postgres", dsn)
 	if err != nil {
@@ -26,8 +26,10 @@ func TestVerifiedHistorySQL(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	execute("begin")
-	defer db.Exec("rollback")
+	// Coverage opens its own repeatable-read transaction. Use a disposable
+	// database, reject existing schemas and let the test container own teardown.
+	// Avoid BEGIN on the pinned session, which conflicts with database/sql.
+
 	execute(`
  CREATE SCHEMA market_ingest;
  CREATE TABLE market_ingest.daily_revision(id bigint,source text,dataset text,trade_date date,visible_at timestamptz,withdrawn boolean);
@@ -85,6 +87,9 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	if j.Config.ReplayData.References["index:000300.SH"]["2025-01-11"] != 0 {
 		t.Error("not yet published must suppress the signal")
 	}
+	execute("update market_ingest.daily_revision set visible_at=visible_at+interval '2 minutes' where id=12")
+	run("REFERENCE_GAP")
+	execute("update market_ingest.daily_revision set visible_at=visible_at-interval '2 minutes' where id=12")
 	execute("delete from market_ingest.daily_revision_row where revision_id=11")
 	run("REFERENCE_GAP")
 	execute("insert into market_ingest.daily_revision values(13,'daoshare','trade_cal','2025-01-11','2025-01-10 12:00:00+08',false); insert into market_ingest.daily_revision_row values(13,'SSE','{\"is_open\":false}')")
@@ -102,6 +107,11 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	if j.Config.ReplayData.References["equity:000300.SZ"]["2025-01-11"] != 0 {
 		t.Error("zero-volume session not excluded")
 	}
+	j.Formula = "INDEX_CLOSE('000300')>SECURITY('000300.SZ',CLOSE)"
+	run("")
+	execute("update market_bar set volume=case when trade_date='2025-01-12' then 0 else 100 end")
+	run("REFERENCE_GAP")
+	execute("update market_bar set volume=case when trade_date='2025-01-11' then 0 else 100 end")
 	j.Formula = "REF(SECURITY('000300.SZ',CLOSE),11)>0"
 	run("REFERENCE_WARMUP_GAP")
 	j.Formula = "SECURITY('000300.SH',CLOSE)>0"

@@ -2,12 +2,17 @@ package postgres
 
 import (
 	"context"
+	"crypto/md5"
 	"database/sql"
-	"encoding/json"
+	"encoding/hex"
+	"fmt"
+	"hash"
+	"slices"
+	"strings"
+	"time"
+
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/lib/pq"
-	"slices"
-	"time"
 )
 
 // CheckResearchCoverage uses the same calendar and versioned day bars as
@@ -29,13 +34,16 @@ type GapExample struct {
 
 type CoverageDetails struct {
 	*pb.CoverageResult
-	Examples []GapExample `json:"examples,omitempty"`
+	// These sets can overlap. Research exclusions must remove all missing
+	// codes before testing tradability in the requested (non-warmup) range.
+	MissingCodes  []string     `json:"-"`
+	TradableCodes []string     `json:"-"`
+	Examples      []GapExample `json:"examples,omitempty"`
 }
 
 // CheckResearchCoverageWithDetails samples at most eight missing security-days
-// from the same statement snapshot as the counts. No second market scan.
+// from the same repeatable-read snapshot as the counts. No second market scan.
 func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
-	var sample []byte
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -49,68 +57,51 @@ func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.Cov
 			return out, nil
 		}
 	}
-	var enoughHistory, calendarOK, tradable bool
-	err = db.QueryRowContext(ctx, `
- WITH prior AS (SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date<$1::date ORDER BY trade_date DESC LIMIT $3),
- bounds AS (SELECT coalesce(min(trade_date),$1::date) lo,count(*) n FROM prior),
- cal AS (SELECT trade_date FROM trading_calendar,bounds WHERE is_open AND trade_date BETWEEN lo AND $2::date),
- pool AS (SELECT c.code,s.listing_date,s.delisting_date,s.id FROM unnest($4::text[]) c(code) LEFT JOIN security s ON s.stock_code=c.code),
- sample AS (
- SELECT p.code,d.trade_date,p.id IS NOT NULL AND (d.trade_date<p.listing_date OR d.trade_date>=p.delisting_date) IS TRUE AS outside,
- CASE WHEN p.id IS NULL THEN 'security'
- WHEN b.stock_code IS NULL THEN 'bar'
- WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
- WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
- WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
- WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
- WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
- WHEN $6 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
- WHEN $7 AND b.amount IS NULL THEN 'amount' END AS gap,
- b.volume=0 AS halted,b.amount IS NULL AS optional,
- md5(row(p.code,d.trade_date,p.listing_date,p.delisting_date,b.open_price,b.high_price,b.low_price,b.close_price,b.volume,b.amount,b.adj_factor)::text) AS stamp
- FROM pool p CROSS JOIN cal d LEFT JOIN market_bar b ON b.stock_code=p.code AND b.trade_date=d.trade_date AND b.period='day' AND b.data_version=$5
- AND b.trade_date BETWEEN (SELECT lo FROM bounds) AND $2::date
- ), daily AS (
- SELECT trade_date,count(*) FILTER(WHERE outside) unlisted,count(*) FILTER(WHERE NOT outside AND gap IS NOT NULL) missing,
- count(*) FILTER(WHERE NOT outside AND gap IS NULL AND halted) suspended,
- count(*) FILTER(WHERE NOT outside AND gap IS NULL AND optional) opt,
- (array_agg(json_build_object('symbol',code,'date',to_char(trade_date,'YYYY-MM-DD'),'field',gap,
- 'reason',CASE gap WHEN 'security' THEN 'UNKNOWN_SECURITY' WHEN 'bar' THEN 'MISSING_BAR'
- WHEN 'adj_factor' THEN 'INVALID_ADJUSTMENT' WHEN 'amount' THEN 'MISSING_AMOUNT' ELSE 'INVALID_FIELD' END)
- ORDER BY code) FILTER(WHERE NOT outside AND gap IS NOT NULL))[1:8] AS examples,
- md5(string_agg(stamp,'' ORDER BY code)) stamp FROM sample GROUP BY trade_date)
- SELECT to_char(lo,'YYYY-MM-DD'), n=$3, (SELECT count(*) FROM trading_calendar WHERE trade_date BETWEEN lo AND $2::date)=($2::date-lo+1),
- coalesce(bool_or(d.unlisted+d.suspended+d.missing<cardinality($4::text[])) FILTER(WHERE d.trade_date>=$1),false),
- count(d.trade_date) FILTER(WHERE d.trade_date >=$1),coalesce(sum(unlisted),0),coalesce(sum(missing),0),coalesce(sum(suspended),0),coalesce(sum(opt),0),
- md5(coalesce(string_agg(stamp,'' ORDER BY d.trade_date),'')),
- to_json((array_agg(to_json(examples) ORDER BY d.trade_date) FILTER(WHERE missing>0))[1:8])
- FROM bounds LEFT JOIN daily d ON true GROUP BY lo,n`, q.Start, q.End, q.Warmup, pq.Array(q.Codes), q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")).Scan(&out.WarmupStart, &enoughHistory, &calendarOK, &tradable, &out.Sessions, &out.Unlisted, &out.Missing, &out.Suspended, &out.OptionalMissing, &out.Fingerprint, &sample)
+	// Calendar, pool, bars and sparse-calendar evidence must agree even while
+	// ingest is revising the data. No cache or additional database object.
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
 	if err != nil {
 		return nil, err
 	}
-	if enoughHistory && !calendarOK && out.Sessions > 0 {
-		calendarOK, err = verifySparseCalendar(ctx, db, out.WarmupStart, q.End)
+	defer tx.Rollback()
+	var enough, calendarOK bool
+	var dates, stampDates []string
+	err = tx.QueryRowContext(ctx, `
+ WITH prior AS (SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date<$1::date ORDER BY trade_date DESC LIMIT $3),
+ bounds AS (SELECT coalesce(min(trade_date),$1::date) lo,count(*) n FROM prior)
+ SELECT to_char(lo,'YYYY-MM-DD'), n=$3, count(c.trade_date)=($2::date-lo+1),
+ array_agg(to_char(c.trade_date,'YYYY-MM-DD') ORDER BY c.trade_date) FILTER(WHERE c.is_open),
+ array_agg(c.trade_date::text ORDER BY c.trade_date) FILTER(WHERE c.is_open),
+ count(*) FILTER(WHERE c.is_open AND c.trade_date>=$1)
+ FROM bounds LEFT JOIN trading_calendar c ON c.trade_date BETWEEN lo AND $2::date GROUP BY lo,n`,
+		q.Start, q.End, q.Warmup).Scan(&out.WarmupStart, &enough, &calendarOK, pq.Array(&dates), pq.Array(&stampDates), &out.Sessions)
+	if err != nil {
+		return nil, err
+	}
+	if enough && !calendarOK && out.Sessions > 0 {
+		calendarOK, err = verifySparseCalendar(ctx, tx, out.WarmupStart, q.End)
 		if err != nil {
 			return nil, err
 		}
 	}
+	if int64(len(dates))*int64(len(q.Codes)) > 2000000 {
+		err = scanLongCoverage(ctx, tx, q, out)
+	} else {
+		err = scanCoverage(ctx, tx, q, out, dates, stampDates)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nil, err
+	}
 	switch {
-	case !enoughHistory || !calendarOK || out.Sessions == 0:
+	case !enough || !calendarOK || out.Sessions == 0:
 		out.Reason = "CALENDAR_GAP"
+		out.Examples = nil
 	case out.Missing > 0:
 		out.Reason = "PRICE_GAP"
-		var days [][]GapExample
-		if err := json.Unmarshal(sample, &days); err != nil {
-			return nil, err
-		}
-		for _, day := range days {
-			out.Examples = append(out.Examples, day[:min(len(day), 8-len(out.Examples))]...)
-			if len(out.Examples) == 8 {
-				break
-			}
-		}
-
-	case !tradable:
+	case len(out.TradableCodes) == 0:
 		out.Reason = "NO_TRADABLE_SAMPLE"
 	default:
 		out.Ready = true
@@ -119,10 +110,178 @@ func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.Cov
 	return out, nil
 }
 
+// Scan only stored bars. The indexed lateral lookup suits narrow pools.
+// For broad pools aggregate the whole range once to avoid random reads.
+// One aggregate per security avoids sorting and materializing a Cartesian
+// product of all days and names. Preserve PostgreSQL's numeric text (including
+// scale), record quoting for arbitrary codes, and the original SQL code order.
+const packedCoverage = `coalesce(string_agg(concat(b.trade_date,'|',
+ CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
+ WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
+ WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
+ WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
+ WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
+ WHEN $5 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
+ WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END,'|',
+ CASE WHEN b.volume=0 THEN '1' ELSE '0' END,
+ CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END,
+ b.open_price,',',b.high_price,',',b.low_price,',',b.close_price,',',b.volume,',',b.amount,',',b.adj_factor,')'),';'),'')`
+const coveragePool = `WITH pool AS (
+ SELECT c.code,s.id IS NOT NULL AS known,
+ coalesce(to_char(s.listing_date,'YYYY-MM-DD'),'') AS first_day,
+ coalesce(to_char(s.delisting_date,'YYYY-MM-DD'),'') AS last_day,
+ left(row(c.code)::text,-1)||',' AS prefix,
+ concat(',',s.listing_date,',',s.delisting_date,',') AS suffix
+ FROM unnest($1::text[]) c(code) LEFT JOIN security s ON s.stock_code=c.code
+ ) `
+const coverageByCode = coveragePool + `
+ SELECT p.*,bars.data FROM pool p CROSS JOIN LATERAL (
+ SELECT ` + packedCoverage + ` AS data
+ FROM market_bar b WHERE b.stock_code=p.code AND b.trade_date BETWEEN $2::date AND $3::date
+ AND b.period='day' AND b.data_version=$4
+ ) bars ORDER BY p.code`
+
+const coverageByRange = coveragePool + `
+ ,bars AS (
+ SELECT b.stock_code,` + packedCoverage + ` AS data
+ FROM market_bar b WHERE b.trade_date BETWEEN $2::date AND $3::date
+ AND b.period='day' AND b.data_version=$4 AND b.stock_code=ANY($1::text[])
+ GROUP BY b.stock_code
+ )
+ SELECT p.*,coalesce(bars.data,'') FROM pool p LEFT JOIN bars ON bars.stock_code=p.code ORDER BY p.code`
+
+type dayScan struct {
+	digest   hash.Hash
+	examples []GapExample
+	cell     string
+}
+
+// The previous fingerprint was md5(concat(md5(concat(md5(row::text))))).
+// Keep one running digest per date and synthesize absent rows in pool order.
+func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string) error {
+	days := make([]dayScan, len(dates))
+	byDate := make(map[string]*dayScan, len(days))
+	for i := range days {
+		days[i].digest = md5.New()
+		byDate[stampDates[i]] = &days[i]
+	}
+	query := coverageByCode
+	// Select by pool size, never by financial values or future availability.
+	if len(q.Codes) >= 1000 {
+		query = coverageByRange
+	}
+	rows, err := tx.QueryContext(ctx, query, pq.Array(q.Codes), out.WarmupStart, q.End, q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount"))
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	var buf []byte
+	var encoded [md5.Size * 2]byte
+	for rows.Next() {
+		var code, first, last, prefix, suffix, packed string
+		var known bool
+		if err := rows.Scan(&code, &known, &first, &last, &prefix, &suffix, &packed); err != nil {
+			return err
+		}
+		for token := range strings.SplitSeq(packed, ";") {
+			if token == "" {
+				continue
+			}
+			date, cell, ok := strings.Cut(token, "|")
+			if !ok {
+				return fmt.Errorf("invalid coverage date")
+			}
+			day := byDate[date]
+			if day == nil {
+				continue
+			} // Closed session.
+			if day.cell != "" {
+				return fmt.Errorf("duplicate daily coverage bar")
+			}
+			day.cell = cell
+		}
+		hasGap, tradable := false, false
+		for i := range days {
+			d := &days[i]
+			// Flags carry suspended and optional-missing bits, followed by seven numeric fields.
+			gap, flags := "bar", "00,,,,,,)"
+			if d.cell != "" {
+				var ok bool
+				gap, flags, ok = strings.Cut(d.cell, "|")
+				if !ok || len(flags) < 3 {
+					return fmt.Errorf("invalid coverage flags")
+				}
+				d.cell = ""
+			}
+			buf = append(buf[:0], prefix...)
+			buf = append(buf, stampDates[i]...)
+			buf = append(buf, suffix...)
+			buf = append(buf, flags[2:]...)
+			stamp := md5.Sum(buf)
+			hex.Encode(encoded[:], stamp[:])
+			d.digest.Write(encoded[:])
+			date := dates[i]
+			if known && (date < first || last != "" && date >= last) {
+				out.Unlisted++
+				continue
+			}
+			if !known {
+				gap = "security"
+			}
+			if gap != "" {
+				hasGap = true
+				out.Missing++
+				if len(d.examples) < 8 {
+					reason := "INVALID_FIELD"
+					switch gap {
+					case "security":
+						reason = "UNKNOWN_SECURITY"
+					case "bar":
+						reason = "MISSING_BAR"
+					case "amount":
+						reason = "MISSING_AMOUNT"
+					case "adj_factor":
+						reason = "INVALID_ADJUSTMENT"
+					}
+					d.examples = append(d.examples, GapExample{code, date, gap, reason})
+				}
+				continue
+			}
+			if flags[0] == '1' {
+				out.Suspended++
+			} else if date >= q.Start {
+				tradable = true
+			}
+			if flags[1] == '1' {
+				out.OptionalMissing++
+			}
+		}
+		if hasGap {
+			out.MissingCodes = append(out.MissingCodes, code)
+		}
+		if tradable {
+			out.TradableCodes = append(out.TradableCodes, code)
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	out.MissingCodes = slices.Compact(out.MissingCodes)
+	out.TradableCodes = slices.Compact(out.TradableCodes)
+	fingerprint := md5.New()
+	for _, day := range days {
+		hex.Encode(encoded[:], day.digest.Sum(nil))
+		fingerprint.Write(encoded[:])
+		out.Examples = append(out.Examples, day.examples[:min(8-len(out.Examples), len(day.examples))]...)
+	}
+	out.Fingerprint = hex.EncodeToString(fingerprint.Sum(nil))
+	return nil
+}
+
 // Some installations materialize only open days. Require one authoritative
 // boolean per calendar date and exact agreement on all open days. Never fill
 // a missing session, infer weekends, or manufacture a price bar.
-func verifySparseCalendar(ctx context.Context, db *sql.DB, start, end string) (bool, error) {
+func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (bool, error) {
 	var ok bool
 	err := db.QueryRowContext(ctx, `SELECT to_regclass('market_ingest.daily_revision') IS NOT NULL
  AND to_regclass('market_ingest.daily_revision_row') IS NOT NULL`).Scan(&ok)

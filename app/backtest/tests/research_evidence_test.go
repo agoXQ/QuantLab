@@ -54,6 +54,12 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 			t.Fatal("actual report fees", c)
 		}
 	}
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		c := full["config"].(obj)
+		if c["data_quality_mode"] != "research" || c["excluded_count"] != float64(1) || c["excluded_symbols"].([]any)[0] != "000003" || c["pool_size"] != float64(1) || c["requested_universe_count"] != float64(2) {
+			t.Fatal("actual report exclusions", c)
+		}
+	}
 	if full["scope"] != "full" || strings.Contains(fmt.Sprint(full), "CLOSE >") {
 		t.Fatal(full)
 	}

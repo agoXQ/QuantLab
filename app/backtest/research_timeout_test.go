@@ -15,7 +15,7 @@ func TestResearchTimeout(t *testing.T) {
 	for _, name := range []string{pb.BacktestService_Preflight_FullMethodName, pb.BacktestService_CreateFromPreview_FullMethodName} {
 		found := false
 		for _, m := range c.MethodTimeouts {
-			if m.FullMethod == name && m.Timeout == 45*time.Second {
+			if m.FullMethod == name && m.Timeout == 165*time.Second {
 				found = true
 			}
 		}

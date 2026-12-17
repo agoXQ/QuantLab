@@ -56,6 +56,7 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
+	Sample             *SampleSelection               `json:"sample_selection,omitempty"`
 	ReplayData         *replaydata.Snapshot           `json:"replay_data,omitempty"`
 	WarmupStart        string                         `json:"warmup_start,omitempty"`
 	Adjustment         string                         `json:"adjustment,omitempty"`

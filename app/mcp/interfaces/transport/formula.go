@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
+	"github.com/agoXQ/QuantLab/app/formula/domain/function"
 	"github.com/agoXQ/QuantLab/app/formula/pb"
 	"github.com/agoXQ/QuantLab/app/formula/research"
 	"github.com/agoXQ/QuantLab/app/mcp/contracts"
@@ -42,7 +43,19 @@ func (a Access) functions(ctx context.Context, in object) *mcp.CallToolResult {
 		limit = int(n)
 	}
 	var defs []*pb.FunctionDefinition
-	if name != "" {
+	// This catalog is also used by the strategy and replay compilers.
+	// A legacy standalone service may not yet expose these references.
+	for _, ref := range function.ReferenceFunctions() {
+		if name != "" && !strings.EqualFold(name, ref.Name) || !strings.Contains(strings.ToUpper(ref.Name+" "+ref.Description), q) {
+			continue
+		}
+		d := &pb.FunctionDefinition{Name: ref.Name, Category: ref.Category, Description: ref.Description, ReturnType: ref.ReturnType, DataDependencies: ref.DataDependencies}
+		for _, arg := range ref.Args {
+			d.Params = append(d.Params, &pb.FunctionParam{Name: arg.Name, ParamType: arg.ArgType})
+		}
+		defs = append(defs, d)
+	}
+	if name != "" && len(defs) == 0 {
 		r, err := a.Formula.GetFunction(ctx, &pb.GetFunctionRequest{Name: strings.ToUpper(name), FormulaProfile: profile})
 		if err != nil || r.GetFormulaProfile() != profile {
 			return failure("", "TEMPORARY_UNAVAILABLE", 1000)
@@ -51,13 +64,13 @@ func (a Access) functions(ctx context.Context, in object) *mcp.CallToolResult {
 			return failure("", "FUNCTION_NOT_FOUND", 0)
 		}
 		defs = []*pb.FunctionDefinition{r.Function}
-	} else {
+	} else if name == "" {
 		r, err := a.Formula.ListFunctions(ctx, &pb.ListFunctionsRequest{FormulaProfile: profile})
 		if err != nil || r.GetFormulaProfile() != profile {
 			return failure("", "TEMPORARY_UNAVAILABLE", 1000)
 		}
 		for _, d := range r.Functions {
-			if d != nil && strings.Contains(strings.ToUpper(d.Name+" "+d.Description), q) {
+			if d != nil && !function.IsReference(strings.ToUpper(d.Name)) && strings.Contains(strings.ToUpper(d.Name+" "+d.Description), q) {
 				defs = append(defs, d)
 			}
 		}
@@ -79,7 +92,15 @@ func (a Access) functions(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	items := []object{}
 	for _, d := range defs[start:end] {
-		items = append(items, object{"name": d.Name, "category": d.Category, "description": d.Description, "params": d.Params, "return_type": d.ReturnType, "data_dependencies": d.DataDependencies, "capability": research.CapabilityFor(d.Name), "capability_version": research.Version})
+		item := object{"name": d.Name, "category": d.Category, "description": d.Description, "params": d.Params, "return_type": d.ReturnType, "data_dependencies": d.DataDependencies, "capability": research.CapabilityFor(d.Name), "capability_version": research.Version}
+		if function.IsReference(d.Name) {
+			cap := research.CapabilityFor(d.Name)
+			cap.Screening, cap.Indicator = false, false
+			cap.Requires = "verified_reference_snapshot"
+			item["capability"] = cap
+			item["compiler"] = "embedded_daily"
+		}
+		items = append(items, item)
 	}
 	return result(object{"items": items, "profile": profile, "count": len(items), "has_more": next != "", "next_cursor": next, "truncated": false})
 }
@@ -91,10 +112,6 @@ func (a Access) check(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	ctx, cancel := a.rpc(ctx)
 	defer cancel()
-	v, e := a.Formula.Validate(ctx, &pb.ValidateRequest{Formula: text, FormulaProfile: profile})
-	if e != nil || v.GetFormulaProfile() != profile {
-		return failure("", "TEMPORARY_UNAVAILABLE", 1000)
-	}
 	out := object{"backtest_ready": false, "profile": profile, "purpose": in["purpose"], "validate": "failed", "compile": "skipped", "semantics_verified": false, "result_type": "unknown", "issues": []object{}}
 	purpose, _ := in["purpose"].(string)
 	report := research.Analyze(ctx, profile, []research.Rule{{Path: purpose, Text: text}})
@@ -107,6 +124,24 @@ func (a Access) check(ctx context.Context, in object) *mcp.CallToolResult {
 	path, _ := in["purpose"].(string)
 	if err := tradingrules.Check(path, text); err != nil {
 		return issue("validate", 1004, err.Error())
+	}
+	// Only validated AST references can use the embedded strategy compiler.
+	// Field availability, aligned dates and actual prices need signed preflight.
+	if len(report.References) > 0 {
+		out["reference_evidence"] = "requires_preflight"
+		if purpose == "indicator" {
+			return issue("validate", 1004, "REFERENCE_REQUIRES_BACKTEST")
+		}
+		if report.Ready {
+			out["compiler"] = "embedded_daily"
+			out["validate"] = "passed"
+			out["compile"] = "passed"
+			return result(out)
+		}
+	}
+	v, e := a.Formula.Validate(ctx, &pb.ValidateRequest{Formula: text, FormulaProfile: profile})
+	if e != nil || v.GetFormulaProfile() != profile {
+		return failure("", "TEMPORARY_UNAVAILABLE", 1000)
 	}
 	// The standalone formula service can predate trading-context variables.
 	// For these rules the strategy and replay services both use the embedded

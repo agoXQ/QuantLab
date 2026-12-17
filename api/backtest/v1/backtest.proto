@@ -337,6 +337,7 @@ message ResearchRunOptions {
  optional int64 slippage_ppm=6;
  optional string stamp_duty_mode=8;
  optional int64 stamp_duty_ppm=9;
+ optional string data_quality_mode=12;
 }
 message PreflightResult {
  string preview_id=1;

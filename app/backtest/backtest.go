@@ -84,7 +84,7 @@ func main() {
 // Coverage is rechecked at commit time. Keep other RPC deadlines unchanged.
 func researchRPC(c zrpc.RpcServerConf) zrpc.RpcServerConf {
 	for _, method := range []string{pb.BacktestService_Preflight_FullMethodName, pb.BacktestService_CreateFromPreview_FullMethodName} {
-		c.MethodTimeouts = append(c.MethodTimeouts, zrpc.MethodTimeoutConf{FullMethod: method, Timeout: 45 * time.Second})
+		c.MethodTimeouts = append(c.MethodTimeouts, zrpc.MethodTimeoutConf{FullMethod: method, Timeout: 165 * time.Second})
 	}
 	return c
 }

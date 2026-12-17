@@ -12,7 +12,6 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	"github.com/agoXQ/QuantLab/app/formula/research"
 	vo "github.com/agoXQ/QuantLab/app/market/domain/valueobject"
-	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 	mp "github.com/agoXQ/QuantLab/app/market/pb"
 )
 
@@ -68,6 +67,7 @@ func VerifyCoverage(db *sql.DB, adjustment string) func(context.Context, *job.Ba
 		}
 		if j.Config.ReplayData != nil {
 			candidate := *j
+			candidate.Universe = OriginalPool(j)
 			report, reason, err := PrepareSnapshot(ctx, db, &candidate, adjustment)
 			if err != nil {
 				return err
@@ -76,8 +76,8 @@ func VerifyCoverage(db *sql.DB, adjustment string) func(context.Context, *job.Ba
 				return errors.New("research reference snapshot unavailable")
 			}
 		}
-		c, e := market.CheckResearchCoverage(ctx, db, Coverage(j))
-		if e != nil || !c.Ready || c.Fingerprint != j.Config.CoverageDigest || c.WarmupStart != j.Config.WarmupStart {
+		ok, e := VerifyFrozenCoverage(ctx, db, j)
+		if e != nil || !ok {
 			return errors.New("research input snapshot unavailable")
 		}
 		return nil

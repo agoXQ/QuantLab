@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"math"
 	"reflect"
 	"slices"
@@ -100,6 +101,15 @@ func (x *evidence) summary() fields {
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
+		if s := c.Sample; s != nil {
+			config["data_quality_mode"] = "research"
+			config["requested_universe_count"] = s.RequestedCount
+			config["requested_universe_digest"] = s.RequestedDigest
+			config["excluded_count"] = len(s.Excluded)
+			config["excluded_symbols"] = s.Excluded
+			config["missing_security_days"] = s.Missing
+			config["quality_warning"] = svc.QualityWarning
+		}
 		config["adjustment"] = c.Adjustment
 		config["coverage_digest"] = c.CoverageDigest
 		config["warmup_start"] = c.WarmupStart

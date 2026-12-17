@@ -131,27 +131,31 @@ func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjust
 			}
 			data.References[key] = quotes
 		}
-		// Only common observations can initialize the requested history.
-		if !needsStart && r.Bars > 1 {
-			prior := 0
-			for day := range data.References[r.References[0]] {
-				if day >= start {
-					continue
-				}
-				common := true
-				for _, quotes := range data.References {
-					if quotes[day] <= 0 {
-						common = false
-						break
-					}
-				}
-				if common {
-					prior++
+		// A closed or unpublished day suppresses the signal. Even with
+		// complete warmup, never approve an entirely suppressed sample.
+		prior, usable := 0, false
+		for day := range data.References[r.References[0]] {
+			common := true
+			for _, quotes := range data.References {
+				if !(quotes[day] > 0) {
+					common = false
+					break
 				}
 			}
-			if prior < r.Bars-1 {
-				return deny("REFERENCE_WARMUP_GAP")
+			if !common {
+				continue
 			}
+			if day < start {
+				prior++
+			} else if day <= end {
+				usable = true
+			}
+		}
+		if !usable {
+			return deny("REFERENCE_GAP")
+		}
+		if !needsStart && prior < r.Bars-1 {
+			return deny("REFERENCE_WARMUP_GAP")
 		}
 	}
 	j.Config.ReplayData = data

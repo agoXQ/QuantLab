@@ -2976,6 +2976,7 @@ type ResearchRunOptions struct {
 	SlippagePpm       *int64                 `protobuf:"varint,6,opt,name=slippage_ppm,json=slippagePpm,proto3,oneof" json:"slippage_ppm,omitempty"`
 	StampDutyMode     *string                `protobuf:"bytes,8,opt,name=stamp_duty_mode,json=stampDutyMode,proto3,oneof" json:"stamp_duty_mode,omitempty"`
 	StampDutyPpm      *int64                 `protobuf:"varint,9,opt,name=stamp_duty_ppm,json=stampDutyPpm,proto3,oneof" json:"stamp_duty_ppm,omitempty"`
+	DataQualityMode   *string                `protobuf:"bytes,12,opt,name=data_quality_mode,json=dataQualityMode,proto3,oneof" json:"data_quality_mode,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -3057,6 +3058,13 @@ func (x *ResearchRunOptions) GetStampDutyPpm() int64 {
 		return *x.StampDutyPpm
 	}
 	return 0
+}
+
+func (x *ResearchRunOptions) GetDataQualityMode() string {
+	if x != nil && x.DataQualityMode != nil {
+		return *x.DataQualityMode
+	}
+	return ""
 }
 
 type PreflightResult struct {
@@ -4101,7 +4109,7 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\buniverse\x18\t \x03(\tR\buniverse\x12=\n" +
 	"\vrun_options\x18\n" +
 	" \x01(\v2\x1c.backtest.ResearchRunOptionsR\n" +
-	"runOptions\"\xbc\x03\n" +
+	"runOptions\"\x83\x04\n" +
 	"\x12ResearchRunOptions\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\rR\aversion\x123\n" +
 	"\x13initial_capital_fen\x18\x02 \x01(\x03H\x00R\x11initialCapitalFen\x88\x01\x01\x12*\n" +
@@ -4109,13 +4117,15 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x12min_commission_fen\x18\x05 \x01(\x03H\x02R\x10minCommissionFen\x88\x01\x01\x12&\n" +
 	"\fslippage_ppm\x18\x06 \x01(\x03H\x03R\vslippagePpm\x88\x01\x01\x12+\n" +
 	"\x0fstamp_duty_mode\x18\b \x01(\tH\x04R\rstampDutyMode\x88\x01\x01\x12)\n" +
-	"\x0estamp_duty_ppm\x18\t \x01(\x03H\x05R\fstampDutyPpm\x88\x01\x01B\x16\n" +
+	"\x0estamp_duty_ppm\x18\t \x01(\x03H\x05R\fstampDutyPpm\x88\x01\x01\x12/\n" +
+	"\x11data_quality_mode\x18\f \x01(\tH\x06R\x0fdataQualityMode\x88\x01\x01B\x16\n" +
 	"\x14_initial_capital_fenB\x11\n" +
 	"\x0f_commission_ppmB\x15\n" +
 	"\x13_min_commission_fenB\x0f\n" +
 	"\r_slippage_ppmB\x12\n" +
 	"\x10_stamp_duty_modeB\x11\n" +
-	"\x0f_stamp_duty_ppm\"\xa2\x01\n" +
+	"\x0f_stamp_duty_ppmB\x14\n" +
+	"\x12_data_quality_mode\"\xa2\x01\n" +
 	"\x0fPreflightResult\x12\x1d\n" +
 	"\n" +
 	"preview_id\x18\x01 \x01(\tR\tpreviewId\x12\x16\n" +

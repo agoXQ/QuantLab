@@ -41,7 +41,7 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 		}
 	}
 	if !a.StopRuns {
-		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）、费用、滑点及 universe。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
+		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）、费用、滑点及 universe。data_quality_mode 默认 strict，research 剔除缺失证券。PREFLIGHT_PENDING 时保留原参数并用 options.preflight_id 轮询。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
 		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建即消耗一个名额。", a.compute)
 	}
 	add("backtest_cancel", "取消本人未终结任务，不退还已用额度。", a.compute)
@@ -64,6 +64,8 @@ func positive(v any) int64 {
 func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	var opts struct {
 		FeeOptions
+		Quality  string          `json:"data_quality_mode"`
+		Poll     string          `json:"preflight_id"`
 		Capital  json.RawMessage `json:"initial_capital"`
 		Universe []string        `json:"universe"`
 		Mode     string          `json:"execution_mode"`
@@ -87,14 +89,30 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if q.StrategyId == 0 || q.VersionId == 0 {
 		return failure("", "INVALID_INPUT", 0)
 	}
-	ctx, cancel := context.WithTimeout(ctx, 50*time.Second)
-	defer cancel()
-	r, e := a.Backtest.Preflight(privatecommand.Sign(ctx, a.Owner, q), q)
-	if status.Code(e) == codes.DeadlineExceeded {
+	if opts.Quality != "" {
+		if opts.Quality != "strict" && opts.Quality != "research" {
+			return failure("", "INVALID_OPTIONS", 0)
+		}
+		if q.RunOptions == nil {
+			q.RunOptions = &bt.ResearchRunOptions{Version: 1}
+		}
+		q.RunOptions.DataQualityMode = &opts.Quality
+	}
+	client, owner := a.Backtest, a.Owner
+	r, e, waiting := preflightQueue.wait(ctx, previewKey(owner, q), opts.Poll, previewWait, func(bg context.Context) (*bt.PreflightResult, error) {
+		return client.Preflight(privatecommand.Sign(bg, owner, q), q)
+	})
+	if waiting != nil {
+		return waiting
+	}
+	if e == context.DeadlineExceeded || status.Code(e) == codes.DeadlineExceeded {
 		return failure("", "PREFLIGHT_TIMEOUT", 1000)
 	}
 	if e != nil {
 		return lookupFailure(e)
+	}
+	if r == nil {
+		return failure("", "INVALID_RESULT", 0)
 	}
 	data := object{}
 	if r.SummaryJson != "" && json.Unmarshal([]byte(r.SummaryJson), &data) != nil {
@@ -106,7 +124,14 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if r.Reason == "" && !feesConfirmed(data, q.RunOptions) {
 		return failure("", "FEE_MISMATCH", 0)
 	}
-	if len(opts.Universe) > 0 && r.Reason == "" {
+	if r.Reason == "" && opts.Quality != "" && data["data_quality_mode"] != opts.Quality {
+		return failure("", "QUALITY_MISMATCH", 0)
+	}
+	if opts.Quality == "research" && r.Reason == "" {
+		if !researchPoolConfirmed(data, opts.Universe) {
+			return failure("", "UNIVERSE_MISMATCH", 0)
+		}
+	} else if len(opts.Universe) > 0 && r.Reason == "" {
 		var echoed []string
 		if decode(data["universe"], &echoed) != nil || !slices.Equal(opts.Universe, echoed) {
 			return failure("", "UNIVERSE_MISMATCH", 0)
@@ -129,6 +154,7 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	if r.Reason != "" {
 		data["next_action"] = map[string]string{
+			"REFERENCE_GAP": "核对引用证券与指数的缺失行情", "REFERENCE_WARMUP_GAP": "检查引用行情预热区间", "NO_COMPLETE_SAMPLE": "当前区间没有可交易的完整样本，调整股票池或日期后重新预检",
 			"PROFILE_RETIRED": "选择受支持的日线公式版本", "NOT_FOUND": "核对账号、策略和版本",
 			"PLAN_CONFLICT": "移除覆盖参数并核对原版本计划", "FORMULA_INVALID": "检查公式后另存新版本",
 			"DEPENDENCY_UNVERIFIED": "核对公式依赖和历史窗口，当前无法验证",
@@ -137,6 +163,9 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 			"NO_TRADABLE_SAMPLE": "核对日期和股票池",
 		}[r.Reason]
 		return result(data)
+	}
+	if time.Now().UnixMilli() >= r.ExpiresMs {
+		return failure("", "PREFLIGHT_EXPIRED", 0)
 	}
 	if e = a.Store.Remember(ctx, a.Principal, r.PreviewId, r.Digest, r.ExpiresMs); e != nil {
 		return failure("", "TEMPORARY_UNAVAILABLE", 1000)
@@ -258,6 +287,11 @@ func DispatchCompute(ctx context.Context, s oauth.Store, client bt.BacktestServi
 	if e != nil {
 		return e
 	}
+	if o.Action != "backtest_run" {
+		short, cancel := context.WithTimeout(ctx, 20*time.Second)
+		defer cancel()
+		ctx = short
+	}
 	unknown := func() error { return s.Resolve(ctx, o, 0, 0, "UNKNOWN") }
 	var r *bt.ResearchReceipt
 	if o.Attempt > 1 {
@@ -310,7 +344,7 @@ func RunCompute(ctx context.Context, s oauth.Store, client bt.BacktestServiceCli
 				log.Printf("MCP reservation audit requires attention, overdue=%d", n)
 			}
 		case <-tick.C:
-			c, cancel := context.WithTimeout(ctx, 55*time.Second)
+			c, cancel := context.WithTimeout(ctx, 175*time.Second)
 			e := DispatchCompute(c, s, client)
 			cancel()
 			if e != nil && e != sql.ErrNoRows {

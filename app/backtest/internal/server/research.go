@@ -130,7 +130,15 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if e != nil {
 		return fail("PLAN_CONFLICT")
 	}
+	mode := "strict"
 	optionSources := map[string]string{}
+	if q.RunOptions != nil && q.RunOptions.DataQualityMode != nil {
+		mode = q.RunOptions.GetDataQualityMode()
+		if mode != "strict" && mode != "research" {
+			return fail("INVALID_OPTIONS")
+		}
+		optionSources["data_quality_mode"] = "options"
+	}
 	capital, validOptions := applyResearchOptions(q.RunOptions, &cfg, a, b, optionSources)
 	if !validOptions {
 		return fail("INVALID_OPTIONS")
@@ -162,6 +170,15 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 		return nil, unavailable
 	}
+	requested := j.Universe
+	reason = cov.Reason
+	if mode == "research" && (cov.Ready || cov.Reason == "PRICE_GAP") {
+		var effective []string
+		effective, j.Config.Sample, reason = svc.FilterSample(requested, cov)
+		if j.Config.Sample != nil {
+			j.Universe = effective
+		}
+	}
 	j.Config.WarmupStart = cov.WarmupStart
 	j.Config.CoverageDigest = cov.Fingerprint
 	sources := map[string]string{"selection": "version", "ranking": "default", "buy": "default", "sell": "default", "position": "default", "rebalance": "default", "risk": "disabled", "fees": "platform", "capital": "platform", "adjustment": "platform", "execution": "platform"}
@@ -191,7 +208,23 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		sources["execution"] = "options"
 	}
 	summary := map[string]any{"sources": sources, "require_plan_version": cfg.TradingPlan.GetVersion(), "dependencies": svc.Coverage(j).Required, "coverage": cov, "config": j.Config, "capital": j.InitialCapital, "benchmark": j.Benchmark, "engine": engine, "price_version": j.DataVersion, "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision, "universe_count": len(j.Universe), "universe_digest": fingerprint(j.Universe), "sample_warning": "当前上市股票池，存在历史样本偏差", "execution": "次日开盘撮合", "task_count": 1, "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "start": q.Start, "end": q.End, "profile": j.FormulaProfile, "selection": j.Formula}
+	summary["data_quality_mode"] = mode
+	if mode == "research" {
+		if len(q.Universe) > 0 {
+			summary["requested_universe"] = requested
+		}
+		summary["requested_universe_count"] = len(requested)
+		summary["quality_warning"] = svc.QualityWarning
+		if selection := j.Config.Sample; selection != nil {
+			summary["requested_universe_digest"] = selection.RequestedDigest
+			summary["excluded_symbols"] = selection.Excluded
+			summary["excluded_count"] = len(selection.Excluded)
+			summary["coverage_scope"] = "requested_universe"
+			summary["effective_pool_ready"] = reason == ""
+		}
+	}
 	publicConfig := j.Config
+	publicConfig.Sample = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig
 	if j.Config.ReplayData != nil {
@@ -209,8 +242,8 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if e != nil {
 		return nil, unavailable
 	}
-	result := &pb.PreflightResult{SummaryJson: string(raw), Reason: cov.Reason}
-	if !cov.Ready {
+	result := &pb.PreflightResult{SummaryJson: string(raw), Reason: reason}
+	if reason != "" || (!cov.Ready && j.Config.Sample == nil) {
 		return result, nil
 	}
 	input := frozen{j, cov.Fingerprint, fingerprint(v), engine}
@@ -358,6 +391,7 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	}
 	if j.Config.DependencyDigest != "" {
 		candidate := *j
+		candidate.Universe = svc.OriginalPool(j)
 		candidate.Config.ReplayData = nil
 		report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment)
 		if proofErr != nil {
@@ -373,11 +407,11 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	if j.Config.Adjustment != svc.Adjustment(sc.Config.MarketData.Adjustment) {
 		return reject("PREVIEW_CHANGED")
 	}
-	cov, e := market.CheckResearchCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	ok, e := svc.VerifyFrozenCoverage(ctx, sc.MarketDataDB, j)
 	if e != nil {
 		return nil, e
 	}
-	if !cov.Ready || cov.Fingerprint != f.Coverage {
+	if !ok || j.Config.CoverageDigest != f.Coverage {
 		return reject("SNAPSHOT_UNAVAILABLE")
 	}
 	j.CreatedAt = time.UnixMilli(q.AcceptedMs).UTC()
