@@ -53,6 +53,18 @@ def publish(db, items):
             SELECT symbol,ipo FROM batch_ipo ON CONFLICT DO NOTHING""").rowcount
 
 
+def login(bs):
+    if r.bounded(25,bs.login).error_code!='0':
+        raise RuntimeError('login')
+
+
+def disconnect(bs):
+    try:
+        r.bounded(10,bs.logout)
+    except (RuntimeError, OSError, AttributeError):
+        print('session already closed',flush=True)
+
+
 def refresh(db, bs, scope, start, end, source):
     stats = Counter()
     pool = r.plan(db,start,end,scope,source,stats)
@@ -63,12 +75,25 @@ def refresh(db, bs, scope, start, end, source):
         pivot = (end.toordinal()*64) % len(names)
         names = (names[pivot:]+names[:pivot])[:64]
         stats['deferred'] = len(pool)-len(names)
-    for symbol in names:
-        days = pool[symbol]
-        r.guard()
-        time.sleep(.25)
-        bars = r.bounded(40,r.fetch,bs,symbol,days[0],days[-1])
-        stats.update(r.reconcile(db,symbol,days,bars,versions,True,source.get(symbol)))
+    if names:
+        # Planning may outlive the vendor's idle timeout. Connect after SQL.
+        login(bs)
+        try:
+            for symbol in names:
+                days = pool[symbol]
+                r.guard()
+                time.sleep(.25)
+                try:
+                    bars = r.bounded(40,r.fetch,bs,symbol,days[0],days[-1])
+                except (RuntimeError, OSError, AttributeError):
+                    print('retry source',scope,symbol,flush=True)
+                    disconnect(bs)
+                    time.sleep(2)
+                    login(bs)
+                    bars = r.bounded(40,r.fetch,bs,symbol,days[0],days[-1])
+                stats.update(r.reconcile(db,symbol,days,bars,versions,True,source.get(symbol)))
+        finally:
+            disconnect(bs)
     print(scope,start,end,len(names),dict(stats),flush=True)
 
 
@@ -89,22 +114,22 @@ def main():
         db.execute("SET plan_cache_mode=force_custom_plan")
         if db.execute('SELECT current_database(),pg_try_advisory_lock(734819228)').fetchone()!=('quantlab_market_data',True):
             raise RuntimeError('target or lock')
-        if r.bounded(25,bs.login).error_code!='0':
-            raise RuntimeError('login')
+        login(bs)
         try:
             source=r.bounded(120,r.listing_dates,bs)
-            items=verified_listings(db,source)
-            if len(items)<5000:
-                raise ValueError('incomplete listing response')
-            print('listings',len(items),'new',publish(db,items),flush=True)
-            if not args.listings_only:
-                days=[row[0] for row in db.execute("""SELECT trade_date FROM public.trading_calendar
-                    WHERE is_open AND trade_date<=%s ORDER BY trade_date DESC LIMIT 7""",(today,))]
-                start,end=window(days,today)
-                refresh(db,bs,'index',start,end,source)
-                refresh(db,bs,'gaps',start,end,source)
         finally:
-            r.bounded(10,bs.logout)
+            disconnect(bs)
+        items=verified_listings(db,source)
+        if len(items)<5000:
+            raise ValueError('incomplete listing response')
+        print('listings',len(items),'new',publish(db,items),flush=True)
+        if not args.listings_only:
+            days=[row[0] for row in db.execute("""SELECT trade_date FROM public.trading_calendar
+                WHERE is_open AND trade_date<=%s ORDER BY trade_date DESC LIMIT 7""",(today,))]
+            start,end=window(days,today)
+            refresh(db,bs,'index',start,end,source)
+            refresh(db,bs,'gaps',start,end,source)
+
 
 
 if __name__=='__main__':
