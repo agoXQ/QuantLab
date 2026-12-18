@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "change": "release-baostock-reconciliation",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "ab9ef2c8b5b1ce0965d046e170db0c234c567c45e1472f2dd1a393968ac716ac",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进行情补数、历史交易状态和指数数据完整性这三项工作，优先使用BaoStock作为第一数据源进行补数和交叉验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份，完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "c06ac1d1d9b23a309e56574250f3c742fbd970631256c1cf9d2b28b2a7dced9d",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进行情补数、历史交易状态和指数数据完整性这三项工作，优先使用BaoStock作为第一数据源进行补数和交叉验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份，完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "52f002b5f56d9fd6a3018e881f355db2fa4e01cde1658a47da882cc81fad0f2e",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进行情补数、历史交易状态和指数数据完整性这三项工作，优先使用BaoStock作为第一数据源进行补数和交叉验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份，完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "a918bd2cfbca2a5ddfde11df9b78d5a24c27446c99e080fe7d0f49f8d8a119fa",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进行情补数、历史交易状态和指数数据完整性这三项工作，优先使用BaoStock作为第一数据源进行补数和交叉验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份，完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "postgres": "pass",
+    "mcp": "pass",
+    "rollback": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "81882fea008ed23d5a9ebbd24a52c2cd463f1282",
+      "base": "0c63caab1558adbeb10a83784b55e3116e9cdb33",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "(cd scripts/market-data && sh test_reconcile.sh) && go test -count=1 -p 4 ./app/backtest/... ./app/market/... && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh",
+      "buildCommand": "python -B -m py_compile scripts/market-data/reconcile.py && install -m 640 scripts/market-data/reconcile.py bao-history.py",
+      "dependencyLock": "cbbb6864690e01f5d906b2180c0ebbd50820c763f792ac1012b45c0141882e41",
+      "result": "pass",
+      "file": "bao-history.py",
+      "artifact": "f4708fdba029fc15042344a4e063aa22e1515f1abe4bd2c2a71beb8cc431cab4",
+      "attempt": "bao-history-81882fe-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#bao-history-81882fe-01"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "release-baostock-reconciliation",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "release-baostock-reconciliation",
+          "generation": 1,
+          "base": "0c63caab1558adbeb10a83784b55e3116e9cdb33",
+          "path": "/Users/agoxq/.codex/worktrees/ql-bao-1218/QuantLab",
+          "branch": "codex/release-baostock-reconciliation-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-baostock-reconciliation"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "81882fea008ed23d5a9ebbd24a52c2cd463f1282",
+          "tree": "a30faf7f7a86acd055f83ba053c63273c9c6dec8",
+          "digest": "ca7a0bba56a124813b2589e0769f833576322839afb59c83d9d444ae963ead87",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-baostock-reconciliation-81882fea-test-1",
+          "run": 1
+        },
+        {
+          "commit": "81882fea008ed23d5a9ebbd24a52c2cd463f1282",
+          "tree": "a30faf7f7a86acd055f83ba053c63273c9c6dec8",
+          "digest": "ca7a0bba56a124813b2589e0769f833576322839afb59c83d9d444ae963ead87",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-release-baostock-reconciliation-81882fea-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "81882fea008ed23d5a9ebbd24a52c2cd463f1282",
+          "base": "0c63caab1558adbeb10a83784b55e3116e9cdb33",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "(cd scripts/market-data && sh test_reconcile.sh) && go test -count=1 -p 4 ./app/backtest/... ./app/market/... && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh",
+          "buildCommand": "python -B -m py_compile scripts/market-data/reconcile.py && install -m 640 scripts/market-data/reconcile.py bao-history.py",
+          "dependencyLock": "cbbb6864690e01f5d906b2180c0ebbd50820c763f792ac1012b45c0141882e41",
+          "result": "pass",
+          "file": "bao-history.py",
+          "artifact": "f4708fdba029fc15042344a4e063aa22e1515f1abe4bd2c2a71beb8cc431cab4",
+          "attempt": "bao-history-81882fe-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#bao-history-81882fe-01"
+        }
+      ]
+    }
+  }
+}
