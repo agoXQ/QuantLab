@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "change": "scale-market-history-replay",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "4f60b0cf0da0cd1843bb16f734fe84b7a84a94864664b8d02f5bc57c430c199e",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户直接授权四项方案、开发、测试和上线，迁移增长行情、冷预检、历史核实及 V1～V6 六年十万元正式对照，保护旧报告与数据库备份。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "3865ca3868e95132f01483a5184d79128be2ce050d18a63c734c6f8cdb7a5303",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户直接授权四项方案、开发、测试和上线，迁移增长行情、冷预检、历史核实及 V1～V6 六年十万元正式对照，保护旧报告与数据库备份。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "aec7166a303821e638eede8753880e2104c49eb692134c7442831a8ff7793937",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户直接授权四项方案、开发、测试和上线，迁移增长行情、冷预检、历史核实及 V1～V6 六年十万元正式对照，保护旧报告与数据库备份。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "8ba6c0af02a2fefbf431976a1e63ed1d432dc772635a8ac63ef62cad7159c284",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户直接授权四项方案、开发、测试和上线，迁移增长行情、冷预检、历史核实及 V1～V6 六年十万元正式对照，保护旧报告与数据库备份。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "d30ef2c58e05fa8ffdf750cdc71d1393f7f9e03c",
+      "base": "385ca57306de260235c5ade77d13053b24b59e8d",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years test_retired test_wide) && go test -race -p 3 -count=1 ./pkg/replaydata ./app/backtest/application/backtest ./app/backtest/internal/server ./app/backtest/internal/svc ./app/market/infrastructure/postgres && QL_VERIFY_BOOK=/private/tmp/ql-cap.BZip5VzD/retired.gz go test -count=1 ./pkg/replaydata && sh /private/tmp/ql-cap.BZip5VzD/pg.sh && python3 -B -m unittest discover -s scripts/market-data -p test_capacity.py && sh deploy/production/market-space/lab.sh",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;python3 -B scripts/market-data/add_bse_halt.py /private/tmp/ql-cap.BZip5VzD;cp /private/tmp/ql-cap.BZip5VzD/retired.gz bin/;test \"$(shasum -a 256 bin/retired.gz|cut -d' ' -f1)\" = c7d3e805848a2c946881468a70ff396ca57b49c26a8a9fa781e76f3601067942;python3 deploy/production/market-space/guard.py >bin/compose.yml;cp deploy/production/market-space/{move,pack}.sql bin/;cp deploy/production/install.sh bin/install.sh;tar --no-xattrs -czf deploy.tgz -C bin backtest probe retired.gz compose.yml move.sql pack.sql install.sh",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "deploy.tgz",
+      "artifact": "5e1062ab07607c03ffaec4535287fe9d396688dcf743567d8de6823c8259c593",
+      "attempt": "capacity-d30ef2c-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#capacity-d30ef2c-01"
+    }
+  }
+}

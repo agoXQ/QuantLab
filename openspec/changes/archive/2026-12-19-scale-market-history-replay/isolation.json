@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "scale-market-history-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "scale-market-history-replay",
+          "generation": 1,
+          "base": "385ca57306de260235c5ade77d13053b24b59e8d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-capacity-1218/QuantLab",
+          "branch": "codex/scale-market-history-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/scale-market-history-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "d30ef2c58e05fa8ffdf750cdc71d1393f7f9e03c",
+          "tree": "d0edd18ca30291bb82cea87b02a66e3f5ea4af97",
+          "digest": "ca9d58198ff91acfffea6036f6644a767f835f6fd49f05ba5da842c91445018a",
+          "generation": 1,
+          "path": "/private/tmp/ql-cap.BZip5VzD/test",
+          "run": 1
+        },
+        {
+          "commit": "d30ef2c58e05fa8ffdf750cdc71d1393f7f9e03c",
+          "tree": "d0edd18ca30291bb82cea87b02a66e3f5ea4af97",
+          "digest": "ca9d58198ff91acfffea6036f6644a767f835f6fd49f05ba5da842c91445018a",
+          "generation": 1,
+          "path": "/private/tmp/ql-cap.BZip5VzD/build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "d30ef2c58e05fa8ffdf750cdc71d1393f7f9e03c",
+          "base": "385ca57306de260235c5ade77d13053b24b59e8d",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years test_retired test_wide) && go test -race -p 3 -count=1 ./pkg/replaydata ./app/backtest/application/backtest ./app/backtest/internal/server ./app/backtest/internal/svc ./app/market/infrastructure/postgres && QL_VERIFY_BOOK=/private/tmp/ql-cap.BZip5VzD/retired.gz go test -count=1 ./pkg/replaydata && sh /private/tmp/ql-cap.BZip5VzD/pg.sh && python3 -B -m unittest discover -s scripts/market-data -p test_capacity.py && sh deploy/production/market-space/lab.sh",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;python3 -B scripts/market-data/add_bse_halt.py /private/tmp/ql-cap.BZip5VzD;cp /private/tmp/ql-cap.BZip5VzD/retired.gz bin/;test \"$(shasum -a 256 bin/retired.gz|cut -d' ' -f1)\" = c7d3e805848a2c946881468a70ff396ca57b49c26a8a9fa781e76f3601067942;python3 deploy/production/market-space/guard.py >bin/compose.yml;cp deploy/production/market-space/{move,pack}.sql bin/;cp deploy/production/install.sh bin/install.sh;tar --no-xattrs -czf deploy.tgz -C bin backtest probe retired.gz compose.yml move.sql pack.sql install.sh",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "deploy.tgz",
+          "artifact": "5e1062ab07607c03ffaec4535287fe9d396688dcf743567d8de6823c8259c593",
+          "attempt": "capacity-d30ef2c-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#capacity-d30ef2c-01"
+        }
+      ]
+    }
+  }
+}
