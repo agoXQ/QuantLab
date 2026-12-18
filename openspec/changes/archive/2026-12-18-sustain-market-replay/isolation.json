@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "change": "sustain-market-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "sustain-market-replay",
+          "generation": 1,
+          "base": "69d6ada1eceb6e8d1becacfd82560d9e322a7f05",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sustain-1218/QuantLab",
+          "branch": "codex/sustain-market-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/sustain-market-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "f98b2a3193c4c48767da6a4ebb342da3e06576e3",
+          "tree": "a8e5472bf5a4ce8b7e7b698639cbb94b37d75d75",
+          "digest": "d005523f418d921fe1c1aed7614411022e2ce90dacfb79aeee7c05a8a3e29343",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/test",
+          "run": 1
+        },
+        {
+          "commit": "f98b2a3193c4c48767da6a4ebb342da3e06576e3",
+          "tree": "a8e5472bf5a4ce8b7e7b698639cbb94b37d75d75",
+          "digest": "d005523f418d921fe1c1aed7614411022e2ce90dacfb79aeee7c05a8a3e29343",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/build",
+          "run": 2
+        },
+        {
+          "commit": "f98b2a3193c4c48767da6a4ebb342da3e06576e3",
+          "tree": "a8e5472bf5a4ce8b7e7b698639cbb94b37d75d75",
+          "digest": "d005523f418d921fe1c1aed7614411022e2ce90dacfb79aeee7c05a8a3e29343",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/suite",
+          "run": 3
+        },
+        {
+          "commit": "f98b2a3193c4c48767da6a4ebb342da3e06576e3",
+          "tree": "a8e5472bf5a4ce8b7e7b698639cbb94b37d75d75",
+          "digest": "d005523f418d921fe1c1aed7614411022e2ce90dacfb79aeee7c05a8a3e29343",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/dist",
+          "run": 4
+        },
+        {
+          "commit": "2230ccf9d5f54bf8886be11c7566fa321d824c3e",
+          "tree": "45a5e0a20bfb54aed72053f09653867b1f0a586f",
+          "digest": "d3132f847ba153f034d974a9c69177547f908c7e078d826f27a55bd9ae319b94",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/suite2",
+          "run": 5
+        },
+        {
+          "commit": "2230ccf9d5f54bf8886be11c7566fa321d824c3e",
+          "tree": "45a5e0a20bfb54aed72053f09653867b1f0a586f",
+          "digest": "d3132f847ba153f034d974a9c69177547f908c7e078d826f27a55bd9ae319b94",
+          "generation": 1,
+          "path": "/private/tmp/ql-sustain.x7itLBRi/dist2",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "f98b2a3193c4c48767da6a4ebb342da3e06576e3",
+          "base": "69d6ada1eceb6e8d1becacfd82560d9e322a7f05",
+          "environment": "prod",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;tar --no-xattrs -czf sustain.tgz -C bin backtest mcp probe",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "sustain.tgz",
+          "artifact": "e44b620039016a5abe0b0934e1ccc2f9980930870e08c00a710c5a9b88bf95b6",
+          "attempt": "sustain-f98b2a3-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "fail",
+          "receipt": "release.md#sustain-f98b2a3-01",
+          "recovery": "restored b8da729 18:21:25 health, history and binaries checked"
+        },
+        {
+          "commit": "2230ccf9d5f54bf8886be11c7566fa321d824c3e",
+          "base": "69d6ada1eceb6e8d1becacfd82560d9e322a7f05",
+          "environment": "prod",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;tar --no-xattrs -czf sustain.tgz -C bin backtest mcp probe",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "sustain.tgz",
+          "artifact": "fb48580d64508190b4501965a14342a407311287b6ad85813e735192fdf52038",
+          "attempt": "sustain-2230ccf-02",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#sustain-2230ccf-02"
+        }
+      ]
+    }
+  }
+}

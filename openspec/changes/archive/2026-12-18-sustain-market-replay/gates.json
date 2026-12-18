@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "change": "sustain-market-replay",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-18",
+      "scope": "5a9e41f3d944e3f860088b8bbccb751ebfa7a3216791fe1a16e29957ddb27754",
+      "reference": "2026-12-18 用户明确要求长周期超时、全市场预热、历史停牌因子和动态池接入、V2/V4 10万元六年与37/38比较，并直接授权方案、开发、测试和上线，禁止动数据库备份。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-18",
+      "scope": "fe1bcbc8bd0ac0c0163e768c951022fcb91ae623daa6ddd4e9b8dd0b421dedbe",
+      "reference": "2026-12-18 用户明确要求长周期超时、全市场预热、历史停牌因子和动态池接入、V2/V4 10万元六年与37/38比较，并直接授权方案、开发、测试和上线，禁止动数据库备份。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "14649699b9c1b45a8c58e4a7510122397a1bb3cdb4fb368abb609aea492eeecf",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确要求长周期超时、全市场预热、历史停牌因子和动态池接入、V2/V4 10万元六年与37/38比较，并直接授权方案、开发、测试和上线，禁止动数据库备份。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "d3b7ac8283ba1ef3d94e71dae81c18d6959bc2dfbfdb8e393a9a93bfd878afa2",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确要求长周期超时、全市场预热、历史停牌因子和动态池接入、V2/V4 10万元六年与37/38比较，并直接授权方案、开发、测试和上线，禁止动数据库备份。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "2230ccf9d5f54bf8886be11c7566fa321d824c3e",
+      "base": "69d6ada1eceb6e8d1becacfd82560d9e322a7f05",
+      "environment": "prod",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years)",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;tar --no-xattrs -czf sustain.tgz -C bin backtest mcp probe",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "sustain.tgz",
+      "artifact": "fb48580d64508190b4501965a14342a407311287b6ad85813e735192fdf52038",
+      "attempt": "sustain-2230ccf-02",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#sustain-2230ccf-02"
+    }
+  }
+}
