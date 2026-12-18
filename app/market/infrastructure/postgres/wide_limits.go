@@ -22,9 +22,14 @@ type dailyLimits struct {
 }
 type limitBook map[string]*dailyLimits
 
-func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limitBook, error) {
+func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview bool) (limitBook, error) {
 	if q.DataVersion != "tushare-daily-raw-v1" || slices.Contains(q.Required, "adjustment") {
 		return nil, nil
+	}
+	if preview {
+		if b, ok := frozenLimits(ctx, tx, q); ok {
+			return b, nil
+		}
 	}
 	var exists bool
 	if e := tx.QueryRowContext(ctx, "select to_regclass('market_ingest.daily_revision') is not null and to_regclass('market_ingest.daily_revision_row') is not null").Scan(&exists); e != nil || !exists {
@@ -120,4 +125,80 @@ func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
 		o.Hits[code] = map[string]int{}
 	}
 	o.Hits[code][day] = side
+}
+
+// The current revision set is selected in the caller's repeatable-read snapshot.
+// Never reuse cached opening data at submission or for a missing revision.
+func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limitBook, bool) {
+	if q.Start < "2020-01-01" || q.End > "2025-12-31" {
+		return nil, false
+	}
+	if _, e := tx.ExecContext(ctx, "SAVEPOINT frozen_levels"); e != nil {
+		return nil, false
+	}
+	defer tx.ExecContext(ctx, "ROLLBACK TO SAVEPOINT frozen_levels")
+	var valid bool
+	e := tx.QueryRowContext(ctx, `select not exists(select from replay_pack.level_events)
+ and (select count(*) from pg_trigger where tgrelid='market_ingest.daily_revision_row'::regclass
+ and tgname in ('levels_append','levels_modify') and tgenabled in ('O','A') and tgfoid='replay_pack.expire_levels()'::regprocedure)=2`).Scan(&valid)
+	if e != nil || !valid {
+		return nil, false
+	}
+	names, e := tx.QueryContext(ctx, `select stock_code,case exchange when 'SSE' then '.SH' else '.SZ' end from security where stock_code=any($1) and exchange in ('SSE','SZSE')`, pq.Array(q.Codes))
+	if e != nil {
+		return nil, false
+	}
+	defer names.Close()
+	allowed := map[string]string{}
+	for names.Next() {
+		var code, suffix string
+		if names.Scan(&code, &suffix) != nil || len(code) != 6 {
+			return nil, false
+		}
+		allowed[code+suffix] = code
+	}
+	if names.Err() != nil {
+		return nil, false
+	}
+	rows, e := tx.QueryContext(ctx, `with v as (select distinct on (trade_date) trade_date,id,withdrawn from market_ingest.daily_revision
+ where source='daoshare' and dataset='stk_limit' and trade_date between $1 and $2 and visible_at<=now()
+ order by trade_date,visible_at desc,id desc)
+ select to_char(v.trade_date,'YYYY-MM-DD'),v.id,l.packed from v left join replay_pack.levels l on l.revision_id=v.id and l.d=v.trade_date where not v.withdrawn`, q.Start, q.End)
+	if e != nil {
+		return nil, false
+	}
+	defer rows.Close()
+	b := limitBook{}
+	for rows.Next() {
+		var d, s string
+		var id int64
+		if rows.Scan(&d, &id, &s) != nil {
+			return nil, false
+		}
+		x := &dailyLimits{revision: id, levels: make(map[string][2]string, len(allowed))}
+		for t := range strings.SplitSeq(s, ";") {
+			if t == "" {
+				continue
+			}
+			n, prices, ok := strings.Cut(t, "|")
+			if !ok {
+				return nil, false
+			}
+			code := allowed[n]
+			if code == "" {
+				continue
+			}
+			hi, lo, ok := strings.Cut(prices, "|")
+			if !ok {
+				return nil, false
+			}
+			if _, dup := x.levels[code]; dup {
+				x.levels[code] = [2]string{}
+			} else {
+				x.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+			}
+		}
+		b[d] = x
+	}
+	return b, rows.Err() == nil
 }

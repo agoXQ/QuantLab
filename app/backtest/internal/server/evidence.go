@@ -217,7 +217,13 @@ func (s *BacktestServiceServer) QueryEvidence(ctx context.Context, q *pb.Evidenc
 	var value any
 	if w.State != "unavailable" {
 		value = w.Loss
+		if scoped {
+			if split := analysis.Split(x.report.EquityCurve, x.j.InitialCapital, start, end); split != nil {
+				data["time_split"] = split
+			}
+		}
 		if !scoped && len(days) == len(x.report.EquityCurve) {
+			data["research_analysis"] = s.research(ctx, x)
 			data["calendar_years"] = analysis.Years(x.report.EquityCurve, x.j.InitialCapital)
 		}
 	} else {

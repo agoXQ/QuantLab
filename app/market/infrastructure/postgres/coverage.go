@@ -141,7 +141,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	deferLimits := wide && strict
 	var book limitBook
 	if wide && !deferLimits {
-		book, err = readLimits(ctx, tx, q)
+		book, err = readLimits(ctx, tx, q, cache != nil)
 		if err != nil {
 			return nil, err
 		}
