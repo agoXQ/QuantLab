@@ -47,6 +47,7 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	j.Range.Start = time.Date(2025, 1, 11, 0, 0, 0, 0, time.UTC)
 	j.Range.End = j.Range.Start.AddDate(0, 0, 1)
 	run := func(want string) {
+		t.Helper()
 		r, reason, err := PrepareSnapshot(t.Context(), db, j, "none")
 		if err != nil || reason != want || r.Ready != (want == "") {
 			t.Fatalf("%s: %+v %s %v", j.Formula, r, reason, err)
@@ -92,6 +93,18 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	execute("update market_ingest.daily_revision set visible_at=visible_at-interval '2 minutes' where id=12")
 	execute("delete from market_ingest.daily_revision_row where revision_id=11")
 	run("REFERENCE_GAP")
+	execute("create schema if not exists bao_history_v1; create table bao_history_v1.hs300_pair(id bigint,trade_date date,is_open bool,bao numeric,sina numeric); insert into bao_history_v1.hs300_pair values(1,'2025-01-11',true,123,123.001)")
+	j.Config.ResearchIndex = true
+	run("REFERENCE_GAP") // never mask a damaged existing revision
+	execute("delete from market_ingest.daily_revision where id<=11; insert into bao_history_v1.hs300_pair select i+1,date '2025-01-11'-i,true,123,123 from generate_series(1,10)i")
+	run("")
+	if j.Config.ReplayData.IndexEvidence["index:000300.SH"]["2025-01-11"] != -1 {
+		t.Fatal("no paired history")
+	}
+	execute("update bao_history_v1.hs300_pair set sina=124")
+	run("REFERENCE_GAP")
+	j.Config.ResearchIndex = false
+	execute("drop table bao_history_v1.hs300_pair; drop schema bao_history_v1; insert into market_ingest.daily_revision select i+1,'daoshare','index_daily',date '2025-01-01'+i,(date '2025-01-01'+i+time '14:59') AT TIME ZONE 'Asia/Shanghai',false from generate_series(0,10)i")
 	execute("insert into market_ingest.daily_revision values(13,'daoshare','trade_cal','2025-01-11','2025-01-10 12:00:00+08',false); insert into market_ingest.daily_revision_row values(13,'SSE','{\"is_open\":false}')")
 	j.DailySnapshotID = "13"
 	run("")

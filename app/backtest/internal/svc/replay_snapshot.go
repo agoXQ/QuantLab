@@ -104,7 +104,7 @@ func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjust
 						return r, "", err
 					}
 				}
-				quotes, err = loadIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), start, end, warmup, exclusions)
+				quotes, err = loadIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), start, end, warmup, exclusions, j.Config.ResearchIndex)
 				if err == nil && j.Config.ResearchIndex {
 					var proof map[string]int64
 					proof, err = reconstructIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), quotes, exclusions)
@@ -174,7 +174,7 @@ func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjust
 
 var errMissingReference = errors.New("missing index observation")
 
-func loadIndex(ctx context.Context, db *sql.DB, frontier int64, code, start, end string, warmup int, exclusions map[string]string) (map[string]float64, error) {
+func loadIndex(ctx context.Context, db *sql.DB, frontier int64, code, start, end string, warmup int, exclusions map[string]string, research bool) (map[string]float64, error) {
 	rows, err := db.QueryContext(ctx, `
  WITH prior AS (SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date<$1::date ORDER BY trade_date DESC LIMIT $3),
  days AS (SELECT trade_date FROM prior UNION ALL SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date BETWEEN $1 AND $2),
@@ -217,6 +217,11 @@ func loadIndex(ctx context.Context, db *sql.DB, frontier int64, code, start, end
 		}
 		if !lo.Valid && late {
 			exclusions[date] = "NOT_PUBLISHED"
+			quotes[date] = 0
+			continue
+		}
+		if research && code == "000300.SH" && !lo.Valid && !hi.Valid && !late {
+			exclusions[date] = "NO_FEED"
 			quotes[date] = 0
 			continue
 		}

@@ -86,6 +86,19 @@ func register(s *mcp.Server, c contracts.Catalog, name, description string, fn f
 			return failure("", "INVALID_INPUT", 0), nil
 		}
 		// Keep the original decimal token: float64 validation alone can round away fractional fen.
+		if name == "backtest_batch_preview" {
+			var w struct {
+				Previews []struct{ Options json.RawMessage }
+			}
+			if json.Unmarshal(req.Params.Arguments, &w) != nil {
+				return failure("", "INVALID_INPUT", 0), nil
+			}
+			for i, v := range w.Previews {
+				if v.Options != nil {
+					in["previews"].([]any)[i].(object)["options"] = v.Options
+				}
+			}
+		}
 		if name == "backtest_preview" && in["options"] != nil {
 			var wire map[string]json.RawMessage
 			if json.Unmarshal(req.Params.Arguments, &wire) != nil {

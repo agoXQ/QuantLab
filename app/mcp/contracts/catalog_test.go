@@ -14,8 +14,8 @@ func TestSurface(t *testing.T) {
 		Web      map[string]string
 	}
 	json.Unmarshal(b, &c)
-	if len(c.Tools) != 17 || len(c.Web) != 7 || c.Protocol != "2025-11-25" {
-		t.Fatalf("want 17 tools,7 control routes,2025-11-25; got %d %d %s", len(c.Tools), len(c.Web), c.Protocol)
+	if len(c.Tools) != 19 || len(c.Web) != 7 || c.Protocol != "2025-11-25" {
+		t.Fatalf("want 19 tools,7 control routes,2025-11-25; got %d %d %s", len(c.Tools), len(c.Web), c.Protocol)
 	}
 }
 func TestEnvelopes(t *testing.T) {

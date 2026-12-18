@@ -40,6 +40,12 @@ func (t Tool) Input() *jsonschema.Schema {
 		}
 		p := &jsonschema.Schema{Type: "string", MinLength: ptr(1)}
 		switch k {
+		case "previews", "runs":
+			name := "backtest_preview"
+			if k == "runs" {
+				name = "backtest_run"
+			}
+			p = &jsonschema.Schema{Type: "array", MinItems: ptr(1), MaxItems: ptr(6), Items: Load().Tools[name].Input()}
 		case "page":
 			p = &jsonschema.Schema{Type: "object", AdditionalProperties: &jsonschema.Schema{Not: &jsonschema.Schema{}}, Properties: map[string]*jsonschema.Schema{"cursor": {Type: "string"}, "limit": {Type: "integer", Minimum: ptr(1.0), Maximum: ptr(100.0)}}}
 		case "draft", "target", "objective", "range", "options":

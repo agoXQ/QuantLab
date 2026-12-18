@@ -164,7 +164,11 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
 	}
-	cov, e := market.CheckOpeningCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	check := market.CheckOpeningCoverage
+	if mode == "strict" {
+		check = market.CheckStrictPreview
+	}
+	cov, e := check(ctx, sc.MarketDataDB, svc.Coverage(j))
 	if e != nil {
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()

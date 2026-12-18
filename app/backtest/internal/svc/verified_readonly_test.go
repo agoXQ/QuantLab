@@ -117,3 +117,76 @@ func TestReadOnlyVerifiedMarket(t *testing.T) {
 		t.Fatal(e)
 	}
 }
+func TestHistoricalRange(t *testing.T) {
+	if os.Getenv("QL_READ_ONLY_VERIFY") != "yes" {
+		t.Skip()
+	}
+	db, e := sql.Open("postgres", os.Getenv("MARKET_SYNC_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if _, e = db.Exec("SET default_transaction_read_only=on"); e != nil {
+		t.Fatal(e)
+	}
+	ctx := t.Context()
+	j := &job.BacktestJob{DataVersion: "tushare-daily-raw-v1", FormulaProfile: "tdx_daily_v1", Formula: "CLOSE/REF(CLOSE,10)>INDEX_CLOSE('000300')/REF(INDEX_CLOSE('000300'),10) AND AMOUNT>0"}
+	j.Range.Start = time.Date(2020, 1, 1, 0, 0, 0, 0, time.UTC)
+	j.Range.End = time.Date(2025, 12, 31, 0, 0, 0, 0, time.UTC)
+	j.Config.Adjustment = "none"
+	j.Config.LookbackBars = 60
+	j.Config.ResearchIndex = true
+	id, e := ingest.LatestSnapshot(ctx, db, ingest.DailySource)
+	if e != nil {
+		t.Fatal(e)
+	}
+	j.DailySnapshotID = strconv.FormatInt(id, 10)
+	rows, e := db.Query("select stock_code from security where status='LISTED' and asset_type='STOCK' order by stock_code")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var codes []string
+	for rows.Next() {
+		var code string
+		if e = rows.Scan(&code); e != nil {
+			t.Fatal(e)
+		}
+		codes = append(codes, code)
+	}
+	if rows.Err() != nil || len(codes) < 1000 {
+		t.Fatal("pool")
+	}
+	j.Universe = codes[:60]
+	_, reason, e := PrepareSnapshot(ctx, db, j, "none")
+	if e != nil || reason != "" {
+		t.Fatal(reason, e)
+	}
+	evidence := j.Config.ReplayData.IndexEvidence["index:000300.SH"]
+	t.Log("index", len(evidence))
+	if len(evidence) != 1515 {
+		t.Fatal("need 1455 + 60")
+	}
+	q := Coverage(j)
+	c, e := market.CheckOpeningCoverage(ctx, db, q)
+	if e != nil {
+		t.Fatal(e)
+	}
+	names, _, reason := FilterSample(q.Codes, c)
+	t.Log("sample", c.Reason, c.Missing, len(names))
+	if reason != "" || len(names) == 0 {
+		t.Fatal("no complete sample", reason)
+	}
+	if os.Getenv("QL_WIDE") == "yes" {
+		q.Codes = codes
+		start := time.Now()
+		c, e = market.CheckStrictPreview(ctx, db, q)
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Log("strict", len(codes), c.Reason, c.Missing, time.Since(start))
+		if c.Reason != "PRICE_GAP" && !c.Ready {
+			t.Fatal("bad coverage")
+		}
+	}
+}

@@ -41,6 +41,8 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 		}
 	}
 	if !a.StopRuns {
+		add("backtest_batch_preview", "逐项预检 1 至 6 个回测。按原顺序返回，只轮询尚未就绪的预检。", a.batch)
+		add("backtest_batch_run", "按顺序独立提交 1 至 6 个本人签名预检。每项独立占用额度，允许部分成功，断线按各自 operation_id 查单。", a.batch)
 		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）、费用、滑点及 universe。data_quality_mode 默认 strict，research 剔除缺失证券。PREFLIGHT_PENDING 时保留原参数并用 options.preflight_id 轮询。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
 		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建即消耗一个名额。", a.compute)
 	}

@@ -11,14 +11,28 @@ import (
 const IndexWarning = "研究模式使用事后双源核实的同日指数收盘价，仅适用于收盘后信号，不证明当日15:00已发布。"
 
 func reconstructIndex(ctx context.Context, db *sql.DB, frontier int64, code string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
-	var dates []string
+	var dates, early []string
 	for day, reason := range ex {
+		if reason == "NO_FEED" {
+			early = append(early, day)
+		}
 		if reason == "NOT_PUBLISHED" && q[day] == 0 {
 			dates = append(dates, day)
 		}
 	}
+	var proofs map[string]int64
+	if len(early) > 0 {
+		if code != "000300.SH" {
+			return nil, errMissingReference
+		}
+		var e error
+		proofs, e = pairedHistory(ctx, db, frontier, early, q, ex)
+		if e != nil {
+			return nil, e
+		}
+	}
 	if len(dates) == 0 {
-		return nil, nil
+		return proofs, nil
 	}
 	var exists bool
 	if err := db.QueryRowContext(ctx, "select to_regclass('bao_history_v1.latest') is not null").Scan(&exists); err != nil || !exists {
@@ -43,7 +57,6 @@ func reconstructIndex(ctx context.Context, db *sql.DB, frontier int64, code stri
 		return nil, err
 	}
 	defer rows.Close()
-	var proofs map[string]int64
 	for rows.Next() {
 		var day string
 		var id int64
@@ -62,4 +75,48 @@ func reconstructIndex(ctx context.Context, db *sql.DB, frontier int64, code stri
 		delete(ex, day)
 	}
 	return proofs, rows.Err()
+}
+
+// Paired history is available only before coverage by the original feed.
+// Negative ids separate these observations from original positive revision ids.
+func pairedHistory(ctx context.Context, db *sql.DB, frontier int64, dates []string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
+	var exists bool
+	if err := db.QueryRowContext(ctx, "select to_regclass('bao_history_v1.hs300_pair') is not null").Scan(&exists); err != nil {
+		return nil, err
+	}
+	if !exists {
+		return nil, errMissingReference
+	}
+	rows, err := db.QueryContext(ctx, `
+ SELECT to_char(h.trade_date,'YYYY-MM-DD'),h.id,h.bao::float8
+ FROM bao_history_v1.hs300_pair h
+ WHERE h.is_open AND h.trade_date=any($1::date[]) AND h.bao>0 AND h.sina>0 AND abs(h.bao-h.sina)<=0.001
+ AND NOT EXISTS (SELECT FROM market_ingest.daily_revision r WHERE r.source='daoshare'
+ AND r.dataset IN ('index_daily','index_daily_major') AND r.trade_date<=h.trade_date AND r.id<=$2)`, pq.Array(dates), frontier)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	proof := map[string]int64{}
+	for rows.Next() {
+		var date string
+		var id int64
+		var v float64
+		if err = rows.Scan(&date, &id, &v); err != nil {
+			return nil, err
+		}
+		if id <= 0 || math.IsNaN(v) || math.IsInf(v, 0) || v <= 0 || ex[date] != "NO_FEED" {
+			return nil, errMissingReference
+		}
+		proof[date] = -id
+		q[date] = v
+		delete(ex, date)
+	}
+	if err = rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(proof) != len(dates) {
+		return nil, errMissingReference
+	}
+	return proof, nil
 }

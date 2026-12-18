@@ -75,3 +75,18 @@ with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
     assert audit.factors(db,start,end)['counts']['unknown']==1
     assert db.execute(query).fetchall()==old
     print('PASS factor changes and withdrawals')
+
+    import hs300_pair as pair
+    with db.transaction():
+        assert pair.publish(db,[(day,True,10,10)])==1
+    with db.transaction():
+        assert pair.publish(db,[(day,True,10,10)])==0
+    try:
+        with db.transaction():
+            pair.publish(db,[(start,True,10,10),(day,True,11,11)])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("changed quote accepted")
+    assert db.execute("select count(*) from bao_history_v1.hs300_pair").fetchone()==(1,)
+    print("PASS pair rollback and replay")

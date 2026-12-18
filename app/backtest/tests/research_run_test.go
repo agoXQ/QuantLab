@@ -383,7 +383,25 @@ func TestResearchRun(t *testing.T) {
 	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
 		args["options"] = obj{"universe": []string{"000001", "000003"}, "data_quality_mode": "research"}
 	}
-	drift := submit()
+	bad := obj{"strategy_id": "0", "version_id": "2", "start": cov.Start, "end": cov.End}
+	batch := call("backtest_batch_preview", obj{"previews": []any{args, bad}})
+	if len(batch["items"].([]any)) != 2 || batch["items"].([]any)[1].(obj)["error"] == nil {
+		t.Fatal("batch partial", batch)
+	}
+	batchFirst := batch["items"].([]any)[0].(obj)
+	if batchFirst["can_submit"] != true {
+		t.Fatal("batch preview", batchFirst)
+	}
+	drift := obj{"operation_id": uuid.NewString(), "preview_id": batchFirst["preview_id"], "digest": batchFirst["digest"]}
+	expectEvidenceError(t, cs, "backtest_batch_run", obj{"runs": []any{drift, drift}}, "INVALID_INPUT")
+	stale := obj{"operation_id": uuid.NewString(), "preview_id": uuid.NewString(), "digest": batchFirst["digest"]}
+	accepted := call("backtest_batch_run", obj{"runs": []any{drift, stale}})
+	if accepted["items"].([]any)[1].(obj)["error"] == nil {
+		t.Fatal("stale preview", accepted)
+	}
+	if accepted["items"].([]any)[0].(obj)["state"] != "accepted" {
+		t.Fatal(accepted)
+	}
 	if _, e = s.Accept(ctx, p, uuid.NewString(), []byte("duplicate"), oauth.Compute{Preview: drift["preview_id"].(string), Digest: drift["digest"].(string)}); e != oauth.Stale {
 		t.Fatal("preview reused", e)
 	}

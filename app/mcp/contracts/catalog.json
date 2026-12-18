@@ -104,6 +104,8 @@
         "operation_id"
       ]
     },
+    "backtest_batch_preview": {"scopes":["strategy:read","backtest:run"],"args":["previews"]},
+    "backtest_batch_run": {"scopes":["strategy:read","backtest:run"],"args":["runs"]},
     "backtest_preview": {
       "scopes": [
         "strategy:read",

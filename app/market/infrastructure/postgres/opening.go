@@ -11,7 +11,7 @@ import (
 
 // CheckOpeningCoverage is reserved for newly signed, unadjusted daily replays.
 func CheckOpeningCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
-	return checkCoverage(ctx, db, q, true, true)
+	return checkCoverage(ctx, db, q, true, true, false)
 }
 
 // Use a single latest version per day, including withdrawals. This is
@@ -97,4 +97,8 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 	}
 	out.SessionsProof.Opening = o
 	return nil
+}
+
+func CheckStrictPreview(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
+	return checkCoverage(ctx, db, q, true, true, true)
 }

@@ -46,9 +46,9 @@ type CoverageDetails struct {
 // CheckResearchCoverageWithDetails samples at most eight missing security-days
 // from the same repeatable-read snapshot as the counts. No second market scan.
 func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
-	return checkCoverage(ctx, db, q, false, false)
+	return checkCoverage(ctx, db, q, false, false, false)
 }
-func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening bool) (*CoverageDetails, error) {
+func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -95,15 +95,31 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 			return nil, err
 		}
 	}
-	if out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
+	wide := withOpening && len(q.Codes) >= 1000
+	// Reject a blocked strict sample before computing execution evidence.
+	deferLimits := wide && strict
+	var book limitBook
+	if wide && !deferLimits {
+		book, err = readLimits(ctx, tx, q)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if book != nil {
+		if out.SessionsProof == nil {
+			out.SessionsProof = &replaydata.Sessions{}
+		}
+		out.SessionsProof.Opening = &replaydata.Opening{}
+	}
+	if !wide && out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
 		err = scanLongCoverage(ctx, tx, q, out)
 	} else {
-		err = scanCoverage(ctx, tx, q, out, dates, stampDates)
+		err = scanCoverage(ctx, tx, q, out, dates, stampDates, book)
 	}
 	if err != nil {
 		return nil, err
 	}
-	if withOpening && len(dates) > 0 {
+	if withOpening && len(dates) > 0 && book == nil && !(deferLimits && (out.Missing > 0 || !calendarOK || !enough)) {
 		if err = opening(ctx, tx, q, out); err != nil {
 			return nil, err
 		}
@@ -177,7 +193,7 @@ type dayScan struct {
 
 // The previous fingerprint was md5(concat(md5(concat(md5(row::text))))).
 // Keep one running digest per date and synthesize absent rows in pool order.
-func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string) error {
+func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook) error {
 	days := make([]dayScan, len(dates))
 	byDate := make(map[string]*dayScan, len(days))
 	for i := range days {
@@ -236,6 +252,10 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 				gap, flags, ok = strings.Cut(d.cell, "|")
 				if !ok || len(flags) < 3 {
 					return fmt.Errorf("invalid coverage flags")
+				}
+				if book != nil && dates[i] >= q.Start {
+					price, _, _ := strings.Cut(flags[2:], ",")
+					book.observe(out.SessionsProof.Opening, dates[i], code, price)
 				}
 				d.cell = ""
 			}
@@ -317,6 +337,26 @@ func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (b
  AND to_regclass('market_ingest.daily_revision_row') IS NOT NULL`).Scan(&ok)
 	if err != nil || !ok {
 		return false, err
+	}
+	if start < "2020-01-01" {
+		var paired bool
+		if e := db.QueryRowContext(ctx, "select to_regclass('bao_history_v1.hs300_pair') is not null").Scan(&paired); e != nil {
+			return false, e
+		}
+		if paired {
+			e := db.QueryRowContext(ctx, `SELECT count(*)=least($2::date,date '2019-12-31')-$1::date+1 AND
+            bool_and(h.is_open=coalesce(c.is_open,false)) FROM bao_history_v1.hs300_pair h LEFT JOIN trading_calendar c USING(trade_date)
+            WHERE h.trade_date BETWEEN $1::date AND least($2::date,date '2019-12-31')`, start, end).Scan(&ok)
+			if e != nil {
+				return false, e
+			}
+			if ok {
+				if end < "2020-01-01" {
+					return true, nil
+				}
+				start = "2020-01-01"
+			}
+		}
 	}
 	err = db.QueryRowContext(ctx, `
  WITH latest AS MATERIALIZED (

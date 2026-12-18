@@ -2,9 +2,11 @@ package svc
 
 import (
 	"database/sql"
+	"fmt"
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 	"os"
+	"reflect"
 	"testing"
 	"time"
 )
@@ -75,6 +77,15 @@ func TestSupplement(t *testing.T) {
 		return x
 	}
 	x := opening()
+	orig := q.Codes
+	for i := 0; i < 1000; i++ {
+		q.Codes = append(q.Codes, fmt.Sprintf("9%05d", i))
+	}
+	wide := opening()
+	if !reflect.DeepEqual(wide.SessionsProof.Opening, x.SessionsProof.Opening) {
+		t.Fatal("wide/narrow mismatch", wide.SessionsProof.Opening)
+	}
+	q.Codes = orig
 	if x.SessionsProof.Opening == nil {
 		t.Error("no opening evidence")
 	} else {
