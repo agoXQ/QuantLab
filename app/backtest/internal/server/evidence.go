@@ -101,6 +101,7 @@ func (x *evidence) summary() fields {
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
+		config["market_data_warnings"] = marketWarnings(c.Sessions, c.Adjustment)
 		if s := c.Sessions; s != nil {
 			if o := s.Opening; o != nil {
 				config["opening_limits"] = openingSummary(o)
@@ -199,7 +200,9 @@ func (s *BacktestServiceServer) QueryEvidence(ctx context.Context, q *pb.Evidenc
 		}
 		a, _ := time.Parse(time.DateOnly, start)
 		b, _ := time.Parse(time.DateOnly, end)
-		if n != int(b.Sub(a).Hours()/24)+1 {
+		// Some feeds only store sessions. For those, Window checks every
+		// date against the ordered equity curve. Mixed calendars must be dense.
+		if n != len(days) && n != int(b.Sub(a).Hours()/24)+1 {
 			days = nil
 		}
 	}

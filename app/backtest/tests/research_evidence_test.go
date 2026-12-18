@@ -71,6 +71,33 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 	if period["metrics"].(obj)["max_drawdown"].(obj)["availability"] != "available" {
 		t.Fatal(period)
 	}
+	// A non-session must be absent from both the sparse calendar and the curve.
+	var savedCurve string
+	check(t, db.QueryRow("SELECT equity_curve::text FROM backtest_report WHERE job_id=$1", id).Scan(&savedCurve))
+	run("DELETE FROM trading_calendar WHERE trade_date='2024-04-06'")
+	window := func() string {
+		r := call("backtest_report", obj{"job_id": key, "range": obj{"start": "2024-04-02", "end": "2024-04-08"}})
+		return r["metrics"].(obj)["max_drawdown"].(obj)["availability"].(string)
+	}
+	if window() != "unavailable" {
+		t.Fatal("missing session accepted")
+	}
+	run("UPDATE backtest_report SET equity_curve=(SELECT jsonb_agg(pt ORDER BY n) FROM jsonb_array_elements(equity_curve::jsonb) WITH ORDINALITY AS p(pt,n) WHERE left(pt->>'trade_date',10)<>'2024-04-06') WHERE job_id=$1", id)
+	if window() != "available" {
+		t.Fatal("open-only calendar rejected")
+	}
+	run("INSERT INTO trading_calendar(trade_date,is_open,created_at) VALUES('2024-04-06',false,now())")
+	if window() != "available" {
+		t.Fatal("dense calendar rejected")
+	}
+	run("UPDATE trading_calendar SET is_open=true WHERE trade_date='2024-04-06'")
+	if window() != "unavailable" {
+		t.Fatal("missing equity accepted")
+	}
+	run("UPDATE backtest_report SET equity_curve=$2 WHERE job_id=$1", id, savedCurve)
+	if full["config"].(obj)["market_data_warnings"] == nil {
+		t.Fatal("missing risk disclosure")
+	}
 	expectEvidenceError(t, cs, "backtest_details", obj{"job_id": key, "kind": "orders"}, "PERMISSION_REQUIRED")
 	run("INSERT INTO backtest_evidence_access VALUES(913,'{orders,trades,positions,explanations}',now()+interval '1 hour')")
 	run(`INSERT INTO backtest_order(job_id,stock_code,side,quantity,status,submitted_at) SELECT $1,'900001','BUY',100,'REJECTED','2024-04-03 01:00Z' FROM generate_series(1,3)`, id)

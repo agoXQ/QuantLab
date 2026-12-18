@@ -237,6 +237,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if r := j.Config.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
 		summary["index_warning"] = svc.IndexWarning
 	}
+	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment)
 	publicConfig.Sample = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig
