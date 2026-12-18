@@ -180,11 +180,17 @@ func TestHistoricalRange(t *testing.T) {
 	if os.Getenv("QL_WIDE") == "yes" {
 		q.Codes = codes
 		start := time.Now()
-		c, e = market.CheckStrictPreview(ctx, db, q)
+		c, e = market.PreviewCoverage(ctx, db, q, true)
 		if e != nil {
 			t.Fatal(e)
 		}
 		t.Log("strict", len(codes), c.Reason, c.Missing, time.Since(start))
+		start = time.Now()
+		again, e := market.PreviewCoverage(ctx, db, q, true)
+		if e != nil || again.Fingerprint != c.Fingerprint {
+			t.Fatal("repeat mismatch", e)
+		}
+		t.Log("repeat", time.Since(start))
 		if c.Reason != "PRICE_GAP" && !c.Ready {
 			t.Fatal("bad coverage")
 		}

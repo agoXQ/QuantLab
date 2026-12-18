@@ -49,6 +49,9 @@ func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.Cov
 	return checkCoverage(ctx, db, q, false, false, false)
 }
 func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool) (*CoverageDetails, error) {
+	return scanSnapshot(ctx, db, q, verified, withOpening, strict, nil)
+}
+func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -63,7 +66,7 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 		}
 	}
 	// Calendar, pool, bars and sparse-calendar evidence must agree even while
-	// ingest is revising the data. No cache or additional database object.
+	// ingest is revising the data. Read all inputs in this transaction.
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
 	if err != nil {
 		return nil, err
@@ -93,6 +96,22 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart)
 		if err != nil {
 			return nil, err
+		}
+	}
+	var stamp string
+	if cache != nil && len(q.Codes) >= 1000 && out.SessionsProof != nil {
+		// Future-dated revisions can become visible without a new transaction.
+		err = tx.QueryRowContext(ctx, `select case when pg_is_in_recovery() or exists (
+ select 1 from market_ingest.daily_revision where source='daoshare' and dataset in ('trade_cal','stk_limit','suspend_d') and visible_at>now())
+ then '' else json_build_array(pg_current_snapshot()::text,pg_postmaster_start_time(),current_database(),current_user,current_schemas(true),current_setting('TimeZone'),current_setting('DateStyle'))::text end`).Scan(&stamp)
+		if err != nil {
+			return nil, err
+		}
+		if stamp != "" {
+			stamp = fmt.Sprintf("%p/%s", db, stamp)
+			if hit := cache.get(stamp, q, strict); hit != nil {
+				return hit, nil
+			}
 		}
 	}
 	wide := withOpening && len(q.Codes) >= 1000
@@ -141,6 +160,9 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 	default:
 		out.Ready = true
 		out.Suggestion = ""
+	}
+	if stamp != "" {
+		cache.put(stamp, q, strict, out)
 	}
 	return out, nil
 }

@@ -58,6 +58,7 @@ func run() error {
 	afterCoverage := flag.String("coverage-after", "", "return dates strictly after this date")
 	limitCoverage := flag.Int("coverage-limit", 100, "maximum number of dates per dataset")
 	addBreadth := flag.Bool("breadth-indices", false, "also refresh CSI 500 and CSI 1000 daily prices and constituents")
+	appendOnly := flag.Bool("append-session", false, "only missing execution evidence on a single existing open date")
 	flag.Parse()
 	if *addBreadth {
 		enableBreadthIndices()
@@ -117,7 +118,19 @@ func run() error {
 	if err := db.PingContext(ctx); err != nil {
 		return errors.New("cannot connect to market database")
 	}
-	store, err := marketingest.Open(ctx, db, "daoshare")
+	open := marketingest.Open
+	if *appendOnly {
+		if *mode != "backfill" || !start.Equal(end) || *window != "" || *addBreadth {
+			return errors.New("single history date required")
+		}
+		for _, a := range apis {
+			if a != "stk_limit" && a != "suspend_d" && a != "adj_factor" {
+				return errors.New("not execution evidence")
+			}
+		}
+		open = marketingest.OpenExisting
+	}
+	store, err := open(ctx, db, "daoshare")
 	if err != nil {
 		return err
 	}
@@ -163,6 +176,32 @@ func run() error {
 		}
 	}
 	provider := source{client: client}
+	if *appendOnly {
+		for _, api := range apis {
+			var missing bool
+			err = db.QueryRowContext(ctx, `SELECT is_open AND NOT EXISTS(SELECT FROM market_ingest.daily_revision WHERE source='daoshare' AND trade_date=$1 AND dataset=$2)
+ AND NOT EXISTS(SELECT FROM market_ingest.batch WHERE source='daoshare' AND trade_date=$1 AND dataset=$2)
+ FROM trading_calendar WHERE trade_date=$1`, start, api).Scan(&missing)
+			if err != nil {
+				return err
+			}
+			if !missing {
+				continue
+			}
+			rows, e := provider.onDay(ctx, api, start)
+			if e != nil {
+				return e
+			}
+			if api != "suspend_d" && len(rows) < 3000 {
+				return errors.New("incomplete market session")
+			}
+			if e = store.Save(ctx, api, start, rows); e != nil {
+				return e
+			}
+			log.Printf("appended %s %s rows=%d", api, start.Format(time.DateOnly), len(rows))
+		}
+		return nil
+	}
 	if *mode == "incremental" && *startArg == "" {
 		provider.periodsFrom = end.AddDate(0, -7, 0)
 	}

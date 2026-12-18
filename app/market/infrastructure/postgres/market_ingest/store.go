@@ -47,6 +47,19 @@ func ensureSchema(ctx context.Context, db transactionStarter) error {
 }
 
 func Open(ctx context.Context, db *sql.DB, source string) (*Store, error) {
+	s, err := OpenExisting(ctx, db, source)
+	if err != nil {
+		return nil, err
+	}
+	if err := ensureSchema(ctx, s.lock); err != nil {
+		s.Close()
+		return nil, fmt.Errorf("apply market ingestion schema: %w", err)
+	}
+	return s, nil
+}
+
+// OpenExisting acquires the same writer lock without running schema migrations.
+func OpenExisting(ctx context.Context, db *sql.DB, source string) (*Store, error) {
 	conn, err := db.Conn(ctx)
 	if err != nil {
 		return nil, err
@@ -60,10 +73,6 @@ func Open(ctx context.Context, db *sql.DB, source string) (*Store, error) {
 			return nil, err
 		}
 		return nil, errors.New("another market backfill or incremental run is active")
-	}
-	if err := ensureSchema(ctx, conn); err != nil {
-		s.Close()
-		return nil, fmt.Errorf("apply market ingestion schema: %w", err)
 	}
 	return s, nil
 }

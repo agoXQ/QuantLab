@@ -267,6 +267,13 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 		}
 		return date, nil
 	}
+	if api == "stk_limit" && row["up_limit"] != nil && row["down_limit"] != nil {
+		hi, e := nullableNumber(row["up_limit"])
+		lo, f := nullableNumber(row["down_limit"])
+		if e != nil || f != nil || hi < lo {
+			return "", errors.New("invalid limit pair")
+		}
+	}
 	if api == "stk_limit" && (row["up_limit"] == nil && row["down_limit"] == nil) {
 		return "", fmt.Errorf("stk_limit returned no limits for %s", code)
 	}
@@ -291,7 +298,10 @@ func dailyKey(row map[string]any, api, start, end string) (string, error) {
 		if kind != "S" && kind != "R" {
 			return "", fmt.Errorf("invalid suspension type %q", kind)
 		}
-		timing, _ := row["suspend_timing"].(string)
+		timing, ok := row["suspend_timing"].(string)
+		if !ok && row["suspend_timing"] != nil {
+			return "", errors.New("invalid suspension timing")
+		}
 		return code + ":" + date + ":" + kind + ":" + timing, nil
 	}
 	if api == "tdx_index" {

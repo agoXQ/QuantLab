@@ -82,6 +82,18 @@ func TestSupplement(t *testing.T) {
 		q.Codes = append(q.Codes, fmt.Sprintf("9%05d", i))
 	}
 	wide := opening()
+	for i := 0; i < 2; i++ {
+		preview, e := market.PreviewCoverage(t.Context(), db, q, false)
+		if e != nil || preview.Fingerprint != wide.Fingerprint || !reflect.DeepEqual(preview.SessionsProof, wide.SessionsProof) {
+			t.Fatal("cache mismatch", e)
+		}
+	}
+	exec("update market_ingest.daily_revision set withdrawn=true where id=101")
+	changed, e := market.PreviewCoverage(t.Context(), db, q, false)
+	if e != nil || changed.Fingerprint == wide.Fingerprint {
+		t.Fatal("stale on withdrawal", e)
+	}
+	exec("update market_ingest.daily_revision set withdrawn=false where id=101")
 	if !reflect.DeepEqual(wide.SessionsProof.Opening, x.SessionsProof.Opening) {
 		t.Fatal("wide/narrow mismatch", wide.SessionsProof.Opening)
 	}

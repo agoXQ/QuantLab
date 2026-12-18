@@ -210,6 +210,9 @@ func (s *BacktestServiceServer) QueryEvidence(ctx context.Context, q *pb.Evidenc
 	var value any
 	if w.State != "unavailable" {
 		value = w.Loss
+		if !scoped && len(days) == len(x.report.EquityCurve) {
+			data["calendar_years"] = analysis.Years(x.report.EquityCurve, x.j.InitialCapital)
+		}
 	} else {
 		data["missing"] = "INCOMPLETE_EQUITY_OR_CALENDAR"
 	}
