@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "verify-opening-limits-factors",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "verify-opening-limits-factors",
+          "generation": 1,
+          "base": "efd72055d79e4ee8237279408f43c6e36249228d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-limits-1218/QuantLab",
+          "branch": "codex/verify-opening-limits-factors-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/verify-opening-limits-factors"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "218bfbfbd00ae77b2a8e0ca5b2467d8cd4aa5144",
+          "tree": "58d85bf2855262353e4fb676a280f3dc98ea89d0",
+          "digest": "dcb623210acb1a1621c0b8a68de60708088f08c11f10cd8ce2ef6b2216ad4247",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-verify-opening-limits-factors-218bfbfb-test-1",
+          "run": 1
+        },
+        {
+          "commit": "218bfbfbd00ae77b2a8e0ca5b2467d8cd4aa5144",
+          "tree": "58d85bf2855262353e4fb676a280f3dc98ea89d0",
+          "digest": "dcb623210acb1a1621c0b8a68de60708088f08c11f10cd8ce2ef6b2216ad4247",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-verify-opening-limits-factors-218bfbfb-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "218bfbfbd00ae77b2a8e0ca5b2467d8cd4aa5144",
+          "base": "efd72055d79e4ee8237279408f43c6e36249228d",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/history_audit.py bin/;tar --no-xattrs -czf opening.tgz -C bin backtest probe history_audit.py",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "opening.tgz",
+          "artifact": "a7be11990d60aba2f9cc0b4496d0ca1e9b51767e07ec10272b6fa84197a9f9f0",
+          "attempt": "opening-218bfbf-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#opening-218bfbf-01"
+        }
+      ]
+    }
+  }
+}

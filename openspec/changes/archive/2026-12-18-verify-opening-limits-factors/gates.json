@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "change": "verify-opening-limits-factors",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "1440315ece3562b18135b4789b140853f42e466110d7ee165054e096fb272cfe",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进历史涨跌停撮合、复权因子一致性和扩大历史行情核验范围这三项工作，同时使用真实策略开展端到端回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "132f2b6ddd349904e895cadcc913a7786cf150d2aa4667e20f8767ce46d36780",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进历史涨跌停撮合、复权因子一致性和扩大历史行情核验范围这三项工作，同时使用真实策略开展端到端回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "8e059577a73d1754b145597361b0e14be0aef24ca2c1709a08429e52d2e33ff3",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进历史涨跌停撮合、复权因子一致性和扩大历史行情核验范围这三项工作，同时使用真实策略开展端到端回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "fba5e0a52b793297877c9b89712608159b3e1f673f981d6b9053ead76334cbe7",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进历史涨跌停撮合、复权因子一致性和扩大历史行情核验范围这三项工作，同时使用真实策略开展端到端回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "postgres": "pass",
+    "race": "pass",
+    "vet": "pass",
+    "rollback": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "218bfbfbd00ae77b2a8e0ca5b2467d8cd4aa5144",
+      "base": "efd72055d79e4ee8237279408f43c6e36249228d",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/history_audit.py bin/;tar --no-xattrs -czf opening.tgz -C bin backtest probe history_audit.py",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "opening.tgz",
+      "artifact": "a7be11990d60aba2f9cc0b4496d0ca1e9b51767e07ec10272b6fa84197a9f9f0",
+      "attempt": "opening-218bfbf-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#opening-218bfbf-01"
+    }
+  }
+}
