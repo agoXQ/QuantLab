@@ -1,0 +1,19 @@
+[Unit]
+Description=Incremental BaoStock verification
+After=network-online.target
+StartLimitIntervalSec=6h
+StartLimitBurst=2
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/quantlab/market-sync.env
+ExecStart=/opt/quantlab/market-data-venv/bin/python -Bu /opt/quantlab/bin/verified-v1/incremental.py --write
+TimeoutStartSec=12min
+Restart=on-failure
+RestartSec=15min
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=320M
+CPUQuota=70%

@@ -8,13 +8,14 @@ import (
 )
 
 type Snapshot struct {
-	Adjustment   string                        `json:"adjustment,omitempty"`
-	Factors      map[string]map[string]float64 `json:"factors,omitempty"`
-	Exclusions   map[string]map[string]string  `json:"exclusions,omitempty"`
-	Warmup       int                           `json:"warmup,omitempty"`
-	Version      string                        `json:"version"`
-	HistoryStart map[string]string             `json:"history_start,omitempty"`
-	References   map[string]map[string]float64 `json:"references,omitempty"`
+	IndexEvidence map[string]map[string]int64   `json:"index_evidence,omitempty"`
+	Adjustment    string                        `json:"adjustment,omitempty"`
+	Factors       map[string]map[string]float64 `json:"factors,omitempty"`
+	Exclusions    map[string]map[string]string  `json:"exclusions,omitempty"`
+	Warmup        int                           `json:"warmup,omitempty"`
+	Version       string                        `json:"version"`
+	HistoryStart  map[string]string             `json:"history_start,omitempty"`
+	References    map[string]map[string]float64 `json:"references,omitempty"`
 }
 type key struct{}
 

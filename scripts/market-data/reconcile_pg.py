@@ -46,3 +46,18 @@ with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
     assert db.execute("select count(*) from bao_history_v1.observation").fetchone()==(3,)
     assert db.execute(query).fetchall()==old
     print("PASS calendar listing revisions append replay idempotence rollback history")
+
+    import incremental as inc
+    listings=inc.verified_listings(db,{s:(day,None)})
+    assert listings==[(s,day)]
+    assert inc.publish(db,listings)==1
+    assert inc.publish(db,listings)==0
+    try:
+        inc.publish(db,[(s,day-r.dt.timedelta(days=1))])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("changed listing accepted")
+    assert db.execute("select ipo from bao_history_v1.listings").fetchone()==(day,)
+    assert db.execute(query).fetchall()==old
+    print("PASS listing idempotence and revision guard")

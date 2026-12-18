@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"github.com/lib/pq"
 )
 
@@ -34,6 +35,7 @@ type GapExample struct {
 
 type CoverageDetails struct {
 	*pb.CoverageResult
+	SessionsProof *replaydata.Sessions `json:"-"`
 	// These sets can overlap. Research exclusions must remove all missing
 	// codes before testing tradability in the requested (non-warmup) range.
 	MissingCodes  []string     `json:"-"`
@@ -44,6 +46,9 @@ type CoverageDetails struct {
 // CheckResearchCoverageWithDetails samples at most eight missing security-days
 // from the same repeatable-read snapshot as the counts. No second market scan.
 func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
+	return checkCoverage(ctx, db, q, false)
+}
+func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified bool) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -84,12 +89,21 @@ func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.Cov
 			return nil, err
 		}
 	}
-	if int64(len(dates))*int64(len(q.Codes)) > 2000000 {
+	if verified && len(dates) > 0 {
+		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
 		err = scanLongCoverage(ctx, tx, q, out)
 	} else {
 		err = scanCoverage(ctx, tx, q, out, dates, stampDates)
 	}
 	if err != nil {
+		return nil, err
+	}
+	if err = sessionDigest(out); err != nil {
 		return nil, err
 	}
 	if err = tx.Commit(); err != nil {
@@ -183,6 +197,13 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		if err := rows.Scan(&code, &known, &first, &last, &prefix, &suffix, &packed); err != nil {
 			return err
 		}
+		var halts map[string]replaydata.Halt
+		if s := out.SessionsProof; s != nil {
+			if first == "" {
+				first = s.Listing[code]
+			}
+			halts = s.Halts[code]
+		}
 		for token := range strings.SplitSeq(packed, ";") {
 			if token == "" {
 				continue
@@ -224,6 +245,10 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 			if known && (date < first || last != "" && date >= last) {
 				out.Unlisted++
 				continue
+			}
+			if gap == "bar" && halts[date].ID > 0 {
+				gap = ""
+				flags = "10"
 			}
 			if !known {
 				gap = "security"

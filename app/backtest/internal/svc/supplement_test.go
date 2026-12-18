@@ -1,0 +1,107 @@
+package svc
+
+import (
+	"database/sql"
+	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	"os"
+	"testing"
+	"time"
+)
+
+func TestSupplement(t *testing.T) {
+	dsn := os.Getenv("REPLAY_TEST_DSN")
+	if dsn == "" {
+		t.Skip("dedicated PG required")
+	}
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	exec := func(q string) {
+		if _, e := db.Exec(q); e != nil {
+			t.Fatal(e)
+		}
+	}
+	exec(`
+ create schema if not exists market_ingest;
+ create table if not exists market_ingest.daily_revision(id bigint,source text,dataset text,trade_date date,visible_at timestamptz,withdrawn boolean);
+ insert into market_ingest.daily_revision values (5,'daoshare','suspend_d','2025-01-03',now(),false),(9,'daoshare','index_daily','2025-01-03',now(),false);
+ create schema bao_history_v1;
+ create table bao_history_v1.listings(symbol text primary key,ipo date);
+ create table bao_history_v1.latest(id bigint,symbol text,trade_date date,verdict text,gap boolean,trading boolean,bar jsonb,evidence jsonb,is_index boolean);
+ create temp table security(id bigint,stock_code text,exchange text,listing_date date,delisting_date date);
+ create temp table trading_calendar(trade_date date,is_open boolean);
+ create temp table market_bar(stock_code text,trade_date date,period text,data_version text,open_price numeric,high_price numeric,low_price numeric,close_price numeric,volume bigint,amount numeric,adj_factor numeric);
+ insert into trading_calendar select date '2025-01-01'+i,true from generate_series(0,3)i;
+ insert into security values(1,'000070','SZSE',null,null);
+ insert into bao_history_v1.listings values('sz.000070','2025-01-02');
+ insert into market_bar select '000070',trade_date,'day','tushare-daily-raw-v1',8,8,8,8,10,80,null from trading_calendar where trade_date in ('2025-01-02','2025-01-04');
+ insert into bao_history_v1.latest values(1,'sz.000070','2025-01-03','HALT_MATCH',true,false,'["8","8","8","8",null,null]','{"previous_close":"8","source":"baostock","adjustflag":"3","reference":{"suspend_d":{"suspend_type":"S"},"revision_ids":{"suspend_d":5}}}',false);
+ `)
+	j := &job.BacktestJob{DataVersion: "tushare-daily-raw-v1", Universe: []string{"000070"}}
+	j.Range.Start = time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+	j.Range.End = j.Range.Start.AddDate(0, 0, 3)
+	j.Config.Adjustment = "none"
+	q := Coverage(j)
+	legacy, err := market.CheckResearchCoverage(t.Context(), db, q)
+	if err != nil || legacy.Missing != 2 {
+		t.Fatal(legacy, err)
+	}
+	scan := func() *market.CoverageDetails {
+		c, e := market.CheckVerifiedCoverage(t.Context(), db, q)
+		if e != nil {
+			t.Fatal(e)
+		}
+		return c
+	}
+	c := scan()
+	if !c.Ready || c.Suspended != 1 {
+		t.Errorf("verified halt missing: %v", c)
+	}
+	if c.Unlisted != 1 {
+		t.Errorf("listing boundary missing: %v", c)
+	}
+	j.Config.Sessions = c.SessionsProof
+	j.Config.CoverageDigest = c.Fingerprint
+	j.Config.WarmupStart = c.WarmupStart
+	if ok, e := VerifyFrozenCoverage(t.Context(), db, j); !ok || e != nil {
+		t.Error("same proof", e)
+	}
+	exec("update bao_history_v1.latest set verdict='CONFLICT'")
+	if ok, _ := VerifyFrozenCoverage(t.Context(), db, j); ok {
+		t.Error("changed accepted")
+	}
+	if scan().Reason != "PRICE_GAP" {
+		t.Error("conflict")
+	}
+	exec("update bao_history_v1.latest set verdict='HALT_MATCH'")
+	exec(`insert into bao_history_v1.latest values(7,'sh.000300','2025-01-03','INDEX_MATCH',false,null,'["1","3","1","2"]','{"reference":{"revision_ids":{"index_daily":9},"index_daily":{"close":2}}}',true)`)
+	load := func() float64 {
+		quotes := map[string]float64{"2025-01-03": 0, "2025-01-04": 0}
+		ex := map[string]string{"2025-01-03": "NOT_PUBLISHED", "2025-01-04": "MARKET_CLOSED"}
+		_, e := reconstructIndex(t.Context(), db, 10, "000300.SH", quotes, ex)
+		if e != nil || quotes["2025-01-04"] != 0 {
+			t.Fatal(e)
+		}
+		return quotes["2025-01-03"]
+	}
+	if load() != 2 {
+		t.Error("missing verified index")
+	}
+	exec("update market_ingest.daily_revision set withdrawn=true where id=9")
+	if load() != 0 {
+		t.Fatal("withdrawn reference accepted")
+	}
+	exec("update market_ingest.daily_revision set withdrawn=false where id=9")
+	exec("update bao_history_v1.latest set verdict='INDEX_OBSERVED' where is_index")
+	if load() != 0 {
+		t.Error("single source accepted")
+	}
+	q.Required = append(q.Required, "adjustment")
+	if scan().Ready {
+		t.Error("no factor")
+	}
+}

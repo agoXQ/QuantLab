@@ -105,6 +105,16 @@ func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjust
 					}
 				}
 				quotes, err = loadIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), start, end, warmup, exclusions)
+				if err == nil && j.Config.ResearchIndex {
+					var proof map[string]int64
+					proof, err = reconstructIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), quotes, exclusions)
+					if len(proof) > 0 {
+						if data.IndexEvidence == nil {
+							data.IndexEvidence = map[string]map[string]int64{}
+						}
+						data.IndexEvidence[key] = proof
+					}
+				}
 			} else {
 				quotes, err = loadEquity(ctx, db, strings.TrimPrefix(key, "equity:"), start, end, warmup, j.DataVersion, j.Config.Adjustment, exclusions, factors)
 			}

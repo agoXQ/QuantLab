@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify QuantLab market history after daily ingest
+
+[Timer]
+OnCalendar=*-*-* 21:40:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=120
+Unit=quantlab-verified.service
+
+[Install]
+WantedBy=timers.target

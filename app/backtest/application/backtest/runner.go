@@ -460,6 +460,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		if err != nil {
 			return nil, err
 		}
+		if job.Config.Sessions != nil {
+			return nil, bterr.ErrMarketDataMissing
+		}
 		if countBars(preloadedBars) == 0 {
 			return nil, bterr.ErrMarketDataMissing
 		}
@@ -530,14 +533,17 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if err != nil {
 				return nil, err
 			}
+			if bars == nil {
+				bars = make(map[string][]dommarket.Bar)
+			}
+			if err = applySessions(bars, job.Config.Sessions, job.Universe, loadStart, loadEnd); err != nil {
+				return nil, err
+			}
 			// Preserve bar-derived dates when a provider's calendar is partial,
 			// including the leading/trailing edges of the requested range.
 			calendar = completeCalendarFromBars(calendar, bars, job.Range)
 			lastDay := normalizeDate(loadEnd)
 			windowEnd = sort.Search(len(calendar), func(i int) bool { return calendar[i].After(lastDay) })
-			if bars == nil {
-				bars = make(map[string][]dommarket.Bar, len(history))
-			}
 			for code, previous := range history {
 				bars[code] = append(previous, bars[code]...)
 				delete(history, code)
@@ -1421,6 +1427,7 @@ func buildBarSnapshot(idx map[string]map[time.Time]int, bars map[string][]dommar
 		bar := bars[code][barOffset]
 		out[code] = dommatch.BarSnapshot{
 			FillTime: d.Add(90 * time.Minute), // 09:30 in Beijing.
+			Halted:   bar.Halted,
 			Open:     bar.Open,
 			High:     bar.High,
 			Low:      bar.Low,

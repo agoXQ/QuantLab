@@ -1,0 +1,19 @@
+package replaydata
+
+// Sessions contains only restrictions relevant to the requested date range.
+type Sessions struct {
+	Listing map[string]string          `json:"listing,omitempty"`
+	Halts   map[string]map[string]Halt `json:"halts,omitempty"`
+}
+type Halt struct {
+	ID    int64   `json:"id"`
+	Close float64 `json:"close"`
+}
+
+func (s *Sessions) Count() int {
+	n := 0
+	for _, v := range s.Halts {
+		n += len(v)
+	}
+	return n
+}

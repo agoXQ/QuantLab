@@ -1,0 +1,49 @@
+package backtest
+
+import (
+	"fmt"
+	m "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"sort"
+	"time"
+)
+
+// Apply before rolling windows are joined. Only the effective universe is eligible.
+func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string, start, end time.Time) error {
+	if p == nil {
+		return nil
+	}
+	for _, code := range codes {
+		bars := b[code]
+		if ipo := p.Listing[code]; ipo != "" {
+			split := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.Format(time.DateOnly) >= ipo })
+			bars = bars[split:]
+		}
+		changed := false
+		for key, h := range p.Halts[code] {
+			d, e := time.Parse(time.DateOnly, key)
+			if e != nil || h.Close <= 0 {
+				return fmt.Errorf("invalid frozen halt")
+			}
+			if d.Before(normalizeDate(start)) || d.After(normalizeDate(end)) {
+				continue
+			}
+			bars = append(bars, m.Bar{StockCode: code, TradeDate: d, Halted: true, Open: h.Close, High: h.Close, Low: h.Close, Close: h.Close})
+			changed = true
+		}
+		if changed {
+			sort.Slice(bars, func(i, j int) bool { return bars[i].TradeDate.Before(bars[j].TradeDate) })
+			for i := 1; i < len(bars); i++ {
+				if normalizeDate(bars[i-1].TradeDate) == normalizeDate(bars[i].TradeDate) {
+					return fmt.Errorf("halt conflicts with live bar")
+				}
+			}
+		}
+		if len(bars) > 0 {
+			b[code] = bars
+		} else {
+			delete(b, code)
+		}
+	}
+	return nil
+}

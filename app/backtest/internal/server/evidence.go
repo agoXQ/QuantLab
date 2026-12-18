@@ -101,6 +101,14 @@ func (x *evidence) summary() fields {
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
+		if s := c.Sessions; s != nil {
+			config["verified_halt_days"] = s.Count()
+			config["listing_boundaries"] = len(s.Listing)
+		}
+		if r := c.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
+			config["index_warning"] = svc.IndexWarning
+			config["index_digest"] = fingerprint(r.IndexEvidence)
+		}
 		if s := c.Sample; s != nil {
 			config["data_quality_mode"] = "research"
 			config["requested_universe_count"] = s.RequestedCount

@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"reflect"
 	"slices"
 
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
@@ -81,11 +82,15 @@ func OriginalPool(j *job.BacktestJob) []string {
 func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (bool, error) {
 	q := Coverage(j)
 	q.Codes = OriginalPool(j)
-	c, err := market.CheckResearchCoverageWithDetails(ctx, db, q)
+	scan := market.CheckResearchCoverageWithDetails
+	if j.Config.Sessions != nil {
+		scan = market.CheckVerifiedCoverage
+	}
+	c, err := scan(ctx, db, q)
 	if err != nil {
 		return false, err
 	}
-	if c.Fingerprint != j.Config.CoverageDigest || c.WarmupStart != j.Config.WarmupStart {
+	if !reflect.DeepEqual(c.SessionsProof, j.Config.Sessions) || c.Fingerprint != j.Config.CoverageDigest || c.WarmupStart != j.Config.WarmupStart {
 		return false, nil
 	}
 	s := j.Config.Sample

@@ -152,6 +152,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if e != nil || j.DataVersion == "" {
 		return fail("INPUT_UNAVAILABLE")
 	}
+	j.Config.ResearchIndex = mode == "research"
 	report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, j, sc.Config.MarketData.Adjustment)
 	if proofErr != nil {
 		return nil, unavailable
@@ -163,13 +164,14 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
 	}
-	cov, e := market.CheckResearchCoverageWithDetails(ctx, sc.MarketDataDB, svc.Coverage(j))
+	cov, e := market.CheckVerifiedCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
 	if e != nil {
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()
 		}
 		return nil, unavailable
 	}
+	j.Config.Sessions = cov.SessionsProof
 	requested := j.Universe
 	reason = cov.Reason
 	if mode == "research" && (cov.Ready || cov.Reason == "PRICE_GAP") {
@@ -224,6 +226,14 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 	}
 	publicConfig := j.Config
+	publicConfig.Sessions = nil
+	if s := j.Config.Sessions; s != nil {
+		summary["verified_halt_days"] = s.Count()
+		summary["listing_boundaries"] = len(s.Listing)
+	}
+	if r := j.Config.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
+		summary["index_warning"] = svc.IndexWarning
+	}
 	publicConfig.Sample = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig

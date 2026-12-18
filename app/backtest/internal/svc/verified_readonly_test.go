@@ -1,0 +1,114 @@
+package svc
+
+import (
+	"database/sql"
+	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	ingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+	"os"
+	"strconv"
+	"testing"
+	"time"
+)
+
+// Opt-in production acceptance probe. No account, strategy, quota or job writes.
+func TestReadOnlyVerifiedMarket(t *testing.T) {
+	if os.Getenv("QL_READ_ONLY_VERIFY") != "yes" {
+		t.Skip("explicit read-only acceptance only")
+	}
+	db, e := sql.Open("postgres", os.Getenv("MARKET_SYNC_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if _, e = db.Exec("SET default_transaction_read_only=on"); e != nil {
+		t.Fatal(e)
+	}
+	ctx := t.Context()
+	var ro bool
+	if e = db.QueryRow("select current_setting('transaction_read_only')='on'").Scan(&ro); e != nil || !ro {
+		t.Fatal("requires read-only connection")
+	}
+	j := &job.BacktestJob{DataVersion: "tushare-daily-raw-v1", FormulaProfile: "tdx_daily_v1", Formula: "CLOSE>0"}
+	rows, e := db.Query("select stock_code from security where status='LISTED' and asset_type='STOCK' order by stock_code limit 60")
+	if e != nil {
+		t.Fatal(e)
+	}
+	for rows.Next() {
+		var c string
+		if e = rows.Scan(&c); e != nil {
+			t.Fatal(e)
+		}
+		j.Universe = append(j.Universe, c)
+	}
+	if rows.Err() != nil || len(j.Universe) != 60 {
+		t.Fatal("pool")
+	}
+	j.Range.Start = time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+	j.Range.End = time.Date(2025, 12, 31, 0, 0, 0, 0, time.UTC)
+	j.Config.Adjustment = "none"
+	legacy, e := market.CheckResearchCoverage(ctx, db, Coverage(j))
+	if e != nil {
+		t.Fatal(e)
+	}
+	c, e := market.CheckVerifiedCoverage(ctx, db, Coverage(j))
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Log("original missing", legacy.Missing, "verified missing", c.Missing, "halted", c.Suspended, "ready", c.Ready, c.Reason)
+	if !c.Ready || c.SessionsProof == nil || c.SessionsProof.Count() != 9 || legacy.Missing != 9 {
+		t.Fatal("60-stock coverage")
+	}
+	j.Config.Sessions = c.SessionsProof
+	j.Config.CoverageDigest = c.Fingerprint
+	j.Config.WarmupStart = c.WarmupStart
+	if ok, e := VerifyFrozenCoverage(ctx, db, j); !ok || e != nil {
+		t.Fatal("snapshot check", e)
+	}
+	var ipo string
+	e = db.QueryRow("select substring(symbol,4) from bao_history_v1.listings where ipo between '2025-05-01' and '2025-11-01' order by symbol limit 1").Scan(&ipo)
+	if e != nil {
+		t.Fatal(e)
+	}
+	j.Universe = []string{ipo}
+	c, e = market.CheckVerifiedCoverage(ctx, db, Coverage(j))
+	if e != nil || c.Unlisted == 0 {
+		t.Fatal("IPO", e)
+	}
+	t.Log("pre-listing days", c.Unlisted)
+	j.Config = job.Config{}
+	j.Formula = "CLOSE/REF(CLOSE,10)-INDEX_CLOSE('000300')/REF(INDEX_CLOSE('000300'),10)>0"
+	j.Universe = []string{"000070"}
+	j.Range.Start = time.Date(2025, 9, 1, 0, 0, 0, 0, time.UTC)
+	j.Range.End = time.Date(2025, 9, 30, 0, 0, 0, 0, time.UTC)
+	id, e := ingest.LatestSnapshot(ctx, db, ingest.DailySource)
+	if e != nil {
+		t.Fatal(e)
+	}
+	j.DailySnapshotID = strconv.FormatInt(id, 10)
+	_, reason, e := PrepareSnapshot(ctx, db, j, "none")
+	if e != nil || reason != "REFERENCE_GAP" {
+		t.Fatal("strict", reason, e)
+	}
+	j.Config.ResearchIndex = true
+	_, reason, e = PrepareSnapshot(ctx, db, j, "none")
+	if e != nil || reason != "" || j.Config.ReplayData == nil {
+		t.Fatal("research", reason, e)
+	}
+	n := len(j.Config.ReplayData.IndexEvidence["index:000300.SH"])
+	t.Log("HS300 research evidence", n)
+	if n < 20 {
+		t.Fatal("no history")
+	}
+	c, e = market.CheckVerifiedCoverage(ctx, db, Coverage(j))
+	if e != nil || !c.Ready {
+		t.Fatal("index coverage", e, c)
+	}
+	j.Config.Sessions = c.SessionsProof
+	j.Config.CoverageDigest = c.Fingerprint
+	j.Config.WarmupStart = c.WarmupStart
+	if e := VerifyCoverage(db, "none")(ctx, j); e != nil {
+		t.Fatal(e)
+	}
+}
