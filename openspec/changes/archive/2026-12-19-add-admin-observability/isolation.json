@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "change": "add-admin-observability",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-observability",
+          "generation": 1,
+          "base": "9731c28d7eef989c160199e0ea6430a443580000",
+          "path": "/Users/agoxq/.codex/worktrees/ql-ops-1219/QuantLab",
+          "branch": "codex/add-admin-observability-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-observability"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "80666718edb0013e6d27f524095cf15c561a9c55",
+          "tree": "1b337e1d08b349de806d4ad98f8eea7d89c1ebc0",
+          "digest": "0062e40f0c7ba14aa1083aa7a6a9fe882f5b82186d918a07b862171729b5f33f",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-8066671-test-1",
+          "run": 1
+        },
+        {
+          "commit": "80666718edb0013e6d27f524095cf15c561a9c55",
+          "tree": "1b337e1d08b349de806d4ad98f8eea7d89c1ebc0",
+          "digest": "0062e40f0c7ba14aa1083aa7a6a9fe882f5b82186d918a07b862171729b5f33f",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-8066671-build-2",
+          "run": 2
+        },
+        {
+          "commit": "80666718edb0013e6d27f524095cf15c561a9c55",
+          "tree": "1b337e1d08b349de806d4ad98f8eea7d89c1ebc0",
+          "digest": "0062e40f0c7ba14aa1083aa7a6a9fe882f5b82186d918a07b862171729b5f33f",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-8066671-prod-3",
+          "run": 3
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "80666718edb0013e6d27f524095cf15c561a9c55",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 3,
+          "testCommand": "go test -count=1 -race ./app/ops/... ./app/gateway/... && sh app/ops/isolated.sh (OPS_FE set)",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath (Gateway -ldflags=-s -w, query) + docker build --platform linux/amd64 FROM scratch + docker save + tar",
+          "dependencyLock": "go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110 go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "backend-linux.tgz",
+          "artifact": "c60b736406735dad4fb611c3c5ef6935fe2c93758e8ff85e417b6b44e4ea8fd3",
+          "base": "9731c28d7eef989c160199e0ea6430a443580000",
+          "guard": "mutex",
+          "attempt": "admin-8066671-8516a16-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T03:08:43+08:00 DEPLOYED QuantLab admin-8066671-8516a16-01"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-observability",
+          "generation": 1,
+          "base": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+          "path": "/Users/agoxq/.codex/worktrees/ql-ops-1219/QuantLab-FE",
+          "branch": "codex/add-admin-observability-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-observability"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "tree": "3309ab298e60df88d5932eb4e013015c44603896",
+          "digest": "b7c943afb15ad6b171f06285581768d7fc4eb36fb9dac35014e5a0ec573dfc61",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-FE-8516a16-test-1",
+          "run": 1
+        },
+        {
+          "commit": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "tree": "3309ab298e60df88d5932eb4e013015c44603896",
+          "digest": "b7c943afb15ad6b171f06285581768d7fc4eb36fb9dac35014e5a0ec573dfc61",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-FE-8516a16-build-2",
+          "run": 2
+        },
+        {
+          "commit": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "tree": "3309ab298e60df88d5932eb4e013015c44603896",
+          "digest": "b7c943afb15ad6b171f06285581768d7fc4eb36fb9dac35014e5a0ec573dfc61",
+          "generation": 1,
+          "path": "/private/tmp/ql-admin-1219-ops/QuantLab-FE-8516a16-prod-3",
+          "run": 3
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 3,
+          "testCommand": "node scripts/ops.browser.mjs + scripts/ops.integration.mjs via TestOpsBrowser",
+          "buildCommand": "npm ci --offline --ignore-scripts && npm run build，逐文件与验收 dist 比对后打包",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "frontend-prod.tgz",
+          "artifact": "90dcdf5f94c4decc656992aec405199c457809e4208b44f48552cf4fa6856453",
+          "base": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+          "guard": "mutex",
+          "attempt": "admin-8066671-8516a16-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T03:08:43+08:00 DEPLOYED QuantLab-FE admin-8066671-8516a16-01"
+        }
+      ]
+    }
+  }
+}

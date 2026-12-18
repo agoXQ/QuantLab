@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "change": "add-admin-observability",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "PRD v1 用户原文：可以，就按这个方案推进，开始技术设计吧",
+      "scope": "ef32a5b782e4280a536addf820ae24e380a3a91a667254beecc8a7f946020bec"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "可以，就按这个原型开始开发吧",
+      "scope": "48863197de478ad2718ca5cf67fdbe8dad69fbc49a6788be944c015e4b170928"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "可以，验收通过，就按这个版本部署到生产环境吧",
+      "scope": "32e6fdaf49f9f19976b708dc103d41467b494888640c8b8ba8e3c16927d15409"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "可以，验收通过，就按这个版本部署到生产环境吧",
+      "scope": "880197038df2f5d8f7418c521a73a7a5d129158f7a64439fcbe495ada0d67210"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "可以，验收通过，就按这个版本部署到生产环境吧",
+      "scope": "d8c353d04159817b4337bf9f66919b84b340da6a5321ded0e9ab7457daee3b2f"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-19",
+      "reference": "可以，验收通过，就按这个版本部署到生产环境吧",
+      "scope": "8cbd9f2f04fc16980904b8ac6b20a6dbeeb054d9747bfe213de823d786e32461"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 1.3"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 2.2"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 3.1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 3.2"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 3.3"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 表格 4.2"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "AC-07": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "80666718edb0013e6d27f524095cf15c561a9c55",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 3,
+      "testCommand": "go test -count=1 -race ./app/ops/... ./app/gateway/... && sh app/ops/isolated.sh (OPS_FE set)",
+      "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath (Gateway -ldflags=-s -w, query) + docker build --platform linux/amd64 FROM scratch + docker save + tar",
+      "dependencyLock": "go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110 go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "backend-linux.tgz",
+      "artifact": "c60b736406735dad4fb611c3c5ef6935fe2c93758e8ff85e417b6b44e4ea8fd3",
+      "base": "9731c28d7eef989c160199e0ea6430a443580000",
+      "guard": "mutex",
+      "attempt": "admin-8066671-8516a16-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T03:08:43+08:00 DEPLOYED QuantLab admin-8066671-8516a16-01"
+    },
+    "QuantLab-FE": {
+      "commit": "8516a1606b5404503cf7f732976c1d110ba9585e",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 3,
+      "testCommand": "node scripts/ops.browser.mjs + scripts/ops.integration.mjs via TestOpsBrowser",
+      "buildCommand": "npm ci --offline --ignore-scripts && npm run build，逐文件与验收 dist 比对后打包",
+      "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "frontend-prod.tgz",
+      "artifact": "90dcdf5f94c4decc656992aec405199c457809e4208b44f48552cf4fa6856453",
+      "base": "3f8b9b6c4ab80f411025f54e04367c1f58bdfb78",
+      "guard": "mutex",
+      "attempt": "admin-8066671-8516a16-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T03:08:43+08:00 DEPLOYED QuantLab-FE admin-8066671-8516a16-01"
+    }
+  }
+}
