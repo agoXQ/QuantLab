@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "explain-replay-outcomes",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "explain-replay-outcomes",
+          "generation": 1,
+          "base": "9736e01436a20d8ee1a4876556bb00a4c3cde131",
+          "path": "/Users/agoxq/.codex/worktrees/ql-explain-1219/QuantLab",
+          "branch": "codex/explain-replay-outcomes-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/explain-replay-outcomes"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "d8716651904c8de7712a4667ea556ee2691b171a",
+          "tree": "c680b4f5322182cd803ebb8352fc14a211e7ea10",
+          "digest": "fa545bcece3ffb9c19b745de63f2d6b65dec3e63bb42d2213ac60d5ba29877b2",
+          "generation": 1,
+          "path": "/private/tmp/ql-attribution.FzOEl5Kl/test",
+          "run": 1
+        },
+        {
+          "commit": "d8716651904c8de7712a4667ea556ee2691b171a",
+          "tree": "c680b4f5322182cd803ebb8352fc14a211e7ea10",
+          "digest": "fa545bcece3ffb9c19b745de63f2d6b65dec3e63bb42d2213ac60d5ba29877b2",
+          "generation": 1,
+          "path": "/private/tmp/ql-attribution.FzOEl5Kl/build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "d8716651904c8de7712a4667ea556ee2691b171a",
+          "base": "9736e01436a20d8ee1a4876556bb00a4c3cde131",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years test_retired test_wide) && go test -race -p 3 -count=1 ./pkg/replaydata ./app/backtest/application/backtest ./app/backtest/internal/server ./app/backtest/internal/svc ./app/market/infrastructure/postgres && QL_VERIFY_BOOK=/private/tmp/ql-attribution.FzOEl5Kl/retired.gz go test -count=1 ./pkg/replaydata && sh /private/tmp/ql-attribution.FzOEl5Kl/pg.sh && python3 -B -m unittest discover -s scripts/market-data -p test_capacity.py && sh deploy/production/market-space/lab.sh && python3 -B -m unittest discover -s scripts/market-data -p test_research.py && sh scripts/market-data/test_analysis_pg.sh && python3 -B scripts/market-data/replay_outcomes.py /private/tmp/ql-attribution.FzOEl5Kl /private/tmp/ql-attribution.FzOEl5Kl/verified",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;cp deploy/breadth-input/guard.sql scripts/market-data/{levels.sql,queue_ingest.py} bin/;tar --no-xattrs -czf deploy.tgz -C bin backtest guard.sql levels.sql queue_ingest.py",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "deploy.tgz",
+          "artifact": "81375273223ee416e163625fc4269683c7e5723190d62b4b902afbf3b7e51660",
+          "attempt": "research-d871665-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#research-d871665-01"
+        }
+      ]
+    }
+  }
+}
