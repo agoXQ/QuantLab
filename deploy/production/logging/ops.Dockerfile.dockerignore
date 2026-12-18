@@ -1,0 +1,8 @@
+**
+!go.mod
+!app/
+!app/ops/
+!app/ops/*.go
+!app/ops/cmd/
+!app/ops/cmd/*.go
+**/*_test.go

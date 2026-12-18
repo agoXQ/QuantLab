@@ -70,3 +70,13 @@ Grafana 每分钟求值。同步服务失败进入告警。收盘数据检查在
 cd /opt/quantlab/logging
 docker compose exec -T feishu python /app/feishu_relay.py --test </dev/null
 ```
+
+## 管理后台只读查询
+
+默认不启用。独立制品由仓库根目录的 go.mod 和 app/ops 构建，使用本目录 ops.Dockerfile 以及 compose.yaml、compose.ops.yaml 组合。OPS_VERSION 指向核对过的本地镜像标签，OPS_GID 为 Gateway 专用附加组的数字 GID。宿主机用 tmpfiles.d 在开机前创建 /run/quantlab-ops，目录权限 0750，属主 UID 10002，属组 OPS_GID。先确认 UID 未被其他进程共享。适配器仅使用 Compose 内网，监听 query.sock，权限 0660。无需给 Gateway 加入 Docker 组或提供 Grafana 密码。适配器重启使旧游标失效。
+
+Gateway 从 QUANTLAB_OPS_VIEWER_IDS 读取逗号分隔的正整数用户 ID。空值或非法项整体关闭。QUANTLAB_OPS_ORIGIN 为可信站点精确来源，缺省复用 MCP_PUBLIC_ORIGIN。QUANTLAB_OPS_SOCKET 默认为 /run/quantlab-ops/query.sock。变更需重启 Gateway。日志仅来自已有采集，服务通常仅保留错误级别。禁止为运维接口打开请求体日志和追踪采样。先验证未授权用户被拒绝、授权查询与撤权，再切换前端。回滚先清空查看名单并重启 Gateway，再回退静态包和 Gateway 版本，最后停用适配器，保留已有数据卷。
+
+### 隔离验证
+
+在仓库根执行 sh app/ops/isolated.sh。脚本仅使用随机回环端口的新容器，装入测试日志后调用隔离 Loki 的 flush，并扩大测试 ingester 读取时段以覆盖刚写入的历史样例。生产文件不变。设置 OPS_FE 为已安装前端依赖的绝对路径并提供 PLAYWRIGHT_PATH（Playwright 的 index.mjs 绝对路径）可追加浏览器联调。浏览器通过本机测试 Gateway 访问适配器，登录用户和账号状态由测试替身提供。

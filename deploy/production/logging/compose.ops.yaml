@@ -1,0 +1,17 @@
+# Optional overlay. The host directory must be owned by the adapter UID
+# and traversable only by the dedicated Gateway group (0750).
+services:
+  ops-query:
+    image: scratch-local/quantlab-ops:${OPS_VERSION:?set OPS_VERSION}
+    build:
+      context: ../../..
+      dockerfile: deploy/production/logging/ops.Dockerfile
+    user: "10002:${OPS_GID:?set OPS_GID}"
+    volumes:
+      - /run/quantlab-ops:/run/quantlab-ops
+    networks: [default]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 512m
