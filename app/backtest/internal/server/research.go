@@ -153,7 +153,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		return fail("INPUT_UNAVAILABLE")
 	}
 	j.Config.ResearchIndex = mode == "research"
-	if mode == "research" && len(q.Universe) == 0 && j.Config.Adjustment == "none" && j.DataVersion == "tushare-daily-raw-v1" {
+	if historicalDefault(j, mode, q.Universe, sc.Config.MarketData.Adjustment) {
 		ctx, j.Universe, e = market.HistoricalPool(ctx, j.Universe, q.Start, q.End)
 		if e != nil {
 			return nil, unavailable
@@ -542,4 +542,8 @@ func applyResearchOptions(o *pb.ResearchRunOptions, c *job.Config, start, end ti
 		sources["fees"] = "options"
 	}
 	return capital, len(sources) > 0
+}
+
+func historicalDefault(j *job.BacktestJob, mode string, universe []string, adjustment string) bool {
+	return mode == "research" && len(universe) == 0 && svc.Adjustment(adjustment) == "none" && j.DataVersion == "tushare-daily-raw-v1"
 }
