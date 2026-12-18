@@ -35,6 +35,7 @@ type loaded struct {
 }
 
 var loadBook = loader("/srv/quantlab-data/retired-v1/retired.gz")
+var loadBSE = loader("/srv/quantlab-data/retired-v4/retired.gz")
 var loadWide = loader("/srv/quantlab-data/retired-v3/retired.gz")
 var loadCorrections = loader("/srv/quantlab-data/retired-v2/retired.gz")
 
@@ -89,7 +90,10 @@ func Retired(sha string) (RetiredBook, error) {
 	if sha == "" {
 		return nil, nil
 	}
-	read := loadWide
+	read := loadBSE
+	if sha == "7f6956ace1d3f00ca55d60e107070a8f81ee67a6f0093c57a761a1be544557ae" {
+		read = loadWide
+	}
 	expected := 1607
 	if sha == "8c077ac9c853efe5be9fd4760799204cc2750837501b9aa212471d404cd1158b" || legacyBook(sha) {
 		read = loadCorrections

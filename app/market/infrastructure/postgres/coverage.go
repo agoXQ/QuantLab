@@ -161,7 +161,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	if !wide && out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
 		err = scanLongCoverage(ctx, tx, q, out)
 	} else {
-		err = scanCoverage(ctx, tx, q, out, dates, stampDates, book)
+		err = scanCoverage(ctx, tx, q, out, dates, stampDates, book, cache != nil)
 	}
 	if err != nil {
 		return nil, err
@@ -244,7 +244,7 @@ type dayScan struct {
 
 // The previous fingerprint was md5(concat(md5(concat(md5(row::text))))).
 // Keep one running digest per date and synthesize absent rows in pool order.
-func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook) error {
+func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool) error {
 	days := make([]dayScan, len(dates))
 	byDate := make(map[string]*dayScan, len(days))
 	indices := make([]int, len(days))
@@ -265,7 +265,12 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 	if len(q.Codes) >= 1000 {
 		query = coverageByRange
 	}
-	rows, err := tx.QueryContext(ctx, query, pq.Array(q.Codes), out.WarmupStart, q.End, q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount"))
+	args := []any{pq.Array(q.Codes), out.WarmupStart, q.End, q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")}
+	if preview && len(q.Codes) >= 1000 && historyPack(ctx, tx, q, out.WarmupStart) {
+		query = coverageByPack
+		args = args[:1]
+	}
+	rows, err := tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
 	}
@@ -292,7 +297,7 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		}
 		// BSE membership is supplied by the dated stock_basic snapshot only.
 		if retired && strings.HasPrefix(code, "92") {
-			if _, overlap := v.members[code]; overlap || !known || member.Last != "" || len(member.Bars) != 0 || first != "" && first != member.First || last != "" {
+			if _, overlap := v.members[code]; overlap || !known || member.Last != "" || first != "" && first != member.First || last != "" {
 				return fmt.Errorf("BSE identity mismatch")
 			}
 			first = member.First
@@ -303,9 +308,12 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 				}
 				s.Listing[code] = first
 			}
-			retired = false
-		}
-		if retired {
+			for _, bar := range member.Bars {
+				if bar.Status != "single" {
+					return fmt.Errorf("unsupported BSE supplement")
+				}
+			}
+		} else if retired {
 			x, ok := v.members[code]
 			if !ok || x.first != member.First || x.last != member.Last {
 				return fmt.Errorf("retired identity mismatch")
@@ -510,3 +518,25 @@ func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (b
  FROM evidence`, start, end).Scan(&ok)
 	return ok, err
 }
+
+// Only accelerate preview. The submit verifier deliberately reads the source.
+func historyPack(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start string) bool {
+	if start != "2019-10-09" || q.End != "2025-12-31" || q.DataVersion != "tushare-daily-raw-v1" || !slices.Contains(q.Required, "amount") || slices.Contains(q.Required, "adjustment") {
+		return false
+	}
+	if _, err := tx.ExecContext(ctx, "SAVEPOINT pack_check"); err != nil {
+		return false
+	}
+	defer tx.ExecContext(ctx, "ROLLBACK TO SAVEPOINT pack_check")
+	var valid bool
+	err := tx.QueryRowContext(ctx, `SELECT NOT EXISTS (SELECT FROM replay_pack.dirty) AND
+ (SELECT n FROM replay_pack.ready)=(SELECT count(*) FROM replay_pack.bars)
+ AND 'market_bar'::regclass='public.market_bar'::regclass
+ AND (SELECT count(*) FROM pg_trigger WHERE tgrelid='public.market_bar'::regclass
+ AND tgname IN ('pack_append','pack_modify','pack_remove','pack_clear') AND tgenabled IN ('O','A')
+ AND tgfoid='replay_pack.expire()'::regprocedure)=4`).Scan(&valid)
+	return err == nil && valid
+}
+
+const coverageByPack = coveragePool + `
+ SELECT p.*,coalesce(b.data,'') FROM pool p LEFT JOIN replay_pack.bars b ON b.code=p.code ORDER BY p.code`

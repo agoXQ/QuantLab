@@ -44,6 +44,15 @@ chown quantlab:quantlab "$APP_DIR/.env" "$APP_DIR/market-sync.env"
 chmod 600 "$APP_DIR/.env" "$APP_DIR/market-sync.env" "$APP_DIR/production.env" "$APP_DIR/production-secrets.json"
 chmod 755 "$APP_DIR" "$APP_DIR/bin" "$APP_DIR/deploy" "$APP_DIR/deploy/production"
 chmod 755 "$APP_DIR/bin/"*
+# A host with an external tablespace must never lose its mandatory bind on redeploy.
+if test -f /etc/quantlab/pg-market.enabled; then
+  guarded="$APP_DIR/deploy/production/compose.yml"
+  if ! grep -q '/ql-market/identity' "$guarded"; then
+    python3 "$APP_DIR/deploy/production/market-space/guard.py" > "$guarded.new"
+    mv "$guarded.new" "$guarded"
+  fi
+  test "$(findmnt -no UUID /srv/quantlab-data)" = f7733b5a-2374-44ec-acc0-22eb0181085f
+fi
 compose=(docker compose --env-file "$APP_DIR/production.env" -f "$APP_DIR/deploy/production/compose.yml")
 "${compose[@]}" config --quiet
 "${compose[@]}" up -d --wait --wait-timeout 180
