@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "verify-retired-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "verify-retired-replay",
+          "generation": 1,
+          "base": "59837da7cdea3dca2c3ff2c2fdd003773afb9bdc",
+          "path": "/Users/agoxq/.codex/worktrees/ql-retired-1218/QuantLab",
+          "branch": "codex/verify-retired-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/verify-retired-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "583caac617574ff7b8d120a70765d8661d816d6d",
+          "tree": "9a91ac97ca2a9d378b452ae088302c045907af89",
+          "digest": "16cbd790d341baa04e525f80511cfac7553b0c4c9222cd6bfff6ded6341f86d4",
+          "generation": 1,
+          "path": "/private/tmp/ql-retired.HcTt3uPP/test",
+          "run": 1
+        },
+        {
+          "commit": "583caac617574ff7b8d120a70765d8661d816d6d",
+          "tree": "9a91ac97ca2a9d378b452ae088302c045907af89",
+          "digest": "16cbd790d341baa04e525f80511cfac7553b0c4c9222cd6bfff6ded6341f86d4",
+          "generation": 1,
+          "path": "/private/tmp/ql-retired.HcTt3uPP/build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "583caac617574ff7b8d120a70765d8661d816d6d",
+          "base": "59837da7cdea3dca2c3ff2c2fdd003773afb9bdc",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years test_retired) && go test -race -p 3 -count=1 ./pkg/replaydata ./app/backtest/application/backtest ./app/backtest/internal/server ./app/backtest/internal/svc ./app/market/infrastructure/postgres && QL_VERIFY_BOOK=/private/tmp/ql-retired.HcTt3uPP/retired.gz go test -count=1 ./pkg/replaydata && sh /private/tmp/ql-retired.HcTt3uPP/pg.sh",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;python3 -B scripts/market-data/retired.py /private/tmp/ql-retired.HcTt3uPP;cp /private/tmp/ql-retired.HcTt3uPP/retired.gz bin/;test \"$(shasum -a 256 bin/retired.gz|cut -d' ' -f1)\" = e28fdf54ecb0a674d19b2e5cfb337881ef64beecf158f96416fa5c901cc10622;tar --no-xattrs -czf deploy.tgz -C bin backtest probe retired.gz",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "deploy.tgz",
+          "artifact": "2b4ee8eba9cdbaa6bbc69af0c0be0f8a0fd0dbc5d2e438260a399b6f9690e0af",
+          "attempt": "retired-583caac-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#retired-583caac-01"
+        }
+      ]
+    }
+  }
+}
