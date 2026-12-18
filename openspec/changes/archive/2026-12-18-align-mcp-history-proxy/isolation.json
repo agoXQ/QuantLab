@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "align-mcp-history-proxy",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "align-mcp-history-proxy",
+          "generation": 1,
+          "base": "b17627997430da56378319411433db4b5fbd99bb",
+          "path": "/Users/agoxq/.codex/worktrees/ql-proxy-1218/QuantLab",
+          "branch": "codex/align-mcp-history-proxy-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-mcp-history-proxy"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "94dc828e0d662a0954530aa0208123bb17c97feb",
+          "tree": "a6311c392b7df1a49f0edaa625f70ab7b52fdb07",
+          "digest": "863e4a18bd7b0cfe87ca0038ce83ae1af51f86825d4b2e38f28a537d373d8535",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-align-mcp-history-proxy-94dc828e-test-1",
+          "run": 1
+        },
+        {
+          "commit": "94dc828e0d662a0954530aa0208123bb17c97feb",
+          "tree": "a6311c392b7df1a49f0edaa625f70ab7b52fdb07",
+          "digest": "863e4a18bd7b0cfe87ca0038ce83ae1af51f86825d4b2e38f28a537d373d8535",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-align-mcp-history-proxy-94dc828e-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "94dc828e0d662a0954530aa0208123bb17c97feb",
+          "base": "b17627997430da56378319411433db4b5fbd99bb",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "cd deploy/production/mcp && python3 -B -m unittest test_release && sh test-proxy.sh",
+          "buildCommand": "cp deploy/production/mcp/internal.conf internal.conf && shasum -a256 internal.conf",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "internal.conf",
+          "artifact": "4971d7f87639af87d60ccdc58ec2db54d9a52e504c80f9893460a88d0dd2f6c7",
+          "attempt": "proxy-94dc828-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#proxy-94dc828-01"
+        }
+      ]
+    }
+  }
+}

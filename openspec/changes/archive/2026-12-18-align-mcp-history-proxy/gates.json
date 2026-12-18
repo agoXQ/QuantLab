@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "change": "align-mcp-history-proxy",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "4a465512a91ab59eb3ad734c7a00641198737555789efb35d7214a2b4e7ae86e",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "5fde90ec5770f152670179b92042b96da427159d262971e44d3bc726afa5481b",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "c28cc43bb49455921f133e2a60fb9f701270746b8cb40892350f3352897af7de",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "f197146858b523d04e2f15983845927c2329ba9dd6dbfd155e1c42ba1b85f52f",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "proxy": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "94dc828e0d662a0954530aa0208123bb17c97feb",
+      "base": "b17627997430da56378319411433db4b5fbd99bb",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "cd deploy/production/mcp && python3 -B -m unittest test_release && sh test-proxy.sh",
+      "buildCommand": "cp deploy/production/mcp/internal.conf internal.conf && shasum -a256 internal.conf",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "internal.conf",
+      "artifact": "4971d7f87639af87d60ccdc58ec2db54d9a52e504c80f9893460a88d0dd2f6c7",
+      "attempt": "proxy-94dc828-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#proxy-94dc828-01"
+    }
+  }
+}
