@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "change": "verify-research-calendar-and-coverage",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "26a24d08db8b3c0ef1d75ee6f63e3c02a8af60f0a90db49f8ff79bd1889833ec",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先修复 MCP 区间回撤和交易日历兼容问题，使用 V1～V6 真实策略开展10万元本金的批量回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。 用户补充「你可以自己构造一下试试」，授权用六个重构策略独立验证。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "5ac05bc14cb90334a25debfb409d0eeba45d39f2a0c3b43bd666fae32a6ba3e2",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先修复 MCP 区间回撤和交易日历兼容问题，使用 V1～V6 真实策略开展10万元本金的批量回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。 用户补充「你可以自己构造一下试试」，授权用六个重构策略独立验证。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "85b978898785eec975e8f91097816b2079d1423f351e1e926ddfe4eceaf0c93f",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先修复 MCP 区间回撤和交易日历兼容问题，使用 V1～V6 真实策略开展10万元本金的批量回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。 用户补充「你可以自己构造一下试试」，授权用六个重构策略独立验证。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "4f53c3d8a7a41640c54d22cf244d93e4319ae51cdd400a5ed5dea7a6a8916eb3",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先修复 MCP 区间回撤和交易日历兼容问题，使用 V1～V6 真实策略开展10万元本金的批量回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。 用户补充「你可以自己构造一下试试」，授权用六个重构策略独立验证。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "postgres": "pass",
+    "race": "pass",
+    "vet": "pass",
+    "rollback": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "25e3034aee7f2d86fcc3664af1aa4084076d9260",
+      "base": "08db57d9e9d5c1de0cfe57296006372ff429fcc2",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;tar --no-xattrs -czf calendar.tgz -C bin backtest probe",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "calendar.tgz",
+      "artifact": "5bf47aa13e3d629a35fbf5ce5a6e54a9e08dff62d99056e4d0f51bab85995202",
+      "attempt": "calendar-25e3034-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#calendar-25e3034-01"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "verify-research-calendar-and-coverage",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "verify-research-calendar-and-coverage",
+          "generation": 1,
+          "base": "08db57d9e9d5c1de0cfe57296006372ff429fcc2",
+          "path": "/Users/agoxq/.codex/worktrees/ql-window-1218/QuantLab",
+          "branch": "codex/verify-research-calendar-and-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/verify-research-calendar-and-coverage"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "25e3034aee7f2d86fcc3664af1aa4084076d9260",
+          "tree": "3f1a63be1ae3e50fc8ca46bfcc99c92a229c89c0",
+          "digest": "4eb3e33243b3aa72f2cd77e4ef96cb4ca612d3fdbdb3b878a7cdc5fbbee66c5b",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-verify-research-calendar-and-coverage-25e3034a-test-1",
+          "run": 1
+        },
+        {
+          "commit": "25e3034aee7f2d86fcc3664af1aa4084076d9260",
+          "tree": "3f1a63be1ae3e50fc8ca46bfcc99c92a229c89c0",
+          "digest": "4eb3e33243b3aa72f2cd77e4ef96cb4ca612d3fdbdb3b878a7cdc5fbbee66c5b",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-verify-research-calendar-and-coverage-25e3034a-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "25e3034aee7f2d86fcc3664af1aa4084076d9260",
+          "base": "08db57d9e9d5c1de0cfe57296006372ff429fcc2",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;tar --no-xattrs -czf calendar.tgz -C bin backtest probe",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "calendar.tgz",
+          "artifact": "5bf47aa13e3d629a35fbf5ce5a6e54a9e08dff62d99056e4d0f51bab85995202",
+          "attempt": "calendar-25e3034-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#calendar-25e3034-01"
+        }
+      ]
+    }
+  }
+}
