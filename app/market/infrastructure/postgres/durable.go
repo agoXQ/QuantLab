@@ -41,6 +41,9 @@ func loadPreview(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, strict 
 	if digest := historyDigest(ctx); digest != "" {
 		scope += "/" + digest
 	}
+	if sha := seriesSHA(ctx); sha != "" {
+		scope += "/timeline-v1/" + sha
+	}
 	k = cacheToken{fmt.Sprintf("%x", sha256.Sum256([]byte(previewKey("proof-v1/"+scope, q, strict)))), gen}
 	var raw []byte
 	if e := tx.QueryRowContext(ctx, "select body from research_years.proofs where k=$1 and generation=$2 and saved>now()-interval '24 hours'", k.key, gen).Scan(&raw); e != nil {

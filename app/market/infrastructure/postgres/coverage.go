@@ -106,6 +106,13 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			return nil, err
 		}
 	}
+	v := timeline(ctx)
+	if v != nil {
+		if out.SessionsProof == nil {
+			out.SessionsProof = &replaydata.Sessions{}
+		}
+		out.SessionsProof.History = &replaydata.History{SHA: v.digest}
+	}
 	var stamp string
 	if cache != nil && len(q.Codes) >= 1000 && out.SessionsProof != nil {
 		// Future-dated revisions can become visible without a new transaction.
@@ -117,6 +124,9 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		}
 		if stamp != "" {
 			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx))
+			if v != nil {
+				stamp += "/timeline-v1/" + v.digest
+			}
 			if hit := cache.get(stamp, q, strict); hit != nil {
 				return hit, nil
 			}
@@ -247,6 +257,7 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		return err
 	}
 	defer rows.Close()
+	v := timeline(ctx)
 	var buf []byte
 	var encoded [md5.Size * 2]byte
 	for rows.Next() {
@@ -256,6 +267,26 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 			return err
 		}
 		var halts map[string]replaydata.Halt
+		conflict := false
+		if v != nil {
+			if x, ok := v.members[code]; ok {
+				s := out.SessionsProof
+				conflict = (first != "" && first != x.first) || (last != "" && last != x.last) || (s.Listing[code] != "" && s.Listing[code] != x.first)
+				if x.first > out.WarmupStart {
+					if s.Listing == nil {
+						s.Listing = map[string]string{}
+					}
+					s.Listing[code] = x.first
+				}
+				first, last = x.first, x.last
+				if last != "" && last <= q.End {
+					if s.Delisting == nil {
+						s.Delisting = map[string]string{}
+					}
+					s.Delisting[code] = last
+				}
+			}
+		}
 		if s := out.SessionsProof; s != nil {
 			if first == "" {
 				first = s.Listing[code]
@@ -307,6 +338,22 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 			if known && (date < first || last != "" && date >= last) {
 				out.Unlisted++
 				continue
+			}
+			if v != nil && known {
+				h := out.SessionsProof.History
+				if conflict {
+					gap = "membership_conflict"
+					h.Conflicts++
+				} else if gap == "" {
+					f := 0.0
+					if a, j := v.factors[code], v.dates[date]; j > 0 && j < len(a) {
+						f = a[j]
+					}
+					gap = reconcileDay(h, f, flags[2:], v.stops[code][date])
+					if gap != "" {
+						h.Conflicts++
+					}
+				}
 			}
 			if gap == "bar" && halts[date].ID > 0 {
 				gap = ""

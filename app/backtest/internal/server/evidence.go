@@ -143,6 +143,10 @@ func (x *evidence) summary() fields {
 		config["plan_version"] = c.TradingPlan.GetVersion()
 		config["matching"] = "next_open"
 		config["sample_warning"] = "当前上市股票池，存在历史样本偏差"
+		if s := c.Sessions; s != nil && s.History != nil {
+			config["historical_evidence"] = s.History
+			config["sample_warning"] = "沪深按事后上市退市区间动态纳入，其他证券沿用数据库边界。缺失样本排除，原价成交，补充因子仅用于核验。"
+		}
 		config["dependencies"] = fields{"price": "required", "volume": "required", "requires_amount": c.RequiresAmount, "daily_fields": "not_applicable", "account": "not_applicable", "indicators": "not_applicable"}
 	} else {
 		config["execution_evidence"] = "unknown"

@@ -83,6 +83,8 @@ type ServiceContext struct {
 	// during graceful shutdown.
 	Queue        domqueue.Queue
 	Workers      *infraWorker.Pool
+	warmCancel   context.CancelFunc
+	warmDone     chan struct{}
 	replayCancel context.CancelFunc
 	replayDone   chan struct{}
 
@@ -188,7 +190,11 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	if queueImpl != nil {
 		pool = infraWorker.New(queueImpl, runnerAdapter{svc: svc}, infraWorker.Config{
-			Workers:    c.Queue.Workers,
+			Workers: c.Queue.Workers,
+			LongJob: func(ctx context.Context, id int64) bool {
+				j, err := jobs.Get(ctx, id)
+				return err == nil && largeReplay(j)
+			},
 			JobTimeout: time.Duration(c.Queue.JobTimeoutSeconds) * time.Second,
 		})
 		pool.Start(context.Background())
@@ -240,6 +246,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		strategyClient:     strategyClient,
 		StrategyResolver:   strategyResolver,
 	}
+	sc.startWarm()
 	if startStrategySync != nil {
 		startStrategySync()
 	}
@@ -287,6 +294,10 @@ func NewServiceContext(c config.Config) *ServiceContext {
 func (sc *ServiceContext) Close() {
 	if sc == nil {
 		return
+	}
+	if sc.warmCancel != nil {
+		sc.warmCancel()
+		<-sc.warmDone
 	}
 	if sc.replayCancel != nil {
 		sc.replayCancel()

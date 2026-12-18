@@ -80,6 +80,13 @@ func OriginalPool(j *job.BacktestJob) []string {
 // VerifyFrozenCoverage checks the full requested pool, including removed symbols.
 // A correction to even one excluded bar invalidates the original confirmation.
 func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (bool, error) {
+	if s := j.Config.Sessions; s != nil && s.History != nil {
+		var err error
+		ctx, err = market.FrozenHistory(ctx, s.History.SHA)
+		if err != nil {
+			return false, err
+		}
+	}
 	q := Coverage(j)
 	q.Codes = OriginalPool(j)
 	scan := market.CheckResearchCoverageWithDetails

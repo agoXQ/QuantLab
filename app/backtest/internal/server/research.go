@@ -153,6 +153,12 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		return fail("INPUT_UNAVAILABLE")
 	}
 	j.Config.ResearchIndex = mode == "research"
+	if mode == "research" && len(q.Universe) == 0 && j.Config.Adjustment == "none" && j.DataVersion == "tushare-daily-raw-v1" {
+		ctx, j.Universe, e = market.HistoricalPool(ctx, j.Universe, q.Start, q.End)
+		if e != nil {
+			return nil, unavailable
+		}
+	}
 	report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, j, sc.Config.MarketData.Adjustment)
 	if proofErr != nil {
 		return nil, unavailable
@@ -228,6 +234,10 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	publicConfig := j.Config
 	publicConfig.Sessions = nil
 	if s := j.Config.Sessions; s != nil {
+		if s.History != nil {
+			summary["historical_evidence"] = s.History
+			summary["sample_warning"] = "沪深按事后上市退市区间动态纳入，其他证券沿用数据库边界。缺失样本排除，原价成交，补充因子仅用于核验。"
+		}
 		if o := s.Opening; o != nil {
 			summary["opening_limits"] = openingSummary(o)
 		}

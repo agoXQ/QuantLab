@@ -32,6 +32,7 @@ type Runner interface {
 
 // Config controls the pool sizing and timing knobs.
 type Config struct {
+	LongJob func(context.Context, int64) bool
 	// Workers is the number of concurrent goroutines draining the queue.
 	// Defaults to 1 when the supplied value is non-positive, keeping replay
 	// memory bounded to one job on small shared hosts.
@@ -121,17 +122,28 @@ func (p *Pool) handle(parent context.Context, id int, jobID int64) {
 		}
 	}()
 
-	ctx := parent
-	if p.cfg.JobTimeout > 0 {
-		var cancel context.CancelFunc
-		ctx, cancel = context.WithTimeout(parent, p.cfg.JobTimeout)
-		defer cancel()
-	}
-
+	ctx, cancel := p.cfg.window(parent, jobID)
+	defer cancel()
 	if err := p.runner.RunQueued(ctx, jobID); err != nil {
 		// The runner is expected to write FAILED back to the repository
 		// itself; we only log here so operators see worker-level failures
 		// in the same place as queue errors.
 		p.cfg.Logger.Printf("[backtest worker %d] job %d failed: %v", id, jobID, err)
 	}
+}
+
+func (c Config) window(parent context.Context, id int64) (context.Context, context.CancelFunc) {
+	if c.JobTimeout <= 0 {
+		return context.WithCancel(parent)
+	}
+	start := time.Now()
+	timeout := c.JobTimeout
+	if c.LongJob != nil {
+		lookup, stop := context.WithTimeout(parent, min(timeout, 5*time.Second))
+		defer stop()
+		if c.LongJob(lookup, id) {
+			timeout = max(timeout, 3*time.Hour)
+		}
+	}
+	return context.WithDeadline(parent, start.Add(timeout))
 }
