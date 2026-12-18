@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "change": "activate-packed-limits",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "e5410943876ebdf3384cd0045cbdce3f785e77f162fef489950034a7aa908f81",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "3c52efc1ef3c8e98c912509b5c1a5cd3d47c282b3401cb0ef9bb9f6f6359ca24",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "d7c6893853fe82fa0ebbc8b256d35a5e8e2c6a19e2273ffd81b6b2de95146964",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "7a689bdb5034af8d4601d575c6e58d6db6803c16ded94d0f096da576be37e73c",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述四项工作，优先补齐2020～2024年历史交易状态和复权因子，解决全市场首次预检慢及缓存失效问题，使用V2、V4策略开展10万元本金的全市场季度、年度及六年连续回测验证，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "postgres": "pass",
+    "race": "pass",
+    "vet": "pass",
+    "rollback": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "b8da72991b36c29459a04120eb9fa2280d19d70b",
+      "base": "306a1b1f5376aabf5b982cd04c1801d16e196624",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits)",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/pack_limits.py bin/;tar --no-xattrs -czf limits.tgz -C bin backtest mcp probe pack_limits.py",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "limits.tgz",
+      "artifact": "5b49d078183e906e303828cee1a8b334194f52c978358196e3692acf436b1705",
+      "attempt": "limits-b8da729-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#limits-b8da729-01"
+    }
+  }
+}

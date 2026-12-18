@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "activate-packed-limits",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "activate-packed-limits",
+          "generation": 1,
+          "base": "306a1b1f5376aabf5b982cd04c1801d16e196624",
+          "path": "/Users/agoxq/.codex/worktrees/ql-packed-history-1218/QuantLab",
+          "branch": "codex/activate-packed-limits-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/activate-packed-limits"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "b8da72991b36c29459a04120eb9fa2280d19d70b",
+          "tree": "e4ccfca74318b5d219dc3e85b54fee57aa12de1f",
+          "digest": "1d85bdb8030af2c76fb97862ef50de805f23ce46fc81145159d04b34e2aa908c",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-activate-packed-limits-b8da7299-test-1",
+          "run": 1
+        },
+        {
+          "commit": "b8da72991b36c29459a04120eb9fa2280d19d70b",
+          "tree": "e4ccfca74318b5d219dc3e85b54fee57aa12de1f",
+          "digest": "1d85bdb8030af2c76fb97862ef50de805f23ce46fc81145159d04b34e2aa908c",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-activate-packed-limits-b8da7299-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "b8da72991b36c29459a04120eb9fa2280d19d70b",
+          "base": "306a1b1f5376aabf5b982cd04c1801d16e196624",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/pack_limits.py bin/;tar --no-xattrs -czf limits.tgz -C bin backtest mcp probe pack_limits.py",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "limits.tgz",
+          "artifact": "5b49d078183e906e303828cee1a8b334194f52c978358196e3692acf436b1705",
+          "attempt": "limits-b8da729-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#limits-b8da729-01"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+## ADDED Requirements
+### Requirement: 紧凑历史限价
+回测 SHALL 只在新的全市场研究模式签名中选用已核验的补充限价，旧签名保持原语义。
+#### Scenario: AC-01
+- **WHEN** 下限为零
+- **THEN** 不形成开盘交易限制
+#### Scenario: AC-02
+- **WHEN** 主来源已撤回日期或旧签名无新增文件
+- **THEN** 不使用补充记录
