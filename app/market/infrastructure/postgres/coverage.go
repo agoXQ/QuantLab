@@ -72,6 +72,14 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		return nil, err
 	}
 	defer tx.Rollback()
+	var token cacheToken
+	if cache != nil && len(q.Codes) >= 1000 && q.DataVersion == "tushare-daily-raw-v1" {
+		var hit *CoverageDetails
+		token, hit = loadPreview(ctx, tx, q, strict)
+		if hit != nil {
+			return hit, nil
+		}
+	}
 	var enough, calendarOK bool
 	var dates, stampDates []string
 	err = tx.QueryRowContext(ctx, `
@@ -161,6 +169,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		out.Ready = true
 		out.Suggestion = ""
 	}
+	token.save(ctx, db, out)
 	if stamp != "" {
 		cache.put(stamp, q, strict, out)
 	}

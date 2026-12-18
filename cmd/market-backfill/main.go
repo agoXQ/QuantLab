@@ -59,6 +59,7 @@ func run() error {
 	limitCoverage := flag.Int("coverage-limit", 100, "maximum number of dates per dataset")
 	addBreadth := flag.Bool("breadth-indices", false, "also refresh CSI 500 and CSI 1000 daily prices and constituents")
 	appendOnly := flag.Bool("append-session", false, "only missing execution evidence on a single existing open date")
+	archiveDir := flag.String("archive-dir", "", "stage missing dates without changing live revisions")
 	flag.Parse()
 	if *addBreadth {
 		enableBreadthIndices()
@@ -119,8 +120,8 @@ func run() error {
 		return errors.New("cannot connect to market database")
 	}
 	open := marketingest.Open
-	if *appendOnly {
-		if *mode != "backfill" || !start.Equal(end) || *window != "" || *addBreadth {
+	if *appendOnly || *archiveDir != "" {
+		if *mode != "backfill" || (*archiveDir == "" && !start.Equal(end)) || (*appendOnly && *archiveDir != "") || *window != "" || *addBreadth {
 			return errors.New("single history date required")
 		}
 		for _, a := range apis {
@@ -176,6 +177,9 @@ func run() error {
 		}
 	}
 	provider := source{client: client}
+	if *archiveDir != "" {
+		return archiveDays(ctx, db, provider, *archiveDir, start, end, apis)
+	}
 	if *appendOnly {
 		for _, api := range apis {
 			var missing bool

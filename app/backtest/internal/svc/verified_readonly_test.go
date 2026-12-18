@@ -196,3 +196,56 @@ func TestHistoricalRange(t *testing.T) {
 		}
 	}
 }
+
+// TestPrepareYears populates only the bounded research_years proof table.
+// Require explicit activation even when an integration DSN is present.
+func TestPrepareYears(t *testing.T) {
+	if os.Getenv("QL_PREPARE_YEARS") != "yes" {
+		t.Skip()
+	}
+	db, e := sql.Open("postgres", os.Getenv("MARKET_SYNC_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	ctx := t.Context()
+	rows, e := db.QueryContext(ctx, "select stock_code from security where status='LISTED' and asset_type='STOCK' order by stock_code")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var pool []string
+	for rows.Next() {
+		var c string
+		if e = rows.Scan(&c); e != nil {
+			t.Fatal(e)
+		}
+		pool = append(pool, c)
+	}
+	if rows.Err() != nil || len(pool) < 1000 {
+		t.Fatal("incomplete pool")
+	}
+	for _, start := range []string{"2025-10-01", "2025-01-01", "2020-01-01"} {
+		j := &job.BacktestJob{Universe: pool, DataVersion: "tushare-daily-raw-v1"}
+		j.Range.Start, _ = time.Parse(time.DateOnly, start)
+		j.Range.End, _ = time.Parse(time.DateOnly, "2025-12-31")
+		j.Config.Adjustment = "none"
+		j.Config.LookbackBars = 60
+		j.Config.RequiresAmount = true
+		for _, strict := range []bool{false, true} {
+			q := Coverage(j)
+			before := time.Now()
+			x, e := market.PreviewCoverage(ctx, db, q, strict)
+			if e != nil || x.Fingerprint == "" || (!x.Ready && x.Reason != "PRICE_GAP") {
+				t.Fatal("missing proof", e)
+			}
+			elapsed := time.Since(before)
+			before = time.Now()
+			y, e := market.PreviewCoverage(ctx, db, q, strict)
+			if e != nil || y.Fingerprint != x.Fingerprint {
+				t.Fatal("mismatch", e)
+			}
+			t.Log(start, strict, x.Sessions, x.Missing, len(x.MissingCodes), elapsed, time.Since(before))
+		}
+	}
+}
