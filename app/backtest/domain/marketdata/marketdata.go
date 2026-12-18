@@ -18,7 +18,8 @@ import (
 // expected: providers must apply the configured adjustment mode before
 // returning so the engine never re-adjusts mid-replay.
 type Bar struct {
-	Halted bool `json:"halted,omitempty"`
+	OpeningLimit int  `json:"opening_limit,omitempty"`
+	Halted       bool `json:"halted,omitempty"`
 	// Historical observations supplied with the same frozen security-day.
 	Industry   string    `json:"industry,omitempty"`
 	PreClose   float64   `json:"pre_close,omitempty"`

@@ -64,6 +64,36 @@ func TestSupplement(t *testing.T) {
 	if c.Unlisted != 1 {
 		t.Errorf("listing boundary missing: %v", c)
 	}
+	exec(`create table if not exists market_ingest.daily_revision_row(revision_id bigint,object_code text,payload jsonb);
+ insert into market_ingest.daily_revision values(101,'daoshare','stk_limit','2025-01-02',now(),false),(102,'daoshare','stk_limit','2025-01-04',now(),false);
+ insert into market_ingest.daily_revision_row values(101,'000070.SZ','{"ts_code":"000070.SZ","trade_date":"20250102","up_limit":8,"down_limit":6}'),(102,'000070.SZ','{"ts_code":"000070.SZ","trade_date":"20250104","up_limit":11,"down_limit":8}')`)
+	opening := func() *market.CoverageDetails {
+		x, err := market.CheckOpeningCoverage(t.Context(), db, q)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return x
+	}
+	x := opening()
+	if x.SessionsProof.Opening == nil {
+		t.Error("no opening evidence")
+	} else {
+		o := x.SessionsProof.Opening
+		if o.Up != 1 || o.Down != 1 || o.Checked != 2 || o.Unknown != 0 {
+			t.Fatal(o)
+		}
+		if x.Fingerprint == c.Fingerprint {
+			t.Fatal("not frozen")
+		}
+		exec("update market_ingest.daily_revision set withdrawn=true where id=101")
+		y := opening()
+		if y.Fingerprint == x.Fingerprint || y.SessionsProof.Opening.Up != 0 || y.SessionsProof.Opening.Unknown != 1 {
+			t.Fatal("revision not applied")
+		}
+		if scan().Fingerprint != c.Fingerprint {
+			t.Fatal("legacy changed")
+		}
+	}
 	j.Config.Sessions = c.SessionsProof
 	j.Config.CoverageDigest = c.Fingerprint
 	j.Config.WarmupStart = c.WarmupStart

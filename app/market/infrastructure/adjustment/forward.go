@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
+	"math"
 
 	domainAdj "github.com/agoXQ/QuantLab/app/market/domain/adjustment"
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
@@ -39,7 +40,7 @@ func (a *FactorAdjuster) Apply(ctx context.Context, bars []*marketbar.MarketBar,
 	}
 
 	for _, b := range bars {
-		if b == nil || b.AdjFactor <= 0 {
+		if b == nil || b.AdjFactor <= 0 || math.IsNaN(b.AdjFactor) || math.IsInf(b.AdjFactor, 0) {
 			return nil, fmt.Errorf("%w: missing adjustment factors; request unadjusted prices", domainErr.ErrInvalidAdjustment)
 		}
 	}

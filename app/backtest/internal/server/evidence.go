@@ -102,6 +102,9 @@ func (x *evidence) summary() fields {
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
 		if s := c.Sessions; s != nil {
+			if o := s.Opening; o != nil {
+				config["opening_limits"] = openingSummary(o)
+			}
 			config["verified_halt_days"] = s.Count()
 			config["listing_boundaries"] = len(s.Listing)
 		}

@@ -19,6 +19,13 @@ func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string,
 			split := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.Format(time.DateOnly) >= ipo })
 			bars = bars[split:]
 		}
+		if p.Opening != nil {
+			if hits := p.Opening.Hits[code]; len(hits) > 0 {
+				for i := range bars {
+					bars[i].OpeningLimit = hits[bars[i].TradeDate.Format(time.DateOnly)]
+				}
+			}
+		}
 		changed := false
 		for key, h := range p.Halts[code] {
 			d, e := time.Parse(time.DateOnly, key)

@@ -52,13 +52,18 @@ func TestReadOnlyVerifiedMarket(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	c, e := market.CheckVerifiedCoverage(ctx, db, Coverage(j))
+	c, e := market.CheckOpeningCoverage(ctx, db, Coverage(j))
 	if e != nil {
 		t.Fatal(e)
 	}
 	t.Log("original missing", legacy.Missing, "verified missing", c.Missing, "halted", c.Suspended, "ready", c.Ready, c.Reason)
 	if !c.Ready || c.SessionsProof == nil || c.SessionsProof.Count() != 9 || legacy.Missing != 9 {
 		t.Fatal("60-stock coverage")
+	}
+	if o := c.SessionsProof.Opening; o == nil || o.Checked == 0 || o.Up+o.Down == 0 {
+		t.Fatal("no price limits")
+	} else {
+		t.Log("opening", o.Checked, o.Unknown, o.Up, o.Down)
 	}
 	j.Config.Sessions = c.SessionsProof
 	j.Config.CoverageDigest = c.Fingerprint

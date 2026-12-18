@@ -1426,13 +1426,15 @@ func buildBarSnapshot(idx map[string]map[time.Time]int, bars map[string][]dommar
 		}
 		bar := bars[code][barOffset]
 		out[code] = dommatch.BarSnapshot{
-			FillTime: d.Add(90 * time.Minute), // 09:30 in Beijing.
-			Halted:   bar.Halted,
-			Open:     bar.Open,
-			High:     bar.High,
-			Low:      bar.Low,
-			Close:    bar.Close,
-			Volume:   bar.Volume,
+			FillTime:  d.Add(90 * time.Minute), // 09:30 in Beijing.
+			Halted:    bar.Halted,
+			LimitUp:   bar.OpeningLimit == 1,
+			LimitDown: bar.OpeningLimit == -1,
+			Open:      bar.Open,
+			High:      bar.High,
+			Low:       bar.Low,
+			Close:     bar.Close,
+			Volume:    bar.Volume,
 		}
 	}
 	return out

@@ -46,9 +46,9 @@ type CoverageDetails struct {
 // CheckResearchCoverageWithDetails samples at most eight missing security-days
 // from the same repeatable-read snapshot as the counts. No second market scan.
 func CheckResearchCoverageWithDetails(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
-	return checkCoverage(ctx, db, q, false)
+	return checkCoverage(ctx, db, q, false, false)
 }
-func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified bool) (*CoverageDetails, error) {
+func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening bool) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -102,6 +102,11 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 	}
 	if err != nil {
 		return nil, err
+	}
+	if withOpening && len(dates) > 0 {
+		if err = opening(ctx, tx, q, out); err != nil {
+			return nil, err
+		}
 	}
 	if err = sessionDigest(out); err != nil {
 		return nil, err

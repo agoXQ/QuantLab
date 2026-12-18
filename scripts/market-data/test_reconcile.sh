@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-python -B -m unittest test_reconcile test_incremental
+python -B -m unittest test_reconcile test_incremental test_history_audit
 password=$(openssl rand -hex 20)
 cid=$(docker run --rm -d -e POSTGRES_DB=reconcile_test -e POSTGRES_PASSWORD="$password" -p 127.0.0.1::5432 postgres:16-alpine)
 trap 'docker stop "$cid" >/dev/null' EXIT

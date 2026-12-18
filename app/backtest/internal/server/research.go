@@ -164,7 +164,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
 	}
-	cov, e := market.CheckVerifiedCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
+	cov, e := market.CheckOpeningCoverage(ctx, sc.MarketDataDB, svc.Coverage(j))
 	if e != nil {
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()
@@ -228,6 +228,9 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	publicConfig := j.Config
 	publicConfig.Sessions = nil
 	if s := j.Config.Sessions; s != nil {
+		if o := s.Opening; o != nil {
+			summary["opening_limits"] = openingSummary(o)
+		}
 		summary["verified_halt_days"] = s.Count()
 		summary["listing_boundaries"] = len(s.Listing)
 	}

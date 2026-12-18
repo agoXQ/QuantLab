@@ -85,6 +85,9 @@ func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (
 	scan := market.CheckResearchCoverageWithDetails
 	if j.Config.Sessions != nil {
 		scan = market.CheckVerifiedCoverage
+		if j.Config.Sessions.Opening != nil {
+			scan = market.CheckOpeningCoverage
+		}
 	}
 	c, err := scan(ctx, db, q)
 	if err != nil {

@@ -2,6 +2,7 @@ package replaydata
 
 // Sessions contains only restrictions relevant to the requested date range.
 type Sessions struct {
+	Opening *Opening                   `json:"opening,omitempty"`
 	Listing map[string]string          `json:"listing,omitempty"`
 	Halts   map[string]map[string]Halt `json:"halts,omitempty"`
 }

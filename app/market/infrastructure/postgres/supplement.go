@@ -15,7 +15,7 @@ import (
 
 // CheckVerifiedCoverage is opt-in for newly frozen jobs only.
 func CheckVerifiedCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
-	return checkCoverage(ctx, db, q, true)
+	return checkCoverage(ctx, db, q, true, false)
 }
 
 func supplement(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start string) (*replaydata.Sessions, error) {

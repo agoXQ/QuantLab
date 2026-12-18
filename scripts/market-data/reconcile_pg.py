@@ -61,3 +61,17 @@ with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
     assert db.execute("select ipo from bao_history_v1.listings").fetchone()==(day,)
     assert db.execute(query).fetchall()==old
     print("PASS listing idempotence and revision guard")
+
+    import history_audit as audit
+    db.execute("""
+    create table external_adjustment_event(stock_code text,effective_date date,back_factor numeric,provider text default 'baostock',version text default 'baostock-adjust-events-v1');
+    insert into external_adjustment_event(stock_code,effective_date,back_factor) values ('000070','2025-07-06',100),('000070','2025-07-08',150);
+    insert into market_ingest.daily_revision values (2,'2025-07-07','adj_factor','daoshare',now(),false),(3,'2025-07-08','adj_factor','daoshare',now(),false);
+    insert into market_ingest.daily_revision_row values (2,'000070.SZ','{"ts_code":"000070.SZ","trade_date":"20250707","adj_factor":"2"}'),(3,'000070.SZ','{"ts_code":"000070.SZ","trade_date":"20250708","adj_factor":"3"}');
+    """)
+    start,end=r.dt.date(2025,7,7),r.dt.date(2025,7,8)
+    assert audit.factors(db,start,end)['counts']['agree']==1
+    db.execute("update market_ingest.daily_revision set withdrawn=true where id=3")
+    assert audit.factors(db,start,end)['counts']['unknown']==1
+    assert db.execute(query).fetchall()==old
+    print('PASS factor changes and withdrawals')
