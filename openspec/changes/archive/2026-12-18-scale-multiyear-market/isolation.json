@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "scale-multiyear-market",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "scale-multiyear-market",
+          "generation": 1,
+          "base": "ff5d56e56296871ac15a22925ea7fe0b17574dc9",
+          "path": "/Users/agoxq/.codex/worktrees/ql-years-1218/QuantLab",
+          "branch": "codex/scale-multiyear-market-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/scale-multiyear-market"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "b17627997430da56378319411433db4b5fbd99bb",
+          "tree": "def212812ff408937af6bbc4c805a7a13ef5ce68",
+          "digest": "4dfa8ecd2e914205d3873242b1cdc14d1ca88315b576d1448d816f27f5dfc546",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-scale-multiyear-market-b1762799-test-1",
+          "run": 1
+        },
+        {
+          "commit": "b17627997430da56378319411433db4b5fbd99bb",
+          "tree": "def212812ff408937af6bbc4c805a7a13ef5ce68",
+          "digest": "4dfa8ecd2e914205d3873242b1cdc14d1ca88315b576d1448d816f27f5dfc546",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-scale-multiyear-market-b1762799-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "b17627997430da56378319411433db4b5fbd99bb",
+          "base": "ff5d56e56296871ac15a22925ea7fe0b17574dc9",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;go build -trimpath -o bin/append ./cmd/market-backfill;cp scripts/market-data/years.sql bin/;tar --no-xattrs -czf years.tgz -C bin backtest mcp probe append years.sql",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "years.tgz",
+          "artifact": "bf4e47409ef0e53b2ee50989cab9cce2f24417f74e9a0785c9833614584b8ffe",
+          "attempt": "years-b176279-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#years-b176279-01"
+        }
+      ]
+    }
+  }
+}
