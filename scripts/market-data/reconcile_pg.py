@@ -1,0 +1,48 @@
+import os
+import psycopg
+from test_reconcile import day, halt, trade, idx, r
+
+with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
+    assert db.execute('select current_database()').fetchone()[0]=='reconcile_test'
+    db.execute("""
+    create table public.trading_calendar(trade_date date primary key,is_open bool);
+    insert into public.trading_calendar values ('2025-07-07',true),('2025-07-08',true);
+    create table public.security(stock_code text, exchange text, listing_date date, delisting_date date,asset_type text,status text);
+    insert into public.security values ('000070','SZSE',null,null,'STOCK','LISTED');
+    create table public.market_bar(stock_code text, period text, trade_date date,open_price numeric,high_price numeric,
+    low_price numeric,close_price numeric,volume bigint,amount numeric,data_version text);
+    insert into public.market_bar values ('000070','day','2025-07-07',8,8.03,8,8.03,123,990,'frozen');
+    create schema market_ingest;
+    create table market_ingest.daily_revision(id bigint,trade_date date,dataset text,source text,visible_at timestamptz,withdrawn bool);
+    create table market_ingest.daily_revision_row(revision_id bigint,object_code text,payload jsonb);
+    insert into market_ingest.daily_revision values (1,'2025-07-08','suspend_d','daoshare',now(),false);
+    insert into market_ingest.daily_revision_row values (1,'000070.SZ','{"ts_code":"000070.SZ","trade_date":"20250708","suspend_type":"S"}');
+    """)
+    query='select * from public.market_bar'
+    old=db.execute(query).fetchall()
+    s='sz.000070'
+    ver=r.revisions(db,day,day,False)
+    assert r.plan(db,day,day,'gaps',{s:(day,None)},r.Counter())=={s:[day]}
+    assert r.plan(db,day,day,'gaps',{s:(day+r.dt.timedelta(days=1),None)},r.Counter())=={}
+    def call(row,write=True):
+        return r.reconcile(db,row[1],[day],dict([r.parse(row,row[1])]),ver,write)
+    assert call(halt,False)['HALT_MATCH']==1
+    db.execute(r.DDL)
+    assert call(halt)['inserted']==1 and call(halt)['inserted']==0
+    assert db.execute("select trading,volume,close_price from bao_history_v1.verified_supplement").fetchone()==(False,None,r.D('8.03'))
+    assert call(idx)['INDEX_OBSERVED']==1
+    assert call(trade)['CONFLICT']==1
+    assert not db.execute('select * from bao_history_v1.verified_supplement').fetchall()
+    assert db.execute("select verdict from bao_history_v1.gap_evidence").fetchall()==[('CONFLICT',)]
+    assert db.execute("select count(*) from bao_history_v1.index_history").fetchone()==(1,)
+    assert db.execute("select count(*) from bao_history_v1.observation").fetchone()==(3,)
+    try:
+        with db.transaction():
+            db.execute("insert into bao_history_v1.observation default values")
+    except psycopg.errors.NotNullViolation:
+        pass
+    else:
+        raise AssertionError('bad input not rejected')
+    assert db.execute("select count(*) from bao_history_v1.observation").fetchone()==(3,)
+    assert db.execute(query).fetchall()==old
+    print("PASS calendar listing revisions append replay idempotence rollback history")
