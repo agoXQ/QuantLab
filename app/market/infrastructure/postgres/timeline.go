@@ -77,9 +77,20 @@ func HistoricalPool(ctx context.Context, codes []string, start, end string) (con
 		return ctx, nil, err
 	}
 	v := timeline(ctx)
+	supp, err := replaydata.Retired(retiredScope(ctx))
+	if err != nil {
+		return ctx, nil, err
+	}
+	return ctx, datedPool(v, supp, codes, start, end), nil
+}
+
+func datedPool(v *series, supp replaydata.RetiredBook, codes []string, start, end string) []string {
 	pool := make([]string, 0, len(codes))
 	for _, code := range codes {
 		if _, ok := v.members[code]; !ok {
+			if x, found := supp[code]; found && strings.HasPrefix(code, "92") && x.First > end {
+				continue
+			}
 			pool = append(pool, code)
 		}
 	}
@@ -89,7 +100,7 @@ func HistoricalPool(ctx context.Context, codes []string, start, end string) (con
 		}
 	}
 	slices.Sort(pool)
-	return ctx, slices.Compact(pool), nil
+	return slices.Compact(pool)
 }
 func loadSeries(root, want string) (*series, error) {
 	t := &series{members: map[string]interval{}, factors: map[string][]float64{}, dates: map[string]int{}, stops: map[string]map[string]bool{}}

@@ -35,6 +35,7 @@ type loaded struct {
 }
 
 var loadBook = loader("/srv/quantlab-data/retired-v1/retired.gz")
+var loadWide = loader("/srv/quantlab-data/retired-v3/retired.gz")
 var loadCorrections = loader("/srv/quantlab-data/retired-v2/retired.gz")
 
 func loader(path string) func() (loaded, error) {
@@ -63,12 +64,14 @@ func decodeBook(raw []byte) (RetiredBook, string, error) {
 		return nil, "", err
 	}
 	for c, x := range book {
-		if len(c) != 6 || x.First >= x.Last {
+		_, startErr := time.Parse(time.DateOnly, x.First)
+		_, endErr := time.Parse(time.DateOnly, x.Last)
+		if len(c) != 6 || startErr != nil || x.Last != "" && (endErr != nil || x.First >= x.Last) {
 			return nil, "", fmt.Errorf("invalid retired interval")
 		}
 		for d, q := range x.Bars {
 			_, err := time.Parse(time.DateOnly, d)
-			if err != nil || d < x.First || d >= x.Last || q.Low <= 0 || q.Low > min(q.Open, q.Close) || q.High < max(q.Open, q.Close) {
+			if err != nil || d < x.First || x.Last != "" && d >= x.Last || q.Low <= 0 || q.Low > min(q.Open, q.Close) || q.High < max(q.Open, q.Close) {
 				return nil, "", fmt.Errorf("invalid retired price")
 			}
 			if q.Status == "trade" {
@@ -86,7 +89,12 @@ func Retired(sha string) (RetiredBook, error) {
 	if sha == "" {
 		return nil, nil
 	}
-	read := loadCorrections
+	read := loadWide
+	expected := 1607
+	if sha == "8c077ac9c853efe5be9fd4760799204cc2750837501b9aa212471d404cd1158b" || legacyBook(sha) {
+		read = loadCorrections
+		expected = 206
+	}
 	if legacyBook(sha) {
 		read = loadBook
 	}
@@ -95,7 +103,7 @@ func Retired(sha string) (RetiredBook, error) {
 	if e != nil {
 		return nil, e
 	}
-	if v != sha || len(b) != 206 {
+	if v != sha || len(b) != expected {
 		return nil, fmt.Errorf("retired evidence changed")
 	}
 	return b, nil
@@ -107,7 +115,7 @@ func quality(used, requested int) int {
 	return int(100 * float64(used) / float64(requested))
 }
 func (r *Retirement) Quality(used, requested int) map[string]any {
-	return map[string]any{"sample_coverage_score": quality(used, requested), "basis": "有效证券数/请求证券数，百分制向下取整。非收益可信概率。", "warning": "退市生效后持仓零回收压力假设，非实际结算。含单源行情，原价回测，因子仅供核验。", "retirement": r}
+	return map[string]any{"supplement_halt_dual_pct": quality(r.Dual, r.Dual+r.Single), "supplement_halt_days": r.Dual + r.Single, "excluded_count": max(0, requested-used), "sample_coverage_score": quality(used, requested), "basis": "有效证券数/请求证券数，百分制向下取整。非收益可信概率。", "warning": "退市生效后持仓零回收压力假设，非实际结算。含单源行情，原价回测，因子仅供核验。", "retirement": r}
 }
 
 func legacyBook(sha string) bool {

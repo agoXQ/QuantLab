@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"hash"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -200,7 +201,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 // One aggregate per security avoids sorting and materializing a Cartesian
 // product of all days and names. Preserve PostgreSQL's numeric text (including
 // scale), record quoting for arbitrary codes, and the original SQL code order.
-const packedCoverage = `coalesce(string_agg(b.trade_date::text||'|'||
+const packedCoverage = `coalesce(string_agg((b.trade_date-date '2000-01-01')::text||'|'||
  CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
  WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
  WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
@@ -246,9 +247,18 @@ type dayScan struct {
 func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook) error {
 	days := make([]dayScan, len(dates))
 	byDate := make(map[string]*dayScan, len(days))
+	indices := make([]int, len(days))
+	v := timeline(ctx)
 	for i := range days {
+		parsed, e := time.Parse(time.DateOnly, dates[i])
+		if e != nil {
+			return e
+		}
+		if v != nil {
+			indices[i] = v.dates[dates[i]]
+		}
 		days[i].digest = md5.New()
-		byDate[stampDates[i]] = &days[i]
+		byDate[strconv.FormatInt(parsed.Unix()/86400-10957, 10)] = &days[i]
 	}
 	query := coverageByCode
 	// Select by pool size, never by financial values or future availability.
@@ -260,7 +270,6 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		return err
 	}
 	defer rows.Close()
-	v := timeline(ctx)
 	supp, err := replaydata.Retired(retiredScope(ctx))
 	if err != nil {
 		return err
@@ -276,6 +285,26 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		var halts map[string]replaydata.Halt
 		conflict := false
 		member, retired := supp[code]
+		var factors []float64
+		var stops map[string]bool
+		if v != nil {
+			factors, stops = v.factors[code], v.stops[code]
+		}
+		// BSE membership is supplied by the dated stock_basic snapshot only.
+		if retired && strings.HasPrefix(code, "92") {
+			if _, overlap := v.members[code]; overlap || !known || member.Last != "" || len(member.Bars) != 0 || first != "" && first != member.First || last != "" {
+				return fmt.Errorf("BSE identity mismatch")
+			}
+			first = member.First
+			if first > out.WarmupStart {
+				s := out.SessionsProof
+				if s.Listing == nil {
+					s.Listing = map[string]string{}
+				}
+				s.Listing[code] = first
+			}
+			retired = false
+		}
 		if retired {
 			x, ok := v.members[code]
 			if !ok || x.first != member.First || x.last != member.Last {
@@ -366,10 +395,10 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 					h.Conflicts++
 				} else if gap == "" {
 					f := 0.0
-					if a, j := v.factors[code], v.dates[date]; j > 0 && j < len(a) {
+					if a, j := factors, indices[i]; j > 0 && j < len(a) {
 						f = a[j]
 					}
-					gap = reconcileDay(h, f, flags[2:], v.stops[code][date])
+					gap = reconcileDay(h, f, flags[2:], stops[date])
 					if gap != "" {
 						h.Conflicts++
 					}
