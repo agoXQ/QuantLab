@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "scale-historical-batch-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "scale-historical-batch-replay",
+          "generation": 1,
+          "base": "d6e61ac8ce1fce85bf6d8636ba58c7dbaf77060e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-range-1218/QuantLab",
+          "branch": "codex/scale-historical-batch-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/scale-historical-batch-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "e609c38bea133e5cc9b1cafd0edf51acd98f212c",
+          "tree": "e89d4216f7e73b0e1eedd90a567da864c2ef2ea8",
+          "digest": "39a962df83201f5e5d952ef1ce8b7feab41393ea38563939dc6bedc36906f15b",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-scale-historical-batch-replay-e609c38b-test-1",
+          "run": 1
+        },
+        {
+          "commit": "e609c38bea133e5cc9b1cafd0edf51acd98f212c",
+          "tree": "e89d4216f7e73b0e1eedd90a567da864c2ef2ea8",
+          "digest": "39a962df83201f5e5d952ef1ce8b7feab41393ea38563939dc6bedc36906f15b",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-scale-historical-batch-replay-e609c38b-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "e609c38bea133e5cc9b1cafd0edf51acd98f212c",
+          "base": "d6e61ac8ce1fce85bf6d8636ba58c7dbaf77060e",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/hs300_pair.py bin/;tar --no-xattrs -czf range.tgz -C bin backtest mcp probe hs300_pair.py",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "range.tgz",
+          "artifact": "c8e39965f69e35bd47d57a8d223c456cc568d842f87674a2ab5c3b0aed795806",
+          "attempt": "range-e609c38-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#range-e609c38-01"
+        }
+      ]
+    }
+  }
+}
