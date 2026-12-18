@@ -236,6 +236,9 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if s := j.Config.Sessions; s != nil {
 		if s.History != nil {
 			summary["historical_evidence"] = s.History
+			if s.Retired != nil {
+				summary["data_quality"] = s.Retired.Quality(len(j.Universe), len(requested))
+			}
 			summary["sample_warning"] = "沪深按事后上市退市区间动态纳入，其他证券沿用数据库边界。缺失样本排除，原价成交，补充因子仅用于核验。"
 		}
 		if o := s.Opening; o != nil {

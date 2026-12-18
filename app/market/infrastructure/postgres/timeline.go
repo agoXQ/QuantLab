@@ -35,6 +35,9 @@ type seriesKey struct{}
 func timeline(ctx context.Context) *series { v, _ := ctx.Value(seriesKey{}).(*series); return v }
 func seriesSHA(ctx context.Context) string {
 	if v := timeline(ctx); v != nil {
+		if r := retiredScope(ctx); r != "" {
+			return v.digest + "/retired/" + r
+		}
 		return v.digest
 	}
 	return ""
@@ -66,6 +69,10 @@ func HistoricalPool(ctx context.Context, codes []string, start, end string) (con
 		return ctx, codes, nil
 	}
 	ctx, err := FrozenHistory(ctx, sha)
+	if err != nil {
+		return ctx, nil, err
+	}
+	ctx, err = FrozenRetired(ctx, os.Getenv("QL_RETIRED_SHA"))
 	if err != nil {
 		return ctx, nil, err
 	}

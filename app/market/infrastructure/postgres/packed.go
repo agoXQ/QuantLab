@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"os"
 	"sort"
 	"strconv"
@@ -89,6 +90,15 @@ func attachHistory(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, book 
 		return err
 	}
 	allowed := map[string]bool{}
+	if retiredScope(ctx) != "" {
+		b, err := replaydata.Retired(retiredScope(ctx))
+		if err != nil {
+			return err
+		}
+		for code := range b {
+			allowed[code] = true
+		}
+	}
 	for _, code := range eligible {
 		allowed[code] = true
 	}
@@ -130,14 +140,33 @@ func (d *dailyLimits) pair(code string) [2]string {
 	if !d.allowed[code] {
 		return [2]string{}
 	}
-	i := sort.Search(len(d.packed)/recordSize, func(i int) bool { return string(d.packed[i*recordSize:i*recordSize+6]) >= code })
-	off := i * recordSize
+	// The pool scan visits one security at a time, in ascending code
+	// order. Each daily book belongs to this scan. Seek again on reverse access.
+	off := d.cursor
+	if off > 0 && string(d.packed[off-recordSize:off-recordSize+6]) >= code {
+		off = recordSize * sort.Search(len(d.packed)/recordSize, func(i int) bool { return string(d.packed[i*recordSize:i*recordSize+6]) >= code })
+	}
+	for off < len(d.packed) && string(d.packed[off:off+6]) < code {
+		off += recordSize
+	}
+	d.cursor = off
 	if off == len(d.packed) || string(d.packed[off:off+6]) != code {
 		return [2]string{}
 	}
 	key := func(b []byte) string {
 		v := binary.BigEndian.Uint32(b)
-		return priceKey(strconv.Itoa(int(v/100)) + "." + strconv.Itoa(int(v%100 + 100))[1:])
+		if v == 0 {
+			return ""
+		}
+		var buf [15]byte
+		copy(buf[:], "000000000000.00")
+		for i := 14; v != 0; i-- {
+			if i != 12 {
+				buf[i] += byte(v % 10)
+				v /= 10
+			}
+		}
+		return strings.TrimRight(string(buf[:]), "0")
 	}
 	return [2]string{key(d.packed[off+6:]), key(d.packed[off+10:])}
 }

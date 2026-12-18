@@ -14,6 +14,7 @@ import (
 // Build one in-snapshot limit map per session. No lookups for dates
 // preceding the feed, and no second scan of the historical prices.
 type dailyLimits struct {
+	cursor   int
 	packed   []byte
 	allowed  map[string]bool
 	revision int64

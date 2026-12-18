@@ -13,8 +13,16 @@ func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string,
 	if p == nil {
 		return nil
 	}
+	var book replaydata.RetiredBook
+	if p.Retired != nil {
+		var err error
+		book, err = replaydata.Retired(p.Retired.SHA)
+		if err != nil {
+			return err
+		}
+	}
 	for _, code := range codes {
-		bars := b[code]
+		bars := completeRetired(b[code], book[code], code, start, end, p.Halts[code])
 		if ipo := p.Listing[code]; ipo != "" {
 			split := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.Format(time.DateOnly) >= ipo })
 			bars = bars[split:]

@@ -112,6 +112,9 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			out.SessionsProof = &replaydata.Sessions{}
 		}
 		out.SessionsProof.History = &replaydata.History{SHA: v.digest}
+		if sha := retiredScope(ctx); sha != "" {
+			out.SessionsProof.Retired = &replaydata.Retirement{SHA: sha, Policy: "zero_recovery_stress_v1"}
+		}
 	}
 	var stamp string
 	if cache != nil && len(q.Codes) >= 1000 && out.SessionsProof != nil {
@@ -125,7 +128,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		if stamp != "" {
 			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx))
 			if v != nil {
-				stamp += "/timeline-v1/" + v.digest
+				stamp += "/timeline-v1/" + seriesSHA(ctx)
 			}
 			if hit := cache.get(stamp, q, strict); hit != nil {
 				return hit, nil
@@ -197,17 +200,17 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 // One aggregate per security avoids sorting and materializing a Cartesian
 // product of all days and names. Preserve PostgreSQL's numeric text (including
 // scale), record quoting for arbitrary codes, and the original SQL code order.
-const packedCoverage = `coalesce(string_agg(concat(b.trade_date,'|',
+const packedCoverage = `coalesce(string_agg(b.trade_date::text||'|'||
  CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
  WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
  WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
  WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
  WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
  WHEN $5 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
- WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END,'|',
- CASE WHEN b.volume=0 THEN '1' ELSE '0' END,
- CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END,
- b.open_price,',',b.high_price,',',b.low_price,',',b.close_price,',',b.volume,',',b.amount,',',b.adj_factor,')'),';'),'')`
+ WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END||'|'||
+ CASE WHEN b.volume=0 THEN '1' ELSE '0' END||
+ CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END||
+ substr(row(b.open_price,b.high_price,b.low_price,b.close_price,b.volume,b.amount,b.adj_factor)::text,2),';'),'')`
 const coveragePool = `WITH pool AS (
  SELECT c.code,s.id IS NOT NULL AS known,
  coalesce(to_char(s.listing_date,'YYYY-MM-DD'),'') AS first_day,
@@ -258,6 +261,10 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 	}
 	defer rows.Close()
 	v := timeline(ctx)
+	supp, err := replaydata.Retired(retiredScope(ctx))
+	if err != nil {
+		return err
+	}
 	var buf []byte
 	var encoded [md5.Size * 2]byte
 	for rows.Next() {
@@ -268,6 +275,14 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		}
 		var halts map[string]replaydata.Halt
 		conflict := false
+		member, retired := supp[code]
+		if retired {
+			x, ok := v.members[code]
+			if !ok || x.first != member.First || x.last != member.Last {
+				return fmt.Errorf("retired identity mismatch")
+			}
+			known = true
+		}
 		if v != nil {
 			if x, ok := v.members[code]; ok {
 				s := out.SessionsProof
@@ -315,6 +330,11 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 			d := &days[i]
 			// Flags carry suspended and optional-missing bits, followed by seven numeric fields.
 			gap, flags := "bar", "00,,,,,,)"
+			if retired && d.cell == "" && halts[dates[i]].ID == 0 {
+				if q, ok := member.Bars[dates[i]]; ok {
+					d.cell = retiredCell(q, out.SessionsProof.Retired)
+				}
+			}
 			if d.cell != "" {
 				var ok bool
 				gap, flags, ok = strings.Cut(d.cell, "|")

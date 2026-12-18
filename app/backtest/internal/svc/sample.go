@@ -83,6 +83,9 @@ func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (
 	if s := j.Config.Sessions; s != nil && s.History != nil {
 		var err error
 		ctx, err = market.FrozenHistory(ctx, s.History.SHA)
+		if err == nil && s.Retired != nil {
+			ctx, err = market.FrozenRetired(ctx, s.Retired.SHA)
+		}
 		if err != nil {
 			return false, err
 		}

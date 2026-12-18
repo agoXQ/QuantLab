@@ -607,6 +607,12 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				clear(pendingOrders)
 				pendingOrders = pendingOrders[:0]
 			}
+			if s := job.Config.Sessions; s != nil && s.Retired != nil {
+				for _, code := range retire(port, s.Delisting, day.Format(time.DateOnly)) {
+					delete(closing.positions, code)
+					decisions.removeRetired(code)
+				}
+			}
 			// Step 2: mark to market using close prices.
 			closesAt(barIndex, bars, day, closePrices)
 			port.MarkToMarket(closePrices)
