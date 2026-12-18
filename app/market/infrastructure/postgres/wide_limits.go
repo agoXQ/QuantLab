@@ -14,6 +14,8 @@ import (
 // Build one in-snapshot limit map per session. No lookups for dates
 // preceding the feed, and no second scan of the historical prices.
 type dailyLimits struct {
+	packed   []byte
+	allowed  map[string]bool
 	revision int64
 	levels   map[string][2]string
 }
@@ -52,7 +54,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limitBo
 		}
 		d := book[day]
 		if d == nil {
-			d = &dailyLimits{id, make(map[string][2]string, len(q.Codes))}
+			d = &dailyLimits{revision: id, levels: make(map[string][2]string, len(q.Codes))}
 			book[day] = d
 		}
 		if code == "" {
@@ -92,7 +94,7 @@ func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
 		o.Revisions = map[string]int64{}
 	}
 	o.Revisions[day] = d.revision
-	limits := d.levels[code]
+	limits := d.pair(code)
 	hi, lo := limits[0], limits[1]
 	v := priceKey(raw)
 	if lo == "" || hi <= lo || v < lo || v > hi {

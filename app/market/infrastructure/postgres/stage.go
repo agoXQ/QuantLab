@@ -55,5 +55,9 @@ func (c *previewSlot) get(s string, q *pb.CoverageRequest, strict bool) *Coverag
 var lastPreview previewSlot
 
 func PreviewCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, strict bool) (*CoverageDetails, error) {
+	ctx, e := historyContext(ctx, q, strict)
+	if e != nil {
+		return nil, e
+	}
 	return scanSnapshot(ctx, db, q, true, true, strict, &lastPreview)
 }

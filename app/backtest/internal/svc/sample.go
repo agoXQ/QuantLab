@@ -89,7 +89,13 @@ func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (
 			scan = market.CheckOpeningCoverage
 		}
 	}
-	c, err := scan(ctx, db, q)
+	var c *market.CoverageDetails
+	var err error
+	if s := j.Config.Sessions; s != nil && s.Opening != nil && s.Opening.HistorySHA != "" {
+		c, err = market.VerifyPacked(ctx, db, q, s.Opening.HistorySHA)
+	} else {
+		c, err = scan(ctx, db, q)
+	}
 	if err != nil {
 		return false, err
 	}

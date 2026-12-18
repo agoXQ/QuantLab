@@ -116,7 +116,7 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			return nil, err
 		}
 		if stamp != "" {
-			stamp = fmt.Sprintf("%p/%s", db, stamp)
+			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx))
 			if hit := cache.get(stamp, q, strict); hit != nil {
 				return hit, nil
 			}
@@ -137,6 +137,12 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			out.SessionsProof = &replaydata.Sessions{}
 		}
 		out.SessionsProof.Opening = &replaydata.Opening{}
+		if digest := historyDigest(ctx); digest != "" {
+			if err = attachHistory(ctx, tx, q, book, digest); err != nil {
+				return nil, err
+			}
+			out.SessionsProof.Opening.HistorySHA = digest
+		}
 	}
 	if !wide && out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
 		err = scanLongCoverage(ctx, tx, q, out)

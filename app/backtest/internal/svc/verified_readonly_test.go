@@ -249,3 +249,70 @@ func TestPrepareYears(t *testing.T) {
 		}
 	}
 }
+
+// Verify legacy and new paths against the same price history before activation.
+func TestPackedHistory(t *testing.T) {
+	if os.Getenv("QL_READ_ONLY_VERIFY") != "yes" || os.Getenv("QL_PACK_VERIFY") != "yes" {
+		t.Skip()
+	}
+	db, e := sql.Open("postgres", os.Getenv("MARKET_SYNC_DSN"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	if _, e = db.Exec("SET default_transaction_read_only=on"); e != nil {
+		t.Fatal(e)
+	}
+	ctx := t.Context()
+	rows, e := db.QueryContext(ctx, "select stock_code from security where status='LISTED' and asset_type='STOCK' order by stock_code")
+	if e != nil {
+		t.Fatal(e)
+	}
+	var pool []string
+	for rows.Next() {
+		var c string
+		if e = rows.Scan(&c); e != nil {
+			t.Fatal(e)
+		}
+		pool = append(pool, c)
+	}
+	if rows.Err() != nil || len(pool) < 1000 {
+		t.Fatal("pool")
+	}
+	j := &job.BacktestJob{Universe: pool, DataVersion: "tushare-daily-raw-v1"}
+	j.Range.Start, _ = time.Parse(time.DateOnly, "2020-02-01")
+	j.Range.End, _ = time.Parse(time.DateOnly, "2020-02-29")
+	j.Config.Adjustment = "none"
+	j.Config.LookbackBars = 60
+	j.Config.RequiresAmount = true
+	q := Coverage(j)
+	legacy, e := market.CheckOpeningCoverage(ctx, db, q)
+	if e != nil {
+		t.Fatal(e)
+	}
+	x, e := market.PreviewCoverage(ctx, db, q, false)
+	if e != nil {
+		t.Fatal(e)
+	}
+	old, o := legacy.SessionsProof.Opening, x.SessionsProof.Opening
+	if old.HistorySHA != "" || len(o.HistorySHA) != 64 || o.Checked <= old.Checked || o.Checked+o.Unknown != old.Checked+old.Unknown || x.Missing != legacy.Missing || x.Fingerprint == legacy.Fingerprint {
+		t.Fatal("evidence mismatch")
+	}
+	for _, v := range []*market.CoverageDetails{legacy, x} {
+		j.Universe = pool
+		names, selection, reason := FilterSample(pool, v)
+		if reason != "" {
+			t.Fatal(reason)
+		}
+		j.Universe = names
+		j.Config.Sample = selection
+		j.Config.CoverageDigest = v.Fingerprint
+		j.Config.Sessions = v.SessionsProof
+		j.Config.WarmupStart = v.WarmupStart
+		if ok, err := VerifyFrozenCoverage(ctx, db, j); err != nil || !ok {
+			t.Fatal("frozen proof", err)
+		}
+	}
+	t.Log("checked before/after", old.Checked, o.Checked, "unknown", o.Unknown, "up", o.Up, "down", o.Down, "missing", x.Missing)
+}
