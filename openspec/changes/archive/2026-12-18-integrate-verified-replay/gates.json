@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "change": "integrate-verified-replay",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "19f496bbe679719ecf75751ae8794eb8b26abebb0bfa5e26690072666edaa3a6",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "95c35af777b87ed27ee2f13ad8924ec6c0d55a0c2d64cbd308a1750ce7fb5276",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "6a7b63f0832307c319638d5db07694f78c88f9d83d08bccdd7e8f63ebdbfad12",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "272c4fa5a1616f93f6c3384ba70c5d56813906864bb8fb7faa41841b7d9f71c3",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "745ea37b9f295b20598902039dd99040f46b2407837890d74caf4df815b01afd",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "252ae30a7e8873efca54bd57ce34cf686af8a9eca684e77e6dddee07e94f7026",
+      "date": "2026-12-18",
+      "reference": "可以，继续并行推进上述五项工作，优先将已经核实的停牌数据、历史交易状态、指数行情和上市日期正式接入回测引擎，确保不影响已有历史回测结果。方案、开发、测试和上线直接授权给你，如果磁盘空间不足可以将行情数据迁移到扩容盘，不要动数据库备份。完成上线后再汇报已解决和未解决的问题。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "postgres": "pass",
+    "mcp": "pass",
+    "rollback": "pass",
+    "race": "pass",
+    "vet": "pass",
+    "reconnect": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "f9fd04f2424e247b97f1d3893419aade2b117bc9",
+      "base": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+      "environment": "prod",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "cd scripts/market-data && sh test_reconcile.sh",
+      "buildCommand": "python -B -m py_compile scripts/market-data/incremental.py && install -m640 scripts/market-data/incremental.py incremental.py",
+      "dependencyLock": "cbbb6864690e01f5d906b2180c0ebbd50820c763f792ac1012b45c0141882e41",
+      "result": "pass",
+      "file": "incremental.py",
+      "artifact": "a86bfd12cbe8a054cab714021fe0eb81543dab8d8d0322abc729eb4398f421d8",
+      "attempt": "verified-increment-f9fd04f-02",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#verified-increment-f9fd04f-02"
+    }
+  }
+}

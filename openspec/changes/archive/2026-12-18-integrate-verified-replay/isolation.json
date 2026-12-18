@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "change": "integrate-verified-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "integrate-verified-replay",
+          "generation": 1,
+          "base": "8c80ac6b3427f8493e03a4b7d6e9d71da42e0594",
+          "path": "/Users/agoxq/.codex/worktrees/ql-link-1218/QuantLab",
+          "branch": "codex/integrate-verified-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/integrate-verified-replay"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "integrate-verified-replay",
+          "generation": 2,
+          "base": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-link-retry-1218/QuantLab",
+          "branch": "codex/integrate-verified-replay-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/integrate-verified-replay",
+          "reason": "按已授权五项范围以已安装的9da66ca修复增量服务断线"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+          "tree": "a70a86dea599a1023bfb482784d72965cc84d137",
+          "digest": "d30500007eb53417cfc98dab40d745acd50627aab5a4e64e2017b19b653c5d38",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-integrate-verified-replay-9da66caf-test-1",
+          "run": 1
+        },
+        {
+          "commit": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+          "tree": "a70a86dea599a1023bfb482784d72965cc84d137",
+          "digest": "d30500007eb53417cfc98dab40d745acd50627aab5a4e64e2017b19b653c5d38",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-integrate-verified-replay-9da66caf-build-2",
+          "run": 2
+        },
+        {
+          "commit": "f9fd04f2424e247b97f1d3893419aade2b117bc9",
+          "tree": "42d734d20226ae667ee46e73ca7c7d65625eb851",
+          "digest": "bafc9e5d8573bf6cc4a228854a4301619819e870370ff30a4f11ce3ed2a28669",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-integrate-verified-replay-f9fd04f2-test-3",
+          "run": 3
+        },
+        {
+          "commit": "f9fd04f2424e247b97f1d3893419aade2b117bc9",
+          "tree": "42d734d20226ae667ee46e73ca7c7d65625eb851",
+          "digest": "bafc9e5d8573bf6cc4a228854a4301619819e870370ff30a4f11ce3ed2a28669",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-integrate-verified-replay-f9fd04f2-build-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+          "base": "8c80ac6b3427f8493e03a4b7d6e9d71da42e0594",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;cp scripts/market-data/{incremental.py,reconcile.py,quantlab-verified.service,quantlab-verified.timer} bin/;tar --no-xattrs -czf verified.tgz -C bin backtest probe reconcile.py incremental.py quantlab-verified.service quantlab-verified.timer",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "verified.tgz",
+          "artifact": "6ded74e76778caa2fa0001ff5c3d0dfebd8121fcc0c0a62afafb3710c94f08ff",
+          "attempt": "verified-replay-9da66ca-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "release.md#verified-replay-9da66ca-01",
+          "recovery": "9da66ca Backtest 正常；增量服务和计时器已停用，独立数据与历史核验完整"
+        },
+        {
+          "commit": "f9fd04f2424e247b97f1d3893419aade2b117bc9",
+          "base": "9da66cafacdfff2d527064eab8ca66a2f7961f6a",
+          "environment": "prod",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "cd scripts/market-data && sh test_reconcile.sh",
+          "buildCommand": "python -B -m py_compile scripts/market-data/incremental.py && install -m640 scripts/market-data/incremental.py incremental.py",
+          "dependencyLock": "cbbb6864690e01f5d906b2180c0ebbd50820c763f792ac1012b45c0141882e41",
+          "result": "pass",
+          "file": "incremental.py",
+          "artifact": "a86bfd12cbe8a054cab714021fe0eb81543dab8d8d0322abc729eb4398f421d8",
+          "attempt": "verified-increment-f9fd04f-02",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#verified-increment-f9fd04f-02"
+        }
+      ]
+    }
+  }
+}
