@@ -37,3 +37,9 @@ func TestActualRetired(t *testing.T) {
 	}
 	t.Log("verified", sha)
 }
+
+func TestVersionedFiles(t *testing.T) {
+	if !legacyBook("e28fdf54ecb0a674d19b2e5cfb337881ef64beecf158f96416fa5c901cc10622") || legacyBook("different") {
+		t.Fatal("new snapshot still pointed at original file")
+	}
+}

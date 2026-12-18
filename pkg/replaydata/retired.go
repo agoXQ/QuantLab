@@ -34,14 +34,19 @@ type loaded struct {
 	v string
 }
 
-var loadBook = sync.OnceValues(func() (loaded, error) {
-	raw, e := os.ReadFile("/srv/quantlab-data/retired-v1/retired.gz")
-	if e != nil {
-		return loaded{}, e
-	}
-	b, v, e := decodeBook(raw)
-	return loaded{b, v}, e
-})
+var loadBook = loader("/srv/quantlab-data/retired-v1/retired.gz")
+var loadCorrections = loader("/srv/quantlab-data/retired-v2/retired.gz")
+
+func loader(path string) func() (loaded, error) {
+	return sync.OnceValues(func() (loaded, error) {
+		raw, e := os.ReadFile(path)
+		if e != nil {
+			return loaded{}, e
+		}
+		b, v, e := decodeBook(raw)
+		return loaded{b, v}, e
+	})
+}
 
 func decodeBook(raw []byte) (RetiredBook, string, error) {
 	z, e := gzip.NewReader(bytes.NewReader(raw))
@@ -81,7 +86,11 @@ func Retired(sha string) (RetiredBook, error) {
 	if sha == "" {
 		return nil, nil
 	}
-	x, e := loadBook()
+	read := loadCorrections
+	if legacyBook(sha) {
+		read = loadBook
+	}
+	x, e := read()
 	b, v := x.b, x.v
 	if e != nil {
 		return nil, e
@@ -99,4 +108,8 @@ func quality(used, requested int) int {
 }
 func (r *Retirement) Quality(used, requested int) map[string]any {
 	return map[string]any{"sample_coverage_score": quality(used, requested), "basis": "有效证券数/请求证券数，百分制向下取整。非收益可信概率。", "warning": "退市生效后持仓零回收压力假设，非实际结算。含单源行情，原价回测，因子仅供核验。", "retirement": r}
+}
+
+func legacyBook(sha string) bool {
+	return sha == "e28fdf54ecb0a674d19b2e5cfb337881ef64beecf158f96416fa5c901cc10622"
 }

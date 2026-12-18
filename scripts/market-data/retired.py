@@ -38,6 +38,22 @@ def classify(row, ref):
     return 'trade'
 
 
+def exception(row, stop, prior, nxt, old, new, cash):
+    if stop != 'S' or not prior or row[9:] != ['0','3'] or float(row[8] or 0) != 0:
+        return None
+    close, volume = prior
+    price = float(row[5])
+    if not (price > 0 and nxt == price and all(float(x or 0)==price for x in row[2:7])):
+        return None
+    if close == price and volume > 0 and volume == float(row[7] or 0) and not cash:
+        return 'repeat'
+    if (cash > 0 and not float(row[7] or 0) and math.isclose(close-price,cash,abs_tol=1e-7)
+            and check_factor(old,new)=='match'
+            and all(math.isclose(a*close,b*price,rel_tol=.0002) for a,b in zip(old,new))):
+        return 'cash'
+    return None
+
+
 def build(root):
     lines=(root/'old').read_text().splitlines()
     assert lines[4]=='t' and same_pool(lines[3].split(','), sorted(set(lines[3].split(','))))
@@ -52,6 +68,10 @@ def build(root):
     for line in (root/'extra').read_text().splitlines():
         kind,d,values=json.loads(line)
         refs[kind,d]=dict(values)
+    path=root/'dividends.json'
+    cash={(e['code'],e['dividOperateDate']):float(e['dividCashPsBeforeTax'])
+          for e in (json.loads(path.read_text()) if path.exists() else [])
+          if float(e['dividStocksPs'])==0 and float(e['dividReserveToStockPs'] or 0)==0 and not e['dividStockMarketDate']}
     counts=Counter()
     summaries={}
     bars={}
@@ -71,7 +91,7 @@ def build(root):
         summary=Counter()
         assert code not in summaries
         book={}
-        for d in dates:
+        for index,d in enumerate(dates):
             if not max(ipo,'2019-10-09')<=d<last:
                 continue
             while i<len(days) and days[i]<=d:
@@ -83,7 +103,7 @@ def build(root):
             summary['factor_'+label]+=1
             if pair and prev and pair!=prev:
                 summary['change_'+label]+=1
-            prev=pair
+            old,prev=prev,pair
             row=byday.get(d)
             if not row:
                 summary['gap']+=1
@@ -92,6 +112,18 @@ def build(root):
             status=classify(row,refs.get(('suspend_d',d.replace('-','')),{}).get(code))
             if status in ('dual','single') and previous_close is not None and previous_close!=float(row[5]):
                 status='conflict'
+            if status=='conflict' and 0<index<len(dates)-1:
+                last_bar=book.get(dates[index-1])
+                nxt=byday.get(dates[index+1])
+                if last_bar and nxt:
+                    reason=exception(row,refs.get(('suspend_d',d.replace('-','')),{}).get(code),
+                                     (last_bar['Close'],last_bar['Volume']),float(nxt[6] or 0),
+                                     old,pair,cash.get((symbol,d),0))
+                    if reason:
+                        row=row.copy()
+                        row[7]='0'
+                        status='dual'
+                        summary[reason]+=1
             summary[status]+=1
             previous_close=None
             if status in ('gap','conflict'):
