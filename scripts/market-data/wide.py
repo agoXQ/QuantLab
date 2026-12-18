@@ -90,7 +90,7 @@ def build(root):
             detail[status]+=1
             if status in ('dual','single','trade'):
                 bars[d]=dict(Open=float(r[2]),High=float(r[3]),Low=float(r[4]),
-                             Close=float(r[5]),Volume=int(float(r[7] or 0)),Amount=float(r[8] or 0),Status=status)
+                             Close=float(r[5]),Volume=int(float(r[7])) if status=='trade' else 0,Amount=float(r[8] or 0),Status=status)
         counts.update(detail)
         book[c]=dict(First=first,Last=last,Bars=bars)
         summary.append([c,market or symbol[:2],first,last,*[detail[k] for k in
