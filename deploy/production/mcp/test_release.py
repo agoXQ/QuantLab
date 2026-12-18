@@ -24,6 +24,14 @@ class Release(unittest.TestCase):
         for service in ('user','strategy','formula','backtest'):
             self.assertIn('/'+service+'.crt',bridge)
 
+    def test_history_timeout(self):
+        bridge = (here / "internal.conf").read_text()
+        long_routes = [line.strip() for line in bridge.splitlines() if "grpc_read_timeout" in line]
+        self.assertEqual(len(long_routes), 2)
+        for method in ("Preflight", "CreateFromPreview"):
+            self.assertIn("location = /backtest.BacktestService/" + method +
+                          " { grpc_read_timeout 180s; grpc_pass grpc://127.0.0.1:8092; }", long_routes)
+
     def test_unit(self):
         unit = here / 'quantlab-mcp.service'
         self.assertTrue(unit.exists())
