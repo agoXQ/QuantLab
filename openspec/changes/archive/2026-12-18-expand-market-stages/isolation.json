@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "expand-market-stages",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "expand-market-stages",
+          "generation": 1,
+          "base": "7e78daf04285c67786a6a5ed3810c8be1a414079",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stage-1218/QuantLab",
+          "branch": "codex/expand-market-stages-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-market-stages"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "51a29f1a81fa22ee0aa75ff07acb4c9129fd588c",
+          "tree": "c34aa0b1d90d8a0ce827c32a80e0f054e173f435",
+          "digest": "cd52557ca6913dff91a353ff619291c390bc570ccccf36cd362d820f777dfdd3",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-expand-market-stages-51a29f1a-test-1",
+          "run": 1
+        },
+        {
+          "commit": "51a29f1a81fa22ee0aa75ff07acb4c9129fd588c",
+          "tree": "c34aa0b1d90d8a0ce827c32a80e0f054e173f435",
+          "digest": "cd52557ca6913dff91a353ff619291c390bc570ccccf36cd362d820f777dfdd3",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-expand-market-stages-51a29f1a-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "51a29f1a81fa22ee0aa75ff07acb4c9129fd588c",
+          "base": "7e78daf04285c67786a6a5ed3810c8be1a414079",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages)",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;for s in backtest mcp; do go build -trimpath -o bin/$s ./app/$s;done;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;go build -trimpath -o bin/append ./cmd/market-backfill;tar --no-xattrs -czf stage.tgz -C bin backtest mcp probe append",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "stage.tgz",
+          "artifact": "e4a1add88d9406f528319bbc4edbad9531b12ffddc9ae5ec65781fdb0c695765",
+          "attempt": "stage-51a29f1-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md#stage-51a29f1-01"
+        }
+      ]
+    }
+  }
+}
