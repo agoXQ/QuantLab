@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "change": "restore-wide-history",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "scope": "ba6dd83263c72351cc4d94183bdb68b960a0b8f67856f2596eab5ddfeb59f956",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确授权七项方案、开发、测试和上线。排查1401只缺口，补数、冷查、因子、停牌、退市、评分及V2/V4六年对照。保护旧报告与备份。"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "scope": "fda2298dbd05a1ce86170c06bd38d73d82d4ea3b37a60466957ca310ca47f701",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确授权七项方案、开发、测试和上线。排查1401只缺口，补数、冷查、因子、停牌、退市、评分及V2/V4六年对照。保护旧报告与备份。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "scope": "76fe025f47c6b7b1bfeaa37d78f03f7d8805f57c8902d8cc9338e98ad2c5660e",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确授权七项方案、开发、测试和上线。排查1401只缺口，补数、冷查、因子、停牌、退市、评分及V2/V4六年对照。保护旧报告与备份。",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "scope": "a3c9a7f2f1e91d47ab462154e13a3b0c279f4976ec467d17c54e22ff465f779a",
+      "date": "2026-12-18",
+      "reference": "2026-12-18 用户明确授权七项方案、开发、测试和上线。排查1401只缺口，补数、冷查、因子、停牌、退市、评分及V2/V4六年对照。保护旧报告与备份。",
+      "repo": "QuantLab"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "df6c758fe741d5c52be2671700bf8f1f5e6a5616",
+      "base": "38a52966f88f604b7da6e3e264dcabebdf9b6458",
+      "environment": "prod",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "go test -p 4 -count=1 ./... && go vet -p 4 ./... && sh app/mcp/test-postgres.sh && MCP_HOLD_PROBE=1 sh app/mcp/test-postgres.sh && MCP_RESEARCH_PROBE=1 sh app/mcp/test-postgres.sh && (cd scripts/market-data && sh test_reconcile.sh) && (cd scripts/market-data && python3 -B -m unittest test_stages test_pack_limits test_compare_years test_retired test_wide) && go test -race -p 3 -count=1 ./pkg/replaydata ./app/backtest/application/backtest ./app/backtest/internal/server ./app/backtest/internal/svc ./app/market/infrastructure/postgres && QL_VERIFY_BOOK=/private/tmp/ql-wide.cGKvCtMt/retired.gz go test -count=1 ./pkg/replaydata && sh /private/tmp/ql-wide.cGKvCtMt/pg.sh",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 COPYFILE_DISABLE=1;mkdir bin;go build -trimpath -o bin/backtest ./app/backtest;go test -c -trimpath -o bin/probe ./app/backtest/internal/svc;python3 -B scripts/market-data/wide.py /private/tmp/ql-wide.cGKvCtMt;cp /private/tmp/ql-wide.cGKvCtMt/retired.gz bin/;test \"$(shasum -a 256 bin/retired.gz|cut -d' ' -f1)\" = 7f6956ace1d3f00ca55d60e107070a8f81ee67a6f0093c57a761a1be544557ae;tar --no-xattrs -czf deploy.tgz -C bin backtest probe retired.gz",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "deploy.tgz",
+      "artifact": "fbd3be74312ba5e25634bec73dd84752e3dd17cb895bd81c62ba621cd9ff891e",
+      "attempt": "wide-df6c758-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md#wide-df6c758-01"
+    }
+  }
+}
