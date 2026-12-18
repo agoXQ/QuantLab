@@ -7,6 +7,7 @@ package handler
 import (
 	"net/http"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/codes"
@@ -22,11 +23,12 @@ import (
 // Handler is the shared base; every resource handler embeds it so the
 // service clients and helpers are one field away.
 type Handler struct {
-	svc *svc.ServiceContext
+	svc    *svc.ServiceContext
+	native nativeState
 }
 
 func NewHandler(s *svc.ServiceContext) *Handler {
-	return &Handler{svc: s}
+	return &Handler{svc: s, native: nativeState{entries: make(map[digest]grant), now: time.Now}}
 }
 
 func requireLogin(c *gin.Context) (int64, bool) {

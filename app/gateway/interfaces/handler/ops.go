@@ -17,8 +17,11 @@ import (
 )
 
 func opsViewer(id int64) bool {
+	return listed("QUANTLAB_OPS_VIEWER_IDS", id)
+}
+func listed(key string, id int64) bool {
 	match := false
-	for _, s := range strings.Split(os.Getenv("QUANTLAB_OPS_VIEWER_IDS"), ",") {
+	for _, s := range strings.Split(os.Getenv(key), ",") {
 		v, e := strconv.ParseInt(strings.TrimSpace(s), 10, 64)
 		if e != nil || v <= 0 {
 			return false

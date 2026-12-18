@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/agoXQ/QuantLab/pkg/serveraddr"
 
@@ -48,6 +49,11 @@ func main() {
 	api := router.Group("/api/v1")
 	h := handler.NewHandler(sc)
 	h.RegisterAll(api)
+	if os.Getenv("QUANTLAB_GRAFANA_ENABLED") == "true" {
+		guard := &http.Server{Addr: "127.0.0.1:18081", Handler: h.GrafanaGuard(), ReadTimeout: 5 * time.Second, WriteTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second}
+		go func() { log.Printf("grafana guard stopped: %v", guard.ListenAndServe()) }()
+		defer guard.Close()
+	}
 
 	// Health check for docker / k8s liveness probes.
 	router.GET("/healthz", func(ctx *gin.Context) {

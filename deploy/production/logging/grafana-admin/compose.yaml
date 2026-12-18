@@ -1,0 +1,8 @@
+# Overlay on logging/compose.yaml, paths relative to logging/.
+services:
+  grafana:
+    env_file: ./grafana-admin/proxy.env
+    environment:
+      GF_AUTH_PROXY_WHITELIST: ${QL_GRAFANA_PROXY_IP:?Set the verified single proxy address}
+    volumes:
+      - ./grafana-admin/generated:/etc/grafana/provisioning:ro

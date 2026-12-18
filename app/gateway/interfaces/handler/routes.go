@@ -8,6 +8,7 @@ import "github.com/gin-gonic/gin"
 func (h *Handler) RegisterAll(rg *gin.RouterGroup) {
 	h.registerMCP(rg)
 	h.registerOps(rg)
+	h.registerNative(rg)
 	h.registerDashboard(rg)
 	h.registerUsers(rg)
 	h.registerStrategies(rg)
