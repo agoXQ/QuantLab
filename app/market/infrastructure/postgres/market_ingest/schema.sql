@@ -273,6 +273,10 @@ CREATE TABLE IF NOT EXISTS market_ingest.daily_revision (
     withdrawn boolean NOT NULL DEFAULT false,
     CHECK (visible_at <= observed_at)
 );
+-- Existing publishers supply complete daily images. A correction feed must
+-- explicitly select partial and include object keys even for withdrawals.
+ALTER TABLE market_ingest.daily_revision ADD COLUMN IF NOT EXISTS revision_scope text
+ NOT NULL DEFAULT 'full' CHECK (revision_scope IN ('full','partial'));
 CREATE INDEX IF NOT EXISTS idx_daily_revision_selection
     ON market_ingest.daily_revision (source, dataset, trade_date, visible_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS idx_daily_revision_snapshot

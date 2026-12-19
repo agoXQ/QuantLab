@@ -55,7 +55,13 @@ func (a Access) evidence(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	return evidenceResult(a.Backtest.QueryEvidence(privatecommand.Sign(ctx, a.Owner, q), q))
+	r, e := a.Backtest.QueryEvidence(privatecommand.Sign(ctx, a.Owner, q), q)
+	if e == nil && r.GetReason() == "PERMISSION_REQUIRED" && q.Kind != "report" {
+		out := result(object{"error": object{"code": r.Reason, "retryable": false, "kind": q.Kind, "next_action": "contact_admin", "required_scope": "backtest:read", "requires_platform_grant": true, "actions": []string{"contact_admin"}}})
+		out.IsError = true
+		return out
+	}
+	return evidenceResult(r, e)
 }
 func (a Access) compare(ctx context.Context, in object) *mcp.CallToolResult {
 	q := &bt.ComparisonQuery{Baseline: positive(in["baseline_job_id"]), Candidate: positive(in["candidate_job_id"]), ObjectiveJson: string(canonical(in["objective"]))}

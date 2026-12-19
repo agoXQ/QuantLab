@@ -6,12 +6,15 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	pg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
 	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
@@ -107,6 +110,72 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 		t.Fatal(first)
 	}
 	req["page"] = obj{"limit": 1, "cursor": first["next_cursor"]}
+	if os.Getenv("QL_PAGE_MATRIX") == "1" {
+		bad := &bt.EvidenceQuery{JobId: id, ClientId: "test", Kind: "orders", Limit: 1, Cursor: first["next_cursor"].(string)}
+		if r, e := client.QueryEvidence(privatecommand.Sign(ctx, 914, bad), bad); e != nil || r.Reason != "NOT_FOUND" || r.DataJson != "" {
+			t.Fatal("foreign page", r, e)
+		}
+		altered := obj{"job_id": key, "kind": "orders", "symbol": req["symbol"], "range": req["range"], "page": obj{"limit": 1, "cursor": bad.Cursor + "x"}}
+		expectEvidenceError(t, cs, "backtest_details", altered, "INVALID_CURSOR")
+		run("update backtest_evidence_access set expires_at=now() where owner_id=913")
+		expectEvidenceError(t, cs, "backtest_details", req, "PERMISSION_REQUIRED")
+		run("update backtest_evidence_access set expires_at=now()+interval '1 hour',kinds='{orders}' where owner_id=913")
+		block, e := db.Begin()
+		check(t, e)
+		defer block.Rollback()
+		_, e = block.Exec("lock table backtest_order in access exclusive mode")
+		check(t, e)
+		answer := make(chan bool, 1)
+		go func() {
+			r, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_details", Arguments: req})
+			answer <- e == nil && r.IsError && strings.Contains(fmt.Sprint(r.StructuredContent), "PERMISSION_REQUIRED") && !strings.Contains(fmt.Sprint(r.StructuredContent), "900001")
+		}()
+		waitFor(t, 3*time.Second, 10*time.Millisecond, func() bool {
+			var busy bool
+			check(t, db.QueryRow("select exists(select from pg_locks where relation='backtest_order'::regclass and not granted)").Scan(&busy))
+			return busy
+		}, "details not blocked")
+		run("update backtest_evidence_access set kinds='{trades}' where owner_id=913")
+		check(t, block.Commit())
+		if !<-answer {
+			t.Error("released data after revocation during query")
+		}
+		run(`WITH o AS (INSERT INTO backtest_order(job_id,stock_code,side,quantity,status,submitted_at)
+ VALUES($1,'900002','BUY',200,'FILLED','2024-04-01 01:00Z') RETURNING id)
+ INSERT INTO backtest_trade(job_id,order_id,stock_code,side,quantity,price,commission,trade_time)
+ SELECT $1,o.id,'900002',side,100,price,5,'2024-04-01 01:00Z'::timestamptz+n*interval '1 day'
+ FROM o CROSS JOIN (values(1,'BUY',10),(2,'BUY',10),(3,'SELL',11),(4,'SELL',12),(5,'BUY',10)) a(n,side,price) ORDER BY n`, id)
+		read := func(limit int) []any {
+			var items []any
+			page := obj{"limit": limit}
+			for range 6 {
+				x := call("backtest_details", obj{"job_id": key, "kind": "trades", "symbol": "900002", "page": page})
+				if len(x["unverifiable_kinds"].([]any)) != 3 {
+					t.Fatal("missing restrictions", x)
+				}
+				items = append(items, x["items"].([]any)...)
+				if x["has_more"] == false {
+					return items
+				}
+				page["cursor"] = x["next_cursor"]
+			}
+			t.Fatal("infinite pagination")
+			return nil
+		}
+		short, long := read(1), read(100)
+		if len(short) != 5 || !reflect.DeepEqual(short, long) {
+			t.Fatal("page drift", short, long)
+		}
+		for i, item := range short {
+			x := item.(obj)["data"].(obj)
+			if x["partial_cycle"] != (i == 4) || i == 3 && x["cycle_net_pnl"] != float64(280) || i != 3 && x["cycle_net_pnl"] != nil {
+				t.Fatal(i, x)
+			}
+		}
+		run("DELETE FROM backtest_trade WHERE job_id=$1 AND stock_code='900002'", id)
+		run("DELETE FROM backtest_order WHERE job_id=$1 AND stock_code='900002'", id)
+		run("update backtest_evidence_access set kinds='{orders,trades,positions,explanations}' where owner_id=913")
+	}
 	second := call("backtest_details", req)
 	src := first["items"].([]any)[0].(obj)["source"].(obj)
 	if src["job_id"] != key || !strings.HasPrefix(src["row"].(string), "orders/2024-04-03/") {
@@ -177,8 +246,24 @@ func verifyEvidence(t *testing.T, cs *mcp.ClientSession, db *sql.DB, client bt.B
 	if r := comp(); r["verdict"] != "unmet" || r["checks"].([]any)[1].(obj)["value"] != "-3.000000" {
 		t.Fatal(r)
 	}
+	if os.Getenv("QL_WARMUP") == "1" {
+		query["baseline_job_id"], query["candidate_job_id"] = query["candidate_job_id"], key
+		if r := comp(); r["level"] != "full" || r["checks"].([]any)[1].(obj)["value"] != "3.000000" {
+			t.Fatal("reverse", r["level"], r["checks"])
+		}
+		query["baseline_job_id"], query["candidate_job_id"] = key, fmt.Sprint(candidate)
+		run(`update backtest_job set config=config||'{"lookback_bars":61,"warmup_start":"2024-01-31","coverage_digest":"warm"}'::jsonb where id=$1`, candidate)
+		if r := comp(); r["level"] != "conditional" || r["remediation"] == nil || r["repreview"] == nil || r["checks"] != nil || r["verdict"] != "unknown" {
+			t.Fatal("warmup proof", r["level"], r["reasons"])
+		}
+		run("update backtest_job set config=config-'comparison_proof_v1' where id=$1", candidate)
+		if r := comp(); r["level"] != "incomparable" {
+			t.Fatal("missing evidence", r["level"])
+		}
+		run("update backtest_job set config=(select config from backtest_job where id=$2) where id=$1", candidate, id)
+	}
 	query["expected_changes"] = []string{}
-	if r := comp(); r["comparability"] != "incomparable" {
+	if r := comp(); r["remediation"] == nil || r["comparability"] != "incomparable" {
 		t.Fatal(r)
 	}
 	query["expected_changes"] = []string{"formula_text"}

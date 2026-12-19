@@ -1,0 +1,793 @@
+{
+  "uid": "quantlab-backtests",
+  "title": "QuantLab 回测任务",
+  "description": "终态统计以最近一次采集为准，精确窗口限最近 14 天。队列为环境级，Worker 按实例筛选。",
+  "timezone": "Asia/Shanghai",
+  "schemaVersion": 41,
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "type": "constant",
+        "name": "environment",
+        "query": "production",
+        "current": {
+          "value": "production",
+          "text": "production"
+        }
+      },
+      {
+        "name": "pool_type",
+        "type": "custom",
+        "query": "wide,fixed",
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "value": "$__all",
+          "text": "All"
+        }
+      },
+      {
+        "name": "worker_instance",
+        "type": "query",
+        "query": {
+          "query": "label_values(quantlab_backtest_workers_configured{environment=\"$environment\"}, worker_instance)",
+          "refId": "StandardVariableQuery"
+        },
+        "includeAll": true,
+        "allValue": ".*",
+        "current": {
+          "value": "$__all",
+          "text": "All"
+        },
+        "definition": "label_values(quantlab_backtest_workers_configured{environment=\"$environment\"}, worker_instance)",
+        "refresh": 1,
+        "datasource": {
+          "uid": "quantlab-prometheus",
+          "type": "prometheus"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "等待派发",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_queued{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "运行中",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_running{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "等待超过 5 分钟",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_delayed{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "最长等待",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(max(quantlab_backtest_oldest_wait_seconds{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "窗口内完成",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-backtest-window"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-backtest-window"
+          },
+          "expr": "outcomes_completed{start=\"${__from}\",end=\"${__to}\",pool=\"${pool_type:raw}\"}",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "窗口内失败",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-backtest-window"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-backtest-window"
+          },
+          "expr": "outcomes_failed{start=\"${__from}\",end=\"${__to}\",pool=\"${pool_type:raw}\"}",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "窗口内取消",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-backtest-window"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-backtest-window"
+          },
+          "expr": "outcomes_cancelled{start=\"${__from}\",end=\"${__to}\",pool=\"${pool_type:raw}\"}",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "窗口内成功率（不含取消）",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-backtest-window"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 4,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-backtest-window"
+          },
+          "expr": "outcomes_success_ratio{start=\"${__from}\",end=\"${__to}\",pool=\"${pool_type:raw}\"}",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "活跃 Worker",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_workers_active{environment=\"$environment\",worker_instance=~\"${worker_instance:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "配置 Worker",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_workers_configured{environment=\"$environment\",worker_instance=~\"${worker_instance:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "槽位利用率",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_workers_active{environment=\"$environment\",worker_instance=~\"${worker_instance:raw}\"}) / (sum(quantlab_backtest_workers_configured{environment=\"$environment\",worker_instance=~\"${worker_instance:raw}\"}) > 0)) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "距上次采集（超过 60 秒失效）",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 8,
+        "w": 6,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "time()-max(quantlab_backtest_last_success_seconds{environment=\"$environment\"})",
+          "legendFormat": "",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "每分钟终态数",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(60 * sum by(status)(rate(quantlab_backtest_finished_total{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"}[$__rate_interval]))) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "{{status}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "失败分类 · 累计",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum by(code,stage) (quantlab_backtest_failures_total{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "{{stage}} · {{code}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "阶段耗时 P50",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(histogram_quantile(0.5,sum by(le,stage)(rate(quantlab_backtest_duration_seconds_bucket{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"}[$__rate_interval])))) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "{{stage}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "阶段耗时 P95",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(histogram_quantile(0.95,sum by(le,stage)(rate(quantlab_backtest_duration_seconds_bucket{environment=\"$environment\",pool_type=~\"${pool_type:raw}\"}[$__rate_interval])))) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "{{stage}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "title": "主机 CPU",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(1-avg(rate(node_cpu_seconds_total{environment=\"$environment\",mode=\"idle\"}[$__rate_interval]))) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "CPU",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "title": "主机内存",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(1-avg(node_memory_MemAvailable_bytes{environment=\"$environment\"} / node_memory_MemTotal_bytes{environment=\"$environment\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "内存",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "title": "回测进程常驻内存",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "(sum(quantlab_backtest_rss_bytes{environment=\"$environment\"})) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "RSS",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "title": "数据库负载",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 36,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-prometheus"
+          },
+          "expr": "({__name__=~\"quantlab_backtest_db_waiting|quantlab_backtest_db_active\",environment=\"$environment\"}) and on() (time() - max(quantlab_backtest_last_success_seconds{environment=\"$environment\"}) <= 60)",
+          "legendFormat": "{{__name__}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "title": "失败诊断 · 当前时间范围",
+      "type": "logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "quantlab-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 44,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "暂无数据"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "quantlab-loki"
+          },
+          "expr": "{unit=\"quantlab@backtest.service\"} |= \"diagnostic_id=\" | regexp `diagnostic_id=(?P<diagnostic>[0-9a-f-]{16,64})` | diagnostic!=\"\" | line_format \"{{.diagnostic}}\"",
+          "legendFormat": "",
+          "instant": false,
+          "range": true
+        }
+      ]
+    }
+  ]
+}

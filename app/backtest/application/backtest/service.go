@@ -68,6 +68,7 @@ type Service interface {
 
 // Dependencies bundles the ports the service needs.
 type Dependencies struct {
+	OpenFrozen        func(context.Context, *backtestjob.BacktestJob) (dommarket.Provider, error)
 	VerifyCoverage    func(context.Context, *backtestjob.BacktestJob) error
 	IndicatorVersions interface {
 		LatestIndicatorRevision(context.Context) (string, error)
@@ -100,9 +101,10 @@ type Dependencies struct {
 }
 
 type service struct {
-	deps   Dependencies
-	runMu  sync.Mutex
-	active map[int64]activeRun
+	signals signalCache
+	deps    Dependencies
+	runMu   sync.Mutex
+	active  map[int64]activeRun
 }
 
 type activeRun struct {

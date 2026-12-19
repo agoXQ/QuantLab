@@ -91,7 +91,7 @@ func (s Store) Accept(ctx context.Context, p Principal, id string, hash []byte, 
 		if e != nil {
 			return Operation{}, e
 		}
-		e = tx.QueryRowContext(ctx, `UPDATE mcp.run_preview SET command_id=$1 WHERE id=$2 AND grant_id=$3 AND digest=$4 AND expires_at>$5 AND command_id IS NULL RETURNING id`, key, c.Preview, p.Grant, c.Digest, at).Scan(new(string))
+		e = tx.QueryRowContext(ctx, `UPDATE mcp.run_preview SET command_id=$1 WHERE id=$2 AND grant_id=$3 AND digest=$4 AND expires_at>$5 AND command_id IS NULL AND release_due IS NULL RETURNING id`, key, c.Preview, p.Grant, c.Digest, at).Scan(new(string))
 		if e == sql.ErrNoRows {
 			return Operation{}, Stale
 		}
@@ -115,7 +115,7 @@ func (s Store) Accept(ctx context.Context, p Principal, id string, hash []byte, 
 		return Operation{}, e
 	}
 	if run {
-		_, e = tx.ExecContext(ctx, `INSERT INTO mcp.usage_ledger(command_id,owner_id,grant_id,period,state) VALUES($1,$2,$3,($4::timestamptz AT TIME ZONE 'Asia/Shanghai')::date,'held')`, key, p.Owner, p.Grant, at)
+		_, e = tx.ExecContext(ctx, `INSERT INTO mcp.usage_ledger(command_id,owner_id,grant_id,period,state,settlement_version) VALUES($1,$2,$3,($4::timestamptz AT TIME ZONE 'Asia/Shanghai')::date,'held',2)`, key, p.Owner, p.Grant, at)
 		if e != nil {
 			return Operation{}, e
 		}
@@ -128,7 +128,7 @@ func (s Store) Accept(ctx context.Context, p Principal, id string, hash []byte, 
 func (s Store) ClaimCompute(ctx context.Context) (Operation, error) { return s.claim(ctx, true) }
 func (s Store) Overdue(ctx context.Context) (int, error) {
 	var count int
-	e := s.DB.QueryRowContext(ctx, "SELECT count(*) FROM mcp.usage_ledger WHERE state='held' AND created_at<now()-interval '5 minutes'").Scan(&count)
+	e := s.DB.QueryRowContext(ctx, "SELECT count(*) FROM mcp.usage_ledger WHERE state='held' AND job_id IS NULL AND created_at<now()-interval '5 minutes'").Scan(&count)
 	return count, e
 }
 

@@ -79,6 +79,18 @@ func (l *ListBacktestsLogic) ListBacktests(in *pb.ListBacktestsRequest) (*pb.Lis
 			pbJobs = append(pbJobs, jobToProto(job))
 		}
 	}
+	projectQuota(l.ctx, l.svcCtx.DB, userID, pbJobs)
+	var active []int64
+	for _, j := range pbJobs {
+		switch j.Status {
+		case "CREATED", "QUEUED", "RUNNING":
+			active = append(active, j.Id)
+		}
+	}
+	samples := Scheduling(l.ctx, l.svcCtx.DB, userID, active)
+	for _, j := range pbJobs {
+		j.Scheduling = samples[j.Id]
+	}
 	out := &pb.ListBacktestsResponse{SupportedPlanVersion: 2, Jobs: pbJobs}
 	if more {
 		out.Cursor = &common.Cursor{HasMore: true, NextCursor: strconv.FormatInt(jobs[len(jobs)-1].ID, 10)}

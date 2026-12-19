@@ -8,7 +8,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/lib/pq"
 	"os"
+	"slices"
 	"strings"
 	"time"
 )
@@ -18,8 +20,28 @@ import (
 var projections = map[string]string{
 	"orders": `SELECT (submitted_at AT TIME ZONE 'Asia/Shanghai')::date AS day,id k,stock_code symbol,
  jsonb_build_object('order_id',id::text,'side',side,'quantity',quantity,'status',status,'reason',reason,'limit_price',limit_price,'filled_price',filled_price,'filled_qty',filled_qty) body FROM backtest_order WHERE job_id=$1`,
-	"trades": `SELECT (trade_time AT TIME ZONE 'Asia/Shanghai')::date AS day,id k,stock_code symbol,
- jsonb_build_object('trade_id',id::text,'order_id',order_id::text,'side',side,'quantity',quantity,'price',price,'commission',commission,'stamp_duty',stamp_duty,'slippage',slippage) body FROM backtest_trade WHERE job_id=$1`,
+	"trades": `WITH signed AS (
+ SELECT *, (trade_time AT TIME ZONE 'Asia/Shanghai')::date AS day,
+ CASE side WHEN 'BUY' THEN quantity WHEN 'SELL' THEN -quantity END AS shares
+ FROM backtest_trade WHERE job_id=$1 AND ($4='' OR stock_code=$4)
+ ), balances AS (
+ SELECT *,sum(shares) OVER w AS balance FROM signed
+ WINDOW w AS (PARTITION BY stock_code ORDER BY trade_time,id ROWS UNBOUNDED PRECEDING)
+ ), numbered AS (
+ SELECT *,count(*) FILTER(WHERE balance=shares) OVER w AS cycle,
+ bool_and(balance>=0 AND shares IS NOT NULL AND quantity>0) OVER w AS valid
+ FROM balances WINDOW w AS (PARTITION BY stock_code ORDER BY trade_time,id ROWS UNBOUNDED PRECEDING)
+ ), cycles AS (
+ SELECT *,first_value(id) OVER w AS opening_id, min(day) OVER w AS opened,
+ max(day) OVER w AS last_day,bool_or(balance=0) OVER w AS closed,
+ sum(-shares*price-commission-stamp_duty) OVER w AS pnl
+ FROM numbered WINDOW w AS (PARTITION BY stock_code,cycle ORDER BY trade_time,id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
+ )
+ SELECT day,id k,stock_code symbol,
+ jsonb_build_object('trade_id',id::text,'order_id',order_id::text,'side',side,'quantity',quantity,'price',price,'commission',commission,'stamp_duty',stamp_duty,'slippage',slippage,
+ 'cycle_id',CASE WHEN valid THEN stock_code||'/'||opening_id::text END,
+ 'partial_cycle',NOT valid OR NOT closed OR opened<$2::date OR last_day>$3::date,
+ 'cycle_net_pnl',CASE WHEN valid AND balance=0 AND opened>=$2::date THEN pnl END) body FROM cycles`,
 	"positions": `SELECT trade_date AS day,idx k,p->>'stock_code' symbol,
  jsonb_build_object('quantity',p->'quantity','cost_price',p->'cost_price','market_price',p->'market_price','market_value',p->'market_value') body
  FROM backtest_portfolio_snapshot CROSS JOIN LATERAL jsonb_array_elements(nullif(positions,'null'::jsonb)) WITH ORDINALITY a(p,idx) WHERE job_id=$1`,
@@ -55,11 +77,11 @@ func (s *BacktestServiceServer) details(ctx context.Context, x *evidence, q *pb.
 		return reason("INVALID_INPUT")
 	}
 	db := s.svcCtx.DB
-	var allowed bool
-	if e := db.QueryRowContext(ctx, "SELECT EXISTS(SELECT FROM backtest_evidence_access WHERE owner_id=$1 AND $2=ANY(kinds) AND expires_at>now())", x.j.UserID, q.Kind).Scan(&allowed); e != nil {
+	kinds, err := s.activeKinds(ctx, x.j.UserID)
+	if err != nil {
 		return nil, unavailable
 	}
-	if !allowed {
+	if !slices.Contains(kinds, q.Kind) {
 		return reason("PERMISSION_REQUIRED")
 	}
 	binding := fingerprint([]any{x.j.UserID, q.ClientId, q.JobId, q.Kind, q.Symbol, start, end, x.report.GeneratedAt})
@@ -119,7 +141,23 @@ func (s *BacktestServiceServer) details(ctx context.Context, x *evidence, q *pb.
 			}
 		}
 	}
-	return response(fields{"job_id": fmt.Sprint(q.JobId), "kind": q.Kind, "availability": availability, "items": items, "count": len(items), "has_more": next != "", "next_cursor": next, "truncated": next != "", "units": fields{"quantity": "shares", "price": "CNY/share", "money": "CNY"}})
+	// A page can be blocked on a relation longer than the remaining grant.
+	// Discard the entire projection when the grant changes during the read.
+	current, err := s.activeKinds(ctx, x.j.UserID)
+	if err != nil {
+		return nil, unavailable
+	}
+	if !slices.Contains(current, q.Kind) {
+		return reason("PERMISSION_REQUIRED")
+	}
+	kinds = current
+	missing := []string{}
+	for _, kind := range []string{"orders", "trades", "positions", "explanations"} {
+		if !slices.Contains(kinds, kind) {
+			missing = append(missing, kind)
+		}
+	}
+	return response(fields{"unverifiable_kinds": missing, "job_id": fmt.Sprint(q.JobId), "kind": q.Kind, "availability": availability, "items": items, "count": len(items), "has_more": next != "", "next_cursor": next, "truncated": next != "", "units": fields{"quantity": "shares", "price": "CNY/share", "money": "CNY"}})
 }
 
 func evidenceQuery(projection string) string {
@@ -131,4 +169,22 @@ func evidenceQuery(projection string) string {
  FROM (SELECT * FROM bounded ORDER BY day,k LIMIT $9) p
  CROSS JOIN (SELECT day,k FROM bounded ORDER BY day DESC,k DESC LIMIT 1) last
  ORDER BY p.day,p.k`
+}
+
+func (s *BacktestServiceServer) activeKinds(ctx context.Context, owner int64) ([]string, error) {
+	var kinds pq.StringArray
+	err := s.svcCtx.DB.QueryRowContext(ctx, `SELECT ARRAY(SELECT DISTINCT k FROM backtest_evidence_access CROSS JOIN LATERAL unnest(kinds) k WHERE owner_id=$1 AND expires_at>now() AND k IN ('orders','trades','positions','explanations') ORDER BY k)`, owner).Scan(&kinds)
+	return kinds, err
+}
+
+func (s *BacktestServiceServer) EvidencePermissions(ctx context.Context, q *pb.EvidencePermissionsRequest) (*pb.EvidencePermissionsResponse, error) {
+	id := s.owner(ctx, q)
+	if id <= 0 {
+		return nil, unavailable
+	}
+	kinds, err := s.activeKinds(ctx, id)
+	if err != nil {
+		return nil, unavailable
+	}
+	return &pb.EvidencePermissionsResponse{Kinds: kinds}, nil
 }

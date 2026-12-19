@@ -75,6 +75,7 @@ func nested(k string) *schema {
 	case "options":
 		return record("V2 可指定股票池、本金、费用、滑点及质量模式，可轮询预检，不得覆盖交易计划。", fields{
 			"data_quality_mode": textField("默认 strict。research 显式排除行情缺失证券，提交前核对排除项和偏差。", "strict", "research"),
+			"retry_of_job_id":   {Type: "string", Pattern: "^[1-9][0-9]{0,18}$", Description: "仅重试本人失败任务，保持原策略、日期、输入和费用，不能同时覆盖运行选项。"},
 			"preflight_id":      {Type: "string", Pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", Description: "轮询时填写上次返回的预检编号，其余参数保持原样。"},
 			"commission_rate":   {Type: "number", Minimum: ptr(0.000001), Maximum: ptr(1.0), Description: "佣金率，正小数，最多六位小数。"},
 			"min_commission":    {Type: "number", Minimum: ptr(0.0), Maximum: ptr(1e12), Description: "单笔最低佣金（元），最多两位小数。"},

@@ -56,6 +56,12 @@ type BacktestJob struct {
 // the aggregate root rather than promoted to a sibling because they are
 // always loaded together and never mutated independently.
 type Config struct {
+	SnapshotID         string                         `json:"snapshot_id,omitempty"`
+	RetryOfJobID       int64                          `json:"retry_of_job_id,omitempty"`
+	SnapshotFormat     int                            `json:"snapshot_format,omitempty"`
+	Execution          *Execution                     `json:"execution,omitempty"`
+	ComparisonProof    string                         `json:"comparison_proof_v1,omitempty"`
+	RequiredBars       int                            `json:"required_bars,omitempty"`
 	Sessions           *replaydata.Sessions           `json:"verified_sessions,omitempty"`
 	ResearchIndex      bool                           `json:"research_index,omitempty"`
 	Sample             *SampleSelection               `json:"sample_selection,omitempty"`

@@ -8,8 +8,13 @@ import (
 	"errors"
 	"fmt"
 	app "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	jobmodel "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	dm "github.com/agoXQ/QuantLab/app/backtest/domain/matching"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/security"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/trade"
+	frozenstore "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
 	"github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
 	queue "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory"
 	pg "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres"
@@ -21,19 +26,23 @@ import (
 	mp "github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/transport"
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 	"github.com/google/uuid"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/connectivity"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/test/bufconn"
+	"google.golang.org/protobuf/reflect/protoreflect"
 	"net"
 	"net/http/httptest"
 	"os"
 	"os/exec"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -116,7 +125,19 @@ type researchSource struct {
 	v *strategysync.StrategySnapshot
 }
 
-func (r researchSource) Resolve(_ context.Context, _, _ int64) (*strategysync.StrategySnapshot, error) {
+func (r researchSource) Resolve(_ context.Context, sid, vid int64) (*strategysync.StrategySnapshot, error) {
+	if vid == 98 {
+		v := *r.v
+		v.VersionID = vid
+		v.FormulaText = "CLOSE + ("
+		return &v, nil
+	}
+	if sid == 1 && vid == 61 {
+		other := *r.v
+		other.VersionID = vid
+		other.FormulaText = "CLOSE > REF(HHV(HIGH,60),1)"
+		return &other, nil
+	}
 	return r.v, nil
 }
 func (r researchSource) LatestDataVersion(context.Context) (string, error) { return "price-test", nil }
@@ -134,14 +155,49 @@ func (d *dropped) CreateFromPreview(ctx context.Context, q *bt.ResearchCommand, 
 	}
 	return r, e
 }
+
+type revisionMatcher struct {
+	dm.Engine
+	afterTrade func()
+}
+
+func (r *revisionMatcher) Match(o []*order.Order, b map[string]dm.BarSnapshot, c dm.CostConfig) ([]*trade.Trade, []*order.Order) {
+	trades, orders := r.Engine.Match(o, b, c)
+	if len(trades) > 0 && r.afterTrade != nil {
+		r.afterTrade()
+		r.afterTrade = nil
+	}
+	return trades, orders
+}
+
+type proofChange string
+
+func (d proofChange) Error() string { return "INPUT_SNAPSHOT_CHANGED: /private/secret_token" }
+func (d proofChange) Difference() (string, string, string, string, string, int64) {
+	return string(d), "2024-04-01", "2024-04-12", "sha256:" + strings.Repeat("a", 64), "sha256:" + strings.Repeat("b", 64), 2
+}
+
+type ackLoss struct{ bt.BacktestServiceClient }
+
+func (a ackLoss) SettleResearch(c context.Context, q *bt.ResearchSettlement, opts ...grpc.CallOption) (*bt.TerminalReceipt, error) {
+	r, e := a.BacktestServiceClient.SettleResearch(c, q, opts...)
+	if e == nil && q.Decision != "" {
+		return nil, context.DeadlineExceeded
+	}
+	return r, e
+}
 func TestResearchRun(t *testing.T) {
 	t.Setenv("MCP_SAVE_SECRET", strings.Repeat("m", 32))
 	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("s", 32))
 	ctx := t.Context()
 	db := researchDB(t)
-	wire := researchTLS(t, db, 913, 5)
+	budget := 5
+	if os.Getenv("QL_QUOTA_MATRIX") == "1" {
+		budget = 20
+	}
+	wire := researchTLS(t, db, 913, budget)
 	journey := researchTLS(t, db, 914, 2)
-	wire.login(t, 5, "")
+	wire.login(t, budget, "")
 	s, p := wire.store, wire.principal
 	check(t, market.EnsureSchema(ctx, db))
 	runSQL := func(q string, a ...any) { t.Helper(); _, e := db.Exec(q, a...); check(t, e) }
@@ -197,8 +253,63 @@ func TestResearchRun(t *testing.T) {
 	fx.formula.SetBars("000001", formulaBars(bars))
 	source := researchSource{&strategysync.StrategySnapshot{StrategyID: 1, VersionID: 2, AuthorID: p.Owner, FormulaText: "CLOSE > 1", FormulaProfile: "tdx_daily_v1"}}
 	repo := pg.NewJobRepository(db)
-	engine := app.NewService(app.Dependencies{VerifyCoverage: svc.VerifyCoverage(db, "pre"), Jobs: repo, Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db), Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db), Explains: pg.NewExplainRepository(db), Executor: fx.executor, Matching: matching.NewNextOpenEngine(matching.EngineConfig{}), MarketData: fx.provider, MarketVersions: source, Securities: security.StaticSource{Codes: []string{"000001"}}})
+	verify := svc.VerifyCoverage(db, "pre", db)
+	fault := os.Getenv("QL_FREEZE_FAULT")
+	calls := 0
+	var disconnect int64
+	matcher := &revisionMatcher{Engine: matching.NewNextOpenEngine(matching.EngineConfig{})}
+	var beforeVerify func()
+	var failAfterSave, failBefore int64
+	inject := map[int64]string{}
+	engine := app.NewService(app.Dependencies{VerifyCoverage: func(c context.Context, j *jobmodel.BacktestJob) error {
+		if j.ID == failBefore {
+			return errors.Join(proofChange("market_block"), proofChange("coverage_digest"))
+		}
+		if j.ID == failAfterSave && j.Config.Execution != nil && j.Config.Execution.Stage == "POST_RUN_VERIFICATION" {
+			var visible bool
+			check(t, db.QueryRow("select exists(select from backtest_report where job_id=$1)", j.ID).Scan(&visible))
+			if visible {
+				t.Fatal("uncommitted report visible")
+			}
+			return fmt.Errorf("read /private/secret_token: %w", context.DeadlineExceeded)
+		}
+		if cause := inject[j.ID]; cause != "" {
+			return errors.New(cause)
+		}
+		calls++
+		if j.ID == disconnect {
+			c, cancel := context.WithDeadline(c, time.Now().Add(-time.Second))
+			defer cancel()
+			return verify(c, j)
+		}
+		if beforeVerify != nil && calls%2 == 0 {
+			beforeVerify()
+			beforeVerify = nil
+		}
+		if fault != "" && (calls == 1 && strings.HasPrefix(fault, "pre") || calls == 2 && strings.HasPrefix(fault, "post")) {
+			switch strings.Split(fault, "-")[1] {
+			case "changed":
+				x := *j
+				x.Config.CoverageDigest = "changed"
+				return verify(c, &x)
+			case "missing":
+				x := *j
+				x.Config.SnapshotID = "missing"
+				return verify(c, &x)
+			case "corrupt":
+				runSQL("UPDATE replay_block SET payload='bad'")
+				return verify(c, j)
+			case "timeout":
+				expired, cancel := context.WithDeadline(c, time.Now().Add(-time.Second))
+				defer cancel()
+				return verify(expired, j)
+			}
+		}
+		return verify(c, j)
+	}, OpenFrozen: (frozenstore.Store{DB: db}).Open, Jobs: repo, Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db), Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db), Explains: pg.NewExplainRepository(db), Executor: fx.executor, Matching: matcher, MarketData: fx.provider, MarketVersions: source, Securities: security.StaticSource{Codes: []string{"000001"}}})
 	l := bufconn.Listen(1 << 20)
+	var active atomic.Pointer[bufconn.Listener]
+	active.Store(l)
 	// Exercise one slow call per path, without changing subsequent retries.
 	delayed := map[string]bool{bt.BacktestService_Preflight_FullMethodName: true, bt.BacktestService_CreateFromPreview_FullMethodName: true}
 	var mu sync.Mutex
@@ -230,7 +341,7 @@ func TestResearchRun(t *testing.T) {
 	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(sc))
 	go g.Serve(l)
 	defer g.Stop()
-	conn, e := grpc.NewClient("passthrough:///local", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return l.Dial() }))
+	conn, e := grpc.NewClient("passthrough:///local", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return active.Load().Dial() }))
 	check(t, e)
 	defer conn.Close()
 	client := bt.NewBacktestServiceClient(conn)
@@ -241,6 +352,15 @@ func TestResearchRun(t *testing.T) {
 		t.Helper()
 		r, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: in})
 		check(t, e)
+		if r.IsError && strings.Contains(fmt.Sprint(r.StructuredContent), "RATE_LIMITED") {
+			select {
+			case <-ctx.Done():
+				t.Fatal(ctx.Err())
+			case <-time.After(61 * time.Second):
+			}
+			r, e = cs.CallTool(ctx, &mcp.CallToolParams{Name: name, Arguments: in})
+			check(t, e)
+		}
 		if r.IsError {
 			t.Fatal(name, r.StructuredContent)
 		}
@@ -368,6 +488,66 @@ func TestResearchRun(t *testing.T) {
 		t.Error("long expression truncated to default 60 bars")
 	}
 	source.v.FormulaText = "CLOSE > 1"
+	// Poll the same peer group, preserving the inputs bound to each ticket.
+	batchReady := func(inputs ...obj) []any {
+		queries := make([]obj, len(inputs))
+		for i, in := range inputs {
+			q := obj{}
+			for k, v := range in {
+				q[k] = v
+			}
+			opts := obj{}
+			if old, ok := in["options"].(obj); ok {
+				for k, v := range old {
+					opts[k] = v
+				}
+			}
+			q["options"] = opts
+			queries[i] = q
+		}
+		results := make([]any, len(inputs))
+		for round := 0; round < 50; round++ {
+			items := call("backtest_batch_preview", obj{"previews": queries})["items"].([]any)
+			pending := false
+			for i, v := range items {
+				if results[i] != nil {
+					continue
+				}
+				item := v.(obj)
+				if item["reason"] == "PREFLIGHT_PENDING" {
+					pending = true
+					queries[i]["options"].(obj)["preflight_id"] = item["preflight_id"]
+				} else {
+					results[i] = v
+				}
+			}
+			if !pending {
+				return results
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+		t.Fatal("batch preview did not finish")
+		return nil
+	}
+	if os.Getenv("QL_WARMUP") == "1" {
+		peer := obj{"strategy_id": "1", "version_id": "61", "start": cov.Start, "end": cov.End}
+		group := func() []any {
+			return batchReady(args, peer)
+		}
+		for i, v := range group() {
+			x := v.(obj)
+			if x["can_submit"] != true || x["effective_bars"] != float64(61) || x["required_bars"] != float64(60+i) || x["coverage"].(obj)["warmup_start"] != "2024-01-31" {
+				t.Fatalf("window %d required=%v effective=%v cov=%v reason=%v", i, x["required_bars"], x["effective_bars"], x["coverage"].(obj)["warmup_start"], x["reason"])
+			}
+		}
+		runSQL("delete from market_bar where trade_date='2024-01-31'")
+		for _, v := range group() {
+			if v.(obj)["can_submit"] != false {
+				t.Fatal("insufficient warmup admitted")
+			}
+		}
+		runSQL("insert into market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) values('000001','2024-01-31','day',10,11,9,10,100,'price-test')")
+	}
 	submit := func() obj {
 		v := preview()
 		if v["valid"] != true || v["can_submit"] != true || v["remaining"].(float64) < 1 {
@@ -389,8 +569,306 @@ func TestResearchRun(t *testing.T) {
 		t.Fatal("batch partial", batch)
 	}
 	batchFirst := batch["items"].([]any)[0].(obj)
+	for i := 0; i < 50 && batchFirst["reason"] == "PREFLIGHT_PENDING"; i++ {
+		time.Sleep(50 * time.Millisecond)
+		poll := obj{}
+		for k, v := range args {
+			poll[k] = v
+		}
+		options := obj{}
+		if old, ok := args["options"].(obj); ok {
+			for k, v := range old {
+				options[k] = v
+			}
+		}
+		options["preflight_id"] = batchFirst["preflight_id"]
+		poll["options"] = options
+		batchFirst = call("backtest_batch_preview", obj{"previews": []any{poll}})["items"].([]any)[0].(obj)
+	}
 	if batchFirst["can_submit"] != true {
 		t.Fatal("batch preview", batchFirst)
+	}
+	if os.Getenv("QL_QUOTA_MIXED") == "1" {
+		runSQL("INSERT INTO security(stock_code,listing_date) VALUES ('000003','2023-01-01')")
+		broken := obj{"strategy_id": "1", "version_id": "98", "start": cov.Start, "end": cov.End}
+		gap := obj{"strategy_id": "1", "version_id": "2", "start": cov.Start, "end": cov.End, "options": obj{"universe": []string{"000003"}}}
+		items := batchReady(broken, gap, args, args)
+		for i, row := range items {
+			if (row.(obj)["can_submit"] == true) != (i >= 2) {
+				t.Fatal(i, row)
+			}
+		}
+		if n, e := s.Balance(ctx, p); e != nil || n != 5 {
+			t.Fatal(n, e)
+		}
+		runs := []any{}
+		for _, row := range items[2:] {
+			v := row.(obj)
+			runs = append(runs, obj{"operation_id": uuid.NewString(), "preview_id": v["preview_id"], "digest": v["digest"]})
+		}
+		runSQL("UPDATE backtest_preflight SET expires_at=now()-interval '1 hour' WHERE id=$1", runs[0].(obj)["preview_id"])
+		call("backtest_batch_run", obj{"runs": runs})
+		for range 2 {
+			check(t, transport.DispatchCompute(ctx, s, client))
+		}
+		expired, valid := op(runs[0].(obj)), op(runs[1].(obj))
+		for _, row := range append(items[:2:2], expired) {
+			action, _ := row.(obj)["next_action"].(string)
+			if action == "" {
+				t.Errorf("no corrective action for %v", row.(obj)["reason"])
+			}
+		}
+		if expired["reservation"] != "released" || valid["job_id"] == nil {
+			t.Fatal(expired, valid)
+		}
+		if n, e := s.Balance(ctx, p); e != nil || n != 4 {
+			t.Fatal(n, e)
+		}
+		var jobs int
+		check(t, db.QueryRow("SELECT count(*) FROM backtest_job WHERE user_id=$1", p.Owner).Scan(&jobs))
+		if jobs != 1 {
+			t.Fatal(jobs)
+		}
+		return
+	}
+	if os.Getenv("QL_QUOTA_RACE") == "1" {
+		// The unchanged principal starts with five slots after all preflight rejections.
+		if n, e := s.Balance(ctx, p); e != nil || n != 5 {
+			t.Fatal("preflight charged", n, e)
+		}
+		for _, first := range []string{"CANCELLED", "RUNNING", "FAILED", "COMPLETED"} {
+			input := submit()
+			check(t, transport.DispatchCompute(ctx, s, client))
+			id, e := repo.NextDelivery(ctx)
+			check(t, e)
+			j, e := repo.Get(ctx, id)
+			check(t, e)
+			check(t, j.MarkRunning(time.Now()))
+			cancelRun := func() error {
+				q := &bt.ResearchCommand{Action: "backtest_cancel", CommandId: uuid.NewString(), JobId: id}
+				_, e := client.CancelByCommand(privatecommand.Sign(ctx, p.Owner, q), q)
+				return e
+			}
+			if first == "FAILED" || first == "COMPLETED" {
+				ok, e := repo.ClaimRun(ctx, j)
+				check(t, e)
+				if !ok {
+					t.Fatal("lost claim")
+				}
+			}
+			tx, e := db.Begin()
+			check(t, e)
+			defer tx.Rollback()
+			_, e = tx.Exec("update backtest_job set status=$2::varchar,error_message=case when $2::varchar='FAILED' then 'DATABASE_UNAVAILABLE' end where id=$1", id, first)
+			check(t, e)
+			if first == "RUNNING" {
+				_, e = tx.Exec("update backtest_dispatch set generation=1 where job_id=$1", id)
+				check(t, e)
+			}
+			blocked := make(chan error, 1)
+			go func() {
+				if first == "CANCELLED" {
+					ok, e := repo.ClaimRun(ctx, j)
+					if ok {
+						e = errors.New("revived cancelled job")
+					}
+					blocked <- e
+					return
+				}
+				blocked <- cancelRun()
+			}()
+			waitFor(t, 4*time.Second, 10*time.Millisecond, func() bool {
+				var b bool
+				check(t, db.QueryRow("select exists(select from pg_stat_activity where datname=current_database() and wait_event_type='Lock' and query ilike '%backtest_job%')").Scan(&b))
+				return b
+			}, "terminal callback did not block")
+			check(t, tx.Commit())
+			check(t, <-blocked)
+			check(t, transport.ReconcileTerminal(ctx, s, client))
+			want := "consumed"
+			if first == "CANCELLED" || first == "FAILED" {
+				want = "released"
+			}
+			if op(input)["reservation"] != want {
+				t.Fatal(first, op(input))
+			}
+		}
+		if n, e := s.Balance(ctx, p); e != nil || n != 3 {
+			t.Fatal(n, e)
+		}
+		return
+	}
+	if os.Getenv("QL_OUTAGE") == "1" {
+		r := submit()
+		// Roll the fixture back to the v1 settlement trigger BEFORE dispatch.
+		runSQL("update mcp.usage_ledger set settlement_version=1 where owner_id=$1", p.Owner)
+		check(t, transport.DispatchCompute(ctx, s, client))
+		id, e := repo.NextDelivery(ctx)
+		check(t, e)
+		var supported bool
+		check(t, db.QueryRow("select to_regprocedure('mcp.manage_inflight(uuid,bigint,bigint)') is not null").Scan(&supported))
+		if !supported {
+			t.Fatal("legacy in-flight debit cannot be enrolled")
+		}
+		var command string
+		check(t, db.QueryRow("select command_id from backtest_command_receipt where job_id=$1 and action='backtest_run'", id).Scan(&command))
+		for _, owner := range []int64{914, p.Owner, p.Owner} {
+			var ok bool
+			check(t, db.QueryRow("select mcp.manage_inflight($1,$2,$3)", command, owner, id).Scan(&ok))
+			if ok != (owner == p.Owner) {
+				t.Fatal("inflight binding", owner, ok)
+			}
+		}
+		inject[id] = "EXECUTION_FAILED"
+		if e = engine.RunQueued(ctx, id); e == nil {
+			t.Fatal("expected unknown failure")
+		}
+		offline := s
+		offline.DB, e = sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
+		check(t, e)
+		check(t, offline.DB.Close())
+		if err := transport.ReconcileTerminal(ctx, offline, client); err == nil {
+			t.Fatal("offline settlement appeared successful")
+		}
+		var adjustments int
+		check(t, db.QueryRow("select count(*) from mcp.audit_events where owner_id=$1 and usage_delta=-1", p.Owner).Scan(&adjustments))
+		if adjustments != 0 {
+			t.Fatal("premature credit")
+		}
+		// The terminal event can now reconcile the original debit.
+		check(t, transport.ReconcileTerminal(ctx, s, client))
+		if op(r)["reservation"] != "pending" {
+			t.Fatal("premature refund", op(r))
+		}
+		runSQL("update backtest_terminal set cause='DATABASE_UNAVAILABLE' where job_id=$1", id)
+		again := func() { runSQL("update mcp.usage_ledger set next_check=now() where job_id=$1", id) }
+		again()
+		inspect := &bt.ResearchSettlement{CommandId: command, JobId: id}
+		receipt, e := client.SettleResearch(privatecommand.Sign(ctx, p.Owner, inspect), inspect)
+		check(t, e)
+		for _, key := range []string{"event_id", "owner_id", "command_id", "job_id", "occurred_at"} {
+			f := receipt.ProtoReflect().Descriptor().Fields().ByName(protoreflect.Name(key))
+			if f == nil || !receipt.ProtoReflect().Has(f) {
+				t.Errorf("missing receipt evidence %s", key)
+			}
+		}
+		if e := transport.ReconcileTerminal(ctx, s, ackLoss{client}); !errors.Is(e, context.DeadlineExceeded) {
+			t.Fatal("not interrupted", e)
+		}
+		var attempts int
+		check(t, db.QueryRow("select coalesce((to_jsonb(l)->>'delivery_failures')::int,0) from mcp.usage_ledger l where job_id=$1", id).Scan(&attempts))
+		if attempts != 1 {
+			t.Errorf("lost ack not rescheduled %d", attempts)
+		}
+		again()
+		check(t, transport.ReconcileTerminal(ctx, s, client))
+		var delay int
+		check(t, db.QueryRow("select coalesce((to_jsonb(l)->>'delivery_failures')::int,0) from mcp.usage_ledger l where job_id=$1", id).Scan(&delay))
+		if delay != 0 {
+			t.Fatal("retry not reset", delay)
+		}
+		var cmd string
+		var rev, comp int
+		check(t, db.QueryRow("select command_id,settlement_revision,(select count(*) from mcp.audit_events where owner_id=$2 and usage_delta=-1) from mcp.usage_ledger where job_id=$1 and acknowledged", id, p.Owner).Scan(&cmd, &rev, &comp))
+		var net int
+		check(t, db.QueryRow("select sum(usage_delta) from mcp.audit_events where owner_id=$1", p.Owner).Scan(&net))
+		if net != 0 {
+			t.Fatal("net after recovery", net)
+		}
+		if rev != 2 || comp != 1 || op(r)["reservation"] != "refunded" {
+			t.Fatal(rev, comp, op(r))
+		}
+		for _, v := range []int64{1, 2} {
+			q := &bt.ResearchSettlement{CommandId: cmd, JobId: id, Generation: 1, Decision: "pending", SettlementRevision: v}
+			if _, e := client.SettleResearch(privatecommand.Sign(ctx, p.Owner, q), q); e == nil {
+				t.Fatal("accepted stale or conflicting state", v)
+			}
+		}
+		web, e := client.GetBacktest(metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", fmt.Sprint(p.Owner))), &bt.GetBacktestRequest{JobId: id})
+		check(t, e)
+		if web.Job.QuotaStatus != "refunded" {
+			t.Fatal(web.Job.QuotaStatus)
+		}
+		return
+	}
+	if budget == 20 {
+		checkpoint := func(held, used int) {
+			t.Helper()
+			var h, u, d, g, reports, audit int
+			check(t, db.QueryRow(`select count(*) filter(where state='held'),count(*) filter(where state='consumed'),
+ count(*) filter(where state!='released' and period=(now() at time zone 'Asia/Shanghai')::date),
+ count(*) filter(where state!='released' and grant_id=$2),
+ (select count(*) from backtest_report r join backtest_job j on r.job_id=j.id where j.user_id=$1),
+ (select coalesce(sum(usage_delta),0) from mcp.audit_events where owner_id=$1)
+ from mcp.usage_ledger where owner_id=$1`, p.Owner, p.Grant).Scan(&h, &u, &d, &g, &reports, &audit))
+			n, e := s.Balance(ctx, p)
+			check(t, e)
+			if h != held || u != used || d != held+used || g != d || n != 20-d || reports != u || audit != u {
+				t.Fatalf("checkpoint %d/%d: held=%d consumed=%d day=%d grant=%d left=%d reports=%d audit=%d", held, used, h, u, d, g, n, reports, audit)
+			}
+		}
+		checkpoint(0, 0)
+		batchRun := func(n int, mode string) []obj {
+			var inputs []obj
+			for range n {
+				r := submit()
+				check(t, transport.DispatchCompute(ctx, s, client))
+				if op(r)["reservation"] != "held" || op(r)["job_id"] != call("backtest_run", r)["job_id"] {
+					t.Fatal("duplicate", op(r))
+				}
+				inputs = append(inputs, r)
+			}
+			if mode == "first" {
+				checkpoint(10, 0)
+			} else if mode == "retry" {
+				checkpoint(4, 6)
+			}
+			for i, r := range inputs {
+				row := op(r)
+				target := row["job_id"]
+				want := "consumed"
+				if mode == "cancel" {
+					call("backtest_cancel", obj{"job_id": target, "operation_id": uuid.NewString()})
+					check(t, transport.DispatchCompute(ctx, s, client))
+					want = "released"
+				} else {
+					id, e := repo.NextDelivery(ctx)
+					check(t, e)
+					if fmt.Sprint(id) != target {
+						t.Fatal("order", id, target)
+					}
+					if mode == "first" && i >= 6 {
+						inject[id] = []string{"INPUT_SNAPSHOT_CHANGED", "MARKET_DATA_READ_FAILED", "DATABASE_UNAVAILABLE", "RESULT_PERSIST_FAILED"}[i-6]
+						want = "released"
+					}
+					e = engine.RunQueued(ctx, id)
+					if (e != nil) != (want == "released") {
+						t.Fatal(e)
+					}
+				}
+				runSQL("update mcp.usage_ledger set next_check=case when job_id=$1 then now() else now()+interval '1 minute' end where not acknowledged", target)
+				check(t, transport.ReconcileTerminal(ctx, s, client))
+				for range 2 {
+					detail := call("backtest_status", obj{"job_id": target})
+					if detail["quota_status"] != want || op(r)["reservation"] != want || detail["report_ready"] != (want == "consumed") {
+						t.Fatal("inconsistent quota", detail, op(r))
+					}
+				}
+			}
+			return inputs
+		}
+		batchRun(10, "first")
+		checkpoint(0, 6)
+		batchRun(5, "cancel")
+		checkpoint(0, 6)
+		batchRun(4, "retry")
+		checkpoint(0, 10)
+		runSQL("update mcp.usage_ledger set acknowledged=false,next_check=now() where owner_id=$1", p.Owner)
+		for range 19 {
+			check(t, transport.ReconcileTerminal(ctx, s, client))
+		}
+		checkpoint(0, 10)
+		return
 	}
 	drift := obj{"operation_id": uuid.NewString(), "preview_id": batchFirst["preview_id"], "digest": batchFirst["digest"]}
 	expectEvidenceError(t, cs, "backtest_batch_run", obj{"runs": []any{drift, drift}}, "INVALID_INPUT")
@@ -411,6 +889,8 @@ func TestResearchRun(t *testing.T) {
 	} else {
 		runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
 	}
+	// v2 must reject a missing binding, not a correction to the live feed.
+	runSQL("DELETE FROM replay_ref WHERE kind='preview' AND subject_id=$1", drift["preview_id"])
 	check(t, transport.DispatchCompute(ctx, s, client))
 	if r := op(drift); r["reason"] != "SNAPSHOT_UNAVAILABLE" || r["reservation"] != "released" {
 		t.Fatal(r)
@@ -418,8 +898,14 @@ func TestResearchRun(t *testing.T) {
 	if n, e := s.Balance(ctx, p); n != 5 || e != nil {
 		t.Fatal(n, e)
 	}
+	foreign := submit()
+	runSQL("update backtest_preflight set grant_id=gen_random_uuid() where id=$1", foreign["preview_id"])
+	check(t, transport.DispatchCompute(ctx, s, client))
+	if r := op(foreign); r["reservation"] != "released" || r["state"] != "rejected" || r["job_id"] != nil {
+		t.Fatal("wrong grant", r)
+	}
 	expired := submit()
-	runSQL("UPDATE backtest_preflight SET expires_at=now()-interval '1 hour' WHERE id=$1", expired["preview_id"])
+	runSQL("UPDATE backtest_preflight SET expires_at=date_trunc('milliseconds',o.accepted_at)+interval '500 microseconds' FROM mcp.operations o WHERE o.operation_id=$1 AND id=$2", expired["operation_id"], expired["preview_id"])
 	check(t, transport.DispatchCompute(ctx, s, client))
 	if r := op(expired); r["state"] != "rejected" {
 		t.Fatal(r)
@@ -437,7 +923,9 @@ func TestResearchRun(t *testing.T) {
 		args["options"] = obj{"initial_capital": 100000, "universe": []string{"000001", "000003"}, "data_quality_mode": "research"}
 	}
 	in := submit()
-	runSQL("UPDATE backtest_preflight SET expires_at=clock_timestamp() WHERE id=$1", in["preview_id"])
+	runSQL("UPDATE backtest_preflight SET expires_at=date_trunc('milliseconds',o.accepted_at)+interval '1 millisecond' FROM mcp.operations o WHERE o.operation_id=$1 AND id=$2", in["operation_id"], in["preview_id"])
+	// Change a live row after acceptance but before the first claim.
+	runSQL("UPDATE market_bar SET close_price=10.5 WHERE trade_date='2024-04-03'")
 	lost := &dropped{BacktestServiceClient: client}
 	check(t, transport.DispatchCompute(ctx, s, lost))
 	wire.stopped.Store(true)
@@ -458,7 +946,7 @@ func TestResearchRun(t *testing.T) {
 	check(t, transport.DispatchCompute(ctx, s, lost))
 	saved := op(in)
 	wire.stopped.Store(false)
-	if lost.calls != 1 || saved["reservation"] != "consumed" || saved["usage_delta"] != float64(1) || call("backtest_run", in)["job_id"] != saved["job_id"] {
+	if lost.calls != 1 || saved["reservation"] != "held" || saved["usage_delta"] != float64(0) || call("backtest_run", in)["job_id"] != saved["job_id"] {
 		t.Fatal(saved)
 	}
 	if r := call("backtest_list", obj{"operation_id": in["operation_id"]}); r["count"] != float64(1) {
@@ -467,6 +955,13 @@ func TestResearchRun(t *testing.T) {
 	status := func(r obj) obj { return call("backtest_status", obj{"job_id": r["job_id"]}) }
 	if r := status(saved); r["report_state"] != "REPORT_PENDING" || r["status"] != "created" {
 		t.Fatal(r)
+	}
+	for _, sec := range []int{299, 300, 301} {
+		runSQL("UPDATE backtest_dispatch SET created_at=now()-$1::int*interval '1 second' WHERE job_id=$2", sec, saved["job_id"])
+		q := status(saved)
+		if (q["reason"] == "DISPATCH_DELAYED") != (sec > 300) || q["stage"] != "QUEUED" || q["stage_elapsed_ms"].(float64) < float64(sec*1000) || q["report_ready"] == true || q["retryable"] == true {
+			t.Errorf("queue %d %v", sec, q)
+		}
 	}
 	expectEvidenceError(t, cs, "backtest_report", obj{"job_id": saved["job_id"]}, "REPORT_PENDING")
 	id, e := repo.NextDelivery(ctx)
@@ -478,8 +973,25 @@ func TestResearchRun(t *testing.T) {
 	if again, e := pg.NewJobRepository(db).NextDelivery(ctx); e != nil || again != id {
 		t.Fatal("lost queue", again, e)
 	}
+	runSQL("UPDATE market_bar SET close_price=9.5 WHERE trade_date='2024-04-03'")
+	if fault != "" {
+		err := engine.RunQueued(ctx, id)
+		reason := map[string]string{"changed": "INPUT_SNAPSHOT_CHANGED", "missing": "INPUT_SNAPSHOT_UNAVAILABLE", "timeout": "MARKET_DATA_READ_FAILED", "corrupt": "INPUT_INTEGRITY_FAILED"}[strings.Split(fault, "-")[1]]
+		j, e := repo.Get(ctx, id)
+		check(t, e)
+		var visible bool
+		check(t, db.QueryRow("select exists(select from backtest_report where job_id=$1)", id).Scan(&visible))
+		if err == nil || !strings.Contains(err.Error(), reason) || visible || j.Progress >= 1 || status(saved)["status"] != "failed" {
+			t.Fatalf("%s err=%v visible=%t progress=%v status=%v", fault, err, visible, j.Progress, j.Status)
+		}
+		return
+	}
 	check(t, engine.RunQueued(ctx, id))
 	check(t, engine.RunQueued(ctx, id))
+	check(t, transport.ReconcileTerminal(ctx, s, client))
+	if r := op(in); r["reservation"] != "consumed" || r["usage_delta"] != float64(1) {
+		t.Fatal(r)
+	}
 	if r := status(saved); r["status"] != "completed" || r["report_ready"] != true {
 		t.Fatal(r)
 	}
@@ -488,7 +1000,10 @@ func TestResearchRun(t *testing.T) {
 	if actual != 100000 {
 		t.Fatal("stored capital", actual)
 	}
-	verifyEvidence(t, cs, db, client, id)
+	committedID := id
+	if os.Getenv("QL_REPLAY_CASE") == "" {
+		verifyEvidence(t, cs, db, client, id)
+	}
 	late := obj{"operation_id": uuid.NewString(), "job_id": saved["job_id"]}
 	call("backtest_cancel", late)
 	check(t, transport.DispatchCompute(ctx, s, client))
@@ -497,12 +1012,26 @@ func TestResearchRun(t *testing.T) {
 	}
 	committed, e := pg.NewReportRepository(db).Get(ctx, id)
 	check(t, e)
+	var failedID int64
 	for _, cancel := range []bool{false, true} {
 		run := submit()
 		check(t, transport.DispatchCompute(ctx, s, client))
 		row := op(run)
 		id, e = repo.NextDelivery(ctx)
 		check(t, e)
+		if !cancel && os.Getenv("QL_REPLAY_CASE") == "retry" {
+			failedID = id
+			disconnect = id
+			if e = engine.RunQueued(ctx, id); e == nil || !strings.Contains(e.Error(), "MARKET_DATA_READ_FAILED") {
+				t.Fatal("unclassified read", e)
+			}
+			disconnect = 0
+			check(t, transport.ReconcileTerminal(ctx, s, client))
+			if r := status(row); r["quota_status"] != "released" || r["usage_delta"] != float64(0) {
+				t.Fatal(r)
+			}
+			continue
+		}
 		j, e := repo.Get(ctx, id)
 		check(t, e)
 		check(t, j.MarkRunning(time.Now()))
@@ -534,6 +1063,7 @@ func TestResearchRun(t *testing.T) {
 				t.Fatal(op(args))
 			}
 		} else {
+			failedID = id
 			runSQL("UPDATE backtest_dispatch SET lease_until=now() WHERE job_id=$1", id)
 			_, e = repo.NextDelivery(ctx)
 			check(t, e)
@@ -547,11 +1077,16 @@ func TestResearchRun(t *testing.T) {
 		if visible {
 			t.Fatal("stale report survived")
 		}
-		if r := status(row); r["status"] != want || r["usage_delta"] != float64(1) || r["report_ready"] == true {
+		check(t, transport.ReconcileTerminal(ctx, s, client))
+		delta, quota := float64(0), "released"
+		if cancel {
+			delta, quota = 1, "consumed"
+		}
+		if r := status(row); r["status"] != want || r["usage_delta"] != delta || r["quota_status"] != quota || r["report_ready"] == true {
 			t.Fatal(r)
 		}
 	}
-	if n, e := s.Balance(ctx, p); e != nil || n != 2 {
+	if n, e := s.Balance(ctx, p); e != nil || n != 3 {
 		t.Fatal(n, e)
 	}
 	first := call("backtest_list", obj{"page": obj{"limit": 1}})
@@ -562,7 +1097,247 @@ func TestResearchRun(t *testing.T) {
 	if os.Getenv("MCP_LOCAL_SCALE") == "1" {
 		localEvidenceBurst(t, db, cs, saved["job_id"].(string))
 	}
+	projected := func(id any, table string) string {
+		var value string
+		check(t, db.QueryRow("select coalesce(jsonb_agg(v order by v)::text,'[]') from (select to_jsonb(x)-'id'-'order_id'-'job_id'-'generated_at'-'created_at'-'updated_at' v from "+table+" x where job_id=$1) z", id).Scan(&value))
+		if value == "[]" {
+			t.Fatal("empty comparison", table)
+		}
+		return value
+	}
+	if os.Getenv("QL_REPLAY_CASE") == "retry" {
+		control := submit()
+		check(t, transport.DispatchCompute(ctx, s, client))
+		baseline, e := repo.NextDelivery(ctx)
+		check(t, e)
+		if fmt.Sprint(baseline) != op(control)["job_id"] {
+			t.Fatal("control")
+		}
+		check(t, engine.RunQueued(ctx, baseline))
+		runSQL("UPDATE market_bar SET open_price=9")
+		args["options"] = obj{"retry_of_job_id": fmt.Sprint(failedID)}
+		v := preview()
+		old, e := repo.Get(ctx, failedID)
+		check(t, e)
+		if v["can_submit"] != true || v["snapshot_id"] != old.Config.SnapshotID {
+			t.Fatal("cannot retry", v["reason"])
+		}
+		in := obj{"operation_id": uuid.NewString(), "preview_id": v["preview_id"], "digest": v["digest"]}
+		errs := make(chan error, 2)
+		for range 2 {
+			go func() {
+				r, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_run", Arguments: in})
+				if e == nil && r.IsError {
+					e = fmt.Errorf("duplicate %v", r.StructuredContent)
+				}
+				errs <- e
+			}()
+		}
+		for range 2 {
+			check(t, <-errs)
+		}
+		check(t, transport.DispatchCompute(ctx, s, client))
+		next, e := repo.NextDelivery(ctx)
+		check(t, e)
+		check(t, engine.RunQueued(ctx, next))
+		child, e := repo.Get(ctx, next)
+		check(t, e)
+		orig, e := repo.Get(ctx, failedID)
+		check(t, e)
+		if child.Config.RetryOfJobID != failedID || child.Config.SnapshotID != old.Config.SnapshotID || child.Status != "COMPLETED" || orig.Status != "FAILED" || op(in)["job_id"] != fmt.Sprint(next) {
+			t.Fatal("retry association", child.Config.RetryOfJobID, child.Status, orig.Status)
+		}
+		for _, table := range []string{"backtest_order", "backtest_trade", "backtest_portfolio_snapshot", "backtest_report"} {
+			if projected(next, table) != projected(baseline, table) {
+				t.Fatal("retry diverged", table)
+			}
+		}
+		if n, e := s.Balance(ctx, p); e != nil || n != 1 {
+			t.Fatal("double charge", n, e)
+		}
+		t.Setenv("QL_REPLAY_RETRY_TTL", "1h")
+		runSQL("update backtest_job set finished_at=now()-interval '2 hours' where id=$1", failedID)
+		tx, e := db.Begin()
+		check(t, e)
+		var manifest string
+		check(t, tx.QueryRow("select snapshot_id from replay_ref where kind='job' and subject_id=$1 for share", fmt.Sprint(failedID)).Scan(&manifest))
+		store := frozenstore.Store{DB: db}
+		check(t, store.Collect(ctx))
+		check(t, store.Verify(ctx, orig))
+		check(t, tx.Commit())
+		check(t, (frozenstore.Store{DB: db}).Collect(ctx))
+		report := call("backtest_report", obj{"job_id": fmt.Sprint(next)})
+		if report["snapshot_id"] != manifest || report["retry_of_job_id"] != fmt.Sprint(failedID) || report["config"].(obj)["coverage_digest"] != old.Config.CoverageDigest {
+			t.Fatal("lost provenance after GC", report["snapshot_id"], report["retry_of_job_id"])
+		}
+		if v := preview(); v["can_submit"] == true || v["reason"] != "INPUT_SNAPSHOT_UNAVAILABLE" {
+			t.Fatal("expired retry", v["reason"])
+		}
+		return
+	}
+	if os.Getenv("QL_REPLAY_CASE") == "revisions" {
+		// Both previews must target the very same manifest as the baseline.
+		runSQL("UPDATE market_bar SET close_price=10 WHERE trade_date='2024-04-03'")
+		a, b := submit(), submit()
+		for _, r := range []obj{a, b} {
+			check(t, transport.DispatchCompute(ctx, s, client))
+			if op(r)["state"] != "succeeded" {
+				t.Fatal(op(r))
+			}
+		}
+		original, e := repo.Get(ctx, committedID)
+		check(t, e)
+		runSQL("UPDATE market_bar SET open_price=11,close_price=11")
+		v := preview()
+		if v["snapshot_id"] == nil || v["snapshot_id"] == original.Config.SnapshotID {
+			t.Fatalf("missing distinct public snapshot id: %v", v["snapshot_id"])
+		}
+		runSQL("ALTER TABLE market_bar RENAME TO offline_bars")
+		for i, r := range []obj{a, b} {
+			next, e := repo.NextDelivery(ctx)
+			check(t, e)
+			candidate, e := repo.Get(ctx, next)
+			check(t, e)
+			if fmt.Sprint(next) != op(r)["job_id"] || candidate.Config.SnapshotID != original.Config.SnapshotID {
+				t.Fatal("manifest mismatch", next)
+			}
+			mutate := func() {
+				runSQL("UPDATE offline_bars SET volume=volume+1,open_price=9; UPDATE market_ingest.daily_revision SET withdrawn=true")
+			}
+			if i == 0 {
+				matcher.afterTrade = mutate
+			} else {
+				beforeVerify = mutate
+			}
+			check(t, engine.RunQueued(ctx, next))
+			if matcher.afterTrade != nil || beforeVerify != nil {
+				t.Fatal("missed barrier")
+			}
+			for _, table := range []string{"backtest_order", "backtest_trade", "backtest_portfolio_snapshot", "backtest_report"} {
+				if projected(next, table) != projected(committedID, table) {
+					t.Fatal("replay divergence", table)
+				}
+			}
+		}
+		return
+	}
+	attempt := submit()
+	check(t, transport.DispatchCompute(ctx, s, client))
+	pending := op(attempt)
+	failAfterSave, e = repo.NextDelivery(ctx)
+	check(t, e)
+	if e = engine.RunQueued(ctx, failAfterSave); !errors.Is(e, context.DeadlineExceeded) {
+		t.Fatal("expected post-run timeout", e)
+	}
+	detail := status(pending)
+	if detail["error_code"] != "MARKET_DATA_READ_FAILED" || detail["stage"] != "POST_RUN_VERIFICATION" || detail["retryable"] != true || detail["requires_new_preview"] != false || detail["report_ready"] == true || detail["progress"].(float64) >= 1 || strings.Contains(fmt.Sprint(detail), "secret_token") {
+		t.Fatal("unsafe post-run status", detail)
+	}
+	web, e := client.GetBacktest(metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", fmt.Sprint(p.Owner))), &bt.GetBacktestRequest{JobId: failAfterSave})
+	check(t, e)
+	if web.Job.DiagnosticId == "" || web.Job.DiagnosticId != detail["diagnostic_id"] || web.Job.ErrorCode != detail["error_code"] || web.Job.Stage != detail["stage"] {
+		t.Fatal("cross-channel mismatch", web.Job, detail)
+	}
+	if _, e := client.GetBacktest(metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", "914")), &bt.GetBacktestRequest{JobId: failAfterSave}); e == nil {
+		t.Fatal("cross-owner access")
+	}
+	for _, who := range []string{"", "914"} {
+		c := ctx
+		if who != "" {
+			c = metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", who))
+		}
+		_, left := client.GetBacktest(c, &bt.GetBacktestRequest{JobId: failAfterSave})
+		_, right := client.GetBacktest(c, &bt.GetBacktestRequest{JobId: failAfterSave + 100000})
+		if left == nil || right == nil || left.Error() != right.Error() {
+			t.Errorf("enumeration %s %v %v", who, left, right)
+		}
+	}
+	if os.Getenv("QL_DIAG_QUOTA") == "1" {
+		runSQL("alter table backtest_terminal rename to terminal_during_upgrade")
+		legacy, err := client.GetBacktest(metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", fmt.Sprint(p.Owner))), &bt.GetBacktestRequest{JobId: failAfterSave})
+		runSQL("alter table terminal_during_upgrade rename to backtest_terminal")
+		if err != nil || !legacy.Job.McpCharged || legacy.Job.QuotaStatus != "unknown" {
+			t.Fatal("rolling read", err, legacy)
+		}
+		ownerCtx := metadata.NewOutgoingContext(ctx, metadata.Pairs("x-user-id", fmt.Sprint(p.Owner)))
+		for _, want := range []string{"pending", "released"} {
+			if want == "released" {
+				restarted := grpc.NewServer()
+				bt.RegisterBacktestServiceServer(restarted, server.NewBacktestServiceServer(&svc.ServiceContext{DB: db, BacktestSvc: app.NewService(app.Dependencies{Jobs: pg.NewJobRepository(db)})}))
+				listener := bufconn.Listen(1 << 20)
+				go restarted.Serve(listener)
+				defer restarted.Stop()
+				active.Store(listener)
+				g.Stop()
+				conn.ResetConnectBackoff()
+				conn.Connect()
+				ready, stop := context.WithTimeout(ctx, 5*time.Second)
+				defer stop()
+				for state := conn.GetState(); state != connectivity.Ready; state = conn.GetState() {
+					if !conn.WaitForStateChange(ready, state) {
+						t.Fatal("reconnect timeout")
+					}
+				}
+				cs = connect()
+			}
+			if want == "released" {
+				runSQL("update mcp.usage_ledger set next_check=case when job_id=$1 then now() else now()+interval '1 minute' end where not acknowledged", failAfterSave)
+				check(t, transport.ReconcileTerminal(ctx, s, client))
+			}
+			list, e := client.ListBacktests(ownerCtx, &bt.ListBacktestsRequest{Limit: 10})
+			check(t, e)
+			fresh, e := client.GetBacktest(ownerCtx, &bt.GetBacktestRequest{JobId: failAfterSave})
+			check(t, e)
+			for _, job := range []*bt.BacktestJob{fresh.Job, list.Jobs[0]} {
+				if job.QuotaStatus != want || job.DiagnosticId != web.Job.DiagnosticId || job.ErrorCode != web.Job.ErrorCode || !job.McpCharged {
+					t.Errorf("web %s quota=%s bound=%v", job.DiagnosticId, job.QuotaStatus, job.McpCharged)
+				}
+			}
+			for _, item := range []obj{status(pending), call("backtest_list", obj{"page": obj{"limit": 1}})["items"].([]any)[0].(obj)} {
+				if item["quota_status"] != want || item["diagnostic_id"] != detail["diagnostic_id"] || item["reason"] != "EXECUTION_FAILED" || item["error_code"] != detail["error_code"] || item["stage"] != detail["stage"] || item["retryable"] != true || item["requires_new_preview"] != false || item["usage_delta"] == float64(1) {
+					t.Errorf("MCP %v %v", item["quota_status"], item["usage_delta"])
+				}
+			}
+		}
+
+		return
+	}
+	runSQL("UPDATE backtest_job SET progress=1,config=config-'execution',error_message='/secret_token' WHERE id=$1", failAfterSave)
+	legacy := status(pending)
+	if legacy["stage"] != "UNKNOWN" || legacy["reason"] != "EXECUTION_FAILED" || legacy["progress"].(float64) >= 1 || legacy["retryable"] != nil || legacy["quota_status"] != "pending" || strings.Contains(fmt.Sprint(legacy), "secret_token") {
+		t.Error("legacy", legacy)
+	}
+	failAfterSave = 0
+	change := submit()
+	check(t, transport.DispatchCompute(ctx, s, client))
+	failBefore, e = repo.NextDelivery(ctx)
+	check(t, e)
+	if engine.RunQueued(ctx, failBefore) == nil {
+		t.Fatal("tamper accepted")
+	}
+	item := status(op(change))
+	diffs, _ := item["differences"].([]any)
+	if item["error_code"] != "INPUT_SNAPSHOT_CHANGED" || item["stage"] != "PRE_RUN_VERIFICATION" || item["requires_new_preview"] != true || item["retryable"] != false || len(diffs) != 2 || item["diagnostic_id"] == detail["diagnostic_id"] || strings.Contains(fmt.Sprint(item), "secret_token") {
+		t.Fatalf("lost change evidence %v", item)
+	}
+	for _, d := range diffs {
+		v := d.(obj)
+		if v["count"] != float64(2) || v["start"] != "2024-04-01" || v["end"] != "2024-04-12" {
+			t.Fatal(v)
+		}
+	}
+	// Drain outstanding terminal events before testing a new grant.
+	for {
+		err := transport.ReconcileTerminal(ctx, s, client)
+		if errors.Is(err, sql.ErrNoRows) {
+			break
+		}
+		check(t, err)
+	}
 	wire.revoke(t, cs)
+	if res, e := cs.CallTool(ctx, &mcp.CallToolParams{Name: "backtest_status", Arguments: obj{"job_id": pending["job_id"]}}); e == nil && (!res.IsError || strings.Contains(fmt.Sprint(res.StructuredContent), web.Job.DiagnosticId)) {
+		t.Fatal("revoked diagnosis leaked")
+	}
 	if _, e = s.Lookup(ctx, p, in["operation_id"].(string), nil); e != sql.ErrNoRows {
 		t.Fatal("revoked access", e)
 	}
@@ -677,4 +1452,42 @@ func TestResearchDailyShared(t *testing.T) {
 	}
 	_, err = db.Exec("UPDATE mcp.operations SET state='rejected',payload=NULL WHERE owner_id=$1", p.Owner)
 	check(t, err)
+}
+
+func TestReleaseUnusedPreview(t *testing.T) {
+	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("z", 32))
+	db := researchDB(t)
+	s, p := setupBudget(t, db, 917, 10)
+	ctx := t.Context()
+	sc := &svc.ServiceContext{DB: db}
+	lis := bufconn.Listen(1 << 20)
+	srv := grpc.NewServer()
+	bt.RegisterBacktestServiceServer(srv, server.NewBacktestServiceServer(sc))
+	go srv.Serve(lis)
+	defer srv.Stop()
+	conn, e := grpc.NewClient("passthrough:///internal", grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return lis.Dial() }), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	check(t, e)
+	defer conn.Close()
+	client := bt.NewBacktestServiceClient(conn)
+	exec := func(q string, args ...any) { t.Helper(); _, e := db.Exec(q, args...); check(t, e) }
+	exec("insert into replay_manifest(snapshot_id,owner_id,manifest) values('p',917,'x')")
+	ids := []string{uuid.NewString(), uuid.NewString()}
+	for i, id := range ids {
+		exec("insert into backtest_preflight(id,owner_id,client_id,grant_id,digest,expires_at) values($1,917,$2,$3,'p',now()-interval '1 minute')", id, p.Client, p.Grant)
+		exec("insert into replay_ref values('preview',$1,'p')", id)
+		check(t, s.Remember(ctx, p, id, "p", time.Now().Add(time.Minute).UnixMilli()))
+		if i == 1 {
+			_, e := s.Accept(ctx, p, uuid.NewString(), []byte("x"), oauth.Compute{Preview: id, Digest: "p"})
+			check(t, e)
+		}
+		exec("update mcp.run_preview set expires_at=now()-interval '1 minute' where id=$1", id)
+	}
+	for range 2 {
+		check(t, transport.ReleaseUnused(ctx, s, client))
+	}
+	var held string
+	check(t, db.QueryRow("select string_agg(subject_id,',') from replay_ref where snapshot_id='p'").Scan(&held))
+	if held != ids[1] {
+		t.Fatalf("unclaimed ref not released or pending command lost: %s", held)
+	}
 }

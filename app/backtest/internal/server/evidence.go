@@ -96,6 +96,21 @@ func (x *evidence) summary() fields {
 	for key, v := range x.metrics() {
 		metrics[key] = metric(j.ID, key, analysis.Decimal(v), start, end, "report."+key)
 	}
+	v, y, reason := analysis.Compound(j.Range.Start, j.Range.End, j.InitialCapital, x.report)
+	var value any
+	if v != nil {
+		value = analysis.Decimal(*v)
+	}
+	growth := metric(j.ID, "cagr", value, start, end, "report.final_asset")
+	growth["unit"] = "fraction"
+	growth["direction"] = "higher"
+	growth["method"] = "calendar_anniversary_v1"
+	growth["years"] = y
+	growth["short_period"] = y > 0 && y < 1
+	if reason != "" {
+		growth["reason"] = reason
+	}
+	metrics["cagr"] = growth
 	// Only return execution parameters. Expressions and trading-plan steps
 	// remain private even when comparing reports of different versions.
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
@@ -154,7 +169,15 @@ func (x *evidence) summary() fields {
 	} else {
 		config["execution_evidence"] = "unknown"
 	}
-	return fields{"job_id": fmt.Sprint(j.ID), "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "config": config, "metrics": metrics, "trade_count": x.report.TradeCount, "scope": "full"}
+	out := fields{"job_id": fmt.Sprint(j.ID), "strategy_id": fmt.Sprint(j.StrategyID), "version_id": fmt.Sprint(j.VersionID), "config": config, "metrics": metrics, "trade_count": x.report.TradeCount, "scope": "full"}
+	if c.SnapshotFormat == 2 && c.SnapshotID != "" {
+		out["snapshot_id"] = c.SnapshotID
+		out["snapshot_format"] = c.SnapshotFormat
+		if c.RetryOfJobID > 0 {
+			out["retry_of_job_id"] = fmt.Sprint(c.RetryOfJobID)
+		}
+	}
+	return out
 }
 func (s *BacktestServiceServer) QueryEvidence(ctx context.Context, q *pb.EvidenceQuery) (*pb.EvidenceResult, error) {
 	owner := s.owner(ctx, q)
@@ -309,8 +332,13 @@ func (s *BacktestServiceServer) CompareReports(ctx context.Context, q *pb.Compar
 		}
 	}
 	reasons, changed := compareInputs(a, b, append([]string{}, q.ExpectedChanges...))
-	data := fields{"baseline": a.summary(), "candidate": b.summary(), "changed": changed, "reasons": reasons, "comparability": "incomparable", "verdict": "unknown"}
-	if len(reasons) > 0 {
+	level := comparisonLevel(a, b, reasons)
+	if a.j.Config.ComparisonProof != b.j.Config.ComparisonProof {
+		reasons = append(reasons, "config:comparison_proof_v1")
+	}
+	data := fields{"level": level, "baseline": a.summary(), "candidate": b.summary(), "changed": changed, "reasons": reasons, "comparability": "incomparable", "verdict": "unknown"}
+	explainComparison(data, level, reasons, q.Baseline, q.Candidate)
+	if level != "full" {
 		return response(data)
 	}
 	left, right := a.metrics(), b.metrics()

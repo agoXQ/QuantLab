@@ -35,6 +35,7 @@ type GapExample struct {
 }
 
 type CoverageDetails struct {
+	TradingDigest string `json:"-"`
 	*pb.CoverageResult
 	SessionsProof *replaydata.Sessions `json:"-"`
 	// These sets can overlap. Research exclusions must remove all missing
@@ -53,6 +54,19 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 	return scanSnapshot(ctx, db, q, verified, withOpening, strict, nil)
 }
 func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot) (*CoverageDetails, error) {
+	return scanWithView(ctx, db, q, verified, withOpening, strict, cache, nil)
+}
+
+// PreviewInView uses the reference reader's MVCC snapshot. A cached coverage
+// report cannot be paired with a separately loaded batch of bars.
+func PreviewInView(ctx context.Context, db *sql.DB, tx *sql.Tx, q *pb.CoverageRequest, strict bool) (*CoverageDetails, error) {
+	ctx, e := historyContext(ctx, q, strict)
+	if e != nil {
+		return nil, e
+	}
+	return scanWithView(ctx, db, q, true, true, strict, nil, tx)
+}
+func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot, view *sql.Tx) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -68,11 +82,14 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	}
 	// Calendar, pool, bars and sparse-calendar evidence must agree even while
 	// ingest is revising the data. Read all inputs in this transaction.
-	tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
-	if err != nil {
-		return nil, err
+	tx := view
+	if view == nil {
+		tx, err = db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+		if err != nil {
+			return nil, err
+		}
+		defer tx.Rollback()
 	}
-	defer tx.Rollback()
 	var token cacheToken
 	if cache != nil && len(q.Codes) >= 1000 && q.DataVersion == "tushare-daily-raw-v1" {
 		var hit *CoverageDetails
@@ -174,7 +191,10 @@ func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	if err = sessionDigest(out); err != nil {
 		return nil, err
 	}
-	if err = tx.Commit(); err != nil {
+	if view == nil {
+		err = tx.Commit()
+	}
+	if err != nil {
 		return nil, err
 	}
 	switch {
@@ -460,11 +480,17 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 	out.MissingCodes = slices.Compact(out.MissingCodes)
 	out.TradableCodes = slices.Compact(out.TradableCodes)
 	fingerprint := md5.New()
-	for _, day := range days {
+	trading := md5.New()
+	for i, day := range days {
 		hex.Encode(encoded[:], day.digest.Sum(nil))
 		fingerprint.Write(encoded[:])
+		if dates[i] >= q.Start {
+			trading.Write([]byte(dates[i]))
+			trading.Write(encoded[:])
+		}
 		out.Examples = append(out.Examples, day.examples[:min(8-len(out.Examples), len(day.examples))]...)
 	}
+	out.TradingDigest = hex.EncodeToString(trading.Sum(nil))
 	out.Fingerprint = hex.EncodeToString(fingerprint.Sum(nil))
 	return nil
 }

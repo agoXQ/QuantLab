@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"math"
 	"sort"
 	"time"
@@ -213,8 +214,10 @@ func (s *service) executeJob(ctx context.Context, requested *backtestjob.Backtes
 		return nil, err
 	}
 	defer s.closeRun(job.ID, run)
+	defer domqueue.Claimed(ctx)()
 	s.publish(ctx, domevent.EventBacktestStarted, job.ID, domevent.BacktestStartedPayload{JobID: job.ID})
 
+	s.phase(ctx, job, "PRE_RUN_VERIFICATION")
 	outputCtx := run.ctx
 	if job.Generation > 0 {
 		store, ok := s.deps.Jobs.(interface {
@@ -241,6 +244,7 @@ func (s *service) executeJob(ctx context.Context, requested *backtestjob.Backtes
 	}
 	result, runErr := s.runJob(outputCtx, job)
 	if runErr == nil && job.Generation > 0 {
+		s.phase(ctx, job, "POST_RUN_VERIFICATION")
 		runErr = s.deps.VerifyCoverage(outputCtx, job)
 	}
 	runErr = s.finishRun(ctx, run, job, runErr)
@@ -251,7 +255,7 @@ func (s *service) executeJob(ctx context.Context, requested *backtestjob.Backtes
 	if runErr != nil {
 		if job.Status == valueobject.JobStatusFailed {
 			s.publish(ctx, domevent.EventBacktestFailed, job.ID, domevent.BacktestFailedPayload{
-				JobID: job.ID, UserID: job.UserID, Reason: runErr.Error(),
+				JobID: job.ID, UserID: job.UserID, Reason: job.FailureCode(runErr),
 			})
 		}
 		return nil, runErr
@@ -335,6 +339,28 @@ func (s *service) closeRun(id int64, run activeRun) {
 	close(run.done)
 }
 
+// Coalesce high-frequency matching and evaluation transitions. The final
+// phase is always written by the output transaction, never a progress write.
+func (s *service) phase(ctx context.Context, j *backtestjob.BacktestJob, name string) {
+	j.Phase(name)
+	if j.Generation <= 0 || name == "COMPLETED" {
+		return
+	}
+	x := j.Config.Execution
+	if (name == "MATCHING" || name == "COMPUTING" || name == "LOADING_DATA") && time.Since(x.LastSample) < time.Second {
+		return
+	}
+	x.LastSample = time.Now()
+	short, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	if repo, ok := s.deps.Jobs.(interface {
+		Checkpoint(context.Context, *backtestjob.BacktestJob) error
+	}); ok {
+		if e := repo.Checkpoint(short, j); e != nil {
+			log.Printf("[backtest] checkpoint deferred diagnostic_id=%s", x.ID)
+		}
+	}
+}
 func (s *service) finishRun(ctx context.Context, run activeRun, job *backtestjob.BacktestJob, err error) error {
 	s.runMu.Lock()
 	defer s.runMu.Unlock()
@@ -342,13 +368,23 @@ func (s *service) finishRun(ctx context.Context, run activeRun, job *backtestjob
 		return errJobCancelled
 	}
 	if err != nil {
-		_ = job.MarkFailed(s.deps.Clock(), err.Error())
+		if x := job.Config.Execution; x != nil {
+			job.Phase(x.Stage)
+			x.Code = job.FailureCode(err)
+			x.CaptureDifference(err)
+			log.Printf("[backtest] diagnostic_id=%s stage=%s error_code=%s", x.ID, x.Stage, x.Code)
+		}
+		job.Progress = min(job.Progress, .99)
+		_ = job.MarkFailed(s.deps.Clock(), job.FailureCode(err))
 		_ = s.persistJob(ctx, job)
 		return err
 	}
+	s.phase(ctx, job, "COMPLETED")
+	job.Progress = 1
 	if err := job.MarkCompleted(s.deps.Clock()); err != nil {
 		return err
 	}
+	job.Progress = 1
 	return s.deps.Jobs.Update(ctx, job)
 }
 
@@ -418,9 +454,20 @@ func minInt(a, b int) int {
 // swap (e.g. a different rebalance trigger).
 func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*RunResult, error) {
 	ctx = replaydata.With(ctx, job.Config.ReplayData)
+	s.phase(ctx, job, "LOADING_DATA")
 	market := s.deps.MarketData
 	indicatorAt := job.CreatedAt
-	if source, ok := s.deps.Jobs.(interface {
+	frozenInput := job.Config.SnapshotID != "" || job.Config.SnapshotFormat != 0
+	if frozenInput {
+		if s.deps.OpenFrozen == nil || job.ReplayMigration != nil {
+			return nil, bterr.ErrInvalidConfig
+		}
+		var openErr error
+		market, openErr = s.deps.OpenFrozen(ctx, job)
+		if openErr != nil {
+			return nil, openErr
+		}
+	} else if source, ok := s.deps.Jobs.(interface {
 		ArchivedInput(context.Context, int64) (*backtestjob.ReplayArchive, error)
 	}); ok {
 		archive, err := source.ArchivedInput(ctx, job.ID)
@@ -522,6 +569,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if windowEnd == len(calendar) && !job.Range.End.IsZero() {
 				loadEnd = job.Range.End
 			}
+			s.phase(ctx, job, "LOADING_DATA")
 			bars, err = market.LoadBars(ctx, dommarket.BarsRequest{
 				StockCodes: job.Universe,
 				Range: valueobject.DateRange{
@@ -536,7 +584,10 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if bars == nil {
 				bars = make(map[string][]dommarket.Bar)
 			}
-			if err = applySessions(bars, job.Config.Sessions, job.Universe, loadStart, loadEnd); err != nil {
+			if !frozenInput {
+				err = applySessions(bars, job.Config.Sessions, job.Universe, loadStart, loadEnd)
+			}
+			if err != nil {
 				return nil, err
 			}
 			// Preserve bar-derived dates when a provider's calendar is partial,
@@ -580,6 +631,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				if err != nil {
 					return nil, err
 				}
+				s.phase(ctx, job, "MATCHING")
 				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, costs)
 				if decisions != nil {
 					var extra []*domorder.Order
@@ -632,6 +684,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			// mode keeps the original scheduled target-portfolio behaviour.
 			evaluated := decisions != nil || shouldEvaluateStrategy(job, i, day, rebalanceTriggered)
 			rebalanceReason := explainRebalanceReason(job, i, evaluated)
+			s.phase(ctx, job, "COMPUTING")
 			var buySignals, sellSignals, rankingSignals []domexec.Signal
 			submittedOrders := []domexplain.OrderEvent{}
 			var orders []*domorder.Order
@@ -730,9 +783,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		return nil, bterr.ErrMarketDataMissing
 	}
 
-	// All bars processed; pin progress to 1.0 so the status endpoint
-	// converges even if the periodic update missed the last window.
-	job.Progress = 1.0
+	// Only the final output transaction may publish 100%.
+	s.phase(ctx, job, "PERSISTING")
+	job.Progress = .99
 
 	// Persist the trades / snapshots in bulk; report follows.
 	if err := s.deps.Trades.BulkInsert(ctx, allTrades); err != nil {
@@ -815,29 +868,58 @@ func (s *service) executeStrategy(
 	if formula == "" {
 		return nil, nil
 	}
-	res, err := s.deps.Executor.Execute(ctx, domexec.Request{
-		Archived:            job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID,
-		OwnerID:             job.UserID,
-		IndicatorRevisionAt: indicatorCutoff(ctx, job.CreatedAt),
-		IndicatorRevision:   job.IndicatorRevision,
-		Formula:             formula,
-		FormulaProfile:      job.FormulaProfile,
-		DailySnapshotID:     job.DailySnapshotID,
-		AccountSnapshotID:   job.AccountSnapshotID,
-		Universe:            job.Universe,
-		AsOfDate:            day,
-		LookbackBars:        job.Config.LookbackBars,
-		DataVersion:         job.DataVersion,
-		Bars:                bars,
-		RuntimeCache:        runtimeCache,
-	})
-	if err != nil {
-		return nil, err
+	evaluate := func(universe []string, cache map[string]any) ([]domexec.Signal, error) {
+		res, err := s.deps.Executor.Execute(ctx, domexec.Request{
+			Archived:            job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID,
+			OwnerID:             job.UserID,
+			IndicatorRevisionAt: indicatorCutoff(ctx, job.CreatedAt),
+			IndicatorRevision:   job.IndicatorRevision,
+			Formula:             formula,
+			FormulaProfile:      job.FormulaProfile,
+			DailySnapshotID:     job.DailySnapshotID,
+			AccountSnapshotID:   job.AccountSnapshotID,
+			Universe:            universe,
+			AsOfDate:            day,
+			LookbackBars:        job.Config.LookbackBars,
+			DataVersion:         job.DataVersion,
+			Bars:                bars,
+			RuntimeCache:        cache,
+		})
+		if err != nil {
+			return nil, fmt.Errorf("FORMULA_RUNTIME_ERROR: %w", err)
+		}
+		if res == nil {
+			return nil, nil
+		}
+		return res.Signals, nil
 	}
-	if res == nil {
-		return nil, nil
+	run := func() ([]domexec.Signal, error) { return evaluate(job.Universe, runtimeCache) }
+	if key, ok := reuseKey(job, formula, day); ok {
+		return s.signals.load(ctx, key, func() ([]domexec.Signal, error) {
+			if len(job.Universe) < 4096 {
+				return run()
+			}
+			// Only the per-security grammar admitted by reuseKey reaches this
+			// path. Join both halves before any ranking, matching or cash mutation.
+			mid := len(job.Universe) / 2
+			type part struct {
+				values []domexec.Signal
+				err    error
+			}
+			left := make(chan part, 1)
+			go func() { v, e := evaluate(job.Universe[:mid:mid], make(map[string]any)); left <- part{v, e} }()
+			right, e := evaluate(job.Universe[mid:], make(map[string]any))
+			first := <-left
+			if first.err != nil {
+				return nil, first.err
+			}
+			if e != nil {
+				return nil, e
+			}
+			return append(first.values, right...), nil
+		})
 	}
-	return res.Signals, nil
+	return run()
 }
 
 func (s *service) executeSellStrategy(
@@ -870,8 +952,9 @@ func (s *service) pollJobState(ctx context.Context, job *backtestjob.BacktestJob
 	if cur.Status == valueobject.JobStatusCancelled {
 		return errJobCancelled
 	}
+	progress = min(progress, 0.99)
 	if progress > job.Progress {
-		job.Progress = progress
+		job.Progress = min(progress, .99)
 		_ = s.deps.Jobs.Update(ctx, job)
 	}
 	return nil

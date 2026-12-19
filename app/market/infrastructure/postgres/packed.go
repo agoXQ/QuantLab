@@ -125,7 +125,15 @@ func mergePack(raw []byte, book limitBook, skip, allowed map[string]bool, start,
 		prev = day
 		data := raw[:n*recordSize]
 		raw = raw[n*recordSize:]
-		if day < start || day > end || skip[day] || book[day] != nil {
+		if day < start || day > end {
+			continue
+		}
+		if d := book[day]; d != nil && d.partial {
+			d.packed = data
+			d.allowed = allowed
+			continue
+		}
+		if skip[day] || book[day] != nil {
 			continue
 		}
 		id, _ := strconv.ParseInt(t.Format("20060102"), 10, 64)
@@ -134,8 +142,8 @@ func mergePack(raw []byte, book limitBook, skip, allowed map[string]bool, start,
 	return nil
 }
 func (d *dailyLimits) pair(code string) [2]string {
-	if d.packed == nil {
-		return d.levels[code]
+	if v, ok := d.levels[code]; ok || d.packed == nil {
+		return v
 	}
 	if !d.allowed[code] {
 		return [2]string{}

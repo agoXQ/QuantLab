@@ -33,6 +33,18 @@ try {
       ),
     bearer,
   )
+  for(const role of ['ordinary','viewer']){
+    assert.ok((await p.request.get(main+'/fixture?role='+role)).ok())
+    const denied=await p.request.post(main+'/api/v1/admin/grafana/tickets',{
+      headers:{Authorization:'Bearer '+bearer,Origin:main,'X-QuantLab-Control':'1'},data:{mode:'embed'}
+    })
+    assert.equal(denied.status(),403)
+    for(const path of ['/api/dashboards/uid/quantlab-backtests','/api/ds/query','/d/quantlab-backtests/']){
+      const response=await p.request.get(child+path)
+      assert.ok([401,403].includes(response.status()),role+' '+path+' '+response.status())
+    }
+  }
+  await p.request.get(main+'/fixture?role=editor')
   const q = await p.context().newPage()
   await q.setExtraHTTPHeaders({
     'X-WEBAUTH-USER': 'quantlab-ops',
@@ -94,13 +106,31 @@ try {
   assert(!page.headers()['set-cookie'])
   await api('admin/settings', null, [403])
   await api('user/using/1', {}, [403])
+  const board = (await api('dashboards/uid/quantlab-backtests')).dashboard
+  assert.equal(board.title, 'QuantLab 回测任务')
+  assert.equal(board.panels.length, 21)
+  assert.equal(board.refresh, '30s')
+  const logPanel=board.panels.find(p=>p.datasource?.uid==='quantlab-loki')
+  const end=Date.now()+1000
+  const log=await api('ds/query',{from:String(end-600000),to:String(end),queries:[{
+    ...logPanel.targets[0],queryType:'range',maxLines:20,intervalMs:1000,maxDataPoints:500
+  }]})
+  const frames=JSON.stringify(log.results.A.frames)
+  assert.ok(frames?.includes('00000000-1234-4567-8900-000000000007'),'diagnostic absent')
+  assert.ok(!frames.includes('sentinel_secret_token'),'raw diagnostic text leaked')
+  console.log('PASS diagnostic log projection')
+  assert.equal((await api('dashboards/uid/quantlab-tasks')).dashboard.uid, 'quantlab-tasks')
   const uid = 'ql-copy'
   if (process.argv[2]) {
     assert.equal(
       (await api('dashboards/uid/' + uid)).dashboard.title,
       'Isolation copy',
     )
-    console.log('PASS persisted')
+    await p.request.get(main+'/fixture?role=viewer')
+    await api('dashboards/uid/quantlab-backtests',null,[401,403])
+    await api('ds/query',{queries:[]},[401,403])
+    await p.request.get(main+'/fixture?role=editor')
+    console.log('PASS persisted and revoked')
   } else {
     const { dashboard } = await api('dashboards/uid/quantlab-logs')
     await api('dashboards/db', { dashboard, overwrite: true }, [400, 403, 412])
@@ -166,6 +196,7 @@ try {
     await p.waitForURL('**/login**')
     await p.waitForTimeout(300)
     await api('user', null, [401], win)
+    await api('dashboards/uid/quantlab-backtests', null, [401], win)
     console.log('PASS native stack')
   }
 } finally {

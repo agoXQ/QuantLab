@@ -9,7 +9,7 @@ import (
 )
 
 // Apply before rolling windows are joined. Only the effective universe is eligible.
-func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string, start, end time.Time) error {
+func ApplySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string, start, end time.Time) error {
 	if p == nil {
 		return nil
 	}
@@ -74,4 +74,8 @@ func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string,
 		}
 	}
 	return nil
+}
+
+func applySessions(b map[string][]m.Bar, p *replaydata.Sessions, codes []string, start, end time.Time) error {
+	return ApplySessions(b, p, codes, start, end)
 }

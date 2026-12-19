@@ -77,6 +77,7 @@ type contribution struct {
 	Slip float64 `json:"embedded_slippage"`
 }
 type holding struct {
+	cost  float64
 	first int
 	qty   int64
 	pnl   float64
@@ -91,6 +92,7 @@ func Attribute(fills []Fill, days []Day, net float64) map[string]any {
 	ledger := map[string]*contribution{}
 	held := map[string]*holding{}
 	var comm, duty, slip, turn, wins, losses, exposure float64
+	var sells, profitable int
 	var n, win, loss, forced, age, empty, idx, peakCount, minimum int
 	var durations [4]int
 	var durationPnL [4]float64
@@ -121,11 +123,16 @@ func Attribute(fills []Fill, days []Day, net float64) map[string]any {
 					h = &holding{first: i}
 					held[f.Code] = h
 				}
+				h.cost = (h.cost*float64(h.qty) + gross) / float64(h.qty+f.Quantity)
 				h.qty += f.Quantity
 				gross = -gross
 			case "SELL":
+				sells++
 				if h == nil || h.qty < f.Quantity {
 					return nil
+				}
+				if f.Price > h.cost {
+					profitable++
 				}
 				h.qty -= f.Quantity
 			default:
@@ -205,6 +212,27 @@ func Attribute(fills []Fill, days []Day, net float64) map[string]any {
 		"closed_cycles": n, "winning_cycles": win, "losing_cycles": loss, "non_sale_removals": forced, "open_positions": len(held), "flat_days": empty, "max_positions": peakCount, "mean_exposure": exposure / float64(len(days)),
 		"worst_contributions": a[:min(5, len(a))], "best_contributions": a[max(0, len(a)-5):],
 		"basis": "成交价已含滑点。成本前损益仅为同一成交路径加回费用，不模拟重新撮合。持仓从首次买入至清仓，天数为交易日间隔；未平仓与非卖出移除不计入闭合周期。"}
+	x["sell_count"] = sells
+	x["profitable_sells"] = profitable
+	if sells == 0 {
+		x["win_rate_reason"] = "NO_SALES"
+	}
+	if n == 0 {
+		x["cycle_win_rate_reason"] = "NO_CLOSED_CYCLES"
+	}
+	if win == 0 {
+		x["mean_win_reason"] = "NO_WINNING_CYCLES"
+	}
+	if loss == 0 {
+		x["mean_loss_reason"] = "NO_LOSING_CYCLES"
+		x["profit_factor_reason"] = "NO_LOSING_CYCLES"
+	}
+	if win == 0 || loss == 0 {
+		x["payoff_ratio_reason"] = "NEED_WIN_AND_LOSS"
+	}
+	if win > 0 && loss > 0 {
+		x["payoff_ratio"] = (wins / float64(win)) / (losses / float64(loss))
+	}
 	x["commission_equal_5_count"] = minimum
 	x["holding_sessions"] = map[string]any{"intervals": []string{"0-1", "2-3", "4-5", "6+"}, "closed_counts": durations, "net_pnl": durationPnL}
 	if n > 0 {

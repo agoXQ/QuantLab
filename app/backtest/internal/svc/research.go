@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
 	"reflect"
 	"slices"
 	"time"
@@ -60,8 +61,15 @@ func Coverage(j *job.BacktestJob) *mp.CoverageRequest {
 	}
 	return q
 }
-func VerifyCoverage(db *sql.DB, adjustment string) func(context.Context, *job.BacktestJob) error {
+func VerifyCoverage(db *sql.DB, adjustment string, resultDB ...*sql.DB) func(context.Context, *job.BacktestJob) error {
 	return func(ctx context.Context, j *job.BacktestJob) error {
+		if j.Config.SnapshotFormat != 0 || j.Config.SnapshotID != "" {
+			var dst *sql.DB
+			if len(resultDB) > 0 {
+				dst = resultDB[0]
+			}
+			return (store.Store{DB: dst}).Verify(ctx, j)
+		}
 		if db == nil || j.Config.Adjustment != Adjustment(adjustment) {
 			return errors.New("research adjustment unavailable")
 		}
@@ -77,8 +85,11 @@ func VerifyCoverage(db *sql.DB, adjustment string) func(context.Context, *job.Ba
 			}
 		}
 		ok, e := VerifyFrozenCoverage(ctx, db, j)
-		if e != nil || !ok {
-			return errors.New("research input snapshot unavailable")
+		if e != nil {
+			return errors.New("MARKET_DATA_READ_FAILED")
+		}
+		if !ok {
+			return errors.New("INPUT_SNAPSHOT_CHANGED")
 		}
 		return nil
 	}

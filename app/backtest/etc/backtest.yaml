@@ -48,9 +48,8 @@ Formula:
 # status instead of waiting on a synchronous run.
 Queue:
   Enabled: true
-  # A 2-core / 2GB host also runs the API and database. Run one job at a
-  # time to avoid doubling the live replay data; larger hosts may raise this.
-  Workers: 1
+  # Single instance. Use the small-host override for memory-constrained deployments.
+  Workers: 3
   Buffer: 256
   JobTimeoutSeconds: 600
 

@@ -12,6 +12,17 @@ x-runtime: &runtime
       max-file: "3"
 
 services:
+  backtest-window:
+    <<: *runtime
+    image: python:3.13-alpine
+    command: ["python", "-B", "/backtest_window.py"]
+    user: "65534:65534"
+    mem_limit: 128m
+    read_only: true
+    volumes:
+      - ./backtest_window.py:/backtest_window.py:ro
+      - /var/lib/quantlab-observability/backtests:/data:ro
+
   loki:
     <<: *runtime
     image: grafana/loki:3.7.0

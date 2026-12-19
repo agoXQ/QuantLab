@@ -30,11 +30,8 @@ func (l *GetBacktestLogic) GetBacktest(in *pb.GetBacktestRequest) (*pb.GetBackte
 		return nil, err
 	}
 	detail := jobToProto(job)
-	if l.svcCtx.DB != nil {
-		if err := l.svcCtx.DB.QueryRowContext(l.ctx, "SELECT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=$1)", job.ID).Scan(&detail.McpCharged); err != nil {
-			return nil, err
-		}
-	}
+	detail.Scheduling = Scheduling(l.ctx, l.svcCtx.DB, job.UserID, []int64{job.ID})[job.ID]
+	projectQuota(l.ctx, l.svcCtx.DB, job.UserID, []*pb.BacktestJob{detail})
 	return &pb.GetBacktestResponse{
 		Job: detail,
 		Config: &pb.BacktestConfig{

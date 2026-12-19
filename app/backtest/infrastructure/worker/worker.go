@@ -17,6 +17,7 @@ import (
 	"log"
 	"runtime/debug"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	domqueue "github.com/agoXQ/QuantLab/app/backtest/domain/queue"
@@ -48,6 +49,7 @@ type Config struct {
 
 // Pool is a tiny worker pool tied to one queue.
 type Pool struct {
+	active atomic.Int64
 	cfg    Config
 	queue  domqueue.Queue
 	runner Runner
@@ -124,6 +126,7 @@ func (p *Pool) handle(parent context.Context, id int, jobID int64) {
 
 	ctx, cancel := p.cfg.window(parent, jobID)
 	defer cancel()
+	ctx = domqueue.WithActivity(ctx, func(n int64) { p.active.Add(n) })
 	if err := p.runner.RunQueued(ctx, jobID); err != nil {
 		// The runner is expected to write FAILED back to the repository
 		// itself; we only log here so operators see worker-level failures
@@ -147,3 +150,6 @@ func (c Config) window(parent context.Context, id int64) (context.Context, conte
 	}
 	return context.WithDeadline(parent, start.Add(timeout))
 }
+
+// Slots counts claimed worker jobs, not queued delivery attempts.
+func (p *Pool) Slots() (int, int64) { return p.cfg.Workers, p.active.Load() }

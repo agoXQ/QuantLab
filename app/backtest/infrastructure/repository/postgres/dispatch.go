@@ -11,6 +11,7 @@ import (
 // A queue entry is a wakeup. Only ClaimRun transfers ownership. If an
 // execution disappears, an uncommitted output transaction cannot be resumed.
 func (r *JobRepository) NextDelivery(ctx context.Context) (int64, error) {
+	r.recoverFailures(ctx)
 	tx, e := r.db.BeginTx(ctx, nil)
 	if e != nil {
 		return 0, e
@@ -22,13 +23,14 @@ func (r *JobRepository) NextDelivery(ctx context.Context) (int64, error) {
  SELECT j.id FROM backtest_dispatch d JOIN backtest_job j ON j.id=d.job_id
  WHERE j.status='RUNNING' AND d.lease_until<=clock_timestamp()
  FOR NO KEY UPDATE OF j,d SKIP LOCKED)
- UPDATE backtest_job j SET status='FAILED',finished_at=clock_timestamp(),error_message='execution lease expired'
+ UPDATE backtest_job j SET status='FAILED',finished_at=clock_timestamp(),error_message='WORKER_LEASE_EXPIRED',progress=least(progress,0.99),
+ config=jsonb_set(config,'{execution}',coalesce(config->'execution','{}'::jsonb) || jsonb_build_object('error_code','WORKER_LEASE_EXPIRED','diagnostic_id',gen_random_uuid()::text))
  FROM expired WHERE j.id=expired.id`)
 	if e != nil {
 		return 0, e
 	}
 	var id int64
-	e = tx.QueryRowContext(ctx, `SELECT j.id FROM backtest_job j JOIN backtest_dispatch d ON j.id=d.job_id WHERE j.status IN ('CREATED','QUEUED') AND due<=now() ORDER BY due LIMIT 1 FOR UPDATE OF j,d SKIP LOCKED`).Scan(&id)
+	e = tx.QueryRowContext(ctx, `SELECT j.id FROM backtest_job j JOIN backtest_dispatch d ON j.id=d.job_id WHERE j.status IN ('CREATED','QUEUED') AND due<=now() ORDER BY due,j.id LIMIT 1 FOR UPDATE OF j,d SKIP LOCKED`).Scan(&id)
 	if e == sql.ErrNoRows {
 		return 0, tx.Commit()
 	}

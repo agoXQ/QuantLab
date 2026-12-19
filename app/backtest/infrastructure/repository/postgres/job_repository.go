@@ -83,7 +83,12 @@ func InsertJob(ctx context.Context, db interface {
 // Update writes back the mutable fields of a job. The persistent shape is
 // append-only for trade / snapshot / report data, so Update only touches the
 // row's lifecycle columns.
-func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob) error {
+func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob) (result error) {
+	defer func() {
+		if result != nil && job != nil {
+			deferFailure(job)
+		}
+	}()
 	if job == nil || job.ID == 0 {
 		return bterr.ErrInvalidJob
 	}
@@ -326,4 +331,17 @@ func nullableString(s string) any {
 		return nil
 	}
 	return s
+}
+
+// Checkpoint uses a separate short transaction. No derived report rows or
+// strategy inputs are published by a progress update.
+func (r *JobRepository) Checkpoint(ctx context.Context, j *backtestjob.BacktestJob) error {
+	raw, err := json.Marshal(j.Config.Execution)
+	if err != nil {
+		return err
+	}
+	_, err = r.db.ExecContext(ctx, `UPDATE backtest_job j SET config=jsonb_set(j.config,'{execution}',$3::jsonb),
+ progress=least(0.99,greatest(j.progress,$4)) FROM backtest_dispatch d WHERE j.id=$1 AND d.job_id=j.id
+ AND j.status='RUNNING' AND d.generation=$2 AND d.lease_until>clock_timestamp()`, j.ID, j.Generation, raw, j.Progress)
+	return err
 }

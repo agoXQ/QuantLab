@@ -42,6 +42,9 @@ func (a Access) receipt(o oauth.Operation, e error) *mcp.CallToolResult {
 			data["reservation"] = "consumed"
 		case "rejected":
 			data["reservation"] = "released"
+			if o.Reason == "PREVIEW_EXPIRED_OR_USED" {
+				data["next_action"] = "预检已过期或已使用，请先核对原操作。仍需提交时，重新预检并使用新的操作号。"
+			}
 		default:
 			data["reservation"] = "held"
 			data["retry_after_ms"] = 2000
@@ -52,7 +55,10 @@ func (a Access) receipt(o oauth.Operation, e error) *mcp.CallToolResult {
 		data["job_status"] = o.JobStatus
 		data["url"] = fmt.Sprintf("%s/backtests/%d", a.Origin, o.Job)
 		if o.Action == "backtest_run" {
-			data["usage_delta"] = 1
+			lookup, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			applyUsage(lookup, a, data, o.Job)
+			data["reservation"] = data["quota_status"]
 			data["url"] = a.jobURL(o.Job)
 		}
 	} else if o.State == "succeeded" {

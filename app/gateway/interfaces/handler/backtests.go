@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
@@ -31,6 +32,7 @@ func (h *Handler) registerBacktests(rg *gin.RouterGroup) {
 	b.GET("/:id", h.backtestGet)
 	b.DELETE("/:id", h.backtestCancel)
 	b.POST("/:id/retry", h.backtestRetry)
+	b.GET("/:id/compare/:candidate", h.backtestComparison)
 	b.GET("/:id/report", h.backtestReport)
 	b.GET("/:id/orders", h.backtestOrders)
 	b.GET("/:id/trades", h.backtestTrades)
@@ -364,6 +366,10 @@ func backtestReportPayload(jobID int64, report *backtestpb.PerformanceReport) gi
 	}
 	payload["job_id"] = report.JobId
 	payload["annual_return"] = report.AnnualReturn
+	payload["cagr"] = report.Cagr
+	payload["years"] = report.Years
+	payload["cagr_reason"] = report.CagrReason
+	payload["cycle_metrics"] = report.CycleMetrics
 	payload["total_return"] = report.TotalReturn
 	payload["sharpe_ratio"] = report.SharpeRatio
 	payload["max_drawdown"] = report.MaxDrawdown
@@ -437,4 +443,24 @@ func (h *Handler) planSupport(c *gin.Context) {
 	if h.requirePlanSupport(c) {
 		response.OK(c, gin.H{"version": 2})
 	}
+}
+
+func (h *Handler) backtestComparison(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
+	id, ok := parseID(c, "id")
+	if !ok {
+		return
+	}
+	other, ok := parseID(c, "candidate")
+	if !ok {
+		return
+	}
+	out, e := h.svc.Backtest.WebComparison(middleware.Outgoing(c), &backtestpb.ComparisonQuery{Baseline: id, Candidate: other, ExpectedChanges: c.QueryArray("change")})
+	if e != nil {
+		grpcErr(c, e)
+		return
+	}
+	response.OK(c, json.RawMessage(out.DataJson))
 }

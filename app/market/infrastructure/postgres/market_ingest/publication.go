@@ -19,13 +19,17 @@ const DailySource = "daoshare"
 // A snapshot is an immutable publication frontier for a single source. The
 // ingestion lock serializes committed revisions, so every ID at or below the
 // frontier was committed before that snapshot. Zero pins the empty frontier.
-func LatestSnapshot(ctx context.Context, db *sql.DB, source string) (int64, error) {
+type SnapshotReader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+func LatestSnapshot(ctx context.Context, db SnapshotReader, source string) (int64, error) {
 	var frontier int64
 	err := db.QueryRowContext(ctx, `SELECT COALESCE(max(id),0) FROM market_ingest.daily_revision WHERE source=$1`, source).Scan(&frontier)
 	return frontier, err
 }
 
-func ResolveSnapshot(ctx context.Context, db *sql.DB, source, raw string) (int64, error) {
+func ResolveSnapshot(ctx context.Context, db SnapshotReader, source, raw string) (int64, error) {
 	if raw == "" {
 		return LatestSnapshot(ctx, db, source)
 	}

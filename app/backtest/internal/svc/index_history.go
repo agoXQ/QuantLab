@@ -2,7 +2,7 @@ package svc
 
 import (
 	"context"
-	"database/sql"
+
 	"github.com/lib/pq"
 	"math"
 	"strings"
@@ -10,7 +10,7 @@ import (
 
 const IndexWarning = "研究模式使用事后双源核实的同日指数收盘价，仅适用于收盘后信号，不证明当日15:00已发布。"
 
-func reconstructIndex(ctx context.Context, db *sql.DB, frontier int64, code string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
+func reconstructIndex(ctx context.Context, db snapshotReader, frontier int64, code string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
 	var dates, early []string
 	for day, reason := range ex {
 		if reason == "NO_FEED" {
@@ -79,7 +79,7 @@ func reconstructIndex(ctx context.Context, db *sql.DB, frontier int64, code stri
 
 // Paired history is available only before coverage by the original feed.
 // Negative ids separate these observations from original positive revision ids.
-func pairedHistory(ctx context.Context, db *sql.DB, frontier int64, dates []string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
+func pairedHistory(ctx context.Context, db snapshotReader, frontier int64, dates []string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
 	var exists bool
 	if err := db.QueryRowContext(ctx, "select to_regclass('bao_history_v1.hs300_pair') is not null").Scan(&exists); err != nil {
 		return nil, err

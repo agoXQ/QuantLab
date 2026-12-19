@@ -55,16 +55,17 @@ func (a Access) allows(scopes ...string) bool {
 }
 
 type Capabilities struct {
-	Hint          string            `json:"account_hint"`
-	SchemaVersion string            `json:"schema_version"`
-	Protocol      string            `json:"protocol"`
-	GuideRevision string            `json:"guide_revision"`
-	Scopes        []string          `json:"scopes"`
-	Profiles      []string          `json:"profiles"`
-	Available     []string          `json:"available"`
-	Unavailable   map[string]string `json:"unavailable"`
-	Remaining     *int              `json:"remaining"`
-	MaxInputBytes int               `json:"max_input_bytes"`
+	BacktestDetails map[string]DetailGrant `json:"backtest_details"`
+	Hint            string                 `json:"account_hint"`
+	SchemaVersion   string                 `json:"schema_version"`
+	Protocol        string                 `json:"protocol"`
+	GuideRevision   string                 `json:"guide_revision"`
+	Scopes          []string               `json:"scopes"`
+	Profiles        []string               `json:"profiles"`
+	Available       []string               `json:"available"`
+	Unavailable     map[string]string      `json:"unavailable"`
+	Remaining       *int                   `json:"remaining"`
+	MaxInputBytes   int                    `json:"max_input_bytes"`
 }
 
 // ResearchServer builds a discovery surface for one authenticated principal.
@@ -132,6 +133,7 @@ func researchServer(a Access, opts *mcp.ServerOptions) *mcp.Server {
 	mcp.AddTool(srv, &mcp.Tool{Name: "capabilities", Description: "核对当前账号、有效权限、工具可用性及任务额度。不会创建资产。", InputSchema: catalog.Tools["capabilities"].Input()},
 		func(ctx context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, Capabilities, error) {
 			fresh := caps
+			fresh.BacktestDetails = a.detailGrants(ctx)
 			if a.Dialog && a.Backtest != nil && a.allows("backtest:run") {
 				fresh.Remaining = nil
 				if n, err := a.Store.Balance(ctx, a.Principal); err == nil {

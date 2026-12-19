@@ -19,36 +19,44 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BacktestService_QueryEvidence_FullMethodName       = "/backtest.BacktestService/QueryEvidence"
-	BacktestService_CompareReports_FullMethodName      = "/backtest.BacktestService/CompareReports"
-	BacktestService_Preflight_FullMethodName           = "/backtest.BacktestService/Preflight"
-	BacktestService_CreateFromPreview_FullMethodName   = "/backtest.BacktestService/CreateFromPreview"
-	BacktestService_CancelByCommand_FullMethodName     = "/backtest.BacktestService/CancelByCommand"
-	BacktestService_GetCommandResult_FullMethodName    = "/backtest.BacktestService/GetCommandResult"
-	BacktestService_ResearchJobs_FullMethodName        = "/backtest.BacktestService/ResearchJobs"
-	BacktestService_CreateBacktest_FullMethodName      = "/backtest.BacktestService/CreateBacktest"
-	BacktestService_GetBacktest_FullMethodName         = "/backtest.BacktestService/GetBacktest"
-	BacktestService_CancelBacktest_FullMethodName      = "/backtest.BacktestService/CancelBacktest"
-	BacktestService_RetryBacktest_FullMethodName       = "/backtest.BacktestService/RetryBacktest"
-	BacktestService_GetReport_FullMethodName           = "/backtest.BacktestService/GetReport"
-	BacktestService_GetOrders_FullMethodName           = "/backtest.BacktestService/GetOrders"
-	BacktestService_GetTrades_FullMethodName           = "/backtest.BacktestService/GetTrades"
-	BacktestService_GetPositions_FullMethodName        = "/backtest.BacktestService/GetPositions"
-	BacktestService_GetExplanations_FullMethodName     = "/backtest.BacktestService/GetExplanations"
-	BacktestService_ListBacktests_FullMethodName       = "/backtest.BacktestService/ListBacktests"
-	BacktestService_CountBacktests_FullMethodName      = "/backtest.BacktestService/CountBacktests"
-	BacktestService_GetDashboardMetrics_FullMethodName = "/backtest.BacktestService/GetDashboardMetrics"
+	BacktestService_EvidencePermissions_FullMethodName  = "/backtest.BacktestService/EvidencePermissions"
+	BacktestService_QueryEvidence_FullMethodName        = "/backtest.BacktestService/QueryEvidence"
+	BacktestService_WebComparison_FullMethodName        = "/backtest.BacktestService/WebComparison"
+	BacktestService_CompareReports_FullMethodName       = "/backtest.BacktestService/CompareReports"
+	BacktestService_ReleaseUnusedPreview_FullMethodName = "/backtest.BacktestService/ReleaseUnusedPreview"
+	BacktestService_Preflight_FullMethodName            = "/backtest.BacktestService/Preflight"
+	BacktestService_CreateFromPreview_FullMethodName    = "/backtest.BacktestService/CreateFromPreview"
+	BacktestService_CancelByCommand_FullMethodName      = "/backtest.BacktestService/CancelByCommand"
+	BacktestService_SettleResearch_FullMethodName       = "/backtest.BacktestService/SettleResearch"
+	BacktestService_GetCommandResult_FullMethodName     = "/backtest.BacktestService/GetCommandResult"
+	BacktestService_ResearchJobs_FullMethodName         = "/backtest.BacktestService/ResearchJobs"
+	BacktestService_CreateBacktest_FullMethodName       = "/backtest.BacktestService/CreateBacktest"
+	BacktestService_GetBacktest_FullMethodName          = "/backtest.BacktestService/GetBacktest"
+	BacktestService_CancelBacktest_FullMethodName       = "/backtest.BacktestService/CancelBacktest"
+	BacktestService_RetryBacktest_FullMethodName        = "/backtest.BacktestService/RetryBacktest"
+	BacktestService_GetReport_FullMethodName            = "/backtest.BacktestService/GetReport"
+	BacktestService_GetOrders_FullMethodName            = "/backtest.BacktestService/GetOrders"
+	BacktestService_GetTrades_FullMethodName            = "/backtest.BacktestService/GetTrades"
+	BacktestService_GetPositions_FullMethodName         = "/backtest.BacktestService/GetPositions"
+	BacktestService_GetExplanations_FullMethodName      = "/backtest.BacktestService/GetExplanations"
+	BacktestService_ListBacktests_FullMethodName        = "/backtest.BacktestService/ListBacktests"
+	BacktestService_CountBacktests_FullMethodName       = "/backtest.BacktestService/CountBacktests"
+	BacktestService_GetDashboardMetrics_FullMethodName  = "/backtest.BacktestService/GetDashboardMetrics"
 )
 
 // BacktestServiceClient is the client API for BacktestService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BacktestServiceClient interface {
+	EvidencePermissions(ctx context.Context, in *EvidencePermissionsRequest, opts ...grpc.CallOption) (*EvidencePermissionsResponse, error)
 	QueryEvidence(ctx context.Context, in *EvidenceQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
+	WebComparison(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
 	CompareReports(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
+	ReleaseUnusedPreview(ctx context.Context, in *ExpiredPreview, opts ...grpc.CallOption) (*PreviewRelease, error)
 	Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error)
 	CreateFromPreview(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
 	CancelByCommand(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
+	SettleResearch(ctx context.Context, in *ResearchSettlement, opts ...grpc.CallOption) (*TerminalReceipt, error)
 	GetCommandResult(ctx context.Context, in *ReceiptQuery, opts ...grpc.CallOption) (*ResearchReceipt, error)
 	ResearchJobs(ctx context.Context, in *ResearchFilter, opts ...grpc.CallOption) (*ResearchPage, error)
 	CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error)
@@ -73,6 +81,16 @@ func NewBacktestServiceClient(cc grpc.ClientConnInterface) BacktestServiceClient
 	return &backtestServiceClient{cc}
 }
 
+func (c *backtestServiceClient) EvidencePermissions(ctx context.Context, in *EvidencePermissionsRequest, opts ...grpc.CallOption) (*EvidencePermissionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvidencePermissionsResponse)
+	err := c.cc.Invoke(ctx, BacktestService_EvidencePermissions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *backtestServiceClient) QueryEvidence(ctx context.Context, in *EvidenceQuery, opts ...grpc.CallOption) (*EvidenceResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvidenceResult)
@@ -83,10 +101,30 @@ func (c *backtestServiceClient) QueryEvidence(ctx context.Context, in *EvidenceQ
 	return out, nil
 }
 
+func (c *backtestServiceClient) WebComparison(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvidenceResult)
+	err := c.cc.Invoke(ctx, BacktestService_WebComparison_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *backtestServiceClient) CompareReports(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EvidenceResult)
 	err := c.cc.Invoke(ctx, BacktestService_CompareReports_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) ReleaseUnusedPreview(ctx context.Context, in *ExpiredPreview, opts ...grpc.CallOption) (*PreviewRelease, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewRelease)
+	err := c.cc.Invoke(ctx, BacktestService_ReleaseUnusedPreview_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -117,6 +155,16 @@ func (c *backtestServiceClient) CancelByCommand(ctx context.Context, in *Researc
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResearchReceipt)
 	err := c.cc.Invoke(ctx, BacktestService_CancelByCommand_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) SettleResearch(ctx context.Context, in *ResearchSettlement, opts ...grpc.CallOption) (*TerminalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalReceipt)
+	err := c.cc.Invoke(ctx, BacktestService_SettleResearch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -267,11 +315,15 @@ func (c *backtestServiceClient) GetDashboardMetrics(ctx context.Context, in *Get
 // All implementations must embed UnimplementedBacktestServiceServer
 // for forward compatibility.
 type BacktestServiceServer interface {
+	EvidencePermissions(context.Context, *EvidencePermissionsRequest) (*EvidencePermissionsResponse, error)
 	QueryEvidence(context.Context, *EvidenceQuery) (*EvidenceResult, error)
+	WebComparison(context.Context, *ComparisonQuery) (*EvidenceResult, error)
 	CompareReports(context.Context, *ComparisonQuery) (*EvidenceResult, error)
+	ReleaseUnusedPreview(context.Context, *ExpiredPreview) (*PreviewRelease, error)
 	Preflight(context.Context, *ResearchPreview) (*PreflightResult, error)
 	CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error)
 	CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error)
+	SettleResearch(context.Context, *ResearchSettlement) (*TerminalReceipt, error)
 	GetCommandResult(context.Context, *ReceiptQuery) (*ResearchReceipt, error)
 	ResearchJobs(context.Context, *ResearchFilter) (*ResearchPage, error)
 	CreateBacktest(context.Context, *CreateBacktestRequest) (*CreateBacktestResponse, error)
@@ -296,11 +348,20 @@ type BacktestServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBacktestServiceServer struct{}
 
+func (UnimplementedBacktestServiceServer) EvidencePermissions(context.Context, *EvidencePermissionsRequest) (*EvidencePermissionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method EvidencePermissions not implemented")
+}
 func (UnimplementedBacktestServiceServer) QueryEvidence(context.Context, *EvidenceQuery) (*EvidenceResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryEvidence not implemented")
 }
+func (UnimplementedBacktestServiceServer) WebComparison(context.Context, *ComparisonQuery) (*EvidenceResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method WebComparison not implemented")
+}
 func (UnimplementedBacktestServiceServer) CompareReports(context.Context, *ComparisonQuery) (*EvidenceResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method CompareReports not implemented")
+}
+func (UnimplementedBacktestServiceServer) ReleaseUnusedPreview(context.Context, *ExpiredPreview) (*PreviewRelease, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseUnusedPreview not implemented")
 }
 func (UnimplementedBacktestServiceServer) Preflight(context.Context, *ResearchPreview) (*PreflightResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method Preflight not implemented")
@@ -310,6 +371,9 @@ func (UnimplementedBacktestServiceServer) CreateFromPreview(context.Context, *Re
 }
 func (UnimplementedBacktestServiceServer) CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelByCommand not implemented")
+}
+func (UnimplementedBacktestServiceServer) SettleResearch(context.Context, *ResearchSettlement) (*TerminalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method SettleResearch not implemented")
 }
 func (UnimplementedBacktestServiceServer) GetCommandResult(context.Context, *ReceiptQuery) (*ResearchReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetCommandResult not implemented")
@@ -374,6 +438,24 @@ func RegisterBacktestServiceServer(s grpc.ServiceRegistrar, srv BacktestServiceS
 	s.RegisterService(&BacktestService_ServiceDesc, srv)
 }
 
+func _BacktestService_EvidencePermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EvidencePermissionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).EvidencePermissions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_EvidencePermissions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).EvidencePermissions(ctx, req.(*EvidencePermissionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BacktestService_QueryEvidence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EvidenceQuery)
 	if err := dec(in); err != nil {
@@ -392,6 +474,24 @@ func _BacktestService_QueryEvidence_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BacktestService_WebComparison_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ComparisonQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).WebComparison(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_WebComparison_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).WebComparison(ctx, req.(*ComparisonQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BacktestService_CompareReports_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ComparisonQuery)
 	if err := dec(in); err != nil {
@@ -406,6 +506,24 @@ func _BacktestService_CompareReports_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BacktestServiceServer).CompareReports(ctx, req.(*ComparisonQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_ReleaseUnusedPreview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExpiredPreview)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).ReleaseUnusedPreview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_ReleaseUnusedPreview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).ReleaseUnusedPreview(ctx, req.(*ExpiredPreview))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -460,6 +578,24 @@ func _BacktestService_CancelByCommand_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BacktestServiceServer).CancelByCommand(ctx, req.(*ResearchCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_SettleResearch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResearchSettlement)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).SettleResearch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_SettleResearch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).SettleResearch(ctx, req.(*ResearchSettlement))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -724,12 +860,24 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BacktestServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "EvidencePermissions",
+			Handler:    _BacktestService_EvidencePermissions_Handler,
+		},
+		{
 			MethodName: "QueryEvidence",
 			Handler:    _BacktestService_QueryEvidence_Handler,
 		},
 		{
+			MethodName: "WebComparison",
+			Handler:    _BacktestService_WebComparison_Handler,
+		},
+		{
 			MethodName: "CompareReports",
 			Handler:    _BacktestService_CompareReports_Handler,
+		},
+		{
+			MethodName: "ReleaseUnusedPreview",
+			Handler:    _BacktestService_ReleaseUnusedPreview_Handler,
 		},
 		{
 			MethodName: "Preflight",
@@ -742,6 +890,10 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CancelByCommand",
 			Handler:    _BacktestService_CancelByCommand_Handler,
+		},
+		{
+			MethodName: "SettleResearch",
+			Handler:    _BacktestService_SettleResearch_Handler,
 		},
 		{
 			MethodName: "GetCommandResult",

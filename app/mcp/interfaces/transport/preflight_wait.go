@@ -21,9 +21,14 @@ const (
 	maxPreflightItems  = 16
 )
 
+type batchSlotKey struct{}
+
 type preflightKey struct {
-	owner  int64
-	digest [32]byte
+	slot    int // Identical batch entries each need their own single-use preview.
+	owner   int64
+	digest  [32]byte
+	single  [32]byte
+	grouped bool
 }
 
 func previewKey(owner int64, q *bt.ResearchPreview) preflightKey {
@@ -32,27 +37,51 @@ func previewKey(owner int64, q *bt.ResearchPreview) preflightKey {
 	if err != nil {
 		return preflightKey{}
 	}
-	return preflightKey{owner, sha256.Sum256(wire)}
+	key := preflightKey{owner: owner, digest: sha256.Sum256(wire)}
+	key.single = key.digest
+	if len(q.WarmupPeers) > 0 {
+		single := proto.Clone(q).(*bt.ResearchPreview)
+		single.WarmupPeers = nil
+		key.single = previewKey(owner, single).digest
+		key.grouped = true
+	}
+	return key
 }
 
 type preflightWork struct {
-	id        string
-	done      chan struct{}
-	retention *time.Timer
-	until     time.Time
-	response  *bt.PreflightResult
-	err       error
+	accepted, started time.Time
+	queued            bool
+	run               func(context.Context) (*bt.PreflightResult, error)
+	id                string
+	done              chan struct{}
+	retention         *time.Timer
+	until             time.Time
+	response          *bt.PreflightResult
+	err               error
 }
 
 type preflightPool struct {
-	mu   sync.Mutex
-	work map[preflightKey]*preflightWork
+	pending []preflightKey
+	mu      sync.Mutex
+	work    map[preflightKey]*preflightWork
 }
 
 var preflightQueue = preflightPool{work: make(map[preflightKey]*preflightWork)}
 
-func pendingPreview(id string) *mcp.CallToolResult {
-	return result(object{"status": "PENDING", "reason": "PREFLIGHT_PENDING", "valid": false, "can_submit": false, "usage_delta": 0, "preflight_id": id, "retry_after_ms": 2000, "next_action": "保留原参数，在 options.preflight_id 中传回编号并轮询。服务重启或编号失效时移除编号后重新预检。"})
+func (p *preflightPool) pendingStatus(k preflightKey, w *preflightWork) *mcp.CallToolResult {
+	id := w.id
+	now := time.Now()
+	stage := "PREFLIGHT_SCANNING"
+	var pos any
+	since, end := w.started, w.started
+	if w.queued {
+		stage = "PREFLIGHT_QUEUED"
+		pos = slices.Index(p.pending, k) + 1
+		since, end = w.accepted, now
+	}
+	queued := end.Sub(w.accepted).Milliseconds()
+
+	return result(object{"stage": stage, "queue_position": pos, "sampled_at": now.UTC().Format(time.RFC3339Nano), "estimated_finish_at": nil, "queued_ms": queued, "stage_elapsed_ms": now.Sub(since).Milliseconds(), "status": "PENDING", "reason": "PREFLIGHT_PENDING", "valid": false, "can_submit": false, "usage_delta": 0, "preflight_id": id, "retry_after_ms": 2000, "next_action": "保留原参数，在 options.preflight_id 中传回编号并轮询。服务重启或编号失效时移除编号后重新预检。"})
 }
 
 // A preview is registered for confirmation only by the caller claiming its
@@ -62,6 +91,16 @@ func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wai
 		return nil, nil, failure("", "INVALID_INPUT", 0)
 	}
 	p.mu.Lock()
+	// A poll may contain just the pending item. Resolve only by its
+	// opaque receipt plus every original per-item input and authorization.
+	if id != "" {
+		for key, item := range p.work {
+			if (key.grouped || key.slot != 0) && key.owner == k.owner && key.single == k.single && item.id == id {
+				k = key
+				break
+			}
+		}
+	}
 	w := p.work[k]
 	if id != "" && (w == nil || w.id != id) {
 		p.mu.Unlock()
@@ -80,13 +119,17 @@ func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wai
 				}
 			}
 		}
-		if own >= 1 || held >= 4 || active >= maxPreflightActive || len(p.work) >= maxPreflightItems {
+		batch, _ := ctx.Value(batchQueueKey{}).(bool)
+		if len(p.work) >= maxPreflightItems || held >= 6 || !batch && (own >= 1 || held >= 4 || active >= maxPreflightActive) {
 			p.mu.Unlock()
 			return nil, nil, failure("", "PREFLIGHT_BUSY", 2000)
 		}
-		w = &preflightWork{id: uuid.NewString(), done: make(chan struct{})}
+		w = &preflightWork{accepted: time.Now(), id: uuid.NewString(), done: make(chan struct{})}
 		p.work[k] = w
-		go p.execute(k, w, run)
+		w.run = run
+		w.queued = true
+		p.pending = append(p.pending, k)
+		p.schedule()
 	} else {
 		wait = 0
 	}
@@ -97,9 +140,13 @@ func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wai
 		select {
 		case <-w.done:
 		case <-ctx.Done():
-			return nil, nil, pendingPreview(w.id)
+			p.mu.Lock()
+			defer p.mu.Unlock()
+			return nil, nil, p.pendingStatus(k, w)
 		case <-timer.C:
-			return nil, nil, pendingPreview(w.id)
+			p.mu.Lock()
+			defer p.mu.Unlock()
+			return nil, nil, p.pendingStatus(k, w)
 		}
 	}
 	p.mu.Lock()
@@ -108,7 +155,7 @@ func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wai
 		return nil, nil, failure("", "PREFLIGHT_EXPIRED", 0)
 	}
 	if w.until.IsZero() {
-		return nil, nil, pendingPreview(w.id)
+		return nil, nil, p.pendingStatus(k, w)
 	}
 	delete(p.work, k)
 	w.retention.Stop()
@@ -116,6 +163,30 @@ func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wai
 		return nil, nil, failure("", "PREFLIGHT_EXPIRED", 0)
 	}
 	return w.response, w.err, nil
+}
+
+// schedule runs with mu held. Select the oldest eligible owner, leaving
+// other items in order. Only the authenticated poller receives a credential.
+func (p *preflightPool) schedule() {
+	busy := map[int64]bool{}
+	for k, w := range p.work {
+		if !w.queued && w.until.IsZero() {
+			busy[k.owner] = true
+		}
+	}
+	keep := p.pending[:0]
+	for _, k := range p.pending {
+		w := p.work[k]
+		if busy[k.owner] || len(busy) >= maxPreflightActive {
+			keep = append(keep, k)
+			continue
+		}
+		w.queued = false
+		w.started = time.Now()
+		busy[k.owner] = true
+		go p.execute(k, w, w.run)
+	}
+	p.pending = keep
 }
 
 func (p *preflightPool) execute(k preflightKey, w *preflightWork, run func(context.Context) (*bt.PreflightResult, error)) {
@@ -136,7 +207,9 @@ func (p *preflightPool) execute(k preflightKey, w *preflightWork, run func(conte
 			delete(p.work, k)
 		}
 	})
+	w.run = nil
 	close(w.done)
+	p.schedule()
 }
 
 // A research-mode preview may shrink the pool, but the effective and

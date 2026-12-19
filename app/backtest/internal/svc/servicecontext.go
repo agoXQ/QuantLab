@@ -7,7 +7,9 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
 	"log"
+	"regexp"
 	"time"
 
 	_ "github.com/lib/pq"
@@ -91,6 +93,7 @@ type ServiceContext struct {
 	warmDone     chan struct{}
 	replayCancel context.CancelFunc
 	replayDone   chan struct{}
+	collectDone  chan struct{}
 
 	// strategySyncCancel stops the Strategy events consumer; nil when
 	// the consumer is disabled in config.
@@ -172,7 +175,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	indicatorVersions, _ := indicatorSource.(formulaLibrary.IndicatorVersions)
 	svc := appBacktest.NewService(appBacktest.Dependencies{
-		VerifyCoverage:    VerifyCoverage(stack.db, c.MarketData.Adjustment),
+		VerifyCoverage:    VerifyCoverage(stack.db, c.MarketData.Adjustment, db),
+		OpenFrozen:        (store.Store{DB: db}).Open,
 		IndicatorVersions: indicatorVersions,
 		Jobs:              jobs,
 		Orders:            orders,
@@ -260,6 +264,30 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	}); ok && queueImpl != nil {
 		ctx, cancel := context.WithCancel(context.Background())
 		sc.replayCancel = cancel
+		if db != nil {
+			sc.collectDone = make(chan struct{})
+			go func() {
+				defer close(sc.collectDone)
+				tick := time.NewTicker(10 * time.Minute)
+				defer tick.Stop()
+				for {
+					select {
+					case <-ctx.Done():
+						return
+					case <-tick.C:
+						gc, stop := context.WithTimeout(ctx, 15*time.Second)
+						err := (store.Store{DB: db}).Collect(gc)
+						stop()
+						if err != nil && ctx.Err() == nil {
+							log.Print("[backtest] snapshot cleanup deferred")
+						}
+					}
+				}
+			}()
+		}
+		if sc.DB != nil && pool != nil {
+			go sc.recordSlots(ctx)
+		}
 		sc.replayDone = make(chan struct{})
 		go func() {
 			defer close(sc.replayDone)
@@ -311,6 +339,9 @@ func (sc *ServiceContext) Close() {
 	if sc.replayCancel != nil {
 		sc.replayCancel()
 		<-sc.replayDone
+		if sc.collectDone != nil {
+			<-sc.collectDone
+		}
 	}
 	if sc.strategySyncCancel != nil {
 		sc.strategySyncCancel()
@@ -580,4 +611,34 @@ func buildStandaloneResolver(c config.Config) domsync.Resolver {
 		return nil
 	}
 	return infraStrategySync.NewGRPCResolver(cli)
+}
+
+// The production stack runs one systemd instance per host. A heartbeat
+// failure must not block the dispatcher or consume the worker leases.
+func (sc *ServiceContext) recordSlots(ctx context.Context) {
+	instance := sc.Config.Queue.Instance
+	if instance == "" {
+		instance = "backtest"
+	}
+	if !regexp.MustCompile("^[a-z][a-z0-9_-]{0,31}$").MatchString(instance) {
+		log.Print("[backtest] invalid instance label")
+		return
+	}
+	tick := time.NewTicker(15 * time.Second)
+	defer tick.Stop()
+	for {
+		configured, active := sc.Workers.Slots()
+		sample, cancel := context.WithTimeout(ctx, 2*time.Second)
+		_, err := sc.DB.ExecContext(sample, `INSERT INTO backtest_worker_health VALUES ($3,$1,$2,clock_timestamp())
+ ON CONFLICT(instance) DO UPDATE SET configured=excluded.configured,active=excluded.active,seen=excluded.seen`, configured, active, instance)
+		cancel()
+		if err != nil && ctx.Err() == nil {
+			log.Print("[backtest] slot telemetry unavailable")
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-tick.C:
+		}
+	}
 }

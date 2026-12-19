@@ -42,7 +42,9 @@ func (a Access) batch(ctx context.Context, in object) *mcp.CallToolResult {
 		if key == "runs" {
 			reply = a.compute(ctx, item)
 		} else {
-			reply = a.preflight(ctx, item)
+			batchCtx := context.WithValue(ctx, peerKey{}, warmupPeers(items, i))
+			batchCtx = context.WithValue(batchCtx, batchSlotKey{}, i+1)
+			reply = a.preflight(context.WithValue(batchCtx, batchQueueKey{}, true), item)
 		}
 		rows[i] = reply.StructuredContent
 	}

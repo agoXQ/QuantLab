@@ -13,7 +13,7 @@ cleanup(){
 trap cleanup EXIT
 docker network create "$net" >/dev/null
 run(){ docker run -d --network "$net" "$@" >/dev/null; }
-run --name "$net-loki" --network-alias loki grafana/loki:3.7.0
+run -p 127.0.0.1::3100 --name "$net-loki" --network-alias loki grafana/loki:3.7.0
 run --name "$net-prom" --network-alias prometheus prom/prometheus:v3.13.7
 mkdir -p "$tmp/conf" "$tmp/grafana-admin/generated" "$tmp/grafana-admin/generated/dashboards" "$tmp/grafana-admin/generated/datasources"
 cp provision.py "$tmp/grafana-admin/"
@@ -62,6 +62,19 @@ sleep 3
 docker port "$net-web"
 docker exec "$net-web" ps | grep fixture || true
 curl --noproxy '*' --resolve "quantlab.localhost:$port:127.0.0.1" -ksS -o /dev/null -w 'fixture %{http_code}\n' "$TEST_ORIGIN/fixture" || true
+loki=$(docker port "$net-loki" 3100 | cut -d: -f2)
+for i in {1..60}; do
+  if curl --noproxy '*' -fs "http://127.0.0.1:$loki/ready" >/dev/null; then break; fi
+  sleep 1
+done
+python3 - "$loki" <<'PUSH'
+import http.client, json, time, sys
+c = http.client.HTTPConnection('127.0.0.1', int(sys.argv[1]), timeout=5)
+payload = {"streams":[{"stream":{"unit":"quantlab@backtest.service"},"values":[[str(time.time_ns()),"diagnostic_id=00000000-1234-4567-8900-000000000007 formula=sentinel_secret_token"]]}]}
+c.request("POST","/loki/api/v1/push",json.dumps(payload),{"Content-Type":"application/json"})
+assert c.getresponse().status==204
+c.close()
+PUSH
 if ! node stack.mjs; then
   docker logs "$net-web" 2>&1 | tail -10
   docker logs "$net-gf" 2>&1 | grep 'status=' | tail -4 | cut -c1-175 || true

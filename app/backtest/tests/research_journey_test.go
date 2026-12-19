@@ -150,8 +150,19 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 		}
 		check(t, transport.DispatchCompute(ctx, s, client))
 		receipt := call("operation_get", obj{"operation_id": op})
-		if receipt["state"] != "succeeded" || receipt["usage_delta"] != float64(1) {
+		if receipt["state"] != "succeeded" || receipt["usage_delta"] != float64(0) || receipt["quota_status"] != "held" {
 			t.Fatal(receipt)
+		}
+		id, e := pg.NewJobRepository(s.DB).NextDelivery(ctx)
+		check(t, e)
+		key := fmt.Sprint(id)
+		if key != receipt["job_id"] {
+			t.Fatal(receipt)
+		}
+		check(t, sc.BacktestSvc.RunQueued(ctx, id))
+		check(t, transport.ReconcileTerminal(ctx, s, client))
+		if r := call("operation_get", obj{"operation_id": op}); r["usage_delta"] != float64(1) || r["quota_status"] != "consumed" {
+			t.Fatal(r)
 		}
 		rows, next, e := s.History(ctx, h.principal.Owner, op, "", 20)
 		check(t, e)
@@ -164,16 +175,9 @@ func runJourney(t *testing.T, h *researchHTTPS, conn *grpc.ClientConn, sc *svc.S
 			states[row.Outcome]++
 			delta += row.Delta
 		}
-		if next != "" || states["accepted"] != 1 || states["succeeded"] != 1 || states["charged"] != 1 || delta != 1 {
+		if next != "" || states["accepted"] != 1 || states["succeeded"] != 1 || states["consumed"] != 1 || delta != 1 {
 			t.Fatalf("incorrect run audit: %v, delta %d", states, delta)
 		}
-		id, e := pg.NewJobRepository(s.DB).NextDelivery(ctx)
-		check(t, e)
-		key := fmt.Sprint(id)
-		if key != receipt["job_id"] {
-			t.Fatal(receipt)
-		}
-		check(t, sc.BacktestSvc.RunQueued(ctx, id))
 		if call("backtest_status", obj{"job_id": key})["report_ready"] != true {
 			t.Fatal("report missing")
 		}

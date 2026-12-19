@@ -8,11 +8,15 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service BacktestService {
+  rpc EvidencePermissions(EvidencePermissionsRequest) returns (EvidencePermissionsResponse);
   rpc QueryEvidence(EvidenceQuery) returns (EvidenceResult);
+  rpc WebComparison(ComparisonQuery) returns (EvidenceResult);
   rpc CompareReports(ComparisonQuery) returns (EvidenceResult);
+  rpc ReleaseUnusedPreview(ExpiredPreview) returns (PreviewRelease);
   rpc Preflight(ResearchPreview) returns (PreflightResult);
   rpc CreateFromPreview(ResearchCommand) returns (ResearchReceipt);
   rpc CancelByCommand(ResearchCommand) returns (ResearchReceipt);
+  rpc SettleResearch(ResearchSettlement) returns (TerminalReceipt);
   rpc GetCommandResult(ReceiptQuery) returns (ResearchReceipt);
   rpc ResearchJobs(ResearchFilter) returns (ResearchPage);
   rpc CreateBacktest(CreateBacktestRequest) returns (CreateBacktestResponse);
@@ -50,6 +54,15 @@ message BacktestJob {
   string account_snapshot_id = 18;
   ReplayMigration replay_migration = 19;
   bool mcp_charged = 20;
+  string error_code = 21;
+  string stage = 22;
+  optional bool retryable = 23;
+  optional bool requires_new_preview = 24;
+  string diagnostic_id = 25;
+  string quota_status = 26;
+  int64 stage_elapsed_ms = 27;
+  repeated InputDifference differences = 29;
+  QueueSample scheduling = 28;
 }
 
 message ReplayMigration {
@@ -95,6 +108,10 @@ message PerformanceReport {
   double beta = 8;
   double alpha = 9;
   repeated EquityPoint equity_curve = 10;
+  optional double cagr = 11;
+  double years = 12;
+  string cagr_reason = 13;
+  map<string,double> cycle_metrics = 14;
 }
 
 message EquityPoint {
@@ -317,6 +334,7 @@ message RunSummary {
   bool has_report = 10;
 }
 
+message WarmupPeer {int64 strategy_id=1; int64 version_id=2;}
 message ResearchPreview {
  int64 strategy_id=1;
  int64 version_id=2;
@@ -328,6 +346,8 @@ message ResearchPreview {
  string rebalance_period=8;
  repeated string universe=9;
  ResearchRunOptions run_options=10;
+ int64 retry_of_job_id=11;
+ repeated WarmupPeer warmup_peers=12;
 }
 message ResearchRunOptions {
  uint32 version=1;
@@ -356,10 +376,22 @@ message ResearchCommand {
  int64 job_id=7;
  string action=8;
 }
+message ResearchSettlement { string command_id=1; int64 job_id=2; int64 generation=3; string decision=4; int64 settlement_revision=5; }
+message TerminalReceipt { int64 generation=1; string terminal=2; string cause=3; bool started=4; string event_id=5; string owner_id=6; string command_id=7; int64 job_id=8; string occurred_at=9; }
 message ReceiptQuery { string command_id=1; }
 message ResearchReceipt { string state=1; string reason=2; int64 job_id=3; string job_status=4; }
 message ResearchFilter { int64 job_id=1; int64 version_id=2; string start=3; string end=4; int64 before=5; int32 count=6; }
-message ResearchRow { int64 id=1; int64 strategy_id=2; int64 version_id=3; string status=4; double progress=5; bool report_ready=6; bool charged=7; string start=8; string end=9; int64 created=10; string reason=11; }
+message ResearchRow { int64 id=1; int64 strategy_id=2; int64 version_id=3; string status=4; double progress=5; bool report_ready=6; bool charged=7; string start=8; string end=9; int64 created=10; string reason=11;
+  string error_code = 12;
+  string stage = 13;
+  optional bool retryable = 14;
+  optional bool requires_new_preview = 15;
+  string diagnostic_id = 16;
+  string quota_status = 17;
+  int64 stage_elapsed_ms = 18;
+  QueueSample scheduling = 19;
+  repeated InputDifference differences = 20;
+}
 message ResearchPage { repeated ResearchRow jobs=1; }
 
 message EvidenceQuery {
@@ -379,3 +411,18 @@ message ComparisonQuery {
  string objective_json=4;
 }
 message EvidenceResult { string data_json=1; string reason=2; }
+
+message ExpiredPreview {string preview_id=1; string grant_id=2; string digest=3;}
+message PreviewRelease {bool released=1;}
+message InputDifference { string field=1; string start=2; string end=3; string expected=4; string actual=5; int64 count=6; }
+message QueueSample {
+ int64 queue_position=1;
+ int64 queued_ms=2;
+ string stage=3;
+ int64 stage_elapsed_ms=4;
+ string sampled_at=5;
+ string estimated_finish_at=6;
+ bool delayed=7;
+}
+message EvidencePermissionsRequest {}
+message EvidencePermissionsResponse { repeated string kinds=1; }

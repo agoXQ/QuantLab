@@ -44,12 +44,12 @@ func (a Access) addCompute(s *mcp.Server, c contracts.Catalog, caps *Capabilitie
 		add("backtest_batch_preview", "逐项预检 1 至 6 个回测。按原顺序返回，只轮询尚未就绪的预检。", a.batch)
 		add("backtest_batch_run", "按顺序独立提交 1 至 6 个本人签名预检。每项独立占用额度，允许部分成功，断线按各自 operation_id 查单。", a.batch)
 		add("backtest_preview", "按本人策略、版本和日期预检交易日与数据覆盖。可指定 initial_capital（元）、费用、滑点及 universe。data_quality_mode 默认 strict，research 剔除缺失证券。PREFLIGHT_PENDING 时保留原参数并用 options.preflight_id 轮询。非 V2 还可指定 execution_mode 和 rebalance_period。", a.preflight)
-		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建即消耗一个名额。", a.compute)
+		add("backtest_run", "一次预检创建一个任务，按原 operation_id 查单。创建先预占一个名额，成功后计费，确认平台失败后释放。", a.compute)
 	}
-	add("backtest_cancel", "取消本人未终结任务，不退还已用额度。", a.compute)
+	add("backtest_cancel", "取消本人未终结任务，执行前取消释放预占，已开始执行则计费。", a.compute)
 	add("backtest_list", "按创建日期、版本或原操作号分页列出本人回测。", a.jobs)
 	add("backtest_report", "本人已完成任务的报告。range={start,end} 仅计算完整区间内的回撤。", a.evidence)
-	add("backtest_details", "按 kind=orders/trades/positions/explanations、range={start,end}、symbol、page 分页取证。", a.evidence)
+	add("backtest_details", "先查 capabilities.backtest_details 的分项许可。contact_admin 表示向平台管理员申请该种类，reauthorize 表示通过原客户端重新授权。按 kind=orders/trades/positions/explanations、range={start,end}、symbol、page 分页取证。", a.evidence)
 	if !a.StopCompare {
 		add("backtest_compare", `核验可比性。expected_changes 为规则字段名数组。objective 示例 {"metric":"max_drawdown","direction":"lower","constraints":[{"metric":"annual_return","direction":"higher","min_delta":"-2"}]}。比例差用百分点。`, a.compare)
 	}
@@ -67,6 +67,7 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	var opts struct {
 		FeeOptions
 		Quality  string          `json:"data_quality_mode"`
+		Retry    string          `json:"retry_of_job_id"`
 		Poll     string          `json:"preflight_id"`
 		Capital  json.RawMessage `json:"initial_capital"`
 		Universe []string        `json:"universe"`
@@ -78,6 +79,7 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	slices.Sort(opts.Universe)
 	q := &bt.ResearchPreview{Universe: opts.Universe, StrategyId: positive(in["strategy_id"]), VersionId: positive(in["version_id"]), Start: in["start"].(string), End: in["end"].(string), ClientId: a.Principal.Client, GrantId: a.Principal.Grant, ExecutionMode: opts.Mode, RebalancePeriod: opts.Period}
+	q.WarmupPeers, _ = ctx.Value(peerKey{}).([]*bt.WarmupPeer)
 	if len(opts.Capital) > 0 {
 		fen, ok := parseFen(opts.Capital)
 		if !ok {
@@ -100,8 +102,23 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 		}
 		q.RunOptions.DataQualityMode = &opts.Quality
 	}
+	if opts.Retry != "" {
+		q.RetryOfJobId = positive(opts.Retry)
+		if !a.allows("backtest:read") {
+			return failure("", "PERMISSION_REQUIRED", 0)
+		}
+		if q.RetryOfJobId <= 0 || q.RunOptions != nil || len(q.Universe) > 0 || q.ExecutionMode != "" || q.RebalancePeriod != "" {
+			return failure("", "INVALID_OPTIONS", 0)
+		}
+	}
 	client, owner := a.Backtest, a.Owner
-	r, e, waiting := preflightQueue.wait(ctx, previewKey(owner, q), opts.Poll, previewWait, func(bg context.Context) (*bt.PreflightResult, error) {
+	wait := previewWait
+	if batch, _ := ctx.Value(batchQueueKey{}).(bool); batch {
+		wait = 0
+	}
+	key := previewKey(owner, q)
+	key.slot, _ = ctx.Value(batchSlotKey{}).(int)
+	r, e, waiting := preflightQueue.wait(ctx, key, opts.Poll, wait, func(bg context.Context) (*bt.PreflightResult, error) {
 		return client.Preflight(privatecommand.Sign(bg, owner, q), q)
 	})
 	if waiting != nil {
@@ -162,7 +179,8 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 			"DEPENDENCY_UNVERIFIED": "核对公式依赖和历史窗口，当前无法验证",
 			"INVALID_RANGE":         "核对起止日期", "INPUT_UNAVAILABLE": "核对股票池、版本和交易计划",
 			"CONTEXT_NOT_ALLOWED": "持仓变量仅可用于卖出、仓位和风险规则", "REFERENCE_UNVERIFIED": "检查引用证券、指数历史行情及交易日对齐", "INVALID_OPTIONS": "核对本金、费率及历史模式起止日期", "PRICE_GAP": "检查 coverage.examples 的证券、日期和字段，补齐关键日线或明确调整样本后重新预检", "CALENDAR_GAP": "核对交易日历与预热期",
-			"NO_TRADABLE_SAMPLE": "核对日期和股票池",
+			"INPUT_SNAPSHOT_UNAVAILABLE": "原快照不可用，移除 retry_of_job_id 后重新预检",
+			"NO_TRADABLE_SAMPLE":         "核对日期和股票池",
 		}[r.Reason]
 		return result(data)
 	}
@@ -263,16 +281,51 @@ func (a Access) jobs(ctx context.Context, in object) *mcp.CallToolResult {
 		}
 		before = v.Id
 		item := object{"job_id": fmt.Sprint(v.Id), "strategy_id": fmt.Sprint(v.StrategyId), "version_id": fmt.Sprint(v.VersionId), "status": v.Status, "progress": v.Progress, "report_ready": v.ReportReady, "reason": v.Reason, "start": v.Start, "end": v.End, "created_at": v.Created, "usage_delta": 0, "url": fmt.Sprintf("%s/backtests/%d", a.Origin, v.Id)}
+		item["error_code"] = v.ErrorCode
+		item["stage"] = v.Stage
+		item["stage_elapsed_ms"] = v.StageElapsedMs
+		if len(v.Differences) > 0 {
+			item["differences"] = v.Differences
+		}
+		item["diagnostic_id"] = v.DiagnosticId
+		item["quota_status"] = v.QuotaStatus
+		item["retryable"] = v.Retryable
+		item["requires_new_preview"] = v.RequiresNewPreview
 		if v.Charged {
-			item["usage_delta"] = 1
+			applyUsage(ctx, a, item, v.Id)
+			// The terminal event can precede the ledger decision. Keep the
+			// reservation visible without presenting it as a final debit.
+			if v.QuotaStatus == "pending" && item["quota_status"] == "held" {
+				item["quota_status"] = "pending"
+			}
 			item["url"] = a.jobURL(v.Id)
+		}
+		if q := v.Scheduling; q != nil {
+			item["queue_position"] = nil
+			if q.QueuePosition > 0 {
+				item["queue_position"] = q.QueuePosition
+			}
+			item["queued_ms"] = q.QueuedMs
+			item["stage"] = q.Stage
+			item["stage_elapsed_ms"] = q.StageElapsedMs
+			item["sampled_at"] = q.SampledAt
+			item["estimated_finish_at"] = nil
+			if q.EstimatedFinishAt != "" {
+				item["estimated_finish_at"] = q.EstimatedFinishAt
+			}
 		}
 		if !v.ReportReady && v.Status != "cancelled" && v.Status != "failed" {
 			item["report_state"] = "REPORT_PENDING"
 			item["retry_after_ms"] = 3000
 		}
 		if v.Status == "failed" || v.Status == "cancelled" {
-			item["next_action"] = "核对任务和已用额度，如需重跑请重新预检。"
+			item["next_action"] = "核对任务和额度，原因未知时请联系支持。"
+			if v.GetRetryable() {
+				item["next_action"] = "核实原版本仍可用后再重试。"
+			}
+			if v.GetRequiresNewPreview() {
+				item["next_action"] = "修正输入后重新预检。"
+			}
 		}
 		if single {
 			return result(item)
@@ -330,6 +383,7 @@ func DispatchCompute(ctx context.Context, s oauth.Store, client bt.BacktestServi
 	return s.Resolve(ctx, o, 0, 0, "")
 }
 func RunCompute(ctx context.Context, s oauth.Store, client bt.BacktestServiceClient) {
+	go reconcileTerminals(ctx, s, client)
 	tick := time.NewTicker(time.Second)
 	defer tick.Stop()
 	audit := time.NewTicker(time.Minute)
@@ -339,6 +393,11 @@ func RunCompute(ctx context.Context, s oauth.Store, client bt.BacktestServiceCli
 		case <-ctx.Done():
 			return
 		case <-audit.C:
+			gc, stop := context.WithTimeout(ctx, 3*time.Second)
+			if err := ReleaseUnused(gc, s, client); err != nil {
+				log.Print("MCP preview cleanup deferred")
+			}
+			stop()
 			c, cancel := context.WithTimeout(ctx, 3*time.Second)
 			n, e := s.Overdue(c)
 			cancel()

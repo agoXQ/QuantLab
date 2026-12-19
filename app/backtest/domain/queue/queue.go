@@ -50,3 +50,21 @@ type Queue interface {
 	Dequeue(ctx context.Context) (Job, error)
 	Close() error
 }
+
+type activityKey struct{}
+
+// WithActivity associates a worker's counter with this delivery only.
+func WithActivity(ctx context.Context, observe func(int64)) context.Context {
+	return context.WithValue(ctx, activityKey{}, observe)
+}
+
+// Claimed is called after successful state transition. Inline runs have
+// no delivery observer. The caller defers the returned release function.
+func Claimed(ctx context.Context) func() {
+	observe, ok := ctx.Value(activityKey{}).(func(int64))
+	if !ok {
+		return func() {}
+	}
+	observe(1)
+	return func() { observe(-1) }
+}

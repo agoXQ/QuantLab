@@ -81,6 +81,7 @@ type EngineConfig struct {
 // ships an in-memory channel-backed queue; durable adapters (Kafka,
 // Redis Streams) will land alongside it without changing this surface.
 type QueueConfig struct {
+	Instance string `json:",default=backtest"`
 	// Enabled toggles the async submit path. When false the service
 	// still accepts inline ?run=true / ?wait=true synchronous calls but
 	// POST :id/run rejects with ErrQueueUnavailable so callers know to

@@ -3,6 +3,7 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"slices"
 	"strings"
 
@@ -14,6 +15,7 @@ import (
 // Build one in-snapshot limit map per session. No lookups for dates
 // preceding the feed, and no second scan of the historical prices.
 type dailyLimits struct {
+	partial  bool
 	cursor   int
 	packed   []byte
 	allowed  map[string]bool
@@ -26,14 +28,28 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 	if q.DataVersion != "tushare-daily-raw-v1" || slices.Contains(q.Required, "adjustment") {
 		return nil, nil
 	}
+	var exists bool
+	if e := tx.QueryRowContext(ctx, "select to_regclass('market_ingest.daily_revision') is not null and to_regclass('market_ingest.daily_revision_row') is not null").Scan(&exists); e != nil || !exists {
+		return nil, e
+	}
+	// Before the scope migration only complete daily replacements existed.
+	var partial, unknown bool
+	if err := tx.QueryRowContext(ctx, `SELECT
+ count(*) FILTER (WHERE to_jsonb(r)->>'revision_scope'='partial')>0,
+ count(*) FILTER (WHERE to_jsonb(r)?'revision_scope' AND coalesce(to_jsonb(r)->>'revision_scope','') NOT IN ('full','partial'))>0
+ FROM market_ingest.daily_revision r WHERE source='daoshare' AND dataset='stk_limit' AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()`, q.Start, q.End).Scan(&partial, &unknown); err != nil {
+		return nil, err
+	}
+	if unknown {
+		return nil, errors.New("unknown daily limit revision scope")
+	}
+	if partial {
+		return overlayLimits(ctx, tx, q)
+	}
 	if preview {
 		if b, ok := frozenLimits(ctx, tx, q); ok {
 			return b, nil
 		}
-	}
-	var exists bool
-	if e := tx.QueryRowContext(ctx, "select to_regclass('market_ingest.daily_revision') is not null and to_regclass('market_ingest.daily_revision_row') is not null").Scan(&exists); e != nil || !exists {
-		return nil, e
 	}
 	rows, e := tx.QueryContext(ctx, `
  WITH versions AS MATERIALIZED (
@@ -201,4 +217,62 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 		b[d] = x
 	}
 	return b, rows.Err() == nil
+}
+
+// Only a full image resets the date. A missing key in a partial image
+// inherits its predecessor. An explicit empty pair masks the packed base.
+func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limitBook, error) {
+	rows, e := tx.QueryContext(ctx, `
+ WITH revisions AS (
+ SELECT trade_date,id,visible_at,withdrawn,revision_scope,
+ count(*) FILTER (WHERE revision_scope='full') OVER (PARTITION BY trade_date ORDER BY visible_at DESC,id DESC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) newer
+ FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset='stk_limit'
+ AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()),
+ names AS (SELECT stock_code,stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code FROM security WHERE stock_code=ANY($3))
+ SELECT to_char(v.trade_date,'YYYY-MM-DD'),v.id,v.revision_scope='partial',v.withdrawn,
+ coalesce(x.object_code,''),coalesce(n.stock_code,''),
+ CASE WHEN x.payload->>'ts_code'=x.object_code AND x.payload->>'trade_date'=to_char(v.trade_date,'YYYYMMDD')
+ AND jsonb_typeof(x.payload->'up_limit')='number' AND jsonb_typeof(x.payload->'down_limit')='number'
+ THEN (x.payload->>'up_limit')||'|'||(x.payload->>'down_limit') ELSE '' END
+ FROM revisions v LEFT JOIN market_ingest.daily_revision_row x ON x.revision_id=v.id
+ LEFT JOIN names n ON n.code=x.object_code WHERE v.newer=0
+ ORDER BY v.trade_date,v.visible_at,v.id,x.object_code`, q.Start, q.End, pq.Array(q.Codes))
+	if e != nil {
+		return nil, e
+	}
+	defer rows.Close()
+	book := limitBook{}
+	var previous int64
+	var last string
+	for rows.Next() {
+		var day, object, code, raw string
+		var id int64
+		var partial, withdrawn bool
+		if e = rows.Scan(&day, &id, &partial, &withdrawn, &object, &code, &raw); e != nil {
+			return nil, e
+		}
+		if partial && object == "" || previous == id && last == object {
+			return nil, errors.New("ambiguous limit revision")
+		}
+		last, previous = object, id
+		d := book[day]
+		if d == nil {
+			d = &dailyLimits{partial: partial, levels: map[string][2]string{}}
+			book[day] = d
+		}
+		d.revision = id
+		if code == "" {
+			continue
+		}
+		if withdrawn {
+			d.levels[code] = [2]string{}
+			continue
+		}
+		hi, lo, ok := strings.Cut(raw, "|")
+		if !ok || priceKey(lo) == "" || priceKey(hi) <= priceKey(lo) {
+			return nil, errors.New("invalid limit revision")
+		}
+		d.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+	}
+	return book, rows.Err()
 }

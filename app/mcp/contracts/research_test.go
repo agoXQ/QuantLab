@@ -73,3 +73,18 @@ func TestPreflightPollingAndQuality(t *testing.T) {
 		}
 	}
 }
+
+func TestRetryOption(t *testing.T) {
+	s, e := Load().Tools["backtest_preview"].Input().Properties["options"].Resolve(nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Validate(map[string]any{"retry_of_job_id": "57"}); e != nil {
+		t.Fatal(e)
+	}
+	for _, bad := range []any{0, "0", "-4", "abc"} {
+		if s.Validate(map[string]any{"retry_of_job_id": bad}) == nil {
+			t.Fatal(bad)
+		}
+	}
+}

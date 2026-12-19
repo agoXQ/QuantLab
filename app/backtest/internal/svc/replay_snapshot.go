@@ -18,7 +18,12 @@ import (
 
 // PrepareSnapshot only accepts evidence obtained from the server-side market
 // database. Coverage subsequently verifies every security day, including warmup.
-func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjustment string) (research.Report, string, error) {
+type snapshotReader interface {
+	ingest.SnapshotReader
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}
+
+func PrepareSnapshot(ctx context.Context, db snapshotReader, j *job.BacktestJob, adjustment string) (research.Report, string, error) {
 	j.Config.ReplayData = nil
 	r, reason := PrepareResearch(ctx, j, adjustment)
 	needsStart := len(r.Issues) > 0
@@ -174,7 +179,7 @@ func PrepareSnapshot(ctx context.Context, db *sql.DB, j *job.BacktestJob, adjust
 
 var errMissingReference = errors.New("missing index observation")
 
-func loadIndex(ctx context.Context, db *sql.DB, frontier int64, code, start, end string, warmup int, exclusions map[string]string, research bool) (map[string]float64, error) {
+func loadIndex(ctx context.Context, db snapshotReader, frontier int64, code, start, end string, warmup int, exclusions map[string]string, research bool) (map[string]float64, error) {
 	rows, err := db.QueryContext(ctx, `
  WITH prior AS (SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date<$1::date ORDER BY trade_date DESC LIMIT $3),
  days AS (SELECT trade_date FROM prior UNION ALL SELECT trade_date FROM trading_calendar WHERE is_open AND trade_date BETWEEN $1 AND $2),
@@ -236,7 +241,7 @@ func loadIndex(ctx context.Context, db *sql.DB, frontier int64, code, start, end
 // loadEquity checks the canonical security identity before using the same
 // versioned close series used by the equity replay adapter. No live lookup
 // is needed by the evaluator after the job starts.
-func loadEquity(ctx context.Context, db *sql.DB, qualified, start, end string, warmup int, version, adjustment string, exclusions map[string]string, factors map[string]float64) (map[string]float64, error) {
+func loadEquity(ctx context.Context, db snapshotReader, qualified, start, end string, warmup int, version, adjustment string, exclusions map[string]string, factors map[string]float64) (map[string]float64, error) {
 	code, exchange, _ := strings.Cut(qualified, ".")
 	canonical := map[string]string{"SH": "SSE", "SZ": "SZSE", "BJ": "BSE"}[exchange]
 	if canonical == "" {

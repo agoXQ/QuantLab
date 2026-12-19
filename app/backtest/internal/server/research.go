@@ -9,6 +9,9 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/logic"
+
 	"os"
 	"regexp"
 	"strconv"
@@ -58,6 +61,7 @@ const engine = "daily-v1/plan-2"
 type frozen struct {
 	Job                       *job.BacktestJob
 	Coverage, Version, Engine string
+	Summary                   json.RawMessage `json:",omitempty"`
 }
 
 func fingerprint(v any) string {
@@ -126,6 +130,12 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if v.FormulaProfile != "tdx_daily_v1" {
 		return fail("PROFILE_RETIRED")
 	}
+	if q.RetryOfJobId != 0 {
+		if q.RetryOfJobId < 0 || q.RunOptions != nil || len(q.Universe) != 0 || q.ExecutionMode != "" || q.RebalancePeriod != "" {
+			return fail("INVALID_OPTIONS")
+		}
+		return retryPreview(ctx, sc.DB, owner, q, fingerprint(v))
+	}
 	cfg, e := config(q, v)
 	if e != nil {
 		return fail("PLAN_CONFLICT")
@@ -153,13 +163,44 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		return fail("INPUT_UNAVAILABLE")
 	}
 	j.Config.ResearchIndex = mode == "research"
+	if len(q.WarmupPeers) > 6 {
+		return fail("INVALID_OPTIONS")
+	}
+	if len(q.WarmupPeers) > 0 {
+		if _, reason := svc.PrepareResearch(ctx, j, sc.Config.MarketData.Adjustment); reason == "" {
+			j.Config.RequiredBars = j.Config.LookbackBars
+			for _, peerRef := range q.WarmupPeers {
+				sid, vid := peerRef.GetStrategyId(), peerRef.GetVersionId()
+				if sid == v.StrategyID && vid == v.VersionID {
+					continue
+				}
+				p, err := sc.StrategyResolver.Resolve(ctx, sid, vid)
+				if err != nil || p == nil || p.AuthorID != owner || p.StrategyID != sid || p.VersionID != vid || p.FormulaProfile != v.FormulaProfile {
+					continue
+				}
+				pc, err := config(q, p)
+				if err != nil {
+					continue
+				}
+				peer := &job.BacktestJob{Config: pc, Formula: p.FormulaText, FormulaProfile: p.FormulaProfile}
+				if _, why := svc.PrepareResearch(ctx, peer, sc.Config.MarketData.Adjustment); why == "" {
+					j.Config.LookbackBars = max(j.Config.LookbackBars, peer.Config.LookbackBars)
+				}
+			}
+		}
+	}
 	if historicalDefault(j, mode, q.Universe, sc.Config.MarketData.Adjustment) {
 		ctx, j.Universe, e = market.HistoricalPool(ctx, j.Universe, q.Start, q.End)
 		if e != nil {
 			return nil, unavailable
 		}
 	}
-	report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, j, sc.Config.MarketData.Adjustment)
+	view, e := sc.MarketDataDB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if e != nil {
+		return nil, unavailable
+	}
+	defer view.Rollback()
+	report, reason, proofErr := svc.PrepareSnapshot(ctx, view, j, sc.Config.MarketData.Adjustment)
 	if proofErr != nil {
 		return nil, unavailable
 	}
@@ -170,7 +211,7 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 		}
 		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
 	}
-	cov, e := market.PreviewCoverage(ctx, sc.MarketDataDB, svc.Coverage(j), mode == "strict")
+	cov, e := market.PreviewInView(ctx, sc.MarketDataDB, view, svc.Coverage(j), mode == "strict")
 	if e != nil {
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()
@@ -189,6 +230,12 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	}
 	j.Config.WarmupStart = cov.WarmupStart
 	j.Config.CoverageDigest = cov.Fingerprint
+	if cov.TradingDigest != "" {
+		j.Config.ComparisonProof = comparisonProof(j, cov.TradingDigest, q.Start)
+	}
+	if reason == "CALENDAR_GAP" && j.Config.RequiredBars > 0 && j.Config.LookbackBars > j.Config.RequiredBars {
+		reason = "WARMUP_INSUFFICIENT"
+	}
 	sources := map[string]string{"selection": "version", "ranking": "default", "buy": "default", "sell": "default", "position": "default", "rebalance": "default", "risk": "disabled", "fees": "platform", "capital": "platform", "adjustment": "platform", "execution": "platform"}
 	for k, v := range optionSources {
 		sources[k] = v
@@ -260,6 +307,10 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 			summary["reference_exclusions"] = j.Config.ReplayData.Exclusions
 		}
 	}
+	if j.Config.RequiredBars > 0 {
+		summary["required_bars"] = j.Config.RequiredBars
+		summary["effective_bars"] = j.Config.LookbackBars
+	}
 	report.AddTo(summary)
 	if len(q.Universe) > 0 {
 		summary["universe"] = j.Universe
@@ -273,20 +324,44 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if reason != "" || (!cov.Ready && j.Config.Sample == nil) {
 		return result, nil
 	}
-	input := frozen{j, cov.Fingerprint, fingerprint(v), engine}
+	id := uuid.NewString()
+	dst, e := sc.DB.BeginTx(ctx, nil)
+	if e != nil {
+		return nil, unavailable
+	}
+	defer dst.Rollback()
+	if e = (store.Store{DB: sc.DB}).Capture(ctx, view, dst, j, id); e != nil {
+		return nil, unavailable
+	}
+	if e = view.Commit(); e != nil {
+		return nil, unavailable
+	}
+	summary["snapshot_id"] = j.Config.SnapshotID
+	summary["snapshot_format"] = j.Config.SnapshotFormat
+	raw, e = json.Marshal(summary)
+	if e != nil {
+		return nil, unavailable
+	}
+	result.SummaryJson = string(raw)
+	return sealPreview(ctx, dst, owner, q, id, frozen{j, cov.Fingerprint, fingerprint(v), engine, raw})
+}
+func sealPreview(ctx context.Context, dst *sql.Tx, owner int64, q *pb.ResearchPreview, id string, input frozen) (*pb.PreflightResult, error) {
+	result := &pb.PreflightResult{SummaryJson: string(input.Summary)}
 	data, e := json.Marshal(input)
 	if e != nil {
 		return nil, unavailable
 	}
-	id := uuid.NewString()
 	digest := fingerprint(input)
 	aead, e := cryptPreview()
 	if e != nil {
 		return nil, unavailable
 	}
 	var expires time.Time
-	e = sc.DB.QueryRowContext(ctx, `INSERT INTO backtest_preflight(id,owner_id,client_id,grant_id,digest,body,expires_at) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()+interval '10 minutes') RETURNING expires_at`, id, owner, q.ClientId, q.GrantId, digest, aead.Seal(nil, nil, data, []byte(id+digest))).Scan(&expires)
+	e = dst.QueryRowContext(ctx, `INSERT INTO backtest_preflight(id,owner_id,client_id,grant_id,digest,body,expires_at) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()+interval '10 minutes') RETURNING expires_at`, id, owner, q.ClientId, q.GrantId, digest, aead.Seal(nil, nil, data, []byte(id+digest))).Scan(&expires)
 	if e != nil {
+		return nil, unavailable
+	}
+	if e = dst.Commit(); e != nil {
 		return nil, unavailable
 	}
 	result.ExpiresMs = expires.UnixMilli()
@@ -382,7 +457,7 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	}
 	var data []byte
 	e := tx.QueryRowContext(ctx, `UPDATE backtest_preflight SET command_id=$1 WHERE id=$2 AND owner_id=$3 AND grant_id=$4 AND client_id=$5 AND digest=$6 AND command_id IS NULL
- AND $7::timestamptz>=date_trunc('milliseconds',created_at) AND $7<expires_at AND $7<=clock_timestamp() RETURNING body`, q.CommandId, q.PreviewId, owner, q.GrantId, q.ClientId, q.Digest, time.UnixMilli(q.AcceptedMs)).Scan(&data)
+ AND $7::timestamptz>=date_trunc('milliseconds',created_at) AND $7<date_trunc('milliseconds',expires_at) AND $7<=clock_timestamp() RETURNING body`, q.CommandId, q.PreviewId, owner, q.GrantId, q.ClientId, q.Digest, time.UnixMilli(q.AcceptedMs)).Scan(&data)
 	if e == sql.ErrNoRows {
 		return reject("PREVIEW_EXPIRED_OR_USED")
 	}
@@ -416,37 +491,58 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 	if v == nil || v.AuthorID != owner || fingerprint(v) != f.Version {
 		return reject("BASE_CHANGED")
 	}
-	if j.Config.DependencyDigest != "" {
-		candidate := *j
-		candidate.Universe = svc.OriginalPool(j)
-		candidate.Config.ReplayData = nil
-		report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment)
-		if proofErr != nil {
-			return nil, unavailable
+	if j.Config.SnapshotID != "" || j.Config.SnapshotFormat != 0 {
+		var key string
+		e = tx.QueryRowContext(ctx, "SELECT r.snapshot_id FROM replay_ref r JOIN replay_manifest m USING(snapshot_id) WHERE r.kind='preview' AND r.subject_id=$1 AND m.owner_id=$2 AND m.state='ready' FOR UPDATE OF r FOR SHARE OF m", q.PreviewId, owner).Scan(&key)
+		if e == sql.ErrNoRows {
+			return reject("SNAPSHOT_UNAVAILABLE")
 		}
-		if fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
+		if e != nil {
+			return nil, e
+		}
+		if key != j.Config.SnapshotID || j.Config.SnapshotFormat != 2 || j.Config.CoverageDigest != f.Coverage {
+			return reject("SNAPSHOT_UNAVAILABLE")
+		}
+	} else {
+		if j.Config.DependencyDigest != "" {
+			candidate := *j
+			candidate.Universe = svc.OriginalPool(j)
+			candidate.Config.ReplayData = nil
+			report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment)
+			if proofErr != nil {
+				return nil, unavailable
+			}
+			if fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
+				return reject("PREVIEW_CHANGED")
+			}
+			if reason != "" || report.Digest != j.Config.DependencyDigest {
+				return reject("PREVIEW_CHANGED")
+			}
+		}
+		if j.Config.Adjustment != svc.Adjustment(sc.Config.MarketData.Adjustment) {
 			return reject("PREVIEW_CHANGED")
 		}
-		if reason != "" || report.Digest != j.Config.DependencyDigest {
-			return reject("PREVIEW_CHANGED")
+		ok, e := svc.VerifyFrozenCoverage(ctx, sc.MarketDataDB, j)
+		if e != nil {
+			return nil, e
 		}
-	}
-	if j.Config.Adjustment != svc.Adjustment(sc.Config.MarketData.Adjustment) {
-		return reject("PREVIEW_CHANGED")
-	}
-	ok, e := svc.VerifyFrozenCoverage(ctx, sc.MarketDataDB, j)
-	if e != nil {
-		return nil, e
-	}
-	if !ok || j.Config.CoverageDigest != f.Coverage {
-		return reject("SNAPSHOT_UNAVAILABLE")
+		if !ok || j.Config.CoverageDigest != f.Coverage {
+			return reject("SNAPSHOT_UNAVAILABLE")
+		}
 	}
 	j.CreatedAt = time.UnixMilli(q.AcceptedMs).UTC()
-	if _, e = tx.ExecContext(ctx, "UPDATE backtest_preflight SET body=NULL WHERE id=$1", q.PreviewId); e != nil {
-		return nil, e
+	if j.Config.SnapshotFormat == 0 {
+		if _, e = tx.ExecContext(ctx, "UPDATE backtest_preflight SET body=NULL WHERE id=$1", q.PreviewId); e != nil {
+			return nil, e
+		}
 	}
 	if e = pg.InsertJob(ctx, tx, j); e != nil {
 		return nil, e
+	}
+	if j.Config.SnapshotID != "" {
+		if _, e = tx.ExecContext(ctx, "UPDATE replay_ref SET kind='job',subject_id=$2 WHERE kind='preview' AND subject_id=$1", q.PreviewId, strconv.FormatInt(j.ID, 10)); e != nil {
+			return nil, e
+		}
 	}
 	_, e = tx.ExecContext(ctx, "INSERT INTO backtest_dispatch(job_id,input_digest,coverage,engine_version) VALUES($1,$2,$3,$4)", j.ID, q.Digest, f.Coverage, f.Engine)
 	return &pb.ResearchReceipt{JobId: j.ID, JobStatus: string(j.Status)}, e
@@ -459,7 +555,8 @@ func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.Research
 	rows, e := s.svcCtx.DB.QueryContext(ctx, `SELECT j.id,coalesce(j.strategy_id,0),coalesce(j.version_id,0),lower(j.status),coalesce(j.progress,0),
  j.status='COMPLETED' AND EXISTS(SELECT FROM backtest_report WHERE job_id=j.id),d.job_id IS NOT NULL,
  to_char(j.start_date,'YYYY-MM-DD'),to_char(j.end_date,'YYYY-MM-DD'),extract(epoch from j.created_at)::bigint,
- CASE WHEN j.status='FAILED' THEN 'EXECUTION_FAILED' WHEN j.status IN ('CREATED','QUEUED') AND d.created_at<now()-interval '5 minutes' THEN 'DISPATCH_DELAYED' ELSE '' END
+ CASE WHEN j.status='FAILED' THEN 'EXECUTION_FAILED' ELSE '' END,j.config->'execution',
+ greatest(0,floor(extract(epoch from (now()-d.created_at))*1000)::bigint)
  FROM backtest_job j LEFT JOIN backtest_dispatch d ON d.job_id=j.id WHERE user_id=$1 AND ($2::bigint=0 OR j.id=$2)
  AND ($3::bigint=0 OR j.version_id=$3) AND ($4::bigint=0 OR j.id<$4)
  AND ($5::text='' OR (j.created_at AT TIME ZONE 'Asia/Shanghai')::date>=NULLIF($5,'')::date)
@@ -472,13 +569,58 @@ func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.Research
 	out := &pb.ResearchPage{}
 	for rows.Next() {
 		v := new(pb.ResearchRow)
-		if e = rows.Scan(&v.Id, &v.StrategyId, &v.VersionId, &v.Status, &v.Progress, &v.ReportReady, &v.Charged, &v.Start, &v.End, &v.Created, &v.Reason); e != nil {
+		var raw []byte
+		if e = rows.Scan(&v.Id, &v.StrategyId, &v.VersionId, &v.Status, &v.Progress, &v.ReportReady, &v.Charged, &v.Start, &v.End, &v.Created, &v.Reason, &raw, &v.StageElapsedMs); e != nil {
 			return nil, unavailable
 		}
+		var x *job.Execution
+		if len(raw) > 0 {
+			if json.Unmarshal(raw, &x) != nil {
+				return nil, unavailable
+			}
+		}
+		d := job.Project(v.Status, v.Progress, x)
+		v.ErrorCode = d.Code
+		v.Differences = logic.PublicDifferences(d.Code, x)
+		v.Stage = d.Stage
+		v.Retryable = d.Retry
+		v.RequiresNewPreview = d.Preview
+		v.DiagnosticId = d.ID
+		v.QuotaStatus = d.Quota
+		if d.Stage == "QUEUED" {
+			// Compare completed seconds, using the same sample as the displayed wait.
+			if v.StageElapsedMs/1000 > 300 {
+				v.Reason = "DISPATCH_DELAYED"
+			}
+		} else {
+			v.StageElapsedMs = d.Elapsed
+		}
+		v.Progress = d.Progress
 		out.Jobs = append(out.Jobs, v)
 	}
 	if rows.Err() != nil {
 		return nil, unavailable
+	}
+	ids := make([]int64, len(out.Jobs))
+	for i, v := range out.Jobs {
+		ids[i] = v.Id
+	}
+	states := logic.QuotaStates(ctx, s.svcCtx.DB, owner, ids)
+	for _, v := range out.Jobs {
+		if val, ok := states[v.Id]; ok {
+			v.QuotaStatus = val
+		}
+	}
+	var active []int64
+	for _, j := range out.Jobs {
+		switch j.Status {
+		case "created", "queued", "running":
+			active = append(active, j.Id)
+		}
+	}
+	samples := logic.Scheduling(ctx, s.svcCtx.DB, owner, active)
+	for _, j := range out.Jobs {
+		j.Scheduling = samples[j.Id]
 	}
 	return out, nil
 }

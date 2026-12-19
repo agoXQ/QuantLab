@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: QuantLab Backtest Window
+    uid: quantlab-backtest-window
+    type: prometheus
+    access: proxy
+    url: http://backtest-window:9099
+    editable: false
+    jsonData:
+      httpMethod: POST

@@ -21,7 +21,8 @@ func waitCode(r *mcp.CallToolResult) string {
 func TestPreflightPolling(t *testing.T) {
 	p := preflightPool{work: make(map[preflightKey]*preflightWork)}
 	base := &bt.ResearchPreview{ClientId: "client", GrantId: "grant", StrategyId: 1}
-	key := previewKey(7, base)
+	cohort := &bt.ResearchPreview{ClientId: "client", GrantId: "grant", StrategyId: 1, WarmupPeers: []*bt.WarmupPeer{{StrategyId: 1}, {StrategyId: 2}}}
+	key := previewKey(7, cohort)
 	resume := make(chan struct{})
 	var calls atomic.Int64
 	run := func(ctx context.Context) (*bt.PreflightResult, error) {
@@ -44,6 +45,9 @@ func TestPreflightPolling(t *testing.T) {
 	}
 	if _, _, r := p.wait(t.Context(), previewKey(7, &bt.ResearchPreview{}), "", 0, run); waitCode(r) != "PREFLIGHT_BUSY" {
 		t.Fatal("owner limit")
+	}
+	if _, _, r := p.wait(t.Context(), previewKey(7, base), id, 0, run); r == nil || r.IsError {
+		t.Fatal("subset poll lost original cohort")
 	}
 	var wg sync.WaitGroup
 	for i := 0; i < 10; i++ {
