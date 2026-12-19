@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "change": "integrate-admin-grafana",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-19",
+      "status": "approved",
+      "scope": "a3da3219ded04778ae70d0a2ae3945a9a72c66e3d6c15922cb4c9519e67d9002",
+      "reference": "可以，就按这个方案推进，直接把 Grafana 集成到管理后台，现有的监控概览也加上自动刷新。"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-19",
+      "reference": "可以，就按这个方案，使用独立子域名，开始开发吧。",
+      "status": "approved",
+      "scope": "a264ae84f519f608d41cfc2919d2115adaccf232becc48bb93d657bb1ed5e1ce"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "prepare-release",
+      "date": "2026-12-19",
+      "reference": "用户验收「可以」，后明确「就按这个版本部署到生产环境」，对应 90a856d13fc3d4492ec328e430f36034840605f5",
+      "status": "approved",
+      "scope": "2edbc6c780e0733ba869437d071e18cdf4a24cbf64fe32c5b4405b9333ad355b"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "prepare-release",
+      "date": "2026-12-19",
+      "reference": "用户验收「可以」，后明确「就按这个版本部署到生产环境」，对应 fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+      "status": "approved",
+      "scope": "e711df425041f6db5d9f100a0485466d8b2453c6ab18d09d0c4d7772a44a5faa"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-19",
+      "repo": "QuantLab",
+      "scope": "c5a860aac2c75376fc07fa0c5d0276f845721591c112be05e662f0792cfbaf61",
+      "reference": "可以，就按这个版本部署到生产环境，使用 grafana.quantlab.wang，明确授权当前 MCP 额度管理员使用 Grafana Editor，允许编辑共享看板和查询原始日志。"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-19",
+      "repo": "QuantLab-FE",
+      "scope": "43347e52f3a16a17a30a02857f443f4bb220ea58eeb05b5c75550de8a7564472",
+      "reference": "可以，就按这个版本部署到生产环境，使用 grafana.quantlab.wang，明确授权当前 MCP 额度管理员使用 Grafana Editor，允许编辑共享看板和查询原始日志。"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-03": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-10": "pass",
+    "AC-11": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "90a856d13fc3d4492ec328e430f36034840605f5",
+      "base": "337a1554a129148225dbf2c1bc0b5fdb0e913b7d",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -race ./app/gateway/... + python3 check.py + bash stack.sh",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o gateway ./app/gateway && tar czf gateway.tgz gateway deploy/production/logging/grafana-admin",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "gateway.tgz",
+      "artifact": "88e72428bcf1e492242d5b18d8cd0bc6888410f92052f43aa03a49e9ae85204b",
+      "attempt": "grafana-90a856d-fb1c35c-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T12:54:08+08:00 DEPLOYED QuantLab grafana-90a856d-fb1c35c-01"
+    },
+    "QuantLab-FE": {
+      "commit": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+      "base": "8516a1606b5404503cf7f732976c1d110ba9585e",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "node scripts/grafana.browser.mjs + ops.browser.mjs + mcp.browser.mjs (admin finds)",
+      "buildCommand": "npm ci --offline --ignore-scripts && npm run build && tar czf web.tgz dist",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web.tgz",
+      "artifact": "59d61ed3d53501bb635412ff8a933a872b2d2904b2c232d4c1feda2241a5b85b",
+      "attempt": "grafana-90a856d-fb1c35c-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T12:54:08+08:00 DEPLOYED QuantLab-FE grafana-90a856d-fb1c35c-01"
+    }
+  }
+}

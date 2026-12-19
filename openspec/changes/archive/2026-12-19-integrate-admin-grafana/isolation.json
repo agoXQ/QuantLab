@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "integrate-admin-grafana",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "integrate-admin-grafana",
+          "generation": 1,
+          "base": "337a1554a129148225dbf2c1bc0b5fdb0e913b7d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-grafana-1219/QuantLab",
+          "branch": "codex/integrate-admin-grafana-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/integrate-admin-grafana"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "90a856d13fc3d4492ec328e430f36034840605f5",
+          "tree": "cda21eb1d75faffb4425d54bf2f1be8310a82647",
+          "digest": "ae95f79af698fa1491ce293a117efa5a05219b856cd77555570be47c9a593646",
+          "generation": 1,
+          "path": "/private/tmp/ql-integrate-admin-grafana-1219-0344/QuantLab-90a856d-test-1",
+          "run": 1
+        },
+        {
+          "commit": "90a856d13fc3d4492ec328e430f36034840605f5",
+          "tree": "cda21eb1d75faffb4425d54bf2f1be8310a82647",
+          "digest": "ae95f79af698fa1491ce293a117efa5a05219b856cd77555570be47c9a593646",
+          "generation": 1,
+          "path": "/private/tmp/ql-integrate-admin-grafana-1219-0344/QuantLab-90a856d-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "90a856d13fc3d4492ec328e430f36034840605f5",
+          "base": "337a1554a129148225dbf2c1bc0b5fdb0e913b7d",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -race ./app/gateway/... + python3 check.py + bash stack.sh",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o gateway ./app/gateway && tar czf gateway.tgz gateway deploy/production/logging/grafana-admin",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "gateway.tgz",
+          "artifact": "88e72428bcf1e492242d5b18d8cd0bc6888410f92052f43aa03a49e9ae85204b",
+          "attempt": "grafana-90a856d-fb1c35c-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T12:54:08+08:00 DEPLOYED QuantLab grafana-90a856d-fb1c35c-01"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "integrate-admin-grafana",
+          "generation": 1,
+          "base": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-grafana-1219/QuantLab-FE",
+          "branch": "codex/integrate-admin-grafana-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/integrate-admin-grafana"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+          "tree": "4c43b90425000409bb6fff60c62772e90ef3471f",
+          "digest": "b3384dec618a5adcfa6d700569e02df4d5da9838d11a80ee0defaa2d3e0d1da8",
+          "generation": 1,
+          "path": "/private/tmp/ql-integrate-admin-grafana-1219-0344/QuantLab-FE-fb1c35c-test-1",
+          "run": 1
+        },
+        {
+          "commit": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+          "tree": "4c43b90425000409bb6fff60c62772e90ef3471f",
+          "digest": "b3384dec618a5adcfa6d700569e02df4d5da9838d11a80ee0defaa2d3e0d1da8",
+          "generation": 1,
+          "path": "/private/tmp/ql-integrate-admin-grafana-1219-0344/QuantLab-FE-fb1c35c-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+          "base": "8516a1606b5404503cf7f732976c1d110ba9585e",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "node scripts/grafana.browser.mjs + ops.browser.mjs + mcp.browser.mjs (admin finds)",
+          "buildCommand": "npm ci --offline --ignore-scripts && npm run build && tar czf web.tgz dist",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web.tgz",
+          "artifact": "59d61ed3d53501bb635412ff8a933a872b2d2904b2c232d4c1feda2241a5b85b",
+          "attempt": "grafana-90a856d-fb1c35c-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T12:54:08+08:00 DEPLOYED QuantLab-FE grafana-90a856d-fb1c35c-01"
+        }
+      ]
+    }
+  }
+}
