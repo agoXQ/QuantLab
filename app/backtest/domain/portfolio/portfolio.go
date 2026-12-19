@@ -7,7 +7,9 @@ package portfolio
 
 import (
 	"context"
+	"maps"
 	"math"
+	"slices"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/domain/trade"
@@ -16,11 +18,11 @@ import (
 
 // Position represents a long-only holding of one stock.
 type Position struct {
-	StockCode    string  `json:"stock_code"`
-	Quantity     int64   `json:"quantity"`
-	CostPrice    float64 `json:"cost_price"`
-	MarketPrice  float64 `json:"market_price"`
-	MarketValue  float64 `json:"market_value"`
+	StockCode   string  `json:"stock_code"`
+	Quantity    int64   `json:"quantity"`
+	CostPrice   float64 `json:"cost_price"`
+	MarketPrice float64 `json:"market_price"`
+	MarketValue float64 `json:"market_value"`
 }
 
 // Snapshot is the per-trade-date cross-section of the portfolio. The engine
@@ -128,8 +130,10 @@ func (p *Portfolio) MarkToMarket(prices map[string]float64) {
 // positions so callers may persist them safely.
 func (p *Portfolio) Snapshot(tradeDate time.Time) Snapshot {
 	positions := make([]Position, 0, len(p.Positions))
+	// Keep both the snapshot and floating-point reduction in stock-code order.
 	market := 0.0
-	for _, pos := range p.Positions {
+	for _, code := range slices.Sorted(maps.Keys(p.Positions)) {
+		pos := p.Positions[code]
 		positions = append(positions, *pos)
 		market += pos.MarketValue
 	}
