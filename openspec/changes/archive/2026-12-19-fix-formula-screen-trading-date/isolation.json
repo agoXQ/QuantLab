@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "change": "fix-formula-screen-trading-date",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-formula-screen-trading-date",
+          "generation": 1,
+          "base": "52d60df8a08713ddb42c09ce6f31dc7477c77438",
+          "path": "/Users/agoxq/.codex/worktrees/ql-screen-date-1219/QuantLab",
+          "branch": "codex/fix-formula-screen-trading-date-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-formula-screen-trading-date"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "fix-formula-screen-trading-date",
+          "generation": 2,
+          "base": "2f8e5bbece2cad0ef333500eac3fcef0cfaacb99",
+          "path": "/Users/agoxq/.codex/worktrees/ql-screen-date-1219-v2/QuantLab",
+          "branch": "codex/fix-formula-screen-trading-date-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-formula-screen-trading-date",
+          "reason": "用户确认采用两仓最新 dev 基线，后端更新至 2f8e5bb 包含已上线 ce81bf1 和归档，第 1 代干净无改动。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "32b2676a53872dcd38d10a8f53d5d9f515096c18",
+          "tree": "5095247753ed97eb449eefb17e189384fde5988b",
+          "digest": "096971ac2bb44e80617b33827f5f29f5df6069dd60e7e05d0a70e14d9ad3ba12",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-formula-screen-trading-date-32b2676-test-01",
+          "run": 1
+        },
+        {
+          "commit": "32b2676a53872dcd38d10a8f53d5d9f515096c18",
+          "tree": "5095247753ed97eb449eefb17e189384fde5988b",
+          "digest": "096971ac2bb44e80617b33827f5f29f5df6069dd60e7e05d0a70e14d9ad3ba12",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-formula-screen-trading-date-32b2676-build-01",
+          "run": 2
+        },
+        {
+          "commit": "32b2676a53872dcd38d10a8f53d5d9f515096c18",
+          "tree": "5095247753ed97eb449eefb17e189384fde5988b",
+          "digest": "096971ac2bb44e80617b33827f5f29f5df6069dd60e7e05d0a70e14d9ad3ba12",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-formula-screen-trading-date-32b2676-build-02",
+          "run": 3
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "32b2676a53872dcd38d10a8f53d5d9f515096c18",
+          "base": "2f8e5bbece2cad0ef333500eac3fcef0cfaacb99",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 3,
+          "testCommand": "go test -json -count=1 ./app/formula/... && go vet ./app/formula/...",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o dist/formula ./app/formula",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "dist/formula",
+          "artifact": "4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313",
+          "attempt": "screen-date-32b2676-3f12288-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T18:40:56+08:00 DEPLOYED QuantLab screen-date-32b2676-3f12288-01"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "fix-formula-screen-trading-date",
+          "generation": 1,
+          "base": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+          "path": "/Users/agoxq/.codex/worktrees/ql-screen-date-1219/QuantLab-FE",
+          "branch": "codex/fix-formula-screen-trading-date-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-formula-screen-trading-date"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "3f122881cb8f8ba7be491e2f6ef3e5cee32e840c",
+          "tree": "1fc6e16486dec238b00df8e3a596d23a083dd20c",
+          "digest": "524f57982b5288d83cb4f8cb8cb18aca78c2f512615c3d7dc3e59699d51ac0b4",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-fix-formula-screen-trading-date-3f12288-test-01",
+          "run": 1
+        },
+        {
+          "commit": "3f122881cb8f8ba7be491e2f6ef3e5cee32e840c",
+          "tree": "1fc6e16486dec238b00df8e3a596d23a083dd20c",
+          "digest": "524f57982b5288d83cb4f8cb8cb18aca78c2f512615c3d7dc3e59699d51ac0b4",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-fix-formula-screen-trading-date-3f12288-build-01",
+          "run": 2
+        },
+        {
+          "commit": "3f122881cb8f8ba7be491e2f6ef3e5cee32e840c",
+          "tree": "1fc6e16486dec238b00df8e3a596d23a083dd20c",
+          "digest": "524f57982b5288d83cb4f8cb8cb18aca78c2f512615c3d7dc3e59699d51ac0b4",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-fix-formula-screen-trading-date-3f12288-build-02",
+          "run": 3
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "3f122881cb8f8ba7be491e2f6ef3e5cee32e840c",
+          "base": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 3,
+          "testCommand": "npm run test:formula; node --test scripts/screen-date.browser.mjs; node --test scripts/research.test.mjs scripts/formula-availability.test.mjs",
+          "buildCommand": "npm ci --offline --ignore-scripts && npm run lint && npm run build && COPYFILE_DISABLE=1 tar -czf web.tgz -C dist .",
+          "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "file": "web.tgz",
+          "artifact": "bae29011775337fe33a097aa1a1498227ec0334ad6f571d5238253439b75e4dd",
+          "attempt": "screen-date-32b2676-3f12288-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-19T18:40:56+08:00 DEPLOYED QuantLab-FE screen-date-32b2676-3f12288-01"
+        }
+      ]
+    }
+  }
+}

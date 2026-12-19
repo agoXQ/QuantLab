@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "change": "fix-formula-screen-trading-date",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "PRD v1 用户「确认，按你的方案修复，测试通过后上线。」",
+      "scope": "4417c2522dda1df7e90b0d4d024200c1dfe66801911b8c3f0a0aaf43424883bd"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "PRD v4，用户要求后端校验及「前端直接把非交易日置灰吧」，确认「是的，前后端保持一致，默认使用最近交易日，测试通过后上线。」",
+      "scope": "4c9e0f2dd05d2c1a153d58bfa442f58df356ca9eb2c22479c866cf6ca3b4b29e"
+    },
+    {
+      "action": "coding",
+      "scope": "ffa067c7b566d3b53c59c3ec0e24b43162e032e6beadc9153961ed57a9d8f6ff",
+      "date": "2026-12-19",
+      "reference": "确认，采用两仓最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务和前端。",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "确认，采用两仓最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务和前端。",
+      "scope": "905c36edd84d740d8071a608c6707b56fcae3752ba17028dfca812a447686da0",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "确认，采用两仓最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务和前端。",
+      "scope": "a2c18faf8b6c04061435a93f43fdbc702b79f26a245f2d7e80618cf2073c2768",
+      "repo": "QuantLab-FE"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "确认，采用两仓最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务和前端。",
+      "scope": "6a2ad84bef83f31fcc4e1677be38dc1397a2a1ccead20470b3790bc0309d75ef",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "确认，采用两仓最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务和前端。",
+      "scope": "534819c9008515c730a09a0058155187f5042579395183ea54ab54e5f8a29946",
+      "repo": "QuantLab-FE"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "AC-1.5": "pass",
+    "AC-1.6": "pass",
+    "AC-1.7": "pass",
+    "AC-1.8": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "32b2676a53872dcd38d10a8f53d5d9f515096c18",
+      "base": "2f8e5bbece2cad0ef333500eac3fcef0cfaacb99",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 3,
+      "testCommand": "go test -json -count=1 ./app/formula/... && go vet ./app/formula/...",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o dist/formula ./app/formula",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "dist/formula",
+      "artifact": "4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313",
+      "attempt": "screen-date-32b2676-3f12288-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T18:40:56+08:00 DEPLOYED QuantLab screen-date-32b2676-3f12288-01"
+    },
+    "QuantLab-FE": {
+      "commit": "3f122881cb8f8ba7be491e2f6ef3e5cee32e840c",
+      "base": "fb1c35c42feaa26a52ed229d7e3c0ae823994ecc",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 3,
+      "testCommand": "npm run test:formula; node --test scripts/screen-date.browser.mjs; node --test scripts/research.test.mjs scripts/formula-availability.test.mjs",
+      "buildCommand": "npm ci --offline --ignore-scripts && npm run lint && npm run build && COPYFILE_DISABLE=1 tar -czf web.tgz -C dist .",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "web.tgz",
+      "artifact": "bae29011775337fe33a097aa1a1498227ec0334ad6f571d5238253439b75e4dd",
+      "attempt": "screen-date-32b2676-3f12288-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-19T18:40:56+08:00 DEPLOYED QuantLab-FE screen-date-32b2676-3f12288-01"
+    }
+  }
+}
