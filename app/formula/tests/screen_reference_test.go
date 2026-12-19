@@ -38,6 +38,11 @@ func (p *referencePort) LoadScreenReferences(_ context.Context, _ time.Time, key
 	}
 	return out, nil
 }
+
+// Use the same synthetic sessions as the reference series.
+func (*referencePort) ScreenTradingDate(context.Context, string, bool) (string, error) {
+	return "2025-01-11", nil
+}
 func TestScreenReferenceHTTP(t *testing.T) {
 	compiler := f.WithDailyFieldsCapabilities(newService())
 	eval := f.NewEvaluatorService(compiler, ev.New(ind.NewLibrary(), vars.NewRegistry()))

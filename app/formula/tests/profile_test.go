@@ -146,6 +146,12 @@ func exerciseSavedProfile(t *testing.T, library f.LibraryService, compiler f.Ser
 	}
 }
 
+type profileCalendar struct{ *data.InMemory }
+
+func (profileCalendar) ScreenTradingDate(context.Context, string, bool) (string, error) {
+	return "2026-12-04", nil
+}
+
 func TestFormulaProfilePublicContract(t *testing.T) {
 	compiler := f.WithDailyFieldsCapabilities(f.NewCachedService(newService(), cache.NewMemory(time.Hour), time.Hour))
 	port := data.NewInMemory()
@@ -157,7 +163,7 @@ func TestFormulaProfilePublicContract(t *testing.T) {
 	evaluator := f.NewEvaluatorService(compiler, ev.New(ind.NewLibrary(), vars.NewRegistry()))
 	screener := f.NewScreenService(evaluator, profileSecuritySource{}, port)
 	router := gin.New()
-	httpHandler.NewHandlerWithScreen(compiler, evaluator, screener, nil, port).RegisterRoutes(router.Group("/api/v1/formula"))
+	httpHandler.NewHandlerWithScreen(compiler, evaluator, screener, nil, profileCalendar{port}).RegisterRoutes(router.Group("/api/v1/formula"))
 	w := executeRequest(router, "GET", "/api/v1/formula/functions", "")
 	var catalogue struct {
 		Profile   string            `json:"formula_profile"`

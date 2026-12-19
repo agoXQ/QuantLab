@@ -446,6 +446,14 @@ func (h *Handler) Evaluate(c *gin.Context) {
 	c.JSON(http.StatusOK, buildEvaluateResponse(result))
 }
 
+type screenCalendar interface {
+	ScreenTradingDate(ctx context.Context, day string, latest bool) (string, error)
+}
+
+func calendarUnavailable(c *gin.Context) {
+	c.JSON(http.StatusServiceUnavailable, gin.H{"error": "无法确认交易日，请稍后重试", "reason": "SCREEN_CALENDAR_UNAVAILABLE"})
+}
+
 func (h *Handler) Screen(c *gin.Context) {
 	if h.screener == nil {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "screener not configured"})
@@ -456,14 +464,44 @@ func (h *Handler) Screen(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
 		return
 	}
-	asOf := time.Now()
-	if req.AsOfDate != "" {
+	zone := time.FixedZone("Asia/Shanghai", 8*3600)
+	today := time.Now().In(zone).Format(time.DateOnly)
+	day := today
+	var asOf time.Time
+	latest := req.AsOfDate == ""
+	if !latest {
 		parsed, err := parseAsOfDate(req.AsOfDate)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid as_of_date: " + err.Error()})
 			return
 		}
 		asOf = parsed
+		day = parsed.In(zone).Format(time.DateOnly)
+		if day > today {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "请选择不晚于今天的交易日", "reason": "INVALID_SCREEN_DATE"})
+			return
+		}
+	}
+	calendar, ok := h.dataPort.(screenCalendar)
+	if !ok {
+		calendarUnavailable(c)
+		return
+	}
+	resolved, err := calendar.ScreenTradingDate(c.Request.Context(), day, latest)
+	if err != nil || (latest && resolved == "") {
+		calendarUnavailable(c)
+		return
+	}
+	if !latest && resolved != day {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "所选日期为非交易日，请重新选择", "reason": "INVALID_SCREEN_DATE"})
+		return
+	}
+	if latest {
+		asOf, err = time.Parse(time.DateOnly, resolved)
+		if err != nil {
+			calendarUnavailable(c)
+			return
+		}
 	}
 	res, err := h.screener.Screen(dailyCutoffContext(c.Request.Context(), req.AsOfDate, asOf), formula.ScreenRequest{
 		OwnerID:           formulaOwner(c),
