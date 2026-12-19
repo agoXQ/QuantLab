@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"slices"
+	"sort"
 	"strings"
 	"time"
 
@@ -13,9 +15,39 @@ import (
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
-// An explicit zero represents a confirmed closed or suspended market.
-// Absence is never silently interpreted as a holiday.
-func alignReferences(ctx context.Context, root ast.Node, bars map[string][]series.Bar, asOf time.Time, version string) (map[string][]series.Bar, error) {
+type screenReferenceSource interface {
+	LoadScreenReferences(context.Context, time.Time, []string, []string) (map[string]map[string]float64, error)
+}
+
+func withScreenReferences(ctx context.Context, deps any, keys []string, bars map[string][]series.Bar, asOf time.Time, version string) (context.Context, error) {
+	source, ok := deps.(screenReferenceSource)
+	if !ok {
+		return ctx, fmt.Errorf("REFERENCE_UNVERIFIED")
+	}
+	seen := map[string]bool{}
+	var dates []string
+	cutoff := asOf.Format(time.DateOnly)
+	for _, rows := range bars {
+		for _, b := range rows {
+			if b.Volume <= 0 {
+				continue
+			}
+			d := b.Timestamp.Format(time.DateOnly)
+			if d <= cutoff && !seen[d] {
+				seen[d] = true
+				dates = append(dates, d)
+			}
+		}
+	}
+	sort.Strings(dates)
+	quotes, err := source.LoadScreenReferences(ctx, asOf, keys, dates)
+	if err != nil {
+		return ctx, err
+	}
+	return replaydata.With(ctx, &replaydata.Snapshot{Version: version, References: quotes}), nil
+}
+
+func referenceDependencies(root ast.Node) ([]string, bool, error) {
 	var keys []string
 	var err error
 	filter := false
@@ -26,12 +58,20 @@ func alignReferences(ctx context.Context, root ast.Node, bars map[string][]serie
 		if call, ok := n.(*ast.FunctionCall); ok && function.IsReference(call.Name) && err == nil {
 			var key string
 			key, err = function.ReferenceKey(call)
-			keys = append(keys, key)
+			if !slices.Contains(keys, key) {
+				keys = append(keys, key)
+			}
 		}
 	})
+	return keys, filter, err
+}
+
+// An explicit zero represents a confirmed closed or suspended market.
+// Absence is never silently interpreted as a holiday.
+func alignReferences(ctx context.Context, keys []string, filter bool, bars map[string][]series.Bar, asOf time.Time, version string) (map[string][]series.Bar, error) {
 	snap := replaydata.Get(ctx)
-	if err != nil || len(keys) == 0 && (!filter || snap == nil || len(snap.HistoryStart) == 0) {
-		return bars, err
+	if len(keys) == 0 && (!filter || snap == nil || len(snap.HistoryStart) == 0) {
+		return bars, nil
 	}
 	if snap == nil || snap.Version != version {
 		return nil, fmt.Errorf("REFERENCE_UNVERIFIED")

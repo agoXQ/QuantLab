@@ -114,6 +114,7 @@ func (s *screenService) Screen(ctx context.Context, req ScreenRequest) (*ScreenR
 		meta[sec.StockCode] = sec
 	}
 	eval, err := s.evaluator.Evaluate(ctx, EvaluateRequest{
+		Screen:            true,
 		OwnerID:           req.OwnerID,
 		Formula:           req.Formula,
 		FormulaProfile:    req.FormulaProfile,

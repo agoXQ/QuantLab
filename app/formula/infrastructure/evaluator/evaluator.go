@@ -27,6 +27,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 // evaluator implements the domain Evaluator interface.
@@ -103,8 +104,17 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 			needsCanonicalBars = true
 		}
 	}
+	keys, filter, refErr := referenceDependencies(plan.Root)
+	if refErr != nil {
+		return nil, refErr
+	}
+	loadRefs := tdx && req.Screen && len(keys) > 0 && replaydata.Get(ctx) == nil
+	if loadRefs {
+		needsCanonicalBars = true
+		req.RuntimeCache = nil
+	}
 	if tdx &&
-		(len(dailyFields) > 0 || len(nameCalls) > 0 || len(blockQuery.Datasets) > 0 || len(crosses) > 0 || hasCompanyData(companyQuery)) && domainEval.DailySnapshot(ctx) == "" {
+		(loadRefs || len(dailyFields) > 0 || len(nameCalls) > 0 || len(blockQuery.Datasets) > 0 || len(crosses) > 0 || hasCompanyData(companyQuery)) && domainEval.DailySnapshot(ctx) == "" {
 		if source, ok := deps.(domainEval.DailySnapshotSource); ok {
 			id, err := source.LatestDailySnapshot(ctx)
 			if err != nil {
@@ -241,16 +251,15 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 	if hasCompanyData(companyQuery) {
 		company = newCompanyEvaluation(ctx, deps, req, bars, companyQuery)
 	}
-	aligned, filter := false, false
-	walkAST(plan.Root, func(n domainAST.Node) {
-		if c, ok := n.(*domainAST.FunctionCall); ok && function.IsReference(c.Name) {
-			aligned = true
-		} else if ok && c.Name == "FILTER" {
-			filter = true
+	aligned := len(keys) > 0
+	if loadRefs {
+		ctx, err = withScreenReferences(ctx, deps, keys, bars, req.AsOfDate, req.DataVersion)
+		if err != nil {
+			return nil, err
 		}
-	})
+	}
 	if aligned || filter {
-		bars, err = alignReferences(ctx, plan.Root, bars, req.AsOfDate, req.DataVersion)
+		bars, err = alignReferences(ctx, keys, filter, bars, req.AsOfDate, req.DataVersion)
 		if err != nil {
 			return nil, err
 		}

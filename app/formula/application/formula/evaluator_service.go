@@ -30,6 +30,7 @@ type EvaluatorService interface {
 
 // EvaluateRequest is the application-layer input for an evaluation.
 type EvaluateRequest struct {
+	Screen              bool
 	OwnerID             int64
 	IndicatorRevisionAt time.Time
 	IndicatorRevision   string
@@ -131,6 +132,7 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	}
 	evalCtx := infraEval.WithDataPort(ctx, req.DataPort)
 	result, err := s.evaluator.Evaluate(evalCtx, compiled.Plan, domainEval.Request{
+		Screen:       req.Screen,
 		Universe:     req.Universe,
 		AsOfDate:     req.AsOfDate,
 		LookbackBars: req.LookbackBars,

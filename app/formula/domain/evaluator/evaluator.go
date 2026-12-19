@@ -38,6 +38,7 @@ type Evaluator interface {
 // DataPort; it must be large enough to satisfy every indicator inside the
 // plan (e.g. MA(CLOSE, 60) requires LookbackBars >= 60).
 type Request struct {
+	Screen       bool
 	Universe     []string
 	AsOfDate     time.Time
 	LookbackBars int
