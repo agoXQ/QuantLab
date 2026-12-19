@@ -31,6 +31,7 @@ import (
 // handlers that touch it return a 503 so a missing service never looks
 // like a normal empty result.
 type ServiceContext struct {
+	Forward       backtestpb.ForwardServiceClient
 	TokenVerifier *token.JWTIssuer
 
 	User     userpb.UserServiceClient
@@ -64,7 +65,10 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sc.Strategy = dial(c.Strategy, strategypb.NewStrategyServiceClient)
 	sc.Formula = dial(c.Formula, formulapb.NewFormulaServiceClient)
 	sc.FormulaHTTPAddr = c.FormulaHTTP
-	sc.Backtest = dial(c.Backtest, backtestpb.NewBacktestServiceClient)
+	if cli, ok := buildClient(c.Backtest); ok {
+		sc.Backtest = backtestpb.NewBacktestServiceClient(cli.Conn())
+		sc.Forward = backtestpb.NewForwardServiceClient(cli.Conn())
+	}
 	sc.Training = dial(c.Training, trainingpb.NewTrainingServiceClient)
 	if market, ok := buildClient(c.Market); ok {
 		sc.Market = marketpb.NewMarketDataServiceClient(market.Conn())

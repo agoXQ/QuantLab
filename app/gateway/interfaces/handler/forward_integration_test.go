@@ -1,0 +1,137 @@
+package handler
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"net"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"os/exec"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	_ "github.com/lib/pq"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/test/bufconn"
+
+	"github.com/agoXQ/QuantLab/app/backtest/application/forward"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
+	"github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc"
+	"github.com/agoXQ/QuantLab/app/backtest/migrations"
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
+)
+
+type versionSource struct{}
+
+func (versionSource) Resolve(context.Context, int64, int64) (*strategysync.StrategySnapshot, error) {
+	return &strategysync.StrategySnapshot{AuthorID: 71, StrategyID: 1, VersionID: 2, VersionNo: "V3", Title: "低估值趋势策略", FormulaText: "C>10", FormulaProfile: "tdx_daily_v1"}, nil
+}
+
+func TestForwardHTTP(t *testing.T) {
+	dsn := os.Getenv("FORWARD_TEST_DSN")
+	if dsn == "" {
+		t.Skip("dedicated PostgreSQL required")
+	}
+	u, e := url.Parse(dsn)
+	if e != nil || u.Hostname() != "127.0.0.1" {
+		t.Fatal("expected local test DB")
+	}
+	db, e := sql.Open("postgres", dsn)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	name := fmt.Sprintf("test_http_%d", time.Now().UnixNano())
+	if _, e = db.Exec("create schema " + name); e != nil {
+		t.Fatal(e)
+	}
+	defer db.Exec("drop schema " + name + " cascade")
+	query := u.Query()
+	query.Set("search_path", name)
+	u.RawQuery = query.Encode()
+	pool, e := sql.Open("postgres", u.String())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer pool.Close()
+	if _, e = pool.Exec(migrations.Forward); e != nil {
+		t.Fatal(e)
+	}
+	t.Setenv("FORWARD_ENABLED", "true")
+	t.Setenv("FORWARD_RPC_SECRET", "forward-only-test-012345678901234567890")
+	s := &forward.Service{DB: pool, Resolver: versionSource{}, Days: func(_ context.Context, t time.Time) ([]time.Time, error) {
+		return []time.Time{t, t.AddDate(0, 0, 1), t.AddDate(0, 0, 2)}, nil
+	}}
+	l := bufconn.Listen(1 << 20)
+	defer l.Close()
+	rpc := grpc.NewServer()
+	defer rpc.Stop()
+	pb.RegisterForwardServiceServer(rpc, &forwardrpc.ForwardServer{Backend: s})
+	go rpc.Serve(l)
+	conn, e := grpc.NewClient("passthrough:///forward", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return l.Dial() }))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer conn.Close()
+	client := pb.NewForwardServiceClient(conn)
+	if _, e = client.List(context.Background(), &pb.ForwardRequest{Operation: "list", Body: []byte("{}")}); e == nil {
+		t.Fatal("unsigned request")
+	}
+	r := gin.New()
+	r.Use(func(c *gin.Context) {
+		id := int64(71)
+		if c.GetHeader("X-Fixture-User") == "72" {
+			id = 72
+		}
+		c.Set("gateway_caller_id", id)
+	})
+	NewHandler(&svc.ServiceContext{Forward: client}).registerForward(r.Group("/api/v1"))
+	send := func(method, path string, p forward.M, other bool, want int) forward.M {
+		t.Helper()
+		b, _ := json.Marshal(p)
+		req := httptest.NewRequest(method, "/api/v1/forward/"+path, strings.NewReader(string(b)))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", "fixture")
+		if other {
+			req.Header.Set("X-Fixture-User", "72")
+		}
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		if w.Code != want {
+			t.Fatal(w.Code, w.Body.String())
+		}
+		var v struct{ Data forward.M }
+		if e := json.Unmarshal(w.Body.Bytes(), &v); e != nil {
+			t.Fatal(e)
+		}
+		return v.Data
+	}
+	p := forward.M{"strategy_id": "1", "version_id": "2", "capital": "100000", "start_date": time.Now().AddDate(0, 0, 5).Format(time.DateOnly)}
+	p["digest"] = send("POST", "preview", p, false, 200)["digest"]
+	a := send("POST", "accounts", p, false, 201)
+	path := "accounts/" + a["account_id"].(string)
+	send("GET", path, nil, true, 404)
+	send("GET", path+"/orders", nil, true, 404)
+	send("POST", path+"/stop", nil, true, 404)
+	if send("GET", path, nil, false, 200)["version_no"] != "V3" {
+		t.Fatal(a)
+	}
+	if script := os.Getenv("FORWARD_BROWSER_TEST"); script != "" {
+		web := httptest.NewServer(r)
+		defer web.Close()
+		cmd := exec.Command("node", "--test", script)
+		cmd.Env = append(os.Environ(), "FORWARD_TEST_URL="+web.URL)
+		out, e := cmd.CombinedOutput()
+		t.Log(string(out))
+		if e != nil {
+			t.Fatal(e)
+		}
+	}
+}

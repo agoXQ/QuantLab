@@ -13,6 +13,7 @@ import (
 	_ "github.com/lib/pq"
 
 	appBacktest "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	"github.com/agoXQ/QuantLab/app/backtest/application/forward"
 	appStrategySync "github.com/agoXQ/QuantLab/app/backtest/application/strategysync"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	domevent "github.com/agoXQ/QuantLab/app/backtest/domain/event"
@@ -60,6 +61,9 @@ import (
 
 // ServiceContext is the composition root for the Backtest Engine service.
 type ServiceContext struct {
+	Forward          *forward.Service
+	forwardCancel    context.CancelFunc
+	forwardDone      chan struct{}
 	Config           config.Config
 	BacktestSvc      appBacktest.Service
 	DashboardMetrics backtestjob.DashboardMetricsRepository
@@ -246,6 +250,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		strategyClient:     strategyClient,
 		StrategyResolver:   strategyResolver,
 	}
+	sc.startForward(matching, indicatorVersions)
 	sc.startWarm()
 	if startStrategySync != nil {
 		startStrategySync()
@@ -292,6 +297,10 @@ func NewServiceContext(c config.Config) *ServiceContext {
 // subsequent invocations are no-ops because the underlying queue and
 // pool guard against double-close.
 func (sc *ServiceContext) Close() {
+	if sc.forwardCancel != nil {
+		sc.forwardCancel()
+		<-sc.forwardDone
+	}
 	if sc == nil {
 		return
 	}

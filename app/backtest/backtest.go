@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc"
 	"net/http"
 	"os"
 	"os/signal"
@@ -40,6 +41,9 @@ func main() {
 	// so service discovery (etcd) can still register the backtest service.
 	s := zrpc.MustNewServer(researchRPC(c.RpcServerConf), func(grpcServer *grpc.Server) {
 		pb.RegisterBacktestServiceServer(grpcServer, server.NewBacktestServiceServer(ctx))
+		if ctx.Forward != nil {
+			pb.RegisterForwardServiceServer(grpcServer, &forwardrpc.ForwardServer{Backend: ctx.Forward})
+		}
 
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)

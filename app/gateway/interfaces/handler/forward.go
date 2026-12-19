@@ -1,0 +1,90 @@
+package handler
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"os"
+
+	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
+	"github.com/agoXQ/QuantLab/pkg/response"
+)
+
+type forwardCall func(context.Context, *pb.ForwardRequest, ...grpc.CallOption) (*pb.ForwardResult, error)
+
+func (h *Handler) registerForward(r *gin.RouterGroup) {
+	if os.Getenv("FORWARD_ENABLED") != "true" {
+		return
+	}
+	g := r.Group("/forward")
+	endpoint := func(op string, public bool) gin.HandlerFunc {
+		return func(c *gin.Context) {
+			c.Header("Cache-Control", "private, no-store")
+			var owner int64
+			if !public {
+				var ok bool
+				owner, ok = requireLogin(c)
+				if !ok {
+					return
+				}
+			}
+			svc := h.svc.Forward
+			if svc == nil {
+				grpcErr(c, status.Error(codes.Unavailable, "模拟盘未启用"))
+				return
+			}
+			p := map[string]any{}
+			if op == "preview" || op == "create" {
+				c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 16384)
+				if c.ShouldBindJSON(&p) != nil || p == nil {
+					grpcErr(c, status.Error(codes.InvalidArgument, "输入无效"))
+					return
+				}
+			} else {
+				for _, k := range []string{"account_id", "season_id", "entry_id"} {
+					if v := c.Param(k); v != "" {
+						p[k] = v
+					}
+				}
+				p["cursor"] = queryCursor(c)
+			}
+			b, e := json.Marshal(p)
+			if e != nil {
+				grpcErr(c, status.Error(codes.InvalidArgument, "输入无效"))
+				return
+			}
+			req := &pb.ForwardRequest{Body: b, Operation: op, Key: c.GetHeader("Idempotency-Key")}
+			ctx := c.Request.Context()
+			if !public {
+				ctx = privatecommand.Sign(ctx, owner, req)
+			}
+			call := map[string]forwardCall{"preview": svc.Preview, "create": svc.Create, "list": svc.List, "detail": svc.Detail, "stop": svc.Stop, "orders": svc.Orders, "daily": svc.Daily, "seasons": svc.Seasons, "board": svc.Board, "entry": svc.Entry}[op]
+			res, e := call(ctx, req)
+			if e != nil {
+				grpcErr(c, e)
+				return
+			}
+			if op == "create" {
+				response.Created(c, json.RawMessage(res.Body))
+				return
+			}
+			response.OK(c, json.RawMessage(res.Body))
+		}
+	}
+	g.POST("/preview", endpoint("preview", false))
+	g.POST("/accounts", endpoint("create", false))
+	g.GET("/accounts", endpoint("list", false))
+	g.GET("/accounts/:account_id", endpoint("detail", false))
+	g.POST("/accounts/:account_id/stop", endpoint("stop", false))
+	g.GET("/accounts/:account_id/orders", endpoint("orders", false))
+	g.GET("/accounts/:account_id/daily", endpoint("daily", false))
+	g.GET("/seasons", endpoint("seasons", true))
+	g.GET("/seasons/:season_id/board", endpoint("board", true))
+	g.GET("/seasons/:season_id/entries/:entry_id", endpoint("entry", true))
+}

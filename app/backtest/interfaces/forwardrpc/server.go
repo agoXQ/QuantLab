@@ -1,0 +1,95 @@
+package forwardrpc
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"strconv"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
+
+	"github.com/agoXQ/QuantLab/app/backtest/application/forward"
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/pkg/privatecommand"
+)
+
+type ForwardServer struct {
+	pb.UnimplementedForwardServiceServer
+	Backend *forward.Service
+}
+
+func (s *ForwardServer) call(ctx context.Context, in *pb.ForwardRequest, op string) (*pb.ForwardResult, error) {
+	var p forward.M
+	if in.Operation != op || json.Unmarshal(in.Body, &p) != nil || p == nil {
+		return nil, status.Error(codes.InvalidArgument, "请求不匹配")
+	}
+	var owner int64
+	if op != "board" && op != "entry" && op != "seasons" {
+		v := metadata.ValueFromIncomingContext(ctx, "x-user-id")
+		if len(v) == 1 {
+			owner, _ = strconv.ParseInt(v[0], 10, 64)
+		}
+		if owner <= 0 || !privatecommand.Valid(ctx, owner, in) {
+			return nil, status.Error(codes.Unauthenticated, "登录信息无效")
+		}
+	}
+	out, e := s.Backend.Call(ctx, owner, op, in.Key, p)
+	switch {
+	case errors.Is(e, forward.Invalid):
+		return nil, status.Error(codes.InvalidArgument, "请核对策略版本、日期与金额")
+	case errors.Is(e, forward.Conflict):
+		return nil, status.Error(codes.AlreadyExists, "请重新预览或检查报名状态")
+	case errors.Is(e, sql.ErrNoRows):
+		return nil, status.Error(codes.NotFound, "记录不存在")
+	case e != nil:
+		return nil, status.Error(codes.Unavailable, "模拟盘暂不可用")
+	}
+	raw, e := json.Marshal(out)
+	if e != nil {
+		return nil, status.Error(codes.Internal, "结果不可用")
+	}
+	return &pb.ForwardResult{Body: raw}, nil
+}
+
+func (s *ForwardServer) Preview(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "preview")
+}
+
+func (s *ForwardServer) Create(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "create")
+}
+
+func (s *ForwardServer) List(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "list")
+}
+
+func (s *ForwardServer) Detail(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "detail")
+}
+
+func (s *ForwardServer) Orders(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "orders")
+}
+
+func (s *ForwardServer) Daily(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "daily")
+}
+
+func (s *ForwardServer) Stop(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "stop")
+}
+
+func (s *ForwardServer) Seasons(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "seasons")
+}
+
+func (s *ForwardServer) Board(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "board")
+}
+
+func (s *ForwardServer) Entry(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "entry")
+}

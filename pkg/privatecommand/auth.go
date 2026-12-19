@@ -15,6 +15,9 @@ import (
 
 func Enabled() bool { return len(os.Getenv("MCP_SAVE_SECRET")) >= 32 }
 func secret(in proto.Message) string {
+	if in.ProtoReflect().Descriptor().FullName() == "backtest.ForwardRequest" {
+		return os.Getenv("FORWARD_RPC_SECRET")
+	}
 	if strings.HasPrefix(string(in.ProtoReflect().Descriptor().FullName()), "backtest.") {
 		return os.Getenv("MCP_BACKTEST_SECRET")
 	}

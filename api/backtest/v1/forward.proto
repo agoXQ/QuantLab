@@ -1,0 +1,20 @@
+syntax = "proto3";
+package backtest;
+option go_package = "github.com/agoXQ/QuantLab/app/backtest/pb";
+
+// Request body uses the JSON contract shared with the gateway. Identity travels
+// only in signed metadata. Operations never come from a user-supplied path.
+message ForwardRequest { bytes body = 1; string key = 2; string operation = 3; }
+message ForwardResult { bytes body = 1; }
+service ForwardService {
+ rpc Preview(ForwardRequest) returns(ForwardResult);
+ rpc Create(ForwardRequest) returns(ForwardResult);
+ rpc List(ForwardRequest) returns(ForwardResult);
+ rpc Detail(ForwardRequest) returns(ForwardResult);
+ rpc Orders(ForwardRequest) returns(ForwardResult);
+ rpc Daily(ForwardRequest) returns(ForwardResult);
+ rpc Stop(ForwardRequest) returns(ForwardResult);
+ rpc Seasons(ForwardRequest) returns(ForwardResult);
+ rpc Board(ForwardRequest) returns(ForwardResult);
+ rpc Entry(ForwardRequest) returns(ForwardResult);
+}
