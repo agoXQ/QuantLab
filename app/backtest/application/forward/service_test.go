@@ -119,12 +119,12 @@ func create(t *testing.T, s *Service, p M) M {
 	return a
 }
 
-func TestQuote(t *testing.T) {
+func TestClosingMark(t *testing.T) {
 	p := portfolio.New(1, 90000)
-	p.Positions["A"] = &portfolio.Position{StockCode: "A", Quantity: 1000, CostPrice: 10}
-	v := mark(p, time.Now(), map[string]float64{"A": 11})
-	if v["equity"] != "101000.00" || p.Positions["A"].MarketPrice != 0 {
-		t.Fatal("estimate must be isolated", v)
+	p.Positions["A"] = &portfolio.Position{StockCode: "A", Quantity: 1000, CostPrice: 10, MarketPrice: 11}
+	v := mark(p, time.Now())
+	if v["equity"] != "101000.00" || p.Positions["A"].MarketPrice != 11 {
+		t.Fatal("closing mark", v)
 	}
 }
 

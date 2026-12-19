@@ -22,6 +22,7 @@ import (
 )
 
 type Runtime struct {
+	Ready     func(context.Context, time.Time) error
 	Benchmark func(context.Context, time.Time, time.Time) (float64, error)
 	Prepare   func(context.Context, *backtestjob.BacktestJob) error
 	Executor  executor.StrategyExecutor
@@ -29,7 +30,6 @@ type Runtime struct {
 	Revision  func(context.Context) (string, error)
 	Bars      func(context.Context, time.Time, int) (map[string][]marketdata.Bar, string, error)
 	Opening   func(context.Context, time.Time, []string) (map[string]matching.BarSnapshot, string, error)
-	Quotes    func(context.Context, []string, time.Time) (map[string]float64, time.Time, error)
 }
 type account struct {
 	AsOf   time.Time
@@ -42,17 +42,11 @@ func cash(v float64) string { return fmt.Sprintf("%.2f", v) }
 
 func rate(v float64) string { return fmt.Sprintf("%.10f", v) }
 
-func mark(p *portfolio.Portfolio, at time.Time, prices map[string]float64) M {
+func mark(p *portfolio.Portfolio, at time.Time) M {
 	total := p.Cash
 	rows := []M{}
 	for code, h := range p.Positions {
 		price := h.MarketPrice
-		if prices != nil {
-			price = prices[code]
-			if !(price > 0) {
-				return nil
-			}
-		}
 		value := price * float64(h.Quantity)
 		total += value
 		rows = append(rows, M{"code": code, "qty": h.Quantity, "price": cash(price), "cost": cash(h.CostPrice), "value": cash(value), "pnl": cash(value - h.CostPrice*float64(h.Quantity))})
@@ -82,7 +76,7 @@ func (s *Service) claim(ctx context.Context) (event, error) {
 	}
 	var checkpoint, payload []byte
 	var sum string
-	e = tx.QueryRowContext(ctx, `with pick as (select id from forward_accounts where due<=$1 and (lease_until is null or lease_until<clock_timestamp()) order by due,id limit 1 for update skip locked)
+	e = tx.QueryRowContext(ctx, `with pick as (select id from forward_accounts where due<=$1 and (phase <> 'open' or due+interval '5 hours 30 minutes'<=$1) and (lease_until is null or lease_until<clock_timestamp()) order by due,id limit 1 for update skip locked)
  update forward_accounts a set generation=generation+1,lease_until=clock_timestamp()+interval '3 minutes' from pick,forward_snapshots b where a.id=pick.id and b.account_id=a.id returning a.id,a.revision,a.generation,a.phase,a.due,a.checkpoint,b.payload,b.digest`, now).Scan(&v.A, &v.Rev, &v.Gen, &v.Phase, &v.Due, &checkpoint, &payload, &sum)
 	if e != nil {
 		return v, e
@@ -114,7 +108,11 @@ func (s *Service) Step(ctx context.Context) error {
 		e = s.process(ctx, v)
 	}
 	if e != nil && v.A != 0 {
-		_, err := s.DB.ExecContext(ctx, `update forward_accounts set blocked='等待行情或执行条件恢复', lease_until=clock_timestamp()+interval '1 minute' where id=$1 and generation=$2 and revision=$3`, v.A, v.Gen, v.Rev)
+		reason := "模拟处理暂时受阻，将自动重试"
+		if errors.Is(e, Unavailable) {
+			reason = "等待补数或执行条件恢复，保留最近结算结果"
+		}
+		_, err := s.DB.ExecContext(ctx, `update forward_accounts set blocked=$4, lease_until=clock_timestamp()+interval '1 minute' where id=$1 and generation=$2 and revision=$3`, v.A, v.Gen, v.Rev, reason)
 		if err != nil {
 			return err
 		}
@@ -126,80 +124,90 @@ func (s *Service) Step(ctx context.Context) error {
 func (s *Service) process(ctx context.Context, v event) error {
 	a, f := &v.State, v.F
 	day := midnight(v.Due)
+	if s.Ready == nil {
+		return Unavailable
+	}
+	if err := s.Ready(ctx, day); err != nil {
+		return err
+	}
 	sv := f.Snapshot
 	j := &backtestjob.BacktestJob{ID: v.A, UserID: sv.AuthorID, StrategyID: sv.StrategyID, VersionID: sv.VersionID, Config: f.Config, FormulaProfile: sv.FormulaProfile, Formula: sv.FormulaText, InitialCapital: f.Capital, CreatedAt: f.First, IndicatorRevision: f.Revision}
 	var benchmark any
-	var evidence string
 	var err error
 	var fills []*trade.Trade
 	var orders []*order.Order
-	next := day.Add(15 * time.Hour)
+	var next time.Time
 	phase := "close"
-	final := v.Phase == "close" && date(day) == f.End
-	if v.Phase == "open" {
-		orders = a.Pending
+	final := date(day) == f.End
+	var executed []*order.Order
+	var openEvidence string
+	// Only orders committed by the previous session may use today's open.
+	if len(a.Pending) > 0 {
+		executed = a.Pending
+		opening := day.Add(570 * time.Minute)
 		codes := []string{}
-		for _, o := range orders {
+		for _, o := range executed {
 			codes = append(codes, o.StockCode)
 		}
-		b, source, e := s.Opening(ctx, v.Due, codes)
+		b, source, e := s.Opening(ctx, opening, codes)
 		if e != nil {
 			return e
 		}
-		evidence = source
-		fills, err = a.Open(j, day, b, s.Matcher)
-	} else {
-		if !final {
-			days, e := s.Days(ctx, day.AddDate(0, 0, 1))
-			if e != nil {
-				return e
-			}
-			if len(days) == 0 || !midnight(days[0]).After(day) {
-				return Unavailable
-			}
-			next = midnight(days[0]).Add(570 * time.Minute)
-			phase = "open"
-		}
-		if s.Benchmark != nil {
-			nav, err := s.Benchmark(ctx, f.First, day)
-			if err == nil && nav > 0 {
-				benchmark = rate(nav)
-			}
-		}
-		bars, source, e := s.Bars(ctx, v.Due, j.Config.LookbackBars)
-		if e != nil {
-			return e
-		}
-		evidence = source
-		if len(bars) == 0 {
+		if source == "" {
 			return Unavailable
 		}
-		for c := range a.Port.Positions {
-			if len(bars[c]) == 0 {
-				return Unavailable
-			}
+		openEvidence = source
+		fills, err = a.Open(j, day, b, s.Matcher)
+		if err != nil {
+			return err
 		}
-		a.Halted = map[string]bool{}
-		for c, b := range bars {
-			if len(b) == 0 || date(b[len(b)-1].TradeDate) != date(day) || b[len(b)-1].Close <= 0 {
-				return Unavailable
-			}
-			if !b[len(b)-1].Halted {
-				j.Universe = append(j.Universe, c)
-			} else if a.Port.Position(c) != nil {
-				a.Halted[c] = true
-			}
-		}
-		sort.Strings(j.Universe)
-		err = a.Close(ctx, j, day, bars, s.Executor)
-		orders = a.Pending
 	}
+	if !final {
+		days, e := s.Days(ctx, day.AddDate(0, 0, 1))
+		if e != nil {
+			return e
+		}
+		if len(days) == 0 || !midnight(days[0]).After(day) {
+			return Unavailable
+		}
+		next = midnight(days[0]).Add(570 * time.Minute)
+	}
+	if s.Benchmark != nil {
+		nav, err := s.Benchmark(ctx, f.First, day)
+		if err == nil && nav > 0 {
+			benchmark = rate(nav)
+		}
+	}
+	bars, evidence, e := s.Bars(ctx, day.Add(15*time.Hour), j.Config.LookbackBars)
+	if e != nil {
+		return e
+	}
+	if evidence == "" || len(bars) == 0 {
+		return Unavailable
+	}
+	for c := range a.Port.Positions {
+		if len(bars[c]) == 0 {
+			return Unavailable
+		}
+	}
+	a.Halted = map[string]bool{}
+	for c, b := range bars {
+		if len(b) == 0 || date(b[len(b)-1].TradeDate) != date(day) || b[len(b)-1].Close <= 0 {
+			return Unavailable
+		}
+		if !b[len(b)-1].Halted {
+			j.Universe = append(j.Universe, c)
+		} else if a.Port.Position(c) != nil {
+			a.Halted[c] = true
+		}
+	}
+	sort.Strings(j.Universe)
+	err = a.Close(ctx, j, day, bars, s.Executor)
+	orders = a.Pending
 	if err != nil {
 		return err
 	}
-	if evidence == "" {
-		return Unavailable
-	}
+
 	tx, e := s.DB.BeginTx(ctx, nil)
 	if e != nil {
 		return e
@@ -218,48 +226,45 @@ func (s *Service) process(ctx context.Context, v event) error {
 		return e
 	}
 	outcome, status := "done", "active"
-	var due any = next
-	if v.Phase == "close" {
-		if final || !next.After(now) || len(orders) == 0 {
-			if final {
-				status = "finished"
-				due = nil
-			} else {
-				phase = "close"
-				due = midnight(next).Add(15 * time.Hour)
-				if !next.After(now) {
-					outcome = "skipped"
-				}
-			}
-			a.Pending = nil
-			orders = nil
+	var due any = midnight(next).Add(15 * time.Hour)
+	if final || !next.After(now) || len(orders) == 0 {
+		if final {
+			status = "finished"
+			due = nil
+		} else if !next.After(now) {
+			outcome = "skipped"
 		}
-		eq := math.Round(a.Port.Snapshot(day).TotalAsset*100) / 100
-		a.Drawdown = max(a.Drawdown, 1-eq/a.Peak)
-		_, e = tx.ExecContext(ctx, "insert into forward_daily(account_id,day,equity,nav,daily_pnl,max_drawdown,benchmark_nav) values($1,$2,$3,$4,$5,$6,$7)", v.A, date(day), cash(eq), rate(eq/f.Capital), cash(eq-a.Previous), rate(a.Drawdown), benchmark)
+		a.Pending = nil
+		orders = nil
+	}
+	eq := math.Round(a.Port.Snapshot(day).TotalAsset*100) / 100
+	a.Drawdown = max(a.Drawdown, 1-eq/a.Peak)
+	_, e = tx.ExecContext(ctx, "insert into forward_daily(account_id,day,equity,nav,daily_pnl,max_drawdown,benchmark_nav) values($1,$2,$3,$4,$5,$6,$7)", v.A, date(day), cash(eq), rate(eq/f.Capital), cash(eq-a.Previous), rate(a.Drawdown), benchmark)
+	if e != nil {
+		return e
+	}
+	a.Previous = eq
+	for _, o := range executed {
+		_, e = tx.ExecContext(ctx, "update forward_orders set payload=payload||jsonb_build_object('status',$3::text,'reason',$4::text) where account_id=$1 and seq=$2", v.A, o.ID, o.Status, o.Reason)
 		if e != nil {
 			return e
 		}
-		a.Previous = eq
 	}
 	for _, o := range orders {
-		if v.Phase == "close" {
-			b, _ := json.Marshal(M{"code": o.StockCode, "qty": o.Quantity, "side": o.Side, "reason": o.Reason, "status": o.Status, "planned_at": stamp(next)})
-			_, e = tx.ExecContext(ctx, "insert into forward_orders values($1,$2,$3,$4)", v.A, o.ID, next, string(b))
-		} else {
-			_, e = tx.ExecContext(ctx, "update forward_orders set payload=payload||jsonb_build_object('status',$3::text,'reason',$4::text) where account_id=$1 and seq=$2", v.A, o.ID, o.Status, o.Reason)
-		}
+		b, _ := json.Marshal(M{"code": o.StockCode, "qty": o.Quantity, "side": o.Side, "reason": o.Reason, "status": o.Status, "planned_at": stamp(next)})
+		_, e = tx.ExecContext(ctx, "insert into forward_orders values($1,$2,$3,$4)", v.A, o.ID, next, string(b))
+
 		if e != nil {
 			return e
 		}
 	}
 	for _, t := range fills {
-		b, _ := json.Marshal(M{"qty": t.Quantity, "price": fmt.Sprintf("%.4f", t.Price), "fee": cash(t.Commission + t.StampDuty), "filled_at": stamp(t.TradeTime)})
+		b, _ := json.Marshal(M{"qty": t.Quantity, "price": fmt.Sprintf("%.4f", t.Price), "fee": cash(t.Commission + t.StampDuty), "filled_at": stamp(t.TradeTime), "booked_at": stamp(now)})
 		if _, e = tx.ExecContext(ctx, "insert into forward_fills(account_id,seq,payload) values($1,$2,$3)", v.A, t.OrderID, string(b)); e != nil {
 			return e
 		}
 	}
-	if v.Phase == "close" && len(orders) > 0 && s.Now == nil {
+	if len(orders) > 0 && s.Now == nil {
 		var late bool
 		if e = tx.QueryRowContext(ctx, "select clock_timestamp()>=$1", next).Scan(&late); e != nil {
 			return e
@@ -268,10 +273,15 @@ func (s *Service) process(ctx context.Context, v event) error {
 			return Conflict
 		}
 	}
-	if _, e = tx.ExecContext(ctx, "insert into forward_events(account_id,day,phase,outcome,evidence) values($1,$2,$3,$4,$5)", v.A, date(day), v.Phase, outcome, evidence); e != nil {
+	if len(executed) > 0 {
+		if _, e = tx.ExecContext(ctx, "insert into forward_events(account_id,day,phase,outcome,evidence) values($1,$2,'open','done',$3)", v.A, date(day), openEvidence); e != nil {
+			return e
+		}
+	}
+	if _, e = tx.ExecContext(ctx, "insert into forward_events(account_id,day,phase,outcome,evidence) values($1,$2,$3,$4,$5)", v.A, date(day), phase, outcome, evidence); e != nil {
 		return e
 	}
-	a.AsOf = v.Due
+	a.AsOf = day.Add(15 * time.Hour)
 	checkpoint, e := json.Marshal(a)
 	if e != nil {
 		return e
@@ -305,9 +315,6 @@ func (s *Service) Run(ctx context.Context) {
 					break
 				}
 			}
-		}
-		if e := s.refresh(ctx); e != nil {
-			log.Printf("forward refresh: %v", e)
 		}
 		if e := s.publish(ctx); e != nil {
 			log.Printf("forward board: %v", e)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"math"
 	"net/url"
 	"os"
 	"sync"
@@ -63,7 +64,7 @@ func TestForwardLocalExchange(t *testing.T) {
 	}
 	t.Setenv("FORWARD_ENABLED", "true")
 	t.Setenv("FORWARD_WORKER_ENABLED", "false")
-	t.Setenv("FORWARD_DAOSHARE_TOKEN", "")
+
 	t.Setenv("FORWARD_RPC_SECRET", "test-only-012345678901234567890123456789")
 	_, ev := buildFormulaStackWithDailyFields(false)
 	resolver := &versionFixture{"C > 10"}
@@ -102,12 +103,44 @@ func TestForwardLocalExchange(t *testing.T) {
 		t.Fatalf("expected one entry, got %d", created)
 	}
 	resolver.formula = "C < 1"
-	for _, d := range [][2]int{{18, 16}, {21, 10}, {21, 16}, {22, 16}, {23, 16}} {
+	for _, d := range [][2]int{{18, 16}, {21, 16}, {22, 16}, {23, 16}} {
 		now = time.Date(2026, 12, d[0], d[1], 0, 0, 0, zone)
+		if d[0] == 18 {
+			if _, e = db.Exec("update market_ingest.batch set status='empty' where dataset='suspend_d' and trade_date='2026-12-18'"); e != nil {
+				t.Fatal(e)
+			}
+			if e = s.Step(ctx); e == nil {
+				t.Fatal("unconfirmed empty suspension report advanced account")
+			}
+			if _, e = db.Exec("update market_ingest.batch set status='complete' where dataset='suspend_d'; update forward_accounts set lease_until=null"); e != nil {
+				t.Fatal(e)
+			}
+			if _, e = db.Exec("update market_ingest.batch set status='partial' where dataset='stk_limit' and trade_date='2026-12-18'"); e != nil {
+				t.Fatal(e)
+			}
+			if e = s.Step(ctx); e == nil {
+				t.Fatal("accepted incomplete batch")
+			}
+			if _, e = db.Exec("update market_ingest.batch set status='complete' where dataset='stk_limit'; update forward_accounts set lease_until=null"); e != nil {
+				t.Fatal(e)
+			}
+		}
 		if e = s.Step(ctx); e != nil {
 			t.Fatalf("day %v: %v", d, e)
 		}
-		if d[0] == 21 && d[1] == 10 {
+		if d[0] == 21 && d[1] == 16 {
+			var px, fee, eq, cash float64
+			var qty int
+			if e = db.QueryRow("select (payload->>'price')::numeric,(payload->>'fee')::numeric,(payload->>'qty')::int from forward_fills").Scan(&px, &fee, &qty); e != nil {
+				t.Fatal(e)
+			}
+			if e = db.QueryRow("select equity,(checkpoint#>>'{Port,Cash}')::numeric from forward_daily d join forward_accounts a on a.id=d.account_id where day='2026-12-21'").Scan(&eq, &cash); e != nil {
+				t.Fatal(e)
+			}
+			if px < 10 || px > 10.02 || fee <= 0 || qty <= 0 || math.Abs(eq-cash-11*float64(qty)) > 0.01 || math.Abs(cash+px*float64(qty)+fee-100000) > 0.01 {
+				t.Fatal("ledger mismatch", px, fee, qty, eq, cash)
+			}
+
 			var n int
 			if e = db.QueryRow("select count(*) from forward_fills").Scan(&n); e != nil || n != 1 {
 				t.Fatalf("expected V1 fill %d %v", n, e)

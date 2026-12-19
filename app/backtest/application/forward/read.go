@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"strconv"
-	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 )
@@ -25,10 +24,10 @@ func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 	if e != nil {
 		return nil, e
 	}
-	var raw, quote []byte
+	var raw []byte
 	var at sql.NullTime
 	var initial, prev, dd float64
-	e = tx.QueryRowContext(ctx, `select checkpoint,quote,checked_at,capital,coalesce((select equity from forward_daily where account_id=$1 and day<coalesce((quote->>'as_of')::timestamptz at time zone 'Asia/Shanghai',(select max(day)::timestamp from forward_events where account_id=$1))::date order by day desc limit 1),capital),coalesce((select max(max_drawdown) from forward_daily where account_id=$1),0) from forward_accounts where id=$1`, a).Scan(&raw, &quote, &at, &initial, &prev, &dd)
+	e = tx.QueryRowContext(ctx, `select checkpoint,checked_at,capital,coalesce((select equity from forward_daily where account_id=$1 and day<(select max(day) from forward_daily where account_id=$1) order by day desc limit 1),capital),coalesce((select max(max_drawdown) from forward_daily where account_id=$1),0) from forward_accounts where id=$1`, a).Scan(&raw, &at, &initial, &prev, &dd)
 	if e != nil {
 		return nil, e
 	}
@@ -39,17 +38,12 @@ func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 	if st.Port == nil {
 		st.Port = portfolio.New(a, initial)
 	}
-	view := mark(st.Port, st.AsOf, nil)
+	view := mark(st.Port, st.AsOf)
 	for _, pos := range view["positions"].([]M) {
 		pos["halted"] = st.Halted[str(pos, "code")]
 	}
 	if !at.Valid {
 		view["as_of"] = nil
-	}
-	if quote != nil {
-		if e = json.Unmarshal(quote, &view); e != nil {
-			return nil, e
-		}
 	}
 	for k, v := range view {
 		m[k] = v
@@ -58,9 +52,8 @@ func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 	m["return_rate"] = rate(eq/initial - 1)
 	m["daily_pnl"] = cash(eq - prev)
 	m["max_drawdown"] = rate(dd)
-	when, _ := time.Parse(time.RFC3339, str(m, "as_of"))
-	m["estimated"] = quote != nil
-	m["stale"] = m["blocked_reason"] != nil || m["status"] == "active" && session(time.Now().In(zone)) && time.Since(when) > 3*time.Minute
+	m["estimated"] = false
+	m["stale"] = m["blocked_reason"] != nil
 	return m, nil
 }
 
@@ -100,75 +93,4 @@ func history(ctx context.Context, tx *sql.Tx, owner int64, op string, p M) (M, e
 		items = append(items, b)
 	}
 	return M{"items": items, "next_cursor": next}, rows.Err()
-}
-
-func session(now time.Time) bool {
-	m := now.Hour()*60 + now.Minute()
-	return now.Weekday() != 0 && now.Weekday() != 6 && (m >= 570 && m <= 690 || m >= 780 && m <= 900)
-}
-
-func (s *Service) refresh(ctx context.Context) error {
-	now := time.Now().In(zone)
-	if s.Now != nil {
-		now = s.Now()
-	}
-	if !session(now) || s.Quotes == nil {
-		return nil
-	}
-	rows, e := s.DB.QueryContext(ctx, "select id,revision,checkpoint from forward_accounts where status='active' and phase='close' and (due at time zone 'Asia/Shanghai')::date=$1", date(now))
-	if e != nil {
-		return e
-	}
-	type target struct {
-		id, rev int64
-		state   account
-	}
-	var all []target
-	seen := map[string]bool{}
-	var codes []string
-	defer rows.Close()
-	for rows.Next() {
-		var t target
-		var b []byte
-		if e = rows.Scan(&t.id, &t.rev, &b); e != nil {
-			return e
-		}
-		if e = json.Unmarshal(b, &t.state); e != nil {
-			return e
-		}
-		if t.state.Port == nil || len(t.state.Port.Positions) == 0 {
-			continue
-		}
-		all = append(all, t)
-		for c := range t.state.Port.Positions {
-			if !seen[c] {
-				codes = append(codes, c)
-				seen[c] = true
-			}
-		}
-	}
-	if e = rows.Err(); e != nil || len(all) == 0 {
-		return e
-	}
-	prices, at, e := s.Quotes(ctx, codes, now)
-	if e != nil {
-		return e
-	}
-	if date(at) != date(now) || at.After(now) || now.Sub(at) > 3*time.Minute {
-		return Unavailable
-	}
-	for _, t := range all {
-		v := mark(t.state.Port, at, prices)
-		if v == nil {
-			continue
-		}
-		b, e := json.Marshal(v)
-		if e != nil {
-			return e
-		}
-		if _, e = s.DB.ExecContext(ctx, `update forward_accounts set quote=$1 where id=$2 and revision=$3 and status='active' and (quote is null or (quote->>'as_of')::timestamptz<$4)`, string(b), t.id, t.rev, at); e != nil {
-			return e
-		}
-	}
-	return nil
 }

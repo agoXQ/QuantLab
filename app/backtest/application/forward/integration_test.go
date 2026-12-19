@@ -27,6 +27,7 @@ func (signals) Execute(_ context.Context, r executor.Request) (*executor.Result,
 func market(s *Service) {
 	s.Matcher = impl.NewNextOpenEngine(impl.EngineConfig{})
 	s.Executor = signals{}
+	s.Ready = func(context.Context, time.Time) error { return nil }
 	s.Bars = func(_ context.Context, d time.Time, _ int) (map[string][]marketdata.Bar, string, error) {
 		return map[string][]marketdata.Bar{"B": {{TradeDate: midnight(d), Close: 11, Volume: 100}}}, "daily1", nil
 	}
@@ -46,6 +47,10 @@ func TestRestart(t *testing.T) {
 		t.Fatal(e)
 	}
 	now = time.Date(2026, 12, 21, 9, 30, 0, 0, zone)
+	if e := s.Step(ctx); !errors.Is(e, sql.ErrNoRows) {
+		t.Fatal("advanced during session", e)
+	}
+	now = now.Add(12 * time.Hour)
 	old, e := s.claim(ctx)
 	if e != nil {
 		t.Fatal(e)
@@ -72,15 +77,50 @@ func TestRestart(t *testing.T) {
 			t.Fatal(op, e)
 		}
 	}
-	s.Quotes = func(context.Context, []string, time.Time) (map[string]float64, time.Time, error) {
-		return map[string]float64{"B": 11}, now, nil
+	if e = s.Step(ctx); !errors.Is(e, sql.ErrNoRows) {
+		t.Fatal("replayed settlement", e)
 	}
-	if e = s.refresh(ctx); e != nil {
+	var count int
+	if e = s.DB.QueryRow("select count(*) from forward_daily").Scan(&count); e != nil || count != 2 {
+		t.Fatal("daily", count, e)
+	}
+}
+
+func TestPostCloseAtomic(t *testing.T) {
+	s, p := fixture(t)
+	a := create(t, s, p)
+	market(s)
+	now := s.Now().Add(time.Minute)
+	s.Now = func() time.Time { return now }
+	if e := s.Step(ctx); e != nil {
 		t.Fatal(e)
 	}
-	now = now.Add(6 * time.Hour)
+	now = time.Date(2026, 12, 21, 21, 10, 0, 0, zone)
+	bars := s.Bars
+	s.Bars = func(context.Context, time.Time, int) (map[string][]marketdata.Bar, string, error) {
+		return nil, "", Unavailable
+	}
+	if e := s.Step(ctx); !errors.Is(e, Unavailable) {
+		t.Fatal("missing close must prevent fill", e)
+	}
+	var n int
+	if e := s.DB.QueryRow("select count(*) from forward_fills").Scan(&n); e != nil || n != 0 {
+		t.Fatal(n, e)
+	}
+	d, e := s.Call(ctx, 7, "detail", "", a)
+	if e != nil || d["blocked_reason"] == nil || !strings.Contains(str(d, "as_of"), "12-18") {
+		t.Fatal(d, e)
+	}
+	if _, e = s.DB.Exec("update forward_accounts set lease_until=null"); e != nil {
+		t.Fatal(e)
+	}
+	s.Bars = bars
 	if e = s.Step(ctx); e != nil {
 		t.Fatal(e)
+	}
+	var filled, booked string
+	if e = s.DB.QueryRow("select payload->>'filled_at',payload->>'booked_at' from forward_fills").Scan(&filled, &booked); e != nil || !strings.Contains(filled, "09:30") || !strings.Contains(booked, "21:10") {
+		t.Fatal(filled, booked, e)
 	}
 }
 
@@ -192,58 +232,34 @@ func TestStoppedLease(t *testing.T) {
 }
 
 func TestMarkLoad(t *testing.T) {
-	for _, shared := range []bool{true, false} {
-		s, p := fixture(t)
-		market(s)
-		now := s.Now()
-		s.Now = func() time.Time { return now }
-		const size = 32
-		for i := 0; i < size; i++ {
-			create(t, s, p)
-		}
-		now = now.Add(time.Minute)
-		for i := 0; i < size; i++ {
-			if e := s.Step(ctx); e != nil {
-				t.Fatal(e)
-			}
-		}
-		now = time.Date(2026, 12, 21, 9, 30, 0, 0, zone)
-		for i := 0; i < size; i++ {
-			if e := s.Step(ctx); e != nil {
-				t.Fatal(e)
-			}
-		}
-		if !shared {
-			if _, e := s.DB.Exec(`update forward_accounts set checkpoint=jsonb_set(checkpoint,'{Port,Positions}',jsonb_build_object(id::text,checkpoint#>'{Port,Positions,B}'))`); e != nil {
-				t.Fatal(e)
-			}
-		}
-		calls := 0
-		asof := now
-		s.Quotes = func(_ context.Context, codes []string, _ time.Time) (map[string]float64, time.Time, error) {
-			calls++
-			if shared && len(codes) != 1 || !shared && len(codes) != size {
-				t.Fatal("dedup", len(codes))
-			}
-			prices := map[string]float64{}
-			for _, c := range codes {
-				prices[c] = float64(10 + calls)
-			}
-			return prices, asof, nil
-		}
-		start := time.Now()
-		if e := s.refresh(ctx); e != nil {
+	s, p := fixture(t)
+	market(s)
+	now := s.Now()
+	s.Now = func() time.Time { return now }
+	const size = 32
+	for i := 0; i < size; i++ {
+		create(t, s, p)
+	}
+	now = now.Add(time.Minute)
+	for i := 0; i < size; i++ {
+		if e := s.Step(ctx); e != nil {
 			t.Fatal(e)
 		}
-		t.Log("accounts", size, "shared", shared, "local refresh", time.Since(start))
-		asof = now.Add(-time.Minute)
-		if e := s.refresh(ctx); e != nil {
+	}
+	now = time.Date(2026, 12, 21, 21, 30, 0, 0, zone)
+	start := time.Now()
+	for i := 0; i < size; i++ {
+		if e := s.Step(ctx); e != nil {
 			t.Fatal(e)
 		}
-		var n int
-		if e := s.DB.QueryRow("select count(*) from forward_accounts where quote#>>'{positions,0,price}'='11.00'").Scan(&n); e != nil || n != size {
-			t.Fatal(n, e)
-		}
+	}
+	t.Log("settlements", size, time.Since(start))
+	var n int
+	if e := s.DB.QueryRow("select count(*) from forward_accounts where checkpoint#>>'{Port,Positions,B,market_price}'='11' and quote is null").Scan(&n); e != nil || n != size {
+		t.Fatal(n, e)
+	}
+	if e := s.Step(ctx); !errors.Is(e, sql.ErrNoRows) {
+		t.Fatal("duplicate event", e)
 	}
 }
 

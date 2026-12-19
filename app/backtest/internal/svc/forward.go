@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"sort"
+
 	"strings"
 	"sync"
 	"time"
@@ -17,7 +17,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/matching"
-	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
@@ -31,8 +31,8 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		log.Print("forward disabled: missing storage, resolver or RPC signing key")
 		return
 	}
-	source := forwardMarket{db: sc.MarketDataDB, chart: market.NewStockChart(sc.MarketDataDB, os.Getenv("FORWARD_DAOSHARE_TOKEN"))}
-	f := &forward.Service{DB: sc.DB, Resolver: sc.StrategyResolver, Days: source.days, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Quotes: source.quotes, Benchmark: source.benchmark}}
+	source := forwardMarket{db: sc.MarketDataDB}
+	f := &forward.Service{DB: sc.DB, Resolver: sc.StrategyResolver, Days: source.days, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Ready: source.ready, Benchmark: source.benchmark}}
 	if versions != nil {
 		f.Revision = versions.LatestIndicatorRevision
 	}
@@ -63,8 +63,7 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 }
 
 type forwardMarket struct {
-	db    *sql.DB
-	chart market.StockChart
+	db *sql.DB
 }
 
 func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, error) {
@@ -153,7 +152,7 @@ func (f forwardMarket) open(ctx context.Context, at time.Time, codes []string) (
  exists(select 1 from market_ingest.stock_suspension h where h.source=l.source and h.ts_code=l.ts_code and h.trade_date=l.trade_date and h.suspend_type='S' and h.suspend_timing in ('','全天','09:30-15:00'))
  from market_ingest.stock_price_limit l left join market_ingest.daily_price p on p.source=l.source and p.trade_date=l.trade_date and p.dataset='daily' and p.ts_code=l.ts_code and exists(select 1 from market_ingest.batch b where b.source=p.source and b.dataset=p.dataset and b.trade_date=p.trade_date and b.status='complete')
  where l.source='daoshare' and l.trade_date=$1 and split_part(l.ts_code,'.',1)=any($2)
- and (select count(*) from market_ingest.batch where source=l.source and dataset in ('stk_limit','suspend_d') and trade_date=l.trade_date and status in ('empty','complete'))=2`, day, pq.Array(codes))
+ and (select count(*) from market_ingest.batch where source=l.source and dataset in ('stk_limit','suspend_d') and trade_date=l.trade_date and status='complete')=2`, day, pq.Array(codes))
 	if e != nil {
 		return nil, "", e
 	}
@@ -167,11 +166,8 @@ func (f forwardMarket) open(ctx context.Context, at time.Time, codes []string) (
 		if e = rows.Scan(&symbol, &price, &up, &down, &halt); e != nil {
 			return nil, "", e
 		}
-		if !price.Valid && !halt {
-			price.Float64, e = f.chart.ForwardOpen(ctx, symbol, day)
-			if e != nil {
-				return nil, "", e
-			}
+		if !halt && (!price.Valid || price.Float64 <= 0) {
+			return nil, "", forward.Unavailable
 		}
 		if !halt && !(up > down && down > 0) {
 			return nil, "", forward.Unavailable
@@ -185,9 +181,19 @@ func (f forwardMarket) open(ctx context.Context, at time.Time, codes []string) (
 	return out, fmt.Sprint("open/", day, "/", out), nil
 }
 
-func (f forwardMarket) quotes(ctx context.Context, codes []string, now time.Time) (map[string]float64, time.Time, error) {
-	sort.Strings(codes)
-	return f.chart.ForwardQuotes(ctx, codes, now)
+// Store.Save commits even a zero-row suspension report as complete.
+// The empty batch status indicates an unconfirmed response.
+func (f forwardMarket) ready(ctx context.Context, day time.Time) error {
+	var ok bool
+	err := f.db.QueryRowContext(ctx, `select count(distinct dataset)=3 from market_ingest.batch
+ where source='daoshare' and trade_date=$1 and dataset in ('daily','stk_limit','suspend_d') and status='complete'`, day.Format(time.DateOnly)).Scan(&ok)
+	if err != nil {
+		return err
+	}
+	if !ok {
+		return forward.Unavailable
+	}
+	return nil
 }
 
 func (f forwardMarket) benchmark(ctx context.Context, first, day time.Time) (float64, error) {
