@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "change": "fix-screen-reference-data",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-screen-reference-data",
+          "generation": 1,
+          "base": "52d60df8a08713ddb42c09ce6f31dc7477c77438",
+          "path": "/Users/agoxq/.codex/worktrees/ql-screen-ref-1219/QuantLab",
+          "branch": "codex/fix-screen-reference-data-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-screen-reference-data"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "fix-screen-reference-data",
+          "generation": 2,
+          "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-screen-ref-1219-v2/QuantLab",
+          "branch": "codex/fix-screen-reference-data-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-screen-reference-data",
+          "reason": "实测生产 Formula 等于 75c8ef0 重建，换代绑定生产起点，线性快进至用户确认的最新 dev 52d60df 并仅重放 b909f36，复测同树。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "b909f36a2542bd31f9a03a007e9df044999d4e69",
+          "tree": "d7f14b2708b44c1a36aca209a08883f194ff38b2",
+          "digest": "b54e88a7158742e8295b2ba805ac3262e58a92862050ae1ac6743f159cc9654c",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-fix-screen-reference-data-b909f36-test-1",
+          "run": 1
+        },
+        {
+          "commit": "b909f36a2542bd31f9a03a007e9df044999d4e69",
+          "tree": "d7f14b2708b44c1a36aca209a08883f194ff38b2",
+          "digest": "b54e88a7158742e8295b2ba805ac3262e58a92862050ae1ac6743f159cc9654c",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-fix-screen-reference-data-b909f36-build-2",
+          "run": 2
+        },
+        {
+          "commit": "ce81bf1482aaad09c897e0a94e9b3946e84508a1",
+          "tree": "d7f14b2708b44c1a36aca209a08883f194ff38b2",
+          "digest": "6e109ea17c2f162032092a8008821f89639dcc34d70502a1787072429717cb24",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-screen-reference-data-ce81bf1-test-3",
+          "run": 3
+        },
+        {
+          "commit": "ce81bf1482aaad09c897e0a94e9b3946e84508a1",
+          "tree": "d7f14b2708b44c1a36aca209a08883f194ff38b2",
+          "digest": "6e109ea17c2f162032092a8008821f89639dcc34d70502a1787072429717cb24",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-screen-reference-data-ce81bf1-build-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "ce81bf1482aaad09c897e0a94e9b3946e84508a1",
+          "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+          "environment": "prod",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -json -count=1 ./app/formula/... ./app/backtest/...",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o dist/formula ./app/formula",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "dist/formula",
+          "artifact": "0d1d89e5f17048b1ec5f7a1fe1c99c6c39ac293079cb82a822e5f9bbc8840e2e",
+          "attempt": "formula-ce81bf1-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 回执 formula-ce81bf1-01"
+        }
+      ]
+    }
+  }
+}

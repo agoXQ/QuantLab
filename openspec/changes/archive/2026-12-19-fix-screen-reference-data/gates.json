@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "change": "fix-screen-reference-data",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "用户「按你的建议一起修复吧，测试通过后上线。」对应前述四项修复，PRD v1，AC-1.1 至 1.4",
+      "scope": "a9eb33609ce33ed2eaa9cc05cf820932bcc09c452e16ce21c07f881b8fa5a1b0"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "确认，采用最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务。",
+      "scope": "a5e7e861b7d8eebdb51b98674b13fcbc6f2bf555f67b0f172ffeee00f3668e55"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-19",
+      "reference": "确认，采用最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务。",
+      "status": "approved",
+      "scope": "22d4560bcc4e1726e27826f28b87d84f1a0dc8f0537ea7801c36314f1a3dff46"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-19",
+      "reference": "确认，采用最新 dev 基线，按你的方案修复，测试通过后只上线 Formula 服务。",
+      "status": "approved",
+      "scope": "7a5b5c773b484b4de6d5df2e7adbc9d1d9c6b009b297e1c2025f68ed7ef70362"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "ce81bf1482aaad09c897e0a94e9b3946e84508a1",
+      "base": "75c8ef08956ff67806afc34d72614bad68a24f3d",
+      "environment": "prod",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "go test -json -count=1 ./app/formula/... ./app/backtest/...",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o dist/formula ./app/formula",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "dist/formula",
+      "artifact": "0d1d89e5f17048b1ec5f7a1fe1c99c6c39ac293079cb82a822e5f9bbc8840e2e",
+      "attempt": "formula-ce81bf1-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 回执 formula-ce81bf1-01"
+    }
+  }
+}
