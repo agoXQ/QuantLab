@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "change": "add-strategy-forward-tracking",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "用户原话「这三个都按你推荐的方案来，确认需求，继续做技术方案。我补充一点，就是这些策略我们都需要锁定版本」",
+      "scope": "fd1f230c8f05c39c61f4f1618e5880ad01f12c1e5faf79bb027a12556ae309c8"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-19",
+      "status": "approved",
+      "reference": "用户原话「可以，就按这个原型来，确认技术方案和任务，开始开发吧」",
+      "scope": "78824c2c9f3de2703af1cd46a7b2a6be0bccb1f66a3fb448c7fb426276831fe7"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-20",
+      "status": "approved",
+      "reference": "用户原话「确认，就按这个盘后补数完成后模拟的方案来，继续调整技术方案和代码吧」仅限已确认的五步盘后方案与原方案未变部分",
+      "scope": "6fd5b2a4ed768af8c45136b136013c4c42dec44c075826b23e878a2da0f2820d"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-20",
+      "status": "approved",
+      "reference": "用户原话「确认，就按这个盘后补数完成后模拟的方案来，继续调整技术方案和代码吧」仅限已确认的五步盘后方案与原方案未变部分",
+      "scope": "b886b74e286ef94a0972d690f30a54ea381cda6d000d45bb570d850935815e15"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "prepare-release",
+      "reference": "用户原话「直接用上个交易日已经补完的数据验证不就行了吗？验证通过就上线吧」",
+      "date": "2026-12-20",
+      "scope": "4ab9880a2d80d0ecc503c7b7329e5e2470b0edb62f7fe1ef21c859ae30a061af",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "prepare-release",
+      "reference": "用户原话「直接用上个交易日已经补完的数据验证不就行了吗？验证通过就上线吧」",
+      "date": "2026-12-20",
+      "scope": "d3519cf27863c0ed403cf274f1b46a8c1a34cc02d6c2b2a94f5342965796e3e8",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "production",
+      "reference": "用户原话「直接用上个交易日已经补完的数据验证不就行了吗？验证通过就上线吧」",
+      "date": "2026-12-20",
+      "scope": "e93bea54dcd3eed0089bc28b1a147e96d73f4e7a134c0dc947c83dfcdcee8eb5",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "production",
+      "reference": "用户原话「直接用上个交易日已经补完的数据验证不就行了吗？验证通过就上线吧」",
+      "date": "2026-12-20",
+      "scope": "e6065b3aa541ad12561cafbf95e4474dfd99d217555871304f16e1d25a51b123",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1 及命令和环境"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.2 及命令和环境"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.3 及命令和环境"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2026-12-20 盘后核算 v1.2 任务 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2026-12-20 盘后核算 v1.2 任务 1.5"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1 及命令和环境"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.2 及命令和环境"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.3 及命令和环境"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1 及命令和环境"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2026-12-20 盘后核算 v1.2 任务 3.2"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.3 及命令和环境"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.4 再验证"
+    }
+  },
+  "checks": {
+    "AC-1": "pass",
+    "AC-2": "pass",
+    "AC-3": "pass",
+    "AC-4": "pass",
+    "AC-5": "pass",
+    "AC-6": "pass",
+    "AC-7": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "c359d993d6eed0de1368313d59ac70418c9382f8",
+      "base": "e9e033e4d47b9cd0d8c505b43db91f2de9ab4326",
+      "environment": "production quantlab.wang Backtest + Gateway + forward schema",
+      "artifact": "e2fe120b151f527bb10013f5d395583c5210f9219071e2505ab866e31c8c554a",
+      "file": "forward.tgz",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -count=1 ./app/backtest/... ./app/gateway/interfaces/handler ./app/gateway/internal/svc ./app/market/infrastructure/postgres/market_ingest ./pkg/privatecommand, race + TestDecemberReal",
+      "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath per service + 0004_forward.sql and checksums",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "guard": "mutex",
+      "attempt": "forward-c359d99-9b3528a-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 生产回执 forward-c359d99-9b3528a-01 2026-12-20T21:53:19+08:00 DEPLOYED QuantLab"
+    },
+    "QuantLab-FE": {
+      "commit": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+      "base": "181a90d95940235920ff88ab68b81fb92821061b",
+      "environment": "production quantlab.wang Web",
+      "artifact": "273b8235e975e2ee7f1bd405cacc6f50d92dd5886964285094cc905a7c26f6f0",
+      "file": "web.tgz",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline && npm run lint && npm run test:formula && node --test scripts/forward.browser.mjs + TestForwardHTTP",
+      "buildCommand": "npm ci --offline && VITE_FORWARD_ENABLED=true npm run build, dist + checksums",
+      "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "guard": "mutex",
+      "attempt": "forward-c359d99-9b3528a-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 生产回执 forward-c359d99-9b3528a-01 2026-12-20T21:53:19+08:00 DEPLOYED QuantLab-FE"
+    }
+  }
+}

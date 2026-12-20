@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "add-strategy-forward-tracking",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-strategy-forward-tracking",
+          "generation": 1,
+          "base": "e9e033e4d47b9cd0d8c505b43db91f2de9ab4326",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-1219/QuantLab",
+          "branch": "codex/add-strategy-forward-tracking-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-strategy-forward-tracking"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "c359d993d6eed0de1368313d59ac70418c9382f8",
+          "tree": "118ce11f80506ed5159c605f139a4d28b6b2a4ff",
+          "digest": "1168ae04c9a1a84b272e4e0664f415eb6eb1b3beca21fe5e861136e48957a74c",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-1220-real/QuantLab-c359d99-test",
+          "run": 1
+        },
+        {
+          "commit": "c359d993d6eed0de1368313d59ac70418c9382f8",
+          "tree": "118ce11f80506ed5159c605f139a4d28b6b2a4ff",
+          "digest": "1168ae04c9a1a84b272e4e0664f415eb6eb1b3beca21fe5e861136e48957a74c",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-1220-real/QuantLab-c359d99-build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "c359d993d6eed0de1368313d59ac70418c9382f8",
+          "base": "e9e033e4d47b9cd0d8c505b43db91f2de9ab4326",
+          "environment": "production quantlab.wang Backtest + Gateway + forward schema",
+          "artifact": "e2fe120b151f527bb10013f5d395583c5210f9219071e2505ab866e31c8c554a",
+          "file": "forward.tgz",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 ./app/backtest/... ./app/gateway/interfaces/handler ./app/gateway/internal/svc ./app/market/infrastructure/postgres/market_ingest ./pkg/privatecommand, race + TestDecemberReal",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath per service + 0004_forward.sql and checksums",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "guard": "mutex",
+          "attempt": "forward-c359d99-9b3528a-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执 forward-c359d99-9b3528a-01 2026-12-20T21:53:19+08:00 DEPLOYED QuantLab"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-strategy-forward-tracking",
+          "generation": 1,
+          "base": "181a90d95940235920ff88ab68b81fb92821061b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-1219/QuantLab-FE",
+          "branch": "codex/add-strategy-forward-tracking-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-strategy-forward-tracking"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+          "tree": "ae6b63d493d4652ced8853060ea5116bd11a8cde",
+          "digest": "b5c02aa0ef1e47acb1ed05f01ccb3499ab19ac98135ea04447f31a15330bbd7c",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-1220-real/QuantLab-FE-9b3528a-test",
+          "run": 1
+        },
+        {
+          "commit": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+          "tree": "ae6b63d493d4652ced8853060ea5116bd11a8cde",
+          "digest": "b5c02aa0ef1e47acb1ed05f01ccb3499ab19ac98135ea04447f31a15330bbd7c",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-1220-real/QuantLab-FE-9b3528a-build",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+          "base": "181a90d95940235920ff88ab68b81fb92821061b",
+          "environment": "production quantlab.wang Web",
+          "artifact": "273b8235e975e2ee7f1bd405cacc6f50d92dd5886964285094cc905a7c26f6f0",
+          "file": "web.tgz",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "npm ci --offline && npm run lint && npm run test:formula && node --test scripts/forward.browser.mjs + TestForwardHTTP",
+          "buildCommand": "npm ci --offline && VITE_FORWARD_ENABLED=true npm run build, dist + checksums",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "result": "pass",
+          "guard": "mutex",
+          "attempt": "forward-c359d99-9b3528a-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执 forward-c359d99-9b3528a-01 2026-12-20T21:53:19+08:00 DEPLOYED QuantLab-FE"
+        }
+      ]
+    }
+  }
+}
