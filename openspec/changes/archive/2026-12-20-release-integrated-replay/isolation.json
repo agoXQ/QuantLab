@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "change": "release-integrated-replay",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "release-integrated-replay",
+          "generation": 1,
+          "base": "96c22e583ff56a1ae49dabc484d5ec9ff095f6ea",
+          "path": "/Users/agoxq/.codex/worktrees/ql-integrated-replay-1220/QuantLab",
+          "branch": "codex/release-integrated-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-integrated-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "7b60ec0e2ae953e4ab64b11446831445f4ad9817",
+          "tree": "35381845a050a707fb8d6d36550069fb568a21ab",
+          "digest": "b09173bb59c9bc42c67e880bf22c895505d3eb1271d6c27bb9efb00271d9a06b",
+          "generation": 1,
+          "path": "/private/tmp/ql-release-1220-2149/test8",
+          "run": 1
+        },
+        {
+          "commit": "7b60ec0e2ae953e4ab64b11446831445f4ad9817",
+          "tree": "35381845a050a707fb8d6d36550069fb568a21ab",
+          "digest": "b09173bb59c9bc42c67e880bf22c895505d3eb1271d6c27bb9efb00271d9a06b",
+          "generation": 1,
+          "path": "/private/tmp/ql-release-1220-2149/build8",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "7b60ec0e2ae953e4ab64b11446831445f4ad9817",
+          "base": "96c22e583ff56a1ae49dabc484d5ec9ff095f6ea",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 -p 1 ./app/{backtest,mcp,gateway,formula}/... ./app/market/infrastructure/postgres{,/market_ingest}; go vet same packages; PostgreSQL 16 TestResearchRun x18 and restore8.sh",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -p 3 -o ../binaries8/ ./app/{backtest,mcp,gateway,market} then package binaries, reviewed SQL and monitoring as release.tgz",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "file": "release.tgz",
+          "artifact": "1a9d4bd52ea29e18babd8c29426ec383c1b2285568f629126dbe4dad2accfef4",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "integrated-1220-QuantLab-01",
+          "result": "pass",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "replay-7b60ec0-e876e07-01 release.md 2026-12-20T22:48:16+08:00"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "release-integrated-replay",
+          "generation": 1,
+          "base": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+          "path": "/Users/agoxq/.codex/worktrees/ql-integrated-replay-1220/QuantLab-FE",
+          "branch": "codex/release-integrated-replay-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/release-integrated-replay"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+          "tree": "2430834013e38187743d58a2b79b20be7c77beb2",
+          "digest": "5d3e84bbe5524d41d58823e8dc2426bed7f4a293e332b47c430e38b6be333a44",
+          "generation": 1,
+          "path": "/private/tmp/ql-release-1220-2149/webtest8",
+          "run": 1
+        },
+        {
+          "commit": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+          "tree": "2430834013e38187743d58a2b79b20be7c77beb2",
+          "digest": "5d3e84bbe5524d41d58823e8dc2426bed7f4a293e332b47c430e38b6be333a44",
+          "generation": 1,
+          "path": "/private/tmp/ql-release-1220-2149/webbuild8",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+          "base": "9b3528a258d0b23bfc6b184699a811b14ee9b729",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "node --test scripts/*.test.mjs and Playwright forward screen-date diagnostics performance scheduling screen-return",
+          "buildCommand": "VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar czf web.tgz dist",
+          "dependencyLock": "package-lock.json sha256 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "file": "web.tgz",
+          "artifact": "3e13c6b77dca62b939170b79384fa83b624a07f30a00670b8a0335127a22110b",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "integrated-1220-QuantLab-FE-01",
+          "result": "pass",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "replay-7b60ec0-e876e07-01 release.md 2026-12-20T22:48:16+08:00"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+2026-12-20 绑定原验收提交，工作树第 1 代，测试 run 1 构建 run 2。两仓树与 RC6 一致。分仓命令、锁摘要及制品见 gates.json。Go 1.25、PostgreSQL 16 隔离数据库 18 个真实场景、后端测试与 vet、迁移重入及恢复三组通过。Node 24 前端 61 个测试及 17 个浏览器场景通过。AC-1.1 版本和模拟账户、AC-1.2 生产配置和看板测试、AC-1.3 旧基线拒绝与回滚分支通过。容量沿用相同树 40 日测试，五年未验证。线上验证另记。#54、#61 权限阻塞。
+release2 QL_REPLAY_CASE=retry 0
+release1 QL_REPLAY_CASE=revisions 0
+release4 QL_QUOTA_MIXED=1 0
+release3 QL_QUOTA_RACE=1 0
+release5 QL_OUTAGE=1 0
+release6 QL_DIAG_QUOTA=1 0
+release7 QL_WARMUP=1 0
+release8 QL_PAGE_MATRIX=1 0
+release10 QL_FREEZE_FAULT=pre-missing 0
+release11 QL_FREEZE_FAULT=pre-timeout 0
+release12 QL_FREEZE_FAULT=pre-changed 0
+release13 QL_FREEZE_FAULT=pre-corrupt 0
+release14 QL_FREEZE_FAULT=post-missing 0
+release15 QL_FREEZE_FAULT=post-timeout 0
+release16 QL_FREEZE_FAULT=post-changed 0
+release17 QL_FREEZE_FAULT=post-corrupt 0
+release0 QL_QUOTA_MATRIX=1 0
+release9 TEST=1 0
