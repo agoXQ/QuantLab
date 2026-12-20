@@ -97,6 +97,12 @@ func TestFullMarketPool(t *testing.T) {
 					}
 					return nil
 				}
+				fx.deps.OpenFrozen = func(ctx context.Context, job *j.BacktestJob) (m.Provider, error) {
+					if err := fx.deps.VerifyCoverage(ctx, job); err != nil {
+						return nil, err
+					}
+					return fx.provider, nil
+				}
 			}
 			fx.enableAsync(t, n)
 			for hot := range 2 {
