@@ -26,7 +26,7 @@ func (b barrier) RunQueued(c context.Context, id int64) error {
 	}
 	return nil
 }
-func TestThreeWorkers(t *testing.T) {
+func TestConfiguredWorkerLimit(t *testing.T) {
 	raw, e := os.ReadFile("../../etc/backtest.yaml")
 	if e != nil {
 		t.Fatal(e)
@@ -41,10 +41,10 @@ func TestThreeWorkers(t *testing.T) {
 	if e = yaml.Unmarshal(raw, &cfg); e != nil {
 		t.Fatal(e)
 	}
-	if cfg.Queue.Workers != 3 || cfg.Queue.Buffer != 256 || cfg.Queue.Timeout != 600 {
+	if cfg.Queue.Workers != 2 || cfg.Queue.Buffer != 256 || cfg.Queue.Timeout != 600 {
 		t.Fatalf("config=%+v", cfg)
 	}
-	for _, n := range []int{cfg.Queue.Workers, 1} {
+	for _, n := range []int{cfg.Queue.Workers, 1, 3} {
 		a := mem.New(8)
 		b := barrier{make(chan int64, 4), make(chan struct{}, 4)}
 		p := New(a, b, Config{Workers: n})
@@ -72,7 +72,7 @@ func TestThreeWorkers(t *testing.T) {
 				}
 				seen[id] = true
 				if i == n-1 {
-					if os.Getenv("QL_SUSTAIN_SLOTS") == "1" && n == 3 {
+					if os.Getenv("QL_SUSTAIN_SLOTS") == "1" && n == cfg.Queue.Workers {
 						time.Sleep(31 * time.Second)
 					}
 					if cfg, active := p.Slots(); cfg != n || int(active) != n {

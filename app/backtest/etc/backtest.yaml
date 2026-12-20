@@ -49,7 +49,7 @@ Formula:
 Queue:
   Enabled: true
   # Single instance. Use the small-host override for memory-constrained deployments.
-  Workers: 3
+  Workers: 2
   Buffer: 256
   JobTimeoutSeconds: 600
 
