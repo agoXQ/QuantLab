@@ -152,3 +152,55 @@ func TestForwardLocalExchange(t *testing.T) {
 		t.Fatal(a, e)
 	}
 }
+
+func TestForwardCalendarTail(t *testing.T) {
+	dsn := os.Getenv("FORWARD_TEST_DSN")
+	if dsn == "" {
+		t.Skip("requires dedicated PostgreSQL")
+	}
+	u, e := url.Parse(dsn)
+	if e != nil || u.Hostname() != "127.0.0.1" {
+		t.Fatal("local only")
+	}
+	db, e := sql.Open("postgres", dsn)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	name := fmt.Sprintf("calendar_test_%d", time.Now().UnixNano())
+	if _, e = db.Exec("create database " + name); e != nil {
+		t.Fatal(e)
+	}
+	defer db.Exec("drop database " + name)
+	u.Path = "/" + name
+	market, e := sql.Open("postgres", u.String())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer market.Close()
+	if _, e = market.Exec("create schema market_ingest; create table market_ingest.session as select 'daoshare'::text source,date '2026-12-19' trade_date,false is_open"); e != nil {
+		t.Fatal(e)
+	}
+	f := forwardMarket{db: market}
+	day := time.Date(2026, 12, 19, 0, 0, 0, 0, time.UTC)
+	days, e := f.days(context.Background(), day)
+	if e != nil || len(days) < 2 || days[0].Day() != 21 || days[1].Day() != 22 {
+		t.Fatal("missing announced sessions", days, e)
+	}
+	if _, e = market.Exec("insert into market_ingest.session values('daoshare','2026-12-21',true)"); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = f.days(context.Background(), day); e == nil {
+		t.Fatal("bridged internal calendar gap")
+	}
+}
+
+func TestAnnouncedClosures(t *testing.T) {
+	for day, want := range map[string]bool{"2026-01-01": false, "2026-02-16": false, "2026-04-06": false, "2026-05-05": false, "2026-06-19": false, "2026-09-25": false, "2026-10-07": false, "2026-10-08": true, "2026-12-20": false, "2027-01-04": false} {
+		d, _ := time.Parse(time.DateOnly, day)
+		if announcedOpen2026(d) != want {
+			t.Fatal(day)
+		}
+	}
+}

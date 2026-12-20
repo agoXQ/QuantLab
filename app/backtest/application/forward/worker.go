@@ -259,7 +259,7 @@ func (s *Service) process(ctx context.Context, v event) error {
 		}
 	}
 	for _, t := range fills {
-		b, _ := json.Marshal(M{"qty": t.Quantity, "price": fmt.Sprintf("%.4f", t.Price), "fee": cash(t.Commission + t.StampDuty), "filled_at": stamp(t.TradeTime), "booked_at": stamp(now)})
+		b, _ := json.Marshal(M{"qty": t.Quantity, "price": fmt.Sprintf("%.8f", t.Price), "fee": fmt.Sprintf("%.10f", t.Commission+t.StampDuty), "filled_at": stamp(t.TradeTime), "booked_at": stamp(now)})
 		if _, e = tx.ExecContext(ctx, "insert into forward_fills(account_id,seq,payload) values($1,$2,$3)", v.A, t.OrderID, string(b)); e != nil {
 			return e
 		}

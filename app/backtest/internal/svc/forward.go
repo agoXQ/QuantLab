@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-
 	"strings"
 	"sync"
 	"time"
@@ -90,7 +89,41 @@ func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, 
 		}
 		start = start.AddDate(0, 0, 1)
 	}
-	return days, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	if len(days) < 3 {
+		// Only extend the tail. Missing rows inside the published range fail above.
+		var latest sql.NullTime
+		if e = f.db.QueryRowContext(ctx, "select max(trade_date) from market_ingest.session where source='daoshare'").Scan(&latest); e != nil {
+			return nil, e
+		}
+		if !latest.Valid || latest.Time.Format(time.DateOnly) >= start.Format(time.DateOnly) {
+			return nil, forward.Unavailable
+		}
+		for len(days) < 3 && start.Year() == 2026 {
+			if announcedOpen2026(start) {
+				days = append(days, start)
+			}
+			start = start.AddDate(0, 0, 1)
+		}
+	}
+	return days, nil
+}
+
+// SSE annual closures, https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml
+// Planning only. Never fabricate bars, bridge gaps or extrapolate into another year.
+func announcedOpen2026(day time.Time) bool {
+	if day.Year() != 2026 || day.Weekday() == time.Saturday || day.Weekday() == time.Sunday {
+		return false
+	}
+	md := int(day.Month())*100 + day.Day()
+	for _, closed := range [][2]int{{101, 103}, {215, 223}, {404, 406}, {501, 505}, {619, 621}, {925, 927}, {1001, 1007}} {
+		if md >= closed[0] && md <= closed[1] {
+			return false
+		}
+	}
+	return true
 }
 
 // Only complete published daily batches enter the warm-up window. Restrict the

@@ -304,3 +304,26 @@ func TestSeasonGuards(t *testing.T) {
 		t.Fatal(n, e)
 	}
 }
+
+func TestFillPrecision(t *testing.T) {
+	s, p := fixture(t)
+	create(t, s, p)
+	market(s)
+	s.Opening = func(_ context.Context, d time.Time, _ []string) (map[string]matching.BarSnapshot, string, error) {
+		return map[string]matching.BarSnapshot{"B": {Open: 11.75, FillTime: d}}, "daily", nil
+	}
+	now := s.Now().Add(time.Minute)
+	s.Now = func() time.Time { return now }
+	if e := s.Step(ctx); e != nil {
+		t.Fatal(e)
+	}
+	now = time.Date(2026, 12, 21, 21, 0, 0, 0, zone)
+	if e := s.Step(ctx); e != nil {
+		t.Fatal(e)
+	}
+	var ok bool
+	if e := s.DB.QueryRow(`select (payload->>'price')::numeric=11.76175 and
+ abs((checkpoint#>>'{Port,Cash}')::numeric+(payload->>'price')::numeric*(payload->>'qty')::int+(payload->>'fee')::numeric-capital)<0.00001 from forward_fills f join forward_accounts a on a.id=f.account_id`).Scan(&ok); e != nil || !ok {
+		t.Fatal("displayed fill does not reconcile", e)
+	}
+}
