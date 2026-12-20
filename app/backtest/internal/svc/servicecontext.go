@@ -325,12 +325,12 @@ func NewServiceContext(c config.Config) *ServiceContext {
 // subsequent invocations are no-ops because the underlying queue and
 // pool guard against double-close.
 func (sc *ServiceContext) Close() {
+	if sc == nil {
+		return
+	}
 	if sc.forwardCancel != nil {
 		sc.forwardCancel()
 		<-sc.forwardDone
-	}
-	if sc == nil {
-		return
 	}
 	if sc.warmCancel != nil {
 		sc.warmCancel()
