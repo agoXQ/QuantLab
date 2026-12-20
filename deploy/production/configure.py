@@ -68,7 +68,6 @@ def configure(root):
                 if 'quantlab_dev@localhost:5432/' not in library_dsn:
                     raise ValueError('unexpected DSN template: backtest/Formula/LibraryDSN')
                 formula['LibraryDSN'] = library_dsn.replace('quantlab_dev@localhost', values['postgres'] + '@127.0.0.1')
-            data['Queue']['Workers'] = 1
             data['Queue']['Buffer'] = 16
         write_private(configs / (service + '.yaml'), yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
     write_private(root / 'production.env', 'POSTGRES_PASSWORD=' + values['postgres'] + '\nREDIS_PASSWORD=' + values['redis'] + '\n')
