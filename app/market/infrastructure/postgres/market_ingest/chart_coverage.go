@@ -20,8 +20,15 @@ func (s *Store) ChartUniverse(ctx context.Context, dataset string, day time.Time
 	}
 	rows, err := s.lock.QueryContext(ctx, `select p.ts_code from market_ingest.daily_price p
  where p.source=$1 and p.dataset=$2 and p.trade_date=$3 and
+ -- Beijing Exchange margin lending opened on 2023-02-13.
+ ($4<>'margin_detail' or p.trade_date>=date '2023-02-13' or p.ts_code not like '%.BJ') and
  ($2<>'fund_daily' or exists (select 1 from market_ingest.security_reference r
- where r.source=p.source and r.dataset='etf_basic' and r.ts_code=p.ts_code and r.list_date<=p.trade_date))`, s.source, prices, day.Format(time.DateOnly))
+ where r.source=p.source and r.dataset='etf_basic' and r.ts_code=p.ts_code and r.list_date<=p.trade_date
+ -- DaoShare etf_basic also contains Shenzhen 16xxxx and Shanghai 50xxxx
+ -- listed funds (LOF, closed-end funds and REITs) outside etf_share_size.
+ -- Preserve an explicit ETF classification if a new series is introduced.
+ and (r.ts_code not like '16____.SZ' and r.ts_code not like '50____.SH'
+      or (r.name ilike '%ETF%' and r.name not ilike '%LOF%' and r.name not like '%联接%'))))`, s.source, prices, day.Format(time.DateOnly), dataset)
 	if err != nil {
 		return nil, err
 	}

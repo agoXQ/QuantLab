@@ -206,3 +206,40 @@ func TestPublishedChartValues(t *testing.T) {
 		t.Fatal(string(raw), e)
 	}
 }
+func TestChartETFUniverse(t *testing.T) {
+	db, s := coverageDB(t)
+	ctx := context.Background()
+	day := time.Date(2026, 12, 23, 0, 0, 0, 0, time.UTC)
+	_, err := db.Exec(`insert into market_ingest.daily_price(source,dataset,ts_code,trade_date,close)
+ select 'daoshare','fund_daily',code,'2026-12-23',1 from unnest(array['510300.SH','159919.SZ','160105.SZ','160119.SZ','501001.SH','508001.SH','530001.SH']) code on conflict do nothing;
+ insert into market_ingest.security_reference(source,dataset,ts_code,name,list_status,list_date)
+ select 'daoshare','etf_basic',code,label,'L',date '2020-01-01'
+ from (values ('510300.SH','沪深300ETF'),('159919.SZ','交易型基金'),('160105.SZ','配置混合(LOF)'),('160119.SZ','中证500ETF联接(LOF)-A'),('501001.SH','定开混合'),('508001.SH','产业园REIT'),('530001.SH','新ETF')) v(code,label) on conflict do nothing`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := []map[string]any{{"ts_code": "510300.SH", "total_share": 1}, {"ts_code": "159919.SZ", "total_share": 0}, {"ts_code": "530001.SH", "total_share": 2}}
+	gap, e := s.CheckChartBatch(ctx, "etf_share_size", day, rows)
+	if e != nil || gap != "" {
+		t.Fatalf("non-ETF blocked valid shares: %s %v", gap, e)
+	}
+	if gap, e = s.CheckChartBatch(ctx, "etf_share_size", day, rows[:2]); e != nil || !strings.Contains(gap, "530001.SH") {
+		t.Fatal(gap, e)
+	}
+}
+func TestChartMarginOpening(t *testing.T) {
+	db, s := coverageDB(t)
+	ctx := context.Background()
+	_, e := db.Exec(`insert into market_ingest.daily_price(source,dataset,ts_code,trade_date,close)
+ select 'daoshare','daily',code,d,1 from unnest(array['600000.SH','000001.SZ','920001.BJ']) code cross join unnest(array[date '2023-02-10',date '2023-02-13']) d on conflict do nothing`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	for _, n := range []int{10, 13} {
+		d := time.Date(2023, 2, n, 0, 0, 0, 0, time.UTC)
+		gap, e := s.CheckChartBatch(ctx, "margin_detail", d, []map[string]any{{"ts_code": "600000.SH"}, {"ts_code": "000001.SZ"}})
+		if e != nil || n == 10 && gap != "" || n == 13 && gap != "missing 1: BJ" {
+			t.Fatal(d, gap, e)
+		}
+	}
+}
