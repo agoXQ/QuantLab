@@ -49,7 +49,10 @@ const inputs = revisions + `, master as (
  left join published a on a.dataset='adj_factor' and a.trade_date=d and a.code=c
  order by c,d`
 
-const frontier = `select md5(concat_ws('/', 'breadth-v4',$1::date,
+// One statement pins both hashes in Audit and rechecks both before commit.
+// The untagged reader recognizes the native prefix. The writer additionally
+// tracks changes to the sealed history and offset live revisions.
+const frontier = `select ` + readerPrefix + `md5(concat_ws('/', 'breadth-v4',$1::date,
  (select max(id) from ` + sourceSchema + `.daily_revision where source='daoshare' and trade_date<=$1),
  (select max(last_attempt_at) from ` + sourceSchema + `.batch where source='daoshare' and trade_date<=$1)))`
 

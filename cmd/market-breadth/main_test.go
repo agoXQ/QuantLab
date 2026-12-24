@@ -36,3 +36,18 @@ func TestIndependentTimer(t *testing.T) {
 		t.Fatal("unexpected worker configuration")
 	}
 }
+
+func TestIndicesKeepQueue(t *testing.T) {
+	for _, name := range []string{"90-breadth-ready.conf", "quantlab-market-backfill.service"} {
+		b, err := os.ReadFile("../../deploy/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(b), "--breadth-indices") || strings.Contains(string(b), "OnSuccess=") {
+			t.Fatal(name)
+		}
+		if name == "90-breadth-ready.conf" && !strings.Contains(string(b), "ExecStart=\nExecStart=/usr/bin/flock -F -w 7500 /opt/quantlab/.ingest-queue ") {
+			t.Fatal("lost ingestion queue")
+		}
+	}
+}

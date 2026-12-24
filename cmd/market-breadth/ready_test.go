@@ -91,7 +91,7 @@ func TestPendingUntilCutoff(t *testing.T) {
 	if err != nil || key == newKey {
 		t.Fatal("pending cache not invalidated")
 	}
-	_, err = db.Exec("insert into breadth.current values(true,'saved','2031-12-24') on conflict(id) do update set as_of=excluded.as_of")
+	_, err = db.Exec("insert into breadth.current values(true,$1,'2031-12-24') on conflict(id) do update set as_of=excluded.as_of,version=excluded.version", newKey+"-master7-saved-daily-v4")
 	if err != nil {
 		t.Fatal(err)
 	}

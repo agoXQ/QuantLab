@@ -10,3 +10,5 @@ const masterSchema = "market_ingest"
 const revisionRows = "market_ingest.daily_revision_row"
 
 const latestRows = "market_ingest.daily_revision_row"
+
+const readerPrefix = ""
