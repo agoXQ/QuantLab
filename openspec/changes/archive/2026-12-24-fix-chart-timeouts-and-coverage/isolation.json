@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "change": "fix-chart-timeouts-and-coverage",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-chart-timeouts-and-coverage",
+          "generation": 1,
+          "base": "117d1fc935f9e09d2ed59d22f51b69d847a4e46c",
+          "path": "/Users/agoxq/.codex/worktrees/ql-chart-1224/QuantLab",
+          "branch": "codex/fix-chart-timeouts-and-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-chart-timeouts-and-coverage"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "fix-chart-timeouts-and-coverage",
+          "generation": 2,
+          "base": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+          "path": "/Users/agoxq/.codex/worktrees/ql-chart-etf-1224/QuantLab",
+          "branch": "codex/fix-chart-timeouts-and-coverage-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-chart-timeouts-and-coverage",
+          "reason": "生产已切换 51a8b11，按同一 D2 的 ETF 适用集要求在实测上线基线上修正 LOF 误报，仅重验后端采集。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "6785efc2859563f5e013a6027d1ccd2744ccaa36",
+          "tree": "a27168b14af056b1ac781c5370a837e747d0c349",
+          "digest": "4c8fe28458b5f78196c0f1d9cc544810c5b8c6eaf30efb4584a117dfcf20ae21",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-6785efc-1",
+          "run": 1
+        },
+        {
+          "commit": "6785efc2859563f5e013a6027d1ccd2744ccaa36",
+          "tree": "a27168b14af056b1ac781c5370a837e747d0c349",
+          "digest": "4c8fe28458b5f78196c0f1d9cc544810c5b8c6eaf30efb4584a117dfcf20ae21",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-6785efc-2",
+          "run": 2
+        },
+        {
+          "commit": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+          "tree": "90d40ed7a2b521563fedbd0f793328cd00600da0",
+          "digest": "d91e040ca86925cdcf18553c4479f9e78e196ec41c076cf6ead919ac47748149",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-51a8b11-3",
+          "run": 3
+        },
+        {
+          "commit": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+          "tree": "90d40ed7a2b521563fedbd0f793328cd00600da0",
+          "digest": "d91e040ca86925cdcf18553c4479f9e78e196ec41c076cf6ead919ac47748149",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-51a8b11-4",
+          "run": 4
+        },
+        {
+          "commit": "d13bb3fd491eca236bf378b8bf96719ad6c57f50",
+          "tree": "088797e716aa5e419ac17cfca26f57a1226e5876",
+          "digest": "2e21b00c143515fd537213c5aeda4036b2aa4a8048fd304f6a256ed6c4fea6a5",
+          "generation": 2,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-d13bb3f-5",
+          "run": 5
+        },
+        {
+          "commit": "d13bb3fd491eca236bf378b8bf96719ad6c57f50",
+          "tree": "088797e716aa5e419ac17cfca26f57a1226e5876",
+          "digest": "2e21b00c143515fd537213c5aeda4036b2aa4a8048fd304f6a256ed6c4fea6a5",
+          "generation": 2,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-d13bb3f-6",
+          "run": 6
+        },
+        {
+          "commit": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+          "tree": "4b034a3a5a58ce6fc1d5dba8fa16aaaa436039e2",
+          "digest": "2ae42f890b7d900cafd3900536093b32fdcca0783abe267847c4f20afd0952fe",
+          "generation": 2,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-6e6054f-7",
+          "run": 7
+        },
+        {
+          "commit": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+          "tree": "4b034a3a5a58ce6fc1d5dba8fa16aaaa436039e2",
+          "digest": "2ae42f890b7d900cafd3900536093b32fdcca0783abe267847c4f20afd0952fe",
+          "generation": 2,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-6e6054f-8",
+          "run": 8
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -count=1 -v 五包及独立联调，详见 test-report.md",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath 编译 market、market-backfill 和 chart-refresh，归档含 SQL 与服务单元",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44 go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "file": "chart-linux-amd64.tar.gz",
+          "artifact": "0022bffbd2deb6138d50b9db8d7ea705a377d63ebaf55f300a90b1431e2ab111",
+          "result": "pass",
+          "base": "117d1fc935f9e09d2ed59d22f51b69d847a4e46c",
+          "guard": "mutex",
+          "attempt": "chart-51a8b11-5df1e93-01",
+          "environment": "prod",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/chart-51a8b11-5df1e93-01/live.sha256 2026-12-24 22:21:54 CST QuantLab 见 release.md"
+        },
+        {
+          "commit": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "go test -count=1 -v 五包，go vet market_ingest 与 market-backfill",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o market-backfill ./cmd/market-backfill",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44 go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "file": "market-backfill",
+          "artifact": "0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a",
+          "result": "pass",
+          "base": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+          "guard": "mutex",
+          "attempt": "chart-coverage-6e6054f-02",
+          "environment": "prod",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/chart-coverage-6e6054f-02/live.sha256 2026-12-24 23:43:11 CST 见 release.md"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "fix-chart-timeouts-and-coverage",
+          "generation": 1,
+          "base": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+          "path": "/Users/agoxq/.codex/worktrees/ql-chart-1224/QuantLab-FE",
+          "branch": "codex/fix-chart-timeouts-and-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-chart-timeouts-and-coverage"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "tree": "5e7e94e68fef123861cf5d8b72e8868803d46147",
+          "digest": "3a0d3110b1ee54f1f7a1251d61c0f7aceb28993152ab080eac2663e85fa8dba6",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-FE-5df1e93-1",
+          "run": 1
+        },
+        {
+          "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "tree": "5e7e94e68fef123861cf5d8b72e8868803d46147",
+          "digest": "3a0d3110b1ee54f1f7a1251d61c0f7aceb28993152ab080eac2663e85fa8dba6",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-FE-5df1e93-2",
+          "run": 2
+        },
+        {
+          "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "tree": "5e7e94e68fef123861cf5d8b72e8868803d46147",
+          "digest": "3a0d3110b1ee54f1f7a1251d61c0f7aceb28993152ab080eac2663e85fa8dba6",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-FE-5df1e93-3",
+          "run": 3
+        },
+        {
+          "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "tree": "5e7e94e68fef123861cf5d8b72e8868803d46147",
+          "digest": "3a0d3110b1ee54f1f7a1251d61c0f7aceb28993152ab080eac2663e85fa8dba6",
+          "generation": 1,
+          "path": "/private/tmp/ql-fix-chart-timeouts-and-coverage-QuantLab-FE-5df1e93-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "node --test scripts/chart.test.mjs && node scripts/chart-status.browser.mjs && node scripts/chart.browser.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && tar -czf chart-frontend.tar.gz dist",
+          "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+          "file": "chart-frontend.tar.gz",
+          "artifact": "e67ed98730d0b7696718298614f7dd083b289e5ec1a5d53096c140644975fa2a",
+          "result": "pass",
+          "base": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+          "guard": "mutex",
+          "attempt": "chart-51a8b11-5df1e93-01",
+          "environment": "prod",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/chart-51a8b11-5df1e93-01/live.sha256 2026-12-24 22:21:54 CST QuantLab-FE 见 release.md"
+        }
+      ]
+    }
+  }
+}

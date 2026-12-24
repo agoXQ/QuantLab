@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "change": "fix-chart-timeouts-and-coverage",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "用户原文「按你建议的顺序推进，先解决副图查询超时的问题，再优化补数完整性检查，把缺失的数据补齐，前端也区分一下超时和无数据。市场宽度的修复由另一个需求在做」",
+      "scope": "e225cd01c661d3413c8686e80059a8bc87a195f4e42524f4604af85a048dc17f"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-24",
+      "status": "approved",
+      "reference": "确认技术方案和开发任务，按上述前后端 dev 基线创建独立工作树，开始编码和测试。",
+      "scope": "a81a5a0a43baeffe6fc097a6df26898d1de545a2a068dae657d4bd8fee825724"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "确认第二版技术方案和新增任务，继续开发和测试，生产同等规模冷查询达标后发布前后端，再核查并补齐缺失的副图数据，市场宽度不用管。",
+      "scope": "b07b7d351afd11b73919949daa081cc1d4cda4cf0052e2af6503361a10aace02"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认第二版技术方案和新增任务，继续开发和测试，生产同等规模冷查询达标后发布前后端，再核查并补齐缺失的副图数据，市场宽度不用管。」第二版相同范围，明确按生产同等规模冷查达标条件执行，见 test-report.md 的 51a8b11 和 5df1e93 独立导出记录。",
+      "scope": "2895d4501420321b6d444cb179017fa9fb8411470ece9a5994384adfe394eb60",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认第二版技术方案和新增任务，继续开发和测试，生产同等规模冷查询达标后发布前后端，再核查并补齐缺失的副图数据，市场宽度不用管。」第二版相同范围，明确按生产同等规模冷查达标条件执行，见 test-report.md 的 51a8b11 和 5df1e93 独立导出记录。",
+      "scope": "0eb2f82aff94615b1f7d378a1abf17fadd8ae11f43a5827a3cacdd2ed0743c3d",
+      "repo": "QuantLab-FE"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认第二版技术方案和新增任务，继续开发和测试，生产同等规模冷查询达标后发布前后端，再核查并补齐缺失的副图数据，市场宽度不用管。」第二版相同范围，明确按生产同等规模冷查达标条件执行，见 test-report.md 的 51a8b11 和 5df1e93 独立导出记录。",
+      "scope": "fdc43165c1db0fc4abcae54ce56a5524324218935f8c048b486e6a30efb31ac0",
+      "repo": "QuantLab"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认第二版技术方案和新增任务，继续开发和测试，生产同等规模冷查询达标后发布前后端，再核查并补齐缺失的副图数据，市场宽度不用管。」第二版相同范围，明确按生产同等规模冷查达标条件执行，见 test-report.md 的 51a8b11 和 5df1e93 独立导出记录。",
+      "scope": "1f024c8d00fe3009eb71aeb90677a4e10825a513a4096722427880e96dcf9d00",
+      "repo": "QuantLab-FE"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "prepare-release",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认发布采集程序修正版本 6e6054f 到线上，发布后重新核查缺口，继续补齐上游已返回的数据，市场宽度不用管。」",
+      "scope": "ce70808fe78845c3d98326c47b86dded88a48aab68d784a6e265c1653f06aa1d",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab",
+      "action": "production",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认发布采集程序修正版本 6e6054f 到线上，发布后重新核查缺口，继续补齐上游已返回的数据，市场宽度不用管。」",
+      "scope": "c4747dd6ee79c17a625b38f24602d2379f4fa39bf2827527bac930ae51223de4",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "prepare-release",
+      "date": "2026-12-24",
+      "reference": "用户确认「确认前端原版本回执并联合归档」。仅对已上线的 QuantLab-FE 5df1e93 原制品和更新后的联合报告，允许归档及 dev 同步，无再次切换。",
+      "scope": "82d99275652ba16a3b33b55aa545a728646d1a646eb48cf86f4d482c55e28d19",
+      "status": "approved"
+    },
+    {
+      "repo": "QuantLab-FE",
+      "action": "production",
+      "date": "2026-12-24",
+      "reference": "用户确认「确认前端原版本回执并联合归档」。仅对已上线的 QuantLab-FE 5df1e93 原制品和更新后的联合报告，允许归档及 dev 同步，无再次切换。",
+      "scope": "9874270dec064cfd25f6939baa9e0754cab2e74355ce58ba520873b2db9cd5c6",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二版开发复测 任务 1.2"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 上线后回归 2.1 和 2.2，test-report.md 运行 7"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 上线后回归 2.1 和 2.2，test-report.md 运行 7"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.2"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二版开发复测 任务 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二版开发复测 任务 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二版开发复测 任务 1.5"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第二版开发复测 任务 1.6"
+    }
+  },
+  "checks": {
+    "AC-20": "pass",
+    "AC-21": "pass",
+    "AC-22": "pass",
+    "AC-23": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+      "testRun": 7,
+      "buildRun": 8,
+      "testCommand": "go test -count=1 -v 五包，go vet market_ingest 与 market-backfill",
+      "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o market-backfill ./cmd/market-backfill",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44 go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+      "file": "market-backfill",
+      "artifact": "0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a",
+      "result": "pass",
+      "base": "51a8b11b39d0208bc4ac679fa5e1d5abce2fbc75",
+      "guard": "mutex",
+      "attempt": "chart-coverage-6e6054f-02",
+      "environment": "prod",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "/opt/quantlab/backups/chart-coverage-6e6054f-02/live.sha256 2026-12-24 23:43:11 CST 见 release.md"
+    },
+    "QuantLab-FE": {
+      "commit": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "node --test scripts/chart.test.mjs && node scripts/chart-status.browser.mjs && node scripts/chart.browser.mjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && tar -czf chart-frontend.tar.gz dist",
+      "dependencyLock": "package-lock.json 173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "file": "chart-frontend.tar.gz",
+      "artifact": "e67ed98730d0b7696718298614f7dd083b289e5ec1a5d53096c140644975fa2a",
+      "result": "pass",
+      "base": "e876e07fe9d45f3c9a91fcc7c74ca3d823766962",
+      "guard": "mutex",
+      "attempt": "chart-51a8b11-5df1e93-01",
+      "environment": "prod",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "/opt/quantlab/backups/chart-51a8b11-5df1e93-01/live.sha256 2026-12-24 22:21:54 CST QuantLab-FE 见 release.md"
+    }
+  }
+}
