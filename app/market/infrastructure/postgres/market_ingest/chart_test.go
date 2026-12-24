@@ -103,6 +103,8 @@ func TestCombinedChartWindow(t *testing.T) {
 	_, e = db.Exec(`
  insert into market_ingest.session select 'daoshare',trade_date,true from market_ingest.daily_price;
  insert into market_ingest.daily_price(source,dataset,ts_code,trade_date,close) select 'daoshare','index_daily','000300.SH',trade_date,100 from market_ingest.session;
+ insert into market_ingest.sector_member values ('daoshare','2020-01-23','BK1.DC','000001.SZ','stock'),('daoshare','2020-01-23','BK2.DC','000001.SZ','stock');
+ insert into market_ingest.sector_label values ('daoshare','2020-01-23','BK1.DC','one','行业板块',7,5),('daoshare','2020-01-23','BK2.DC','two','行业板块',4,2);
  insert into market_ingest.sector_member values('daoshare','2020-01-21','BK1.DC','000001.SZ','stock');
  insert into market_ingest.sector_label values('daoshare','2020-01-21','BK1.DC','test','行业板块',7,5);
  insert into market_ingest.money_flow(source,scope,trade_date,code,net_amount_rate) values ('daoshare','moneyflow_ind_dc','2020-01-21','BK1.DC',2);`)
@@ -165,6 +167,9 @@ func TestCombinedChartWindow(t *testing.T) {
 		if _, ok := v["industry"]; ok {
 			t.Fatal("industry fallback should not exist")
 		}
+		if _, ok := r.Rows[21].Values["up"]; ok {
+			t.Fatal("ambiguous industry should be omitted")
+		}
 		if _, ok := r.Rows[20].Values["sector_rate"]; ok {
 			t.Fatal("carried a constituent list forward")
 		}
@@ -210,5 +215,16 @@ func TestChartMarketRules(t *testing.T) {
 	}
 	if ChartDataset("top_list") || ChartDataset("limit_list_d") {
 		t.Error("sparse events require no full universe")
+	}
+}
+
+// Every day can have hundreds of industry labels. The cold path must not
+// probe the full membership tree once per label and per day.
+func TestChartFlowMemberWindow(t *testing.T) {
+	for _, board := range []bool{false, true} {
+		q := chartQuery(map[string]bool{"flow": true, "board": board}, false)
+		if !strings.Contains(q, "c.con_code=$1") || !strings.Contains(q, "c.trade_date between") || strings.Contains(q, "c.ts_code=l.ts_code and c.con_code=$1") {
+			t.Error("flow probes each industry instead of bounding the symbol's membership window")
+		}
 	}
 }

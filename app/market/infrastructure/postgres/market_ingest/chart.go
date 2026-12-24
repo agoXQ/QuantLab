@@ -105,19 +105,29 @@ func chartQuery(wanted map[string]bool, breadth bool) string {
  left join market_ingest.money_flow f on f.trade_date=day and f.source='daoshare' and f.code=$1 and f.scope='moneyflow_dc'`
 	}
 	if wanted["flow"] {
+		// Bound the symbol first. Joining all industry labels to members before
+		// this filter caused 240 x 495 random index probes on a cold database.
 		columns += ",sector_rate,up,down,mkt.net_amount_rate market_rate"
 		joins += ` left join market_ingest.money_flow mkt on mkt.trade_date=day and mkt.source='daoshare' and mkt.scope='moneyflow_mkt_dc' and mkt.code='' and mkt.trade_date between (select min(day) from days) and (select max(day) from days)
- left join lateral (
- select max(l.up_num) up,max(l.down_num) down,max(s.net_amount_rate) sector_rate
- from market_ingest.sector_label l
- join lateral (
-   select 1 from market_ingest.sector_member c
-   where c.source=l.source and c.trade_date=l.trade_date and c.ts_code=l.ts_code and c.con_code=$1
-   limit 1
- ) member on true
- left join market_ingest.money_flow s on s.trade_date=l.trade_date and s.code=l.ts_code and s.source=l.source and s.scope='moneyflow_ind_dc'
- where l.source='daoshare' and l.trade_date=p.day and l.idx_type='行业板块' having count(*)=1
- ) sector on true`
+ left join (
+ with memberships as materialized (
+   select c.trade_date,c.ts_code
+   from market_ingest.sector_member c
+   where c.source='daoshare' and c.con_code=$1
+     and c.trade_date between (select min(day) from days) and (select max(day) from days)
+     and c.trade_date in (select day from days)
+ ), industry as (
+   select m.trade_date,max(m.ts_code) ts_code,max(l.up_num) up,max(l.down_num) down
+   from memberships m
+   join market_ingest.sector_label l on l.source='daoshare' and l.trade_date=m.trade_date
+     and l.ts_code=m.ts_code and l.idx_type='行业板块'
+   group by m.trade_date having count(*)=1
+ )
+ select i.trade_date member_day,i.up,i.down,s.net_amount_rate sector_rate
+ from industry i
+ left join market_ingest.money_flow s on s.trade_date=i.trade_date and s.code=i.ts_code
+   and s.source='daoshare' and s.scope='moneyflow_ind_dc'
+ ) sector on sector.member_day=p.day`
 	}
 	if breadth && wanted["breadth"] {
 		columns += ",b.*"
