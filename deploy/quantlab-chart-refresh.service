@@ -1,0 +1,21 @@
+[Unit]
+Description=Refresh published stock chart months
+After=docker.service
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+EnvironmentFile=/opt/quantlab/chart-refresh.env
+ExecStart=/opt/quantlab/bin/chart-refresh
+Restart=on-failure
+RestartSec=120
+TimeoutStartSec=46min
+Nice=15
+MemoryMax=128M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

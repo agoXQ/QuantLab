@@ -60,7 +60,7 @@ func (d Dashboard) ChartContext(ctx context.Context, code, start, end, before, v
 		return nil, ErrChartVersion
 	}
 	if len(code) == 6 {
-		err = tx.QueryRowContext(ctx, "select coalesce((select ts_code from market_ingest.daily_price where source='daoshare' and dataset='daily' and ts_code=any($1) and trade_date<=$2 order by trade_date desc limit 1),'')", pq.Array([]string{code + ".SH", code + ".SZ", code + ".BJ"}), end).Scan(&code)
+		err = tx.QueryRowContext(ctx, "select coalesce((select ts_code from unnest($1::text[]) codes(code) cross join lateral (select ts_code,trade_date from market_ingest.daily_price where source='daoshare' and dataset='daily' and ts_code=code and trade_date<=$2 order by trade_date desc limit 1) recent order by trade_date desc,ts_code desc limit 1),'')", pq.Array([]string{code + ".SH", code + ".SZ", code + ".BJ"}), end).Scan(&code)
 		if err != nil {
 			return nil, err
 		}
@@ -70,6 +70,9 @@ func (d Dashboard) ChartContext(ctx context.Context, code, start, end, before, v
 	for _, g := range strings.Split(groups, ",") {
 		wanted[g] = true
 		fields = append(fields, chartFields[g]...)
+	}
+	if data, e := monthPage(ctx, tx, code, start, end, before, token, fields, wanted); data != nil || e != nil {
+		return data, e
 	}
 	query := chartQuery(wanted, breadth)
 	var result []byte

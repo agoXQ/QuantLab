@@ -126,6 +126,19 @@ func TestCombinedChartWindow(t *testing.T) {
 			t.Fatal(e)
 		}
 	}
+	if _, e = db.Exec(monthDDL); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = db.Exec(`insert into market_ingest.daily_revision(source,dataset,trade_date,field_version,visible_at,row_count,fingerprint)
+ select 'daoshare',ds,trade_date,1,now(),1,'window' from market_ingest.session cross join unnest(array['daily','dc_index','dc_member','moneyflow_ind_dc']) ds`); e != nil {
+		t.Fatal(e)
+	}
+	for m := 1; m <= 9; m++ {
+		if _, e = RefreshChartMonth(ctx, db, time.Date(2020, time.Month(m), 1, 0, 0, 0, 0, time.UTC)); e != nil {
+			t.Fatal(e)
+		}
+	}
+	t.Setenv("CHART_MONTH_READ", "1")
 	var times []time.Duration
 	d := Dashboard{DB: db}
 	for _, size := range []int{240, 249, 250, 251} {
@@ -133,6 +146,12 @@ func TestCombinedChartWindow(t *testing.T) {
 		for _, g := range []string{"chips", "margin", "valuation", "flow", "board", "events", "chips,margin,valuation,flow"} {
 			start := time.Now()
 			b, err := d.ChartContext(ctx, "000001.SZ", "2020-01-01", end, "", "", g)
+			t.Setenv("CHART_MONTH_READ", "0")
+			old, oldErr := d.ChartContext(ctx, "000001.SZ", "2020-01-01", end, "", "", g)
+			t.Setenv("CHART_MONTH_READ", "1")
+			if oldErr != nil || string(b) != string(old) {
+				t.Fatalf("monthly parity %s %d %v", g, size, oldErr)
+			}
 			var page struct {
 				Rows []struct {
 					TradeDate string `json:"trade_date"`
