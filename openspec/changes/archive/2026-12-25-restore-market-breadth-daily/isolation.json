@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "change": "restore-market-breadth-daily",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "restore-market-breadth-daily",
+          "generation": 1,
+          "base": "117d1fc935f9e09d2ed59d22f51b69d847a4e46c",
+          "path": "/Users/agoxq/.codex/worktrees/ql-breadth-1224/QuantLab",
+          "branch": "codex/restore-market-breadth-daily-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/restore-market-breadth-daily"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "restore-market-breadth-daily",
+          "generation": 2,
+          "base": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+          "path": "/Users/agoxq/.codex/worktrees/ql-breadth-1224-v2/QuantLab",
+          "branch": "codex/restore-market-breadth-daily-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/restore-market-breadth-daily",
+          "reason": "生产已前进到 6e6054f，包含 dev 117d1fc"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "5c42fd0564b7e448e2fd23e8f2b9deaba674ab3b",
+          "tree": "6b1cbbdaa7c6e310e268541a93522737fa26df53",
+          "digest": "26c357dffe4a12bd7e1279422b29159ed5e66f071644521ff1677b1f51f736f3",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-5c42fd0-test-1",
+          "run": 1
+        },
+        {
+          "commit": "5c42fd0564b7e448e2fd23e8f2b9deaba674ab3b",
+          "tree": "6b1cbbdaa7c6e310e268541a93522737fa26df53",
+          "digest": "26c357dffe4a12bd7e1279422b29159ed5e66f071644521ff1677b1f51f736f3",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-5c42fd0-build-2",
+          "run": 2
+        },
+        {
+          "commit": "be171ba3eafb18ca41e286c3f95856adde8fb18d",
+          "tree": "c6a5f7e29850d48f52edef8c9b06a14e3588568b",
+          "digest": "b2ab889babf67749ba07fa39e7e260295156405171fc843d99842b81069656cf",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-be171ba-test-3",
+          "run": 3
+        },
+        {
+          "commit": "be171ba3eafb18ca41e286c3f95856adde8fb18d",
+          "tree": "c6a5f7e29850d48f52edef8c9b06a14e3588568b",
+          "digest": "b2ab889babf67749ba07fa39e7e260295156405171fc843d99842b81069656cf",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-be171ba-build-4",
+          "run": 4
+        },
+        {
+          "commit": "5fca4fd926741448a7963e62061cbddc25f01cfb",
+          "tree": "d0801630af28f05a724c0d762dda96b8fbf3b8b2",
+          "digest": "1dc0f34b6b6b23bc98d6060c928b63b5398c63c38c4ebba9c16398c43ed421bb",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-5fca4fd-test-5",
+          "run": 5
+        },
+        {
+          "commit": "5fca4fd926741448a7963e62061cbddc25f01cfb",
+          "tree": "d0801630af28f05a724c0d762dda96b8fbf3b8b2",
+          "digest": "1dc0f34b6b6b23bc98d6060c928b63b5398c63c38c4ebba9c16398c43ed421bb",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-restore-market-breadth-daily-5fca4fd-build-6",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "5c42fd0564b7e448e2fd23e8f2b9deaba674ab3b",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 1 -count=1 ./app/market/infrastructure/postgres/breadth ./cmd/market-backfill ./cmd/market-breadth ./app/market/domain/breadth，专项与复算见 test-report.md",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath，market-breadth 使用 -tags breadthfeed，打包见 test-report.md",
+          "dependencyLock": "go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "out/breadth-release.tgz",
+          "artifact": "bd5ca109c9bce6750684671b208c991dacb42aad511899ad81fc48db3cab02b5",
+          "environment": "prod",
+          "base": "117d1fc935f9e09d2ed59d22f51b69d847a4e46c",
+          "guard": "mutex",
+          "attempt": "breadth-5c42fd0-01",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "release.md 第 breadth-5c42fd0-01 执行回执，生产 daily.log、verify.log 及接口诊断",
+          "recovery": "保留已核验的 69 日结果和受限查询函数，未切换原 07340d6a 及关联。日算临时制品 57506271，读取服务 bcef283b。未恢复旧数据，未启用 timer。"
+        },
+        {
+          "commit": "5fca4fd926741448a7963e62061cbddc25f01cfb",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "go test -p 1 -json -count=1 ./app/market/infrastructure/postgres/breadth ./cmd/market-breadth ./cmd/market-backfill ./app/market/domain/breadth ./app/market/infrastructure/postgres/market_ingest，专项见 test-report.md 5fca4fd",
+          "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath，market-breadth 使用 -tags breadthfeed，打包见 test-report.md",
+          "dependencyLock": "go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "out/breadth-release.tgz",
+          "artifact": "055c9096e9c71864b8c9595ec3d1bd9ab429c2c31709f77f856ff8a28deebaa4",
+          "environment": "prod",
+          "base": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+          "guard": "mutex",
+          "attempt": "breadth-5fca4fd-03",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md breadth-5fca4fd-03 生产执行及自动重算回执，生产备份目录 verify.log、six.before/after 和 2026-12-25 00:00 systemd 日志"
+        }
+      ]
+    }
+  }
+}

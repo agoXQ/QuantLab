@@ -1,0 +1,25 @@
+=== RUN   TestCandidateCapacity
+    capacity_test.go:43: audit 2.861215458s
+    capacity_test.go:77: build 19.963090541s database bytes 615087127 872242199
+    capacity_test.go:91: pool days 6 174
+    capacity_test.go:116: 000905.SH 366.33075ms
+    capacity_test.go:116: 000852.SH 712.586125ms
+    capacity_test.go:116: 000300.SH 215.637875ms
+--- PASS: TestCandidateCapacity (48.57s)
+=== RUN   TestRetainedVersions
+    capacity_test.go:116: 000852.SH 651.781584ms
+    capacity_test.go:116: 000300.SH 199.505375ms
+    capacity_test.go:116: 000905.SH 422.421875ms
+--- PASS: TestRetainedVersions (1.39s)
+=== RUN   TestHistoricalCapacity
+    history_import_test.go:185: verified days 309 pages 618 elapsed 10.466477666s
+2026/12/24 21:27:40 breadth stage=audit day=2025-01-04 days=309 elapsed=2.971787666s
+2026/12/24 21:27:44 breadth stage=rosters day=2025-01-04 elapsed=4.544016875s
+2026/12/24 21:28:04 breadth stage=projection day=2025-01-04 elapsed=19.384760916s
+2026/12/24 21:28:04 breadth stage=total day=2025-01-04 elapsed=27.150389375s
+    history_import_test.go:192: daily 27.150805708s
+2026/12/24 21:28:07 breadth stage=audit day=2025-01-04 days=309 elapsed=2.578245834s
+2026/12/24 21:28:07 breadth stage=total day=2025-01-04 elapsed=2.579557375s
+--- PASS: TestHistoricalCapacity (43.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/breadth	93.221s

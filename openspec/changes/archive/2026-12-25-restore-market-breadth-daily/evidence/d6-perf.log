@@ -1,0 +1,10 @@
+=== RUN   TestBreadthLoad
+    load_test.go:90: cold 25.302584ms
+    load_test.go:100: 0 324 83.574834ms
+    load_test.go:100: 1 321 43.768958ms
+--- PASS: TestBreadthLoad (29.26s)
+=== RUN   TestOverviewBaseline
+    load_test.go:139: overview P95 baseline, panel enabled [4.842542ms 4.970167ms]
+--- PASS: TestOverviewBaseline (14.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/breadth	43.480s

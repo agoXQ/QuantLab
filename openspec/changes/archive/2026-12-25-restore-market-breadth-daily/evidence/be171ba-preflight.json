@@ -1,0 +1,15 @@
+{
+  "commit": "be171ba3eafb18ca41e286c3f95856adde8fb18d",
+  "testRun": 3,
+  "buildRun": 4,
+  "testCommand": "go test -p 1 -json -count=1 ./app/market/infrastructure/postgres/breadth ./cmd/market-breadth ./cmd/market-backfill ./app/market/domain/breadth，专项见 test-report.md D6",
+  "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath，market-breadth 使用 -tags breadthfeed，打包见 test-report.md",
+  "dependencyLock": "go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+  "result": "pass",
+  "file": "out/breadth-release.tgz",
+  "artifact": "62198a79949d18382b5ee19461c3a8ca93831747c61e734bcf27f3dbb58ee0a1",
+  "environment": "prod",
+  "base": "117d1fc935f9e09d2ed59d22f51b69d847a4e46c",
+  "guard": "mutex",
+  "attempt": "breadth-be171ba-02"
+}

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "change": "restore-market-breadth-daily",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-24",
+      "reference": "用户原文「确认，按这个方案推进，优化 SQL 和调度，把缺失的 9 个交易日数据补齐。」",
+      "status": "approved",
+      "scope": "7913e096b212ac95dae08120f3f2f435789d51ed3da90a4157d879d4a740a3c3"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-24",
+      "status": "approved",
+      "reference": "确认技术方案和开发任务，采用远端 dev 的 117d1fc 作为隔离开发基线，开始编码和测试。",
+      "scope": "14a8420f1a6a5b23fe8d79b03e03ea64a66f605552a6b8c3521151ce8d4da7d6"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-24",
+      "repo": "QuantLab",
+      "scope": "f59404071daaa593e2a606ef7a37fb23efb01944926ba7be7050be049e722952",
+      "reference": "用户原文「确认验收候选版本 5c42fd0，继续推进生产发布，把缺失的 9 个交易日市场宽度数据补齐并核验结果。」"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-24",
+      "repo": "QuantLab",
+      "scope": "e7e503223479b46d1d3bfce18622c9d9e56b99f501a02508ecd1418e45922af3",
+      "reference": "用户原文「确认验收候选版本 5c42fd0，继续推进生产发布，把缺失的 9 个交易日市场宽度数据补齐并核验结果。」"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-24",
+      "scope": "17f66b68f556777d3c636730b60f87012ed654a8007199663b585b94718500e0",
+      "reference": "确认 D6 方案及任务 2.1～2.2，继续修复版本判断问题，完成测试和剩余自动调度发布，并核验线上结果。"
+    },
+    {
+      "action": "prepare-release",
+      "scope": "7a565d2766f6b47e253f7a76e09a9ed5c314ff7dac67678e3b8c1caef6feb5a2",
+      "status": "approved",
+      "repo": "QuantLab",
+      "date": "2026-12-24",
+      "reference": "确认验收候选版本 be171ba，授权生产重试。等待旧任务结束后复核指数接口 504 问题，完成重算和自动调度发布，并核验线上结果。"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2026-12-24",
+      "repo": "QuantLab",
+      "scope": "1063e59a07bbdbe69a9694c2e16825478b24a859b9bef2dc878b0cc362836900",
+      "reference": "用户原文「验收 5fca4fd 并授权生产重试」"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2026-12-24",
+      "repo": "QuantLab",
+      "scope": "4e8fa356fb875d3949ba40576791f39387586782024827cfb5ab6e43baa31ce2",
+      "reference": "用户原文「验收 5fca4fd 并授权生产重试」"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.6 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    }
+  },
+  "checks": {
+    "AC-1.9": "pass",
+    "AC-1.10": "pass",
+    "AC-1.11": "pass",
+    "go-test": "pass",
+    "go-vet": "pass",
+    "pg16-rehearsal": "pass",
+    "linux-build": "pass",
+    "mixed-freshness": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "5fca4fd926741448a7963e62061cbddc25f01cfb",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "go test -p 1 -json -count=1 ./app/market/infrastructure/postgres/breadth ./cmd/market-breadth ./cmd/market-backfill ./app/market/domain/breadth ./app/market/infrastructure/postgres/market_ingest，专项见 test-report.md 5fca4fd",
+      "buildCommand": "GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath，market-breadth 使用 -tags breadthfeed，打包见 test-report.md",
+      "dependencyLock": "go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "out/breadth-release.tgz",
+      "artifact": "055c9096e9c71864b8c9595ec3d1bd9ab429c2c31709f77f856ff8a28deebaa4",
+      "environment": "prod",
+      "base": "6e6054f5f5e24cfa022d2e1fade2762e8ecc7518",
+      "guard": "mutex",
+      "attempt": "breadth-5fca4fd-03",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md breadth-5fca4fd-03 生产执行及自动重算回执，生产备份目录 verify.log、six.before/after 和 2026-12-25 00:00 systemd 日志"
+    }
+  }
+}
