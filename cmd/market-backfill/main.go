@@ -12,6 +12,7 @@ import (
 	"os"
 	"os/signal"
 	"sort"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -64,6 +65,13 @@ func run() error {
 	if *addBreadth {
 		enableBreadthIndices()
 	}
+	audit := os.Getenv("CHART_AUDIT_ONLY")
+	revision := os.Getenv("CHART_REPAIR_REVISION")
+	if audit != "" || revision != "" {
+		if *mode != "incremental" || *startArg == "" || *addBreadth || *appendOnly || *archiveDir != "" || !marketingest.ChartDataset(*requested) || (audit != "" && (audit != "1" || revision != "")) || (revision != "" && *startArg != *endArg) {
+			return errors.New("invalid chart audit or single-day repair selection")
+		}
+	}
 	if *mode == "coverage" {
 		return showCoverage(*requested, *startArg, *endArg, *asOfCoverage, *snapshotCoverage, *afterCoverage, *limitCoverage, now)
 	}
@@ -103,7 +111,7 @@ func run() error {
 		return err
 	}
 	key, dsn := os.Getenv("DAOSHARE_API_KEY"), os.Getenv("MARKET_SYNC_DSN")
-	if key == "" || dsn == "" {
+	if (key == "" && audit == "") || dsn == "" {
 		return errors.New("DAOSHARE_API_KEY and MARKET_SYNC_DSN are required")
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
@@ -120,6 +128,9 @@ func run() error {
 		return errors.New("cannot connect to market database")
 	}
 	open := marketingest.Open
+	if audit != "" || revision != "" {
+		open = marketingest.OpenExisting
+	}
 	if *appendOnly || *archiveDir != "" {
 		if *mode != "backfill" || (*archiveDir == "" && !start.Equal(end)) || (*appendOnly && *archiveDir != "") || *window != "" || *addBreadth {
 			return errors.New("single history date required")
@@ -136,6 +147,9 @@ func run() error {
 		return err
 	}
 	defer store.Close()
+	if audit != "" {
+		return auditChartDays(ctx, store, *requested, start, end, os.Stdout)
+	}
 	httpClient := &http.Client{
 		Timeout: 30 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error {
@@ -177,6 +191,16 @@ func run() error {
 		}
 	}
 	provider := source{client: client}
+	if revision != "" {
+		id, e := strconv.ParseInt(revision, 10, 64)
+		if e != nil || id < 0 {
+			return errors.New("invalid chart repair revision")
+		}
+		if e = repairChartDay(ctx, provider, store, *requested, start, id); e != nil {
+			return errors.New(strings.ReplaceAll(e.Error(), key, "[redacted]"))
+		}
+		return nil
+	}
 	if *archiveDir != "" {
 		return archiveDays(ctx, db, provider, *archiveDir, start, end, apis)
 	}
@@ -473,6 +497,21 @@ func syncDays(ctx context.Context, provider source, store *marketingest.Store, a
 				return err
 			}
 		default:
+			if marketingest.ChartDataset(api) {
+				gap, e := store.CheckChartBatch(ctx, api, day, rows)
+				if e != nil {
+					return e
+				}
+				if gap != "" {
+					waiting++
+					log.Printf("dataset=%s date=%s partial: %s", api, day.Format(time.DateOnly), gap)
+					if e = store.RecordPending(ctx, api, day, "partial", gap); e != nil {
+						return e
+					}
+					consecutiveErrors = 0
+					continue
+				}
+			}
 			if err = store.Save(ctx, api, day, rows); err != nil {
 				stateErr := store.RecordPending(ctx, api, day, "failed", "batch validation or publication failed")
 				return fmt.Errorf("%s: %w", day.Format(time.DateOnly), errors.Join(err, stateErr))

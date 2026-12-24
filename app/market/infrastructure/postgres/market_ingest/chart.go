@@ -71,7 +71,54 @@ func (d Dashboard) ChartContext(ctx context.Context, code, start, end, before, v
 		wanted[g] = true
 		fields = append(fields, chartFields[g]...)
 	}
+	query := chartQuery(wanted, breadth)
+	var result []byte
+	err = tx.QueryRowContext(ctx, query, code, start, end, before, pq.Array(fields), wanted["events"], token, pq.Array([]string{"margin_detail", "cyq_perf", "limit_list_d", "top_list"})).Scan(&result)
+	return result, err
+}
+
+func chartQuery(wanted map[string]bool, breadth bool) string {
+	// Keep the readiness flags independent of the requested detail groups.
+	details := []string{}
 	columns, joins := "", ""
+	if wanted["chips"] {
+		details = append(details, "'cyq_perf'")
+	}
+	if wanted["margin"] || wanted["board"] {
+		details = append(details, "'margin_detail'")
+	}
+	if wanted["events"] {
+		details = append(details, "'top_list'", "'limit_list_d'")
+	}
+	raw := "null::jsonb events,"
+	if len(details) > 0 {
+		raw = chartAggregates
+		columns += ",raw.c15,raw.c50,raw.c85,raw.winner,raw.margin,raw.balance"
+	}
+	if wanted["board"] || wanted["valuation"] {
+		columns += ",turnover_rate,turnover_rate_f turnover,pe_ttm pe,pe_ttm,pb,ps_ttm,dv_ratio,total_mv*10000 market_cap,circ_mv*10000 float_market_cap"
+		joins += ` left join market_ingest.stock_daily_metric m on m.trade_date=day and m.source='daoshare' and m.ts_code=$1`
+	}
+	if wanted["board"] || wanted["flow"] {
+		columns += ",inner_volume,outer_volume,outer_volume buy,inner_volume sell,f.super_large_net elg,f.large_net lg,f.medium_net md,f.small_net sm,f.net_amount,f.net_amount_rate"
+		joins += ` left join market_ingest.stock_trade_direction td on td.trade_date=day and td.source='daoshare' and td.ts_code=$1
+ left join market_ingest.money_flow f on f.trade_date=day and f.source='daoshare' and f.code=$1 and f.scope='moneyflow_dc'`
+	}
+	if wanted["flow"] {
+		columns += ",sector_rate,up,down,mkt.net_amount_rate market_rate"
+		joins += ` left join market_ingest.money_flow mkt on mkt.trade_date=day and mkt.source='daoshare' and mkt.scope='moneyflow_mkt_dc' and mkt.code='' and mkt.trade_date between (select min(day) from days) and (select max(day) from days)
+ left join lateral (
+ select max(l.up_num) up,max(l.down_num) down,max(s.net_amount_rate) sector_rate
+ from market_ingest.sector_label l
+ join lateral (
+   select 1 from market_ingest.sector_member c
+   where c.source=l.source and c.trade_date=l.trade_date and c.ts_code=l.ts_code and c.con_code=$1
+   limit 1
+ ) member on true
+ left join market_ingest.money_flow s on s.trade_date=l.trade_date and s.code=l.ts_code and s.source=l.source and s.scope='moneyflow_ind_dc'
+ where l.source='daoshare' and l.trade_date=p.day and l.idx_type='行业板块' having count(*)=1
+ ) sector on true`
+	}
 	if breadth && wanted["breadth"] {
 		columns += ",b.*"
 		joins += breadthJoin
@@ -80,14 +127,27 @@ func (d Dashboard) ChartContext(ctx context.Context, code, start, end, before, v
 		columns += ",rel.*"
 		joins += relativeJoin
 	}
-	query := strings.Replace(chartSQL, "/*derived*/", columns, 1) + joins + chartResult
-	var result []byte
-	err = tx.QueryRowContext(ctx, query, code, start, end, before, pq.Array(fields), wanted["events"], token, wanted["flow"]).Scan(&result)
-	return result, err
+	detailJoin := ""
+	if len(details) > 0 {
+		detailJoin = " left join market_ingest.daily_revision_row on revision_id=case when dataset in (" + strings.Join(details, ",") + ") then id end and object_code=$1"
+	}
+	return chartDays + raw + `
+ bool_or(dataset='top_list') top_ready,bool_or(dataset='limit_list_d') limit_ready
+ from rev` + detailJoin + `
+ where not withdrawn group by trade_date
+ ),points as (
+ select day trade_date,p.close as bar_close,pre_close,raw.events,raw.top_ready,raw.limit_ready` + columns + `
+ from days p left join raw on raw.trade_date=day
+ ` + joins + chartResult
 }
 
-// All joins use the bar date. Never fall back to current constituents.
-const chartSQL = `
+const chartAggregates = `max((payload->>'cost_15pct')::numeric) c15,max((payload->>'cost_50pct')::numeric) c50,
+ max((payload->>'cost_85pct')::numeric) c85,max((payload->>'winner_rate')::numeric) winner,
+ max((payload->>'rzmre')::numeric-(payload->>'rzche')::numeric) margin,max((payload->>'rzye')::numeric) balance,
+ jsonb_agg((payload-'ts_code'-'trade_date')||jsonb_build_object('kind',case when dataset='top_list' then 'top' else 'limit' end) order by dataset,ordinal)
+ filter(where dataset in ('limit_list_d','top_list') and payload is not null) events,
+`
+const chartDays = `
 with days as materialized (
  select trade_date as day,pre_close,close from market_ingest.daily_price
  where source='daoshare' and dataset='daily' and ts_code=$1 and trade_date between $2::date and $3::date
@@ -96,36 +156,11 @@ with days as materialized (
 ),rev as materialized (
  select distinct on (dataset,trade_date) dataset,trade_date,id,withdrawn
  from market_ingest.daily_revision where source='daoshare' and trade_date in(select day from days)
- and dataset in ('margin_detail','cyq_perf','limit_list_d','top_list')
+ and dataset =any($8::text[])
  order by dataset,trade_date,visible_at desc,id desc
 ),raw as (
- select trade_date,max((payload->>'cost_15pct')::numeric) c15,max((payload->>'cost_50pct')::numeric) c50,
- max((payload->>'cost_85pct')::numeric) c85,max((payload->>'winner_rate')::numeric) winner,
- max((payload->>'rzmre')::numeric-(payload->>'rzche')::numeric) margin,max((payload->>'rzye')::numeric) balance,
- jsonb_agg((payload-'ts_code'-'trade_date')||jsonb_build_object('kind',case when dataset='top_list' then 'top' else 'limit' end) order by dataset,ordinal)
- filter(where dataset in ('limit_list_d','top_list') and payload is not null) events,
- bool_or(dataset='top_list') top_ready,bool_or(dataset='limit_list_d') limit_ready
- from rev left join market_ingest.daily_revision_row on revision_id=id and object_code=$1
- where not withdrawn group by trade_date
-),points as (
- select day trade_date,p.close as bar_close,pre_close,turnover_rate,turnover_rate_f turnover,pe_ttm pe,pe_ttm,pb,ps_ttm,dv_ratio,
- total_mv*10000 market_cap,circ_mv*10000 float_market_cap,inner_volume,outer_volume,outer_volume buy,inner_volume sell,
- f.super_large_net elg,f.large_net lg,f.medium_net md,f.small_net sm,f.net_amount,f.net_amount_rate,
- sector_rate,up,down,mkt.net_amount_rate market_rate,raw.c15,raw.c50,raw.c85,raw.winner,raw.margin,raw.balance,raw.events,raw.top_ready,raw.limit_ready
- /*derived*/
- from days p
- left join market_ingest.stock_daily_metric m on m.trade_date=day and m.source='daoshare' and m.ts_code=$1
- left join market_ingest.stock_trade_direction td on td.trade_date=day and td.source='daoshare' and td.ts_code=$1
- left join market_ingest.money_flow f on f.trade_date=day and f.source='daoshare' and f.code=$1 and f.scope='moneyflow_dc'
- left join market_ingest.money_flow mkt on mkt.trade_date=day and mkt.source='daoshare' and mkt.scope='moneyflow_mkt_dc' and mkt.code=''
- left join lateral (
- select max(l.up_num) up,max(l.down_num) down,max(s.net_amount_rate) sector_rate
- from market_ingest.sector_member c join market_ingest.sector_label l using(source,trade_date,ts_code)
- left join market_ingest.money_flow s on s.trade_date=c.trade_date and s.code=c.ts_code and s.source=c.source and s.scope='moneyflow_ind_dc'
- where $8 and c.source='daoshare' and c.con_code=$1 and c.trade_date=p.day and l.idx_type='行业板块' having count(*)=1
- ) sector on true
- left join raw on raw.trade_date=day
- `
+select trade_date,`
+
 // As in breadth.storageVersion, daily snapshots share a physical key.
 // The caller still receives the unique logical version for pagination.
 const breadthJoin = `

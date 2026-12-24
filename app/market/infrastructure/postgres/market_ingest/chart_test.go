@@ -126,6 +126,22 @@ func TestCombinedChartWindow(t *testing.T) {
 	}
 	var times []time.Duration
 	d := Dashboard{DB: db}
+	for _, size := range []int{240, 249, 250, 251} {
+		end := time.Date(2020, 1, size, 0, 0, 0, 0, time.UTC).Format(time.DateOnly)
+		for _, g := range []string{"chips", "margin", "valuation", "flow", "board", "events", "chips,margin,valuation,flow"} {
+			start := time.Now()
+			b, err := d.ChartContext(ctx, "000001.SZ", "2020-01-01", end, "", "", g)
+			var page struct {
+				Rows []struct {
+					TradeDate string `json:"trade_date"`
+				}
+				Next string
+			}
+			if err != nil || json.Unmarshal(b, &page) != nil || len(page.Rows) != min(size, 250) || page.Rows[len(page.Rows)-1].TradeDate != end || (page.Next != "") != (size > 250) || time.Since(start) >= 2*time.Second {
+				t.Fatalf("%s %d %s %v", g, size, time.Since(start), err)
+			}
+		}
+	}
 	for i := 0; i < 51; i++ {
 		t0 := time.Now()
 		b, err := d.ChartContext(ctx, "000001.SZ", "2020-01-01", "2020-12-31", "", "", "board,breadth,relative,flow,events")
@@ -162,5 +178,37 @@ func TestCombinedChartWindow(t *testing.T) {
 func TestChartMemberDates(t *testing.T) {
 	if !strings.Contains(relativeJoin, "(payload->>'in_date')::date") || !strings.Contains(relativeJoin, "(payload->>'out_date')") && !strings.Contains(relativeJoin, "nullif(payload->>'out_date'") {
 		t.Fatal("membership dates must match normalized catalogue dates")
+	}
+}
+
+func TestChartProjection(t *testing.T) {
+	for group, exclude := range map[string][]string{
+		"chips":     {"money_flow", "stock_daily_metric", "stock_trade_direction", "margin_detail", "sector_member"},
+		"valuation": {"daily_revision_row", "money_flow", "sector_member"},
+		"margin":    {"cyq_perf", "stock_daily_metric", "money_flow"},
+	} {
+		q := chartQuery(map[string]bool{group: true}, false)
+		for _, table := range exclude {
+			if strings.Contains(q, table) {
+				t.Errorf("%s reads %s", group, table)
+			}
+		}
+	}
+}
+func TestMarketFlowBound(t *testing.T) {
+	if !strings.Contains(chartQuery(map[string]bool{"flow": true}, false), "mkt.trade_date between") {
+		t.Error("market flow scans outside window")
+	}
+}
+
+func TestChartMarketRules(t *testing.T) {
+	if chartGap("margin_detail", []string{"600000.SH", "600001.SH"}, map[string]bool{"600000.SH": true}) != "" {
+		t.Error("single participating exchange")
+	}
+	if chartGap("cyq_perf", nil, nil) == "" {
+		t.Error("unknown universe accepted")
+	}
+	if ChartDataset("top_list") || ChartDataset("limit_list_d") {
+		t.Error("sparse events require no full universe")
 	}
 }
