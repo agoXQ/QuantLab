@@ -14,8 +14,8 @@ func publishedRosters(ctx context.Context, tx *sql.Tx, to string) ([]domain.Snap
  select distinct on(trade_date) id,trade_date,withdrawn,row_count from `+sourceSchema+`.daily_revision
  where dataset='index_weight' and source='daoshare' and trade_date<=$1 order by trade_date,id desc)
  select object_code,trade_date::text,id,array_agg(payload->>'con_code' order by ordinal)
- from current_weights join `+sourceSchema+`.daily_revision_row on revision_id=id
- where not withdrawn and object_code=any($2) and row_count=(select count(*) from `+sourceSchema+`.daily_revision_row where revision_id=id)
+ from current_weights join `+revisionRows+` on revision_id=id
+ where not withdrawn and object_code=any($2) and row_count=(select count(*) from `+revisionRows+` where revision_id=id)
  group by object_code,trade_date,id having bool_and(coalesce((payload->>'weight')::numeric>0 and (payload->>'weight')::numeric<'Infinity'::numeric,false))`, to, pq.Array(indices[1:]))
 	if e != nil {
 		return nil, e

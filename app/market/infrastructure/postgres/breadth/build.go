@@ -38,7 +38,7 @@ const inputs = revisions + `, master as (
  select d,r.id from days join lateral(select id,withdrawn from latest where dataset='stock_basic' and trade_date<=d order by trade_date desc limit 1) r on not r.withdrawn
  ), stocks as (
  select distinct on (d,object_code) d,object_code c,coalesce(payload->>'name',object_code) nm
- from master join ` + sourceSchema + `.daily_revision_row on revision_id=id
+ from master join ` + revisionRows + ` on revision_id=id
  where object_code ~ '^(60[0-9]{4}|68[89][0-9]{3})[.]SH$|^(00|30)[0-9]{4}[.]SZ$|^(4|8|92)[0-9]{4,5}[.]BJ$'
  and payload->>'list_status' in ('L','P','D') and nullif(payload->>'list_date','')::date<=d
  and (nullif(payload->>'delist_date','')::date>d or (nullif(payload->>'delist_date','') is null and payload->>'list_status'<>'D'))

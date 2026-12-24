@@ -1,0 +1,12 @@
+[Unit]
+Description=Check market breadth dependencies after close
+
+[Timer]
+OnCalendar=*-*-* 20:45:00 Asia/Shanghai
+OnCalendar=*-*-* 21..23:00/15:00 Asia/Shanghai
+OnCalendar=*-*-* 00..18:00/15:00 Asia/Shanghai
+AccuracySec=30s
+Unit=quantlab-market-breadth.service
+
+[Install]
+WantedBy=timers.target

@@ -1,5 +1,4 @@
 [Unit]
-OnSuccess=quantlab-market-breadth.service
 Description=QuantLab DaoShare incremental market ingestion
 After=network-online.target docker.service
 Wants=network-online.target
