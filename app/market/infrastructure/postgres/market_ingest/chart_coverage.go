@@ -24,6 +24,7 @@ func (s *Store) ChartUniverse(ctx context.Context, dataset string, day time.Time
  ($4<>'margin_detail' or p.trade_date>=date '2023-02-13' or p.ts_code not like '%.BJ') and
  ($2<>'fund_daily' or exists (select 1 from market_ingest.security_reference r
  where r.source=p.source and r.dataset='etf_basic' and r.ts_code=p.ts_code and r.list_date<=p.trade_date
+ and right(r.ts_code,3) in ('.SH','.SZ')
  -- DaoShare etf_basic also contains Shenzhen 16xxxx and Shanghai 50xxxx
  -- listed funds (LOF, closed-end funds and REITs) outside etf_share_size.
  -- Preserve an explicit ETF classification if a new series is introduced.

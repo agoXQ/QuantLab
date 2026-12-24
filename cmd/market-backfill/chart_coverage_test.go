@@ -211,10 +211,10 @@ func TestChartETFUniverse(t *testing.T) {
 	ctx := context.Background()
 	day := time.Date(2026, 12, 23, 0, 0, 0, 0, time.UTC)
 	_, err := db.Exec(`insert into market_ingest.daily_price(source,dataset,ts_code,trade_date,close)
- select 'daoshare','fund_daily',code,'2026-12-23',1 from unnest(array['510300.SH','159919.SZ','160105.SZ','160119.SZ','501001.SH','508001.SH','530001.SH']) code on conflict do nothing;
+ select 'daoshare','fund_daily',code,'2026-12-23',1 from unnest(array['510300.SH','159919.SZ','160105.SZ','160119.SZ','501001.SH','508001.SH','530001.SH','158008.OF']) code on conflict do nothing;
  insert into market_ingest.security_reference(source,dataset,ts_code,name,list_status,list_date)
  select 'daoshare','etf_basic',code,label,'L',date '2020-01-01'
- from (values ('510300.SH','沪深300ETF'),('159919.SZ','交易型基金'),('160105.SZ','配置混合(LOF)'),('160119.SZ','中证500ETF联接(LOF)-A'),('501001.SH','定开混合'),('508001.SH','产业园REIT'),('530001.SH','新ETF')) v(code,label) on conflict do nothing`)
+ from (values ('510300.SH','沪深300ETF'),('159919.SZ','交易型基金'),('160105.SZ','配置混合(LOF)'),('160119.SZ','中证500ETF联接(LOF)-A'),('501001.SH','定开混合'),('508001.SH','产业园REIT'),('530001.SH','新ETF'),('158008.OF','场外别名ETF')) v(code,label) on conflict do nothing`)
 	if err != nil {
 		t.Fatal(err)
 	}
