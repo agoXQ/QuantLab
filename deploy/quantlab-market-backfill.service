@@ -1,5 +1,4 @@
 [Unit]
-OnSuccess=quantlab-market-breadth.service
 Description=QuantLab DaoShare incremental market ingestion
 After=network-online.target docker.service
 Wants=network-online.target
@@ -13,7 +12,7 @@ Group=quantlab
 WorkingDirectory=/opt/quantlab
 EnvironmentFile=/opt/quantlab/market-sync.env
 EnvironmentFile=/opt/quantlab/market-backfill.env
-ExecStart=/opt/quantlab/bin/market-backfill --mode incremental --request-interval 500ms --timeout 2h
+ExecStart=/opt/quantlab/bin/market-backfill --mode incremental --request-interval 500ms --timeout 2h --breadth-indices
 TimeoutStartSec=2h 5min
 Restart=on-failure
 RestartSec=15min

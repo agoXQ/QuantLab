@@ -59,6 +59,7 @@ func run() error {
 	afterCoverage := flag.String("coverage-after", "", "return dates strictly after this date")
 	limitCoverage := flag.Int("coverage-limit", 100, "maximum number of dates per dataset")
 	addBreadth := flag.Bool("breadth-indices", false, "also refresh CSI 500 and CSI 1000 daily prices and constituents")
+	repair := flag.Bool("repair-factor", false, "verify and append one corrected daily factor revision")
 	appendOnly := flag.Bool("append-session", false, "only missing execution evidence on a single existing open date")
 	archiveDir := flag.String("archive-dir", "", "stage missing dates without changing live revisions")
 	flag.Parse()
@@ -71,6 +72,9 @@ func run() error {
 		if *mode != "incremental" || *startArg == "" || *addBreadth || *appendOnly || *archiveDir != "" || !marketingest.ChartDataset(*requested) || (audit != "" && (audit != "1" || revision != "")) || (revision != "" && *startArg != *endArg) {
 			return errors.New("invalid chart audit or single-day repair selection")
 		}
+	}
+	if *repair && (*mode != "backfill" || *requested != "adj_factor" || *startArg == "" || *startArg != *endArg || *appendOnly || *archiveDir != "" || *addBreadth || *window != "") {
+		return errors.New("repair requires one adj_factor date in backfill mode")
 	}
 	if *mode == "coverage" {
 		return showCoverage(*requested, *startArg, *endArg, *asOfCoverage, *snapshotCoverage, *afterCoverage, *limitCoverage, now)
@@ -131,7 +135,7 @@ func run() error {
 	if audit != "" || revision != "" {
 		open = marketingest.OpenExisting
 	}
-	if *appendOnly || *archiveDir != "" {
+	if *repair || *appendOnly || *archiveDir != "" {
 		if *mode != "backfill" || (*archiveDir == "" && !start.Equal(end)) || (*appendOnly && *archiveDir != "") || *window != "" || *addBreadth {
 			return errors.New("single history date required")
 		}
@@ -200,6 +204,21 @@ func run() error {
 			return errors.New(strings.ReplaceAll(e.Error(), key, "[redacted]"))
 		}
 		return nil
+	}
+	if *repair {
+		rows, err := provider.onDay(ctx, "adj_factor", start)
+		if err != nil {
+			return err
+		}
+		changed, err := verifyFactorRepair(ctx, db, start, rows)
+		if err != nil {
+			return err
+		}
+		if !changed {
+			log.Print("factor revision unchanged")
+			return nil
+		}
+		return store.Save(ctx, "adj_factor", start, rows)
 	}
 	if *archiveDir != "" {
 		return archiveDays(ctx, db, provider, *archiveDir, start, end, apis)

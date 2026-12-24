@@ -126,7 +126,7 @@ func inputsForDay(ctx context.Context, tx *sql.Tx, p Plan, day string, stocks ma
  where source='daoshare' and dataset='adj_factor' and trade_date=$1 order by id desc limit 1)
  select dataset,ts_code,close::text from `+sourceSchema+`.daily_price where source='daoshare' and trade_date=$1 and dataset in ('daily','index_daily') and
  (dataset='daily' or dataset='index_daily' and ts_code in ('000001.SH','000300.SH','000905.SH','000852.SH'))
- union all select 'adj_factor',object_code,payload->>'adj_factor' from latest join `+sourceSchema+`.daily_revision_row on revision_id=id where not withdrawn
+ union all select 'adj_factor',object_code,payload->>'adj_factor' from latest join `+revisionRows+` on revision_id=id where not withdrawn
  union all select 'suspend_d',ts_code,'' from `+sourceSchema+`.stock_suspension h where source='daoshare' and trade_date=$1 and suspend_type='S' and suspend_timing=''
  and exists(select 1 from `+sourceSchema+`.batch where source=h.source and dataset='suspend_d' and trade_date=$1 and status='complete')`, day)
 	if e != nil {

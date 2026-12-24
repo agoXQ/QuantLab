@@ -22,6 +22,7 @@ func main() {
 	to := flag.String("to", "", "last trade date (YYYY-MM-DD)")
 	bundle := flag.String("offline-bundle", "", "verified input manifest SHA-256 (breadthfeed build)")
 	history := flag.Bool("history", false, "verify missing historical rosters against stock_basic")
+	ready := flag.Bool("when-ready", false, "scheduled daily publication after required batches arrive")
 	daily := flag.Bool("daily", false, "publish from local market tables after close")
 	audit := flag.Bool("plan", false, "read-only pinned coverage plan")
 	points := flag.Int("points", 60, "display sessions (1-60)")
@@ -37,6 +38,10 @@ func main() {
 	rollback := flag.String("rollback", "", "isolated candidate to revert")
 	report := flag.String("report", "", "reconcile version in isolated DB")
 	flag.Parse()
+	now := time.Now()
+	if *ready && (!*daily || *to != "") {
+		log.Fatal("-when-ready requires -daily without -to")
+	}
 	actions := 0
 	for _, enabled := range []bool{*bundle != "", *history, *daily, *audit, *prepare, *fetch != "", *evidence != "", *activate != "", *rollback != "", *report != ""} {
 		if enabled {
@@ -47,7 +52,7 @@ func main() {
 		log.Fatal("select one action")
 	}
 	if *daily && *to == "" {
-		*to = closeDate(time.Now())
+		*to = closeDate(now)
 	}
 	for _, d := range []string{*from, *to} {
 		if _, e := time.Parse(time.DateOnly, d); e != nil {
@@ -76,6 +81,12 @@ func main() {
 	if *daily {
 		ctx, cancel := context.WithTimeout(ctx, 45*time.Minute)
 		defer cancel()
+		if *ready {
+			if e = scheduled(ctx, db, os.Getenv("MARKET_BREADTH_DATABASE"), *to, now); e != nil {
+				log.Fatal(e)
+			}
+			return
+		}
 		if e = runDaily(ctx, db, os.Getenv("MARKET_BREADTH_DATABASE"), *to); e != nil {
 			log.Fatal(e)
 		}

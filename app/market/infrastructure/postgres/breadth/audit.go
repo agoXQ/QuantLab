@@ -117,14 +117,10 @@ func AuditWindow(ctx context.Context, db *sql.DB, to string, points, limit, extr
 	if e != nil {
 		return Plan{}, e
 	}
-	rows, e := tx.QueryContext(ctx, revisions+` , missing as (select r.trade_date,count(*) n from `+sourceSchema+`.daily_price r
- left join published a on a.dataset='adj_factor' and a.trade_date=r.trade_date and a.code=r.ts_code and (a.payload->>'adj_factor')::numeric>0
- where r.source='daoshare' and r.dataset='daily' and r.trade_date between $1 and $2 and a.code is null group by r.trade_date)
- select d::text,
+	rows, e := tx.QueryContext(ctx, revisions+` select d::text,
  exists(select 1 from latest where dataset='stock_basic' and trade_date=d and not withdrawn and row_count>0),
  exists(select 1 from `+sourceSchema+`.batch where source='daoshare' and dataset='suspend_d' and trade_date=d and status='complete'),
- exists(select 1 from `+sourceSchema+`.batch where source='daoshare' and dataset='dc_member' and trade_date=d and status='complete'),
- coalesce(m.n,0) from days left join missing m on m.trade_date=d order by d`, p.From, to)
+ exists(select 1 from `+sourceSchema+`.batch where source='daoshare' and dataset='dc_member' and trade_date=d and status='complete') from days order by d`, p.From, to)
 	if e != nil {
 		return Plan{}, e
 	}
@@ -132,8 +128,8 @@ func AuditWindow(ctx context.Context, db *sql.DB, to string, points, limit, extr
 	for i := 0; rows.Next(); i++ {
 		var day string
 		var master, suspend, sectors bool
-		var unmatched int
-		if e = rows.Scan(&day, &master, &suspend, &sectors, &unmatched); e != nil {
+
+		if e = rows.Scan(&day, &master, &suspend, &sectors); e != nil {
 			return Plan{}, e
 		}
 		a := p.Days[i]
@@ -144,7 +140,7 @@ func AuditWindow(ctx context.Context, db *sql.DB, to string, points, limit, extr
 		if !master && p.History[day] == "" {
 			p.need(day, "bak_basic", "", n)
 		}
-		if unmatched > 0 || a.Factors == 0 {
+		if a.MissingFactors > 0 || a.Factors == 0 {
 			p.need(day, "adj_factor", "", n)
 		}
 		if !suspend {

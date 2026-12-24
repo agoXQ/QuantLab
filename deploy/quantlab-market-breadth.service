@@ -1,15 +1,15 @@
 [Unit]
-Description=QuantLab market breadth after successful market ingestion
+Description=QuantLab market breadth after required batches arrive
 ConditionPathExists=/opt/quantlab/market-breadth.env
-After=quantlab-market-backfill.service
 
 [Service]
 Type=oneshot
 User=quantlab
+CacheDirectory=quantlab-breadth
 Group=quantlab
 WorkingDirectory=/opt/quantlab
 EnvironmentFile=/opt/quantlab/market-breadth.env
-ExecStart=/opt/quantlab/bin/market-breadth -daily
+ExecStart=/opt/quantlab/bin/market-breadth -daily -when-ready
 TimeoutStartSec=50min
 Nice=10
 NoNewPrivileges=true

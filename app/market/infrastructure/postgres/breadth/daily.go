@@ -7,8 +7,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"maps"
 	"strings"
+	"time"
 
 	domain "github.com/agoXQ/QuantLab/app/market/domain/breadth"
 )
@@ -42,15 +44,23 @@ func Daily(ctx context.Context, db *sql.DB, target, day string) (string, error) 
 			return "", e
 		}
 	}
+	started := time.Now()
+	defer func() { log.Printf("breadth stage=total day=%s elapsed=%s", day, time.Since(started)) }()
 	p, e := Audit(ctx, db, day, 60, 1)
 	if e != nil {
 		return "", e
+	}
+	log.Printf("breadth stage=audit day=%s days=%d elapsed=%s", day, len(p.Days), time.Since(started))
+	for _, a := range p.Days {
+		if a.MissingFactors > 0 {
+			log.Printf("breadth state=pending day=%s dataset=adj_factor count=%d code=%s", a.Date, a.MissingFactors, a.MissingCode)
+		}
 	}
 	for _, g := range p.Gaps {
 		// A missing monthly observation is permitted. The domain timeline looks
 		// backwards from each session and never uses a later snapshot.
 		if g.Dataset != "index_weight" {
-			return "", fmt.Errorf("incomplete %s %s %s", g.Day, g.Dataset, g.Code)
+			return "", fmt.Errorf("%w: incomplete %s %s %s", ErrPending, g.Day, g.Dataset, g.Code)
 		}
 	}
 	p.Gaps = nil
@@ -64,7 +74,7 @@ func Daily(ctx context.Context, db *sql.DB, target, day string) (string, error) 
 		return "", e
 	}
 	if !locked {
-		return "", ErrConflict
+		return "", fmt.Errorf("publication lock: %w", ErrConflict)
 	}
 	old, last, e := pointer(ctx, tx)
 	if e != nil {
@@ -92,8 +102,9 @@ func Daily(ctx context.Context, db *sql.DB, target, day string) (string, error) 
 		return "", e
 	}
 	if ready != p.Points {
-		return "", errors.New("incomplete benchmark batches")
+		return "", fmt.Errorf("%w: incomplete benchmark batches", ErrPending)
 	}
+	stage := time.Now()
 	x, e := dailyStocks(ctx, tx, p)
 	if e != nil {
 		return "", e
@@ -102,6 +113,8 @@ func Daily(ctx context.Context, db *sql.DB, target, day string) (string, error) 
 	if e != nil {
 		return "", e
 	}
+	log.Printf("breadth stage=rosters day=%s elapsed=%s", day, time.Since(stage))
+	stage = time.Now()
 	tl, e := domain.Resolve(snapshots)
 	if e != nil {
 		return "", e
@@ -133,6 +146,7 @@ func Daily(ctx context.Context, db *sql.DB, target, day string) (string, error) 
 	if _, e = tx.ExecContext(ctx, dailyRollup, dailyRows, p.DisplayFrom); e != nil {
 		return "", e
 	}
+	log.Printf("breadth stage=projection day=%s elapsed=%s", day, time.Since(stage))
 	var valid int
 	if e = tx.QueryRowContext(ctx, `select count(*) from breadth.total t where t.version=$1 and t.day between $2 and $3
  and n>0 and gap=0 and factor=0 and n+halt+short=(select count(*) from breadth.feature f where f.version=t.version and f.day=t.day)`, dailyRows, p.DisplayFrom, day).Scan(&valid); e != nil {
@@ -255,7 +269,7 @@ func dayListings(ctx context.Context, tx *sql.Tx, day, hash string) ([]domain.Li
  where source='daoshare' and dataset='stock_basic' and trade_date=$1 order by id desc limit 1)
  select r.object_code,coalesce(r.payload->>'name',''),r.payload->>'list_status',
  (r.payload->>'list_date')::date::text,coalesce(nullif(r.payload->>'delist_date','')::date::text,''),row_count
- from master join `+sourceSchema+`.daily_revision_row r on revision_id=id where not withdrawn`, day)
+ from master join `+revisionRows+` r on revision_id=id where not withdrawn`, day)
 	if e != nil {
 		return nil, e
 	}

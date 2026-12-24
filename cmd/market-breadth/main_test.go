@@ -20,7 +20,7 @@ func TestAfterClose(t *testing.T) {
 		}
 	}
 }
-func TestAfterSuccessUnit(t *testing.T) {
+func TestIndependentTimer(t *testing.T) {
 	read := func(file string) string {
 		data, e := os.ReadFile("../../deploy/" + file)
 		if e != nil {
@@ -28,11 +28,26 @@ func TestAfterSuccessUnit(t *testing.T) {
 		}
 		return string(data)
 	}
-	if !strings.Contains(read("quantlab-market-backfill.service"), "OnSuccess=quantlab-market-breadth.service") {
-		t.Fatal("no successful ingestion hook")
+	if strings.Contains(read("quantlab-market-backfill.service"), "OnSuccess=quantlab-market-breadth.service") || !strings.Contains(read("quantlab-market-breadth.timer"), "20:45:00 Asia/Shanghai") {
+		t.Fatal("unexpected scheduling dependency")
 	}
 	unit := read("quantlab-market-breadth.service")
-	if !strings.Contains(unit, "ExecStart=/opt/quantlab/bin/market-breadth -daily\n") || !strings.Contains(unit, "ConditionPathExists=/opt/quantlab/market-breadth.env") || strings.Contains(unit, "market-backfill.env") {
+	if !strings.Contains(unit, "ExecStart=/opt/quantlab/bin/market-breadth -daily -when-ready\n") || !strings.Contains(unit, "ConditionPathExists=/opt/quantlab/market-breadth.env") || strings.Contains(unit, "market-backfill.env") {
 		t.Fatal("unexpected worker configuration")
+	}
+}
+
+func TestIndicesKeepQueue(t *testing.T) {
+	for _, name := range []string{"90-breadth-ready.conf", "quantlab-market-backfill.service"} {
+		b, err := os.ReadFile("../../deploy/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(string(b), "--breadth-indices") || strings.Contains(string(b), "OnSuccess=") {
+			t.Fatal(name)
+		}
+		if name == "90-breadth-ready.conf" && !strings.Contains(string(b), "ExecStart=\nExecStart=/usr/bin/flock -F -w 7500 /opt/quantlab/.ingest-queue ") {
+			t.Fatal("lost ingestion queue")
+		}
 	}
 }
