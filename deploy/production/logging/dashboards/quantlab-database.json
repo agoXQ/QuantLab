@@ -1,0 +1,715 @@
+{
+  "uid": "quantlab-database",
+  "title": "QuantLab 数据库监控",
+  "schemaVersion": 41,
+  "timezone": "Asia/Shanghai",
+  "refresh": "30s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "db",
+        "label": "业务库",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "quantlab-database"
+        },
+        "query": "label_values(db)",
+        "refresh": 1
+      },
+      {
+        "name": "window",
+        "label": "统计窗口",
+        "type": "custom",
+        "query": "15m,1h,24h",
+        "current": {
+          "text": "15m",
+          "value": "15m"
+        }
+      },
+      {
+        "name": "tableSort",
+        "label": "表排序",
+        "type": "custom",
+        "query": "bytes,rows,growth,scans,writes",
+        "current": {
+          "text": "bytes",
+          "value": "bytes"
+        }
+      },
+      {
+        "name": "tableOrder",
+        "label": "方向",
+        "type": "custom",
+        "query": "desc,asc",
+        "current": {
+          "text": "desc",
+          "value": "desc"
+        }
+      },
+      {
+        "name": "slowSort",
+        "label": "慢 SQL 排序",
+        "type": "custom",
+        "query": "total,max",
+        "current": {
+          "text": "total",
+          "value": "total"
+        }
+      },
+      {
+        "name": "tablePage",
+        "label": "表页码",
+        "type": "textbox",
+        "query": "1",
+        "current": {
+          "text": "1",
+          "value": "1"
+        }
+      },
+      {
+        "name": "slowPage",
+        "label": "慢 SQL 页码",
+        "type": "textbox",
+        "query": "1",
+        "current": {
+          "text": "1",
+          "value": "1"
+        }
+      },
+      {
+        "name": "tableId",
+        "label": "趋势表 ID",
+        "type": "textbox",
+        "query": "none",
+        "current": {
+          "text": "none",
+          "value": "none"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "采集状态 · 1 正常 / 0 缺失",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-database"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ql_state{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "state"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "sample": "采样时间 UTC",
+              "section": "指标",
+              "state": "状态",
+              "Value": "可用"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "最近执行"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "总占用"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "数据"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "索引"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "净增长"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "title": "表容量与使用频率 · 字节、扫描次数/分、写入行/分",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-database"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ql_bytes{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "bytes"
+        },
+        {
+          "refId": "B",
+          "expr": "ql_dataBytes{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "dataBytes"
+        },
+        {
+          "refId": "C",
+          "expr": "ql_indexBytes{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "indexBytes"
+        },
+        {
+          "refId": "D",
+          "expr": "ql_growth{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "growth"
+        },
+        {
+          "refId": "E",
+          "expr": "ql_rows{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "rows"
+        },
+        {
+          "refId": "F",
+          "expr": "ql_scansPerMin{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "scansPerMin"
+        },
+        {
+          "refId": "G",
+          "expr": "ql_writesPerMin{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "writesPerMin"
+        },
+        {
+          "refId": "H",
+          "expr": "ql_seqScan{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "seqScan"
+        },
+        {
+          "refId": "I",
+          "expr": "ql_idxScan{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "idxScan"
+        },
+        {
+          "refId": "J",
+          "expr": "ql_inserted{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "inserted"
+        },
+        {
+          "refId": "K",
+          "expr": "ql_updated{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "updated"
+        },
+        {
+          "refId": "L",
+          "expr": "ql_deleted{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "deleted"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "id": "表 ID",
+              "table": "逻辑表",
+              "Value #A": "总占用",
+              "Value #B": "数据",
+              "Value #C": "索引",
+              "Value #D": "净增长",
+              "Value #E": "估算行数",
+              "Value #F": "扫描/分",
+              "Value #G": "写入行/分",
+              "Value #H": "顺序扫描",
+              "Value #I": "索引扫描",
+              "Value #J": "插入",
+              "Value #K": "更新",
+              "Value #L": "删除"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "最近执行"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "总占用"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "数据"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "索引"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "净增长"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "按总占用、读写速率等排序。扫描次数和变更行数与 SQL 调用次数不同。使用表 ID 查看趋势。"
+    },
+    {
+      "id": 3,
+      "title": "慢 SQL ≥ 1000 ms · 次数和耗时",
+      "type": "table",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-database"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ql_count{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "count"
+        },
+        {
+          "refId": "B",
+          "expr": "ql_totalMs{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "totalMs"
+        },
+        {
+          "refId": "C",
+          "expr": "ql_avgMs{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "avgMs"
+        },
+        {
+          "refId": "D",
+          "expr": "ql_maxMs{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "maxMs"
+        },
+        {
+          "refId": "E",
+          "expr": "ql_lastAt{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "legendFormat": "lastAt"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "fingerprint": "指纹",
+              "template": "脱敏模板",
+              "Value #A": "次数",
+              "Value #B": "累计 ms",
+              "Value #C": "平均 ms",
+              "Value #D": "最大 ms",
+              "Value #E": "最近执行"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "最近执行"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeAsLocal"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "总占用"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "数据"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "索引"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "净增长"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              }
+            ]
+          }
+        ]
+      },
+      "description": "仅在采集状态完整时，空结果表示没有慢 SQL。"
+    },
+    {
+      "id": 4,
+      "title": "所选表容量 · 字节",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-database"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 27,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ql_trendbytes{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "legendFormat": "总占用"
+        }
+      ],
+      "transformations": [],
+      "timeFrom": "$window"
+    },
+    {
+      "id": 5,
+      "title": "所选表读写趋势",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "quantlab-database"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ql_trendscansPerMin{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "legendFormat": "扫描/分"
+        },
+        {
+          "refId": "B",
+          "expr": "ql_trendwritesPerMin{db=\"$db\",window=\"$window\",tableSort=\"$tableSort\",tableOrder=\"$tableOrder\",slowSort=\"$slowSort\",tablePage=\"$tablePage\",slowPage=\"$slowPage\",tableId=\"$tableId\"}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "quantlab-database"
+          },
+          "format": "time_series",
+          "instant": false,
+          "range": true,
+          "legendFormat": "写入行/分"
+        }
+      ],
+      "transformations": [],
+      "timeFrom": "$window"
+    }
+  ]
+}

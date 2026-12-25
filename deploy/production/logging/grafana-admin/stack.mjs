@@ -39,7 +39,7 @@ try {
       headers:{Authorization:'Bearer '+bearer,Origin:main,'X-QuantLab-Control':'1'},data:{mode:'embed'}
     })
     assert.equal(denied.status(),403)
-    for(const path of ['/api/dashboards/uid/quantlab-backtests','/api/ds/query','/d/quantlab-backtests/']){
+    for(const path of ['/api/dashboards/uid/quantlab-database','/api/dashboards/uid/quantlab-backtests','/api/ds/query','/d/quantlab-backtests/']){
       const response=await p.request.get(child+path)
       assert.ok([401,403].includes(response.status()),role+' '+path+' '+response.status())
     }
@@ -120,6 +120,10 @@ try {
   assert.ok(!frames.includes('sentinel_secret_token'),'raw diagnostic text leaked')
   console.log('PASS diagnostic log projection')
   assert.equal((await api('dashboards/uid/quantlab-tasks')).dashboard.uid, 'quantlab-tasks')
+  const dbBoard=(await api('dashboards/uid/quantlab-database')).dashboard
+  assert.equal(dbBoard.panels.length,5)
+  assert.ok(dbBoard.panels.every(p=>p.datasource.uid==='quantlab-database'))
+  assert.equal((await api('datasources/uid/quantlab-database')).name,'QuantLab Database')
   const uid = 'ql-copy'
   if (process.argv[2]) {
     assert.equal(

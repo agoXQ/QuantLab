@@ -1,0 +1,11 @@
+# Optional PG16 overlay, to be applied only in the authorized maintenance window.
+services:
+  postgresql:
+    image: quantlab-postgres-monitor:${DB_MONITOR_VERSION:?required}
+    build: ../../app/dbmonitor/pg
+    networks: [default, pg-monitor]
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=80", "-c", "work_mem=4MB", "-c", "compute_query_id=on", "-c", "shared_preload_libraries=${QL_PRELOAD_PREFIX:-}monitor"]
+networks:
+  pg-monitor:
+    name: quantlab-pg-monitor
+    internal: true

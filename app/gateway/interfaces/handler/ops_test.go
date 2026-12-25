@@ -39,9 +39,11 @@ func TestOpsAccess(t *testing.T) {
 			if ids == "7,9" {
 				call("GET", "access", "", 200, "true")
 				call("POST", "dashboard", "https://wrong", 403, "")
+				call("POST", "database", "https://wrong", 403, "")
 			} else {
 				call("GET", "access", "", 200, "false")
 				call("POST", "logs/search", "https://ql.example", 403, "")
+				call("POST", "database", "https://ql.example", 403, "")
 			}
 		}
 	}
@@ -60,12 +62,17 @@ func TestOpsSocketRollback(t *testing.T) {
 	t.Setenv("QUANTLAB_OPS_ORIGIN", "https://ql.example")
 	t.Setenv("QUANTLAB_OPS_VIEWER_IDS", "7")
 	up := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/database" {
+			fmt.Fprint(w, `{"code":0,"data":{"thresholdMs":1000}}`)
+			return
+		}
 		if strings.Contains(r.URL.String(), "QLOPS_PRIVATE") {
 			t.Error("query leaked")
 		}
 		fmt.Fprintf(w, `{"status":"success","data":{"result":[{"stream":{"kind":"task","environment":"production"},"values":[["%d","sync /path?key=QLOPS_PRIVATE"]]}]}}`, time.Now().Add(-time.Second).UnixNano())
 	}))
 	defer up.Close()
+	t.Setenv("QL_DB_MONITOR", up.URL)
 	ln, e := net.Listen("unix", path)
 	if e != nil {
 		t.Fatal(e)
@@ -77,9 +84,10 @@ func TestOpsSocketRollback(t *testing.T) {
 	actor := int64(0)
 	r.Use(func(c *gin.Context) { c.Set("gateway_caller_id", actor) })
 	NewHandler(&svc.ServiceContext{User: &mockQuotaUser{active: 1}}).registerOps(r.Group(""))
+	route := "/admin/observability/logs/search"
 	check := func(code int, body, expect string) {
 		w := httptest.NewRecorder()
-		req := httptest.NewRequest("POST", "/admin/observability/logs/search", strings.NewReader(body))
+		req := httptest.NewRequest("POST", route, strings.NewReader(body))
 		req.Header.Set("Origin", "https://ql.example")
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("X-QuantLab-Control", "1")
@@ -93,6 +101,10 @@ func TestOpsSocketRollback(t *testing.T) {
 	check(200, "{}", "sync /path")
 	check(200, `{"keyword":"QLOPS_PRIVATE"}`, `"items":[]`)
 	check(413, strings.Repeat("a", 17000), "")
+	route = "/admin/observability/database"
+	check(200, "{}", "thresholdMs")
+	check(400, `{"sql":"QLOPS_PRIVATE"}`, "INVALID_QUERY")
+	route = "/admin/observability/logs/search"
 	srv.Close()
 	check(502, "{}", "UPSTREAM")
 	t.Setenv("QUANTLAB_OPS_VIEWER_IDS", "")

@@ -53,6 +53,10 @@ def configure():
     for directory in ("datasources", "dashboards"):
         for path in (root / "provisioning" / directory).glob("*.yaml"):
             data = path.read_text().replace("  - name:", f"  - orgId: {org}\n    name:")
+            if directory == "datasources" and path.name == "database.yaml":
+                # The database feed belongs only to the explicitly authorized org.
+                (dest / directory / path.name).write_text(data)
+                continue
             if directory == "dashboards":
                 data = data.replace("name: QuantLab", "name: QuantLab Shared").replace(
                     "    options:", "    disableDeletion: true\n    options:")

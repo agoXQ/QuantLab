@@ -143,3 +143,24 @@ func TestHistoryUsesActualSamples(t *testing.T) {
 		t.Fatal("per-service series missing")
 	}
 }
+
+func TestDatabase(t *testing.T) {
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/database" || r.Method != "POST" {
+			t.Error("unexpected request")
+		}
+		fmt.Fprint(w, `{"code":0,"data":{"thresholdMs":1000}}`)
+	}))
+	defer backend.Close()
+	t.Setenv("QL_DB_MONITOR", backend.URL)
+	h := New("", "")
+	if w := post(h, "/database", "7", `{"window":"1h"}`); w.Code != 200 || !strings.Contains(w.Body.String(), "thresholdMs") {
+		t.Fatal(w.Code, w.Body)
+	}
+	if post(h, "/database", "", "{}").Code != 403 {
+		t.Fatal("anonymous")
+	}
+	if post(h, "/database", "7", `{"sql":"secret"}`).Code != 400 {
+		t.Fatal("unknown key")
+	}
+}

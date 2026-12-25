@@ -85,6 +85,9 @@ func (h *Handler) registerOps(r *gin.RouterGroup) {
 			return
 		}
 		path := "/dashboard"
+		if strings.HasSuffix(c.FullPath(), "/database") {
+			path = "/database"
+		}
 		if strings.HasSuffix(c.FullPath(), "/logs/search") {
 			path = "/logs/search"
 		}
@@ -113,5 +116,6 @@ func (h *Handler) registerOps(r *gin.RouterGroup) {
 	}
 	g.GET("/access", serve)
 	g.POST("/dashboard", serve)
+	g.POST("/database", serve)
 	g.POST("/logs/search", serve)
 }

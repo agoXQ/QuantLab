@@ -1,0 +1,42 @@
+# Optional overlay. Attach the PostgreSQL service to the dedicated pg-monitor network.
+x-monitor: &monitor
+  image: quantlab-db-monitor:${DB_MONITOR_VERSION:?required}
+  build: ../../../app/dbmonitor
+  restart: unless-stopped
+  user: "65534:65534"
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+services:
+  db-collector:
+    <<: *monitor
+    command: [collect]
+    networks: [pg-monitor]
+    environment:
+      PGHOST: postgresql
+      PGUSER: ql_monitor
+      PGPASSFILE: /run/ql.pgpass
+      PGCONNECT_TIMEOUT: "2"
+      QL_DATABASES: ${QL_DATABASES:?required}
+    volumes:
+      - /var/lib/quantlab-observability/database:/data
+      - ./secrets/ql.pgpass:/run/ql.pgpass:ro
+  db-monitor:
+    <<: *monitor
+    networks: [db-query]
+    environment:
+      QL_DATABASES: ${QL_DATABASES:?required}
+    volumes:
+      - /var/lib/quantlab-observability/database:/data:ro
+  ops-query:
+    networks: [default, db-query]
+    environment:
+      QL_DB_MONITOR: http://db-monitor:9109
+  grafana:
+    networks: [default, db-query]
+networks:
+  pg-monitor:
+    external: true
+    name: quantlab-pg-monitor
+  db-query:
+    internal: true

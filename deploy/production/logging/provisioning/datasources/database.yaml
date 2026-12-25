@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: QuantLab Database
+    uid: quantlab-database
+    type: prometheus
+    access: proxy
+    url: http://db-monitor:9109
+    editable: false
+    jsonData:
+      httpMethod: POST

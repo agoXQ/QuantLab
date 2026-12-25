@@ -90,6 +90,8 @@ func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 5500*time.Millisecond)
 	defer cancel()
 	switch r.Method + " " + r.URL.Path {
+	case "POST /database":
+		send(s.database(ctx, r))
 	case "POST /dashboard":
 		var q struct {
 			Window string
