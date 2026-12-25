@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"fmt"
+	"log"
 	"slices"
 	"time"
 
@@ -167,20 +168,34 @@ func (s Snapshot) universe(ctx context.Context, end string, codes []string) ([]S
 }
 
 func (s Snapshot) readDao(ctx context.Context, end string, limit int, codes []string, exclude string) ([]Stock, error) {
+	stocks, err := s.readWindow(ctx, end, limit, codes, exclude != "")
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(stocks, func(st Stock) bool { return st.Code == exclude }), nil
+}
+
+// Warm loads the largest selectable public window including MA20 history.
+func (s Snapshot) Warm(ctx context.Context) error {
+	_, err := s.readWindow(ctx, s.Date, 60+19, nil, true)
+	return err
+}
+
+func (s Snapshot) readWindow(ctx context.Context, end string, limit int, codes []string, candidates bool) ([]Stock, error) {
 	stocks, err := s.universe(ctx, end, codes)
 	if err != nil {
 		return nil, err
 	}
-	load := func() ([]Stock, error) { return stocks, s.fill(ctx, stocks, end, limit, exclude != "") }
-	if codes == nil && exclude != "" && s.Cache != nil {
-		stocks, err = s.Cache.get(ctx, s.windowKey(stocks, end, limit), load)
+	load := func() ([]Stock, error) { return stocks, s.fill(ctx, stocks, end, limit, candidates) }
+	if codes == nil && candidates && s.Cache != nil {
+		stocks, err = s.Cache.window(ctx, s.windowKey(stocks, end), limit, load)
 	} else {
 		stocks, err = load()
 	}
 	if err != nil {
 		return nil, err
 	}
-	return slices.DeleteFunc(stocks, func(st Stock) bool { return st.Code == exclude }), nil
+	return stocks, nil
 }
 
 const quoteSQL = `SELECT p.ts_code,coalesce(p.open,0)::float8,coalesce(p.high,0)::float8,coalesce(p.low,0)::float8,coalesce(p.close,0)::float8,
@@ -207,16 +222,48 @@ func (s Snapshot) fill(ctx context.Context, stocks []Stock, end string, limit in
 			continue
 		}
 		if !d.valid() {
-			return ErrMissing
+			// Do not require a revision that predates every remaining security.
+			// Any actual trade across the gap still fails closed.
+			keys := make([]string, 0, len(active))
+			for code := range active {
+				keys = append(keys, code)
+			}
+			var earlier bool
+			err := s.Tx.QueryRowContext(ctx, `SELECT EXISTS(
+    SELECT FROM unnest($1::text[]) u(code)
+    CROSS JOIN LATERAL (SELECT 1 FROM market_ingest.daily_price
+     WHERE source='daoshare' AND dataset='daily' AND ts_code=u.code
+       AND trade_date <= $2 AND vol>0 LIMIT 1) p)`, pq.Array(keys), d.date).Scan(&earlier)
+			if err != nil {
+				return err
+			}
+			if earlier {
+				return ErrMissing
+			}
+			break
 		}
-		// Small pools (also the tail after most symbols are complete) use one
-		// indexed lookup per symbol/date pair in a single round trip.
-		if len(active) <= 64 && len(d.factors) == 1 {
+		// A symbol-first range scan stops at the requested number of trades
+		// or the first listing. Never cross a partial revision or invalid day.
+		if (len(active) <= 64 || len(active) >= 512) && len(d.factors) == 1 {
+			// Do not read past the requested window when a pool is dense.
+			// Extra history is fetched only for symbols that still need it.
+			stop := len(s.days)
+			if len(active) >= 512 {
+				stop = min(stop, j+8)
+				for _, i := range active {
+					stop = min(stop, j+limit-len(stocks[i].Quotes))
+				}
+			}
 			k := j
-			for k < len(s.days) && k-j < limit && s.days[k].valid() && len(s.days[k].factors) == 1 {
+			for k < stop && s.days[k].valid() && len(s.days[k].factors) == 1 {
 				k++
 			}
-			if err := s.loadRange(ctx, s.days[j:k], stocks, active, limit, candidates, end); err != nil {
+			started, pending := time.Now(), len(active)
+			err := s.loadRange(ctx, s.days[j:k], stocks, active, limit, candidates, end)
+			if elapsed := time.Since(started); elapsed > 250*time.Millisecond {
+				log.Printf("pattern read offset=%d days=%d pending=%d remaining=%d elapsed=%s", j, k-j, pending, len(active), elapsed)
+			}
+			if err != nil {
 				return err
 			}
 			j = k - 1
@@ -303,20 +350,45 @@ func (s Snapshot) loadRange(ctx context.Context, days []publication, stocks []St
 		dates[i] = d.date
 		ids[i] = d.factors[0]
 	}
-	keys := make([]string, 0, len(active))
-	for k := range active {
-		keys = append(keys, k)
-	}
-	rows, err := s.Tx.QueryContext(ctx, `select p.ts_code,p.trade_date,
+	const fields = `select p.ts_code,p.trade_date,
  coalesce(p.open,0)::float8,coalesce(p.high,0)::float8,coalesce(p.low,0)::float8,coalesce(p.close,0)::float8,
- round(p.vol*100)::bigint,coalesce((f.payload->>'adj_factor')::float8,0)
- from unnest($1::date[],$2::bigint[]) as d(day,id)
- cross join unnest($3::text[]) as u(code)
- join lateral (select * from market_ingest.daily_price where source='daoshare' and dataset='daily'
- and ts_code=u.code and trade_date=d.day and vol>0 offset 0) p on true
+ round(p.vol*100)::bigint,`
+	args := []any{pq.Array(dates), pq.Array(ids)}
+	query := fields + `coalesce(p.factor,0)
+ from unnest($1::date[],$2::bigint[]) d(day,id)
+ cross join lateral (
+  select price.ts_code,price.trade_date,price.open,price.high,price.low,price.close,price.vol,
+         (rev.payload->>'adj_factor')::float8 factor
+  from market_ingest.daily_price price left join
+    (select object_code,payload from market_ingest.daily_revision_row where revision_id=d.id offset 0) rev
+    on rev.object_code=price.ts_code
+  where price.source='daoshare' and price.dataset='daily' and price.trade_date=d.day and price.vol>0
+  offset 0
+ ) p order by p.trade_date desc`
+	if len(active) <= 64 {
+		keys := make([]string, 0, len(active))
+		needed := make([]int64, 0, len(active))
+		for k, i := range active {
+			keys = append(keys, k)
+			needed = append(needed, int64(limit-len(stocks[i].Quotes)))
+		}
+		args = append(args, pq.Array(keys), dates[len(dates)-1], dates[0], pq.Array(needed))
+		query = fields + `coalesce((f.payload->>'adj_factor')::float8,0)
+ from unnest($3::text[],$6::bigint[]) as u(code,needed)
+ cross join lateral (
+   select trade_date,ts_code,open,high,low,close,vol,
+          ($2::bigint[])[array_position($1::date[],trade_date)] as factor_id
+   from market_ingest.daily_price
+   where source='daoshare' and dataset='daily' and ts_code=u.code
+     and trade_date between $4 and $5 and vol>0
+     and array_position($1::date[],trade_date) is not null
+   order by trade_date desc limit u.needed
+ ) p
  left join lateral (select payload from market_ingest.daily_revision_row
- where revision_id=d.id and object_code=u.code offset 0) f on true
- order by p.trade_date desc`, pq.Array(dates), pq.Array(ids), pq.Array(keys))
+ where revision_id=p.factor_id and object_code=p.ts_code offset 0) f on true
+ order by p.trade_date desc`
+	}
+	rows, err := s.Tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
 	}

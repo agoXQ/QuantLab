@@ -16,7 +16,7 @@ func TestWindowCache(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			v, e := c.get(context.Background(), [32]byte{1}, load)
+			v, e := c.window(context.Background(), [32]byte{1}, 49, load)
 			if e != nil || v[0].Code != "688017" {
 				t.Error("cache shared request state")
 			}
@@ -29,10 +29,10 @@ func TestWindowCache(t *testing.T) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if _, e := c.get(ctx, [32]byte{1}, load); e != context.Canceled {
+	if _, e := c.window(ctx, [32]byte{1}, 49, load); e != context.Canceled {
 		t.Fatal(e)
 	}
-	if _, e := c.get(context.Background(), [32]byte{2}, load); e != nil || calls.Load() != 2 {
+	if _, e := c.window(context.Background(), [32]byte{2}, 49, load); e != nil || calls.Load() != 2 {
 		t.Fatal("stale")
 	}
 }

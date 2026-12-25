@@ -15,18 +15,25 @@ type WindowCache struct {
 	mu      sync.Mutex
 	key     [32]byte
 	stocks  []Stock
+	depth   int
 	loading chan struct{}
 }
 
-func (c *WindowCache) get(ctx context.Context, k [32]byte, load func() ([]Stock, error)) ([]Stock, error) {
+func (c *WindowCache) window(ctx context.Context, k [32]byte, depth int, load func() ([]Stock, error)) ([]Stock, error) {
 	for {
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
 		c.mu.Lock()
-		if c.stocks != nil && c.key == k {
+		if c.stocks != nil && c.key == k && c.depth >= depth {
 			out := slices.Clone(c.stocks)
 			c.mu.Unlock()
+			for i := range out {
+				q := out[i].Quotes
+				if len(q) > depth {
+					out[i].Quotes = q[len(q)-depth:]
+				}
+			}
 			return out, nil
 		}
 		if wait := c.loading; wait != nil {
@@ -50,6 +57,7 @@ func (c *WindowCache) get(ctx context.Context, k [32]byte, load func() ([]Stock,
 			err = ctx.Err()
 		}
 		if err == nil && size <= 48<<20 {
+			c.depth = depth
 			c.key = k
 			c.stocks = slices.Clone(out)
 		}
@@ -59,9 +67,9 @@ func (c *WindowCache) get(ctx context.Context, k [32]byte, load func() ([]Stock,
 		return out, err
 	}
 }
-func (s Snapshot) windowKey(stocks []Stock, end string, limit int) [32]byte {
+func (s Snapshot) windowKey(stocks []Stock, end string) [32]byte {
 	h := sha256.New()
-	fmt.Fprintln(h, "daoshare-v1", s.Batch, end, limit)
+	fmt.Fprintln(h, "daoshare-v2", s.Batch, end)
 	for _, v := range stocks {
 		fmt.Fprintf(h, "%q %q %q\n", v.Code, v.Name, v.symbol)
 	}

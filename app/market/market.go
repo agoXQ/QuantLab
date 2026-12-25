@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"net/http"
@@ -31,15 +32,21 @@ func main() {
 	conf.MustLoad(*configFile, &c)
 	ctx := svc.NewServiceContext(c)
 
+	// Start one bounded public cache refresher, independent of user connections.
+	warmCtx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	patterns := server.NewPatternServer(ctx.DB)
+	patterns.FactorSource = "daoshare"
+	patterns.SampleVersion = c.PatternSampleVersion
+	if ctx.DB != nil {
+		go patterns.RefreshPatterns(warmCtx)
+	}
 	// gRPC server.
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		pb.RegisterMarketDataServiceServer(grpcServer, server.NewMarketDataServiceServer(ctx))
 		pb.RegisterMarketDashboardServiceServer(grpcServer, server.NewDashboardServer(ctx.DB))
 		pb.RegisterMarketResearchServiceServer(grpcServer, server.NewResearchServer(ctx.DB))
 		pb.RegisterAccountFormulaServiceServer(grpcServer, server.NewAccountFormulaServer(ctx.DB))
-		patterns := server.NewPatternServer(ctx.DB)
-		patterns.FactorSource = "daoshare"
-		patterns.SampleVersion = c.PatternSampleVersion
 		pb.RegisterPatternServiceServer(grpcServer, patterns)
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
 			reflection.Register(grpcServer)

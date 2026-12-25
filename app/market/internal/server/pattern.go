@@ -274,3 +274,37 @@ func (s *PatternServer) run(ctx context.Context, p *pb.PatternPreview, q *pb.Pat
 	out["items"] = items[:min(50, len(items))]
 	return result(out)
 }
+
+// WarmPattern shares the same snapshot checks and single flight as Screen.
+// It never loads a user's watchlist or holds a transaction between refreshes.
+func (s *PatternServer) WarmPattern(ctx context.Context) error {
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	snap := store.Snapshot{Tx: tx, FactorSource: "daoshare", Cache: &s.cache}
+	if err = snap.Ready(ctx); err != nil {
+		return err
+	}
+	return snap.Warm(ctx)
+}
+
+func (s *PatternServer) RefreshPatterns(ctx context.Context) {
+	for ctx.Err() == nil {
+		begin := time.Now()
+		attempt, cancel := context.WithTimeout(ctx, 30*time.Second)
+		err := s.WarmPattern(attempt)
+		cancel()
+		if err != nil {
+			log.Printf("pattern refresh failed after %v: %v", time.Since(begin), err)
+		} else if time.Since(begin) > time.Second {
+			log.Printf("pattern refresh complete in %v", time.Since(begin))
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(time.Minute):
+		}
+	}
+}
