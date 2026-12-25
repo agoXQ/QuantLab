@@ -24,6 +24,7 @@ import (
 type PatternServer struct {
 	pb.UnimplementedPatternServiceServer
 	db            *sql.DB
+	cache         store.WindowCache
 	SampleVersion string
 	FactorSource  string
 	slots         chan struct{}
@@ -109,7 +110,12 @@ func (s *PatternServer) run(ctx context.Context, p *pb.PatternPreview, q *pb.Pat
 		return nil, unavailable(ctx, e)
 	}
 	defer tx.Rollback()
-	snap := store.Snapshot{Tx: tx, Version: version, Sample: p.Sample, FactorSource: s.FactorSource}
+	source := s.FactorSource
+	if !p.Sample && (source == "" || source == "daoshare") {
+		source = "daoshare"
+		version = source
+	}
+	snap := store.Snapshot{Cache: &s.cache, Tx: tx, Version: version, Sample: p.Sample, FactorSource: source}
 	if e = snap.Ready(ctx); e != nil {
 		return nil, unavailable(ctx, e)
 	}
@@ -126,7 +132,7 @@ func (s *PatternServer) run(ctx context.Context, p *pb.PatternPreview, q *pb.Pat
 		return nil, invalid("该证券没有可用日线")
 	}
 	ref := stocks[0]
-	raw := ref.Bars
+	raw := ref.History()
 	// Never join two disjoint stretches across a missing adjustment factor.
 	for i := len(raw) - 1; i >= 0; i-- {
 		if raw[i].AdjFactor <= 0 {
@@ -146,7 +152,9 @@ func (s *PatternServer) run(ctx context.Context, p *pb.PatternPreview, q *pb.Pat
 	revision := fmt.Sprintf("%x", hash.Sum(nil))
 	offset := max(0, len(raw)-120)
 	out := map[string]any{"source": version, "sample": p.Sample, "as_of": snap.Date, "revision": revision, "reference": window{code, ref.Name, preview[offset:]}, "algorithm_version": "v1"}
-	if snap.Batch != "" {
+	if source == "daoshare" && !p.Sample {
+		out["factor_source"] = "daoshare"
+	} else if snap.Batch != "" {
 		out["factor_source"] = "baostock"
 		out["snapshot"] = snap.Batch
 		out["covered"] = snap.Covered
@@ -223,6 +231,7 @@ func (s *PatternServer) run(ctx context.Context, p *pb.PatternPreview, q *pb.Pat
 		if ctx.Err() != nil {
 			return nil, status.FromContextError(ctx.Err()).Err()
 		}
+		c.Bars = c.History()
 		l := len(c.Bars)
 		if l == 0 || store.Day(c.Bars[l-1].TradeDate) != snap.Date {
 			skipped["suspended"]++

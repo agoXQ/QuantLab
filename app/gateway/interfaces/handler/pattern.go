@@ -4,12 +4,14 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"time"
 
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 	"github.com/gin-gonic/gin"
+	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/protobuf/encoding/protojson"
 )
 
@@ -23,7 +25,7 @@ func (h *Handler) patternRequest(c *gin.Context) {
 	var r *pb.PatternResult
 	var err error
 	if c.Request.Method == http.MethodGet {
-		r, err = client.Preview(ctx, &pb.PatternPreview{StockCode: c.Query("stock_code"), End: c.Query("end"), Sample: c.Query("sample") == "true"})
+		r, err = client.Preview(ctx, &pb.PatternPreview{StockCode: c.Query("stock_code"), End: c.Query("end"), Sample: c.Query("sample") == "true"}, zrpc.WithCallTimeout(2500*time.Millisecond))
 	} else {
 		body, e := io.ReadAll(http.MaxBytesReader(c.Writer, c.Request.Body, 128<<10))
 		q := new(pb.PatternQuery)
@@ -35,7 +37,7 @@ func (h *Handler) patternRequest(c *gin.Context) {
 			response.Error(c, 401, errors.ErrUnauthorized)
 			return
 		}
-		r, err = client.Screen(ctx, q)
+		r, err = client.Screen(ctx, q, zrpc.WithCallTimeout(5500*time.Millisecond))
 	}
 	if err != nil {
 		grpcErr(c, err)

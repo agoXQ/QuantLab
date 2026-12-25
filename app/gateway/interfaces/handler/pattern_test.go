@@ -2,15 +2,21 @@ package handler
 
 import (
 	"context"
+	"net/http"
 	"net/http/httptest"
+	"os"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/gin-gonic/gin"
+	"github.com/zeromicro/go-zero/zrpc"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
 )
 
@@ -55,5 +61,52 @@ func TestPatternWatchlistInput(t *testing.T) {
 		if w.Code != tc.want {
 			t.Errorf("got %d want %d", w.Code, tc.want)
 		}
+	}
+}
+
+type optionClient struct {
+	pb.PatternServiceClient
+	got []grpc.CallOption
+}
+
+func (c *optionClient) Preview(ctx context.Context, q *pb.PatternPreview, opts ...grpc.CallOption) (*pb.PatternResult, error) {
+	c.got = opts
+	return &pb.PatternResult{Json: []byte("{}")}, nil
+}
+func (c *optionClient) Screen(ctx context.Context, q *pb.PatternQuery, opts ...grpc.CallOption) (*pb.PatternResult, error) {
+	c.got = opts
+	return &pb.PatternResult{Json: []byte("{}")}, nil
+}
+func TestPatternCallBudget(t *testing.T) {
+	c := new(optionClient)
+	r := gin.New()
+	NewHandler(&svc.ServiceContext{Pattern: c}).registerMarkets(r.Group("/api/v1"))
+	for _, v := range []struct {
+		method, path string
+		ms           int
+	}{{"GET", "bars", 2500}, {"POST", "screen", 5500}} {
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, httptest.NewRequest(v.method, "/api/v1/markets/pattern-"+v.path, strings.NewReader("{}")))
+		if w.Code != 200 || !slices.Contains(c.got, zrpc.WithCallTimeout(time.Duration(v.ms)*time.Millisecond)) {
+			t.Errorf("missing %dms timeout", v.ms)
+		}
+	}
+}
+
+func TestPatternHTTPFixture(t *testing.T) {
+	if os.Getenv("PATTERN_BROWSER_FIXTURE") != "1" {
+		t.Skip("manual browser fixture")
+	}
+	conn, err := grpc.NewClient("127.0.0.1:56550", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	r := gin.New()
+	NewHandler(&svc.ServiceContext{Pattern: pb.NewPatternServiceClient(conn)}).registerMarkets(r.Group("/api/v1"))
+	server := &http.Server{Addr: "127.0.0.1:56551", Handler: r, ReadHeaderTimeout: time.Second}
+	time.AfterFunc(12*time.Minute, func() { server.Close() })
+	if err = server.ListenAndServe(); err != http.ErrServerClosed {
+		t.Fatal(err)
 	}
 }

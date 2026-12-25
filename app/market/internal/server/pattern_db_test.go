@@ -38,6 +38,7 @@ func TestPatternDatabase(t *testing.T) {
 	}
 	ctx := context.Background()
 	s := NewPatternServer(db)
+	s.FactorSource = "tushare" // Explicit legacy fixture, never the formal default.
 	p := &pb.PatternPreview{StockCode: "000001"}
 	prev, err := s.Preview(ctx, p)
 	if err != nil {

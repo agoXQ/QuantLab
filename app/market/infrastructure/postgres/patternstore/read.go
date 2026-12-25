@@ -12,6 +12,8 @@ import (
 )
 
 type Snapshot struct {
+	Cache               *WindowCache
+	days                []publication
 	Tx                  *sql.Tx
 	Version             string
 	Date                string
@@ -20,6 +22,8 @@ type Snapshot struct {
 	Covered, Total      int
 }
 type Stock struct {
+	symbol     string
+	Quotes     []Quote
 	Code, Name string
 	Bars       []*marketbar.MarketBar
 }
@@ -31,6 +35,8 @@ func (s *Snapshot) Ready(ctx context.Context) error {
 		return s.Tx.QueryRowContext(ctx, "SELECT trade_date::text FROM market_bar WHERE data_version=$1 AND period='day' ORDER BY trade_date DESC LIMIT 1", s.Version).Scan(&s.Date)
 	}
 	switch s.FactorSource {
+	case "daoshare":
+		return s.prepareDao(ctx)
 	case "baostock":
 		err := s.Tx.QueryRowContext(ctx, `WITH d AS (
     SELECT trade_date,bar_count FROM market_sync_day WHERE dataset=$1 ORDER BY trade_date DESC LIMIT 1)
@@ -78,6 +84,9 @@ func (s Snapshot) Watch(ctx context.Context, owner int64) ([]string, error) {
 
 // A lateral index scan bounds the volume per security, including suspended stocks.
 func (s Snapshot) Read(ctx context.Context, end string, limit int, codes []string, exclude string) ([]Stock, error) {
+	if !s.Sample && s.FactorSource == "daoshare" {
+		return s.readDao(ctx, end, limit, codes, exclude)
+	}
 	factor, completed, join := "b.adj_factor", "", ""
 	if !s.Sample {
 		factor = "a.adj_factor"

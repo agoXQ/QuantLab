@@ -38,7 +38,7 @@ func main() {
 		pb.RegisterMarketResearchServiceServer(grpcServer, server.NewResearchServer(ctx.DB))
 		pb.RegisterAccountFormulaServiceServer(grpcServer, server.NewAccountFormulaServer(ctx.DB))
 		patterns := server.NewPatternServer(ctx.DB)
-		patterns.FactorSource = c.PatternFactorSource
+		patterns.FactorSource = "daoshare"
 		patterns.SampleVersion = c.PatternSampleVersion
 		pb.RegisterPatternServiceServer(grpcServer, patterns)
 		if c.Mode == service.DevMode || c.Mode == service.TestMode {
