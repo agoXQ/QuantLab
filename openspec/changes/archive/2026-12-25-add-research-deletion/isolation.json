@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "change": "add-research-deletion",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-research-deletion",
+          "generation": 1,
+          "base": "1112ebf7438a46c666620f98e6a54dd2c1d243a8",
+          "path": "/Users/agoxq/.codex/worktrees/ql-delete-1225/QuantLab",
+          "branch": "codex/add-research-deletion-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-research-deletion"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-research-deletion",
+          "generation": 2,
+          "base": "a081fc0a559b3ad35e3644c6b2af399f67507e6b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-delete-1225-r2/QuantLab",
+          "branch": "codex/add-research-deletion-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-research-deletion",
+          "reason": "保留已上线的模拟盘发布保障，按最新 dev 分别换代并仅移植已验收的删除功能"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "c7249f5830aebcaf8bc6220f72a527a9b0f297a0",
+          "tree": "ef6e6d5bbe3e38af4556c671e2ed8e3e7f682fa4",
+          "digest": "d64446c5e45711f9005c8ada9fb775b839177a0f41bfdfe41adb7d81026b044a",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-add-research-deletion-c7249f5-test-1",
+          "run": 1
+        },
+        {
+          "commit": "c7249f5830aebcaf8bc6220f72a527a9b0f297a0",
+          "tree": "ef6e6d5bbe3e38af4556c671e2ed8e3e7f682fa4",
+          "digest": "d64446c5e45711f9005c8ada9fb775b839177a0f41bfdfe41adb7d81026b044a",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-add-research-deletion-c7249f5-build-2",
+          "run": 2
+        },
+        {
+          "commit": "03f25c85ffd33a7066a6a3c0218e480adb412116",
+          "tree": "4e1b23c13638275ae468b34ee552ef438e331fe2",
+          "digest": "d64446c5e45711f9005c8ada9fb775b839177a0f41bfdfe41adb7d81026b044a",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-add-research-deletion-03f25c8-test-3",
+          "run": 3
+        },
+        {
+          "commit": "03f25c85ffd33a7066a6a3c0218e480adb412116",
+          "tree": "4e1b23c13638275ae468b34ee552ef438e331fe2",
+          "digest": "d64446c5e45711f9005c8ada9fb775b839177a0f41bfdfe41adb7d81026b044a",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-add-research-deletion-03f25c8-build-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "03f25c85ffd33a7066a6a3c0218e480adb412116",
+          "base": "a081fc0a559b3ad35e3644c6b2af399f67507e6b",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -count=1 -v ./app/strategy/... ./app/portfolio/... ./app/backtest/... ./app/gateway/... ./pkg/researchref and go vet on the same packages, DB fixtures per test-report.md",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o bin/ ./app/strategy ./app/portfolio ./app/backtest ./app/gateway && COPYFILE_DISABLE=1 tar -czf services.tar.gz bin bin.sha256",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "services.tar.gz",
+          "artifact": "1a3195afdac1dd0871bfadc8dbf5bdc70d34558b60096a1a57beb7ccae057bdb",
+          "environment": "prod",
+          "attempt": "deletion-03f25c8-688a6b4-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执及冒烟 2026-12-25T23:46:12+08:00 /opt/quantlab/backups/deletion-03f25c8-688a6b4-01/verified"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-research-deletion",
+          "generation": 1,
+          "base": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "path": "/Users/agoxq/.codex/worktrees/ql-delete-1225/QuantLab-FE",
+          "branch": "codex/add-research-deletion-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-research-deletion"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-research-deletion",
+          "generation": 2,
+          "base": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-delete-1225-r2/QuantLab-FE",
+          "branch": "codex/add-research-deletion-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-research-deletion",
+          "reason": "保留已上线的模拟盘发布保障，按最新 dev 分别换代并仅移植已验收的删除功能"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "b1ed809cf941906310424ef525bfd62efd2c6153",
+          "tree": "5a8389bfe4892a2780017437af586f461acf7e7e",
+          "digest": "4d7382a43d5a79722d3d6a21aeb761611ad6fcdb27767611375c7058bc0877f1",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-research-deletion-b1ed809-test-1",
+          "run": 1
+        },
+        {
+          "commit": "b1ed809cf941906310424ef525bfd62efd2c6153",
+          "tree": "5a8389bfe4892a2780017437af586f461acf7e7e",
+          "digest": "4d7382a43d5a79722d3d6a21aeb761611ad6fcdb27767611375c7058bc0877f1",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-research-deletion-b1ed809-build-2",
+          "run": 2
+        },
+        {
+          "commit": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "tree": "c5f423bb26c5c6477e92e737a8a68afcd1df80fc",
+          "digest": "4d7382a43d5a79722d3d6a21aeb761611ad6fcdb27767611375c7058bc0877f1",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-add-research-deletion-688a6b4-test-3",
+          "run": 3
+        },
+        {
+          "commit": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "tree": "c5f423bb26c5c6477e92e737a8a68afcd1df80fc",
+          "digest": "4d7382a43d5a79722d3d6a21aeb761611ad6fcdb27767611375c7058bc0877f1",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-add-research-deletion-688a6b4-build-4",
+          "run": 4
+        },
+        {
+          "commit": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "tree": "c5f423bb26c5c6477e92e737a8a68afcd1df80fc",
+          "digest": "4d7382a43d5a79722d3d6a21aeb761611ad6fcdb27767611375c7058bc0877f1",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-add-research-deletion-688a6b4-test-5",
+          "run": 5
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "base": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "testRun": 5,
+          "buildRun": 4,
+          "testCommand": "npm ci --offline && npm run lint && npm run build && node --test scripts/research.test.mjs scripts/forward-*.test.mjs and node scripts/deletion.browser.mjs on Vite",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz dist web.sha256",
+          "dependencyLock": "package-lock.json sha256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "web.tar.gz",
+          "artifact": "09cd48a9d3f66f4c8522aaf96e1b652c766185a33b6f6de93d6a303c2af4d539",
+          "environment": "prod",
+          "attempt": "deletion-03f25c8-688a6b4-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 生产回执及冒烟 2026-12-25T23:46:12+08:00 /opt/quantlab/backups/deletion-03f25c8-688a6b4-01/verified"
+        }
+      ]
+    }
+  }
+}
