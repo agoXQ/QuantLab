@@ -1,0 +1,39 @@
+=== RUN   TestPatternColdProbe
+    pattern_cold_test.go:164: preview 22.075166ms
+    pattern_cold_test.go:180: cold 612.638833ms 5850 5560 map[history:16 suspended:274] 452
+    pattern_cold_test.go:145: warm 760.667583ms <nil>
+    pattern_cold_test.go:194: watchlist 10 9.308417ms
+    pattern_cold_test.go:201: sample 1 preview 5.060542ms screen 69.237791ms
+    pattern_cold_test.go:201: sample 2 preview 4.769083ms screen 74.013417ms
+    pattern_cold_test.go:201: sample 3 preview 5.770334ms screen 65.570625ms
+    pattern_cold_test.go:201: sample 4 preview 8.463542ms screen 71.063625ms
+    pattern_cold_test.go:201: sample 5 preview 10.692292ms screen 71.178666ms
+    pattern_cold_test.go:201: sample 6 preview 10.55425ms screen 68.155333ms
+    pattern_cold_test.go:201: sample 7 preview 9.083542ms screen 118.614041ms
+    pattern_cold_test.go:201: sample 8 preview 15.426375ms screen 94.362875ms
+    pattern_cold_test.go:201: sample 9 preview 18.795041ms screen 103.781875ms
+    pattern_cold_test.go:201: sample 10 preview 12.846875ms screen 104.297459ms
+    pattern_cold_test.go:201: sample 11 preview 10.440125ms screen 77.433208ms
+    pattern_cold_test.go:201: sample 12 preview 7.609666ms screen 82.430459ms
+    pattern_cold_test.go:201: sample 13 preview 5.334208ms screen 74.077167ms
+    pattern_cold_test.go:201: sample 14 preview 5.847084ms screen 70.1145ms
+    pattern_cold_test.go:201: sample 15 preview 9.47575ms screen 89.484084ms
+    pattern_cold_test.go:201: sample 16 preview 7.128125ms screen 86.038625ms
+    pattern_cold_test.go:201: sample 17 preview 12.213583ms screen 79.203416ms
+    pattern_cold_test.go:201: sample 18 preview 12.557166ms screen 81.466667ms
+    pattern_cold_test.go:201: sample 19 preview 10.180625ms screen 78.069583ms
+    pattern_cold_test.go:201: sample 20 preview 11.045417ms screen 112.364083ms
+    pattern_cold_test.go:201: sample 21 preview 24.673542ms screen 120.506542ms
+    pattern_cold_test.go:201: sample 22 preview 11.34825ms screen 107.666167ms
+    pattern_cold_test.go:201: sample 23 preview 14.900708ms screen 96.950542ms
+    pattern_cold_test.go:201: sample 24 preview 13.077667ms screen 103.195959ms
+    pattern_cold_test.go:201: sample 25 preview 10.5605ms screen 88.927875ms
+    pattern_cold_test.go:201: sample 26 preview 10.304459ms screen 97.110875ms
+    pattern_cold_test.go:201: sample 27 preview 10.662584ms screen 86.2555ms
+    pattern_cold_test.go:201: sample 28 preview 9.622333ms screen 93.640667ms
+    pattern_cold_test.go:201: sample 29 preview 9.966959ms screen 90.515375ms
+    pattern_cold_test.go:201: sample 30 preview 7.901417ms screen 84.467875ms
+    pattern_cold_test.go:204: preview P95 18.795041ms
+    pattern_cold_test.go:206: 30 distinct warm P95 118.614041ms max 120.506542ms
+--- PASS: TestPatternColdProbe (4.47s)
+PASS

@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "change": "add-pattern-screening",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-pattern-screening",
+          "generation": 1,
+          "base": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "path": "/Users/agoxq/.codex/worktrees/pattern-5df1e93/QuantLab-FE",
+          "branch": "codex/add-pattern-screening-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-pattern-screening",
+          "generation": 2,
+          "base": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-pattern-6342eac-v2/QuantLab-FE",
+          "branch": "codex/add-pattern-screening-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening",
+          "reason": "保留已上线的模拟交易入口，按 a081fc0 和 6342eac 重新整合形态选股并复验"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-pattern-screening",
+          "generation": 3,
+          "base": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "path": "/Users/agoxq/.codex/worktrees/ql-pattern-688a6b4-v3/QuantLab-FE",
+          "branch": "codex/add-pattern-screening-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening",
+          "reason": "保留策略与回测删除功能"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "66fba2e327c606de463c39b96ed2a4039dadd1c7",
+          "tree": "ea1507103fd8d6af32e4322db2ae9ca018cfffc5",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-pattern-screening-66fba2e-test-1",
+          "run": 1
+        },
+        {
+          "commit": "66fba2e327c606de463c39b96ed2a4039dadd1c7",
+          "tree": "ea1507103fd8d6af32e4322db2ae9ca018cfffc5",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-add-pattern-screening-66fba2e-build-2",
+          "run": 2
+        },
+        {
+          "commit": "66fba2e327c606de463c39b96ed2a4039dadd1c7",
+          "tree": "ea1507103fd8d6af32e4322db2ae9ca018cfffc5",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 1,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-66fba2e-test-3",
+          "run": 3
+        },
+        {
+          "commit": "66fba2e327c606de463c39b96ed2a4039dadd1c7",
+          "tree": "ea1507103fd8d6af32e4322db2ae9ca018cfffc5",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 1,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-66fba2e-build-4",
+          "run": 4
+        },
+        {
+          "commit": "6aa10dc804cbd9493540a8f171310bd5f7e54dc2",
+          "tree": "a696193b0326e37abf30c3e76c13cd6a01831155",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-6aa10dc-test-5",
+          "run": 5
+        },
+        {
+          "commit": "6aa10dc804cbd9493540a8f171310bd5f7e54dc2",
+          "tree": "a696193b0326e37abf30c3e76c13cd6a01831155",
+          "digest": "348bfcc98f7254b11f9b8a94f781da5980de55159d9602bfad217f73f869b392",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-6aa10dc-build-6",
+          "run": 6
+        },
+        {
+          "commit": "535e5754e52fe98cb47097e20dca0bac3aff1baf",
+          "tree": "389645d1d3a84ef03e91b0ab56629c236eedc9ab",
+          "digest": "d7ae50badf1a204bb16dc70a6cd7f6dc991e247962aeceb39d0511e03d583bf3",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-535e575-test-7",
+          "run": 7
+        },
+        {
+          "commit": "535e5754e52fe98cb47097e20dca0bac3aff1baf",
+          "tree": "389645d1d3a84ef03e91b0ab56629c236eedc9ab",
+          "digest": "d7ae50badf1a204bb16dc70a6cd7f6dc991e247962aeceb39d0511e03d583bf3",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-535e575-build-8",
+          "run": 8
+        },
+        {
+          "commit": "0db737b347b1c0406b416780186a6b2e79389b20",
+          "tree": "4994f2074a03389aa225e255f9cefa559b0d111c",
+          "digest": "d7ae50badf1a204bb16dc70a6cd7f6dc991e247962aeceb39d0511e03d583bf3",
+          "generation": 3,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-0db737b-test-9",
+          "run": 9
+        },
+        {
+          "commit": "0db737b347b1c0406b416780186a6b2e79389b20",
+          "tree": "4994f2074a03389aa225e255f9cefa559b0d111c",
+          "digest": "d7ae50badf1a204bb16dc70a6cd7f6dc991e247962aeceb39d0511e03d583bf3",
+          "generation": 3,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-FE-0db737b-build-10",
+          "run": 10
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "535e5754e52fe98cb47097e20dca0bac3aff1baf",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "npm run lint && node --test scripts/pattern.test.mjs scripts/forward*.test.mjs && node scripts/pattern-browser.mjs",
+          "buildCommand": "npm run build && COPYFILE_DISABLE=1 tar -czf pattern-fe.tar.gz dist",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "pattern-fe.tar.gz",
+          "artifact": "72396141c8039641c45e93ea976fabbe0f6437ef43057e4da8bd148774c396a5",
+          "base": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "pattern-bb71b33-535e575-01",
+          "status": "failed",
+          "smoke": "fail",
+          "receipt": "release.md 2026-12-25 pattern-bb71b33-535e575-01 23:33:29–23:36:31 CST",
+          "recovery": "已回滚并比对备份。forward-restore-6342eac-01 f6ea46fc"
+        },
+        {
+          "commit": "0db737b347b1c0406b416780186a6b2e79389b20",
+          "testRun": 9,
+          "buildRun": 10,
+          "testCommand": "npm run lint && node --test scripts/pattern.test.mjs scripts/forward*.test.mjs && node scripts/pattern-browser.mjs",
+          "buildCommand": "npm run build && COPYFILE_DISABLE=1 tar -czf pattern-fe.tar.gz dist",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "pattern-fe.tar.gz",
+          "artifact": "ac25c8edbf312ed82f4e8eda9c0bdb9b3e50f18d7b56a6e17f7d72a3eb2bc810",
+          "base": "688a6b4da061f02cd81ba9c343ac28a6b2d6c032",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "pattern-0b6b70a-0db737b-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-26 CST 成功回执 pattern-0b6b70a-0db737b-01"
+        }
+      ]
+    },
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-pattern-screening",
+          "generation": 1,
+          "base": "1112ebf7438a46c666620f98e6a54dd2c1d243a8",
+          "path": "/Users/agoxq/.codex/worktrees/ql-pattern-1112ebf/QuantLab",
+          "branch": "codex/add-pattern-screening-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-pattern-screening",
+          "generation": 2,
+          "base": "a081fc0a559b3ad35e3644c6b2af399f67507e6b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-pattern-a081fc0-v2/QuantLab",
+          "branch": "codex/add-pattern-screening-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening",
+          "reason": "保留已上线的模拟交易入口，按 a081fc0 和 6342eac 重新整合形态选股并复验"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-pattern-screening",
+          "generation": 3,
+          "base": "e82f9dbf78f1fdb603a0277d5f4e01ce8ccfefb3",
+          "path": "/Users/agoxq/.codex/worktrees/ql-pattern-e82f9db-v3/QuantLab",
+          "branch": "codex/add-pattern-screening-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-pattern-screening",
+          "reason": "保留策略与回测删除功能"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "0d6c9d0e0f9e19299d2c0eba457a5cc2520394fc",
+          "tree": "db80e8773998128ab2aaf40ee26e090c779a21cb",
+          "digest": "3601d345bbda3077689c94054f3c9bcd3f03a09d2b38c678bd259331222d8374",
+          "generation": 1,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-0d6c9d0-test-1",
+          "run": 1
+        },
+        {
+          "commit": "0d6c9d0e0f9e19299d2c0eba457a5cc2520394fc",
+          "tree": "db80e8773998128ab2aaf40ee26e090c779a21cb",
+          "digest": "3601d345bbda3077689c94054f3c9bcd3f03a09d2b38c678bd259331222d8374",
+          "generation": 1,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-0d6c9d0-build-2",
+          "run": 2
+        },
+        {
+          "commit": "bb71b33a4ce728c3e188d5db7510b02de097c424",
+          "tree": "9ec2bd4145b852a80f98596ac15c196ff8387258",
+          "digest": "3601d345bbda3077689c94054f3c9bcd3f03a09d2b38c678bd259331222d8374",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-bb71b33-test-3",
+          "run": 3
+        },
+        {
+          "commit": "bb71b33a4ce728c3e188d5db7510b02de097c424",
+          "tree": "9ec2bd4145b852a80f98596ac15c196ff8387258",
+          "digest": "3601d345bbda3077689c94054f3c9bcd3f03a09d2b38c678bd259331222d8374",
+          "generation": 2,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-bb71b33-build-4",
+          "run": 4
+        },
+        {
+          "commit": "0b6b70a958ab2d209e1f43dfacfb0d52448cbee7",
+          "tree": "7ad7a818a0ad9c2b400f931195867e0785dca0be",
+          "digest": "94769fe0593966f5680cc2bbd0ef13890900443726b035a3206e25c74fa66218",
+          "generation": 3,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-0b6b70a-test-5",
+          "run": 5
+        },
+        {
+          "commit": "0b6b70a958ab2d209e1f43dfacfb0d52448cbee7",
+          "tree": "7ad7a818a0ad9c2b400f931195867e0785dca0be",
+          "digest": "94769fe0593966f5680cc2bbd0ef13890900443726b035a3206e25c74fa66218",
+          "generation": 3,
+          "path": "/private/tmp/add-pattern-screening-QuantLab-0b6b70a-build-6",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "bb71b33a4ce728c3e188d5db7510b02de097c424",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "go test -count=1 -json ./app/market/... ./app/gateway/...",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/market ./app/market && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf pattern-services.tar.gz dist",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "file": "pattern-services.tar.gz",
+          "artifact": "41a4468bb11190e98f2c81e22933b50d968985c6c88abb2ec55c179e21a24a00",
+          "base": "a081fc0a559b3ad35e3644c6b2af399f67507e6b",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "pattern-bb71b33-535e575-01",
+          "status": "failed",
+          "smoke": "fail",
+          "receipt": "release.md 2026-12-25 pattern-bb71b33-535e575-01 23:33:29–23:36:31 CST",
+          "recovery": "已回滚并比对备份。market ec099536 gateway ddb7f470"
+        },
+        {
+          "commit": "0b6b70a958ab2d209e1f43dfacfb0d52448cbee7",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "go test -count=1 -json ./app/market/... ./app/gateway/...",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/market ./app/market && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf pattern-services.tar.gz dist",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "file": "pattern-services.tar.gz",
+          "artifact": "37642bad4da151766bd81cad12304f549a634a57ab88eca4c65a395a7c9ecb7b",
+          "base": "e82f9dbf78f1fdb603a0277d5f4e01ce8ccfefb3",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "pattern-0b6b70a-0db737b-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-26 CST 成功回执 pattern-0b6b70a-0db737b-01"
+        }
+      ]
+    }
+  }
+}

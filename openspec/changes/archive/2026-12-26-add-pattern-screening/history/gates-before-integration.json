@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "change": "add-pattern-screening",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "reference": "用户对形态选股 PRD v1 回复“通过”",
+      "date": "2026-12-12",
+      "scope": "aa9936701bab0480fe318427231187c938f7a2aedc98a105f8b011d75623faf6"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "reference": "用户对形态选股 TD v1 回复“可以”",
+      "date": "2026-12-12",
+      "scope": "d444bf78633abf7386bfe308a21ea46374b129a27161b0ec266e6eae31bac5f1"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "reference": "用户对 BaoStock TD v2 与任务清单回复“可以”",
+      "date": "2026-12-12",
+      "scope": "91e7dd09fb9d5ea964ade5ede0846214f5aea3540bad0a4d4a0c6c103a0f8b02"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "reference": "用户对 TD v3 直接前复权及隔离方案回复“可以”",
+      "date": "2026-12-12",
+      "scope": "1e3c92df4e7e4f22d191e4fa2730e4d0f3cc4b56fc73d90f2cbe456ef02866d1"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-25",
+      "reference": "用户回复“可以，按你的建议统一使用 Daoshare 数据源，把形态选股预览超时、复权因子和全市场匹配性能问题一起解决。”",
+      "scope": "5dba62cd80caa50e67eaf259aa324c3d256eb9a815aaf42d361f2c18879c4b4b"
+    },
+    {
+      "action": "coding",
+      "reference": "可以，按这个技术方案和任务清单开发，前端就用 5df1e93 作为独立工作树基线，做好测试和性能验证。",
+      "status": "approved",
+      "date": "2026-12-25",
+      "scope": "e37530598252ede2ca7b22db6e5a067bb0144b5f4824dce474db069145b504c1"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.4"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.5"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 补充行为测试与最终复验 2.2"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 2.3"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 补充行为测试与最终复验 2.4"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 补充行为测试与最终复验 3.1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.2"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v3 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v3 4.2"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v3 4.3"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v3 4.4"
+    },
+    "4.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v3 4.6"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.1"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.2"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.3"
+    },
+    "5.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.4"
+    },
+    "5.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.5"
+    },
+    "5.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v4 5.6"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "AC-2.4": "pass",
+    "AC-2.5": "pass",
+    "AC-2.6": "pass",
+    "AC-2.7": "pass",
+    "AC-3.1": "pass",
+    "AC-3.2": "pass",
+    "AC-3.3": "pass",
+    "production-data": "pass",
+    "formal-performance": "pass",
+    "AC-1.4": "pass",
+    "AC-2.8": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "66fba2e327c606de463c39b96ed2a4039dadd1c7",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "node --test scripts/pattern.test.mjs && node scripts/pattern-browser.mjs",
+      "buildCommand": "npm run build && COPYFILE_DISABLE=1 tar -czf pattern-fe.tar.gz dist",
+      "dependencyLock": "173bcd11e021d50047453bcd367aaa139318c7e7010df8119b99bb2a1066f1f6",
+      "result": "pass",
+      "file": "pattern-fe.tar.gz",
+      "artifact": "6c4a0530cebb87da6dc74eec8f1e64e38b7cc2dd97314a876d04e0e658f3c5cf"
+    },
+    "QuantLab": {
+      "commit": "0d6c9d0e0f9e19299d2c0eba457a5cc2520394fc",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -count=1 -json ./app/market/... ./app/gateway/...",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/market ./app/market && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf pattern-services.tar.gz dist",
+      "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+      "result": "pass",
+      "file": "pattern-services.tar.gz",
+      "artifact": "d01bb3e0f5b3d3a90fb522af3244371e64e8e14e47f949fe0279701ff8ba8926"
+    }
+  }
+}

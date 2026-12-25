@@ -1,0 +1,25 @@
+✔ production includes paper trading without shell configuration (188.407875ms)
+✔ production rejects "false" (15.837167ms)
+✔ production rejects "" (20.319208ms)
+✔ baseline (35.795875ms)
+✔ new account (77.349542ms)
+✔ missing day (75.971375ms)
+✔ changed history (45.320375ms)
+✔ account removed (36.933ms)
+✔ verify built pages and fail closed on blank SPA fallback (9323.01375ms)
+✔ frame and reverse drag (4.233542ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.0765ms)
+✔ clamp a captured drag outside either chart edge (0.105084ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.142667ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.143166ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.202542ms)
+✔ Daoshare identifies official adjustments without invented coverage (0.11375ms)
+✔ preview, watchlist and all use separate click-to-paint limits (0.153708ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10044.350666

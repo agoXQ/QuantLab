@@ -1,0 +1,19 @@
+PASS 9/10/60/61 bars, top 50, comparison state after return
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+8 !== 50
+
+    at file:///private/tmp/add-pattern-screening-QuantLab-FE-66fba2e-test-3/[eval1]:83:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 8,
+  expected: 50,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.11.1

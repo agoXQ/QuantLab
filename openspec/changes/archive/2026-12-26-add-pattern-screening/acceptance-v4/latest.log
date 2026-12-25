@@ -1,0 +1,31 @@
+=== RUN   TestDaoPerformance
+    daoshare_pattern_test.go:165: preview 17.380667ms 120
+    daoshare_pattern_test.go:177: screen 30 545.587875ms 5850 5560 map[history:16 suspended:274] 452
+    daoshare_pattern_test.go:177: screen 30 67.488375ms 5850 5560 map[history:16 suspended:274] 452
+    daoshare_pattern_test.go:177: screen 60 789.697459ms 5850 5534 map[history:42 suspended:274] 100
+--- PASS: TestDaoPerformance (1.42s)
+=== RUN   TestDaoPriceOracle
+    daoshare_pattern_test.go:330: oracle symbols 5560 bars 272440
+--- PASS: TestDaoPriceOracle (1.80s)
+=== RUN   TestDaoParallel
+    daoshare_pattern_test.go:387: two simultaneous 60-bar requests 825.658333ms
+--- PASS: TestDaoParallel (0.83s)
+PASS
+        4.13 real         1.45 user         0.34 sys
+           154370048  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                7932  page reclaims
+                1695  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 658  messages sent
+               36170  messages received
+                  22  signals received
+                   7  voluntary context switches
+               98847  involuntary context switches
+         29045398392  instructions retired
+          7238437457  cycles elapsed
+           129188512  peak memory footprint

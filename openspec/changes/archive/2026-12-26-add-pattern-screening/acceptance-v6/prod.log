@@ -1,0 +1,56 @@
+/opt/quantlab/ql-pattern-readonly.jSgkGdGv: OK
+=== RUN   TestPatternColdProbe
+    pattern_cold_test.go:164: preview 32.556633ms
+2026/12/25 23:55:14 pattern read offset=0 days=8 pending=5851 remaining=5577 elapsed=335.358732ms
+2026/12/25 23:55:14 pattern read offset=8 days=8 pending=5577 remaining=5577 elapsed=294.531602ms
+2026/12/25 23:55:14 pattern read offset=16 days=8 pending=5577 remaining=5577 elapsed=286.524939ms
+2026/12/25 23:55:14 pattern read offset=24 days=8 pending=5577 remaining=5577 elapsed=303.623807ms
+2026/12/25 23:55:15 pattern read offset=32 days=8 pending=5577 remaining=5577 elapsed=324.036561ms
+2026/12/25 23:55:15 pattern read offset=40 days=8 pending=5577 remaining=5577 elapsed=288.598834ms
+    pattern_cold_test.go:180: cold 2.11587608s 5850 5560 map[history:16 suspended:274] 452
+2026/12/25 23:55:16 pattern read offset=0 days=8 pending=5851 remaining=5577 elapsed=298.051132ms
+2026/12/25 23:55:16 pattern read offset=8 days=8 pending=5577 remaining=5577 elapsed=311.233537ms
+2026/12/25 23:55:16 pattern read offset=16 days=8 pending=5577 remaining=5577 elapsed=287.791561ms
+2026/12/25 23:55:16 pattern read offset=24 days=8 pending=5577 remaining=5577 elapsed=286.412458ms
+2026/12/25 23:55:17 pattern read offset=32 days=8 pending=5577 remaining=5577 elapsed=320.662894ms
+2026/12/25 23:55:17 pattern read offset=40 days=8 pending=5577 remaining=5577 elapsed=297.210528ms
+2026/12/25 23:55:17 pattern read offset=48 days=8 pending=5577 remaining=5577 elapsed=283.763478ms
+2026/12/25 23:55:18 pattern read offset=56 days=8 pending=5577 remaining=5577 elapsed=275.95198ms
+2026/12/25 23:55:18 pattern read offset=64 days=8 pending=5577 remaining=5577 elapsed=280.53913ms
+    pattern_cold_test.go:145: warm 2.952571062s <nil>
+    pattern_cold_test.go:194: watchlist 10 27.249576ms
+    pattern_cold_test.go:201: sample 1 preview 18.660031ms screen 219.755141ms
+    pattern_cold_test.go:201: sample 2 preview 18.761782ms screen 224.297436ms
+    pattern_cold_test.go:201: sample 3 preview 24.194675ms screen 221.356629ms
+    pattern_cold_test.go:201: sample 4 preview 18.747005ms screen 230.36128ms
+    pattern_cold_test.go:201: sample 5 preview 18.393603ms screen 218.537589ms
+    pattern_cold_test.go:201: sample 6 preview 20.212108ms screen 229.20779ms
+    pattern_cold_test.go:201: sample 7 preview 18.707812ms screen 220.423902ms
+    pattern_cold_test.go:201: sample 8 preview 18.628113ms screen 228.264162ms
+    pattern_cold_test.go:201: sample 9 preview 20.573175ms screen 225.487033ms
+    pattern_cold_test.go:201: sample 10 preview 18.84023ms screen 218.863751ms
+    pattern_cold_test.go:201: sample 11 preview 17.416574ms screen 227.288305ms
+    pattern_cold_test.go:201: sample 12 preview 18.88345ms screen 224.349603ms
+    pattern_cold_test.go:201: sample 13 preview 18.603095ms screen 229.488755ms
+    pattern_cold_test.go:201: sample 14 preview 24.813554ms screen 221.046358ms
+    pattern_cold_test.go:201: sample 15 preview 19.494334ms screen 220.611754ms
+    pattern_cold_test.go:201: sample 16 preview 18.591032ms screen 219.072972ms
+    pattern_cold_test.go:201: sample 17 preview 18.720285ms screen 247.624647ms
+    pattern_cold_test.go:201: sample 18 preview 19.013875ms screen 223.332508ms
+    pattern_cold_test.go:201: sample 19 preview 17.884099ms screen 236.096671ms
+    pattern_cold_test.go:201: sample 20 preview 22.336446ms screen 223.369538ms
+    pattern_cold_test.go:201: sample 21 preview 18.213675ms screen 223.894862ms
+    pattern_cold_test.go:201: sample 22 preview 18.186745ms screen 226.714151ms
+    pattern_cold_test.go:201: sample 23 preview 24.509425ms screen 219.713001ms
+    pattern_cold_test.go:201: sample 24 preview 19.755022ms screen 223.9371ms
+    pattern_cold_test.go:201: sample 25 preview 19.190075ms screen 214.896932ms
+    pattern_cold_test.go:201: sample 26 preview 17.55942ms screen 220.454911ms
+    pattern_cold_test.go:201: sample 27 preview 17.892204ms screen 220.45482ms
+    pattern_cold_test.go:201: sample 28 preview 17.660581ms screen 227.028029ms
+    pattern_cold_test.go:201: sample 29 preview 18.255805ms screen 216.935651ms
+    pattern_cold_test.go:201: sample 30 preview 17.154042ms screen 220.304379ms
+    pattern_cold_test.go:204: preview P95 24.509425ms
+    pattern_cold_test.go:206: 30 distinct warm P95 236.096671ms max 247.624647ms
+--- PASS: TestPatternColdProbe (12.74s)
+PASS
+removed
