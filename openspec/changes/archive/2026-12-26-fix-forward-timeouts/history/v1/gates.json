@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "change": "fix-forward-timeouts",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-25",
+      "status": "approved",
+      "reference": "按你的建议修复一下，顺便排查下为什么后台刷新任务占用这么多资源，测试通过后直接上线。",
+      "scope": "1b52be0a574939484b8c736a1e2e60fbdf7f6b8770972ee9f0eed1555f734d71"
+    }
+  ],
+  "tasks": {},
+  "checks": {},
+  "deliveries": {}
+}

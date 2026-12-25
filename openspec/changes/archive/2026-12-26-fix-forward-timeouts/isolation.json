@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "change": "fix-forward-timeouts",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-forward-timeouts",
+          "generation": 1,
+          "base": "a081fc0a559b3ad35e3644c6b2af399f67507e6b",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-timeouts-1225/QuantLab",
+          "branch": "codex/fix-forward-timeouts-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-forward-timeouts"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "fix-forward-timeouts",
+          "generation": 2,
+          "base": "e82f9dbf78f1fdb603a0277d5f4e01ce8ccfefb3",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-timeouts-1225-g2/QuantLab",
+          "branch": "codex/fix-forward-timeouts-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-forward-timeouts",
+          "reason": "确认使用 e82f9db，保留刚上线的功能"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "fix-forward-timeouts",
+          "generation": 3,
+          "base": "266341365160fe8ddb1b86ca56cd5ff9d537c177",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-timeouts-1225-g3/QuantLab",
+          "branch": "codex/fix-forward-timeouts-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-forward-timeouts",
+          "reason": "按项目 deploy 指引“合入并行改动后再部署”和用户保留上线功能、测试通过直接上线的要求"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "d41bb99f1f539207be8a96572187887922c44c47",
+          "tree": "d5e8bc02c196426503f629e6e142b01228a20921",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-d41bb99-test1",
+          "run": 1
+        },
+        {
+          "commit": "d41bb99f1f539207be8a96572187887922c44c47",
+          "tree": "d5e8bc02c196426503f629e6e142b01228a20921",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-d41bb99-build2",
+          "run": 2
+        },
+        {
+          "commit": "d41bb99f1f539207be8a96572187887922c44c47",
+          "tree": "d5e8bc02c196426503f629e6e142b01228a20921",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-d41bb99-test3",
+          "run": 3
+        },
+        {
+          "commit": "d41bb99f1f539207be8a96572187887922c44c47",
+          "tree": "d5e8bc02c196426503f629e6e142b01228a20921",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-d41bb99-build4",
+          "run": 4
+        },
+        {
+          "commit": "f98e382c855d554200ad3834546ec5d8510048ab",
+          "tree": "d00caf5458bc51837ee04649f2d461ac5c3b4ba6",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 3,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-f98e382-test5",
+          "run": 5
+        },
+        {
+          "commit": "f98e382c855d554200ad3834546ec5d8510048ab",
+          "tree": "d00caf5458bc51837ee04649f2d461ac5c3b4ba6",
+          "digest": "0ccb88bd4094d5d87ac0ba346e4d4edb0bf3784d287edc9340fb6031a487618d",
+          "generation": 3,
+          "path": "/private/tmp/QuantLab-fix-forward-timeouts-f98e382-build6",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "f98e382c855d554200ad3834546ec5d8510048ab",
+          "base": "266341365160fe8ddb1b86ca56cd5ff9d537c177",
+          "environment": "prod",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "go test -count=1 -json ./app/backtest/... ./app/gateway/... ./app/market/infrastructure/postgres，另见 test-report.md 的竞态、专库、压力及 vet",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o dist/ ./app/backtest ./app/gateway && COPYFILE_DISABLE=1 tar -czf forward.tar.gz -C dist backtest gateway",
+          "dependencyLock": "go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "forward.tar.gz",
+          "artifact": "e4b151cf4369df472dfb861096b59e8186ab9898c61028ccc2db9c42e8b0dba8",
+          "attempt": "forward-f98e382-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-26 00:45:38 CST DEPLOYED forward-f98e382-01"
+        }
+      ]
+    }
+  }
+}
