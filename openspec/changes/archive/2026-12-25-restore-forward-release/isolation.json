@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "restore-forward-release",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "restore-forward-release",
+          "generation": 1,
+          "base": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "path": "/Users/agoxq/.codex/worktrees/ql-forward-restore-1225/QuantLab-FE",
+          "branch": "codex/restore-forward-release-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/restore-forward-release"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "tree": "36b6b088a88aba740ec912249979ecfb4fdcfbff",
+          "digest": "a7dcf375e83676c14120f9b7f4644e59e589af069a3bf8b97582365319e0416f",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-fix-1225/QuantLab-FE-restore-forward-release-6342eac-1",
+          "run": 1
+        },
+        {
+          "commit": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "tree": "36b6b088a88aba740ec912249979ecfb4fdcfbff",
+          "digest": "a7dcf375e83676c14120f9b7f4644e59e589af069a3bf8b97582365319e0416f",
+          "generation": 1,
+          "path": "/private/tmp/ql-forward-fix-1225/QuantLab-FE-restore-forward-release-6342eac-2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+          "base": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "npm ci --offline && npm run build && node --test scripts/forward-*.test.mjs && npm run test:formula && npm run lint",
+          "buildCommand": "npm ci --offline && npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "web.tar.gz",
+          "artifact": "80ec2cc3108e0629993bcc6b59826071d1204ad169f4efb70bcc4f7ed895e81d",
+          "attempt": "forward-restore-6342eac-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md 2026-12-25 23:19:08 CST DEPLOYED forward-restore-6342eac-01"
+        }
+      ]
+    }
+  }
+}

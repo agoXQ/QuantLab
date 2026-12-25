@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "change": "restore-forward-release",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-25",
+      "status": "approved",
+      "reference": "确认，原模拟盘保持已停止状态，按这个范围修复，测试通过后上线。",
+      "scope": "dfd8701017972629dae147444d9806bacb62c02ac4e49d618d881e78ac72e1d9"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-25",
+      "status": "approved",
+      "reference": "确认，按这个技术方案和任务清单开发，以 5df1e93 为基线，测试通过后直接上线。",
+      "scope": "1215657c503b99258fc51962ca7e84d0dacbe790a4e092864e4b53ad43aa3c4b"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-25",
+      "status": "approved",
+      "scope": "8db237c7c6cdbfd665473a3422ee7a74a57875eef38559e9eee9f34a194f38e0",
+      "reference": "用户原话“确认，按这个技术方案和任务清单开发，以 5df1e93 为基线，测试通过后直接上线。” 仅本次前端 6342eac，test-report.md 条件已满足，生产制品 80ec2cc3。"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-25",
+      "status": "approved",
+      "scope": "b01411f8bc668ead960ca8efa2157b702bfecce0f156d21b3579573ce580be33",
+      "reference": "用户原话“确认，按这个技术方案和任务清单开发，以 5df1e93 为基线，测试通过后直接上线。” 仅本次前端 6342eac，test-report.md 条件已满足，生产制品 80ec2cc3。"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.2"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 1.3"
+    }
+  },
+  "checks": {
+    "AC-1": "pass",
+    "AC-2": "pass",
+    "AC-3": "pass",
+    "lint": "pass",
+    "formula": "pass",
+    "build": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "6342eac9c87be9e91987e3c58b6c0b69b733ef1b",
+      "base": "5df1e93801714afb33a43c0be276cdb0a2dd8432",
+      "environment": "prod",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline && npm run build && node --test scripts/forward-*.test.mjs && npm run test:formula && npm run lint",
+      "buildCommand": "npm ci --offline && npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .",
+      "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "web.tar.gz",
+      "artifact": "80ec2cc3108e0629993bcc6b59826071d1204ad169f4efb70bcc4f7ed895e81d",
+      "attempt": "forward-restore-6342eac-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "release.md 2026-12-25 23:19:08 CST DEPLOYED forward-restore-6342eac-01"
+    }
+  }
+}
