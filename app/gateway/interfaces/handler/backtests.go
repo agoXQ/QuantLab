@@ -31,6 +31,7 @@ func (h *Handler) registerBacktests(rg *gin.RouterGroup) {
 	b.GET("", h.backtestList)
 	b.GET("/:id", h.backtestGet)
 	b.DELETE("/:id", h.backtestCancel)
+	b.POST("/:id/hide", h.backtestHide)
 	b.POST("/:id/retry", h.backtestRetry)
 	b.GET("/:id/compare/:candidate", h.backtestComparison)
 	b.GET("/:id/report", h.backtestReport)
@@ -119,7 +120,7 @@ func (h *Handler) backtestList(c *gin.Context) {
 		return
 	}
 	out, err := h.svc.Backtest.ListBacktests(middleware.Outgoing(c), &backtestpb.ListBacktestsRequest{
-		UserId: uid, IncludeSummary: c.Query("summary") == "1",
+		VisibleOnly: c.Query("visible_only") == "1", UserId: uid, IncludeSummary: c.Query("summary") == "1",
 		StrategyId: queryInt64(c, "strategy_id"),
 		VersionId:  queryInt64(c, "version_id"),
 		Cursor:     &commonpb.Cursor{NextCursor: queryCursor(c)},
@@ -176,6 +177,21 @@ func (h *Handler) backtestGet(c *gin.Context) {
 		}{x, x.CommissionRate, x.SlippageRate, x.TaxRate}
 	}
 	response.OK(c, gin.H{"job": out.Job, "config": config})
+}
+
+func (h *Handler) backtestHide(c *gin.Context) {
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
+	id, ok := parseID(c, "id")
+	if !ok {
+		return
+	}
+	if _, err := h.svc.Backtest.HideBacktest(middleware.Outgoing(c), &backtestpb.HideBacktestRequest{JobId: id}); err != nil {
+		grpcErr(c, err)
+		return
+	}
+	response.NoContent(c)
 }
 
 func (h *Handler) backtestCancel(c *gin.Context) {
@@ -439,6 +455,7 @@ func (h *Handler) requirePlanSupport(c *gin.Context) bool {
 	grpcErr(c, status.Error(codes.Unavailable, "服务尚未支持七步策略"))
 	return false
 }
+
 func (h *Handler) planSupport(c *gin.Context) {
 	if h.requirePlanSupport(c) {
 		response.OK(c, gin.H{"version": 2})

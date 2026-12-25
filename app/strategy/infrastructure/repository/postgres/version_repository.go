@@ -143,7 +143,7 @@ func (r *VersionRepository) Attach(ctx context.Context, repo domstrategy.Reposit
 	if err = st.AttachVersion(v.ID, v.CreatedAt); err != nil {
 		return err
 	}
-	res, err := tx.ExecContext(ctx, `UPDATE strategy SET current_version_id=$1,status=$2,updated_at=$3 WHERE id=$4 AND COALESCE(current_version_id,0)=$5 AND status=$6`, v.ID, st.Status, st.UpdatedAt, st.ID, prev, status)
+	res, err := tx.ExecContext(ctx, `UPDATE strategy SET current_version_id=$1,status=$2,updated_at=$3 WHERE id=$4 AND COALESCE(current_version_id,0)=$5 AND status=$6 AND deletion_token IS NULL AND status<>'ARCHIVED'`, v.ID, st.Status, st.UpdatedAt, st.ID, prev, status)
 	if err != nil {
 		return err
 	}

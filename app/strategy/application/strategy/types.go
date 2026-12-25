@@ -90,16 +90,17 @@ type ForkResult struct {
 
 // ListQuery filters the list / search use cases.
 type ListQuery struct {
-	BeforeID   int64
-	AuthorID   int64
-	Status     valueobject.LifecycleStatus
-	Visibility valueobject.Visibility
-	Category   string
-	Tag        string
-	Keyword    string
-	Sort       string
-	Limit      int
-	Offset     int
+	ExcludeArchived bool
+	BeforeID        int64
+	AuthorID        int64
+	Status          valueobject.LifecycleStatus
+	Visibility      valueobject.Visibility
+	Category        string
+	Tag             string
+	Keyword         string
+	Sort            string
+	Limit           int
+	Offset          int
 }
 
 // MarkBacktestedRequest is the contract the Backtest Engine consumer

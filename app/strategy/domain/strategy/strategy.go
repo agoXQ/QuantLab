@@ -225,6 +225,9 @@ func NormaliseTags(in []string) []string {
 
 // Repository persists Strategy aggregates.
 type Repository interface {
+	ReserveArchive(context.Context, int64, string) error
+	ResolveArchive(context.Context, int64, string, time.Time) error
+	Available(context.Context, int64) (bool, error)
 	Create(ctx context.Context, s *Strategy) error
 	Update(ctx context.Context, s *Strategy) error
 	Get(ctx context.Context, id int64) (*Strategy, error)

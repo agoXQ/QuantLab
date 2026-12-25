@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/lib/pq"
 
@@ -80,7 +81,7 @@ func (r *StrategyRepository) Update(ctx context.Context, s *domstrategy.Strategy
 			updated_at         = $10,
 			published_at       = $11,
 			archived_at        = $12
-		WHERE id = $1 AND COALESCE(current_version_id,0)=$6`
+		WHERE id = $1 AND COALESCE(current_version_id,0)=$6 AND deletion_token IS NULL AND status<>'ARCHIVED'`
 	res, err := r.db.ExecContext(ctx, stmt,
 		s.ID,
 		s.Title,
@@ -138,6 +139,9 @@ func (r *StrategyRepository) IncrementViewCount(ctx context.Context, id int64) (
 func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) ([]*domstrategy.Strategy, error) {
 	conditions := []string{"1 = 1"}
 	args := []any{}
+	if q.ExcludeArchived {
+		conditions = append(conditions, "status <> 'ARCHIVED'")
+	}
 	if q.BeforeID > 0 {
 		args = append(args, q.BeforeID)
 		conditions = append(conditions, fmt.Sprintf("id < $%d", len(args)))
@@ -329,4 +333,33 @@ func tagsParam(in []string) interface{} {
 		in = []string{}
 	}
 	return pq.Array(in)
+}
+
+func (r *StrategyRepository) Available(ctx context.Context, id int64) (bool, error) {
+	var ok bool
+	err := r.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT FROM strategy WHERE id=$1 AND deletion_token IS NULL AND status<>'ARCHIVED')`, id).Scan(&ok)
+	return ok, err
+}
+
+func (r *StrategyRepository) ReserveArchive(ctx context.Context, id int64, token string) error {
+	return r.archiveUpdate(ctx, `UPDATE strategy SET deletion_token=$2 WHERE id=$1 AND deletion_token IS NULL AND status<>'ARCHIVED'`, id, token)
+}
+
+func (r *StrategyRepository) ResolveArchive(ctx context.Context, id int64, token string, at time.Time) error {
+	if at.IsZero() {
+		_, err := r.db.ExecContext(ctx, "UPDATE strategy SET deletion_token=NULL WHERE id=$1 AND deletion_token=$2", id, token)
+		return err
+	}
+	return r.archiveUpdate(ctx, `UPDATE strategy SET deletion_token=NULL,status='ARCHIVED',visibility='PRIVATE',updated_at=$3,archived_at=$3 WHERE id=$1 AND deletion_token=$2`, id, token, at)
+}
+
+func (r *StrategyRepository) archiveUpdate(ctx context.Context, stmt string, args ...any) error {
+	result, err := r.db.ExecContext(ctx, stmt, args...)
+	if err != nil {
+		return err
+	}
+	if n, _ := result.RowsAffected(); n != 1 {
+		return stratErr.ErrArchiving
+	}
+	return nil
 }

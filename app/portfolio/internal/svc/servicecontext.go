@@ -8,14 +8,19 @@ import (
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/portfolio/internal/config"
+	refs "github.com/agoXQ/QuantLab/app/strategy/pb"
+	"github.com/agoXQ/QuantLab/pkg/researchref"
 	_ "github.com/lib/pq"
+	"google.golang.org/grpc"
 )
 
 //go:embed schema.sql
 var schema string
 
 type ServiceContext struct {
-	DB *sql.DB
+	ReferenceConn *grpc.ClientConn
+	Available     func(context.Context, int64) (bool, error)
+	DB            *sql.DB
 }
 
 func NewServiceContext(c config.Config) (*ServiceContext, error) {
@@ -34,5 +39,10 @@ func NewServiceContext(c config.Config) (*ServiceContext, error) {
 		db.Close()
 		return nil, fmt.Errorf("initialize portfolio database: %w", err)
 	}
-	return &ServiceContext{DB: db}, nil
+	conn := researchref.Dial(c.StrategyPort)
+	client := refs.NewStrategyServiceClient(conn)
+	return &ServiceContext{DB: db, ReferenceConn: conn, Available: func(ctx context.Context, id int64) (bool, error) {
+		out, err := client.GetReferenceState(ctx, &refs.GetReferenceStateRequest{StrategyId: id})
+		return out.GetAvailable(), err
+	}}, nil
 }

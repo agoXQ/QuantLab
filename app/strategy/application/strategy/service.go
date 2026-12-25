@@ -38,6 +38,7 @@ type Service interface {
 
 // Dependencies bundles the ports the service needs.
 type Dependencies struct {
+	Referenced func(context.Context, int64) (bool, error)
 	Strategies domstrategy.Repository
 	Versions   domversion.Repository
 	Forks      domfork.Repository

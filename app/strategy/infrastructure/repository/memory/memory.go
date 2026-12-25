@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 
 	stratErr "github.com/agoXQ/QuantLab/app/strategy/domain/errors"
 	domfork "github.com/agoXQ/QuantLab/app/strategy/domain/fork"
@@ -19,9 +20,10 @@ import (
 
 // StrategyRepository is the in-memory Strategy repository.
 type StrategyRepository struct {
-	mu     sync.RWMutex
-	data   map[int64]*domstrategy.Strategy
-	nextID int64
+	pending map[int64]string
+	mu      sync.RWMutex
+	data    map[int64]*domstrategy.Strategy
+	nextID  int64
 }
 
 // NewStrategyRepository returns an empty in-memory repo.
@@ -51,6 +53,9 @@ func (r *StrategyRepository) Update(_ context.Context, s *domstrategy.Strategy) 
 	current, ok := r.data[s.ID]
 	if !ok {
 		return stratErr.ErrStrategyNotFound
+	}
+	if r.pending[s.ID] != "" || current.Status == valueobject.LifecycleStatusArchived {
+		return stratErr.ErrArchiving
 	}
 	if current.CurrentVersionID != s.CurrentVersionID {
 		return stratErr.ErrInvalidVersion
@@ -206,6 +211,7 @@ func (r *VersionRepository) Create(_ context.Context, v *domversion.StrategyVers
 	defer r.mu.Unlock()
 	return r.insert(v)
 }
+
 func (r *VersionRepository) insert(v *domversion.StrategyVersion) error {
 	r.nextID++
 	v.ID = r.nextID
@@ -308,7 +314,7 @@ func (r *VersionRepository) Attach(ctx context.Context, repo domstrategy.Reposit
 	sr.mu.Lock()
 	defer sr.mu.Unlock()
 	current := sr.data[st.ID]
-	if current == nil || current.CurrentVersionID != st.CurrentVersionID || current.Status != st.Status {
+	if sr.pending[st.ID] != "" || current == nil || current.Status == valueobject.LifecycleStatusArchived || current.CurrentVersionID != st.CurrentVersionID || current.Status != st.Status {
 		return stratErr.ErrInvalidVersion
 	}
 	r.mu.Lock()
@@ -321,4 +327,39 @@ func (r *VersionRepository) Attach(ctx context.Context, repo domstrategy.Reposit
 	}
 	*st = *current
 	return nil
+}
+
+func (r *StrategyRepository) Available(_ context.Context, id int64) (bool, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	return r.data[id] != nil && r.pending[id] == "" && r.data[id].Status != valueobject.LifecycleStatusArchived, nil
+}
+
+func (r *StrategyRepository) ReserveArchive(_ context.Context, id int64, token string) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.pending == nil {
+		r.pending = make(map[int64]string)
+	}
+	if r.data[id] == nil || r.pending[id] != "" || r.data[id].Status == valueobject.LifecycleStatusArchived {
+		return stratErr.ErrArchiving
+	}
+	r.pending[id] = token
+	return nil
+}
+
+func (r *StrategyRepository) ResolveArchive(_ context.Context, id int64, token string, at time.Time) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.pending[id] != token {
+		if at.IsZero() {
+			return nil
+		}
+		return stratErr.ErrArchiving
+	}
+	delete(r.pending, id)
+	if at.IsZero() {
+		return nil
+	}
+	return r.data[id].Archive(at)
 }

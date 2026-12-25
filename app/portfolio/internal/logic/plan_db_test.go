@@ -16,6 +16,7 @@ import (
 func newPlan() *pb.VersionPlan {
 	return &pb.VersionPlan{Name: "测试组合", RequestId: "one", Rebalance: "monthly", DrawdownUnits: 120000, Members: []*pb.PortfolioItem{{StrategyId: 1, VersionId: 11, WeightUnits: 400000}, {StrategyId: 2, VersionId: 22, WeightUnits: 600000}}}
 }
+
 func TestPlanRules(t *testing.T) {
 	for _, f := range []func(*pb.VersionPlan){
 		func(x *pb.VersionPlan) { x.Members[0].WeightUnits++ }, func(x *pb.VersionPlan) { x.Members[0].VersionId = 0 }, func(x *pb.VersionPlan) { x.Members[0].StrategyId = 2 }, func(x *pb.VersionPlan) { x.Members = x.Members[:1] }, func(x *pb.VersionPlan) { x.DrawdownUnits = 0 },
@@ -27,6 +28,7 @@ func TestPlanRules(t *testing.T) {
 		}
 	}
 }
+
 func TestPlanStorage(t *testing.T) {
 	dsn := os.Getenv("QL_RESEARCH_TEST_DSN")
 	if dsn == "" {
@@ -65,36 +67,36 @@ func TestPlanStorage(t *testing.T) {
 		t.Fatal(snapshot, e)
 	}
 	x := newPlan()
-	v, e := SaveVersion(ctx, db, x)
+	v, e := SaveVersion(ctx, db, allowMember, x)
 	if e != nil {
 		t.Fatal(e)
 	}
-	retry, e := SaveVersion(ctx, db, newPlan())
+	retry, e := SaveVersion(ctx, db, allowMember, newPlan())
 	if e != nil || retry.VersionId != v.VersionId {
 		t.Fatal(retry, e)
 	}
 	s := portfolioStore{db}
-	if _, err := s.addItem(ctx, &pb.AddItemRequest{PortfolioId: v.PortfolioId, StrategyId: 99, Weight: 25}); err == nil {
+	if _, err := s.addItem(ctx, allowMember, &pb.AddItemRequest{PortfolioId: v.PortfolioId, StrategyId: 99, Weight: 25}); err == nil {
 		t.Fatal("old writer allowed")
 	}
-	if e = s.publish(ctx, v.PortfolioId); e == nil {
+	if e = s.publish(ctx, allowMember, v.PortfolioId); e == nil {
 		t.Fatal("legacy publish")
 	}
-	if e = s.publishVersion(ctx, v.PortfolioId, 1); e != nil {
+	if e = s.publishVersion(ctx, allowMember, v.PortfolioId, 1); e != nil {
 		t.Fatal(e)
 	}
 	x.Name = "新名称"
 	x.RequestId = "two"
 	x.PortfolioId = v.PortfolioId
 	x.ExpectedVersion = 1
-	if _, e = SaveVersion(other, db, x); e == nil {
+	if _, e = SaveVersion(other, db, allowMember, x); e == nil {
 		t.Fatal("ownership")
 	}
-	if _, e = SaveVersion(ctx, db, x); e != nil {
+	if _, e = SaveVersion(ctx, db, allowMember, x); e != nil {
 		t.Fatal(e)
 	}
 	x.RequestId = "three"
-	if _, e = SaveVersion(ctx, db, x); status.Code(e) != codes.AlreadyExists {
+	if _, e = SaveVersion(ctx, db, allowMember, x); status.Code(e) != codes.AlreadyExists {
 		t.Fatal(e)
 	}
 	old, e := ReadVersion(ctx, db, &pb.VersionKey{PortfolioId: v.PortfolioId, Version: 1})
@@ -115,7 +117,7 @@ func TestPlanStorage(t *testing.T) {
 		y.RequestId = request
 		y.PortfolioId = v.PortfolioId
 		y.ExpectedVersion = 2
-		go func() { _, e := SaveVersion(ctx, db, y); results <- e }()
+		go func() { _, e := SaveVersion(ctx, db, allowMember, y); results <- e }()
 	}
 	first, second := <-results, <-results
 	if first != nil {

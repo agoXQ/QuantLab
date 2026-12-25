@@ -31,7 +31,7 @@ func (l *ArchiveStrategyLogic) ArchiveStrategy(in *pb.ArchiveStrategyRequest) (*
 		StrategyID: in.StrategyId,
 		CallerID:   userIDFromContext(l.ctx),
 	}); err != nil {
-		return nil, err
+		return nil, archiveError(err)
 	}
 	return &pb.ArchiveStrategyResponse{}, nil
 }

@@ -30,6 +30,7 @@ func main() {
 		log.Fatal(err)
 	}
 	defer ctx.DB.Close()
+	defer ctx.ReferenceConn.Close()
 
 	s := zrpc.MustNewServer(c.RpcServerConf, func(grpcServer *grpc.Server) {
 		pb.RegisterPortfolioServiceServer(grpcServer, server.NewPortfolioServiceServer(ctx))

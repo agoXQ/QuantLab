@@ -46,7 +46,7 @@ func normalizePlan(in *pb.VersionPlan) error {
 	return nil
 }
 
-func SaveVersion(ctx context.Context, db *sql.DB, in *pb.VersionPlan) (*pb.VersionPlan, error) {
+func SaveVersion(ctx context.Context, db *sql.DB, available availability, in *pb.VersionPlan) (*pb.VersionPlan, error) {
 	owner := middleware.UserIDFromContext(ctx)
 	if owner <= 0 {
 		return nil, status.Error(codes.Unauthenticated, "请先登录")
@@ -93,6 +93,13 @@ func SaveVersion(ctx context.Context, db *sql.DB, in *pb.VersionPlan) (*pb.Versi
 	if in.ExpectedVersion != base {
 		return nil, status.Error(codes.AlreadyExists, "组合已更新，请保留输入并刷新版本")
 	}
+	ids := make([]int64, 0, len(in.Members))
+	for _, m := range in.Members {
+		ids = append(ids, m.StrategyId)
+	}
+	if err = checkMembers(ctx, tx, available, ids...); err != nil {
+		return nil, err
+	}
 	out.PortfolioId = id
 	out.Version = base + 1
 	members, err := json.Marshal(in.Members)
@@ -137,8 +144,11 @@ func ReadVersion(ctx context.Context, db *sql.DB, key *pb.VersionKey) (*pb.Versi
 	return out, nil
 }
 
-func (s portfolioStore) publishVersion(ctx context.Context, id int64, v int32) error {
+func (s portfolioStore) publishVersion(ctx context.Context, available availability, id int64, v int32) error {
 	return s.locked(ctx, id, true, func(tx *sql.Tx) error {
+		if err := checkPublication(ctx, tx, available, id); err != nil {
+			return err
+		}
 		res, err := tx.ExecContext(ctx, `UPDATE portfolio p SET name=s.name,status=$3,current_version=$2 FROM portfolio_version s
  WHERE p.id=$1 AND p.draft_version=$2 AND s.portfolio_id=p.id AND s.version=$2 AND s.request_id IS NOT NULL`, id, v, common.Status_PUBLISHED)
 		if err != nil {

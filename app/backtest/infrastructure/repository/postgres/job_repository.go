@@ -30,6 +30,7 @@ func NewJobRepository(db *sql.DB) *JobRepository {
 func (r *JobRepository) Create(ctx context.Context, job *backtestjob.BacktestJob) error {
 	return InsertJob(ctx, r.db, job)
 }
+
 func InsertJob(ctx context.Context, db interface {
 	QueryRowContext(context.Context, string, ...any) *sql.Row
 }, job *backtestjob.BacktestJob) error {
@@ -161,6 +162,9 @@ func (r *JobRepository) Get(ctx context.Context, id int64) (*backtestjob.Backtes
 // List returns jobs filtered by the supplied query, newest first.
 func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*backtestjob.BacktestJob, error) {
 	conditions := []string{"NOT EXISTS (SELECT 1 FROM backtest_replay_migration m WHERE m.target_job_id=backtest_job.id)"}
+	if q.VisibleOnly {
+		conditions = append(conditions, "list_hidden_at IS NULL")
+	}
 	if q.ExecutableOnly {
 		conditions = append(conditions, "NOT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=backtest_job.id)")
 		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
@@ -234,6 +238,9 @@ func (r *JobRepository) List(ctx context.Context, q backtestjob.ListQuery) ([]*b
 // user profile totals because they cannot be attributed to any account.
 func (r *JobRepository) Count(ctx context.Context, q backtestjob.ListQuery) (int64, error) {
 	conditions := []string{"NOT EXISTS (SELECT 1 FROM backtest_replay_migration m WHERE m.target_job_id=backtest_job.id)"}
+	if q.VisibleOnly {
+		conditions = append(conditions, "list_hidden_at IS NULL")
+	}
 	if q.ExecutableOnly {
 		conditions = append(conditions, "formula_profile='tdx_daily_v1'")
 	}

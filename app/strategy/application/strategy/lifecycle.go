@@ -3,7 +3,9 @@ package strategy
 import (
 	"context"
 	"fmt"
+	"log"
 	"strings"
+	"time"
 
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 
@@ -131,19 +133,60 @@ func (s *service) Publish(ctx context.Context, req PublishRequest) (*domstrategy
 // Archive flips the strategy off the public surface for good. Same
 // semantics as Delete; we keep both because the API surface differs.
 func (s *service) Archive(ctx context.Context, req ArchiveRequest) (*domstrategy.Strategy, error) {
+	if req.CallerID <= 0 {
+		return nil, stratErr.ErrNotOwner
+	}
 	st, err := s.deps.Strategies.Get(ctx, req.StrategyID)
 	if err != nil {
 		return nil, err
 	}
-	if err := authorise(st, req.CallerID); err != nil {
+	if err = authorise(st, req.CallerID); err != nil {
 		return nil, err
 	}
-	if err := st.Archive(s.deps.Clock()); err != nil {
+	if st.Status == valueobject.LifecycleStatusArchived {
+		return st, nil
+	}
+
+	id := st.ID
+	token := uuid.NewString()
+	repo := s.deps.Strategies
+	// Release even if the reservation committed but the caller timed out.
+	committed := false
+	defer func() {
+		if committed {
+			return
+		}
+		cleanup, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Second)
+		defer cancel()
+		if e := repo.ResolveArchive(cleanup, id, token, time.Time{}); e != nil {
+			log.Printf("release strategy %d archive reservation: %v", id, e)
+		}
+	}()
+	if err = repo.ReserveArchive(ctx, st.ID, token); err != nil {
 		return nil, err
 	}
-	if err := s.deps.Strategies.Update(ctx, st); err != nil {
+	if s.deps.Referenced == nil {
+		return nil, stratErr.ErrReferenceUnavailable
+	}
+	used, err := s.deps.Referenced(ctx, id)
+	if err != nil {
+		return nil, stratErr.ErrReferenceUnavailable
+	}
+	if used {
+		return nil, stratErr.ErrInUse
+	}
+	st, err = repo.Get(ctx, id)
+	if err != nil {
 		return nil, err
 	}
+	now := s.deps.Clock()
+	if err = st.Archive(now); err != nil {
+		return nil, err
+	}
+	if err = repo.ResolveArchive(ctx, st.ID, token, now); err != nil {
+		return nil, err
+	}
+	committed = true
 	s.publish(ctx, domevent.EventStrategyArchived, st.ID, domevent.StrategyArchivedPayload{
 		StrategyID: st.ID,
 	})

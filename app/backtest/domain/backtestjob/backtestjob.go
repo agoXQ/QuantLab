@@ -244,6 +244,7 @@ func (j *BacktestJob) MarkFailed(now time.Time, reason string) error {
 
 // Repository persists BacktestJob aggregates.
 type Repository interface {
+	Hide(ctx context.Context, id, owner int64) error
 	Create(ctx context.Context, job *BacktestJob) error
 	Update(ctx context.Context, job *BacktestJob) error
 	Get(ctx context.Context, id int64) (*BacktestJob, error)
@@ -258,6 +259,7 @@ type DashboardMetricsRepository interface {
 
 // ListQuery is a coarse filter used by the API list endpoint.
 type ListQuery struct {
+	VisibleOnly    bool
 	OwnerOnly      bool
 	BeforeID       int64
 	ExecutableOnly bool

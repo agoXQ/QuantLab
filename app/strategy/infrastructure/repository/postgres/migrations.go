@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS strategy (
     published_at        TIMESTAMPTZ,
     archived_at         TIMESTAMPTZ
 );
+ALTER TABLE strategy ADD COLUMN IF NOT EXISTS deletion_token UUID;
 
 CREATE INDEX IF NOT EXISTS idx_strategy_author
     ON strategy (author_id, created_at DESC);

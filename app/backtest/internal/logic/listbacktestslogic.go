@@ -61,7 +61,7 @@ func (l *ListBacktestsLogic) ListBacktests(in *pb.ListBacktestsRequest) (*pb.Lis
 		fetch++
 	}
 	jobs, err := l.svcCtx.BacktestSvc.List(l.ctx, backtest.ListJobsQuery{
-		UserID: userID, BeforeID: before, OwnerOnly: in.IncludeSummary,
+		UserID: userID, BeforeID: before, VisibleOnly: in.VisibleOnly, OwnerOnly: in.IncludeSummary || in.VisibleOnly,
 		StrategyID: in.StrategyId,
 		VersionID:  in.VersionId,
 		Limit:      fetch,

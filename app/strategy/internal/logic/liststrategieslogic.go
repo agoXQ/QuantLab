@@ -45,7 +45,7 @@ func (l *ListStrategiesLogic) ListStrategies(in *pb.ListStrategiesRequest) (*pb.
 			return nil, status.Error(codes.InvalidArgument, "无效游标")
 		}
 	}
-	q := appStrategy.ListQuery{Offset: offset,
+	q := appStrategy.ListQuery{Offset: offset, ExcludeArchived: in.ExcludeArchived,
 		AuthorID: in.AuthorId,
 		Status:   lifecycleFromProto(in.Status),
 		Limit:    int(in.Limit),

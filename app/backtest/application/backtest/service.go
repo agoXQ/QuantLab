@@ -34,6 +34,7 @@ import (
 
 // Service is the application-level interface for the Backtest Engine.
 type Service interface {
+	Hide(ctx context.Context, id, owner int64) error
 	Create(ctx context.Context, req CreateBacktestRequest) (*CreateBacktestResult, error)
 	// Run executes the job synchronously in the calling goroutine. It is
 	// kept for the inline ?run=true / ?wait=true paths and the e2e
@@ -187,7 +188,7 @@ func (s *service) List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.Bac
 	if limit <= 0 || limit > 200 {
 		limit = 50
 	}
-	return s.deps.Jobs.List(ctx, backtestjob.ListQuery{BeforeID: q.BeforeID, OwnerOnly: q.OwnerOnly,
+	return s.deps.Jobs.List(ctx, backtestjob.ListQuery{VisibleOnly: q.VisibleOnly, BeforeID: q.BeforeID, OwnerOnly: q.OwnerOnly,
 		UserID:     q.UserID,
 		StrategyID: q.StrategyID,
 		VersionID:  q.VersionID,
@@ -199,7 +200,7 @@ func (s *service) List(ctx context.Context, q ListJobsQuery) ([]*backtestjob.Bac
 // Count returns an exact source-of-truth total for a filtered job set.
 // Unlike List it is not capped by the API page size.
 func (s *service) Count(ctx context.Context, q ListJobsQuery) (int64, error) {
-	return s.deps.Jobs.Count(ctx, backtestjob.ListQuery{
+	return s.deps.Jobs.Count(ctx, backtestjob.ListQuery{VisibleOnly: q.VisibleOnly,
 		UserID:     q.UserID,
 		StrategyID: q.StrategyID,
 		VersionID:  q.VersionID,
@@ -355,4 +356,11 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		}
 	}
 	return job, nil
+}
+
+func (s *service) Hide(ctx context.Context, id, owner int64) error {
+	if id <= 0 || owner <= 0 {
+		return bterr.ErrInvalidJob
+	}
+	return s.deps.Jobs.Hide(ctx, id, owner)
 }

@@ -8,6 +8,7 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service StrategyService {
+  rpc GetReferenceState(GetReferenceStateRequest) returns (GetReferenceStateResponse);
   rpc CommitPrivateVersion(PrivateCommand) returns (CommandResult);
   rpc GetCommandResult(CommandQuery) returns (CommandResult);
   rpc PreviewVersion(PreviewVersionRequest) returns (PreviewVersionResponse);
@@ -138,6 +139,7 @@ message SearchStrategiesResponse {
 }
 
 message ListStrategiesRequest {
+  bool exclude_archived = 7;
   repeated int64 resolve_version_ids = 5;
   bool public_only = 6;
   int64 author_id = 1;
@@ -184,3 +186,6 @@ message PreviewVersionResponse {
 message PrivateCommand { string command_id=1; PreviewVersionRequest preview=2; string digest=3; string base_title=4; string base_visibility=5; string base_status=6; }
 message CommandQuery { string command_id=1; }
 message CommandResult { string state=1; int64 strategy_id=2; int64 version_id=3; string reason=4; }
+
+message GetReferenceStateRequest { int64 strategy_id = 1; }
+message GetReferenceStateResponse { bool available = 1; }

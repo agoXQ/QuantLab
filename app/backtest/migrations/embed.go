@@ -12,7 +12,12 @@ var replay string
 //go:embed 0003_mcp.sql
 var research string
 
-func Schema() string { return initial + "\n" + replay + "\n" + research + "\n" + Forward }
+func Schema() string {
+	return initial + "\n" + replay + "\n" + research + "\n" + Forward + "\n" + visibility
+}
+
+//go:embed 0005_list_visibility.sql
+var visibility string
 
 //go:embed 0004_forward.sql
 var Forward string

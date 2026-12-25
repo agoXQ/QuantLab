@@ -3,6 +3,7 @@ package config
 import "github.com/zeromicro/go-zero/zrpc"
 
 type Config struct {
+	StrategyPort int `json:",default=8084"`
 	zrpc.RpcServerConf
 	Postgres struct {
 		DSN          string

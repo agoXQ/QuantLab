@@ -8,6 +8,7 @@ import "api/tradingplan/v1/plan.proto";
 import "api/common/v1/common.proto";
 
 service BacktestService {
+  rpc HideBacktest(HideBacktestRequest) returns (HideBacktestResponse);
   rpc EvidencePermissions(EvidencePermissionsRequest) returns (EvidencePermissionsResponse);
   rpc QueryEvidence(EvidenceQuery) returns (EvidenceResult);
   rpc WebComparison(ComparisonQuery) returns (EvidenceResult);
@@ -292,6 +293,7 @@ message GetExplanationsResponse {
 }
 
 message ListBacktestsRequest {
+  bool visible_only = 8;
   repeated int64 summary_version_ids = 6;
   bool include_summary = 7;
   int64 user_id = 1;
@@ -426,3 +428,6 @@ message QueueSample {
 }
 message EvidencePermissionsRequest {}
 message EvidencePermissionsResponse { repeated string kinds=1; }
+
+message HideBacktestRequest { int64 job_id = 1; }
+message HideBacktestResponse {  }

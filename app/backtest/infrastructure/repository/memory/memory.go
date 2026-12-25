@@ -22,9 +22,10 @@ import (
 
 // JobRepository is an in-memory backtestjob.Repository.
 type JobRepository struct {
-	mu   sync.RWMutex
-	seq  int64
-	data map[int64]*backtestjob.BacktestJob
+	hidden map[int64]bool
+	mu     sync.RWMutex
+	seq    int64
+	data   map[int64]*backtestjob.BacktestJob
 }
 
 // NewJobRepository returns an empty JobRepository.
@@ -80,6 +81,9 @@ func (r *JobRepository) List(_ context.Context, q backtestjob.ListQuery) ([]*bac
 	defer r.mu.RUnlock()
 	out := make([]*backtestjob.BacktestJob, 0, len(r.data))
 	for _, j := range r.data {
+		if q.VisibleOnly && r.hidden[j.ID] {
+			continue
+		}
 		if q.BeforeID > 0 && j.ID >= q.BeforeID {
 			continue
 		}
@@ -112,6 +116,9 @@ func (r *JobRepository) Count(_ context.Context, q backtestjob.ListQuery) (int64
 	defer r.mu.RUnlock()
 	var count int64
 	for _, j := range r.data {
+		if q.VisibleOnly && r.hidden[j.ID] {
+			continue
+		}
 		if q.UserID != 0 && j.UserID != q.UserID {
 			continue
 		}
@@ -430,28 +437,66 @@ func cloneJob(j *backtestjob.BacktestJob) backtestjob.BacktestJob {
 	}
 	return cp
 }
+
 func (r *OrderRepository) ResetDecisionRun(id int64) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.byJob, id)
 }
+
 func (r *TradeRepository) ResetDecisionRun(id int64) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.byJob, id)
 }
+
 func (r *PortfolioRepository) ResetDecisionRun(id int64) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.byJob, id)
 }
+
 func (r *ReportRepository) ResetDecisionRun(id int64) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.data, id)
 }
+
 func (r *ExplainRepository) ResetDecisionRun(id int64) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	delete(r.byJob, id)
+}
+
+func (r *JobRepository) Hide(_ context.Context, id, owner int64) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	j := r.data[id]
+	if j == nil {
+		return bterr.ErrJobNotFound
+	}
+	if owner <= 0 || j.UserID != owner {
+		return bterr.ErrJobOwner
+	}
+	if r.hidden[id] {
+		return nil
+	}
+	if replay := j.ReplayMigration; replay != nil {
+		if replay.TargetJobID == id {
+			return bterr.ErrJobNotHideable
+		}
+		switch replay.Status {
+		case "succeeded", "blocked", "failed", "cancelled":
+		default:
+			return bterr.ErrJobNotHideable
+		}
+	}
+	if !j.Status.IsTerminal() {
+		return bterr.ErrJobNotHideable
+	}
+	if r.hidden == nil {
+		r.hidden = make(map[int64]bool)
+	}
+	r.hidden[id] = true
+	return nil
 }

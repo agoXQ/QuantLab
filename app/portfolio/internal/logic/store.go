@@ -154,6 +154,7 @@ func (s portfolioStore) list(ctx context.Context, in *pb.ListPortfoliosRequest) 
 func (s portfolioStore) change(ctx context.Context, id int64, mutate func(tx *sql.Tx) error) error {
 	return s.locked(ctx, id, false, mutate)
 }
+
 func (s portfolioStore) locked(ctx context.Context, id int64, allowPlan bool, mutate func(*sql.Tx) error) error {
 	caller := middleware.UserIDFromContext(ctx)
 	if caller == 0 {
@@ -227,12 +228,15 @@ func validWeight(weight float64) bool {
 	return !math.IsNaN(weight) && weight >= 0.0001 && weight <= 100
 }
 
-func (s portfolioStore) addItem(ctx context.Context, in *pb.AddItemRequest) (int64, error) {
+func (s portfolioStore) addItem(ctx context.Context, available availability, in *pb.AddItemRequest) (int64, error) {
 	if in.StrategyId <= 0 || !validWeight(in.Weight) {
 		return 0, status.Error(codes.InvalidArgument, "请选择策略并填写大于 0、至多 100% 的权重")
 	}
 	var id int64
 	err := s.change(ctx, in.PortfolioId, func(tx *sql.Tx) error {
+		if err := checkMembers(ctx, tx, available, in.StrategyId); err != nil {
+			return err
+		}
 		err := tx.QueryRowContext(ctx, `INSERT INTO portfolio_item (portfolio_id, strategy_id, weight)
 			VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING id`, in.PortfolioId, in.StrategyId, in.Weight).Scan(&id)
 		if errors.Is(err, sql.ErrNoRows) {
@@ -280,8 +284,11 @@ func (s portfolioStore) updateWeights(ctx context.Context, in *pb.UpdateWeightsR
 	})
 }
 
-func (s portfolioStore) publish(ctx context.Context, id int64) error {
+func (s portfolioStore) publish(ctx context.Context, available availability, id int64) error {
 	return s.change(ctx, id, func(tx *sql.Tx) error {
+		if err := checkPublication(ctx, tx, available, id); err != nil {
+			return err
+		}
 		var ready bool
 		if err := tx.QueryRowContext(ctx, `SELECT ABS(COALESCE(SUM(weight), 0) - 100) <= 0.001
 			FROM portfolio_item WHERE portfolio_id = $1`, id).Scan(&ready); err != nil {

@@ -7,6 +7,7 @@ option go_package = "github.com/agoXQ/QuantLab/app/portfolio/pb";
 import "api/common/v1/common.proto";
 
 service PortfolioService {
+  rpc CheckStrategyReferences(CheckStrategyReferencesRequest) returns (CheckStrategyReferencesResponse);
   rpc SaveVersion(VersionPlan) returns (VersionPlan);
   rpc ReadVersion(VersionKey) returns (VersionPlan);
   rpc CreatePortfolio(CreatePortfolioRequest) returns (CreatePortfolioResponse);
@@ -147,3 +148,6 @@ message ListPortfoliosResponse {
   repeated Portfolio portfolios = 1;
   common.Cursor cursor = 2;
 }
+
+message CheckStrategyReferencesRequest { int64 strategy_id = 1; }
+message CheckStrategyReferencesResponse { bool referenced = 1; }

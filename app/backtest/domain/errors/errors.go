@@ -30,6 +30,7 @@ func Newf(code int, format string, args ...interface{}) *BacktestError {
 
 // 4xxxx — Resource errors.
 var (
+	ErrJobOwner       = New(30029, "只能删除本人的回测记录")
 	ErrJobNotFound    = New(40020, "backtest job not found")
 	ErrReportNotFound = New(40021, "backtest report not found")
 )
@@ -38,7 +39,8 @@ var (
 // as 409 Conflict because they describe a legitimate request that cannot
 // be served from the job's current status (already finished, cancelled, ...).
 var (
-	ErrJobNotCancellable = New(20020, "backtest job is not cancellable in the current status")
+	ErrJobNotHideable     = New(20029, "任务未结束、重算中或状态未知，暂不能删除")
+	ErrJobNotCancellable  = New(20020, "backtest job is not cancellable in the current status")
 	ErrJobAlreadyTerminal = New(20021, "backtest job is already in a terminal status")
 )
 
@@ -49,14 +51,14 @@ var (
 
 // 1xxxx — Validation errors.
 var (
-	ErrInvalidJob              = New(10020, "invalid backtest job")
-	ErrInvalidConfig           = New(10021, "invalid backtest config")
-	ErrInvalidUniverse         = New(10022, "universe is required")
-	ErrInvalidFormula          = New(10023, "formula is required")
-	ErrInvalidDateRange        = New(10024, "invalid date range")
-	ErrInvalidInitialCapital   = New(10025, "initial capital must be positive")
-	ErrInvalidRebalanceFreq    = New(10026, "invalid rebalance frequency")
-	ErrInvalidStateTransition  = New(10027, "invalid job state transition")
+	ErrInvalidJob             = New(10020, "invalid backtest job")
+	ErrInvalidConfig          = New(10021, "invalid backtest config")
+	ErrInvalidUniverse        = New(10022, "universe is required")
+	ErrInvalidFormula         = New(10023, "formula is required")
+	ErrInvalidDateRange       = New(10024, "invalid date range")
+	ErrInvalidInitialCapital  = New(10025, "initial capital must be positive")
+	ErrInvalidRebalanceFreq   = New(10026, "invalid rebalance frequency")
+	ErrInvalidStateTransition = New(10027, "invalid job state transition")
 )
 
 // 5xxxx — System errors.

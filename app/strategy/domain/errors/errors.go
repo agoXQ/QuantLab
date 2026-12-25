@@ -43,6 +43,8 @@ var (
 // 2xxxx — Conflict / state-machine refusals. The HTTP layer renders
 // these as 409 Conflict.
 var (
+	ErrInUse                  = New(20037, "策略仍被组合引用，请先解除引用")
+	ErrArchiving              = New(20038, "策略正在删除，请刷新后重试")
 	ErrStrategyArchived       = New(20030, "strategy is archived")
 	ErrAlreadyPublished       = New(20031, "strategy is already published in this version")
 	ErrPublishWithoutVersion  = New(20032, "strategy has no version to publish")
@@ -56,5 +58,6 @@ var (
 
 // 5xxxx — System errors.
 var (
-	ErrPersistence = New(50030, "strategy persistence error")
+	ErrReferenceUnavailable = New(50039, "无法核实组合引用，请稍后重试")
+	ErrPersistence          = New(50030, "strategy persistence error")
 )

@@ -56,6 +56,7 @@ func newFixture(t *testing.T) *fixture {
 	publisher := newRecordingPublisher()
 	svc := appStrategy.NewService(appStrategy.Dependencies{
 		Strategies: infraMemory.NewStrategyRepository(),
+		Referenced: func(context.Context, int64) (bool, error) { return false, nil },
 		Versions:   infraMemory.NewVersionRepository(),
 		Forks:      infraMemory.NewForkRepository(),
 		Publisher:  publisher,

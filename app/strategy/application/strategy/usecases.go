@@ -101,7 +101,7 @@ func (s *service) List(ctx context.Context, q ListQuery) ([]*domstrategy.Strateg
 		limit = 50
 	}
 	return s.deps.Strategies.List(ctx, domstrategy.ListQuery{
-		BeforeID:   q.BeforeID,
+		ExcludeArchived: q.ExcludeArchived, BeforeID: q.BeforeID,
 		AuthorID:   q.AuthorID,
 		Status:     q.Status,
 		Visibility: q.Visibility,
@@ -132,23 +132,8 @@ func (s *service) Count(ctx context.Context, q ListQuery) (int64, error) {
 // delete) so downstream Ranking / Notification consumers see the
 // archive event and stop publishing the strategy.
 func (s *service) Delete(ctx context.Context, id int64, callerID int64) error {
-	st, err := s.deps.Strategies.Get(ctx, id)
-	if err != nil {
-		return err
-	}
-	if err := authorise(st, callerID); err != nil {
-		return err
-	}
-	if err := st.Archive(s.deps.Clock()); err != nil {
-		return err
-	}
-	if err := s.deps.Strategies.Update(ctx, st); err != nil {
-		return err
-	}
-	s.publish(ctx, domevent.EventStrategyArchived, st.ID, domevent.StrategyArchivedPayload{
-		StrategyID: st.ID,
-	})
-	return nil
+	_, err := s.Archive(ctx, ArchiveRequest{StrategyID: id, CallerID: callerID})
+	return err
 }
 
 // authorise refuses cross-tenant edits. Passing callerID == 0 disables

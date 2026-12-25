@@ -59,6 +59,7 @@ func CommitPrivate(ctx context.Context, db *sql.DB, w PrivateWrite) (Receipt, er
 	}
 	return r, tx.Commit()
 }
+
 func (w PrivateWrite) apply(ctx context.Context, tx *sql.Tx) (Receipt, error) {
 	v := w.Draft
 	if _, issues := v.Preview(); len(issues) > 0 || w.Owner <= 0 || strings.TrimSpace(w.Title) == "" || len(w.Title) > dom.MaxTitleLength || w.Digest == "" {
@@ -73,7 +74,7 @@ func (w PrivateWrite) apply(ctx context.Context, tx *sql.Tx) (Receipt, error) {
 		var current int64
 		var title, visibility, state string
 		e := tx.QueryRowContext(ctx, `SELECT COALESCE(current_version_id,0),title,visibility,status FROM strategy
- WHERE id=$1 AND author_id=$2 AND EXISTS(SELECT 1 FROM strategy_version WHERE id=$3 AND strategy_id=$1) FOR UPDATE`, w.Source, w.Owner, w.Version).Scan(&current, &title, &visibility, &state)
+ WHERE id=$1 AND deletion_token IS NULL AND author_id=$2 AND EXISTS(SELECT 1 FROM strategy_version WHERE id=$3 AND strategy_id=$1) FOR UPDATE`, w.Source, w.Owner, w.Version).Scan(&current, &title, &visibility, &state)
 		if e == sql.ErrNoRows {
 			return Receipt{Reason: "NOT_FOUND"}, nil
 		}

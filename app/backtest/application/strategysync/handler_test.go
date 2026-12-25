@@ -56,37 +56,48 @@ func (f *fakeBacktestService) Submit(_ context.Context, jobID int64) (*backtestj
 func (f *fakeBacktestService) Run(context.Context, int64) (*appBacktest.RunResult, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) Cancel(context.Context, int64, string) (*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) Retry(context.Context, int64) (*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) RunQueued(context.Context, int64) error { return nil }
 func (f *fakeBacktestService) Get(context.Context, int64) (*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) List(context.Context, appBacktest.ListJobsQuery) ([]*backtestjob.BacktestJob, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) Count(context.Context, appBacktest.ListJobsQuery) (int64, error) {
 	return 0, nil
 }
+
 func (f *fakeBacktestService) GetReport(context.Context, int64) (*domreport.PerformanceReport, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) GetOrders(context.Context, int64) ([]*domorder.Order, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) GetTrades(context.Context, int64) ([]*domtrade.Trade, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) GetSnapshots(context.Context, int64) ([]domportfolio.Snapshot, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) GetExplanations(context.Context, int64, int) ([]domexplain.DailyLog, error) {
 	return nil, nil
 }
+
 func (f *fakeBacktestService) Reconcile(context.Context) (appBacktest.ReconcileResult, error) {
 	return appBacktest.ReconcileResult{}, nil
 }
@@ -182,6 +193,7 @@ type noopProvider struct{ days []time.Time }
 func (n *noopProvider) LoadBars(context.Context, dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
 	return nil, nil
 }
+
 func (n *noopProvider) TradingDays(_ context.Context, _ dommarket.CalendarRequest) ([]time.Time, error) {
 	return n.days, nil
 }
@@ -205,3 +217,5 @@ func TestBaselineHandler_PicksRangeFromCalendar(t *testing.T) {
 		t.Fatalf("expected calendar range, got %+v", rng)
 	}
 }
+
+func (*fakeBacktestService) Hide(context.Context, int64, int64) error { panic("unexpected hide") }

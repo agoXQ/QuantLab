@@ -9,6 +9,7 @@ import "github.com/zeromicro/go-zero/zrpc"
 // usable for local exploration / smoke tests without provisioning
 // Postgres or Kafka.
 type Config struct {
+	PortfolioPort int `json:",default=8100"`
 	zrpc.RpcServerConf
 
 	HttpPort     int                `json:",default=8083"`
@@ -35,7 +36,6 @@ type PostgresConfig struct {
 type KafkaConfig struct {
 	Brokers []string `json:",optional"`
 }
-
 
 // BacktestSyncConfig configures the Backtest events consumer. When
 // Enabled is true the service subscribes to backtest-events and flips

@@ -54,6 +54,7 @@ func assetPage(a []researchAsset, byReturn bool, offset, limit int) ([]researchA
 	}
 	return a[start:end], next
 }
+
 func (h *Handler) researchAssets(c *gin.Context) {
 	square := c.Query("scope") == "square"
 	var owner int64
@@ -78,7 +79,7 @@ func (h *Handler) researchAssets(c *gin.Context) {
 	warnings := []string{}
 	if kind != "portfolio" {
 		for cur := ""; ; {
-			r, e := h.svc.Strategy.ListStrategies(ctx, &st.ListStrategiesRequest{AuthorId: owner, Limit: 100, Cursor: &common.Cursor{NextCursor: cur}, PublicOnly: square})
+			r, e := h.svc.Strategy.ListStrategies(ctx, &st.ListStrategiesRequest{ExcludeArchived: true, AuthorId: owner, Limit: 100, Cursor: &common.Cursor{NextCursor: cur}, PublicOnly: square})
 			if e != nil {
 				warnings = append(warnings, "单策略")
 				break

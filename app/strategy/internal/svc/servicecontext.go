@@ -11,26 +11,30 @@ import (
 	"log"
 	"time"
 
-	_ "github.com/lib/pq"
-
+	refs "github.com/agoXQ/QuantLab/app/portfolio/pb"
+	appBacktestSync "github.com/agoXQ/QuantLab/app/strategy/application/backtestsync"
 	appStrategy "github.com/agoXQ/QuantLab/app/strategy/application/strategy"
 	domevent "github.com/agoXQ/QuantLab/app/strategy/domain/event"
 	domfork "github.com/agoXQ/QuantLab/app/strategy/domain/fork"
 	domstrategy "github.com/agoXQ/QuantLab/app/strategy/domain/strategy"
 	domversion "github.com/agoXQ/QuantLab/app/strategy/domain/version"
-	appBacktestSync "github.com/agoXQ/QuantLab/app/strategy/application/backtestsync"
 	infraBacktestSync "github.com/agoXQ/QuantLab/app/strategy/infrastructure/backtestsync"
 	infraEvent "github.com/agoXQ/QuantLab/app/strategy/infrastructure/event"
 	infraMemory "github.com/agoXQ/QuantLab/app/strategy/infrastructure/repository/memory"
 	infraPg "github.com/agoXQ/QuantLab/app/strategy/infrastructure/repository/postgres"
 	"github.com/agoXQ/QuantLab/app/strategy/internal/config"
+	"github.com/agoXQ/QuantLab/pkg/researchref"
+	_ "github.com/lib/pq"
+	"google.golang.org/grpc"
 )
 
 // ServiceContext is the composition root for the Strategy Service.
 type ServiceContext struct {
-	Config      config.Config
-	StrategySvc appStrategy.Service
-	DB          *sql.DB
+	ReferenceConn *grpc.ClientConn
+	Available     func(context.Context, int64) (bool, error)
+	Config        config.Config
+	StrategySvc   appStrategy.Service
+	DB            *sql.DB
 
 	// backtestSyncCancel stops the Backtest events consumer; nil when
 	// the consumer is disabled in config.
@@ -44,7 +48,13 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	publisher := buildPublisher(c)
 	strategies, versions, forks, db := buildRepositories(c)
 
+	conn := researchref.Dial(c.PortfolioPort)
+	client := refs.NewPortfolioServiceClient(conn)
 	svc := appStrategy.NewService(appStrategy.Dependencies{
+		Referenced: func(ctx context.Context, id int64) (bool, error) {
+			out, err := client.CheckStrategyReferences(ctx, &refs.CheckStrategyReferencesRequest{StrategyId: id})
+			return out.GetReferenced(), err
+		},
 		Strategies: strategies,
 		Versions:   versions,
 		Forks:      forks,
@@ -55,6 +65,8 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	startBacktestSync, cancelBacktestSync, doneBacktestSync, closerBacktestSync := buildBacktestSync(c, svc)
 
 	sc := &ServiceContext{
+		ReferenceConn:      conn,
+		Available:          strategies.Available,
 		Config:             c,
 		StrategySvc:        svc,
 		DB:                 db,
@@ -73,6 +85,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 func (sc *ServiceContext) Close() {
 	if sc == nil {
 		return
+	}
+	if sc.ReferenceConn != nil {
+		sc.ReferenceConn.Close()
 	}
 	if sc.backtestSyncCancel != nil {
 		sc.backtestSyncCancel()
@@ -158,7 +173,6 @@ func buildPublisher(c config.Config) domevent.Publisher {
 	}
 	return infraEvent.NewKafkaPublisher(c.Kafka.Brokers)
 }
-
 
 // buildBacktestSync wires the Backtest events consumer + handler. Like
 // the matching helper in the Backtest service, the function is
