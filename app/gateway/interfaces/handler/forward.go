@@ -5,16 +5,22 @@ import (
 	"encoding/json"
 	"net/http"
 	"os"
-
-	"github.com/gin-gonic/gin"
-	"google.golang.org/grpc"
-	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
+	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/pkg/privatecommand"
 	"github.com/agoXQ/QuantLab/pkg/response"
+	"github.com/gin-gonic/gin"
+	"github.com/zeromicro/go-zero/zrpc"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
+
+func init() {
+	zrpc.DontLogClientContentForMethod(pb.ForwardService_Preview_FullMethodName)
+	zrpc.DontLogClientContentForMethod(pb.ForwardService_Create_FullMethodName)
+}
 
 type forwardCall func(context.Context, *pb.ForwardRequest, ...grpc.CallOption) (*pb.ForwardResult, error)
 
@@ -65,7 +71,11 @@ func (h *Handler) registerForward(r *gin.RouterGroup) {
 				ctx = privatecommand.Sign(ctx, owner, req)
 			}
 			call := map[string]forwardCall{"preview": svc.Preview, "create": svc.Create, "list": svc.List, "detail": svc.Detail, "stop": svc.Stop, "orders": svc.Orders, "daily": svc.Daily, "seasons": svc.Seasons, "board": svc.Board, "entry": svc.Entry}[op]
-			res, e := call(ctx, req)
+			var opts []grpc.CallOption
+			if op == "preview" || op == "create" {
+				opts = append(opts, zrpc.WithCallTimeout(12*time.Second))
+			}
+			res, e := call(ctx, req, opts...)
 			if e != nil {
 				grpcErr(c, e)
 				return

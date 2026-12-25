@@ -17,6 +17,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/matching"
 
+	"github.com/agoXQ/QuantLab/app/formula/research"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
@@ -31,7 +32,7 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		return
 	}
 	source := forwardMarket{db: sc.MarketDataDB}
-	f := &forward.Service{DB: sc.DB, Resolver: sc.StrategyResolver, Days: source.days, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Ready: source.ready, Benchmark: source.benchmark}}
+	f := &forward.Service{AnalysisVersion: research.Version, DB: sc.DB, Resolver: sc.StrategyResolver, Days: source.days, PublishedDays: source.loadDays, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Ready: source.ready, Benchmark: source.benchmark}}
 	if versions != nil {
 		f.Revision = versions.LatestIndicatorRevision
 	}
@@ -66,9 +67,13 @@ type forwardMarket struct {
 }
 
 func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, error) {
+	days, _, e := f.loadDays(ctx, start)
+	return days, e
+}
+func (f forwardMarket) loadDays(ctx context.Context, start time.Time) ([]time.Time, bool, error) {
 	rows, e := f.db.QueryContext(ctx, "select trade_date,is_open from market_ingest.session where source='daoshare' and trade_date>=$1 order by trade_date limit 45", start.Format(time.DateOnly))
 	if e != nil {
-		return nil, e
+		return nil, false, e
 	}
 	defer rows.Close()
 	var days []time.Time
@@ -76,10 +81,10 @@ func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, 
 		var d time.Time
 		var open bool
 		if e = rows.Scan(&d, &open); e != nil {
-			return nil, e
+			return nil, false, e
 		}
 		if d.Format(time.DateOnly) != start.Format(time.DateOnly) {
-			return nil, forward.Unavailable
+			return nil, false, forward.Unavailable
 		}
 		if open {
 			days = append(days, d)
@@ -90,16 +95,17 @@ func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, 
 		start = start.AddDate(0, 0, 1)
 	}
 	if err := rows.Err(); err != nil {
-		return nil, err
+		return nil, false, err
 	}
-	if len(days) < 3 {
+	published := len(days) == 3
+	if !published {
 		// Only extend the tail. Missing rows inside the published range fail above.
 		var latest sql.NullTime
 		if e = f.db.QueryRowContext(ctx, "select max(trade_date) from market_ingest.session where source='daoshare'").Scan(&latest); e != nil {
-			return nil, e
+			return nil, false, e
 		}
 		if !latest.Valid || latest.Time.Format(time.DateOnly) >= start.Format(time.DateOnly) {
-			return nil, forward.Unavailable
+			return nil, false, forward.Unavailable
 		}
 		for len(days) < 3 && start.Year() == 2026 {
 			if announcedOpen2026(start) {
@@ -108,7 +114,7 @@ func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, 
 			start = start.AddDate(0, 0, 1)
 		}
 	}
-	return days, nil
+	return days, published, nil
 }
 
 // SSE annual closures, https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml

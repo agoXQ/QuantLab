@@ -94,3 +94,16 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 	}
 	return snap, nil
 }
+
+// ForwardOwner revalidates mutable strategy metadata on a version cache hit.
+func (r *GRPCResolver) ForwardOwner(ctx context.Context, sid int64) (int64, string, error) {
+	res, e := r.client.GetStrategy(ctx, &stratpb.GetStrategyRequest{StrategyId: sid})
+	if e != nil {
+		return 0, "", e
+	}
+	st := res.GetStrategy()
+	if st == nil || st.Id != sid {
+		return 0, "", fmt.Errorf("strategy unavailable")
+	}
+	return st.AuthorId, st.Title, nil
+}

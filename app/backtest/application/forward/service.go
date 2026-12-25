@@ -19,11 +19,14 @@ import (
 
 type M = map[string]any
 type Service struct {
+	PublishedDays func(context.Context, time.Time) ([]time.Time, bool, error)
 	Runtime
-	DB       *sql.DB
-	Resolver strategysync.Resolver
-	Now      func() time.Time
-	Days     func(context.Context, time.Time) ([]time.Time, error)
+	versions, analyses, calendars preparationCache
+	AnalysisVersion               string
+	DB                            *sql.DB
+	Resolver                      strategysync.Resolver
+	Now                           func() time.Time
+	Days                          func(context.Context, time.Time) ([]time.Time, error)
 }
 
 var zone = time.FixedZone("Asia/Shanghai", 28800)
@@ -53,7 +56,7 @@ func midnight(t time.Time) time.Time {
 	return time.Date(y, m, d, 0, 0, 0, 0, zone)
 }
 
-func (s *Service) now(ctx context.Context, tx *sql.Tx) (time.Time, error) {
+func (s *Service) now(ctx context.Context, tx rowReader) (time.Time, error) {
 	if s.Now != nil {
 		return s.Now().In(zone), nil
 	}
@@ -89,7 +92,33 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 	if owner <= 0 {
 		return nil, Invalid
 	}
-	write := op == "create" || op == "stop"
+	if op == "preview" || op == "create" {
+		timer := newStageTimer(ctx, op)
+		var digest string
+		if op == "create" {
+			if key == "" || len(key) > 128 {
+				return nil, Invalid
+			}
+			raw, err := json.Marshal(p)
+			if err != nil {
+				return nil, Invalid
+			}
+			digest = hash(raw)
+			cached, e := s.replay(ctx, owner, key, digest)
+			timer.record("replay", e)
+			if e != nil || cached != nil {
+				return cached, e
+			}
+		}
+		out, e := s.create(ctx, owner, op, key, digest, p, &timer)
+		if e != nil && op == "create" && ctx.Err() == nil {
+			if cached, err := s.replay(ctx, owner, key, digest); cached != nil || err != nil {
+				return cached, err
+			}
+		}
+		return out, e
+	}
+	write := op == "stop"
 	opts := &sql.TxOptions{}
 	if !write {
 		opts.ReadOnly = true
@@ -125,8 +154,6 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 	}
 	var out M
 	switch op {
-	case "preview", "create":
-		out, e = s.create(ctx, tx, owner, op, p)
 	case "stop":
 		out, e = stop(ctx, tx, owner, id(p, "account_id"))
 	case "list", "daily", "orders":
@@ -151,7 +178,9 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 	return out, tx.Commit()
 }
 
-func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string, p M) (M, error) {
+func (s *Service) create(ctx context.Context, owner int64, op, key, digest string, p M, timer *stageTimer) (result M, failure error) {
+	defer func() { timer.record("finish", failure) }()
+	preview := op == "preview"
 	sid, vid := id(p, "strategy_id"), id(p, "version_id")
 	if sid == 0 || vid == 0 {
 		return nil, Invalid
@@ -185,10 +214,7 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 			}
 		}
 		query := "select capital::text,starts::text,ends::text from forward_seasons where id=$1 and rules_version=$2"
-		if op == "create" {
-			query += " for update"
-		}
-		if e := tx.QueryRowContext(ctx, query, season, engine).Scan(&capital, &startDate, &end); e != nil {
+		if e := s.DB.QueryRowContext(ctx, query, season, engine).Scan(&capital, &startDate, &end); e != nil {
 			return nil, e
 		}
 	} else if mode != "private" || season != 0 {
@@ -202,7 +228,8 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 	if e != nil {
 		return nil, Invalid
 	}
-	v, e := s.Resolver.Resolve(ctx, sid, vid)
+	v, e := s.version(ctx, owner, sid, vid, preview)
+	timer.record("version", e)
 	if e != nil {
 		return nil, Unavailable
 	}
@@ -222,21 +249,46 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 		cfg.DecisionPolicy = &backtestjob.DecisionPolicy{Version: 1}
 	}
 	cfg.Normalize()
-	if s.Prepare != nil {
-		j := backtestjob.BacktestJob{UserID: owner, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg}
-		if e = s.Prepare(ctx, &j); e != nil {
+	revision := ""
+	if s.Revision != nil {
+		revision, e = s.Revision(ctx)
+		timer.record("revision", e)
+		if e != nil {
 			return nil, e
 		}
-		cfg = j.Config
+	}
+	if s.Prepare != nil {
+		j := backtestjob.BacktestJob{UserID: owner, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg}
+		inputs, err := json.Marshal([]any{s.AnalysisVersion, revision, owner, v, cfg})
+		if err != nil {
+			return nil, Invalid
+		}
+		analysisKey := hash(inputs)
+		var a analysisResult
+		if s.analyses.get(analysisKey, &a) {
+			cfg.Adjustment, cfg.DependencyDigest, cfg.RequiresAmount, cfg.LookbackBars = a.Adjustment, a.Digest, a.Amount, a.Bars
+			timer.record("analysis_hit", nil)
+		} else {
+			e = s.Prepare(ctx, &j)
+			timer.record("analysis", e)
+			if e != nil {
+				return nil, e
+			}
+			cfg = j.Config
+			if cfg.ValidPolicy() {
+				s.analyses.put(ctx, analysisKey, analysisResult{Adjustment: cfg.Adjustment, Digest: cfg.DependencyDigest, Amount: cfg.RequiresAmount, Bars: cfg.LookbackBars}, 5*time.Minute)
+			}
+		}
 	}
 	if !cfg.ValidPolicy() {
 		return nil, Invalid
 	}
-	days, e := s.Days(ctx, start)
+	days, e := s.calendar(ctx, start, preview)
+	timer.record("calendar", e)
 	if e != nil {
 		return nil, e
 	}
-	now, e := s.now(ctx, tx)
+	now, e := s.now(ctx, s.DB)
 	if e != nil {
 		return nil, e
 	}
@@ -247,12 +299,7 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 		return nil, Invalid
 	}
 	f := frozen{Engine: engine, Snapshot: *v, Config: cfg, Capital: amount, Pool: "A", Season: season, End: end}
-	if s.Revision != nil {
-		f.Revision, e = s.Revision(ctx)
-		if e != nil {
-			return nil, e
-		}
-	}
+	f.Revision = revision
 	for _, day := range days {
 		d := midnight(day)
 		if d.Before(start) || !d.Add(15*time.Hour).After(now) {
@@ -297,22 +344,56 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 	if op == "preview" {
 		return out, nil
 	}
+	if str(p, "digest") != sum {
+		return nil, Conflict
+	}
+	tx, err := s.DB.BeginTx(ctx, nil)
+	timer.record("begin", err)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	var existing string
+	var raw []byte
+	err = tx.QueryRowContext(ctx, "insert into forward_requests values($1,'create',$2,$3,null) on conflict(owner_id,op,token) do update set token=excluded.token returning digest,result", owner, key, digest).Scan(&existing, &raw)
+	timer.record("idempotency", err)
+	if err != nil {
+		return nil, err
+	}
+	if existing != digest {
+		return nil, Conflict
+	}
+	if raw != nil {
+		var m M
+		err = json.Unmarshal(raw, &m)
+		return m, err
+	}
+	if season > 0 {
+		var c, d, last string
+		err = tx.QueryRowContext(ctx, "select capital::text,starts::text,ends::text from forward_seasons where id=$1 and rules_version=$2 for update", season, engine).Scan(&c, &d, &last)
+		if err != nil {
+			return nil, err
+		}
+		if c != capital || d != startDate || last != end {
+			return nil, Conflict
+		}
+	}
 	accepted, err := s.now(ctx, tx)
 	if err != nil {
 		return nil, err
 	}
-	if !accepted.Before(f.First) || season > 0 && !accepted.Before(start.Add(570*time.Minute)) {
-		return nil, Conflict
-	}
-	if str(p, "digest") != sum {
+	if start.Before(midnight(accepted)) || !accepted.Before(f.First) || season > 0 && !accepted.Before(start.Add(570*time.Minute)) {
 		return nil, Conflict
 	}
 	var a string
 	e = tx.QueryRowContext(ctx, "insert into forward_accounts(owner_id,strategy_id,version_id,version_no,title,mode,status,capital,first_close,due) values($1,$2,$3,$4,$5,$6,'scheduled',$7,$8,$8) returning id::text", owner, sid, vid, v.VersionNo, v.Title, mode, capital, f.First).Scan(&a)
+	timer.record("account", e)
 	if e != nil {
 		return nil, e
 	}
-	if _, e = tx.ExecContext(ctx, "insert into forward_snapshots values($1,$2,$3)", a, b, sum); e != nil {
+	_, e = tx.ExecContext(ctx, "insert into forward_snapshots values($1,$2,$3)", a, b, sum)
+	timer.record("snapshot", e)
+	if e != nil {
 		return nil, e
 	}
 	if season > 0 {
@@ -326,5 +407,16 @@ func (s *Service) create(ctx context.Context, tx *sql.Tx, owner int64, op string
 	}
 	out["account_id"] = a
 	out["status"] = "scheduled"
-	return out, nil
+	saved, err := json.Marshal(out)
+	if err != nil {
+		return nil, err
+	}
+	_, err = tx.ExecContext(ctx, "update forward_requests set result=$3 where owner_id=$1 and op='create' and token=$2", owner, key, string(saved))
+	timer.record("write", err)
+	if err != nil {
+		return nil, err
+	}
+	err = tx.Commit()
+	timer.record("commit", err)
+	return out, err
 }

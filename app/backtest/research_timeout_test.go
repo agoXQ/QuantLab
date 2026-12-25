@@ -9,8 +9,8 @@ import (
 
 func TestResearchTimeout(t *testing.T) {
 	c := researchRPC(zrpc.RpcServerConf{Timeout: 2000, MethodTimeouts: []zrpc.MethodTimeoutConf{{FullMethod: "/other", Timeout: time.Second}}})
-	if c.Timeout != 2000 || len(c.MethodTimeouts) != 3 || c.MethodTimeouts[0].Timeout != time.Second {
-		t.Fatal("need two bounded research timeouts, unrelated methods unchanged", c.MethodTimeouts)
+	if c.Timeout != 2000 || len(c.MethodTimeouts) != 5 || c.MethodTimeouts[0].Timeout != time.Second {
+		t.Fatal("need two research and two forward timeouts, unrelated methods unchanged", c.MethodTimeouts)
 	}
 	for _, name := range []string{pb.BacktestService_Preflight_FullMethodName, pb.BacktestService_CreateFromPreview_FullMethodName} {
 		found := false

@@ -142,6 +142,9 @@ func mergePack(raw []byte, book limitBook, skip, allowed map[string]bool, start,
 	return nil
 }
 func (d *dailyLimits) pair(code string) [2]string {
+	if d.warm != nil {
+		return d.warm.pair(code)
+	}
 	if v, ok := d.levels[code]; ok || d.packed == nil {
 		return v
 	}

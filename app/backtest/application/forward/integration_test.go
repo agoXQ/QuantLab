@@ -61,7 +61,7 @@ func TestRestart(t *testing.T) {
 	if _, e = s.DB.Exec("update forward_accounts set lease_until=null"); e != nil {
 		t.Fatal(e)
 	}
-	restart := *s
+	restart := Service{Runtime: s.Runtime, DB: s.DB, Resolver: s.Resolver, Now: s.Now, Days: s.Days}
 	if e = restart.Step(ctx); e != nil {
 		t.Fatal(e)
 	}

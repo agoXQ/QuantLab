@@ -15,6 +15,7 @@ import (
 // Build one in-snapshot limit map per session. No lookups for dates
 // preceding the feed, and no second scan of the historical prices.
 type dailyLimits struct {
+	warm     *warmDay
 	partial  bool
 	cursor   int
 	packed   []byte
@@ -43,13 +44,21 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 	if unknown {
 		return nil, errors.New("unknown daily limit revision scope")
 	}
+	background, _ := ctx.Value(warmKey{}).(bool)
 	if partial {
+		if background {
+			return nil, errWarmBudget
+		}
 		return overlayLimits(ctx, tx, q)
 	}
 	if preview {
 		if b, ok := frozenLimits(ctx, tx, q); ok {
 			return b, nil
 		}
+	}
+	var index *warmIndex
+	if background {
+		index = newWarmIndex(q.Codes)
 	}
 	rows, e := tx.QueryContext(ctx, `
  WITH versions AS MATERIALIZED (
@@ -76,10 +85,24 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 		}
 		d := book[day]
 		if d == nil {
-			d = &dailyLimits{revision: id, levels: make(map[string][2]string, len(q.Codes))}
+			d = &dailyLimits{revision: id}
+			if index != nil {
+				d.warm, e = index.day()
+				if e != nil {
+					return nil, e
+				}
+			} else {
+				d.levels = make(map[string][2]string, len(q.Codes))
+			}
 			book[day] = d
 		}
 		if code == "" {
+			continue
+		}
+		if d.warm != nil {
+			if e = d.warm.put(code, raw); e != nil {
+				return nil, e
+			}
 			continue
 		}
 		if _, duplicate := d.levels[code]; duplicate {
@@ -185,13 +208,25 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 	}
 	defer rows.Close()
 	b := limitBook{}
+	var index *warmIndex
+	if background, _ := ctx.Value(warmKey{}).(bool); background {
+		index = newWarmIndex(q.Codes)
+	}
 	for rows.Next() {
 		var d, s string
 		var id int64
 		if rows.Scan(&d, &id, &s) != nil {
 			return nil, false
 		}
-		x := &dailyLimits{revision: id, levels: make(map[string][2]string, len(allowed))}
+		x := &dailyLimits{revision: id}
+		if index != nil {
+			x.warm, e = index.day()
+			if e != nil {
+				return nil, false
+			}
+		} else {
+			x.levels = make(map[string][2]string, len(allowed))
+		}
 		for t := range strings.SplitSeq(s, ";") {
 			if t == "" {
 				continue
@@ -207,6 +242,12 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 			hi, lo, ok := strings.Cut(prices, "|")
 			if !ok {
 				return nil, false
+			}
+			if x.warm != nil {
+				if x.warm.put(code, prices) != nil {
+					return nil, false
+				}
+				continue
 			}
 			if _, dup := x.levels[code]; dup {
 				x.levels[code] = [2]string{}

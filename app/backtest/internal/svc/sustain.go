@@ -3,29 +3,50 @@ package svc
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"fmt"
-	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
-	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 	"log"
 	"os"
 	"time"
+
+	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 )
 
 func largeReplay(j *backtestjob.BacktestJob) bool {
 	return j != nil && len(j.Universe) >= 1000 && j.Range.End.Sub(j.Range.Start) >= 90*24*time.Hour
 }
+func warmResult(e error) string {
+	switch {
+	case e == nil:
+		return "ok"
+	case errors.Is(e, context.Canceled):
+		return "canceled"
+	case errors.Is(e, context.DeadlineExceeded):
+		return "timeout"
+	default:
+		return "failed"
+	}
+}
+func warmDelay(period, previous time.Duration, err error) time.Duration {
+	if err == nil {
+		return period
+	}
+	return min(2*previous, 6*period)
+}
 func warmLoop(ctx context.Context, period time.Duration, work func(context.Context) error) {
+	delay := period
 	for ctx.Err() == nil {
+		started := time.Now()
 		c, cancel := context.WithTimeout(ctx, 4*time.Minute)
 		err := work(c)
 		cancel()
-		if err != nil && ctx.Err() == nil {
-			log.Printf("coverage refresh: %v", err)
-		}
+		delay = warmDelay(period, delay, err)
+		log.Printf("coverage stage=refresh elapsed=%s result=%s next=%s", time.Since(started), warmResult(err), delay)
 		select {
 		case <-ctx.Done():
 			return
-		case <-time.After(period):
+		case <-time.After(delay):
 		}
 	}
 }
@@ -57,13 +78,16 @@ func warmMarket(ctx context.Context, db *sql.DB) error {
 		j.Config.LookbackBars = 60
 		j.Config.RequiresAmount = true
 		j.Config.Adjustment = "none"
+		poolStart := time.Now()
 		c, p, err := market.HistoricalPool(ctx, codes, start, "2025-12-31")
+		log.Printf("coverage stage=pool start=%s elapsed=%s result=%s", start, time.Since(poolStart), warmResult(err))
 		if err != nil {
 			return err
 		}
 		j.Universe = p
 		before := time.Now()
-		x, err := market.PreviewCoverage(c, db, Coverage(j), false)
+		x, err := market.WarmCoverage(c, db, Coverage(j))
+		log.Printf("coverage stage=scan start=%s elapsed=%s result=%s", start, time.Since(before), warmResult(err))
 		if err != nil {
 			return err
 		}
