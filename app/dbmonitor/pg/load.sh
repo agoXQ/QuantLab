@@ -12,7 +12,7 @@ for round in $(seq 1 "$rounds"); do
   for mode in ${MODE:-off tables all}; do
     preload=''
     if [ "$mode" = all ]; then preload=monitor; fi
-    docker run -d --rm --name "$id" --network none --cpus 1 --memory 768m --tmpfs /var/lib/postgresql/data -e POSTGRES_HOST_AUTH_METHOD=trust ql-postgres:local postgres -c shared_preload_libraries="$preload" >/dev/null
+    docker run ${BENCH_CPU:+--cpuset-cpus=$BENCH_CPU} -d --rm --name "$id" --network none --cpus 1 --memory 768m --tmpfs /var/lib/postgresql/data -e POSTGRES_HOST_AUTH_METHOD=trust ql-postgres:local postgres -c shared_preload_libraries="$preload" >/dev/null
     for i in $(seq 1 30); do
       if docker exec "$id" pg_isready -h 127.0.0.1 -U postgres >/dev/null; then break; fi
       sleep 1
@@ -28,9 +28,11 @@ SQL
     test "$(sql -c 'select count(*) from pg_stat_user_tables')" = 1000
     docker exec "$id" pgbench -U postgres --random-seed=7 -T "$duration" -c 2 -j 1 -R 100 -N -l --log-prefix=/tmp/bench postgres &
     job=$!
-    python3 -B load_sample.py "$id" "$mode" "$job"
+    trace=${TRACE_PATH:-$(mktemp)}
+    python3 -B load_sample.py "$id" "$mode" "$job" > "$trace"
+    cat "$trace"
     wait "$job"
-    docker exec "$id" sh -c 'cat /tmp/bench.*' | python3 -c 'import sys,statistics; v=[float(x.split()[2]) for x in sys.stdin]; print("p95_us",statistics.quantiles(v,n=100)[94])'
+    docker exec "$id" sh -c 'cat /tmp/bench.*' | python3 -B load_sample.py summary "$trace"
     docker stop "$id" >/dev/null
   done
 done

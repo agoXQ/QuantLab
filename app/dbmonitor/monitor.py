@@ -13,7 +13,7 @@ def stamp(seconds):
 
 def snapshot(size):
     sizes = (
-        """pg_table_size(c.oid) AS "dataBytes", pg_indexes_size(c.oid) AS "indexBytes","""
+        """pg_table_size(c.oid) AS "dataBytes", CASE WHEN c.relhasindex THEN pg_indexes_size(c.oid) ELSE 0 END AS "indexBytes","""
         if size
         else ""
     )
@@ -22,28 +22,40 @@ def snapshot(size):
     total = ', "dataBytes" + "indexBytes" AS bytes' if size else ""
     boundary = "MATERIALIZED" if size else "NOT MATERIALIZED"
     return f"""
-    WITH sampled AS {boundary} (
-      SELECT root.oid::text AS "tableId", ns.nspname AS schema, root.relname AS name,
+    WITH settings AS MATERIALIZED (
+        SELECT concat_ws('/',pg_postmaster_start_time(),pg_stat_get_db_stat_reset_time(oid),
+               current_setting('ql_monitor.reset_epoch',true)) AS epoch,
+               current_setting('track_counts')='on' AS enabled
+        FROM pg_database WHERE datname=current_database()
+    ), sampled AS {boundary} (
+      SELECT coalesce(root.oid,c.oid)::text AS "tableId", coalesce(rn.nspname,ns.nspname) AS schema,
+        coalesce(root.relname,c.relname) AS name,
         c.oid::text || '/' || c.relfilenode::text AS leaf,
-        EXISTS (SELECT 1 FROM pg_inherits i JOIN pg_class child ON child.oid=i.inhrelid
+        CASE WHEN c.relhassubclass THEN EXISTS (
+          SELECT 1 FROM pg_inherits i JOIN pg_class child ON child.oid=i.inhrelid
           JOIN pg_namespace cn ON cn.oid=child.relnamespace
-          WHERE i.inhparent=root.oid AND cn.nspname='_timescaledb_internal') AS unsupported,
+          WHERE i.inhparent=c.oid AND cn.nspname='_timescaledb_internal') ELSE false END AS unsupported,
         {sizes}
-        CASE WHEN s.last_analyze IS NOT NULL OR s.last_autoanalyze IS NOT NULL
-          OR s.last_vacuum IS NOT NULL OR s.last_autovacuum IS NOT NULL
-          OR s.n_live_tup>0 THEN s.n_live_tup END AS rows,
-        concat_ws('/',pg_postmaster_start_time(),d.stats_reset,
-          current_setting('ql_monitor.reset_epoch',true)) AS epoch,
-        CASE WHEN current_setting('track_counts')='on' THEN
-          ARRAY[s.seq_scan,coalesce(s.idx_scan,0),s.n_tup_ins,s.n_tup_upd,s.n_tup_del] END AS counters
-      FROM pg_stat_user_tables s JOIN pg_class c ON c.oid=s.relid
-      JOIN pg_class root ON root.oid=CASE WHEN c.relispartition
-           THEN pg_partition_root(c.oid)::oid ELSE c.oid END
-      JOIN pg_namespace ns ON ns.oid=root.relnamespace
-      JOIN pg_stat_database d ON d.datname=current_database()
+        CASE WHEN pg_stat_get_live_tuples(c.oid)>0 OR pg_stat_get_last_analyze_time(c.oid) IS NOT NULL
+          OR pg_stat_get_last_autoanalyze_time(c.oid) IS NOT NULL
+          OR pg_stat_get_last_vacuum_time(c.oid) IS NOT NULL
+          OR pg_stat_get_last_autovacuum_time(c.oid) IS NOT NULL
+          THEN pg_stat_get_live_tuples(c.oid) END AS rows,
+        d.epoch,
+        CASE WHEN d.enabled THEN
+          ARRAY[pg_stat_get_numscans(c.oid)] ||
+          CASE WHEN c.relhasindex THEN ARRAY(
+             SELECT pg_stat_get_numscans(i.indexrelid) FROM pg_index i WHERE i.indrelid=c.oid
+          ) ELSE ARRAY[0::bigint] END ||
+          ARRAY[pg_stat_get_tuples_inserted(c.oid),pg_stat_get_tuples_updated(c.oid),
+                pg_stat_get_tuples_deleted(c.oid)] END AS counters
+      FROM pg_class c JOIN pg_namespace ns ON ns.oid=c.relnamespace
+      LEFT JOIN pg_class root ON root.oid=CASE WHEN c.relispartition THEN pg_partition_root(c.oid)::oid END
+      LEFT JOIN pg_namespace rn ON rn.oid=root.relnamespace
+      CROSS JOIN settings d
       WHERE c.relkind='r' AND left(ns.nspname,3)<>'pg_'
         AND ns.nspname NOT LIKE '_timescaledb%' AND ns.nspname!='information_schema'
-      ORDER BY c.oid
+        AND (NOT c.relispartition OR root.oid IS NOT NULL)
     ) SELECT row_to_json(metric) FROM (SELECT sampled.* {total} FROM sampled) metric;
     """
 
@@ -204,7 +216,12 @@ def sample(db, name, slot, at, rows):
                 row["rows"] = None
                 row["leaves"] = {}
                 continue
-            row["leaves"][leaf["epoch"] + "#" + leaf["leaf"]] = leaf["counters"]
+            # PG sends [sequential, *per_index, inserted, updated, deleted].
+            # Normalize here so PostgreSQL need not group the whole catalog.
+            counters = leaf["counters"]
+            if counters is not None and len(counters) != 5:
+                counters = [counters[0], sum(counters[1:-3]), *counters[-3:]]
+            row["leaves"][leaf["epoch"] + "#" + leaf["leaf"]] = counters
             row["rows"] = (
                 None
                 if None in (row["rows"], leaf["rows"])

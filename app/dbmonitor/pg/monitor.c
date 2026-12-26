@@ -185,14 +185,22 @@ PG_FUNCTION_INFO_V1(ql_events);
 Datum ql_events(PG_FUNCTION_ARGS) {
   ReturnSetInfo *rs = (ReturnSetInfo *)fcinfo->resultinfo;
   uint64 since = PG_GETARG_INT64(0);
-  Event *copy = palloc(sizeof(Event) * CAP);
+  Event local[8];
+  Event *copy = local;
   int count = 0;
   InitMaterializedSRF(fcinfo, MAT_SRF_USE_EXPECTED_DESC);
   LWLockAcquire(guard, LW_SHARED);
+  /* Empty and small polls need no heap buffer. If backlogged, allocate
+   * outside the lock and take a fresh snapshot after reacquiring it. */
+  if (since > stream->seq)
+    since = 0;
+  if (stream->seq - since > lengthof(local)) {
+    LWLockRelease(guard);
+    copy = palloc(sizeof(Event) * CAP);
+    LWLockAcquire(guard, LW_SHARED);
+  }
   uint64 high = stream->seq;
   uint64 losses = pg_atomic_read_u64(&stream->losses);
-  if (since > high)
-    since = 0;
   if (high - since > CAP) {
     since = high - CAP;
     losses = UINT64_MAX;
