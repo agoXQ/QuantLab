@@ -32,10 +32,26 @@ func PrepareSnapshot(ctx context.Context, db snapshotReader, j *job.BacktestJob,
 			return r, reason, nil
 		}
 	}
-	if !needsStart && len(r.References) == 0 {
+	if !needsStart && reason != "" {
 		return r, reason, nil
 	}
 	deny := func(code string) (research.Report, string, error) { r.Ready = false; return r, code, nil }
+	// ResolveInputs can precede the market transaction. Confirm an existing
+	// frontier in this view even for price-only formulas. Never select a new one.
+	var frontier int64
+	if id := j.DailySnapshotID; id != "" && id != "0" {
+		if db == nil {
+			return deny("DEPENDENCY_UNVERIFIED")
+		}
+		var err error
+		frontier, err = ingest.ResolveSnapshot(ctx, db, ingest.DailySource, id)
+		if err != nil {
+			return r, "", err
+		}
+	}
+	if !needsStart && len(r.References) == 0 {
+		return r, reason, nil
+	}
 	if db == nil || j.DataVersion == "" || len(j.Universe) == 0 {
 		return deny("DEPENDENCY_UNVERIFIED")
 	}
@@ -87,7 +103,6 @@ func PrepareSnapshot(ctx context.Context, db snapshotReader, j *job.BacktestJob,
 		j.Config.DependencyDigest = r.Digest
 	}
 	if len(r.References) > 0 {
-		var frontier int64
 		var err error
 		warmup := j.Config.LookbackBars
 		if needsStart {
@@ -101,13 +116,7 @@ func PrepareSnapshot(ctx context.Context, db snapshotReader, j *job.BacktestJob,
 			factors := map[string]float64{}
 			if strings.HasPrefix(key, "index:") {
 				if frontier == 0 {
-					if j.DailySnapshotID == "" || j.DailySnapshotID == "0" {
-						return deny("REFERENCE_UNVERIFIED")
-					}
-					frontier, err = ingest.ResolveSnapshot(ctx, db, ingest.DailySource, j.DailySnapshotID)
-					if err != nil {
-						return r, "", err
-					}
+					return deny("REFERENCE_UNVERIFIED")
 				}
 				quotes, err = loadIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), start, end, warmup, exclusions, j.Config.ResearchIndex)
 				if err == nil && j.Config.ResearchIndex {

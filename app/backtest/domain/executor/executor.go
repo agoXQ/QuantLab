@@ -34,6 +34,10 @@ type Signal struct {
 	Score     float64
 }
 
+// DailyMeanKey identifies the only day-local scratch that can be forwarded
+// between successive executions of the same immutable universe shard.
+const DailyMeanKey = "quantlab.backtest.daily_means"
+
 // Request bundles the inputs required to produce signals at one trade date.
 type Request struct {
 	Archived            bool

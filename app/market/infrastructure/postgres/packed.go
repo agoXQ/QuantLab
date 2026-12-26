@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 	"os"
 	"sort"
 	"strconv"
@@ -69,6 +70,7 @@ func attachHistory(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, book 
 		return errors.New("historical limits changed")
 	}
 	// Existing revisions including withdrawals take precedence.
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rs, err := tx.QueryContext(ctx, `select distinct to_char(trade_date,'YYYY-MM-DD') from market_ingest.daily_revision where source='daoshare' and dataset='stk_limit' and visible_at<=now() and trade_date between $1 and $2`, q.Start, q.End)
 	if err != nil {
 		return err
@@ -86,6 +88,7 @@ func attachHistory(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, book 
 		return err
 	}
 	var eligible []string
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	if err = tx.QueryRowContext(ctx, `select array_agg(stock_code) from security where stock_code=any($1) and asset_type='STOCK' and ((exchange='SSE' and left(stock_code,1)='6') or (exchange='SZSE' and left(stock_code,1) in ('0','3')))`, pq.Array(q.Codes)).Scan(pq.Array(&eligible)); err != nil {
 		return err
 	}

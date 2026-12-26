@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 umask 077
 dir=/etc/quantlab-mcp
 test ! -e "$dir"
+for file in schema.sql strategy.sql 0003_mcp.sql 0006_preflight_delivery.sql; do test -s "$file"; done
 pg() {
     docker exec -i quantlab-production-postgresql-1 psql -Xq -v ON_ERROR_STOP=1 -U quantlab -d "$1" "${@:2}"
 }
@@ -29,6 +30,7 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA mcp TO ql_mcp;
 SQL
 pg quantlab_strategy -1 -f - < strategy.sql
 pg quantlab_backtest -1 -f - < 0003_mcp.sql
+pg quantlab_backtest -1 -f - < 0006_preflight_delivery.sql
 echo MCP_SAVE_SECRET=$(secret) > "$dir/strategy.env"
 echo MCP_BACKTEST_SECRET=$(secret) > "$dir/backtest.env"
 for svc in gateway mcp; do

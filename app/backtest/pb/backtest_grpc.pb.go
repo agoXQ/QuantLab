@@ -26,6 +26,8 @@ const (
 	BacktestService_CompareReports_FullMethodName       = "/backtest.BacktestService/CompareReports"
 	BacktestService_ReleaseUnusedPreview_FullMethodName = "/backtest.BacktestService/ReleaseUnusedPreview"
 	BacktestService_Preflight_FullMethodName            = "/backtest.BacktestService/Preflight"
+	BacktestService_PreflightBatch_FullMethodName       = "/backtest.BacktestService/PreflightBatch"
+	BacktestService_AcknowledgePreview_FullMethodName   = "/backtest.BacktestService/AcknowledgePreview"
 	BacktestService_CreateFromPreview_FullMethodName    = "/backtest.BacktestService/CreateFromPreview"
 	BacktestService_CancelByCommand_FullMethodName      = "/backtest.BacktestService/CancelByCommand"
 	BacktestService_SettleResearch_FullMethodName       = "/backtest.BacktestService/SettleResearch"
@@ -56,6 +58,8 @@ type BacktestServiceClient interface {
 	CompareReports(ctx context.Context, in *ComparisonQuery, opts ...grpc.CallOption) (*EvidenceResult, error)
 	ReleaseUnusedPreview(ctx context.Context, in *ExpiredPreview, opts ...grpc.CallOption) (*PreviewRelease, error)
 	Preflight(ctx context.Context, in *ResearchPreview, opts ...grpc.CallOption) (*PreflightResult, error)
+	PreflightBatch(ctx context.Context, in *PreflightBatchRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[PreflightEvent], error)
+	AcknowledgePreview(ctx context.Context, in *PreviewAcknowledgement, opts ...grpc.CallOption) (*PreviewAcknowledged, error)
 	CreateFromPreview(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
 	CancelByCommand(ctx context.Context, in *ResearchCommand, opts ...grpc.CallOption) (*ResearchReceipt, error)
 	SettleResearch(ctx context.Context, in *ResearchSettlement, opts ...grpc.CallOption) (*TerminalReceipt, error)
@@ -147,6 +151,35 @@ func (c *backtestServiceClient) Preflight(ctx context.Context, in *ResearchPrevi
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PreflightResult)
 	err := c.cc.Invoke(ctx, BacktestService_Preflight_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *backtestServiceClient) PreflightBatch(ctx context.Context, in *PreflightBatchRequest, opts ...grpc.CallOption) (grpc.ServerStreamingClient[PreflightEvent], error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	stream, err := c.cc.NewStream(ctx, &BacktestService_ServiceDesc.Streams[0], BacktestService_PreflightBatch_FullMethodName, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	x := &grpc.GenericClientStream[PreflightBatchRequest, PreflightEvent]{ClientStream: stream}
+	if err := x.ClientStream.SendMsg(in); err != nil {
+		return nil, err
+	}
+	if err := x.ClientStream.CloseSend(); err != nil {
+		return nil, err
+	}
+	return x, nil
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type BacktestService_PreflightBatchClient = grpc.ServerStreamingClient[PreflightEvent]
+
+func (c *backtestServiceClient) AcknowledgePreview(ctx context.Context, in *PreviewAcknowledgement, opts ...grpc.CallOption) (*PreviewAcknowledged, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PreviewAcknowledged)
+	err := c.cc.Invoke(ctx, BacktestService_AcknowledgePreview_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -334,6 +367,8 @@ type BacktestServiceServer interface {
 	CompareReports(context.Context, *ComparisonQuery) (*EvidenceResult, error)
 	ReleaseUnusedPreview(context.Context, *ExpiredPreview) (*PreviewRelease, error)
 	Preflight(context.Context, *ResearchPreview) (*PreflightResult, error)
+	PreflightBatch(*PreflightBatchRequest, grpc.ServerStreamingServer[PreflightEvent]) error
+	AcknowledgePreview(context.Context, *PreviewAcknowledgement) (*PreviewAcknowledged, error)
 	CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error)
 	CancelByCommand(context.Context, *ResearchCommand) (*ResearchReceipt, error)
 	SettleResearch(context.Context, *ResearchSettlement) (*TerminalReceipt, error)
@@ -381,6 +416,12 @@ func (UnimplementedBacktestServiceServer) ReleaseUnusedPreview(context.Context, 
 }
 func (UnimplementedBacktestServiceServer) Preflight(context.Context, *ResearchPreview) (*PreflightResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method Preflight not implemented")
+}
+func (UnimplementedBacktestServiceServer) PreflightBatch(*PreflightBatchRequest, grpc.ServerStreamingServer[PreflightEvent]) error {
+	return status.Error(codes.Unimplemented, "method PreflightBatch not implemented")
+}
+func (UnimplementedBacktestServiceServer) AcknowledgePreview(context.Context, *PreviewAcknowledgement) (*PreviewAcknowledged, error) {
+	return nil, status.Error(codes.Unimplemented, "method AcknowledgePreview not implemented")
 }
 func (UnimplementedBacktestServiceServer) CreateFromPreview(context.Context, *ResearchCommand) (*ResearchReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateFromPreview not implemented")
@@ -576,6 +617,35 @@ func _BacktestService_Preflight_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BacktestServiceServer).Preflight(ctx, req.(*ResearchPreview))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BacktestService_PreflightBatch_Handler(srv interface{}, stream grpc.ServerStream) error {
+	m := new(PreflightBatchRequest)
+	if err := stream.RecvMsg(m); err != nil {
+		return err
+	}
+	return srv.(BacktestServiceServer).PreflightBatch(m, &grpc.GenericServerStream[PreflightBatchRequest, PreflightEvent]{ServerStream: stream})
+}
+
+// This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
+type BacktestService_PreflightBatchServer = grpc.ServerStreamingServer[PreflightEvent]
+
+func _BacktestService_AcknowledgePreview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreviewAcknowledgement)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BacktestServiceServer).AcknowledgePreview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BacktestService_AcknowledgePreview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BacktestServiceServer).AcknowledgePreview(ctx, req.(*PreviewAcknowledgement))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -922,6 +992,10 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BacktestService_Preflight_Handler,
 		},
 		{
+			MethodName: "AcknowledgePreview",
+			Handler:    _BacktestService_AcknowledgePreview_Handler,
+		},
+		{
 			MethodName: "CreateFromPreview",
 			Handler:    _BacktestService_CreateFromPreview_Handler,
 		},
@@ -990,6 +1064,12 @@ var BacktestService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BacktestService_GetDashboardMetrics_Handler,
 		},
 	},
-	Streams:  []grpc.StreamDesc{},
+	Streams: []grpc.StreamDesc{
+		{
+			StreamName:    "PreflightBatch",
+			Handler:       _BacktestService_PreflightBatch_Handler,
+			ServerStreams: true,
+		},
+	},
 	Metadata: "api/backtest/v1/backtest.proto",
 }

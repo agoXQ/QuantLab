@@ -198,30 +198,46 @@ func count(args []domainInd.Arg) (series.Series, error) {
 
 // --- shared helpers ---
 
+// meanAt preserves the legacy oldest-to-newest addition order. A sliding
+// sum with subtraction can change a comparison at a rounding boundary.
+func meanAt(s series.Series, borrowed series.Samples, end, n int) float64 {
+	if n <= 0 || end < n {
+		return math.NaN()
+	}
+	var acc float64
+	add := func(v float64) bool {
+		if math.IsNaN(v) {
+			return false
+		}
+		acc += v
+		return true
+	}
+	// Keep full-series access concrete. An indirect method call on every
+	// historical sample doubles the cost of rollingMean for a 60-bar MA.
+	if borrowed == nil {
+		for i := end - n; i < end; i++ {
+			if !add(s.At(i)) {
+				return math.NaN()
+			}
+		}
+	} else {
+		for i := end - n; i < end; i++ {
+			if !add(borrowed.At(i)) {
+				return math.NaN()
+			}
+		}
+	}
+	return acc / float64(n)
+}
+
+func (*library) LastMA(s series.Samples, n int) float64 {
+	return meanAt(series.Series{}, s, s.Len(), n)
+}
+
 func rollingMean(s series.Series, n int) series.Series {
 	out := make([]float64, s.Len())
-	for i := 0; i < s.Len(); i++ {
-		if i+1 < n {
-			out[i] = math.NaN()
-			continue
-		}
-		var acc float64
-		var k int
-		valid := true
-		for j := i - n + 1; j <= i; j++ {
-			v := s.At(j)
-			if math.IsNaN(v) {
-				valid = false
-				break
-			}
-			acc += v
-			k++
-		}
-		if !valid {
-			out[i] = math.NaN()
-			continue
-		}
-		out[i] = acc / float64(k)
+	for i := range out {
+		out[i] = meanAt(s, nil, i+1, n)
 	}
 	r, _ := s.WithValues(out)
 	return r

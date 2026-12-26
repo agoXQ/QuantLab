@@ -311,30 +311,42 @@ func TestResearchRun(t *testing.T) {
 	var active atomic.Pointer[bufconn.Listener]
 	active.Store(l)
 	// Exercise one slow call per path, without changing subsequent retries.
-	delayed := map[string]bool{bt.BacktestService_Preflight_FullMethodName: true, bt.BacktestService_CreateFromPreview_FullMethodName: true}
+	delayed := map[string]bool{bt.BacktestService_Preflight_FullMethodName: true, bt.BacktestService_PreflightBatch_FullMethodName: true, bt.BacktestService_CreateFromPreview_FullMethodName: true}
 	var mu sync.Mutex
-	g := grpc.NewServer(grpc.UnaryInterceptor(func(ctx context.Context, req any, info *grpc.UnaryServerInfo, next grpc.UnaryHandler) (any, error) {
+	delayOnce := func(ctx context.Context, method string) error {
 		mu.Lock()
-		slow := delayed[info.FullMethod]
-		delete(delayed, info.FullMethod)
+		slow := delayed[method]
+		delete(delayed, method)
 		mu.Unlock()
-		if slow {
-			delay := 2100 * time.Millisecond
-			if os.Getenv("MCP_RESEARCH_PROBE") == "1" && info.FullMethod == bt.BacktestService_Preflight_FullMethodName {
+		if !slow {
+			return nil
+		}
+		delay := 2100 * time.Millisecond
+		if method == bt.BacktestService_Preflight_FullMethodName || method == bt.BacktestService_PreflightBatch_FullMethodName {
+			if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
 				delay = 9 * time.Second
 			}
-			if info.FullMethod == bt.BacktestService_Preflight_FullMethodName {
-				if deadline, ok := ctx.Deadline(); !ok || time.Until(deadline) < 45*time.Second {
-					t.Errorf("insufficient preflight budget: %v", deadline)
-				}
-			}
-			select {
-			case <-ctx.Done():
-				return nil, ctx.Err()
-			case <-time.After(delay):
+			if deadline, ok := ctx.Deadline(); !ok || time.Until(deadline) < 45*time.Second {
+				t.Errorf("insufficient preflight budget: %v", deadline)
 			}
 		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(delay):
+			return nil
+		}
+	}
+	g := grpc.NewServer(grpc.UnaryInterceptor(func(ctx context.Context, req any, info *grpc.UnaryServerInfo, next grpc.UnaryHandler) (any, error) {
+		if err := delayOnce(ctx, info.FullMethod); err != nil {
+			return nil, err
+		}
 		return next(ctx, req)
+	}), grpc.StreamInterceptor(func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, next grpc.StreamHandler) error {
+		if err := delayOnce(ss.Context(), info.FullMethod); err != nil {
+			return err
+		}
+		return next(srv, ss)
 	}))
 	registerJourney(t, g, journey)
 	sc := &svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}

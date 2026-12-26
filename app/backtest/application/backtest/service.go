@@ -305,6 +305,7 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 	cfg := req.Config
 	cfg.Sample = nil // Only the signed preflight can narrow a frozen pool.
 	cfg.Sessions = nil
+	cfg.Evidence = nil
 	cfg.ResearchIndex = false
 	cfg.ReplayData = nil // Only the signed server preflight may attach historical evidence.
 	cfg.Normalize()

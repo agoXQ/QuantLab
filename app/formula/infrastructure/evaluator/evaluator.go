@@ -28,6 +28,7 @@ import (
 	domainVar "github.com/agoXQ/QuantLab/app/formula/domain/variable"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 // evaluator implements the domain Evaluator interface.
@@ -158,6 +159,14 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 		if !needsCanonicalBars {
 			loadBars = dailyPort.LoadDailyFieldBars
 		}
+	}
+	if port, ok := deps.(domainEval.DailyClosePort); ok {
+		if tdx && !req.Screen && capture == nil && cross == nil && dailyPort == nil && len(metrics) == 0 && len(keys) == 0 && !hasFlow {
+			if result, err := e.dailyFilter(ctx, plan, port, barRequest); result != nil || err != nil {
+				return result, err
+			}
+		}
+		replaymetrics.Add(ctx, "fallback_evals", 1)
 	}
 	var bars map[string][]series.Bar
 	var err error

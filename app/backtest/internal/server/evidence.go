@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"math"
 	"reflect"
 	"slices"
@@ -67,10 +68,16 @@ func (s *BacktestServiceServer) loadEvidence(ctx context.Context, owner, id int6
 	out := &evidence{j: j, report: r}
 	// Preserve unknowns in historical JSON. Unmarshalling alone would turn
 	// a missing commission, for instance, into a seemingly valid zero rate.
-	e = sc.DB.QueryRowContext(ctx, `SELECT coalesce(d.engine_version,''),jsonb_strip_nulls(j.config) ?& ARRAY['commission_rate','slippage_rate','stamp_duty_rate','min_commission','execution_mode','rebalance_frequency','max_position_count','lookback_bars','adjustment','coverage_digest','warmup_start']
+	e = sc.DB.QueryRowContext(ctx, `SELECT coalesce(d.engine_version,''),(jsonb_typeof(j.config->'evidence_v1')='object' AND j.config ? 'evidence_v1' OR NOT EXISTS (
+ SELECT 1 FROM backtest_command_receipt c JOIN backtest_preflight p ON p.command_id=c.command_id
+ WHERE c.job_id=j.id AND c.owner_id=j.user_id AND p.delivery=2 AND c.action='backtest_run' AND c.reason=''
+ )) AND jsonb_strip_nulls(j.config) ?& ARRAY['commission_rate','slippage_rate','stamp_duty_rate','min_commission','execution_mode','rebalance_frequency','max_position_count','lookback_bars','adjustment','coverage_digest','warmup_start']
  FROM backtest_job j LEFT JOIN backtest_dispatch d ON d.job_id=j.id WHERE j.user_id=$1 AND j.id=$2 AND j.status='COMPLETED'`, owner, id).Scan(&out.engine, &out.complete)
 	if e != nil {
 		return nil, "TEMPORARY_UNAVAILABLE"
+	}
+	if !j.Config.EvidenceValid() {
+		out.complete = false
 	}
 	return out, ""
 }
@@ -116,17 +123,22 @@ func (x *evidence) summary() fields {
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
-		config["market_data_warnings"] = marketWarnings(c.Sessions, c.Adjustment)
-		if s := c.Sessions; s != nil {
-			if o := s.Opening; o != nil {
-				config["opening_limits"] = openingSummary(o)
-			}
-			config["verified_halt_days"] = s.Count()
-			config["listing_boundaries"] = len(s.Listing)
+		p := c.Evidence
+		if p == nil {
+			p = c.ProjectEvidence()
 		}
-		if r := c.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
+		summarySessions := &replaydata.Sessions{Opening: p.Opening}
+		config["market_data_warnings"] = marketWarnings(summarySessions, c.Adjustment)
+		if p.HasSessions {
+			if p.Opening != nil {
+				config["opening_limits"] = openingFields(p.Opening, p.OpeningDigest)
+			}
+			config["verified_halt_days"] = p.HaltCount
+			config["listing_boundaries"] = p.ListingCount
+		}
+		if p.IndexDigest != "" {
 			config["index_warning"] = svc.IndexWarning
-			config["index_digest"] = fingerprint(r.IndexEvidence)
+			config["index_digest"] = p.IndexDigest
 		}
 		if s := c.Sample; s != nil {
 			config["data_quality_mode"] = "research"
@@ -158,7 +170,7 @@ func (x *evidence) summary() fields {
 		config["plan_version"] = c.TradingPlan.GetVersion()
 		config["matching"] = "next_open"
 		config["sample_warning"] = "当前上市股票池，存在历史样本偏差"
-		if s := c.Sessions; s != nil && s.History != nil {
+		if s := p; s.History != nil {
 			config["historical_evidence"] = s.History
 			if s.Retired != nil && c.Sample != nil {
 				config["data_quality"] = s.Retired.Quality(len(j.Universe), c.Sample.RequestedCount)

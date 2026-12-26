@@ -14,6 +14,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 	"github.com/lib/pq"
 )
 
@@ -54,19 +55,33 @@ func checkCoverage(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verif
 	return scanSnapshot(ctx, db, q, verified, withOpening, strict, nil)
 }
 func scanSnapshot(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot) (*CoverageDetails, error) {
-	return scanWithView(ctx, db, q, verified, withOpening, strict, cache, nil)
+	return scanWithView(ctx, db, q, verified, withOpening, strict, cache, nil, nil)
+}
+
+// CoverageRows receives the stored day bars, before any session filtering or synthesis.
+type CoverageRows interface {
+	BeginDays(warmupStart string) error
+	StoreDay(code string, daySince2000 int, numericFields string) error
+	// OpeningPrices replays the raw opening text by disjoint date ranges.
+	OpeningPrices(ctx context.Context, visit func(codes []string, daysSince2000 []int64, prices []string) error) error
 }
 
 // PreviewInView uses the reference reader's MVCC snapshot. A cached coverage
 // report cannot be paired with a separately loaded batch of bars.
 func PreviewInView(ctx context.Context, db *sql.DB, tx *sql.Tx, q *pb.CoverageRequest, strict bool) (*CoverageDetails, error) {
+	return PreviewWithRows(ctx, db, tx, q, strict, nil)
+}
+
+// PreviewWithRows streams the same source rows used by the fingerprint.
+// The caller owns the read-only transaction and must discard the stream on error.
+func PreviewWithRows(ctx context.Context, db *sql.DB, tx *sql.Tx, q *pb.CoverageRequest, strict bool, sink CoverageRows) (*CoverageDetails, error) {
 	ctx, e := historyContext(ctx, q, strict)
 	if e != nil {
 		return nil, e
 	}
-	return scanWithView(ctx, db, q, true, true, strict, nil, tx)
+	return scanWithView(ctx, db, q, true, true, strict, nil, tx, sink)
 }
-func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot, view *sql.Tx) (*CoverageDetails, error) {
+func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verified, withOpening, strict bool, cache *previewSlot, view *sql.Tx, sink CoverageRows) (*CoverageDetails, error) {
 	out := &CoverageDetails{CoverageResult: &pb.CoverageResult{Suggestion: "核对交易日历、历史行情与预热区间后重新预检"}}
 	start, e := time.Parse(time.DateOnly, q.Start)
 	end, err := time.Parse(time.DateOnly, q.End)
@@ -175,16 +190,21 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			out.SessionsProof.Opening.HistorySHA = digest
 		}
 	}
-	if !wide && out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000 {
+	long := !wide && out.SessionsProof == nil && int64(len(dates))*int64(len(q.Codes)) > 2000000
+	if long && sink == nil {
 		err = scanLongCoverage(ctx, tx, q, out)
 	} else {
-		err = scanCoverage(ctx, tx, q, out, dates, stampDates, book, cache != nil)
+		err = scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, cache != nil, sink)
+		// The legacy wide-in-time query does not emit a trading-only proof.
+		if long {
+			out.TradingDigest = ""
+		}
 	}
 	if err != nil {
 		return nil, err
 	}
 	if withOpening && len(dates) > 0 && book == nil && !(deferLimits && (out.Missing > 0 || !calendarOK || !enough)) {
-		if err = opening(ctx, tx, q, out); err != nil {
+		if err = opening(ctx, tx, q, out, sink); err != nil {
 			return nil, err
 		}
 	}
@@ -265,6 +285,15 @@ type dayScan struct {
 // The previous fingerprint was md5(concat(md5(concat(md5(row::text))))).
 // Keep one running digest per date and synthesize absent rows in pool order.
 func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool) error {
+	return scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, preview, nil)
+}
+
+func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool, sink CoverageRows) error {
+	if sink != nil {
+		if err := sink.BeginDays(out.WarmupStart); err != nil {
+			return err
+		}
+	}
 	days := make([]dayScan, len(dates))
 	byDate := make(map[string]*dayScan, len(days))
 	indices := make([]int, len(days))
@@ -290,6 +319,12 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		query = coverageByPack
 		args = args[:1]
 	}
+	replaymetrics.Add(ctx, "source_scans", 1)
+	var sourceRows, sourceBytes int64
+	defer func() {
+		replaymetrics.Add(ctx, "source_rows", sourceRows)
+		replaymetrics.Add(ctx, "source_bytes", sourceBytes)
+	}()
 	rows, err := tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
@@ -307,6 +342,7 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 		if err := rows.Scan(&code, &known, &first, &last, &prefix, &suffix, &packed); err != nil {
 			return err
 		}
+		sourceBytes += int64(len(packed))
 		var halts map[string]replaydata.Halt
 		conflict := false
 		member, retired := supp[code]
@@ -372,6 +408,17 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 			date, cell, ok := strings.Cut(token, "|")
 			if !ok {
 				return fmt.Errorf("invalid coverage date")
+			}
+			sourceRows++
+			if sink != nil {
+				n, e := strconv.Atoi(date)
+				_, flags, valid := strings.Cut(cell, "|")
+				if e != nil || !valid || len(flags) < 3 || flags[len(flags)-1] != ')' {
+					return fmt.Errorf("invalid coverage row")
+				}
+				if err := sink.StoreDay(code, n, flags[2:len(flags)-1]); err != nil {
+					return err
+				}
 			}
 			day := byDate[date]
 			if day == nil {
@@ -500,6 +547,7 @@ func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *C
 // a missing session, infer weekends, or manufacture a price bar.
 func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (bool, error) {
 	var ok bool
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	err := db.QueryRowContext(ctx, `SELECT to_regclass('market_ingest.daily_revision') IS NOT NULL
  AND to_regclass('market_ingest.daily_revision_row') IS NOT NULL`).Scan(&ok)
 	if err != nil || !ok {
@@ -507,10 +555,12 @@ func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (b
 	}
 	if start < "2020-01-01" {
 		var paired bool
+		replaymetrics.Add(ctx, "supplement_queries", 1)
 		if e := db.QueryRowContext(ctx, "select to_regclass('bao_history_v1.hs300_pair') is not null").Scan(&paired); e != nil {
 			return false, e
 		}
 		if paired {
+			replaymetrics.Add(ctx, "supplement_queries", 1)
 			e := db.QueryRowContext(ctx, `SELECT count(*)=least($2::date,date '2019-12-31')-$1::date+1 AND
             bool_and(h.is_open=coalesce(c.is_open,false)) FROM bao_history_v1.hs300_pair h LEFT JOIN trading_calendar c USING(trade_date)
             WHERE h.trade_date BETWEEN $1::date AND least($2::date,date '2019-12-31')`, start, end).Scan(&ok)
@@ -525,6 +575,7 @@ func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (b
 			}
 		}
 	}
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	err = db.QueryRowContext(ctx, `
  WITH latest AS MATERIALIZED (
  SELECT DISTINCT ON(trade_date) trade_date,id,withdrawn

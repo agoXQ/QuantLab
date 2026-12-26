@@ -63,7 +63,7 @@ func positive(v any) int64 {
 	}
 	return n
 }
-func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
+func (a Access) parsePreview(in object, call *previewCall) *mcp.CallToolResult {
 	var opts struct {
 		FeeOptions
 		Quality  string          `json:"data_quality_mode"`
@@ -79,7 +79,7 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	}
 	slices.Sort(opts.Universe)
 	q := &bt.ResearchPreview{Universe: opts.Universe, StrategyId: positive(in["strategy_id"]), VersionId: positive(in["version_id"]), Start: in["start"].(string), End: in["end"].(string), ClientId: a.Principal.Client, GrantId: a.Principal.Grant, ExecutionMode: opts.Mode, RebalancePeriod: opts.Period}
-	q.WarmupPeers, _ = ctx.Value(peerKey{}).([]*bt.WarmupPeer)
+
 	if len(opts.Capital) > 0 {
 		fen, ok := parseFen(opts.Capital)
 		if !ok {
@@ -111,19 +111,50 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 			return failure("", "INVALID_OPTIONS", 0)
 		}
 	}
-	client, owner := a.Backtest, a.Owner
-	wait := previewWait
-	if batch, _ := ctx.Value(batchQueueKey{}).(bool); batch {
-		wait = 0
+	call.query = q
+	call.poll = opts.Poll
+	return nil
+}
+
+func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
+	return a.previews(ctx, []any{in}, false)[0]
+}
+
+func (a Access) previews(ctx context.Context, items []any, batch bool) []*mcp.CallToolResult {
+	calls := make([]previewCall, len(items))
+	for i, item := range items {
+		call := &calls[i]
+		if ctx.Err() != nil {
+			call.reply = result(object{"reason": "NOT_ATTEMPTED"})
+			continue
+		}
+		if call.reply = a.parsePreview(item.(object), call); call.reply != nil {
+			continue
+		}
+		if batch {
+			call.query.WarmupPeers = warmupPeers(items, i)
+		}
+		call.key = previewKey(a.Owner, call.query)
+		if batch {
+			call.key.slot = i + 1
+		}
 	}
-	key := previewKey(owner, q)
-	key.slot, _ = ctx.Value(batchSlotKey{}).(int)
-	r, e, waiting := preflightQueue.wait(ctx, key, opts.Poll, wait, func(bg context.Context) (*bt.PreflightResult, error) {
-		return client.Preflight(privatecommand.Sign(bg, owner, q), q)
-	})
-	if waiting != nil {
-		return waiting
+	preflightQueue.submit(ctx, calls, batch, previewWait, a.dispatchPreviews)
+	results := make([]*mcp.CallToolResult, len(items))
+	for i, call := range calls {
+		if call.reply != nil {
+			results[i] = call.reply
+			continue
+		}
+		results[i] = a.previewResponse(ctx, call.query, call.work)
 	}
+	return results
+}
+
+func (a Access) previewResponse(ctx context.Context, q *bt.ResearchPreview, w *preflightWork) *mcp.CallToolResult {
+	r, e := w.response, w.err
+	quality := q.GetRunOptions().GetDataQualityMode()
+
 	if e == context.DeadlineExceeded || status.Code(e) == codes.DeadlineExceeded {
 		return failure("", "PREFLIGHT_TIMEOUT", 1000)
 	}
@@ -143,16 +174,16 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if r.Reason == "" && !feesConfirmed(data, q.RunOptions) {
 		return failure("", "FEE_MISMATCH", 0)
 	}
-	if r.Reason == "" && opts.Quality != "" && data["data_quality_mode"] != opts.Quality {
+	if r.Reason == "" && quality != "" && data["data_quality_mode"] != quality {
 		return failure("", "QUALITY_MISMATCH", 0)
 	}
-	if opts.Quality == "research" && r.Reason == "" {
-		if !researchPoolConfirmed(data, opts.Universe) {
+	if quality == "research" && r.Reason == "" {
+		if !researchPoolConfirmed(data, q.Universe) {
 			return failure("", "UNIVERSE_MISMATCH", 0)
 		}
-	} else if len(opts.Universe) > 0 && r.Reason == "" {
+	} else if len(q.Universe) > 0 && r.Reason == "" {
 		var echoed []string
-		if decode(data["universe"], &echoed) != nil || !slices.Equal(opts.Universe, echoed) {
+		if decode(data["universe"], &echoed) != nil || !slices.Equal(q.Universe, echoed) {
 			return failure("", "UNIVERSE_MISMATCH", 0)
 		}
 	}
@@ -187,7 +218,19 @@ func (a Access) preflight(ctx context.Context, in object) *mcp.CallToolResult {
 	if time.Now().UnixMilli() >= r.ExpiresMs {
 		return failure("", "PREFLIGHT_EXPIRED", 0)
 	}
-	if e = a.Store.Remember(ctx, a.Principal, r.PreviewId, r.Digest, r.ExpiresMs); e != nil {
+	if w.ack {
+		e = a.Store.RememberAfterAck(ctx, a.Principal, r.PreviewId, r.Digest, r.ExpiresMs, func(c context.Context) (bool, error) {
+			ack := &bt.PreviewAcknowledgement{PreviewId: r.PreviewId, Digest: r.Digest, ClientId: a.Principal.Client, GrantId: a.Principal.Grant}
+			confirmed, err := a.Backtest.AcknowledgePreview(privatecommand.Sign(c, a.Owner, ack), ack)
+			return confirmed.GetAcknowledged(), err
+		})
+	} else {
+		e = a.Store.Remember(ctx, a.Principal, r.PreviewId, r.Digest, r.ExpiresMs)
+	}
+	if e == oauth.Stale {
+		return failure("", "PREFLIGHT_EXPIRED", 0)
+	}
+	if e != nil {
 		return failure("", "TEMPORARY_UNAVAILABLE", 1000)
 	}
 	data["preview_id"] = r.PreviewId

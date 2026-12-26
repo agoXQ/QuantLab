@@ -15,6 +15,8 @@ service BacktestService {
   rpc CompareReports(ComparisonQuery) returns (EvidenceResult);
   rpc ReleaseUnusedPreview(ExpiredPreview) returns (PreviewRelease);
   rpc Preflight(ResearchPreview) returns (PreflightResult);
+  rpc PreflightBatch(PreflightBatchRequest) returns (stream PreflightEvent);
+  rpc AcknowledgePreview(PreviewAcknowledgement) returns (PreviewAcknowledged);
   rpc CreateFromPreview(ResearchCommand) returns (ResearchReceipt);
   rpc CancelByCommand(ResearchCommand) returns (ResearchReceipt);
   rpc SettleResearch(ResearchSettlement) returns (TerminalReceipt);
@@ -431,3 +433,45 @@ message EvidencePermissionsResponse { repeated string kinds=1; }
 
 message HideBacktestRequest { int64 job_id = 1; }
 message HideBacktestResponse {  }
+
+// Private MCP RPC. Slots are one-based ordinals from the original request.
+message PreflightBatchRequest {
+  repeated PreflightItem items = 1;
+}
+message PreflightItem {
+  uint32 slot = 1;
+  ResearchPreview preview = 2;
+}
+enum PreflightPhase {
+  PHASE_UNSPECIFIED = 0;
+  RESOLVING = 1;
+  PREPARING = 2;
+  PUBLISHING = 3;
+  WAITING = 4;
+}
+// Values match gRPC status codes. Business rejections use PreflightResult.reason.
+enum PreflightError {
+  ERROR_UNSPECIFIED = 0;
+  DEADLINE_EXCEEDED = 4;
+  PERMISSION_DENIED = 7;
+  INTERNAL = 13;
+  UNAVAILABLE = 14;
+}
+message PreflightEvent {
+  uint32 slot = 1;
+  oneof event {
+    PreflightPhase phase = 2;
+    PreflightResult result = 3;
+    PreflightError error_code = 4;
+  }
+}
+
+message PreviewAcknowledgement {
+  string preview_id = 1;
+  string client_id = 2;
+  string grant_id = 3;
+  string digest = 4;
+}
+message PreviewAcknowledged {
+  bool acknowledged = 1;
+}

@@ -6,8 +6,6 @@ import (
 	"slices"
 )
 
-type peerKey struct{}
-
 func warmupPeers(items []any, i int) []*bt.WarmupPeer {
 	key := func(item object) string {
 		var opts struct {

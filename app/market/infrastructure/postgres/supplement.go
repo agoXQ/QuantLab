@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 	"github.com/lib/pq"
 	"math"
 	"slices"
@@ -23,10 +24,12 @@ func supplement(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start st
 		return nil, nil
 	}
 	var ready bool
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	if err := tx.QueryRowContext(ctx, "select to_regclass('bao_history_v1.listings') is not null and to_regclass('bao_history_v1.latest') is not null").Scan(&ready); err != nil || !ready {
 		return nil, err
 	}
 	s := &replaydata.Sessions{}
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rows, err := tx.QueryContext(ctx, `
  SELECT a.stock_code,to_char(l.ipo,'YYYY-MM-DD') FROM security a JOIN bao_history_v1.listings l
  ON l.symbol=(case a.exchange when 'SSE' then 'sh.' when 'SZSE' then 'sz.' end)||a.stock_code
@@ -49,6 +52,7 @@ func supplement(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start st
 		return nil, err
 	}
 	if !slices.Contains(q.Required, "adjustment") {
+		replaymetrics.Add(ctx, "supplement_queries", 1)
 		r, e := tx.QueryContext(ctx, `
  SELECT a.stock_code,to_char(h.trade_date,'YYYY-MM-DD'),h.id,(h.bar->>3)::float8
  FROM bao_history_v1.latest h JOIN security a ON h.symbol=(case a.exchange when 'SSE' then 'sh.' when 'SZSE' then 'sz.' end)||a.stock_code

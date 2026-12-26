@@ -87,6 +87,11 @@ func main() {
 
 // Coverage is rechecked at commit time. Keep other RPC deadlines unchanged.
 func researchRPC(c zrpc.RpcServerConf) zrpc.RpcServerConf {
+	// The streaming RPC enforces an aggregate deadline and per-slot budgets.
+	// zrpc method timeouts apply to unary methods only.
+	c.Middlewares.StatConf.IgnoreContentMethods = append(c.Middlewares.StatConf.IgnoreContentMethods,
+		pb.BacktestService_PreflightBatch_FullMethodName, pb.BacktestService_AcknowledgePreview_FullMethodName)
+
 	for _, method := range []string{pb.ForwardService_Preview_FullMethodName, pb.ForwardService_Create_FullMethodName} {
 		c.MethodTimeouts = append(c.MethodTimeouts, zrpc.MethodTimeoutConf{FullMethod: method, Timeout: 10 * time.Second})
 		c.Middlewares.StatConf.IgnoreContentMethods = append(c.Middlewares.StatConf.IgnoreContentMethods, method)

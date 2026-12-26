@@ -20,6 +20,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 // FormulaExecutor wraps formula.EvaluatorService and a DataPort. The
@@ -44,7 +45,14 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 	dataPort := f.dataPort
 	cache := formulaRuntimeCache(req.RuntimeCache)
 	if req.Archived || len(req.Bars) > 0 {
-		dataPort = replayDataPort{archived: req.Archived, bars: req.Bars, fallback: f.dataPort, cache: cache}
+		dataPort = replayDataPort{
+			archived: req.Archived, bars: req.Bars, fallback: f.dataPort, cache: cache,
+			runtime: req.RuntimeCache, scope: meanScope{
+				owner: req.OwnerID, profile: req.FormulaProfile, asOf: req.AsOfDate, version: req.DataVersion,
+				daily: req.DailySnapshotID, account: req.AccountSnapshotID, revision: req.IndicatorRevision,
+				cutoff: req.IndicatorRevisionAt, archived: req.Archived, proof: replaydata.Get(ctx),
+			},
+		}
 	} else if cache != nil {
 		dataPort = cachingDataPort{inner: f.dataPort, cache: cache}
 	}
@@ -71,6 +79,8 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 }
 
 type replayDataPort struct {
+	runtime  map[string]any
+	scope    meanScope
 	archived bool
 	bars     map[string][]dommarket.Bar
 	fallback domainEval.DataPort
@@ -89,32 +99,26 @@ func (p replayDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest
 		if cached, ok := p.cache.loadBars(key); ok {
 			return cached, nil
 		}
-		out := p.loadReplayBars(req)
+		out := p.loadReplayBars(ctx, req)
 		p.cache.storeBars(key, out)
 		return out, nil
 	}
-	return p.loadReplayBars(req), nil
+	return p.loadReplayBars(ctx, req), nil
 }
 
-func (p replayDataPort) loadReplayBars(req domainEval.BarsRequest) map[string][]series.Bar {
+func (p replayDataPort) loadReplayBars(ctx context.Context, req domainEval.BarsRequest) map[string][]series.Bar {
 	out := make(map[string][]series.Bar, len(req.StockCodes))
+	converted := 0
 	for _, code := range req.StockCodes {
-		bars := p.bars[code]
+		bars := visibleReplayBars(p.bars[code], req)
 		if len(bars) == 0 {
 			out[code] = nil
 			continue
 		}
-		end := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.After(req.AsOfDate) })
-		if end <= 0 {
-			out[code] = nil
-			continue
-		}
-		start := 0
-		if req.LookbackBars > 0 && end > req.LookbackBars+1 {
-			start = end - (req.LookbackBars + 1)
-		}
-		out[code] = marketBarsToSeries(bars[start:end])
+		out[code] = marketBarsToSeries(bars)
+		converted += len(bars)
 	}
+	replaymetrics.Add(ctx, "converted_bars", int64(converted))
 	return out
 }
 
@@ -411,7 +415,7 @@ func (p cachingDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, quer
 }
 
 func (p replayDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
-	out := p.loadReplayBars(req)
+	out := p.loadReplayBars(ctx, req)
 	var external []string
 	for _, code := range req.StockCodes {
 		if _, replayed := p.bars[code]; !replayed {

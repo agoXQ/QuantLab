@@ -906,15 +906,29 @@ func (s *service) executeStrategy(
 				values []domexec.Signal
 				err    error
 			}
+			// Only a completed per-day mean column can cross this boundary.
+			// Generic formula scratch must remain local to each worker and rule.
+			const shardKey = domexec.DailyMeanKey + ".shards"
+			previous, _ := runtimeCache[shardKey].([2]any)
+			leftCache, rightCache := make(map[string]any), make(map[string]any)
+			if previous[0] != nil {
+				leftCache[domexec.DailyMeanKey] = previous[0]
+			}
+			if previous[1] != nil {
+				rightCache[domexec.DailyMeanKey] = previous[1]
+			}
 			left := make(chan part, 1)
-			go func() { v, e := evaluate(job.Universe[:mid:mid], make(map[string]any)); left <- part{v, e} }()
-			right, e := evaluate(job.Universe[mid:], make(map[string]any))
+			go func() { v, e := evaluate(job.Universe[:mid:mid], leftCache); left <- part{v, e} }()
+			right, e := evaluate(job.Universe[mid:], rightCache)
 			first := <-left
 			if first.err != nil {
 				return nil, first.err
 			}
 			if e != nil {
 				return nil, e
+			}
+			if runtimeCache != nil && ctx.Err() == nil {
+				runtimeCache[shardKey] = [2]any{leftCache[domexec.DailyMeanKey], rightCache[domexec.DailyMeanKey]}
 			}
 			return append(first.values, right...), nil
 		})

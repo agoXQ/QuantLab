@@ -9,6 +9,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 	"github.com/lib/pq"
 )
 
@@ -30,11 +31,13 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 		return nil, nil
 	}
 	var exists bool
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	if e := tx.QueryRowContext(ctx, "select to_regclass('market_ingest.daily_revision') is not null and to_regclass('market_ingest.daily_revision_row') is not null").Scan(&exists); e != nil || !exists {
 		return nil, e
 	}
 	// Before the scope migration only complete daily replacements existed.
 	var partial, unknown bool
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	if err := tx.QueryRowContext(ctx, `SELECT
  count(*) FILTER (WHERE to_jsonb(r)->>'revision_scope'='partial')>0,
  count(*) FILTER (WHERE to_jsonb(r)?'revision_scope' AND coalesce(to_jsonb(r)->>'revision_scope','') NOT IN ('full','partial'))>0
@@ -60,6 +63,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 	if background {
 		index = newWarmIndex(q.Codes)
 	}
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rows, e := tx.QueryContext(ctx, `
  WITH versions AS MATERIALIZED (
  SELECT DISTINCT ON (trade_date) trade_date,id,withdrawn FROM market_ingest.daily_revision
@@ -177,12 +181,14 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 	}
 	defer tx.ExecContext(ctx, "ROLLBACK TO SAVEPOINT frozen_levels")
 	var valid bool
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	e := tx.QueryRowContext(ctx, `select not exists(select from replay_pack.level_events)
  and (select count(*) from pg_trigger where tgrelid='market_ingest.daily_revision_row'::regclass
  and tgname in ('levels_append','levels_modify') and tgenabled in ('O','A') and tgfoid='replay_pack.expire_levels()'::regprocedure)=2`).Scan(&valid)
 	if e != nil || !valid {
 		return nil, false
 	}
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	names, e := tx.QueryContext(ctx, `select stock_code,case exchange when 'SSE' then '.SH' else '.SZ' end from security where stock_code=any($1) and exchange in ('SSE','SZSE')`, pq.Array(q.Codes))
 	if e != nil {
 		return nil, false
@@ -199,6 +205,7 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 	if names.Err() != nil {
 		return nil, false
 	}
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rows, e := tx.QueryContext(ctx, `with v as (select distinct on (trade_date) trade_date,id,withdrawn from market_ingest.daily_revision
  where source='daoshare' and dataset='stk_limit' and trade_date between $1 and $2 and visible_at<=now()
  order by trade_date,visible_at desc,id desc)
@@ -263,6 +270,7 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 // Only a full image resets the date. A missing key in a partial image
 // inherits its predecessor. An explicit empty pair masks the packed base.
 func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limitBook, error) {
+	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rows, e := tx.QueryContext(ctx, `
  WITH revisions AS (
  SELECT trade_date,id,visible_at,withdrawn,revision_scope,

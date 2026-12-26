@@ -13,6 +13,7 @@ import (
 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 // evalFunctionCall resolves the function in the indicator library, evaluates
@@ -169,6 +170,9 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 		// stable error code regardless of where validation falls through.
 		return value{}, domainErrors.NewError(domainErrors.ErrInvalidArgCount,
 			fmt.Sprintf("evaluator: %s: %s", strings.ToUpper(call.Name), err.Error()))
+	}
+	if c.runtime != nil && strings.EqualFold(name, "MA") {
+		replaymetrics.Add(c.runtime.ctx, "ma_points", int64(out.Len()))
 	}
 	return finish(seriesValue(out), nil)
 }

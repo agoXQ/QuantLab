@@ -9,7 +9,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
+
 	"github.com/agoXQ/QuantLab/app/backtest/internal/logic"
 
 	"os"
@@ -112,6 +112,17 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if owner == 0 || uuid.Validate(q.GrantId) != nil || q.ClientId == "" {
 		return nil, denied
 	}
+
+	one := &singlePreview{ctx: ctx}
+	if err := s.prepareItems(ctx, owner, []*pb.PreflightItem{{Slot: 1, Preview: q}}, one); err != nil {
+		return nil, err
+	}
+	return one.result, one.err
+}
+
+// resolve validates the individual strategy before it can share any input.
+func (s *BacktestServiceServer) resolvePreview(ctx context.Context, owner int64, p *previewPlan) (*pb.PreflightResult, error) {
+	q := p.item.Preview
 	sc := s.svcCtx
 	resolve, ok := sc.BacktestSvc.(resolver)
 	if !ok || sc.Queue == nil || sc.StrategyResolver == nil || sc.MarketDataDB == nil {
@@ -189,38 +200,17 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 			}
 		}
 	}
-	if historicalDefault(j, mode, q.Universe, sc.Config.MarketData.Adjustment) {
-		ctx, j.Universe, e = market.HistoricalPool(ctx, j.Universe, q.Start, q.End)
-		if e != nil {
-			return nil, unavailable
-		}
-	}
-	view, e := sc.MarketDataDB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
-	if e != nil {
-		return nil, unavailable
-	}
-	defer view.Rollback()
-	report, reason, proofErr := svc.PrepareSnapshot(ctx, view, j, sc.Config.MarketData.Adjustment)
-	if proofErr != nil {
-		return nil, unavailable
-	}
-	if reason != "" {
-		raw, err := json.Marshal(report)
-		if err != nil {
-			return nil, unavailable
-		}
-		return &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}, nil
-	}
-	cov, e := market.PreviewInView(ctx, sc.MarketDataDB, view, svc.Coverage(j), mode == "strict")
-	if e != nil {
-		if ctx.Err() != nil {
-			return nil, status.FromContextError(ctx.Err()).Err()
-		}
-		return nil, unavailable
-	}
+
+	p.job, p.version, p.mode, p.config, p.sources = j, fingerprint(v), mode, cfg, optionSources
+	p.historical = historicalDefault(j, mode, q.Universe, sc.Config.MarketData.Adjustment)
+	return nil, nil
+}
+
+func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResult, error) {
+	j, q, mode, cfg, optionSources, report := p.job, p.item.Preview, p.mode, p.config, p.sources, p.report
 	j.Config.Sessions = cov.SessionsProof
 	requested := j.Universe
-	reason = cov.Reason
+	reason := cov.Reason
 	if mode == "research" && (cov.Ready || cov.Reason == "PRICE_GAP") {
 		var effective []string
 		effective, j.Config.Sample, reason = svc.FilterSample(requested, cov)
@@ -324,27 +314,32 @@ func (s *BacktestServiceServer) Preflight(ctx context.Context, q *pb.ResearchPre
 	if reason != "" || (!cov.Ready && j.Config.Sample == nil) {
 		return result, nil
 	}
+
+	p.summary = summary
+	return nil, nil
+}
+func (p *previewPlan) publish(ctx context.Context, db *sql.DB) (*pb.PreflightResult, error) {
 	id := uuid.NewString()
-	dst, e := sc.DB.BeginTx(ctx, nil)
+	dst, e := db.BeginTx(ctx, nil)
 	if e != nil {
 		return nil, unavailable
 	}
 	defer dst.Rollback()
-	if e = (store.Store{DB: sc.DB}).Capture(ctx, view, dst, j, id); e != nil {
-		return nil, unavailable
-	}
-	if e = view.Commit(); e != nil {
+	j, q, summary := p.job, p.item.Preview, p.summary
+	if e = p.input.Publish(ctx, dst, j, id); e != nil {
 		return nil, unavailable
 	}
 	summary["snapshot_id"] = j.Config.SnapshotID
 	summary["snapshot_format"] = j.Config.SnapshotFormat
-	raw, e = json.Marshal(summary)
+	raw, e := json.Marshal(summary)
 	if e != nil {
 		return nil, unavailable
 	}
-	result.SummaryJson = string(raw)
-	return sealPreview(ctx, dst, owner, q, id, frozen{j, cov.Fingerprint, fingerprint(v), engine, raw})
+	return sealPreview(ctx, dst, j.UserID, q, id, frozen{j, j.Config.CoverageDigest, p.version, engine, raw})
 }
+
+type previewDeliveryKey struct{}
+
 func sealPreview(ctx context.Context, dst *sql.Tx, owner int64, q *pb.ResearchPreview, id string, input frozen) (*pb.PreflightResult, error) {
 	result := &pb.PreflightResult{SummaryJson: string(input.Summary)}
 	data, e := json.Marshal(input)
@@ -357,7 +352,11 @@ func sealPreview(ctx context.Context, dst *sql.Tx, owner int64, q *pb.ResearchPr
 		return nil, unavailable
 	}
 	var expires time.Time
-	e = dst.QueryRowContext(ctx, `INSERT INTO backtest_preflight(id,owner_id,client_id,grant_id,digest,body,expires_at) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()+interval '10 minutes') RETURNING expires_at`, id, owner, q.ClientId, q.GrantId, digest, aead.Seal(nil, nil, data, []byte(id+digest))).Scan(&expires)
+	var delivery int
+	if needsAck, _ := ctx.Value(previewDeliveryKey{}).(bool); needsAck {
+		delivery = 1
+	}
+	e = dst.QueryRowContext(ctx, `INSERT INTO backtest_preflight(id,owner_id,client_id,grant_id,digest,body,expires_at,delivery) VALUES($1,$2,$3,$4,$5,$6,clock_timestamp()+interval '10 minutes',$7) RETURNING expires_at`, id, owner, q.ClientId, q.GrantId, digest, aead.Seal(nil, nil, data, []byte(id+digest)), delivery).Scan(&expires)
 	if e != nil {
 		return nil, unavailable
 	}
@@ -445,6 +444,12 @@ func (s *BacktestServiceServer) command(ctx context.Context, q *pb.ResearchComma
 		r.State = "rejected"
 	}
 	_, e = tx.ExecContext(ctx, `INSERT INTO backtest_command_receipt(command_id,owner_id,fingerprint,job_id,job_status,reason,action) VALUES($1,$2,$3,$4,$5,$6,$7)`, q.CommandId, owner, hash, r.JobId, r.JobStatus, r.Reason, action)
+	if e == nil && action == "backtest_run" && r.Reason != "" {
+		// Match the bound command, never just the ID supplied by the rejected caller.
+		_, e = tx.ExecContext(ctx, `WITH rejected AS (
+ UPDATE backtest_preflight SET body=NULL WHERE command_id=$1 AND owner_id=$2 AND delivery=2 RETURNING id
+ ) DELETE FROM replay_ref r USING rejected p WHERE r.kind='preview' AND r.subject_id=p.id::text`, q.CommandId, owner)
+	}
 	if e != nil || tx.Commit() != nil {
 		return nil, unavailable
 	}
@@ -456,8 +461,9 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 		return reject("PREVIEW_INVALID")
 	}
 	var data []byte
-	e := tx.QueryRowContext(ctx, `UPDATE backtest_preflight SET command_id=$1 WHERE id=$2 AND owner_id=$3 AND grant_id=$4 AND client_id=$5 AND digest=$6 AND command_id IS NULL
- AND $7::timestamptz>=date_trunc('milliseconds',created_at) AND $7<date_trunc('milliseconds',expires_at) AND $7<=clock_timestamp() RETURNING body`, q.CommandId, q.PreviewId, owner, q.GrantId, q.ClientId, q.Digest, time.UnixMilli(q.AcceptedMs)).Scan(&data)
+	var delivery int
+	e := tx.QueryRowContext(ctx, `UPDATE backtest_preflight SET command_id=$1 WHERE id=$2 AND owner_id=$3 AND grant_id=$4 AND client_id=$5 AND digest=$6 AND command_id IS NULL AND delivery IN (0,2)
+ AND $7::timestamptz>=date_trunc('milliseconds',created_at) AND $7<date_trunc('milliseconds',expires_at) AND $7<=clock_timestamp() RETURNING body,delivery`, q.CommandId, q.PreviewId, owner, q.GrantId, q.ClientId, q.Digest, time.UnixMilli(q.AcceptedMs)).Scan(&data, &delivery)
 	if e == sql.ErrNoRows {
 		return reject("PREVIEW_EXPIRED_OR_USED")
 	}
@@ -535,6 +541,9 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 		if _, e = tx.ExecContext(ctx, "UPDATE backtest_preflight SET body=NULL WHERE id=$1", q.PreviewId); e != nil {
 			return nil, e
 		}
+	}
+	if delivery == 2 {
+		recordProjection(&j.Config)
 	}
 	if e = pg.InsertJob(ctx, tx, j); e != nil {
 		return nil, e

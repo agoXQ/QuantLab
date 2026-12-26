@@ -124,3 +124,76 @@ func TestResearchPoolEcho(t *testing.T) {
 		t.Fatal("full market")
 	}
 }
+
+type batchQueueKey struct{}
+
+// Adapt a one-slot test callback to the group scheduler. Actual MCP calls
+// exercise the streaming client via TestScheduleSignedPreflight.
+func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wait time.Duration, run func(context.Context) (*bt.PreflightResult, error)) (*bt.PreflightResult, error, *mcp.CallToolResult) {
+	batch, _ := ctx.Value(batchQueueKey{}).(bool)
+	calls := []previewCall{{key: k, poll: id}}
+	p.submit(ctx, calls, batch, wait, func(p *preflightPool, g []*preflightWork) {
+		bg, cancel := context.WithTimeout(context.Background(), previewBudget)
+		defer cancel()
+		r, e := run(bg)
+		p.complete(g[0], r, e, false)
+	})
+	if reply := calls[0].reply; reply != nil {
+		return nil, nil, reply
+	}
+	return calls[0].work.response, calls[0].work.err, nil
+}
+
+func TestPreflightReceiptRevision(t *testing.T) {
+	p := preflightPool{work: make(map[preflightKey]*preflightWork)}
+	key := previewKey(7, &bt.ResearchPreview{ClientId: "c", GrantId: "g", StrategyId: 1})
+	request := func(revision string) *preflightWork {
+		call := []previewCall{{key: key}}
+		p.submit(t.Context(), call, true, 0, func(p *preflightPool, items []*preflightWork) {
+			p.complete(items[0], &bt.PreflightResult{PreviewId: revision, ExpiresMs: time.Now().Add(time.Minute).UnixMilli()}, nil, false)
+		})
+		if call[0].reply == nil || call[0].reply.IsError {
+			t.Fatalf("new preview retrieved previous revision for %s", revision)
+		}
+		w := call[0].work
+		select {
+		case <-w.done:
+		case <-time.After(time.Second):
+			t.Fatal("slot not ready")
+		}
+		return w
+	}
+	poll := func(w *preflightWork, want string) {
+		t.Helper()
+		call := []previewCall{{key: key, poll: w.id}}
+		p.submit(t.Context(), call, false, 0, nil)
+		if call[0].reply != nil || call[0].work.response.PreviewId != want {
+			t.Fatal("wrong revision", want, call[0].reply)
+		}
+	}
+	a := request("A")
+	b := request("B")
+	if a.id == b.id {
+		t.Fatal("identical pending IDs")
+	}
+	poll(b, "B")
+	poll(a, "A")
+	old := request("old")
+	current := request("current")
+	old.retention.Reset(time.Millisecond)
+	for deadline := time.Now().Add(time.Second); ; {
+		// The expired receipt must leave the new result available.
+		c := []previewCall{{key: key, poll: old.id}}
+		p.mu.Lock()
+		p.reserve(&c[0], &preflightGroup{}, false)
+		p.mu.Unlock()
+		if waitCode(c[0].reply) == "PREFLIGHT_EXPIRED" {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("old timer left obsolete result")
+		}
+		time.Sleep(time.Millisecond)
+	}
+	poll(current, "current")
+}

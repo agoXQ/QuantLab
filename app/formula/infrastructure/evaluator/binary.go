@@ -146,19 +146,20 @@ func compareSeries(a, b value, op string) series.Series {
 	right := toSeries(b, a)
 	out := make([]float64, left.Len())
 	for i := 0; i < left.Len(); i++ {
-		x, y := left.At(i), right.At(i)
-		if math.IsNaN(x) || math.IsNaN(y) {
-			out[i] = math.NaN()
-			continue
-		}
-		if compareScalar(x, y, op) {
-			out[i] = 1
-		} else {
-			out[i] = 0
-		}
+		out[i] = comparePoint(left.At(i), right.At(i), op)
 	}
 	r, _ := left.WithValues(out)
 	return r
+}
+
+func comparePoint(x, y float64, op string) float64 {
+	if math.IsNaN(x) || math.IsNaN(y) {
+		return math.NaN()
+	}
+	if compareScalar(x, y, op) {
+		return 1
+	}
+	return 0
 }
 
 func compareScalar(x, y float64, op string) bool {

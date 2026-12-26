@@ -32,21 +32,18 @@ func (a Access) batch(ctx context.Context, in object) *mcp.CallToolResult {
 		}
 	}
 	rows := make([]any, len(items))
-	for i, raw := range items {
-		if ctx.Err() != nil {
-			rows[i] = object{"reason": "NOT_ATTEMPTED"}
-			continue
+	if key == "previews" {
+		for i, reply := range a.previews(ctx, items, true) {
+			rows[i] = reply.StructuredContent
 		}
-		item := raw.(object)
-		var reply *mcp.CallToolResult
-		if key == "runs" {
-			reply = a.compute(ctx, item)
-		} else {
-			batchCtx := context.WithValue(ctx, peerKey{}, warmupPeers(items, i))
-			batchCtx = context.WithValue(batchCtx, batchSlotKey{}, i+1)
-			reply = a.preflight(context.WithValue(batchCtx, batchQueueKey{}, true), item)
+	} else {
+		for i, raw := range items {
+			if ctx.Err() != nil {
+				rows[i] = object{"reason": "NOT_ATTEMPTED"}
+				continue
+			}
+			rows[i] = a.compute(ctx, raw.(object)).StructuredContent
 		}
-		rows[i] = reply.StructuredContent
 	}
 	return result(object{"items": rows, "count": len(rows), "atomic": false})
 }

@@ -2,7 +2,6 @@ package transport
 
 import (
 	"context"
-	"crypto/sha256"
 	"slices"
 	"sync"
 	"time"
@@ -10,7 +9,6 @@ import (
 	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/google/uuid"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
-	"google.golang.org/protobuf/proto"
 )
 
 const (
@@ -21,193 +19,219 @@ const (
 	maxPreflightItems  = 16
 )
 
-type batchSlotKey struct{}
-
-type preflightKey struct {
-	slot    int // Identical batch entries each need their own single-use preview.
-	owner   int64
-	digest  [32]byte
-	single  [32]byte
-	grouped bool
-}
-
-func previewKey(owner int64, q *bt.ResearchPreview) preflightKey {
-	// Client ID, grant ID, frozen strategy version, quality and fees are all in q.
-	wire, err := (proto.MarshalOptions{Deterministic: true}).Marshal(q)
-	if err != nil {
-		return preflightKey{}
-	}
-	key := preflightKey{owner: owner, digest: sha256.Sum256(wire)}
-	key.single = key.digest
-	if len(q.WarmupPeers) > 0 {
-		single := proto.Clone(q).(*bt.ResearchPreview)
-		single.WarmupPeers = nil
-		key.single = previewKey(owner, single).digest
-		key.grouped = true
-	}
-	return key
-}
-
 type preflightWork struct {
-	accepted, started time.Time
-	queued            bool
-	run               func(context.Context) (*bt.PreflightResult, error)
-	id                string
-	done              chan struct{}
-	retention         *time.Timer
-	until             time.Time
-	response          *bt.PreflightResult
-	err               error
+	key       preflightKey
+	query     *bt.ResearchPreview
+	group     *preflightGroup
+	id        string
+	done      chan struct{}
+	queued    bool
+	changed   time.Time
+	queueTime time.Duration
+
+	retention *time.Timer
+	until     time.Time
+	response  *bt.PreflightResult
+	err       error
+	ack       bool
+}
+
+type previewCall struct {
+	key   preflightKey
+	query *bt.ResearchPreview
+	poll  string
+	reply *mcp.CallToolResult
+	work  *preflightWork
+}
+
+type preflightRunner func(*preflightPool, []*preflightWork)
+
+type preflightGroup struct {
+	started bool
+	items   []*preflightWork
+	run     preflightRunner
 }
 
 type preflightPool struct {
-	pending []preflightKey
-	mu      sync.Mutex
-	work    map[preflightKey]*preflightWork
+	mu sync.Mutex
+	// Pending includes running slots, in original admission order.
+	pending []*preflightWork
+	// Only in-flight work is indexed by its inputs. Completed results remain
+	// available by receipt alone until claimed or expired.
+	work     map[preflightKey]*preflightWork
+	receipts map[string]*preflightWork
 }
 
 var preflightQueue = preflightPool{work: make(map[preflightKey]*preflightWork)}
 
-func (p *preflightPool) pendingStatus(k preflightKey, w *preflightWork) *mcp.CallToolResult {
-	id := w.id
+func (w *preflightWork) setQueued(queued bool, now time.Time) {
+	if w.queued == queued {
+		return
+	}
+	if w.queued {
+		w.queueTime += now.Sub(w.changed)
+	}
+	w.queued = queued
+	w.changed = now
+}
+
+func (p *preflightPool) pendingStatus(w *preflightWork) *mcp.CallToolResult {
 	now := time.Now()
 	stage := "PREFLIGHT_SCANNING"
 	var pos any
-	since, end := w.started, w.started
+	elapsed := now.Sub(w.changed)
+	queued := w.queueTime
 	if w.queued {
 		stage = "PREFLIGHT_QUEUED"
-		pos = slices.Index(p.pending, k) + 1
-		since, end = w.accepted, now
-	}
-	queued := end.Sub(w.accepted).Milliseconds()
-
-	return result(object{"stage": stage, "queue_position": pos, "sampled_at": now.UTC().Format(time.RFC3339Nano), "estimated_finish_at": nil, "queued_ms": queued, "stage_elapsed_ms": now.Sub(since).Milliseconds(), "status": "PENDING", "reason": "PREFLIGHT_PENDING", "valid": false, "can_submit": false, "usage_delta": 0, "preflight_id": id, "retry_after_ms": 2000, "next_action": "保留原参数，在 options.preflight_id 中传回编号并轮询。服务重启或编号失效时移除编号后重新预检。"})
-}
-
-// A preview is registered for confirmation only by the caller claiming its
-// result. Background work produces no reusable MCP submission credential.
-func (p *preflightPool) wait(ctx context.Context, k preflightKey, id string, wait time.Duration, run func(context.Context) (*bt.PreflightResult, error)) (*bt.PreflightResult, error, *mcp.CallToolResult) {
-	if k.owner <= 0 {
-		return nil, nil, failure("", "INVALID_INPUT", 0)
-	}
-	p.mu.Lock()
-	// A poll may contain just the pending item. Resolve only by its
-	// opaque receipt plus every original per-item input and authorization.
-	if id != "" {
-		for key, item := range p.work {
-			if (key.grouped || key.slot != 0) && key.owner == k.owner && key.single == k.single && item.id == id {
-				k = key
+		index := 1
+		for _, entry := range p.pending {
+			if entry == w {
 				break
 			}
-		}
-	}
-	w := p.work[k]
-	if id != "" && (w == nil || w.id != id) {
-		p.mu.Unlock()
-		return nil, nil, failure("", "PREFLIGHT_EXPIRED", 0)
-	}
-	if w == nil {
-		active, own, held := 0, 0, 0
-		for key, v := range p.work {
-			if key.owner == k.owner {
-				held++
-			}
-			if v.until.IsZero() {
-				active++
-				if key.owner == k.owner {
-					own++
-				}
+			if entry.queued {
+				index++
 			}
 		}
-		batch, _ := ctx.Value(batchQueueKey{}).(bool)
-		if len(p.work) >= maxPreflightItems || held >= 6 || !batch && (own >= 1 || held >= 4 || active >= maxPreflightActive) {
-			p.mu.Unlock()
-			return nil, nil, failure("", "PREFLIGHT_BUSY", 2000)
-		}
-		w = &preflightWork{accepted: time.Now(), id: uuid.NewString(), done: make(chan struct{})}
-		p.work[k] = w
-		w.run = run
-		w.queued = true
-		p.pending = append(p.pending, k)
-		p.schedule()
-	} else {
-		wait = 0
+		pos = index
+		queued += elapsed
 	}
-	p.mu.Unlock()
-	if wait > 0 {
-		timer := time.NewTimer(wait)
-		defer timer.Stop()
-		select {
-		case <-w.done:
-		case <-ctx.Done():
-			p.mu.Lock()
-			defer p.mu.Unlock()
-			return nil, nil, p.pendingStatus(k, w)
-		case <-timer.C:
-			p.mu.Lock()
-			defer p.mu.Unlock()
-			return nil, nil, p.pendingStatus(k, w)
+	return result(object{"stage": stage, "queue_position": pos, "sampled_at": now.UTC().Format(time.RFC3339Nano), "estimated_finish_at": nil, "queued_ms": queued.Milliseconds(), "stage_elapsed_ms": elapsed.Milliseconds(), "status": "PENDING", "reason": "PREFLIGHT_PENDING", "valid": false, "can_submit": false, "usage_delta": 0, "preflight_id": w.id, "retry_after_ms": 2000, "next_action": "保留原参数，在 options.preflight_id 中传回编号并轮询。服务重启或编号失效时移除编号后重新预检。"})
+}
+
+func (p *preflightPool) reserve(call *previewCall, g *preflightGroup, batch bool) {
+	k := call.key
+	if k.owner <= 0 {
+		call.reply = failure("", "INVALID_INPUT", 0)
+		return
+	}
+	if call.poll != "" {
+		// A subset poll may omit the rest of the original warmup cohort.
+		w := p.receipts[call.poll]
+		if w == nil || w.key != k && (!(w.key.grouped || w.key.slot != 0) || w.key.owner != k.owner || w.key.single != k.single) {
+			call.reply = failure("", "PREFLIGHT_EXPIRED", 0)
+			return
+		}
+		call.work = w
+		return
+	}
+	if w := p.work[k]; w != nil {
+		call.work = w
+		return
+	}
+	held := 0
+	for _, w := range p.receipts {
+		if w.key.owner == k.owner {
+			held++
 		}
 	}
+	active := map[int64]bool{}
+	for _, item := range p.pending {
+		active[item.key.owner] = true
+	}
+	if len(p.receipts) >= maxPreflightItems || held >= 6 || !batch && (held >= 4 || active[k.owner] || len(active) >= maxPreflightActive) {
+		call.reply = failure("", "PREFLIGHT_BUSY", 2000)
+		return
+	}
+	w := &preflightWork{key: k, query: call.query, group: g, id: uuid.NewString(), done: make(chan struct{}), queued: true, changed: time.Now()}
+	call.work = w
+	if p.receipts == nil {
+		p.receipts = make(map[string]*preflightWork)
+	}
+	p.work[k] = w
+	p.receipts[w.id] = w
+	p.pending = append(p.pending, w)
+	g.items = append(g.items, w)
+}
+
+// Reserve a whole envelope under the queue lock. Only new work is dispatched.
+// Polls and repeats never consume another slot.
+func (p *preflightPool) submit(ctx context.Context, calls []previewCall, batch bool, wait time.Duration, run preflightRunner) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	if p.work[k] != w {
-		return nil, nil, failure("", "PREFLIGHT_EXPIRED", 0)
-	}
-	if w.until.IsZero() {
-		return nil, nil, p.pendingStatus(k, w)
-	}
-	delete(p.work, k)
-	w.retention.Stop()
-	if !time.Now().Before(w.until) {
-		return nil, nil, failure("", "PREFLIGHT_EXPIRED", 0)
-	}
-	return w.response, w.err, nil
-}
-
-// schedule runs with mu held. Select the oldest eligible owner, leaving
-// other items in order. Only the authenticated poller receives a credential.
-func (p *preflightPool) schedule() {
-	busy := map[int64]bool{}
-	for k, w := range p.work {
-		if !w.queued && w.until.IsZero() {
-			busy[k.owner] = true
+	g := &preflightGroup{run: run}
+	for i := range calls {
+		if calls[i].reply == nil {
+			p.reserve(&calls[i], g, batch)
 		}
 	}
-	keep := p.pending[:0]
-	for _, k := range p.pending {
-		w := p.work[k]
-		if busy[k.owner] || len(busy) >= maxPreflightActive {
-			keep = append(keep, k)
+	p.schedule()
+	if !batch && wait > 0 && len(g.items) == 1 {
+		p.mu.Unlock()
+		timer := time.NewTimer(wait)
+		select {
+		case <-g.items[0].done:
+		case <-ctx.Done():
+		case <-timer.C:
+		}
+		timer.Stop()
+		p.mu.Lock()
+	}
+	for i := range calls {
+		call := &calls[i]
+		w := call.work
+		if w == nil {
 			continue
 		}
-		w.queued = false
-		w.started = time.Now()
-		busy[k.owner] = true
-		go p.execute(k, w, w.run)
+		if p.receipts[w.id] != w {
+			call.reply = failure("", "PREFLIGHT_EXPIRED", 0)
+			continue
+		}
+		if w.until.IsZero() {
+			call.reply = p.pendingStatus(w)
+			continue
+		}
+		delete(p.receipts, w.id)
+		w.retention.Stop()
+		if !time.Now().Before(w.until) {
+			call.reply = failure("", "PREFLIGHT_EXPIRED", 0)
+		}
 	}
-	p.pending = keep
 }
 
-func (p *preflightPool) execute(k preflightKey, w *preflightWork, run func(context.Context) (*bt.PreflightResult, error)) {
-	ctx, cancel := context.WithTimeout(context.Background(), previewBudget)
-	defer cancel()
-	r, e := run(ctx)
+// A group keeps its owner's lane while individual slots switch between
+// working and waiting for shared input. No network operation holds the lock.
+func (p *preflightPool) schedule() {
+	busy := map[int64]bool{}
+	for _, w := range p.pending {
+		if w.group.started {
+			busy[w.key.owner] = true
+		}
+	}
+	for _, w := range p.pending {
+		if len(busy) >= maxPreflightActive {
+			break
+		}
+		if busy[w.key.owner] {
+			continue
+		}
+		busy[w.key.owner] = true
+		g := w.group
+		g.started = true
+		w.setQueued(false, time.Now())
+		go g.run(p, g.items)
+	}
+}
+
+func (p *preflightPool) complete(w *preflightWork, r *bt.PreflightResult, e error, ack bool) {
 	until := time.Now().Add(previewRetention)
 	if r != nil && r.Reason == "" && time.UnixMilli(r.ExpiresMs).Before(until) {
 		until = time.UnixMilli(r.ExpiresMs)
 	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	w.response, w.err, w.until = r, e, until
+	delete(p.work, w.key)
+	w.response, w.err, w.until, w.ack = r, e, until, ack
 	w.retention = time.AfterFunc(time.Until(until), func() {
 		p.mu.Lock()
 		defer p.mu.Unlock()
-		if p.work[k] == w {
-			delete(p.work, k)
+		if p.receipts[w.id] == w {
+			delete(p.receipts, w.id)
 		}
 	})
-	w.run = nil
+	w.group = nil
+	w.query = nil
+	idx := slices.Index(p.pending, w)
+	p.pending = slices.Delete(p.pending, idx, idx+1)
 	close(w.done)
 	p.schedule()
 }

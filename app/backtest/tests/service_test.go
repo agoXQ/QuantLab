@@ -22,6 +22,7 @@ import (
 	infraWorker "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker"
 
 	appFormula "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
 	formulaSeries "github.com/agoXQ/QuantLab/app/formula/domain/series"
 	formulaDataport "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
 	formulaInfraEval "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
@@ -49,15 +50,7 @@ type fixture struct {
 	pool  *infraWorker.Pool
 }
 
-func newFixture(t *testing.T) *fixture {
-	t.Helper()
-	clock := time.Date(2024, 6, 28, 15, 0, 0, 0, time.UTC)
-	now := func() time.Time { return clock }
-
-	publisher := infraEvent.Noop{}
-	provider := infraMarketData.NewInMemory()
-	formulaPort := formulaDataport.NewInMemory()
-
+func fixtureExecutor(formulaPort *formulaDataport.InMemory, library domainInd.Library) domexec.StrategyExecutor {
 	funcReg := formulaInfraFunc.NewRegistry()
 	varReg := formulaInfraVar.NewRegistry()
 	formulaSvc := appFormula.NewService(
@@ -68,9 +61,22 @@ func newFixture(t *testing.T) *fixture {
 		formulaInfraPlanner.NewPlanner(),
 		funcReg,
 	)
-	evaluator := formulaInfraEval.New(formulaInfraInd.NewLibrary(), varReg)
+	evaluator := formulaInfraEval.New(library, varReg)
 	evalSvc := appFormula.NewEvaluatorService(formulaSvc, evaluator)
-	executor := infraStrategy.NewFormulaExecutor(evalSvc, formulaPort)
+	return infraStrategy.NewFormulaExecutor(evalSvc, formulaPort)
+
+}
+
+func newFixture(t *testing.T) *fixture {
+	t.Helper()
+	clock := time.Date(2024, 6, 28, 15, 0, 0, 0, time.UTC)
+	now := func() time.Time { return clock }
+
+	publisher := infraEvent.Noop{}
+	provider := infraMarketData.NewInMemory()
+	formulaPort := formulaDataport.NewInMemory()
+
+	executor := fixtureExecutor(formulaPort, formulaInfraInd.NewLibrary())
 
 	matching := infraMatching.NewNextOpenEngine(infraMatching.EngineConfig{
 		CommissionRate: 0.0003,

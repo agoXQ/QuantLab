@@ -49,7 +49,14 @@ func retryPreview(ctx context.Context, db *sql.DB, owner int64, q *pb.ResearchPr
 		return reject()
 	}
 	j := f.Job
-	if j.UserID != owner || j.Config.SnapshotID != key || j.Config.SnapshotFormat != 2 || j.StrategyID != q.StrategyId || j.VersionID != q.VersionId || j.Range.Start.Format(time.DateOnly) != q.Start || j.Range.End.Format(time.DateOnly) != q.End {
+	if j.UserID != owner || j.Config.CoverageDigest != f.Coverage || j.Config.SnapshotID != key || j.Config.SnapshotFormat != 2 || j.StrategyID != q.StrategyId || j.VersionID != q.VersionId || j.Range.Start.Format(time.DateOnly) != q.Start || j.Range.End.Format(time.DateOnly) != q.End {
+		return reject()
+	}
+	ok, err := store.VerifyRetry(ctx, tx, j)
+	if err != nil {
+		return nil, unavailable
+	}
+	if !ok {
 		return reject()
 	}
 	j.Config.RetryOfJobID = q.RetryOfJobId

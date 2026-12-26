@@ -27,10 +27,26 @@ class Release(unittest.TestCase):
     def test_history_timeout(self):
         bridge = (here / "internal.conf").read_text()
         long_routes = [line.strip() for line in bridge.splitlines() if "grpc_read_timeout" in line]
-        self.assertEqual(len(long_routes), 2)
-        for method in ("Preflight", "CreateFromPreview"):
+        self.assertEqual(len(long_routes), 3)
+        for method in ("Preflight", "PreflightBatch", "CreateFromPreview"):
             self.assertIn("location = /backtest.BacktestService/" + method +
                           " { grpc_read_timeout 180s; grpc_pass grpc://127.0.0.1:8092; }", long_routes)
+
+        self.assertIn("location = /backtest.BacktestService/AcknowledgePreview "
+                      "{ grpc_pass grpc://127.0.0.1:8092; }", bridge)
+
+    def test_preview_delivery_migration(self):
+        bootstrap = (here / 'bootstrap.sh').read_text()
+        rehearsal = (here / 'test-bootstrap.sh').read_text()
+        instructions = (here / 'README.md').read_text()
+        previous = '0003_mcp.sql'
+        delivery = '0006_preflight_delivery.sql'
+        apply = 'pg quantlab_backtest -1 -f - < '
+        self.assertIn(apply + delivery, bootstrap)
+        self.assertLess(bootstrap.index(apply + previous), bootstrap.index(apply + delivery))
+        self.assertIn('app/backtest/migrations/' + delivery, rehearsal)
+        self.assertIn('select delivery from backtest_preflight', rehearsal)
+        self.assertIn(delivery, instructions)
 
     def test_unit(self):
         unit = here / 'quantlab-mcp.service'
