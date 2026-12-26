@@ -72,3 +72,32 @@ class Service(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 service.prom(path, ["offline", "postgres"], "arbitrary_query", None)
+
+    def test_reuse_and_reconnect(self):
+        from unittest.mock import patch
+        import service
+
+        container = os.environ["QL_PG_TEST"]
+        prefix = ["docker", "exec", "-i", container]
+        with patch.object(service, "PSQL", prefix + ["psql", "-U", "ql_monitor"]):
+            first = service.psql("postgres", "SELECT pg_backend_pid()")[0]
+            self.assertEqual(
+                service.psql("postgres", "SELECT pg_backend_pid()"), [first]
+            )
+            subprocess.check_call(
+                prefix
+                + [
+                    "psql",
+                    "-U",
+                    "postgres",
+                    "-c",
+                    f"SELECT pg_terminate_backend({first})",
+                ]
+            )
+            try:
+                new = service.psql("postgres", "SELECT pg_backend_pid()")
+            except (OSError, subprocess.SubprocessError):
+                new = service.psql("postgres", "SELECT pg_backend_pid()")
+            self.assertNotEqual(new, [first])
+            self.assertEqual(len(service.psql("postgres", monitor.snapshot(True))), 3)
+            service.close_session("postgres")

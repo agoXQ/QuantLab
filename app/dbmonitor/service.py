@@ -5,6 +5,8 @@ import threading
 import os
 import re
 import sqlite3
+import select
+import atexit
 import subprocess
 import sys
 import time
@@ -15,19 +17,68 @@ import board
 import monitor
 
 
+# Owned by the single collector loop. Read-only HTTP workers never create clients.
+PSQL = ["psql"]
+_sessions = {}
+
+
+def close_session(name):
+    proc = _sessions.pop(name, None)
+    if proc is None:
+        return
+    proc.stdin.close()
+    try:
+        proc.wait(timeout=0.25)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+    proc.stdout.close()
+
+
+@atexit.register
+def close_clients():
+    for name in list(_sessions):
+        close_session(name)
+
+
 def psql(name, sql):
-    result = subprocess.run(
-        ["psql", "-XAtqw", "-v", "ON_ERROR_STOP=1", "-d", name],
-        input="BEGIN READ ONLY; SET LOCAL search_path=pg_catalog; SET LOCAL statement_timeout='3s'; SET LOCAL lock_timeout='200ms'; "
-        + sql
-        + "; COMMIT;",
-        stdout=subprocess.PIPE,
-        stderr=subprocess.DEVNULL,
-        text=True,
-        timeout=4,
-        check=True,
-    )
-    return [json.loads(line) for line in result.stdout.splitlines()]
+    """Only internal, fixed queries. Never accept SQL from an HTTP request."""
+    if name in _sessions and _sessions[name].poll() is not None:
+        close_session(name)
+    if name not in _sessions:
+        _sessions[name] = subprocess.Popen(
+            PSQL + ["-XAtqw", "-v", "ON_ERROR_STOP=1", "-d", name],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            bufsize=0,
+            stderr=subprocess.DEVNULL,
+        )
+    proc = _sessions[name]
+    # Send the sentinel only after COMMIT, outside JSON rows. An interrupted
+    # transaction never advances the cursor and is replayed on reconnect.
+    request = (
+        "BEGIN READ ONLY; SET LOCAL search_path=pg_catalog; SET LOCAL statement_timeout='3s'; SET LOCAL lock_timeout='200ms';\n"
+        + sql.rstrip().rstrip(";")
+        + ";\nCOMMIT;\n\\echo QL_DONE\n"
+    ).encode()
+    try:
+        remaining = memoryview(request)
+        while remaining:
+            remaining = remaining[os.write(proc.stdin.fileno(), remaining) :]
+        deadline = time.monotonic() + 4
+        out = bytearray()
+        while not out.endswith(b"QL_DONE\n"):
+            wait = deadline - time.monotonic()
+            if wait <= 0 or not select.select([proc.stdout], [], [], wait)[0]:
+                raise TimeoutError()
+            chunk = os.read(proc.stdout.fileno(), 65536)
+            if not chunk or len(out) + len(chunk) > 32 * 1024 * 1024:
+                raise OSError("database monitor stream interrupted")
+            out.extend(chunk)
+        return [json.loads(line) for line in out.splitlines()[:-1]]
+    except (OSError, ValueError, subprocess.SubprocessError):
+        close_session(name)
+        raise
 
 
 def collect(db, names, now, sample, pg=psql):
@@ -39,7 +90,7 @@ def collect(db, names, now, sample, pg=psql):
             monitor.ingest(db, name, batch, batch[-1][2])
         except (
             subprocess.SubprocessError,
-            TimeoutError,
+            OSError,
             ValueError,
             IndexError,
             sqlite3.Error,
@@ -64,7 +115,7 @@ def collect(db, names, now, sample, pg=psql):
             size = slot % 300 == 0 or latest is None or latest < slot - 60
             rows = pg(name, monitor.snapshot(size))
             monitor.sample(db, name, slot, time.time(), rows)
-        except (subprocess.SubprocessError, TimeoutError, ValueError, sqlite3.Error):
+        except (subprocess.SubprocessError, OSError, ValueError, sqlite3.Error):
             continue
     if sample:
         with db:

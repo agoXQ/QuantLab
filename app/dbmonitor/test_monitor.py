@@ -44,6 +44,11 @@ class Monitor(unittest.TestCase):
         self.assertNotIn("count(*)", m.snapshot(True).lower())
         self.assertNotIn("pg_table_size", m.snapshot(False))
 
+    def test_single_size_read(self):
+        self.assertNotIn("pg_total_relation_size", m.snapshot(True))
+        self.assertEqual(m.snapshot(True).count("pg_table_size("), 1)
+        self.assertEqual(m.snapshot(True).count("pg_indexes_size("), 1)
+
     def test_growth(self):
         self.assertEqual(m.capacity([(1, 8 << 30), (2, 10 << 30)]), 2 << 30)
         self.assertIsNone(m.capacity([(1, 1)]))

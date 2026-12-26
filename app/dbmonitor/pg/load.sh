@@ -7,8 +7,9 @@ rounds=${ROUNDS:-3}
 id="ql-db-bench-$$"
 trap 'docker stop "$id" >/dev/null 2>&1 || true' EXIT
 sql() { docker exec -i "$id" psql -XAtq -v ON_ERROR_STOP=1 -U postgres "$@"; }
+case ${MODE:-} in off|tables|all|"") ;; *) exit 2 ;; esac
 for round in $(seq 1 "$rounds"); do
-  for mode in off tables all; do
+  for mode in ${MODE:-off tables all}; do
     preload=''
     if [ "$mode" = all ]; then preload=monitor; fi
     docker run -d --rm --name "$id" --network none --cpus 1 --memory 768m --tmpfs /var/lib/postgresql/data -e POSTGRES_HOST_AUTH_METHOD=trust ql-postgres:local postgres -c shared_preload_libraries="$preload" >/dev/null
@@ -27,24 +28,7 @@ SQL
     test "$(sql -c 'select count(*) from pg_stat_user_tables')" = 1000
     docker exec "$id" pgbench -U postgres --random-seed=7 -T "$duration" -c 2 -j 1 -R 100 -N -l --log-prefix=/tmp/bench postgres &
     job=$!
-    started=$(date +%s)
-    next=0
-    while kill -0 "$job" 2>/dev/null; do
-      elapsed=$(( $(date +%s)-started ))
-      if [ "$mode" != off ] && [ "$elapsed" -ge "$next" ]; then
-        python3 -B -c "import monitor;print(monitor.snapshot($next%300==0))" | docker exec -i "$id" psql -U ql_monitor -d postgres -XAtq -v ON_ERROR_STOP=1 >/dev/null
-      fi
-      if [ "$mode" = all ]; then
-        sql -c 'select * from ql_events(0)' | tail -1
-      fi
-      if [ "$elapsed" -ge "$next" ]; then
-        next=$((next+60))
-        docker stats "$id" --no-stream --format '{{.CPUPerc}} {{.MemUsage}}'
-        sql -c "select wal_bytes,(select count(*) from pg_locks where not granted) from pg_stat_wal"
-      fi
-      remaining=$(( 5 - ($(date +%s)-started-elapsed) ))
-      if [ "$remaining" -gt 0 ]; then sleep "$remaining"; fi
-    done
+    python3 -B load_sample.py "$id" "$mode" "$job"
     wait "$job"
     docker exec "$id" sh -c 'cat /tmp/bench.*' | python3 -c 'import sys,statistics; v=[float(x.split()[2]) for x in sys.stdin]; print("p95_us",statistics.quantiles(v,n=100)[94])'
     docker stop "$id" >/dev/null

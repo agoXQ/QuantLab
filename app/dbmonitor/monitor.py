@@ -13,13 +13,16 @@ def stamp(seconds):
 
 def snapshot(size):
     sizes = (
-        """pg_table_size(c.oid) AS "dataBytes", pg_indexes_size(c.oid) AS "indexBytes",
-        pg_total_relation_size(c.oid) AS bytes,"""
+        """pg_table_size(c.oid) AS "dataBytes", pg_indexes_size(c.oid) AS "indexBytes","""
         if size
         else ""
     )
+    # Keep the two physical size reads behind an optimization boundary.
+    # Reusing them also prevents inconsistent totals during concurrent writes.
+    total = ', "dataBytes" + "indexBytes" AS bytes' if size else ""
+    boundary = "MATERIALIZED" if size else "NOT MATERIALIZED"
     return f"""
-    SELECT row_to_json(metric) FROM (
+    WITH sampled AS {boundary} (
       SELECT root.oid::text AS "tableId", ns.nspname AS schema, root.relname AS name,
         c.oid::text || '/' || c.relfilenode::text AS leaf,
         EXISTS (SELECT 1 FROM pg_inherits i JOIN pg_class child ON child.oid=i.inhrelid
@@ -41,7 +44,7 @@ def snapshot(size):
       WHERE c.relkind='r' AND left(ns.nspname,3)<>'pg_'
         AND ns.nspname NOT LIKE '_timescaledb%' AND ns.nspname!='information_schema'
       ORDER BY c.oid
-    ) metric;
+    ) SELECT row_to_json(metric) FROM (SELECT sampled.* {total} FROM sampled) metric;
     """
 
 
