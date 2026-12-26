@@ -12,7 +12,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"os"
 	"strconv"
 	"time"
@@ -59,10 +58,14 @@ type snapshotSource interface {
 	QueryRowContext(context.Context, string, ...any) *sql.Row
 }
 type reader struct {
-	source snapshotSource
+	window   windowState
+	universe [sha256.Size]byte
+	source   snapshotSource
 	manifest
-	version string
-	pinned  string
+	version     string
+	pinned      string
+	verifyPhase string
+	hashing     digestSupport
 }
 
 func digest(b []byte) string { return fmt.Sprintf("sha256:%x", sha256.Sum256(b)) }
@@ -112,7 +115,10 @@ func (s Store) Capture(ctx context.Context, src, dst *sql.Tx, job *j.BacktestJob
 	return publishManifest(ctx, dst, job, id, days, parts)
 }
 
-type byteBudget struct{ limit, used int64 }
+type byteBudget struct {
+	limit, used int64
+	hashing     digestSupport
+}
 
 func admission(ctx context.Context, dst *sql.Tx) (*byteBudget, error) {
 	var limit, used int64
@@ -132,20 +138,28 @@ func admission(ctx context.Context, dst *sql.Tx) (*byteBudget, error) {
 		}
 	}
 
-	return &byteBudget{limit, used}, nil
+	return &byteBudget{limit: limit, used: used}, nil
 }
 
 // put only loads and sends a staged payload if the database doesn't own it.
 // An earlier publisher could have rolled back, or raced with the collector.
 func (b *byteBudget) put(ctx context.Context, dst *sql.Tx, key string, load func() ([]byte, error)) error {
+	hashOnly, err := b.hashing.enabled(ctx, dst)
+	if err != nil {
+		return err
+	}
+	query := "SELECT payload FROM replay_block WHERE digest=$1 FOR KEY SHARE"
+	if hashOnly {
+		query = "SELECT pg_catalog.sha256(payload) FROM replay_block WHERE digest=$1 FOR KEY SHARE"
+	}
 	read := func() error {
 		var stored []byte
-		if err := dst.QueryRowContext(ctx, "SELECT payload FROM replay_block WHERE digest=$1 FOR KEY SHARE", key).Scan(&stored); err != nil {
+		err := dst.QueryRowContext(ctx, query, key).Scan(&stored)
+		observeRead(ctx, "publish", hashOnly, stored, err)
+		if err != nil {
 			return err
 		}
-		replaymetrics.Add(ctx, "block_reads", 1)
-		replaymetrics.Add(ctx, "block_read_bytes", int64(len(stored)))
-		if digest(stored) != key {
+		if actual := checkedDigest(stored, hashOnly); actual == "" || actual != key {
 			return corrupt
 		}
 		return nil
@@ -308,25 +322,41 @@ func openSnapshot(ctx context.Context, source snapshotSource, job *j.BacktestJob
 		}
 		return nil, discrepancy{changed, "input_proof", job.Range.Start, job.Range.End, r.Proof, h}
 	}
+	r.universe = poolIdentity(job.Universe)
 	return r, nil
 }
 
 func (s Store) Open(c context.Context, j *j.BacktestJob) (m.Provider, error) { return s.open(c, j) }
 func (r *reader) fetch(c context.Context, p part) ([]byte, error) {
+	return r.readBlock(c, p, "load")
+}
+func (r *reader) readBlock(c context.Context, p part, phase string) ([]byte, error) {
+	var hashOnly bool
 	var row *sql.Row
 	if r.pinned != "" {
 		row = r.source.QueryRowContext(c, `SELECT b.payload FROM replay_part p JOIN replay_block b USING(digest)
  WHERE p.digest=$1 AND p.snapshot_id=$2 FOR SHARE OF p,b`, p.Digest, r.pinned)
 	} else {
-		row = r.source.QueryRowContext(c, "SELECT payload FROM replay_block WHERE digest=$1", p.Digest)
+		query := "SELECT payload FROM replay_block WHERE digest=$1"
+		if phase != "load" {
+			var err error
+			hashOnly, err = r.hashing.enabled(c, r.source)
+			if err != nil {
+				return nil, readError(err)
+			}
+			if hashOnly {
+				query = "SELECT pg_catalog.sha256(payload) FROM replay_block WHERE digest=$1"
+			}
+		}
+		row = r.source.QueryRowContext(c, query, p.Digest)
 	}
 	var raw []byte
-	if e := row.Scan(&raw); e != nil {
+	e := row.Scan(&raw)
+	observeRead(c, phase, hashOnly, raw, e)
+	if e != nil {
 		return nil, readError(e)
 	}
-	replaymetrics.Add(c, "block_reads", 1)
-	replaymetrics.Add(c, "block_read_bytes", int64(len(raw)))
-	if actual := digest(raw); actual != p.Digest {
+	if actual := checkedDigest(raw, hashOnly); actual == "" || actual != p.Digest {
 		return nil, discrepancy{corrupt, "market_block", p.Start, p.End, p.Digest, actual}
 	}
 	return raw, nil
@@ -336,6 +366,14 @@ func (s Store) Verify(c context.Context, j *j.BacktestJob) error {
 	r, e := s.open(c, j)
 	if e != nil {
 		return e
+	}
+	if x := j.Config.Execution; x != nil {
+		switch x.Stage {
+		case "PRE_RUN_VERIFICATION":
+			r.verifyPhase = "pre"
+		case "POST_RUN_VERIFICATION":
+			r.verifyPhase = "post"
+		}
 	}
 	return r.verify(c)
 }
@@ -347,6 +385,7 @@ func VerifyRetry(ctx context.Context, tx *sql.Tx, job *j.BacktestJob) (bool, err
 	r, err := openSnapshot(ctx, tx, job)
 	if err == nil {
 		r.pinned = job.Config.SnapshotID
+		r.verifyPhase = "retry"
 		err = r.verify(ctx)
 	}
 	if errors.Is(err, missing) || errors.Is(err, corrupt) || errors.Is(err, changed) {
@@ -356,8 +395,12 @@ func VerifyRetry(ctx context.Context, tx *sql.Tx, job *j.BacktestJob) (bool, err
 }
 
 func (r *reader) verify(c context.Context) error {
+	phase := r.verifyPhase
+	if phase == "" {
+		phase = "verify"
+	}
 	for _, p := range r.Parts {
-		if _, e := r.fetch(c, p); e != nil {
+		if _, e := r.readBlock(c, p, phase); e != nil {
 			return e
 		}
 	}
@@ -368,46 +411,91 @@ func (r *reader) TradingDays(c context.Context, q m.CalendarRequest) ([]time.Tim
 	return (j.ReplayArchive{Calendar: r.Days}).TradingDays(c, q)
 }
 
-func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (map[string][]m.Bar, error) {
+func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (out map[string][]m.Bar, err error) {
+	// Concurrent calls must never borrow or overwrite an in-flight suffix.
+	var w *windowState
+	if r.window.mu.TryLock() {
+		if r.window.enabled {
+			w = &r.window
+			w.begin(c)
+			defer func() {
+				if err != nil {
+					w.dropTail()
+					w.releaseSpare()
+				}
+				w.mu.Unlock()
+			}()
+		} else {
+			r.window.mu.Unlock()
+		}
+	}
 	if q.DataVersion != r.version {
 		return nil, changed
 	}
-	out := make(map[string][]m.Bar, len(q.StockCodes))
+	if e := c.Err(); e != nil {
+		return nil, readError(e)
+	}
+	replaymetrics.Add(c, "windows", 1)
+	out = make(map[string][]m.Bar, len(q.StockCodes))
 	for _, k := range q.StockCodes {
 		out[k] = nil
 	}
-	for _, p := range r.Parts {
+	reuse := w != nil && !replaymetrics.Disabled(c, "carry") && poolIdentity(q.StockCodes) == r.universe
+	first := true
+	for i, p := range r.Parts {
 		if p.End.Before(q.Range.Start) || p.Start.After(q.Range.End) {
 			continue
+		}
+		if first && w != nil {
+			first = false
+			if reuse && w.tail.matches(i, p, q) {
+				if _, e := r.readBlock(c, p, "hit"); e != nil {
+					return nil, e
+				}
+				var used int64
+				for page := w.tail.first; page != nil; page = page.next {
+					if e := c.Err(); e != nil {
+						return nil, readError(e)
+					}
+					for _, b := range page.rows[:page.size] {
+						if _, ok := out[b.StockCode]; ok && !b.TradeDate.Before(q.Range.Start) && !b.TradeDate.After(q.Range.End) {
+							out[b.StockCode] = append(out[b.StockCode], b)
+							used++
+						}
+					}
+				}
+				replaymetrics.Add(c, "used", used)
+				replaymetrics.Add(c, "carry_hits", 1)
+				w.dropTail()
+				continue
+			}
+			w.dropTail()
 		}
 		raw, e := r.fetch(c, p)
 		if e != nil {
 			return nil, e
 		}
-		z, e := zlib.NewReader(bytes.NewReader(raw))
-		if e != nil {
-			return nil, corrupt
-		}
-		dec := gob.NewDecoder(z)
-		for {
-			var bars []m.Bar
-			e = dec.Decode(&bars)
-			if e == io.EOF {
-				break
-			}
-			if e != nil {
-				z.Close()
-				return nil, corrupt
-			}
-			for _, b := range bars {
-				if _, ok := out[b.StockCode]; ok && !b.TradeDate.Before(q.Range.Start) && !b.TradeDate.After(q.Range.End) {
-					out[b.StockCode] = append(out[b.StockCode], b)
-				}
+		output := blockOutput{q: q, bars: out, window: w, fast: !replaymetrics.Disabled(c, "decode")}
+		if reuse && p.End.After(q.Range.End) && len(r.Days) > 0 && r.Days[len(r.Days)-1].After(q.Range.End) {
+			if r.tailFits(p, q) && w.startTail(i, p, q) {
+				output.save = true
+			} else {
+				replaymetrics.Add(c, "cache_rejections", 1)
+				replaymetrics.Add(c, "cache_reject_start", 1)
 			}
 		}
-		if e = z.Close(); e != nil {
-			return nil, corrupt
+		if e = output.decode(c, raw); e != nil {
+			return nil, e
 		}
+		if output.save && w.tail.first == nil {
+			w.dropTail()
+		}
+	}
+	if first && w != nil {
+		w.dropTail()
+	}
+	if e := c.Err(); e != nil {
+		return nil, readError(e)
 	}
 	return out, nil
 }

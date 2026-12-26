@@ -25,6 +25,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 	"github.com/google/uuid"
 )
 
@@ -429,6 +430,12 @@ var errJobCancelled = errors.New("backtest job cancelled")
 
 const replayWindowDays = 60
 
+// Only the owner of a frozen reader can opt in to retaining data between windows.
+type windowReuser interface {
+	BeginWindowReuse() func()
+	EndWindow()
+}
+
 func countBars(bars map[string][]dommarket.Bar) int {
 	total := 0
 	for _, stockBars := range bars {
@@ -456,6 +463,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	ctx = replaydata.With(ctx, job.Config.ReplayData)
 	s.phase(ctx, job, "LOADING_DATA")
 	market := s.deps.MarketData
+	var reuse windowReuser
+	// Archives and providers with overlapping windows need the full index.
+	skipHistory := !replaymetrics.Disabled(ctx, "index")
 	indicatorAt := job.CreatedAt
 	frozenInput := job.Config.SnapshotID != "" || job.Config.SnapshotFormat != 0
 	if frozenInput {
@@ -466,6 +476,10 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		market, openErr = s.deps.OpenFrozen(ctx, job)
 		if openErr != nil {
 			return nil, openErr
+		}
+		if reuse, _ = market.(windowReuser); reuse != nil {
+			release := reuse.BeginWindowReuse()
+			defer release()
 		}
 	} else if source, ok := s.deps.Jobs.(interface {
 		ArchivedInput(context.Context, int64) (*backtestjob.ReplayArchive, error)
@@ -479,6 +493,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		}
 		if archive != nil {
 			market = archive
+			skipHistory = false
 			indicatorAt = archive.OriginalCreatedAt
 		}
 	}
@@ -592,18 +607,18 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			}
 			// Preserve bar-derived dates when a provider's calendar is partial,
 			// including the leading/trailing edges of the requested range.
-			calendar = completeCalendarFromBars(calendar, bars, job.Range)
+			fromBars := calendarFromBars(bars, job.Range)
+			calendar = mergeCalendar(calendar, fromBars, job.Range)
 			lastDay := normalizeDate(loadEnd)
 			windowEnd = sort.Search(len(calendar), func(i int) bool { return calendar[i].After(lastDay) })
-			for code, previous := range history {
-				bars[code] = append(previous, bars[code]...)
-				delete(history, code)
+			// Check both edges of the sorted date union. A provider may
+			// deliver a future quote early or a previous quote late.
+			if len(fromBars) > 0 && (fromBars[0].Before(normalizeDate(loadStart)) || fromBars[len(fromBars)-1].After(lastDay)) {
+				skipHistory = false
 			}
 		}
-		if countBars(bars) > 0 {
-			hasBars = true
-		}
-		barIndex := indexBars(bars)
+		barIndex, anyBars := indexReplayWindow(ctx, bars, history, skipHistory)
+		hasBars = hasBars || anyBars
 
 		for i := windowStart; i < windowEnd; i++ {
 			day := calendar[i]
@@ -776,6 +791,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		}
 		if preloadedBars == nil && windowEnd < len(calendar) {
 			history = retainReplayHistory(bars, job.Config.LookbackBars)
+		}
+		if reuse != nil && preloadedBars == nil {
+			reuse.EndWindow()
 		}
 		windowStart = windowEnd
 	}
@@ -1433,19 +1451,45 @@ func loadCalendar(ctx context.Context, market dommarket.Provider, job *backtestj
 	return days, nil
 }
 
-// indexBars produces a per-day offset lookup keyed by the trade-date midnight
-// (UTC). Offsets refer back to the original bars slice, avoiding a second copy
-// of every OHLCV record for the lifetime of a run.
-func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]int {
-	out := make(map[string]map[time.Time]int, len(in))
-	for code, bars := range in {
-		m := make(map[time.Time]int, len(bars))
-		for i, b := range bars {
-			m[normalizeDate(b.TradeDate)] = i
+// indexReplayWindow preserves the complete per-stock history for formulas.
+// Only today's prices and orders use the date index. Its offsets refer to
+// the combined slices even when the historical prefix isn't indexed.
+func indexReplayWindow(ctx context.Context, bars, history map[string][]dommarket.Bar, skipHistory bool) (map[string]map[time.Time]int, bool) {
+	// Keep suspended stocks in the close map, with no quote in this window.
+	for code := range history {
+		if _, ok := bars[code]; !ok {
+			bars[code] = nil
 		}
+	}
+	out := make(map[string]map[time.Time]int, len(bars))
+	var indexed, oldRows int
+	for code, current := range bars {
+		offset := 0
+		if previous := history[code]; len(previous) > 0 {
+			oldRows += len(previous)
+			bars[code] = append(previous, current...)
+			delete(history, code)
+			if skipHistory {
+				offset = len(previous)
+			} else {
+				current = bars[code]
+			}
+		}
+		m := make(map[time.Time]int, len(current))
+		for i := range current {
+			m[normalizeDate(current[i].TradeDate)] = offset + i
+		}
+		indexed += len(current)
 		out[code] = m
 	}
-	return out
+	replaymetrics.Add(ctx, "index_rows", int64(indexed))
+	replaymetrics.Add(ctx, "history_rows", int64(oldRows))
+	return out, indexed > 0 || oldRows > 0
+}
+
+func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]int {
+	idx, _ := indexReplayWindow(context.Background(), in, nil, false)
+	return idx
 }
 
 // calendarFromBars derives a calendar from the union of bar dates within
@@ -1453,13 +1497,14 @@ func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]int {
 // TradingDays implementation (in-memory fixture).
 func calendarFromBars(in map[string][]dommarket.Bar, rng valueobject.DateRange) []time.Time {
 	seen := make(map[time.Time]struct{})
+	start, end := normalizeDate(rng.Start), normalizeDate(rng.End)
 	for _, bars := range in {
 		for _, b := range bars {
 			d := normalizeDate(b.TradeDate)
-			if !rng.Start.IsZero() && d.Before(normalizeDate(rng.Start)) {
+			if !rng.Start.IsZero() && d.Before(start) {
 				continue
 			}
-			if !rng.End.IsZero() && d.After(normalizeDate(rng.End)) {
+			if !rng.End.IsZero() && d.After(end) {
 				continue
 			}
 			seen[d] = struct{}{}
@@ -1474,7 +1519,10 @@ func calendarFromBars(in map[string][]dommarket.Bar, rng valueobject.DateRange) 
 }
 
 func completeCalendarFromBars(calendar []time.Time, bars map[string][]dommarket.Bar, rng valueobject.DateRange) []time.Time {
-	fromBars := calendarFromBars(bars, rng)
+	return mergeCalendar(calendar, calendarFromBars(bars, rng), rng)
+}
+
+func mergeCalendar(calendar, fromBars []time.Time, rng valueobject.DateRange) []time.Time {
 	if len(calendar) == 0 {
 		return fromBars
 	}

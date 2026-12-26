@@ -11,6 +11,7 @@ import (
 
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 // MarketBarRepository persists MarketBar entities in PostgreSQL/TimescaleDB.
@@ -101,6 +102,10 @@ func (r *MarketBarRepository) Range(ctx context.Context, q marketbar.RangeQuery)
 
 // RangeBatch returns up to Limit bars per stock, ordered by stock_code and trade_date ascending.
 func (r *MarketBarRepository) RangeBatch(ctx context.Context, q marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error) {
+	return r.rangeBatch(ctx, q, false)
+}
+
+func (r *MarketBarRepository) rangeBatch(ctx context.Context, q marketbar.BatchRangeQuery, daily bool) (map[string][]*marketbar.MarketBar, error) {
 	codes := normalizeStockCodes(q.StockCodes)
 	out := make(map[string][]*marketbar.MarketBar, len(codes))
 	for _, code := range codes {
@@ -133,44 +138,40 @@ func (r *MarketBarRepository) RangeBatch(ctx context.Context, q marketbar.BatchR
 		conditions = append(conditions, fmt.Sprintf("data_version = $%d", len(args)))
 	}
 	args = append(args, limit)
-	limitArg := len(args)
-
-	query := fmt.Sprintf(`
-		SELECT stock_code, trade_date, period,
-		       COALESCE(open_price, 0), COALESCE(high_price, 0),
-		       COALESCE(low_price, 0), COALESCE(close_price, 0),
-		       COALESCE(volume, 0), COALESCE(amount, 0),
-		       COALESCE(adj_factor, 0), COALESCE(data_version, '')
-		FROM (
-			SELECT stock_code, trade_date, period, open_price, high_price,
-			       low_price, close_price, volume, amount, adj_factor, data_version,
-			       ROW_NUMBER() OVER (PARTITION BY stock_code ORDER BY trade_date DESC) AS rn
-			FROM market_bar
-			WHERE %s
-		) recent_bars
-		WHERE rn <= $%d
-		ORDER BY stock_code ASC, trade_date ASC`, strings.Join(conditions, " AND "), limitArg)
-
+	guarded := daily && boundedDailyWindow(q)
+	observe := replaymetrics.Enabled(ctx) && (daily || replaymetrics.Disabled(ctx, "daily"))
+	query := batchStatement(strings.Join(conditions, " AND "), len(args), guarded, observe)
 	rows, err := r.db.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("query market_bar batch: %w", err)
 	}
 	defer rows.Close()
 
+	var direct, anyRows bool
 	for rows.Next() {
-		var (
-			b      marketbar.MarketBar
-			period string
-		)
-		if err := rows.Scan(
-			&b.StockCode, &b.TradeDate, &period,
-			&b.Open, &b.High, &b.Low, &b.Close,
-			&b.Volume, &b.Amount, &b.AdjFactor, &b.DataVersion,
-		); err != nil {
+		var b marketbar.MarketBar
+		var period string
+		fields := [...]any{&b.StockCode, &b.TradeDate, &period, &b.Open, &b.High, &b.Low, &b.Close, &b.Volume, &b.Amount, &b.AdjFactor, &b.DataVersion, &direct}
+		cols := fields[:len(fields)-1]
+		if observe && guarded {
+			cols = fields[:]
+		}
+		if err := rows.Scan(cols...); err != nil {
 			return nil, fmt.Errorf("scan market_bar batch: %w", err)
 		}
+		anyRows = true
 		b.Period = valueobject.Period(period)
 		out[b.StockCode] = append(out[b.StockCode], &b)
+	}
+	if observe && rows.Err() == nil {
+		switch {
+		case !anyRows:
+			replaymetrics.Add(ctx, "empty_queries", 1)
+		case direct:
+			replaymetrics.Add(ctx, "direct_queries", 1)
+		default:
+			replaymetrics.Add(ctx, "ranked_queries", 1)
+		}
 	}
 	return out, rows.Err()
 }

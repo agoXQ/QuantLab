@@ -189,6 +189,9 @@ type observedStream struct {
 func (s observedStream) Context() context.Context { return s.ctx }
 
 func (b *serviceBench) observe(ctx context.Context, method string) context.Context {
+	if features := os.Getenv("REPLAY_BENCH_WITHOUT"); features != "" {
+		ctx = replaymetrics.Without(ctx, strings.Split(features, ",")...)
+	}
 	ctx, c := replaymetrics.Observe(ctx)
 	b.mu.Lock()
 	b.observed = append(b.observed, c)
@@ -443,7 +446,11 @@ func (b *serviceBench) counters() map[string]int64 {
 	c := map[string]int64{"ma_points": 0, "converted_bars": 0, "source_scans": 0, "source_rows": 0, "source_bytes": 0, "blocks": 0, "spool_bytes": 0}
 	for _, counter := range b.observed {
 		for k, v := range counter.Snapshot() {
-			c[k] += v
+			if strings.HasSuffix(k, "_peak_bytes") {
+				c[k] = max(c[k], v)
+			} else {
+				c[k] += v
+			}
 		}
 	}
 	b.observed = nil

@@ -172,14 +172,19 @@ func compareTrace(a, b *runTrace) error {
 		{"orders", a.Orders, b.Orders}, {"trades", a.Trades, b.Trades}, {"snapshots", a.Snapshots, b.Snapshots}, {"explanations", a.Logs, b.Logs},
 	} {
 		x, y := reflect.ValueOf(v.a), reflect.ValueOf(v.b)
-		if x.Len() != y.Len() {
-			return fmt.Errorf("%s count %d vs %d", v.key, x.Len(), y.Len())
-		}
-		for i := 0; i < x.Len(); i++ {
+		n := min(x.Len(), y.Len())
+		for i := 0; i < n; i++ {
 			u, w := x.Index(i).Interface(), y.Index(i).Interface()
 			if !reflect.DeepEqual(u, w) {
 				return fmt.Errorf("%s[%d] %+v vs %+v", v.key, i, u, w)
 			}
+		}
+		if x.Len() != y.Len() {
+			extra := x
+			if y.Len() > x.Len() {
+				extra = y
+			}
+			return fmt.Errorf("%s count %d vs %d, first unmatched [%d] %+v", v.key, x.Len(), y.Len(), n, extra.Index(n).Interface())
 		}
 	}
 	if !reflect.DeepEqual(a.Report, b.Report) {

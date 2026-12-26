@@ -12,10 +12,17 @@ import (
 	marketErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
 	marketbar "github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	marketVO "github.com/agoXQ/QuantLab/app/market/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 type batchBarRepository interface {
 	RangeBatch(ctx context.Context, query marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error)
+}
+
+// The replay provider alone opts in. The repository checks both the
+// requested window and relation constraints before skipping per-stock ranking.
+type dailyWindowRepository interface {
+	RangeDailyWindow(context.Context, marketbar.BatchRangeQuery) (map[string][]*marketbar.MarketBar, error)
 }
 
 const stockCodeBatchSize = 128
@@ -97,12 +104,17 @@ func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequ
 
 func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
 	out := make(map[string][]dommarket.Bar, len(req.StockCodes))
+	read := a.bars.RangeBatch
+	if repo, ok := a.bars.(dailyWindowRepository); ok && a.period == marketVO.PeriodDay && !replaymetrics.Disabled(ctx, "daily") {
+		read = repo.RangeDailyWindow
+	}
 	// Convert one batch at a time so raw bars for the entire universe do not
 	// remain live alongside the converted bars. Still query once for empty input.
 	for start := 0; ; start += stockCodeBatchSize {
 		end := min(start+stockCodeBatchSize, len(req.StockCodes))
 		codes := req.StockCodes[start:end]
-		raw, err := a.bars.RangeBatch(ctx, marketbar.BatchRangeQuery{
+		replaymetrics.Add(ctx, "batch_calls", 1)
+		raw, err := read(ctx, marketbar.BatchRangeQuery{
 			StockCodes:  codes,
 			Period:      a.period,
 			Range:       toMarketRange(req.Range),
@@ -112,6 +124,7 @@ func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.Bar
 		if err != nil {
 			return nil, err
 		}
+		var converted int64
 		for _, code := range codes {
 			if a.adjustment != marketVO.AdjustmentNone {
 				for _, bar := range raw[code] {
@@ -121,7 +134,9 @@ func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.Bar
 				}
 			}
 			out[code] = convertBars(raw[code])
+			converted += int64(len(out[code]))
 		}
+		replaymetrics.Add(ctx, "ordinary_rows", converted)
 		if end == len(req.StockCodes) {
 			return out, nil
 		}
