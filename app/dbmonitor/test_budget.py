@@ -122,3 +122,35 @@ class Budget(unittest.TestCase):
         )
         row = json.loads(db.execute("select payload from samples").fetchone()[0])["1"]
         self.assertEqual(row["leaves"]["0#1"], [2, 18, 1, 2, 3])
+
+    def test_rollback_waits_for_container_removal(self):
+        # A stop acknowledgement does not mean --rm has released the data volume.
+        from pathlib import Path
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp) / "docker"
+            fake.write_text(
+                """#!/bin/sh
+case "$1 $2" in
+  "volume create") echo temp ;;
+  "volume rm") test ! -e "$FIXTURE/attached" ;;
+  "run "*) test ! -e "$FIXTURE/attached" || exit 1
+           touch "$FIXTURE/attached"; echo fixture ;;
+  "rm "*) mv "$FIXTURE/attached" "$FIXTURE/removed" ;;
+  "exec "*) case "$*" in
+       *'count(*) from ql_events'*) echo 2 ;;
+       *'count(*)>0'*|*to_regprocedure*) echo t ;;
+       *'select marker'*) echo 123 ;;
+       esac ;;
+esac
+"""
+            )
+            fake.chmod(0o700)
+            result = subprocess.run(
+                ["sh", "pg/rollback.sh"],
+                env=dict(os.environ, PATH=tmp + ":" + os.environ["PATH"], FIXTURE=tmp),
+                capture_output=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((Path(tmp) / "attached").exists())
