@@ -28,11 +28,13 @@ type Prepared struct {
 	start, end, version string
 	strict              bool
 
-	key      string
-	days     []time.Time
-	parts    []part
-	payloads *os.File
-	offsets  []int64
+	key         string
+	days        []time.Time
+	parts       []part
+	payloads    *os.File
+	staging     replaymetrics.StageMeter
+	payloadSize int64
+	offsets     []int64
 }
 
 func Prepare(ctx context.Context, db *sql.DB, view *sql.Tx, q *mp.CoverageRequest, strict bool) (*Prepared, error) {
@@ -43,11 +45,12 @@ func Prepare(ctx context.Context, db *sql.DB, view *sql.Tx, q *mp.CoverageReques
 	if e != nil {
 		return nil, e
 	}
-	p := &Prepared{raw: raw, view: view, start: q.Start, end: q.End, version: q.DataVersion, strict: strict}
+	p := &Prepared{raw: raw, staging: replaymetrics.Staging(ctx), view: view, start: q.Start, end: q.End, version: q.DataVersion, strict: strict}
 	p.Coverage, e = market.PreviewWithRows(ctx, db, view, q, strict, raw)
 	if e == nil {
 		e = raw.finish()
 	}
+	p.staging.Resize(raw.size)
 	replaymetrics.Add(ctx, "spool_bytes", raw.size)
 	if e != nil {
 		p.Close()
@@ -56,14 +59,20 @@ func Prepare(ctx context.Context, db *sql.DB, view *sql.Tx, q *mp.CoverageReques
 	return p, nil
 }
 
-func (p *Prepared) Close() {
+func (p *Prepared) closeRaw() {
 	if p.raw != nil {
 		p.raw.file.Close()
+		p.staging.Resize(-p.raw.size)
 		p.raw = nil
 		p.view = nil
 	}
+}
+
+func (p *Prepared) Close() {
+	p.closeRaw()
 	if p.payloads != nil {
 		p.payloads.Close()
+		p.staging.Resize(-p.payloadSize)
 		p.payloads = nil
 	}
 }
@@ -102,7 +111,7 @@ func (p *Prepared) Build(ctx context.Context, job *j.BacktestJob) error {
 	if p.raw == nil || job == nil || job.UserID <= 0 || len(job.Universe) == 0 || p.Coverage.Fingerprint == "" {
 		return missing
 	}
-	defer func() { p.raw.file.Close(); p.raw = nil; p.view = nil }()
+	defer p.closeRaw()
 	if !p.matches(job) {
 		return changed
 	}
@@ -125,7 +134,6 @@ func (p *Prepared) Build(ctx context.Context, job *j.BacktestJob) error {
 		}
 		allow[code] = true
 	}
-	var offset int64
 	p.offsets = []int64{0}
 	for i := range p.raw.buckets {
 		if e = ctx.Err(); e != nil {
@@ -168,12 +176,13 @@ func (p *Prepared) Build(ctx context.Context, job *j.BacktestJob) error {
 			return e
 		}
 		n, e := p.payloads.Write(payload)
+		p.payloadSize += int64(n)
+		p.staging.Resize(int64(n))
 		if e != nil {
 			return e
 		}
 		replaymetrics.Add(ctx, "spool_bytes", int64(n))
-		offset += int64(n)
-		p.offsets = append(p.offsets, offset)
+		p.offsets = append(p.offsets, p.payloadSize)
 		p.parts = append(p.parts, part{start, end, digest(payload)})
 	}
 	key, e := blockInputs(job)

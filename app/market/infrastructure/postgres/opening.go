@@ -3,7 +3,9 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"slices"
+	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
@@ -33,9 +35,7 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 		replaymetrics.Add(ctx, "source_scans", 1)
 		err = readOpening(ctx, tx, o, openingLive, q.Start, q.End, pq.Array(q.Codes), q.DataVersion)
 	} else {
-		err = sink.OpeningPrices(ctx, func(codes []string, days []int64, prices []string) error {
-			return readOpening(ctx, tx, o, openingStaged, q.Start, q.End, pq.Array(codes), pq.Array(days), pq.Array(prices))
-		})
+		err = stagedOpening(ctx, tx, o, q, sink)
 	}
 	if err != nil {
 		return err
@@ -132,4 +132,80 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source 
 
 func CheckStrictPreview(ctx context.Context, db *sql.DB, q *pb.CoverageRequest) (*CoverageDetails, error) {
 	return checkCoverage(ctx, db, q, true, true, true)
+}
+
+// The day spool can avoid decoding entire warm-up pages. Older sinks still
+// get the same range restriction at the SQL boundary.
+type openingRangeRows interface {
+	OpeningPricesBetween(ctx context.Context, first, last int, visit func([]string, []int64, []string) error) error
+}
+
+func stagedOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, q *pb.CoverageRequest, sink CoverageRows) error {
+	start, err := time.Parse(time.DateOnly, q.Start)
+	if err != nil {
+		return err
+	}
+	end, err := time.Parse(time.DateOnly, q.End)
+	if err != nil {
+		return err
+	}
+	const epoch = 10957
+	first, last := start.Unix()/86400-epoch, end.Unix()/86400-epoch
+	clip := !replaymetrics.Disabled(ctx, "opening")
+	visit := func(codes []string, days []int64, prices []string) error {
+		if len(codes) != len(days) || len(prices) != len(days) {
+			return fmt.Errorf("opening evidence column lengths differ")
+		}
+		lo, hi := first, last
+		if clip {
+			codes, days, prices, lo, hi = clipOpening(codes, days, prices, first, last)
+			if len(days) == 0 {
+				replaymetrics.Add(ctx, "opening_skipped", 1)
+				return nil
+			}
+		}
+		if replaymetrics.Enabled(ctx) {
+			var size int64
+			for i, c := range codes {
+				size += int64(len(c) + len(prices[i]) + 8)
+			}
+			replaymetrics.Add(ctx, "opening_array_bytes", size)
+			replaymetrics.Add(ctx, "opening_rows", int64(len(days)))
+			replaymetrics.Add(ctx, "opening_days", hi-lo+1)
+			replaymetrics.Add(ctx, "opening_queries", 1)
+		}
+		date := func(n int64) string { return time.Unix((n+epoch)*86400, 0).UTC().Format(time.DateOnly) }
+		return readOpening(ctx, tx, o, openingStaged, date(lo), date(hi), pq.Array(codes), pq.Array(days), pq.Array(prices))
+	}
+	if r, ok := sink.(openingRangeRows); ok && clip {
+		return r.OpeningPricesBetween(ctx, int(first), int(last), visit)
+	}
+	return sink.OpeningPrices(ctx, visit)
+}
+
+// Spool pages can be reversed. Use actual extrema, never the endpoints.
+// Keep the fast full-bucket path allocation-free and leave borrowed slices
+// untouched, including when a legacy sink reuses them after this call.
+func clipOpening(codes []string, days []int64, prices []string, first, last int64) ([]string, []int64, []string, int64, int64) {
+	lo, hi := last, first
+	n := 0
+	for _, d := range days {
+		if d >= first && d <= last {
+			lo = min(lo, d)
+			hi = max(hi, d)
+			n++
+		}
+	}
+	if n == len(days) {
+		return codes, days, prices, lo, hi
+	}
+	cs, ds, ps := make([]string, 0, n), make([]int64, 0, n), make([]string, 0, n)
+	for i, d := range days {
+		if d >= first && d <= last {
+			cs = append(cs, codes[i])
+			ds = append(ds, d)
+			ps = append(ps, prices[i])
+		}
+	}
+	return cs, ds, ps, lo, hi
 }

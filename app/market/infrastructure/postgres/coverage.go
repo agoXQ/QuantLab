@@ -194,7 +194,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	if long && sink == nil {
 		err = scanLongCoverage(ctx, tx, q, out)
 	} else {
-		err = scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, cache != nil, sink)
+		err = scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, cache != nil, sink, strict)
 		// The legacy wide-in-time query does not emit a trading-only proof.
 		if long {
 			out.TradingDigest = ""
@@ -241,16 +241,20 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 // One aggregate per security avoids sorting and materializing a Cartesian
 // product of all days and names. Preserve PostgreSQL's numeric text (including
 // scale), record quoting for arbitrary codes, and the original SQL code order.
-const packedCoverage = `coalesce(string_agg((b.trade_date-date '2000-01-01')::text||'|'||
- CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
+const coverageReason = ` CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
  WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
  WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
  WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
  WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
  WHEN $5 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
- WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END||'|'||
- CASE WHEN b.volume=0 THEN '1' ELSE '0' END||
- CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END||
+ WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END`
+const coverageZeroVolume = `
+ CASE WHEN b.volume=0 THEN '1' ELSE '0' END`
+const coverageNullAmount = `
+ CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END`
+const coverageStatus = coverageReason + `||'|'||` + coverageZeroVolume + `||` + coverageNullAmount
+const packedCoverage = `coalesce(string_agg((b.trade_date-date '2000-01-01')::text||'|'||
+` + coverageStatus + `||
  substr(row(b.open_price,b.high_price,b.low_price,b.close_price,b.volume,b.amount,b.adj_factor)::text,2),';'),'')`
 const coveragePool = `WITH pool AS (
  SELECT c.code,s.id IS NOT NULL AS known,
@@ -285,13 +289,49 @@ type dayScan struct {
 // The previous fingerprint was md5(concat(md5(concat(md5(row::text))))).
 // Keep one running digest per date and synthesize absent rows in pool order.
 func scanCoverage(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool) error {
-	return scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, preview, nil)
+	return scanCoverageRows(ctx, tx, q, out, dates, stampDates, book, preview, nil, false)
 }
 
-func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool, sink CoverageRows) error {
+func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, preview bool, sink CoverageRows, strict bool) error {
+	f, err := newCoverageFold(ctx, q, out, dates, stampDates, book, sink)
+	if err != nil {
+		return err
+	}
+	defer f.record(ctx)
+	if err = f.read(ctx, tx, preview, strict); err != nil {
+		return err
+	}
+	f.finish()
+	return nil
+}
+
+type coverageMeta struct {
+	code, first, last, prefix, suffix string
+	known                             bool
+}
+
+// A fold lives across all SQL cursors of a preparation. Each stock contributes
+// in database order, even if its daily result is empty.
+type coverageFold struct {
+	q                                   *pb.CoverageRequest
+	out                                 *CoverageDetails
+	dates, stampDates                   []string
+	book                                limitBook
+	sink                                CoverageRows
+	days                                []dayScan
+	byDate                              map[string]*dayScan
+	indices                             []int
+	v                                   *series
+	supp                                replaydata.RetiredBook
+	sourceRows, sourceBytes, fieldBytes int64
+	buf                                 []byte
+	encoded                             [md5.Size * 2]byte
+}
+
+func newCoverageFold(ctx context.Context, q *pb.CoverageRequest, out *CoverageDetails, dates, stampDates []string, book limitBook, sink CoverageRows) (*coverageFold, error) {
 	if sink != nil {
 		if err := sink.BeginDays(out.WarmupStart); err != nil {
-			return err
+			return nil, err
 		}
 	}
 	days := make([]dayScan, len(dates))
@@ -301,7 +341,7 @@ func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, ou
 	for i := range days {
 		parsed, e := time.Parse(time.DateOnly, dates[i])
 		if e != nil {
-			return e
+			return nil, e
 		}
 		if v != nil {
 			indices[i] = v.dates[dates[i]]
@@ -309,221 +349,252 @@ func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, ou
 		days[i].digest = md5.New()
 		byDate[strconv.FormatInt(parsed.Unix()/86400-10957, 10)] = &days[i]
 	}
+
+	supp, err := replaydata.Retired(retiredScope(ctx))
+	if err != nil {
+		return nil, err
+	}
+	return &coverageFold{q: q, out: out, dates: dates, stampDates: stampDates, book: book, sink: sink, days: days, byDate: byDate, indices: indices, v: v, supp: supp}, nil
+}
+
+func (f *coverageFold) record(ctx context.Context) {
+	replaymetrics.Add(ctx, "source_rows", f.sourceRows)
+	replaymetrics.Add(ctx, "source_bytes", f.sourceBytes)
+}
+
+func (f *coverageFold) readLegacy(ctx context.Context, tx *sql.Tx, codes []string, preview bool) error {
+	q, out := f.q, f.out
 	query := coverageByCode
 	// Select by pool size, never by financial values or future availability.
-	if len(q.Codes) >= 1000 {
+	if len(codes) >= 1000 {
 		query = coverageByRange
 	}
-	args := []any{pq.Array(q.Codes), out.WarmupStart, q.End, q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")}
-	if preview && len(q.Codes) >= 1000 && historyPack(ctx, tx, q, out.WarmupStart) {
+	args := []any{pq.Array(codes), out.WarmupStart, q.End, q.DataVersion, slices.Contains(q.Required, "adjustment"), slices.Contains(q.Required, "amount")}
+	if preview && len(codes) >= 1000 && historyPack(ctx, tx, q, out.WarmupStart) {
 		query = coverageByPack
 		args = args[:1]
 	}
-	replaymetrics.Add(ctx, "source_scans", 1)
-	var sourceRows, sourceBytes int64
-	defer func() {
-		replaymetrics.Add(ctx, "source_rows", sourceRows)
-		replaymetrics.Add(ctx, "source_bytes", sourceBytes)
-	}()
+
 	rows, err := tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
 	}
 	defer rows.Close()
-	supp, err := replaydata.Retired(retiredScope(ctx))
-	if err != nil {
-		return err
-	}
-	var buf []byte
-	var encoded [md5.Size * 2]byte
 	for rows.Next() {
-		var code, first, last, prefix, suffix, packed string
-		var known bool
-		if err := rows.Scan(&code, &known, &first, &last, &prefix, &suffix, &packed); err != nil {
+		var p coverageMeta
+		var packed string
+		if err = rows.Scan(&p.code, &p.known, &p.first, &p.last, &p.prefix, &p.suffix, &packed); err != nil {
 			return err
 		}
-		sourceBytes += int64(len(packed))
-		var halts map[string]replaydata.Halt
-		conflict := false
-		member, retired := supp[code]
-		var factors []float64
-		var stops map[string]bool
-		if v != nil {
-			factors, stops = v.factors[code], v.stops[code]
+		f.fieldBytes += int64(p.fieldSize() + len(packed))
+		if err = f.consume(ctx, p, packed); err != nil {
+			return err
 		}
-		// BSE membership is supplied by the dated stock_basic snapshot only.
-		if retired && strings.HasPrefix(code, "92") {
-			if _, overlap := v.members[code]; overlap || !known || member.Last != "" || first != "" && first != member.First || last != "" {
-				return fmt.Errorf("BSE identity mismatch")
+	}
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	return rows.Close()
+}
+
+func (p coverageMeta) fieldSize() int {
+	return len(p.code) + len(p.first) + len(p.last) + len(p.prefix) + len(p.suffix) + 1
+}
+
+func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed string) error {
+	done := ctx.Done()
+	q, out, sink, v, days, dates := f.q, f.out, f.sink, f.v, f.days, f.dates
+	code, known, first, last, prefix, suffix := p.code, p.known, p.first, p.last, p.prefix, p.suffix
+	buf, encoded := f.buf, &f.encoded
+	f.sourceBytes += int64(len(packed))
+	var halts map[string]replaydata.Halt
+	conflict := false
+	member, retired := f.supp[code]
+	var factors []float64
+	var stops map[string]bool
+	if v != nil {
+		factors, stops = v.factors[code], v.stops[code]
+	}
+	// BSE membership is supplied by the dated stock_basic snapshot only.
+	if retired && strings.HasPrefix(code, "92") {
+		if _, overlap := v.members[code]; overlap || !known || member.Last != "" || first != "" && first != member.First || last != "" {
+			return fmt.Errorf("BSE identity mismatch")
+		}
+		first = member.First
+		if first > out.WarmupStart {
+			s := out.SessionsProof
+			if s.Listing == nil {
+				s.Listing = map[string]string{}
 			}
-			first = member.First
-			if first > out.WarmupStart {
-				s := out.SessionsProof
+			s.Listing[code] = first
+		}
+		for _, bar := range member.Bars {
+			if bar.Status != "single" {
+				return fmt.Errorf("unsupported BSE supplement")
+			}
+		}
+	} else if retired {
+		x, ok := v.members[code]
+		if !ok || x.first != member.First || x.last != member.Last {
+			return fmt.Errorf("retired identity mismatch")
+		}
+		known = true
+	}
+	if v != nil {
+		if x, ok := v.members[code]; ok {
+			s := out.SessionsProof
+			conflict = (first != "" && first != x.first) || (last != "" && last != x.last) || (s.Listing[code] != "" && s.Listing[code] != x.first)
+			if x.first > out.WarmupStart {
 				if s.Listing == nil {
 					s.Listing = map[string]string{}
 				}
-				s.Listing[code] = first
+				s.Listing[code] = x.first
 			}
-			for _, bar := range member.Bars {
-				if bar.Status != "single" {
-					return fmt.Errorf("unsupported BSE supplement")
+			first, last = x.first, x.last
+			if last != "" && last <= q.End {
+				if s.Delisting == nil {
+					s.Delisting = map[string]string{}
 				}
-			}
-		} else if retired {
-			x, ok := v.members[code]
-			if !ok || x.first != member.First || x.last != member.Last {
-				return fmt.Errorf("retired identity mismatch")
-			}
-			known = true
-		}
-		if v != nil {
-			if x, ok := v.members[code]; ok {
-				s := out.SessionsProof
-				conflict = (first != "" && first != x.first) || (last != "" && last != x.last) || (s.Listing[code] != "" && s.Listing[code] != x.first)
-				if x.first > out.WarmupStart {
-					if s.Listing == nil {
-						s.Listing = map[string]string{}
-					}
-					s.Listing[code] = x.first
-				}
-				first, last = x.first, x.last
-				if last != "" && last <= q.End {
-					if s.Delisting == nil {
-						s.Delisting = map[string]string{}
-					}
-					s.Delisting[code] = last
-				}
+				s.Delisting[code] = last
 			}
 		}
-		if s := out.SessionsProof; s != nil {
-			if first == "" {
-				first = s.Listing[code]
-			}
-			halts = s.Halts[code]
+	}
+	if s := out.SessionsProof; s != nil {
+		if first == "" {
+			first = s.Listing[code]
 		}
-		for token := range strings.SplitSeq(packed, ";") {
-			if token == "" {
-				continue
-			}
-			date, cell, ok := strings.Cut(token, "|")
-			if !ok {
-				return fmt.Errorf("invalid coverage date")
-			}
-			sourceRows++
-			if sink != nil {
-				n, e := strconv.Atoi(date)
-				_, flags, valid := strings.Cut(cell, "|")
-				if e != nil || !valid || len(flags) < 3 || flags[len(flags)-1] != ')' {
-					return fmt.Errorf("invalid coverage row")
-				}
-				if err := sink.StoreDay(code, n, flags[2:len(flags)-1]); err != nil {
-					return err
-				}
-			}
-			day := byDate[date]
-			if day == nil {
-				continue
-			} // Closed session.
-			if day.cell != "" {
-				return fmt.Errorf("duplicate daily coverage bar")
-			}
-			day.cell = cell
+		halts = s.Halts[code]
+	}
+	for token := range strings.SplitSeq(packed, ";") {
+		if token == "" {
+			continue
 		}
-		hasGap, tradable := false, false
-		for i := range days {
-			d := &days[i]
-			// Flags carry suspended and optional-missing bits, followed by seven numeric fields.
-			gap, flags := "bar", "00,,,,,,)"
-			if retired && d.cell == "" && halts[dates[i]].ID == 0 {
-				if q, ok := member.Bars[dates[i]]; ok {
-					d.cell = retiredCell(q, out.SessionsProof.Retired)
-				}
+		date, cell, ok := strings.Cut(token, "|")
+		if !ok {
+			return fmt.Errorf("invalid coverage date")
+		}
+		f.sourceRows++
+		if sink != nil {
+			n, e := strconv.Atoi(date)
+			_, flags, valid := strings.Cut(cell, "|")
+			if e != nil || !valid || len(flags) < 3 || flags[len(flags)-1] != ')' {
+				return fmt.Errorf("invalid coverage row")
 			}
-			if d.cell != "" {
-				var ok bool
-				gap, flags, ok = strings.Cut(d.cell, "|")
-				if !ok || len(flags) < 3 {
-					return fmt.Errorf("invalid coverage flags")
-				}
-				if book != nil && dates[i] >= q.Start {
-					price, _, _ := strings.Cut(flags[2:], ",")
-					book.observe(out.SessionsProof.Opening, dates[i], code, price)
-				}
-				d.cell = ""
+			if err := sink.StoreDay(code, n, flags[2:len(flags)-1]); err != nil {
+				return err
 			}
-			buf = append(buf[:0], prefix...)
-			buf = append(buf, stampDates[i]...)
-			buf = append(buf, suffix...)
-			buf = append(buf, flags[2:]...)
-			stamp := md5.Sum(buf)
-			hex.Encode(encoded[:], stamp[:])
-			d.digest.Write(encoded[:])
-			date := dates[i]
-			if known && (date < first || last != "" && date >= last) {
-				out.Unlisted++
-				continue
+			select {
+			case <-done:
+				return ctx.Err()
+			default:
 			}
-			if v != nil && known {
-				h := out.SessionsProof.History
-				if conflict {
-					gap = "membership_conflict"
+		}
+		day := f.byDate[date]
+		if day == nil {
+			continue
+		} // Closed session.
+		if day.cell != "" {
+			return fmt.Errorf("duplicate daily coverage bar")
+		}
+		day.cell = cell
+	}
+	hasGap, tradable := false, false
+	for i := range days {
+		d := &days[i]
+		// Flags carry suspended and optional-missing bits, followed by seven numeric fields.
+		gap, flags := "bar", "00,,,,,,)"
+		if retired && d.cell == "" && halts[dates[i]].ID == 0 {
+			if q, ok := member.Bars[dates[i]]; ok {
+				d.cell = retiredCell(q, out.SessionsProof.Retired)
+			}
+		}
+		if d.cell != "" {
+			var ok bool
+			gap, flags, ok = strings.Cut(d.cell, "|")
+			if !ok || len(flags) < 3 {
+				return fmt.Errorf("invalid coverage flags")
+			}
+			if f.book != nil && dates[i] >= q.Start {
+				price, _, _ := strings.Cut(flags[2:], ",")
+				f.book.observe(out.SessionsProof.Opening, dates[i], code, price)
+			}
+			d.cell = ""
+		}
+		buf = append(buf[:0], prefix...)
+		buf = append(buf, f.stampDates[i]...)
+		buf = append(buf, suffix...)
+		buf = append(buf, flags[2:]...)
+		stamp := md5.Sum(buf)
+		hex.Encode(encoded[:], stamp[:])
+		d.digest.Write(encoded[:])
+		date := dates[i]
+		if known && (date < first || last != "" && date >= last) {
+			out.Unlisted++
+			continue
+		}
+		if v != nil && known {
+			h := out.SessionsProof.History
+			if conflict {
+				gap = "membership_conflict"
+				h.Conflicts++
+			} else if gap == "" {
+				factor := 0.0
+				if a, j := factors, f.indices[i]; j > 0 && j < len(a) {
+					factor = a[j]
+				}
+				gap = reconcileDay(h, factor, flags[2:], stops[date])
+				if gap != "" {
 					h.Conflicts++
-				} else if gap == "" {
-					f := 0.0
-					if a, j := factors, indices[i]; j > 0 && j < len(a) {
-						f = a[j]
-					}
-					gap = reconcileDay(h, f, flags[2:], stops[date])
-					if gap != "" {
-						h.Conflicts++
-					}
 				}
 			}
-			if gap == "bar" && halts[date].ID > 0 {
-				gap = ""
-				flags = "10"
-			}
-			if !known {
-				gap = "security"
-			}
-			if gap != "" {
-				hasGap = true
-				out.Missing++
-				if len(d.examples) < 8 {
-					reason := "INVALID_FIELD"
-					switch gap {
-					case "security":
-						reason = "UNKNOWN_SECURITY"
-					case "bar":
-						reason = "MISSING_BAR"
-					case "amount":
-						reason = "MISSING_AMOUNT"
-					case "adj_factor":
-						reason = "INVALID_ADJUSTMENT"
-					}
-					d.examples = append(d.examples, GapExample{code, date, gap, reason})
+		}
+		if gap == "bar" && halts[date].ID > 0 {
+			gap = ""
+			flags = "10"
+		}
+		if !known {
+			gap = "security"
+		}
+		if gap != "" {
+			hasGap = true
+			out.Missing++
+			if len(d.examples) < 8 {
+				reason := "INVALID_FIELD"
+				switch gap {
+				case "security":
+					reason = "UNKNOWN_SECURITY"
+				case "bar":
+					reason = "MISSING_BAR"
+				case "amount":
+					reason = "MISSING_AMOUNT"
+				case "adj_factor":
+					reason = "INVALID_ADJUSTMENT"
 				}
-				continue
+				d.examples = append(d.examples, GapExample{code, date, strings.Clone(gap), reason})
 			}
-			if flags[0] == '1' {
-				out.Suspended++
-			} else if date >= q.Start {
-				tradable = true
-			}
-			if flags[1] == '1' {
-				out.OptionalMissing++
-			}
+			continue
 		}
-		if hasGap {
-			out.MissingCodes = append(out.MissingCodes, code)
+		if flags[0] == '1' {
+			out.Suspended++
+		} else if date >= q.Start {
+			tradable = true
 		}
-		if tradable {
-			out.TradableCodes = append(out.TradableCodes, code)
+		if flags[1] == '1' {
+			out.OptionalMissing++
 		}
 	}
-	if err := rows.Err(); err != nil {
-		return err
+	if hasGap {
+		out.MissingCodes = append(out.MissingCodes, code)
 	}
+	if tradable {
+		out.TradableCodes = append(out.TradableCodes, code)
+	}
+	f.buf = buf
+	return nil
+}
+
+func (f *coverageFold) finish() {
+	q, out, dates, days, encoded := f.q, f.out, f.dates, f.days, &f.encoded
 	out.MissingCodes = slices.Compact(out.MissingCodes)
 	out.TradableCodes = slices.Compact(out.TradableCodes)
 	fingerprint := md5.New()
@@ -539,7 +610,6 @@ func scanCoverageRows(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, ou
 	}
 	out.TradingDigest = hex.EncodeToString(trading.Sum(nil))
 	out.Fingerprint = hex.EncodeToString(fingerprint.Sum(nil))
-	return nil
 }
 
 // Some installations materialize only open days. Require one authoritative

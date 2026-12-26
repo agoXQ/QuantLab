@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
@@ -105,8 +106,13 @@ func (a *FromMarketService) LoadBars(ctx context.Context, req dommarket.BarsRequ
 func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.BarsRequest) (map[string][]dommarket.Bar, error) {
 	out := make(map[string][]dommarket.Bar, len(req.StockCodes))
 	read := a.bars.RangeBatch
+	var stream rawDailyRepository
+	var window windowStorage
 	if repo, ok := a.bars.(dailyWindowRepository); ok && a.period == marketVO.PeriodDay && !replaymetrics.Disabled(ctx, "daily") {
 		read = repo.RangeDailyWindow
+		if a.adjustment == marketVO.AdjustmentNone {
+			stream, _ = a.bars.(rawDailyRepository)
+		}
 	}
 	// Convert one batch at a time so raw bars for the entire universe do not
 	// remain live alongside the converted bars. Still query once for empty input.
@@ -114,13 +120,36 @@ func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.Bar
 		end := min(start+stockCodeBatchSize, len(req.StockCodes))
 		codes := req.StockCodes[start:end]
 		replaymetrics.Add(ctx, "batch_calls", 1)
-		raw, err := read(ctx, marketbar.BatchRangeQuery{
+		q := marketbar.BatchRangeQuery{
 			StockCodes:  codes,
 			Period:      a.period,
 			Range:       toMarketRange(req.Range),
 			DataVersion: req.DataVersion,
 			Limit:       10000,
-		})
+		}
+		if stream != nil && q.RawDailyDays() != 0 {
+			handled, err := streamBatch(ctx, stream, q, out, &window)
+			if err != nil {
+				return nil, err
+			}
+			if handled {
+				if end == len(req.StockCodes) {
+					return out, nil
+				}
+				continue
+			}
+			// A refusal can suppress further probes in this request only.
+			stream = nil
+		}
+		if replaymetrics.Enabled(ctx) {
+			for _, code := range codes {
+				if strings.TrimSpace(code) != "" {
+					replaymetrics.Add(ctx, "ordinary_sql", 1)
+					break
+				}
+			}
+		}
+		raw, err := read(ctx, q)
 		if err != nil {
 			return nil, err
 		}
@@ -133,9 +162,12 @@ func (a *FromMarketService) loadBarsBatch(ctx context.Context, req dommarket.Bar
 					}
 				}
 			}
-			out[code] = convertBars(raw[code])
+			bars := convertBars(raw[code])
+			window.replace(out[code], bars)
+			out[code] = bars
 			converted += int64(len(out[code]))
 		}
+		replaymetrics.Max(ctx, "ordinary_window_peak", int64(window.live))
 		replaymetrics.Add(ctx, "ordinary_rows", converted)
 		if end == len(req.StockCodes) {
 			return out, nil

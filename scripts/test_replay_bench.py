@@ -24,7 +24,8 @@ class Samples(unittest.TestCase):
 
 BASE = "62e483567c827f692e1efad228fa04eff9852fad"
 PREVIOUS = "e090262dc3035d9fc0b030566d92f60dcd1b5fbb"
-NEW = "a"*40
+# Unversioned manifests are retained for the archived v2 candidate only.
+NEW = "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9"
 
 
 def plan():

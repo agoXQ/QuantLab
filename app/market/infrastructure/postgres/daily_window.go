@@ -3,11 +3,8 @@ package postgres
 import (
 	"context"
 	"fmt"
-	"strings"
-	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
-	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
 
 // RangeDailyWindow is opt-in for the replay adapter. Formula callers keep
@@ -16,20 +13,8 @@ func (r *MarketBarRepository) RangeDailyWindow(ctx context.Context, q marketbar.
 	return r.rangeBatch(ctx, q, true)
 }
 
-// The query binds DATE endpoints. Reject ambiguous times instead of deriving
-// a day count from elapsed hours (which can cross DST or saturate Duration).
 func boundedDailyWindow(q marketbar.BatchRangeQuery) bool {
-	if q.Period != valueobject.PeriodDay || q.Limit <= 0 || strings.TrimSpace(q.DataVersion) == "" {
-		return false
-	}
-	start, end := q.Range.Start, q.Range.End
-	for _, d := range []time.Time{start, end} {
-		_, offset := d.Zone()
-		if d.IsZero() || d.Year() < 1 || d.Year() > 9999 || offset != 0 || d.Hour() != 0 || d.Minute() != 0 || d.Second() != 0 || d.Nanosecond() != 0 {
-			return false
-		}
-	}
-	return !end.Before(start) && (end.Unix()-start.Unix())/86400 < int64(q.Limit)
+	return q.BoundedDailyDays() != 0
 }
 
 // Resolve the same relation as the SELECT, under the same statement

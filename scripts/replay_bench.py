@@ -5,7 +5,8 @@ AB/BA pairs of the D15 five-year fixture. Label the two builds with commit
 and use one window_options combination per workload (server_hash, reuse,
 current_index, decode, direct are booleans defaulting to true).
 Neither mode grants acceptance. For formal evidence use --manifest
-with a separate reviewed JSON plan (see plan() in test_replay_bench.py).
+with a separate reviewed JSON plan (see replay_history.md). The original
+0e16491 plan remains readable without the read-history-v3 extension.
 The initial_state_digest identifies each group's starting conditions before
 its optional preload. rss_bytes is a simultaneous total, never a sum of highs.
 """
@@ -61,15 +62,28 @@ BASELINE = "62e483567c827f692e1efad228fa04eff9852fad"
 WINDOW_BASELINE = "e090262dc3035d9fc0b030566d92f60dcd1b5fbb"
 
 
-def check_manifest(records, plan):
+def check_manifest(records, plan, *, historical_increment=False):
     """Compare measurements with the separately reviewed, pre-run plan.
 
     The caller retains the sealed plan, binaries, traces and original logs.
     This checks consistency; it does not establish authenticity of those files.
     """
-    require(plan and plan["profile"] == "acceptance", "missing acceptance manifest")
-    require(plan["base"] == BASELINE and plan["candidate"] not in (BASELINE, WINDOW_BASELINE)
+    from replay_read_bench import BASE as read_base
+
+    records = list(records)
+    profile = "diagnostic" if historical_increment else "acceptance"
+    require(plan and plan["profile"] == profile, "missing or wrong comparison manifest")
+    require(plan["base"] == (read_base if historical_increment else BASELINE)
+            and plan["candidate"] not in (BASELINE, WINDOW_BASELINE)
             and re.fullmatch("[a-f0-9]{40}", plan["candidate"]), "incorrect comparison commits")
+    if not historical_increment and plan["candidate"] == read_base:
+        require("protocol" not in plan and
+                all("protocol" not in s and "reads" not in s
+                    for r in records for s in (r, r.get("warmup")) if s),
+                "historical plan cannot verify new samples")
+    else:
+        from replay_history import validate_history
+        validate_history(records, plan, formal=not historical_increment)
     for row in records:
         w, v, state = row["workload"], row["version"], row["state"]
         expected = plan["workloads"][w]
@@ -79,7 +93,7 @@ def check_manifest(records, plan):
         for sample in (row, row.get("warmup")):
             if sample is None:
                 continue
-            require(sample["profile"] == "acceptance" and sample["commit"] == plan[v],
+            require(sample["profile"] == profile and sample["commit"] == plan[v],
                     "unexpected profile or commit")
             for field in ("binary_sha256", "artifact_manifest_digest"):
                 require(sample[field] == expected[v][field], f"unexpected {field}")
@@ -341,7 +355,7 @@ def report(records, diagnostic=False, *, manifest=None, incremental=False):
         groups = pairs(records, WORKLOADS, diagnostic, incremental=incremental)
         if profile == "acceptance":
             check_manifest(records, manifest)
-    except (KeyError, TypeError, ValueError, AttributeError) as exc:
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
         result["failures"].append(f"invalid measurements: {exc}")
         result["bad_samples"] = [
             {k: r.get(k) for k in ("workload", "state", "pair", "order", "version",

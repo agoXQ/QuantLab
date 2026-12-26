@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
 // One anonymous file serves every 31-day bucket. Each page carries a link
@@ -179,19 +181,37 @@ func (s *daySpool) read(ctx context.Context, i int, visit func(string, int, stri
 }
 
 func (s *daySpool) OpeningPrices(ctx context.Context, visit func([]string, []int64, []string) error) error {
+	return s.OpeningPricesBetween(ctx, s.first, s.last, visit)
+}
+
+// OpeningPricesBetween visits only the part of each disjoint bucket which
+// may contribute to execution evidence. Build still reads the whole spool.
+func (s *daySpool) OpeningPricesBetween(ctx context.Context, first, last int, visit func([]string, []int64, []string) error) error {
 	if err := s.finish(); err != nil {
 		return err
 	}
 	for i := range s.buckets {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		replaymetrics.Add(ctx, "opening_buckets", 1)
+		base := s.first + i*31
+		if base+30 < first || base > last {
+			replaymetrics.Add(ctx, "opening_skipped", 1)
+			continue
+		}
 		var codes, prices []string
 		var dates []int64
 		err := s.read(ctx, i, func(c string, day int, line string) error {
+			if base+day < first || base+day > last {
+				return nil
+			}
 			price, _, ok := strings.Cut(line, ",")
 			if !ok {
 				return corrupt
 			}
 			codes = append(codes, c)
-			dates = append(dates, int64(s.first+i*31+day))
+			dates = append(dates, int64(base+day))
 			prices = append(prices, price)
 			return nil
 		})
