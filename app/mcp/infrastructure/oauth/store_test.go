@@ -114,6 +114,10 @@ func TestLifecycle(t *testing.T) {
 	if e != nil || next.Refresh == p.Refresh {
 		t.Fatal(e)
 	}
+	// Replay after the near-simultaneous conflict interval.
+	if _, err := db.Exec("UPDATE mcp.tokens SET used_at=clock_timestamp()-interval '1 second' WHERE digest=$1", digest(p.Refresh)); err != nil {
+		t.Fatal(err)
+	}
 	if _, e = s.Refresh(client, s.Resource, p.Refresh); e == nil {
 		t.Fatal("replayed refresh")
 	}

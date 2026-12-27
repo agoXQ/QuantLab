@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/lib/pq"
 	"github.com/ory/fosite"
@@ -80,6 +81,13 @@ func (s Store) Refresh(client, resource, refresh string) (Pair, error) {
 	}
 	return s.redeem(client, refresh, "", "")
 }
+
+// Only the most recently consumed refresh can be a near-simultaneous duplicate.
+// Never return the winning credentials or move the cutoff on a retry.
+func refreshConflict(age time.Duration, latest bool) bool {
+	return latest && age >= 0 && age < 250*time.Millisecond
+}
+
 func (s Store) redeem(client, raw, callback, challenge string) (Pair, error) {
 	tx, e := s.DB.Begin()
 	if e != nil {
@@ -87,14 +95,14 @@ func (s Store) redeem(client, raw, callback, challenge string) (Pair, error) {
 	}
 	defer tx.Rollback()
 	var id string
-	var used bool
+	var usedAt sql.NullTime
+	key := digest(raw)
 	if challenge != "" {
-		e = tx.QueryRow(`SELECT grant_id,used_at IS NOT NULL FROM mcp.codes WHERE digest=$1
- AND callback=$2 AND challenge=$3 AND expires_at>now() FOR UPDATE`, digest(raw), callback, challenge).Scan(&id, &used)
+		e = tx.QueryRow(`SELECT grant_id,used_at FROM mcp.codes WHERE digest=$1
+ AND callback=$2 AND challenge=$3 AND expires_at>now() FOR UPDATE`, key, callback, challenge).Scan(&id, &usedAt)
 	} else {
-		e = tx.QueryRow(`SELECT grant_id,used_at IS NOT NULL FROM mcp.tokens WHERE digest=$1
- AND kind='refresh' AND expires_at>now() FOR UPDATE NOWAIT`, digest(raw)).Scan(&id, &used)
-		// Only a live lock conflict is retryable. A committed reuse still revokes the family.
+		e = tx.QueryRow(`SELECT grant_id,used_at FROM mcp.tokens WHERE digest=$1
+ AND kind='refresh' AND expires_at>clock_timestamp() FOR UPDATE NOWAIT`, key).Scan(&id, &usedAt)
 		var pgErr *pq.Error
 		if errors.As(e, &pgErr) && pgErr.Code == "55P03" {
 			return Pair{}, refreshBusy
@@ -103,31 +111,51 @@ func (s Store) redeem(client, raw, callback, challenge string) (Pair, error) {
 	if e != nil {
 		return Pair{}, e
 	}
+	// Evaluate the deadline only after FOR UPDATE has acquired the grant lock.
 	var active bool
-	e = tx.QueryRow(`SELECT revoked_at IS NULL AND expires_at>now() FROM mcp.grants
- WHERE id=$1 AND client_id=$2 AND resource=$3 FOR UPDATE`, id, client, s.Resource).Scan(&active)
+	e = tx.QueryRow(`WITH locked_grant AS MATERIALIZED (
+ SELECT revoked_at,expires_at FROM mcp.grants
+ WHERE id=$1 AND client_id=$2 AND resource=$3 FOR UPDATE
+)
+SELECT revoked_at IS NULL AND expires_at>clock_timestamp() FROM locked_grant`, id, client, s.Resource).Scan(&active)
 	if e != nil {
 		return Pair{}, e
 	}
 	if !active {
 		return Pair{}, invalid
 	}
-	if used {
-		if challenge == "" {
-			if _, e = tx.Exec("UPDATE mcp.grants SET revoked_at=now() WHERE id=$1", id); e != nil {
-				return Pair{}, e
-			}
-			if e = tx.Commit(); e != nil {
-				return Pair{}, e
-			}
+	if usedAt.Valid {
+		if challenge != "" {
+			return Pair{}, invalid
+		}
+
+		// Read after locking the grant so a completed successor rotation is visible.
+		// Equal timestamps are ambiguous and must not exempt an older generation.
+		var checked time.Time
+		var latest bool
+		e = tx.QueryRow(`SELECT clock_timestamp(), NOT EXISTS (
+ SELECT 1 FROM mcp.tokens WHERE grant_id=$1 AND kind='refresh' AND digest<>$2 AND used_at >= $3
+)`, id, key, usedAt.Time).Scan(&checked, &latest)
+		if e != nil {
+			return Pair{}, e
+		}
+		if refreshConflict(checked.Sub(usedAt.Time), latest) {
+			return Pair{}, refreshBusy
+		}
+
+		if _, e = tx.Exec("UPDATE mcp.grants SET revoked_at=now() WHERE id=$1", id); e != nil {
+			return Pair{}, e
+		}
+		if e = tx.Commit(); e != nil {
+			return Pair{}, e
 		}
 		return Pair{}, invalid
 	}
-	stmt := "UPDATE mcp.tokens SET used_at=now() WHERE digest=$1"
+	stmt := "UPDATE mcp.tokens SET used_at=clock_timestamp() WHERE digest=$1"
 	if challenge != "" {
 		stmt = "UPDATE mcp.codes SET used_at=now() WHERE digest=$1"
 	}
-	if _, e = tx.Exec(stmt, digest(raw)); e != nil {
+	if _, e = tx.Exec(stmt, key); e != nil {
 		return Pair{}, e
 	}
 	a, e := s.token()
