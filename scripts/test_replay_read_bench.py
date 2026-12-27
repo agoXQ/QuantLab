@@ -198,3 +198,71 @@ class IncrementalTests(unittest.TestCase):
         rows = series()
         rows[1]["counters"].update(direct_queries=0, empty_queries=880)
         self.assertFalse(report(rows, PLAN)["within_limits"])
+
+class WindowIncrement(unittest.TestCase):
+    def setUp(self):
+        self.rows = series()
+        self.plan = PLAN | dict(window_v4={"segments": True},
+                                files={side: digest(side) for side in ("base", "candidate")})
+        for row in self.rows:
+            for r in [row] + ([row["warmup"]] if "warmup" in row else []):
+                r.update(binary_sha256=digest(r["version"]), input_kind="synthetic",
+                         raw_trial=False, without="")
+                if r["version"] == "candidate" and r["workload"] != "ordinary":
+                    n = r["reports"]
+                    r["counters"].update(windows=22*n, window_detached=21*n, window_exact=105000*n,
+                                         window_shares=109978*n, decode_materialized_rows=6820000*n,
+                                         used=6820000*n, decode_segment_windows=21*n)
+
+    def test_locked_worker_and_paths(self):
+        self.assertTrue(report(self.rows, self.plan)["within_limits"])
+        for key, wrong in (("base", "0fc5aa01d210d270466836cd9bd6fdb26d9ed660"),
+                           ("window_v4", {}), ("window_v4", {"segments": False})):
+            with self.subTest(key=key):
+                self.assertFalse(report(self.rows, self.plan | {key: wrong})["within_limits"])
+        single = next(r for r in self.rows if r["version"] == "candidate" and r["workload"] == "research" and "warmup" in r)
+        for key, value in (("without", "share"), ("raw_trial", True), ("input_kind", "historical")):
+            with self.subTest(key=key):
+                saved = single["warmup"][key]
+                single["warmup"][key] = value
+                self.assertFalse(report(self.rows, self.plan)["within_limits"])
+                single["warmup"][key] = saved
+        for key in ("window_shares", "window_detached", "decode_materialized_rows", "window_exact"):
+            with self.subTest(key=key):
+                old = single["warmup"]["counters"].pop(key)
+                self.assertFalse(report(self.rows, self.plan)["within_limits"])
+                single["warmup"]["counters"][key] = old
+        for r in self.rows:
+            if r["version"] == "candidate":
+                r["binary_sha256"]=digest("unreviewed")
+                if "warmup" in r:
+                    r["warmup"]["binary_sha256"]=r["binary_sha256"]
+        self.assertFalse(report(self.rows, self.plan)["within_limits"])
+
+    def test_broken_increment(self):
+        for error in ("layout", "miss", "late", "cpu", "spool"):
+            rows = copy.deepcopy(self.rows)
+            with self.subTest(error=error):
+                if error == "layout":
+                    rows[0]["layout"] = "date"
+                elif error == "miss":
+                    next(r for r in rows if "warmup" in r).pop("warmup")
+                elif error == "late":
+                    rows[0]["read_profile"]["points"][1]["ns"] += 600_000_000
+                else:
+                    for row in rows:
+                        if row["version"] != "candidate" or row["workload"] != "research" or row["state"] != "cold":
+                            continue
+                        if error == "cpu":
+                            p = row["read_profile"]
+                            for point in p["points"]:
+                                point["cpu"] *= 2
+                            row.update(measure(p, row))
+                        else:
+                            row["counters"]["spool_bytes"] *= 2
+                            row["counters"]["stage_file_written_bytes"] *= 2
+                result = report(rows, self.plan)
+                self.assertFalse(result["within_limits"])
+                if error in ("cpu", "spool"):
+                    self.assertIn("stock/research/cold: " + ("db_cpu_ns" if error == "cpu" else "app_written_bytes"),
+                                  result["failures"])

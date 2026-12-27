@@ -411,7 +411,17 @@ func (r *reader) TradingDays(c context.Context, q m.CalendarRequest) ([]time.Tim
 	return (j.ReplayArchive{Calendar: r.Days}).TradingDays(c, q)
 }
 
+// FrozenReplayWindow identifies the verified format-2 reader. This marker
+// does not grant permission to mutate a map already passed to a strategy.
+func (*reader) FrozenReplayWindow() {}
+
 func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (out map[string][]m.Bar, err error) {
+	var stats *replaymetrics.WindowStats
+	if replaymetrics.Enabled(c) || replaymetrics.HasWindowSink(c) {
+		stats = &replaymetrics.WindowStats{}
+		defer func() { reportDecode(c, q, stats, out, err) }()
+	}
+
 	// Concurrent calls must never borrow or overwrite an in-flight suffix.
 	var w *windowState
 	if r.window.mu.TryLock() {
@@ -440,32 +450,34 @@ func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (out map[string][]
 	for _, k := range q.StockCodes {
 		out[k] = nil
 	}
-	reuse := w != nil && !replaymetrics.Disabled(c, "carry") && poolIdentity(q.StockCodes) == r.universe
+	verified := w != nil && poolIdentity(q.StockCodes) == r.universe
+	reuse := verified && !replaymetrics.Disabled(c, "carry")
+	output := blockOutput{q: q, bars: out, window: w, fast: !replaymetrics.Disabled(c, "decode"), stats: stats}
+	reason := output.planSegments(c, r.Parts, verified)
+	if stats != nil {
+		stats.Reason = reason
+	}
 	first := true
 	for i, p := range r.Parts {
-		if p.End.Before(q.Range.Start) || p.Start.After(q.Range.End) {
+		if !p.overlaps(q) {
 			continue
 		}
+		output.currentPart = i + 1
 		if first && w != nil {
 			first = false
 			if reuse && w.tail.matches(i, p, q) {
 				if _, e := r.readBlock(c, p, "hit"); e != nil {
 					return nil, e
 				}
-				var used int64
-				for page := w.tail.first; page != nil; page = page.next {
-					if e := c.Err(); e != nil {
-						return nil, readError(e)
-					}
-					for _, b := range page.rows[:page.size] {
-						if _, ok := out[b.StockCode]; ok && !b.TradeDate.Before(q.Range.Start) && !b.TradeDate.After(q.Range.End) {
-							out[b.StockCode] = append(out[b.StockCode], b)
-							used++
-						}
-					}
+				used, e := output.consumeTail(c, w.tail.first)
+				if e != nil {
+					return nil, e
 				}
 				replaymetrics.Add(c, "used", used)
 				replaymetrics.Add(c, "carry_hits", 1)
+				if stats != nil {
+					stats.CarryHits++
+				}
 				w.dropTail()
 				continue
 			}
@@ -475,7 +487,7 @@ func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (out map[string][]
 		if e != nil {
 			return nil, e
 		}
-		output := blockOutput{q: q, bars: out, window: w, fast: !replaymetrics.Disabled(c, "decode")}
+		output.save = false
 		if reuse && p.End.After(q.Range.End) && len(r.Days) > 0 && r.Days[len(r.Days)-1].After(q.Range.End) {
 			if r.tailFits(p, q) && w.startTail(i, p, q) {
 				output.save = true
@@ -496,6 +508,14 @@ func (r *reader) LoadBars(c context.Context, q m.BarsRequest) (out map[string][]
 	}
 	if e := c.Err(); e != nil {
 		return nil, readError(e)
+	}
+	if output.slots != nil {
+		if e := output.finishSegments(c); e != nil {
+			return nil, e
+		}
+		if e := c.Err(); e != nil {
+			return nil, readError(e)
+		}
 	}
 	return out, nil
 }

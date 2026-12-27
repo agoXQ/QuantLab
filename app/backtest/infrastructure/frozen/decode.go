@@ -12,21 +12,29 @@ import (
 	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
-// blockOutput is local to one call. Rows from gob's scratch space are
+// blockOutput is local to one LoadBars call. Rows from gob's scratch space are
 // always copied before the next Decode, even if a full group fits.
 type blockOutput struct {
-	q      m.BarsRequest
-	bars   map[string][]m.Bar
-	window *windowState
-	save   bool
-	fast   bool
+	q                      m.BarsRequest
+	bars                   map[string][]m.Bar
+	window                 *windowState
+	save                   bool
+	fast                   bool
+	stats                  *replaymetrics.WindowStats
+	slots                  []segmentSlot
+	currentPart, finalPart int
+	nextCode               int
 }
 
-func (o *blockOutput) decode(ctx context.Context, raw []byte) (err error) {
+func (o *blockOutput) decode(ctx context.Context, raw []byte) error {
 	z, e := zlib.NewReader(bytes.NewReader(raw))
 	if e != nil {
 		return corrupt
 	}
+	return o.decodeStream(ctx, z)
+}
+
+func (o *blockOutput) decodeStream(ctx context.Context, z io.ReadCloser) (err error) {
 	defer func() {
 		if closeErr := z.Close(); closeErr != nil && err == nil {
 			err = corrupt
@@ -52,6 +60,7 @@ func (o *blockOutput) decode(ctx context.Context, raw []byte) (err error) {
 			clear(bars[:cap(bars)])
 			bars = bars[:0]
 		}
+		var e error
 		if meter != nil {
 			start := time.Now()
 			e = dec.Decode(&bars)
@@ -66,7 +75,14 @@ func (o *blockOutput) decode(ctx context.Context, raw []byte) (err error) {
 			return corrupt
 		}
 		decoded += int64(len(bars))
-		used += int64(o.consume(ctx, bars))
+		if o.stats != nil {
+			o.stats.Decoded += int64(len(bars))
+		}
+		n, e := o.consume(ctx, bars)
+		if e != nil {
+			return e
+		}
+		used += int64(n)
 	}
 	if meter != nil {
 		meter.report(ctx, decoded, used)
@@ -83,9 +99,30 @@ func (o *blockOutput) keep(ctx context.Context, b m.Bar) {
 	}
 }
 
-func (o *blockOutput) consume(ctx context.Context, bars []m.Bar) int {
+func (o *blockOutput) appendOne(b m.Bar) {
+	// A mixed group or a split tail may follow an exact, already merged
+	// prefix. Native append can double that prefix outside the window budget.
+	if o.window != nil {
+		if o.stats != nil {
+			o.stats.Materialized++
+		}
+		o.appendGroup(b.StockCode, []m.Bar{b}, false)
+		return
+	}
+	dst := o.bars[b.StockCode]
+	if o.stats != nil {
+		o.stats.Materialized++
+		if len(dst) == cap(dst) {
+			o.stats.Allocations++
+			o.stats.Moved += int64(len(dst))
+		}
+	}
+	o.bars[b.StockCode] = append(dst, b)
+}
+
+func (o *blockOutput) consume(ctx context.Context, bars []m.Bar) (int, error) {
 	if len(bars) == 0 {
-		return 0
+		return 0, nil
 	}
 	code := bars[0].StockCode
 	ordered := o.fast
@@ -99,6 +136,9 @@ func (o *blockOutput) consume(ctx context.Context, bars []m.Bar) int {
 	}
 	rng := o.q.Range
 	if !ordered {
+		if err := o.fallbackSegments(ctx); err != nil {
+			return 0, err
+		}
 		used := 0
 		for _, b := range bars {
 			if _, ok := o.bars[b.StockCode]; !ok || b.TradeDate.Before(rng.Start) {
@@ -108,14 +148,13 @@ func (o *blockOutput) consume(ctx context.Context, bars []m.Bar) int {
 				o.keep(ctx, b)
 				continue
 			}
-			o.bars[b.StockCode] = append(o.bars[b.StockCode], b)
+			o.appendOne(b)
 			used++
 		}
-		return used
+		return used, nil
 	}
-	dst, ok := o.bars[code]
-	if !ok {
-		return 0
+	if _, ok := o.bars[code]; !ok {
+		return 0, nil
 	}
 	lo := 0
 	for lo < len(bars) && bars[lo].TradeDate.Before(rng.Start) {
@@ -126,23 +165,41 @@ func (o *blockOutput) consume(ctx context.Context, bars []m.Bar) int {
 		hi++
 	}
 	if hi > lo {
-		need := len(dst) + hi - lo
-		if need > cap(dst) {
-			size := need
-			if o.window != nil && need >= 12 && need < 60 && hi == len(bars) && bars[hi-1].TradeDate.Before(rng.End) {
-				// Bound speculative space separately from the rows we actually saw.
-				if o.window.reserveSpare(int64(60-need) * barBytes) {
-					size = 60
-				}
-			}
-			next := make([]m.Bar, len(dst), size)
-			copy(next, dst)
-			dst = next
+		if o.stats != nil {
+			o.stats.Segments++
+			o.stats.Materialized += int64(hi - lo)
 		}
-		o.bars[code] = append(dst, bars[lo:hi]...)
+		if o.slots == nil || !o.addSegment(code, bars[lo:hi]) {
+			if err := o.fallbackSegments(ctx); err != nil {
+				return 0, err
+			}
+			o.appendGroup(code, bars[lo:hi], hi == len(bars))
+		}
 	}
 	for i := hi; o.save && i < len(bars); i++ {
 		o.keep(ctx, bars[i])
 	}
-	return hi - lo
+	return hi - lo, nil
+}
+
+func (o *blockOutput) appendGroup(code string, rows []m.Bar, complete bool) {
+	dst := o.bars[code]
+	need := len(dst) + len(rows)
+	if need > cap(dst) {
+		size := need
+		if o.window != nil && need >= 12 && need < 60 && complete && rows[len(rows)-1].TradeDate.Before(o.q.Range.End) {
+			// Bound speculative space separately from the rows we actually saw.
+			if o.window.reserveSpare(int64(60-need) * barBytes) {
+				size = 60
+			}
+		}
+		if o.stats != nil {
+			o.stats.Allocations++
+			o.stats.Moved += int64(len(dst))
+		}
+		next := make([]m.Bar, len(dst), size)
+		copy(next, dst)
+		dst = next
+	}
+	o.bars[code] = append(dst, rows...)
 }

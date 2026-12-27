@@ -563,6 +563,16 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	lastProgressWrite := time.Time{}
 
 	hasBars := false
+	policy := frozenPolicy(ctx, reuse, job.Config.SnapshotFormat)
+	traceWindows := preloadedBars == nil && replaymetrics.HasWindowSink(ctx)
+	replayComplete := false
+	if traceWindows {
+		defer func() {
+			if !replayComplete {
+				replaymetrics.EmitWindow(ctx, "aborted", replaymetrics.WindowStats{})
+			}
+		}()
+	}
 	var history map[string][]dommarket.Bar
 	for windowStart := 0; windowStart < len(calendar); {
 		windowEnd := minInt(windowStart+replayWindowDays, len(calendar))
@@ -583,6 +593,11 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			}
 			if windowEnd == len(calendar) && !job.Range.End.IsZero() {
 				loadEnd = job.Range.End
+			}
+			if traceWindows {
+				state := windowShape(history)
+				state.FromDay, state.ToDay = windowDay(loadStart), windowDay(loadEnd)
+				replaymetrics.EmitWindow(ctx, "beforeLoad", state)
 			}
 			s.phase(ctx, job, "LOADING_DATA")
 			bars, err = market.LoadBars(ctx, dommarket.BarsRequest{
@@ -605,6 +620,9 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			if err != nil {
 				return nil, err
 			}
+			if traceWindows {
+				replaymetrics.EmitWindow(ctx, "loaded", windowShape(bars))
+			}
 			// Preserve bar-derived dates when a provider's calendar is partial,
 			// including the leading/trailing edges of the requested range.
 			fromBars := calendarFromBars(bars, job.Range)
@@ -617,7 +635,14 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				skipHistory = false
 			}
 		}
-		barIndex, anyBars := indexReplayWindow(ctx, bars, history, skipHistory)
+		if !skipHistory || preloadedBars != nil {
+			policy = replayWindowPolicy{}
+		}
+		policy.trace = traceWindows
+		barIndex, anyBars, err := mergeReplayWindow(ctx, bars, history, skipHistory, policy)
+		if err != nil {
+			return nil, err
+		}
 		hasBars = hasBars || anyBars
 
 		for i := windowStart; i < windowEnd; i++ {
@@ -789,11 +814,31 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				}
 			}
 		}
+		if traceWindows {
+			replaymetrics.EmitWindow(ctx, "played", windowShape(bars))
+		}
+		var retained int64
 		if preloadedBars == nil && windowEnd < len(calendar) {
-			history = retainReplayHistory(bars, job.Config.LookbackBars)
+			if policy.detach && job.Config.LookbackBars > 0 {
+				history = privateWindowHistory(history, bars)
+				bars = nil // Drop the runner's reference before copying the tails.
+				history, retained = copyWindowHistory(ctx, history, job.Config.LookbackBars, true)
+				replaymetrics.Add(ctx, "window_detached", 1)
+			} else {
+				history, retained = copyWindowHistory(ctx, bars, job.Config.LookbackBars, false)
+			}
+		}
+		if traceWindows {
+			state := windowShape(history)
+			state.OldRefs = retained
+			state.Copied, state.Allocations = state.Rows, state.Stocks
+			replaymetrics.EmitWindow(ctx, "afterTail", state)
 		}
 		if reuse != nil && preloadedBars == nil {
 			reuse.EndWindow()
+		}
+		if traceWindows {
+			replaymetrics.EmitWindow(ctx, "handoff", windowShape(history))
 		}
 		windowStart = windowEnd
 	}
@@ -801,6 +846,10 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		return nil, bterr.ErrMarketDataMissing
 	}
 
+	if traceWindows {
+		replayComplete = true
+		replaymetrics.EmitWindow(ctx, "persist", replaymetrics.WindowStats{})
+	}
 	// Only the final output transaction may publish 100%.
 	s.phase(ctx, job, "PERSISTING")
 	job.Progress = .99
@@ -836,9 +885,6 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 	}, nil
 }
 
-// Keep actual per-stock bars across windows: calendar-day lookbacks lose
-// indicator history when a stock is suspended. Copy the suffix so retaining
-// a small history does not keep the entire prior window's backing array alive.
 type replayIndicatorTimeKey struct{}
 
 func indicatorCutoff(ctx context.Context, createdAt time.Time) time.Time {
@@ -848,17 +894,10 @@ func indicatorCutoff(ctx context.Context, createdAt time.Time) time.Time {
 	return createdAt
 }
 
+// Keep actual per-stock bars across windows. Calendar-day lookbacks lose
+// indicator history when a stock is suspended.
 func retainReplayHistory(bars map[string][]dommarket.Bar, lookback int) map[string][]dommarket.Bar {
-	out := make(map[string][]dommarket.Bar, len(bars))
-	for code, stockBars := range bars {
-		start := 0
-		if lookback > 0 && len(stockBars) > lookback+1 {
-			start = len(stockBars) - lookback - 1
-		}
-		if start < len(stockBars) {
-			out[code] = append([]dommarket.Bar(nil), stockBars[start:]...)
-		}
-	}
+	out, _ := copyWindowHistory(context.Background(), bars, lookback, false)
 	return out
 }
 
@@ -1451,40 +1490,9 @@ func loadCalendar(ctx context.Context, market dommarket.Provider, job *backtestj
 	return days, nil
 }
 
-// indexReplayWindow preserves the complete per-stock history for formulas.
-// Only today's prices and orders use the date index. Its offsets refer to
-// the combined slices even when the historical prefix isn't indexed.
 func indexReplayWindow(ctx context.Context, bars, history map[string][]dommarket.Bar, skipHistory bool) (map[string]map[time.Time]int, bool) {
-	// Keep suspended stocks in the close map, with no quote in this window.
-	for code := range history {
-		if _, ok := bars[code]; !ok {
-			bars[code] = nil
-		}
-	}
-	out := make(map[string]map[time.Time]int, len(bars))
-	var indexed, oldRows int
-	for code, current := range bars {
-		offset := 0
-		if previous := history[code]; len(previous) > 0 {
-			oldRows += len(previous)
-			bars[code] = append(previous, current...)
-			delete(history, code)
-			if skipHistory {
-				offset = len(previous)
-			} else {
-				current = bars[code]
-			}
-		}
-		m := make(map[time.Time]int, len(current))
-		for i := range current {
-			m[normalizeDate(current[i].TradeDate)] = offset + i
-		}
-		indexed += len(current)
-		out[code] = m
-	}
-	replaymetrics.Add(ctx, "index_rows", int64(indexed))
-	replaymetrics.Add(ctx, "history_rows", int64(oldRows))
-	return out, indexed > 0 || oldRows > 0
+	idx, anyBars, _ := mergeReplayWindow(ctx, bars, history, skipHistory, replayWindowPolicy{})
+	return idx, anyBars
 }
 
 func indexBars(in map[string][]dommarket.Bar) map[string]map[time.Time]int {

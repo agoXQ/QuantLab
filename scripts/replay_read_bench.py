@@ -143,7 +143,31 @@ def _fixture_read(row):
                 and batch["rows"] == 1364 * (hi - lo), f"wrong dense batch at {lo}")
 
 
+def _window_trial(row, plan):
+    """D30 repeats D22 unchanged, with the chosen v4 worker on every request."""
+    segmented = plan["window_v4"]["segments"]
+    require(type(segmented) is bool and row["input_kind"] == "synthetic"
+            and row["without"] == "" and row["raw_trial"] is False
+            and sha256(row["binary_sha256"])
+            and row["binary_sha256"] == plan["files"][row["version"]], "unlocked D22 worker or switches")
+    c = row["counters"]
+    if row["version"] == "base" or row["workload"] == "ordinary":
+        require(not any(c.get(k) for k in ("window_detached", "window_exact", "window_shares",
+                                           "decode_segment_windows")), "unexpected v4 path")
+        return
+    # This fixture is dense. The real-history inputs may contain trading gaps.
+    n = 5 if row["workload"] == "batch" else 1
+    require(row["reports"] == n and c["windows"] == 22*n and c["window_detached"] == 21*n
+            and c["window_exact"] == 105000*n and c["window_shares"] == 109978*n
+            and c["used"] == c["decode_materialized_rows"] == 6820000*n, "missing v4 windows")
+    hits = c.get("decode_segment_windows", 0)
+    require(type(hits) is int and (0 < hits <= c["windows"] if segmented else hits == 0),
+            "wrong D22 decoder")
+
+
 def _evidence(row, cfg, plan, refs):
+    if "window_v4" in plan:
+        _window_trial(row, plan)
     v, w = row["version"], row["workload"]
     require(row["commit"] == plan[v] and row["profile"] == "diagnostic"
             and row["concurrency"] == plan["concurrency"] and row["input_digest"] == cfg["input_digest"]

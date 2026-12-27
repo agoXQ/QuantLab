@@ -1,10 +1,11 @@
-"""D22 historical replay protocol shared with replay_bench --manifest.
+"""Compare sealed historical replay logs for a reviewed candidate.
 
-This command compares three service workloads against 0e16491. It never
-grants acceptance. For the eight formal groups use replay_bench instead.
+Use --formal-v4 for D9/D15's eight groups or --increment-v4 for the six
+D22 diagnostics. Without either option, only v3 diagnostics are supported.
 See replay_history.md for the separate evidence and input requirements.
 """
 import argparse
+import hashlib
 import json
 import re
 from pathlib import PurePosixPath
@@ -16,6 +17,16 @@ from replay_profile import measure
 
 
 PROTOCOL = "read-history-v3"
+V4 = "read-history-v4"
+V3 = "0fc5aa01d210d270466836cd9bd6fdb26d9ed660"
+
+
+class _ReviewedPlan(dict):
+    """Keep the independent commit outside JSON, including across bench callbacks."""
+
+    def __init__(self, plan, candidate):
+        super().__init__(plan)
+        self.reviewed_candidate = candidate
 
 
 def _exports(plan):
@@ -57,7 +68,13 @@ def _read_evidence(row, spec):
 
 
 def validate_history(records, plan, *, formal):
-    require(plan["protocol"] == PROTOCOL and plan["candidate"] != read.BASE, "wrong history protocol")
+    v4 = plan["protocol"] == V4
+    require((v4 or plan["protocol"] == PROTOCOL) and plan["candidate"] != read.BASE, "wrong history protocol")
+    if v4:
+        require(getattr(plan, "reviewed_candidate", None) == plan["candidate"],
+                "use replay_history.py with the reviewed candidate for v4")
+        require(read.sha256(plan["history_manifest_digest"]), "missing approved input manifest")
+        seal = _plan_digest(plan)
     require(plan["workloads"].keys() == set(bench.WORKLOADS if formal else read.SERVICE),
             "wrong historical group list")
     test = _exports(plan)
@@ -68,7 +85,11 @@ def validate_history(records, plan, *, formal):
         for s in (row, row.get("warmup")):
             if s is None:
                 continue
-            require(s["protocol"] == PROTOCOL, "history protocol omitted")
+            require(s["protocol"] == plan["protocol"], "history protocol omitted")
+            if v4:
+                require(s["plan_digest"] == seal and s["mode"] == "plain", "wrong plan or probe")
+                require(s["state"] == row["state"] and (s is row or s["pair"] == 0),
+                        "mismatched warmup")
             candidate = s["version"] == "candidate"
             if candidate:
                 require(s["test_run"] == test["run"] and s["candidate_digest"] == test["digest"],
@@ -85,14 +106,18 @@ def validate_history(records, plan, *, formal):
                     s["actual_input_digest"] == spec["actual_input_digest"], "changed observed input")
             if candidate:
                 _read_evidence(s, spec)
-            if not formal:
-                bench.verify_evidence(s, w, s["version"], observed)
+            if v4:
+                require(s["history_manifest_digest"] == plan["history_manifest_digest"],
+                        "unverified historical input")
+            if not formal or v4:
                 require(s["layout"] == "historical" and s["concurrency"] == 1
                         and all(len(p["rss"]) == 1 for p in s["read_profile"]["points"]),
                         "missing simultaneous worker observations")
                 for k, value in measure(s["read_profile"], s).items():
                     require(s[k] == value, "inconsistent observation " + k)
                 require(s["db_cpu_ns"] > 0, "missing PG CPU")
+            if not formal:
+                bench.verify_evidence(s, w, s["version"], observed)
                 for k in ("ordered_trace_digest", "ordered_signal_digest", "resources"):
                     require(observed.setdefault((w, k), s[k]) == s[k], "changed " + k)
 
@@ -125,8 +150,36 @@ def report(records, plan):
     return result
 
 
+def _plan_digest(plan):
+    payload = json.dumps(plan, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+                         allow_nan=False).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def report_v4(records, plan, *, formal, candidate):
+    """The expected commit is supplied independently from the reviewed candidate."""
+    if (not isinstance(plan, dict) or plan.get("protocol") != V4 or
+            plan.get("candidate") != candidate or candidate in (read.BASE, V3)):
+        return dict(profile="acceptance" if formal else "history-increment", passed=False,
+                    within_limits=False, status="blocked", groups={},
+                    failures=["expected read-history-v4 for the reviewed candidate"])
+    reviewed = _ReviewedPlan(plan, candidate)
+    result = bench.report(records, manifest=reviewed) if formal else report(records, reviewed)
+    if result["groups"]:
+        result.update(protocol=V4, candidate=candidate, base=plan["base"],
+                      plan_digest=_plan_digest(plan),
+                      history_manifest_digest=plan["history_manifest_digest"],
+                      test_run=plan["exports"]["test"]["run"],
+                      build_run=plan["exports"]["build"]["run"],
+                      candidate_digest=plan["exports"]["test"]["digest"])
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--formal-v4", metavar="COMMIT", help="eight formal groups against 62e4835")
+    mode.add_argument("--increment-v4", metavar="COMMIT", help="six historical groups against 0e16491")
     parser.add_argument("plan")
     parser.add_argument("samples", nargs="+")
     args = parser.parse_args()
@@ -136,9 +189,13 @@ def main():
     for path in args.samples:
         with open(path, encoding="utf-8") as f:
             rows.extend(json.loads(line) for line in f)
-    result = report(rows, plan)
+    if args.formal_v4 is not None or args.increment_v4 is not None:
+        result = report_v4(rows, plan, formal=args.formal_v4 is not None,
+                           candidate=args.formal_v4 or args.increment_v4)
+    else:
+        result = report(rows, plan)
     print(json.dumps(result, indent=2, sort_keys=True))
-    if not result["within_limits"]:
+    if not result["passed" if args.formal_v4 is not None else "within_limits"]:
         raise SystemExit(1)
 
 
