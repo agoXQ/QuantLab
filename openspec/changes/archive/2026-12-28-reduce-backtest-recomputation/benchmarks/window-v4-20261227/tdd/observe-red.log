@@ -1,0 +1,9 @@
+--- FAIL: TestSegmentDecodeCounters (0.00s)
+    segments_test.go:641: window events disagree with request [{0 0 20250101 20250110 3 10 10 0 10 0 0 0 0 3 3 3 8 10 4 3 8192 0} {0 0 20250111 20250116 3 6 6 0 0 0 0 0 0 3 2 1 3 6 0 0 0 4}] map[block_read_bytes:1033 block_reads:5 cache_live_bytes:0 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:1 decode_allocations:6 decode_buffered_rows:4 decode_copied_rows:10 decode_materialized_rows:16 decode_moved_rows:11 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_shape:1 decode_segment_windows:1 decode_slots_peak:3 decoded:16 decodes:4 digest_reads:1 gob_ns:183085 hit_bytes:32 hit_reads:1 inflate_bytes:1352 inflate_ns:34041 load_bytes:1001 load_reads:4 payload_reads:4 used:16 windows:2]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.533s
+--- FAIL: TestReplayWindowAliasMeter (0.00s)
+    window_reference_test.go:348: clipped tail still aliases the window
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.966s
+FAIL

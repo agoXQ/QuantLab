@@ -1,0 +1,31 @@
+File: worker.test
+Type: alloc_space
+Time: Dec 27, 2026 at 2:10pm (CST)
+Showing nodes accounting for 10473.33MB, 95.22% of 10999.22MB total
+Dropped 394 nodes (cum <= 55MB)
+Showing top 24 nodes out of 164
+      flat  flat%   sum%        cum   cum%
+ 2318.81MB 21.08% 21.08%  2318.81MB 21.08%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*blockOutput).consume /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/decode.go:138
+ 1840.33MB 16.73% 37.81%  1840.33MB 16.73%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.indexReplayWindow /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:1512
+ 1211.71MB 11.02% 48.83%  1211.71MB 11.02%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*Prepared).Build.func1 /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/prepared.go:163
+  976.77MB  8.88% 57.71%   976.77MB  8.88%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.consumeOwned /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:1735
+  637.16MB  5.79% 63.50%   637.16MB  5.79%  github.com/lib/pq.(*conn).recvMessage /Users/agoxq/Documents/GoPath/pkg/mod/github.com/lib/pq@v1.12.3/conn.go:1098
+  631.57MB  5.74% 69.24%   631.57MB  5.74%  internal/saferio.ReadData /Users/agoxq/sdk/go1.25.0/src/internal/saferio/io.go:36
+  592.02MB  5.38% 74.63%   592.02MB  5.38%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*daySpool).read /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/spool.go:159
+  557.07MB  5.06% 79.69%   557.07MB  5.06%  github.com/lib/pq.textDecode /Users/agoxq/Documents/GoPath/pkg/mod/github.com/lib/pq@v1.12.3/encode.go:102
+  500.71MB  4.55% 84.24%   500.71MB  4.55%  github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator.(*evaluator).dailyFilter /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/formula/infrastructure/evaluator/daily_close.go:102
+  194.35MB  1.77% 86.01%   194.35MB  1.77%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy.replayDataPort.MeanColumn /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/strategy/daily_close.go:84
+  161.50MB  1.47% 87.48%   161.50MB  1.47%  reflect.packEface /Users/agoxq/sdk/go1.25.0/src/reflect/value.go:135
+     152MB  1.38% 88.86%      152MB  1.38%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy.replayDataPort.DailyClose /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/strategy/daily_close.go:20
+  128.24MB  1.17% 90.03%   128.24MB  1.17%  github.com/lib/pq.parseArray /Users/agoxq/Documents/GoPath/pkg/mod/github.com/lib/pq@v1.12.3/array.go:851
+  121.18MB  1.10% 91.13%   121.18MB  1.10%  bytes.growSlice /Users/agoxq/sdk/go1.25.0/src/bytes/buffer.go:255
+     102MB  0.93% 92.06%      102MB  0.93%  time.Time.MarshalBinary /Users/agoxq/sdk/go1.25.0/src/time/time.go:1514 (inline)
+   97.72MB  0.89% 92.94%    97.72MB  0.89%  github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator.reduceResult /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/formula/infrastructure/evaluator/evaluator.go:517
+   93.39MB  0.85% 93.79%    93.39MB  0.85%  github.com/lib/pq.(*writeBuf).bytes /Users/agoxq/Documents/GoPath/pkg/mod/github.com/lib/pq@v1.12.3/buf.go:80
+   87.29MB  0.79% 94.59%    87.29MB  0.79%  github.com/lib/pq.encodeBytea /Users/agoxq/Documents/GoPath/pkg/mod/github.com/lib/pq@v1.12.3/encode.go:395
+   60.50MB  0.55% 95.14%    60.50MB  0.55%  encoding/gob.decString /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:423
+       9MB 0.082% 95.22%   465.42MB  4.23%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.encodeBlock /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/store.go:284
+         0     0% 95.22%   121.18MB  1.10%  bytes.(*Buffer).Write /Users/agoxq/sdk/go1.25.0/src/bytes/buffer.go:185
+         0     0% 95.22%   121.18MB  1.10%  bytes.(*Buffer).grow /Users/agoxq/sdk/go1.25.0/src/bytes/buffer.go:157
+         0     0% 95.22%   119.10MB  1.08%  compress/flate.(*Writer).Write /Users/agoxq/sdk/go1.25.0/src/compress/flate/deflate.go:707 (inline)
+         0     0% 95.22%   119.10MB  1.08%  compress/flate.(*compressor).encSpeed /Users/agoxq/sdk/go1.25.0/src/compress/flate/deflate.go:363

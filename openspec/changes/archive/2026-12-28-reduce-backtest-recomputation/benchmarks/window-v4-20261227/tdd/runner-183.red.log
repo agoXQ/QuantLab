@@ -1,0 +1,11 @@
+=== RUN   TestReplayWindowTemplate
+    window_reference_test.go:105: expected only A and B to share their date table map[history_rows:2 index_rows:23 window_exact:1]
+--- FAIL: TestReplayWindowTemplate (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.453s
+=== RUN   TestReplayWindowSharedIndex
+    window_observer_test.go:102: expected 3 shares per window: map[fast_evals:121 history_rows:484 index_rows:484 window_detached:2 window_exact:8] indexed [{FromDay:0 ToDay:0 Stocks:4 Rows:240 Capacity:300 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:240 Misses:0 Allocations:0 Parts:0 Segments:0 Moved:0 Materialized:0 Buffered:0 Slots:0 Reserved:0 Reason:0} {FromDay:0 ToDay:0 Stocks:4 Rows:480 Capacity:480 OldRefs:0 Copied:240 Shared:0 Verified:0 Built:240 Misses:0 Allocations:4 Parts:0 Segments:0 Moved:240 Materialized:0 Buffered:0 Slots:0 Reserved:0 Reason:0} {FromDay:0 ToDay:0 Stocks:4 Rows:248 Capacity:248 OldRefs:0 Copied:4 Shared:0 Verified:0 Built:4 Misses:0 Allocations:4 Parts:0 Segments:0 Moved:244 Materialized:0 Buffered:0 Slots:0 Reserved:0 Reason:0}]
+--- FAIL: TestReplayWindowSharedIndex (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	0.800s
+FAIL

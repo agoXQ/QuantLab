@@ -1,0 +1,226 @@
+package frozen
+
+import (
+	"bufio"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"reflect"
+	"runtime"
+	"syscall"
+	"testing"
+	"time"
+
+	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	mp "github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
+	_ "github.com/lib/pq"
+)
+
+// Exactly 44 natural-day buckets. The first is entirely warm-up and the
+// second has two days inside the measured interval. There are 12 historical
+// versions of each date (including a tie) and a future withdrawal.
+const openingProbeSQL = `
+CREATE TEMP TABLE security(stock_code text PRIMARY KEY, exchange text);
+INSERT INTO security SELECT lpad(i::text,6,'0'), CASE WHEN i%2=0 THEN 'SSE' ELSE 'SZSE' END
+ FROM generate_series(1,128) i;
+CREATE TEMP TABLE trading_calendar(trade_date date PRIMARY KEY,is_open bool);
+INSERT INTO trading_calendar SELECT date '2020-11-02'+i,true FROM generate_series(0,1363)i;
+CREATE SCHEMA market_ingest;
+CREATE TABLE market_ingest.daily_revision(
+ id bigint PRIMARY KEY,trade_date date,source text,dataset text,visible_at timestamptz,withdrawn bool);
+CREATE TABLE market_ingest.daily_revision_row(revision_id bigint,object_code text,payload jsonb);
+CREATE INDEX ON market_ingest.daily_revision(source,dataset,trade_date,visible_at DESC,id DESC);
+CREATE INDEX ON market_ingest.daily_revision_row(revision_id,object_code);
+INSERT INTO market_ingest.daily_revision
+ SELECT (i+1)*100+r, date '2020-11-02'+i,'daoshare','stk_limit',
+ now()+CASE WHEN r=13 THEN 1 ELSE least(r,11)-12 END*interval '1 day',r=13 OR (r=12 AND i%47=0)
+ FROM generate_series(0,1363)i CROSS JOIN generate_series(1,13)r;
+INSERT INTO market_ingest.daily_revision_row
+ SELECT id,code,jsonb_build_object('ts_code',code,'trade_date',to_char(trade_date,'YYYYMMDD'),'up_limit',11,'down_limit',9)
+ FROM market_ingest.daily_revision CROSS JOIN
+ (SELECT stock_code||CASE WHEN exchange='SSE' THEN '.SH' ELSE '.SZ' END AS code FROM security)s
+ WHERE id%100=12;
+INSERT INTO market_ingest.daily_revision_row
+ SELECT * FROM market_ingest.daily_revision_row WHERE object_code='000001.SZ' AND (revision_id/100-1)%37=0;
+ANALYZE security;
+ANALYZE trading_calendar;
+ANALYZE market_ingest.daily_revision;
+ANALYZE market_ingest.daily_revision_row;
+`
+
+func openingProbeCheck(t *testing.T, err error) {
+	t.Helper()
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
+func openingProbeSeed(t *testing.T, tx *sql.Tx) (*daySpool, *os.File, *mp.CoverageRequest, *replaydata.Opening, string) {
+	var empty bool
+	openingProbeCheck(t, tx.QueryRowContext(t.Context(), `SELECT current_database()='probe'
+  AND to_regnamespace('market_ingest') IS NULL AND NOT EXISTS (
+  SELECT FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+  WHERE n.nspname NOT LIKE 'pg\_%' AND n.nspname<>'information_schema')`).Scan(&empty))
+	if !empty {
+		t.Fatal("requires the empty isolated probe database")
+	}
+	_, err := tx.ExecContext(t.Context(), openingProbeSQL)
+	openingProbeCheck(t, err)
+	first := time.Date(2020, 11, 2, 0, 0, 0, 0, time.UTC)
+	date := func(i int) string { return first.AddDate(0, 0, i).Format(time.DateOnly) }
+	q := &mp.CoverageRequest{Start: date(60), End: date(1363), Warmup: 60, DataVersion: "tushare-daily-raw-v1"}
+	for i := 1; i <= 128; i++ {
+		q.Codes = append(q.Codes, fmt.Sprintf("%06d", i))
+	}
+	spool, err := newDaySpool(q.Codes, q.End)
+	openingProbeCheck(t, err)
+	defer spool.file.Close()
+	openingProbeCheck(t, spool.BeginDays(date(0)))
+	// Compute expected evidence independently of both SQL variants.
+	want := &replaydata.Opening{Revisions: map[string]int64{}, Hits: map[string]map[string]int{}}
+	for day := 60; day < 1364; day++ {
+		if day%47 == 0 {
+			want.Unknown += len(q.Codes)
+			continue
+		}
+		key := date(day)
+		want.Revisions[key] = int64((day+1)*100 + 12)
+		for i, code := range q.Codes {
+			if i == 0 && day%37 == 0 {
+				want.Unknown++
+				continue
+			}
+			want.Checked++
+			side := 0
+			switch (i + 1 + day) % 13 {
+			case 0:
+				side = 1
+				want.Up++
+			case 1:
+				side = -1
+				want.Down++
+			default:
+				continue
+			}
+			if want.Hits[code] == nil {
+				want.Hits[code] = map[string]int{}
+			}
+			want.Hits[code][key] = side
+		}
+	}
+	// 17 is coprime to 1364. Neither the insertion order within a page nor
+	// the reverse page traversal can stand in for the actual date extrema.
+	for i, code := range q.Codes {
+		for j := 0; j < 1364; j++ {
+			day := (j*17 + i*11) % 1364
+			p := "10"
+			switch (i + 1 + day) % 13 {
+			case 0:
+				p = "11"
+			case 1:
+				p = "9"
+			}
+			openingProbeCheck(t, spool.StoreDay(code, spool.first+day, p+".000000,11.000000,9.000000,10.000000,12345,123450.0000,1.000000"))
+		}
+	}
+	openingProbeCheck(t, spool.finish())
+	if len(spool.buckets) != 44 || spool.size <= int64(44*spool.pageSize) {
+		t.Fatal("fixture needs multi-page buckets")
+	}
+	template, err := os.CreateTemp(t.TempDir(), "input")
+	openingProbeCheck(t, err)
+	t.Cleanup(func() { template.Close() })
+	h := sha256.New()
+	_, err = io.Copy(io.MultiWriter(template, h), io.NewSectionReader(spool.file, 0, spool.size))
+	openingProbeCheck(t, err)
+	return spool, template, q, want, fmt.Sprintf("%x", h.Sum(nil))
+}
+
+func openingProbeTrial(t *testing.T, tx *sql.Tx, in *bufio.Scanner, variant string, source daySpool, template *os.File, q *mp.CoverageRequest, want *replaydata.Opening, inputDigest string) {
+	ctx := t.Context()
+	if variant == "base" {
+		ctx = replaymetrics.Without(ctx, "opening")
+	} else if variant != "clip" {
+		t.Fatalf("unexpected variant %s", variant)
+	}
+	ctx, c := replaymetrics.Observe(ctx)
+	// Reuse one verified byte stream and bucket directory. Restore an anonymous
+	// file before timing so the last observation can verify full release.
+	file, err := temporary()
+	openingProbeCheck(t, err)
+	defer file.Close()
+	source.file = file
+	_, err = io.CopyN(file, io.NewSectionReader(template, 0, source.size), source.size)
+	openingProbeCheck(t, err)
+	runtime.GC()
+	var begin, end runtime.MemStats
+	runtime.ReadMemStats(&begin)
+	fmt.Println("OPENING_READY", variant)
+	if !in.Scan() || in.Text() != "go" {
+		t.Fatal("missing start")
+	}
+	start := time.Now()
+	got, err := market.ProbeV3Opening(ctx, tx, q, &source)
+	openingProbeCheck(t, err)
+	openingProbeCheck(t, file.Close())
+	elapsed := time.Since(start).Nanoseconds()
+	fmt.Println("OPENING_DONE")
+	runtime.ReadMemStats(&end)
+	var usage syscall.Rusage
+	openingProbeCheck(t, syscall.Getrusage(syscall.RUSAGE_SELF, &usage))
+	peak := usage.Maxrss
+	if runtime.GOOS == "linux" {
+		peak *= 1024
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatal("opening evidence differs from the independent oracle")
+	}
+	m := c.Snapshot()
+	queries, rows, days, skip := int64(44), int64(1364*128), int64(44*1304), int64(0)
+	if variant == "clip" {
+		queries, rows, days, skip = 43, 1304*128, 1304, 1
+	}
+	if m["opening_queries"] != queries || m["supplement_queries"] != queries+1 || m["opening_buckets"] != 44 || m["opening_days"] != days || m["opening_rows"] != rows || m["opening_skipped"] != skip {
+		t.Fatalf("wrong opening path %v", m)
+	}
+	raw, err := json.Marshal(got)
+	openingProbeCheck(t, err)
+	row := map[string]any{
+		"variant": variant, "elapsed_ns": elapsed, "stages": map[string]int64{"preparation": elapsed}, "counters": m,
+		"process_peak_rss_bytes": peak, "allocated_bytes": end.TotalAlloc - begin.TotalAlloc, "gc_cycles": end.NumGC - begin.NumGC,
+		"spool_bytes": source.size, "input_digest": inputDigest, "evidence_digest": fmt.Sprintf("%x", sha256.Sum256(raw)),
+		"checked": got.Checked, "unknown": got.Unknown, "up": got.Up, "down": got.Down, "revision_dates": len(got.Revisions), "hit_stocks": len(got.Hits)}
+	data, err := json.Marshal(row)
+	openingProbeCheck(t, err)
+	fmt.Printf("OPENING_DATA %s\n", data)
+}
+
+func TestV3OpeningProbe(t *testing.T) {
+	dsn := os.Getenv("READ_OPENING_DSN")
+	if dsn == "" {
+		t.Fatal("missing isolated probe database")
+	}
+	db, err := sql.Open("postgres", dsn)
+	openingProbeCheck(t, err)
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	tx, err := db.BeginTx(t.Context(), &sql.TxOptions{Isolation: sql.LevelRepeatableRead})
+	openingProbeCheck(t, err)
+	defer tx.Rollback()
+	source, template, q, want, inputDigest := openingProbeSeed(t, tx)
+	input := bufio.NewScanner(os.Stdin)
+	fmt.Println("OPENING_SEEDED")
+	for input.Scan() {
+		if input.Text() == "done" {
+			openingProbeCheck(t, tx.Rollback())
+			return
+		}
+		openingProbeTrial(t, tx, input, input.Text(), *source, template, q, want, inputDigest)
+	}
+	t.Fatal("missing done")
+}

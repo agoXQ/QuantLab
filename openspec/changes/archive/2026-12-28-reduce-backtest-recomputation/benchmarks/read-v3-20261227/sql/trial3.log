@@ -1,0 +1,41 @@
+SQL worker 8c4e962d664b25f0e0feb79a2de05176d254992b387292ce62d893c01b67bdc0
+=== RUN   TestV3SourceQueries
+stock 1 legacy sql 1 elapsed 6.83 cpu 12.189 anon MiB 297.95 temp 967540736 issues []
+=== RUN   TestV3SourceQueries
+stock 1 packed sql 55 elapsed 5.529 cpu 8.88 anon MiB 66.39 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 1 legacy sql 1 elapsed 5.628 cpu 9.539 anon MiB 1126.81 temp 547020800 issues []
+=== RUN   TestV3SourceQueries
+date 1 packed sql 55 elapsed 5.801 cpu 9.467 anon MiB 70.87 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 2 packed sql 55 elapsed 6.008 cpu 9.613 anon MiB 63.54 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 2 legacy sql 1 elapsed 6.431 cpu 12.101 anon MiB 293.11 temp 970039296 issues []
+=== RUN   TestV3SourceQueries
+date 2 packed sql 55 elapsed 5.841 cpu 9.68 anon MiB 70.14 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 2 legacy sql 1 elapsed 5.565 cpu 9.292 anon MiB 1127.07 temp 547020800 issues []
+=== RUN   TestV3SourceQueries
+stock 3 legacy sql 1 elapsed 6.493 cpu 12.29 anon MiB 297.57 temp 967639040 issues []
+=== RUN   TestV3SourceQueries
+stock 3 packed sql 55 elapsed 5.768 cpu 9.049 anon MiB 66.33 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 3 legacy sql 1 elapsed 5.475 cpu 9.26 anon MiB 1127.45 temp 547028992 issues []
+=== RUN   TestV3SourceQueries
+date 3 packed sql 55 elapsed 6.104 cpu 9.884 anon MiB 69.94 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 4 packed sql 55 elapsed 6.155 cpu 9.57 anon MiB 63.5 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 4 legacy sql 1 elapsed 6.618 cpu 12.539 anon MiB 297.54 temp 968384512 issues []
+=== RUN   TestV3SourceQueries
+date 4 packed sql 55 elapsed 6.181 cpu 10.18 anon MiB 72.92 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 4 legacy sql 1 elapsed 5.377 cpu 9.043 anon MiB 1128.16 temp 547061760 issues []
+=== RUN   TestV3SourceQueries
+stock legacy 1 plans
+=== RUN   TestV3SourceQueries
+stock packed 3 plans
+=== RUN   TestV3SourceQueries
+date legacy 1 plans
+=== RUN   TestV3SourceQueries
+date packed 3 plans

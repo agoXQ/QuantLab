@@ -1,0 +1,5 @@
+--- FAIL: TestWindowBoundToVerifiedUniverse (0.03s)
+    window_test.go:425: retained rows for modified job universe map[block_read_bytes:560 block_reads:2 blocks:3 cache_live_bytes:57488 cache_peak_bytes:57488 cache_process_peak_bytes:57488 carry_hits:0 compressions:3 decoded:11 decodes:2 gob_ns:50042 inflate_bytes:887 inflate_ns:16000 load_bytes:560 load_reads:2 payload_reads:2 used:8 windows:1]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.600s
+FAIL

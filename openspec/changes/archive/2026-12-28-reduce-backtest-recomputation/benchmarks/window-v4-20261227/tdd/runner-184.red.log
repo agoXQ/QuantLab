@@ -1,0 +1,8 @@
+=== RUN   TestReplayWindowServiceEquivalence
+=== RUN   TestReplayWindowServiceEquivalence/frozen
+    window_observer_test.go:178: 2024-03-01 MA(CLOSE,5)<MA(CLOSE,60) signal[0] expected {StockCode:000009 Action:BUY Score:1}, got {StockCode:000001 Action:BUY Score:1}
+--- FAIL: TestReplayWindowServiceEquivalence (0.01s)
+    --- FAIL: TestReplayWindowServiceEquivalence/frozen (0.01s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	0.594s
+FAIL

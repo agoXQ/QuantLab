@@ -1,0 +1,10 @@
+--- FAIL: TestReaderWindowOwnership (0.00s)
+    window_test.go:133: reader has no explicit release boundary
+--- FAIL: TestWindowReusesOnlyAdjacentSuffix (0.06s)
+    window_test.go:162: boundary decoded twice map[block_read_bytes:1118 block_reads:4 blocks:3 compressions:3 decoded:22 decodes:4 gob_ns:155377 inflate_bytes:1776 inflate_ns:46916 load_bytes:1118 load_reads:4 payload_reads:4 used:17 windows:2]
+--- FAIL: TestRecheckCachedWindowFaults (0.03s)
+    window_test.go:192: cache not released after failed recheck map[block_read_bytes:561 block_reads:3 blocks:3 compressions:3 decoded:11 decodes:2 gob_ns:87667 inflate_bytes:887 inflate_ns:26500 load_bytes:561 load_reads:3 payload_reads:3 used:8 windows:2]
+    window_test.go:192: cache not released after failed recheck map[block_misses:1 block_read_bytes:560 block_reads:2 blocks:3 compressions:3 decoded:11 decodes:2 gob_ns:155460 inflate_bytes:887 inflate_ns:57208 load_bytes:560 load_reads:2 payload_reads:2 used:8 windows:2]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.599s
+FAIL

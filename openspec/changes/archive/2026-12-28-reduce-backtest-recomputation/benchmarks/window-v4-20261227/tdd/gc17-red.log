@@ -1,0 +1,77 @@
+F
+======================================================================
+FAIL: test_cycle_boundaries_and_units (test_replay_window_bench.NaturalCycles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 19, in test_cycle_boundaries_and_units
+    self.assertEqual(data["peak_live"], 120)
+AssertionError: 400 != 120
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.003s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.003s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.003s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB globals, 6 P (forced)', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P (forced)', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.003s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.003s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB ', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) (log=['gc 1 @0.001s 1%: 0.15+8.3+0.20 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 500->600->400 MB, 800 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 2 @0.002s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 3 @0.001s 1%: 0.040+2.0+0.010 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 121->160->120 MB, 220 MB goal, 0 MB stacks, 0 MB globals, 6 P', 'gc 4 @0.004s 1%: 0.020+1.9+0.030 ms clock, 0.12+0.011/1.0/2.0+0.18 ms cpu, 110->153->100 MB, 200 MB goal, 0 MB stacks, 0 MB globals, 6 P'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 43, in test_reject_incomplete_or_forced
+    bench.parse_gc("\n".join(lines), 1, 3)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=9)

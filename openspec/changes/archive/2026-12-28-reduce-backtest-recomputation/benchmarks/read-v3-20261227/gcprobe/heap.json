@@ -1,0 +1,60 @@
+{
+  "base": {
+    "rss": 341311488,
+    "stages": {
+      "evaluate": 3026420166,
+      "load": 3244208125,
+      "match": 10694667,
+      "persist": 851683125,
+      "preload": 0,
+      "preparation": 14022239625,
+      "queue": 3944708,
+      "readable": 58465500,
+      "verify": 210184709
+    },
+    "gc_cycles": 355,
+    "prepare": {
+      "traces": 260,
+      "live_max": 30,
+      "live_last": 9,
+      "heap_end_max": 57,
+      "goal_max": 61
+    },
+    "execute": {
+      "traces": 95,
+      "live_max": 156,
+      "live_last": 118,
+      "heap_end_max": 274,
+      "goal_max": 312
+    }
+  },
+  "candidate": {
+    "rss": 342949888,
+    "stages": {
+      "evaluate": 2911655917,
+      "load": 3214080500,
+      "match": 12960167,
+      "persist": 760616916,
+      "preload": 0,
+      "preparation": 14018144375,
+      "queue": 4344750,
+      "readable": 55112958,
+      "verify": 184915500
+    },
+    "gc_cycles": 352,
+    "prepare": {
+      "traces": 257,
+      "live_max": 30,
+      "live_last": 7,
+      "heap_end_max": 58,
+      "goal_max": 61
+    },
+    "execute": {
+      "traces": 95,
+      "live_max": 153,
+      "live_last": 118,
+      "heap_end_max": 266,
+      "goal_max": 307
+    }
+  }
+}

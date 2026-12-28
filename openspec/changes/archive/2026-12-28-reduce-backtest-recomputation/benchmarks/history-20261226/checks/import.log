@@ -1,0 +1,37 @@
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+INSERT 0 1
+COPY 5453
+COPY 2192
+COPY 6878613
+CREATE INDEX
+CREATE INDEX
+VACUUM
+ANALYZE
+ANALYZE
+  count  |    min     |    max     | pg_total_relation_size 
+---------+------------+------------+------------------------
+ 6878613 | 2020-01-02 | 2025-12-31 |             1486839808
+(1 row)
+
+ count 
+-------
+  1212
+(1 row)
+
+  count  | count |    min     |    max     | count 
+---------+-------+------------+------------+-------
+ 5977452 |  5453 | 2021-01-04 | 2025-12-31 |     0
+(1 row)
+
+  count  
+---------
+ 6211662
+(1 row)
+
+ALTER DATABASE

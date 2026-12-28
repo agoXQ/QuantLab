@@ -1,0 +1,28 @@
+{
+  "worker": "dd13582a6befdb26c4936fa7e2603376f8d0d9e2bbfca4e70e71f3dee1fd87ab",
+  "sources": {
+    "coverage.go": "f5509f9034bb8ca9ab3e7417591984a124cfadd53879f561b30c14e4df6cbeea",
+    "coverage_batch.go": "ab7153771dca4c6a105d65aa8e1d6f10be76ecc7a059cfc5e7fe4fa0bd708449",
+    "coverage_raw.go": "769cdfbdbfbd4c67c871a4464e50ec6f4b2203f01eee569271a3b760e835d5a7",
+    "coverage_workspace.go": "65d289a130aa73310022f7d4963fa8d5a4d16181318679a38b1de7239f3b806b",
+    "daily_window.go": "52f666cd1fc4d20ba55b2aed04e2f9667a7b3790f9ad8afdb39fe5251a0ea627",
+    "raw_daily.go": "7ba9f9834a275069f966bce97f52c1be6beef1d92df152dfee975cac14fb1208",
+    "run_sql.py": "e729f6a60bad55442b86c9b63fa13ac443697d76bc50a111313e68e2cebbaf42",
+    "source_test.go.txt": "593fbfbf207617e7305e5c14f02bbcf02c8c48d9922008d074a7dfd3de0ebdee",
+    "replay_profile.py": "eeb133b168052dde1777b602677bc13a0884dd33de949888f4aa0f64dab1d549"
+  },
+  "layouts": [
+    "stock",
+    "date"
+  ],
+  "variants": [
+    "legacy",
+    "packed",
+    "raw",
+    "old11",
+    "new8"
+  ],
+  "rounds": 3,
+  "plans_only": false,
+  "no_plans": false
+}

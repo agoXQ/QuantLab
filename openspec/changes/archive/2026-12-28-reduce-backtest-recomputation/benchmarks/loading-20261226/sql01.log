@@ -1,0 +1,32 @@
+start 2026-12-26T12:40:53Z sql01 candidate 5000 2021-01-01 2025-12-31 batch 1 4
+=== RUN   TestReplayServiceBench
+PRESS begin 1 batch
+PRESS ready 5 16051394583 map[batch_preflights:1 block_bytes:46598933 block_read_bytes:9920 block_reads:310 blocks:62 compressions:62 publish_bytes:9920 publish_calls:310 publish_fetch_ns:464851206 publish_hash_ns:702297 source_bytes:545499520 source_rows:6820000 source_scans:1 spool_bytes:572388557]
+PRESS submitted 5 16169134375
+PRESS report 1 24032145625
+PRESS report 2 31903886208
+PRESS report 3 39623746708
+PRESS report 4 47609862916
+PRESS report 5 55378163791
+REPLAY_SAMPLE {"allocated_bytes":43031602840,"binary_sha256":"38207c636225fd4b07ce4dc166ed5d4a9a18cd0bf683a061cce77ad9b873c8a6","counters":{"batch_preflights":1,"block_bytes":46598933,"block_read_bytes":233027785,"block_reads":1345,"blocks":62,"cal_ns":2145947251,"carry_hits":105,"carry_ns":498277710,"compressions":62,"converted_bars":0,"decode_bytes":232994665,"decoded":34100000,"decodes":310,"fast_evals":13040,"filter_ns":1222368346,"gob_ns":4431173170,"history_rows":32025000,"hit_bytes":3360,"hit_calls":105,"hit_fetch_ns":243566082,"hit_hash_ns":473711,"index_ns":2315953505,"index_rows":66125000,"inflate_bytes":2606917100,"inflate_ns":3198149451,"load_bytes":232994665,"load_calls":310,"load_fetch_ns":1738505289,"load_hash_ns":90611532,"ma_points":32600000,"merge_grows":525000,"merge_ns":1191829914,"persisted_bytes":60201821,"provider_ns":11529711708,"publish_bytes":9920,"publish_calls":310,"publish_fetch_ns":464851206,"publish_hash_ns":702297,"raw_retained":0,"retain_ns":446571375,"source_bytes":545499520,"source_rows":6820000,"source_scans":1,"spool_bytes":572388557,"used":34100000,"verify_bytes":19840,"verify_calls":620,"verify_fetch_ns":933232120,"verify_hash_ns":606306,"windows":110},"duplicate_charges":0,"elapsed_ns":55378167958,"end":"2025-12-31","failures":[],"input_digest":"4ec32cd7e26872df97e64b729f3b842f93c593a7b535ee0217ecfb4f53845f34","ok":true,"operation_ids":["ef903b95-2026-45d8-8461-c807740fef61","10f9eaba-e63b-414a-a819-2c446cba6b22","23221976-8718-40e5-925a-336f050ae6db","d949c300-1c12-4ca0-99ea-ba0dabea97fe","53ede986-7860-4364-af0b-e29335118089"],"order":4,"output_digest":"d516a0a1bcf01b96f7239e162718d90ecc143ed6d9c2fa5011335d6c80ba36ec","pair":1,"process":"05e17d82-f505-4d47-9df8-8bff037e8d4c","profile":"diagnostic","reports":5,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":414384128,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"slot_1_table_0":1304,"slot_1_table_1":20,"slot_1_table_2":20,"slot_1_table_3":1304,"slot_1_table_4":1,"slot_2_table_0":1304,"slot_2_table_1":19,"slot_2_table_2":19,"slot_2_table_3":1304,"slot_2_table_4":1,"slot_3_table_0":1304,"slot_3_table_1":15,"slot_3_table_2":15,"slot_3_table_3":1304,"slot_3_table_4":1,"slot_4_table_0":1304,"slot_4_table_1":11,"slot_4_table_2":11,"slot_4_table_3":1304,"slot_4_table_4":1,"stages":{"evaluate":16243083045,"load":17696878871,"match":43662209,"persist":3932226417,"preload":0,"preparation":16051394583,"queue":11783876,"readable":277189250,"verify":966463958},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":6440,"manifests":0,"outputs":13157993,"physical":52445184,"previews":1090,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":466944,"previews":0,"raw":0},"completed":{"blocks":46598933,"jobs":6440,"manifests":195845,"outputs":13157993,"physical":52445184,"previews":242610,"raw":47036311}},"submitted":5,"version":"candidate","workload":"batch","workload_size":5000}
+--- PASS: TestReplayServiceBench (55.95s)
+PASS
+       58.08 real        41.66 user         2.94 sys
+           414384128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               47094  page reclaims
+                 582  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               38886  messages sent
+               70521  messages received
+                5746  signals received
+               20688  voluntary context switches
+              516714  involuntary context switches
+        631865727920  instructions retired
+        174148309981  cycles elapsed
+           379749288  peak memory footprint
+finish 2026-12-26T12:41:51Z

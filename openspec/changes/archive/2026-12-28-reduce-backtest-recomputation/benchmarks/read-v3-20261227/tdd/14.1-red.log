@@ -1,0 +1,6 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1  -run '^TestCoverageRawReservation$'
+--- FAIL: TestCoverageRawReservation (0.05s)
+    coverage_workspace_test.go:23: reservation missing or leaked after stop: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_batch_failures:1 source_bytes:23091 source_canonical_bytes:23091 source_codes:128 source_field_bytes:23865 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_rows:385 source_scans:1 source_sql:2] err=reject private spool
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.493s
+FAIL

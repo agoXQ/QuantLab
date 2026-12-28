@@ -1,0 +1,21 @@
+{
+  "binary": "514f835c419d86ffa37d014e32b152b9736d6ce16d443ab3d23722be20fd2000",
+  "commit": "62e483567c827f692e1efad228fa04eff9852fad",
+  "complete_overlay": {
+    "sha256": {
+      "app/backtest/application/backtest/runner.go": "f8ba4345a54dc10d46c7c93763817e4d9317e01b26fd5ded95a6e0b1174a990b",
+      "app/backtest/application/backtest/trace_observer.go": "eb3aab73b06054d57da7ba9cc18e75e33589bb77ac04c8e654e6e0d8eadf2e3b",
+      "app/backtest/tests/replay_service_bench_test.go": "63b30e1b72eb1034e011475a6618a1511d6f7a28518c8aea7658f7150057c080",
+      "app/backtest/tests/trace_fixture_test.go": "9f7a413416f2ac8650a9f48755048e4dc12ad0e48a16da8e4f21e25f37b095ce"
+    }
+  },
+  "fixture": "9410edd1102399c8b4c733e6283ea4fee16b4cb6b9032d2f1badc10dbec9c6e5",
+  "locks": {
+    "go.mod": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110",
+    "go.sum": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+    "go.work": "4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb",
+    "go.work.sum": "195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a"
+  },
+  "original_patch": "fe3684d49614c8be74a406488ffeacd1f959496dec4f39eb267480986a832c94",
+  "settings": "d7c08a88cda90106323a18a703761f11d7ecdd74b454630b8ec49203a092eafd"
+}

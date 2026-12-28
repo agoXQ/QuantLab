@@ -1,0 +1,47 @@
+{
+  "baseline_observers": null,
+  "binary": "985a870b2f8239b5f3f5454337ca388811e2d75524d217ca59b2d5b86d90b307",
+  "build": "go test -c -overlay trace.json -tags=integration,replaybench ./app/backtest/tests",
+  "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+  "locks": {
+    "go.mod": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110",
+    "go.sum": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+    "go.work": "4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb",
+    "go.work.sum": "195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a"
+  },
+  "overlay": {
+    "removed_clocks": [
+      "inflateMeter.Read",
+      "per-stock gob.Decode"
+    ],
+    "sha256": {
+      "app/backtest/application/backtest/runner.go": "a658c8c741779b35e7a5a3b339c437d77d85499880602d0163a82ca590de5858",
+      "app/backtest/application/backtest/trace_observer.go": "eb3aab73b06054d57da7ba9cc18e75e33589bb77ac04c8e654e6e0d8eadf2e3b",
+      "app/backtest/infrastructure/frozen/decode.go": "a83d768780d408f333b51252806e51207bccb1c4f2cb35863db8a5226e8f4095",
+      "app/backtest/tests/replay_service_bench_test.go": "97a874ecfea388c238288168b9e13948a1c804eb06c9e3f44b309e361b52274c",
+      "app/backtest/tests/trace_fixture_test.go": "9f7a413416f2ac8650a9f48755048e4dc12ad0e48a16da8e4f21e25f37b095ce"
+    }
+  },
+  "settings": {
+    "application": "GOMAXPROCS=6 GOGC=100 GOMEMLIMIT=2600MiB",
+    "cores": 4,
+    "db_cache": "persist across AB/BA, no eviction",
+    "interval_seconds": 2,
+    "limit": 4294967296,
+    "machine": "go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB",
+    "observer": {
+      "cgroup": "2bbb87f2512008d6d99533146758562ad467ced6e503b700e9420b47959e1262",
+      "cpu": "PostgreSQL container cgroup usage_usec inclusive of background and sampling",
+      "fixture": "247098e65c739c32e87c66d406d89eef04b313832a5dfbd58f2c98bd9ab708cd",
+      "instrumentation": "same-process engine and in-memory gRPC MCP, streamed history traces",
+      "max_gap_ms": 1500,
+      "pool": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8",
+      "sample_target_ms": 250,
+      "script": "a65952c90de5be016f3d0e5ddf59cff9e083cf9f237ae2689277660a7861eadf",
+      "src": "474bf12a6740e18640921ec39f92b34e248b48b591e720e0038adf6358ecd8d6",
+      "trace": "b82d34e74c90888412023d6fd41a38adf3ac64cc5c0d2d07fd4ba4daa98743de"
+    },
+    "output_db": "empty per process; warm retained",
+    "worker_count": 1
+  }
+}

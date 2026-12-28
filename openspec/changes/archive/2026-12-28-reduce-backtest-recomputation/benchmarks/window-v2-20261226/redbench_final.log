@@ -1,0 +1,29 @@
+..................
+======================================================================
+FAIL: test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal) (reason='mixed warmup')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 358, in test_formal_evidence_must_include_resource_and_warmup_costs
+    self.assertFalse(accept(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_incremental_can_never_grant_acceptance (test_replay_bench.Formal) (name='planned_pairs')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 338, in test_incremental_can_never_grant_acceptance
+    self.assertFalse(report([bad, candidate], incremental=True)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (reason='missing H')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 231, in test_conserve_work_for_variable_budget
+    validate_window_counters(incomplete)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.077s
+
+FAILED (failures=3)

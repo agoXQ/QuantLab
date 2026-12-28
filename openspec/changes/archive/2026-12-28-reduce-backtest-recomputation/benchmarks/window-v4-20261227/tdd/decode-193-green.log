@@ -1,0 +1,28 @@
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.00s)
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+=== RUN   TestSegmentCarryAndFallback/split
+=== RUN   TestSegmentCarryAndFallback/mixed
+=== RUN   TestSegmentCarryAndFallback/reverse
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- PASS: TestSegmentCarryAndFallback (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/crossPage (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/split (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/mixed (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/reverse (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.00s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.00s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.564s

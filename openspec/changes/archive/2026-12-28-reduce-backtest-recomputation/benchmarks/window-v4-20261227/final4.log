@@ -1,0 +1,86 @@
+15:05:48 start forced_forced1b current 
+15:06:14 ok forced_forced1b 24.045 329.594 11611.624 372.0 0 0 - True
+15:06:14 start forced_forced1c trial4 
+15:06:37 ok forced_forced1c 21.079 293.625 10587.277 388.0 21 109978 - True
+15:06:37 start final_plain1b current 
+15:07:01 ok final_plain1b 21.583 327.078 11590.819 341.0 0 0 - True
+15:07:01 start final_plain1c trial4 
+15:07:23 ok final_plain1c 20.787 295.094 10566.316 335.0 21 109978 - True
+15:07:23 start final_plain2c trial4 
+15:07:46 ok final_plain2c 20.913 308.516 10566.522 338.0 21 109978 - True
+15:07:46 start final_plain2b current 
+15:08:10 ok final_plain2b 21.687 344.969 11590.574 341.0 0 0 - True
+15:08:10 start final_plain3b current 
+15:08:33 ok final_plain3b 21.54 328.078 11591.305 344.0 0 0 - True
+15:08:33 start final_plain3c trial4 
+15:08:58 ok final_plain3c 22.853 294.234 10566.396 333.0 21 109978 - True
+15:08:58 start final_plain4c trial4 
+15:09:21 ok final_plain4c 20.774 297.219 10566.223 351.0 21 109978 - True
+15:09:21 start final_plain4b current 
+15:09:44 ok final_plain4b 21.409 323.797 11590.437 350.0 0 0 - True
+15:09:44 start final_plain5b current 
+15:10:07 ok final_plain5b 21.543 344.953 11591.059 341.0 0 0 - True
+15:10:08 start final_plain5c trial4 
+15:10:30 ok final_plain5c 20.794 294.234 10566.211 344.0 21 109978 - True
+15:10:30 start final_trace1b current 
+15:10:53 ok final_trace1b 21.516 329.438 11591.648 339.0 0 0 153 True
+15:10:54 start final_trace1c trial4 
+15:11:16 ok final_trace1c 20.857 293.328 10566.536 354.0 21 109978 122 True
+15:11:16 start final_trace2c trial4 
+15:11:39 ok final_trace2c 20.831 292.234 10566.812 343.0 21 109978 123 True
+15:11:39 start final_trace2b current 
+15:12:02 ok final_trace2b 21.518 324.359 11591.706 355.0 0 0 152 True
+15:12:02 start final_trace3b current 
+15:12:26 ok final_trace3b 21.391 327.484 11591.321 344.0 0 0 158 True
+15:12:26 start final_trace3c trial4 
+15:12:48 ok final_trace3c 20.97 289.828 10566.775 345.0 21 109978 120 True
+15:12:49 start final_trace4c trial4 
+15:13:11 ok final_trace4c 20.822 294.203 10566.657 340.0 21 109978 122 True
+15:13:11 start final_trace4b current 
+15:13:34 ok final_trace4b 21.46 329.531 11591.374 344.0 0 0 157 True
+15:13:35 start final_trace5b current 
+15:13:58 ok final_trace5b 21.51 327.547 11591.143 348.0 0 0 154 True
+15:13:58 start final_trace5c trial4 
+15:14:20 ok final_trace5c 20.777 294.984 10566.66 350.0 21 109978 128 True
+final verdict {'profile': 'window-v4', 'passed': False, 'within_limits': True, 'status': 'inconclusive', 'failures': [], 'ratios': {'rss_bytes': 0.8943291964851888, 'peak_live': 0.810126582278481, 'peak_goal': 0.807570977917981, 'peak_heap_end': 0.8284671532846716, 'elapsed_ns': 0.9652501796733429, 'after_submit_ns': 0.899761238815837, 'pause_ms': 1.0166259168704157}, 'values': {'r
+15:14:21 start follow_plain1b current 
+15:14:44 ok follow_plain1b 21.625 326.125 11591.118 341.0 0 0 - True
+15:14:45 start follow_plain1c trial4 
+15:15:07 ok follow_plain1c 20.952 296.812 10565.902 351.0 21 109978 - True
+15:15:07 start follow_plain2c trial4 
+15:15:30 ok follow_plain2c 20.721 298.391 10566.124 349.0 21 109978 - True
+15:15:30 start follow_plain2b current 
+15:15:53 ok follow_plain2b 21.501 328.891 11590.55 346.0 0 0 - True
+15:15:53 start follow_plain3b current 
+15:16:17 ok follow_plain3b 21.47 324.453 11590.9 346.0 0 0 - True
+15:16:17 start follow_plain3c trial4 
+15:16:39 ok follow_plain3c 20.876 302.578 10566.475 347.0 21 109978 - True
+15:16:40 start follow_plain4c trial4 
+15:17:02 ok follow_plain4c 20.745 290.781 10566.235 345.0 21 109978 - True
+15:17:02 start follow_plain4b current 
+15:17:27 ok follow_plain4b 23.457 340.938 11590.849 339.0 0 0 - True
+15:17:28 start follow_plain5b current 
+15:17:51 ok follow_plain5b 21.456 324.875 11590.828 350.0 0 0 - True
+15:17:51 start follow_plain5c trial4 
+15:18:14 ok follow_plain5c 20.833 293.406 10566.51 349.0 21 109978 - True
+15:18:14 start follow_trace1b current 
+15:18:37 ok follow_trace1b 21.433 327.688 11591.169 347.0 0 0 153 True
+15:18:37 start follow_trace1c trial4 
+15:18:59 ok follow_trace1c 20.755 291.125 10567.23 352.0 21 109978 124 True
+15:19:00 start follow_trace2c trial4 
+15:19:22 ok follow_trace2c 20.847 298.594 10566.738 343.0 21 109978 123 True
+15:19:23 start follow_trace2b current 
+15:19:46 ok follow_trace2b 21.329 325.406 11591.315 354.0 0 0 159 True
+15:19:46 start follow_trace3b current 
+15:20:09 ok follow_trace3b 21.337 326.969 11591.067 343.0 0 0 153 True
+15:20:09 start follow_trace3c trial4 
+15:20:31 ok follow_trace3c 20.796 293.094 10566.899 352.0 21 109978 123 True
+15:20:32 start follow_trace4c trial4 
+15:20:54 ok follow_trace4c 20.835 292.422 10566.846 352.0 21 109978 122 True
+15:20:54 start follow_trace4b current 
+15:21:17 ok follow_trace4b 21.465 329.703 11591.707 342.0 0 0 162 True
+15:21:18 start follow_trace5b current 
+15:21:41 ok follow_trace5b 21.311 324.469 11591.09 350.0 0 0 159 True
+15:21:41 start follow_trace5c trial4 
+15:22:03 ok follow_trace5c 20.707 289.141 10567.036 348.0 21 109978 123 True
+follow verdict {'profile': 'window-v4', 'passed': False, 'within_limits': True, 'status': 'inconclusive', 'failures': [], 'ratios': {'rss_bytes': 0.8874885426214482, 'peak_live': 0.7654320987654321, 'peak_goal': 0.7685185185185185, 'peak_heap_end': 0.8091872791519434, 'elapsed_ns': 0.9689436940120878, 'after_submit_ns': 0.9134045340329994, 'pause_ms': 1.0225299225533913}, 'values': 

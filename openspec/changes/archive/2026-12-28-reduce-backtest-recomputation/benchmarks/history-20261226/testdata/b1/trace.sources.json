@@ -1,0 +1,13 @@
+{
+  "removed_clocks": [
+    "inflateMeter.Read",
+    "per-stock gob.Decode"
+  ],
+  "sha256": {
+    "app/backtest/application/backtest/runner.go": "a658c8c741779b35e7a5a3b339c437d77d85499880602d0163a82ca590de5858",
+    "app/backtest/application/backtest/trace_observer.go": "eb3aab73b06054d57da7ba9cc18e75e33589bb77ac04c8e654e6e0d8eadf2e3b",
+    "app/backtest/infrastructure/frozen/decode.go": "a83d768780d408f333b51252806e51207bccb1c4f2cb35863db8a5226e8f4095",
+    "app/backtest/tests/replay_service_bench_test.go": "97a874ecfea388c238288168b9e13948a1c804eb06c9e3f44b309e361b52274c",
+    "app/backtest/tests/trace_fixture_test.go": "9f7a413416f2ac8650a9f48755048e4dc12ad0e48a16da8e4f21e25f37b095ce"
+  }
+}

@@ -1,0 +1,7 @@
+preA 4052.1 5000 66793 65138 34364 [('Sort', 1, 'quicksort', None), ('Aggregate', 1, None, None), ('Sort', 3, 'external merge', None), ('Aggregate', 3, None, 398267), ('Seq Scan', 3, None, None)]
+preS 9331.3 5000 0 6756123 103937 [('Sort', 1, 'quicksort', None), ('Aggregate', 5000, None, None), ('Bitmap Heap Scan', 5000, None, None)]
+preB128 145.2 128 0 1522 3277 [('Sort', 1, 'quicksort', None), ('Aggregate', 1, None, None), ('Sort', 3, 'quicksort', None), ('Aggregate', 3, None, 10455), ('Bitmap Heap Scan', 3, None, None)]
+preR 4322.8 6820000 0 6739001 121005 [('Sort', 1, 'quicksort', None), ('Sort', 5000, 'quicksort', None), ('Bitmap Heap Scan', 5000, None, None)]
+D-128 8.2 7680 0 337 245 [('Sort', 1, 'quicksort', None), ('Aggregate', 1, None, None), ('Bitmap Heap Scan', 1, None, None), ('WindowAgg', 0, None, None), ('Index Scan', 0, None, None)]
+NU-128 1.9 7680 0 576 0 [('Aggregate', 1, None, None), ('Bitmap Heap Scan', 1, None, None), ('WindowAgg', 0, None, None), ('Index Scan', 0, None, None)]
+NU-256 13.5 15360 0 829 243 [('Aggregate', 1, None, None), ('Bitmap Heap Scan', 1, None, None), ('WindowAgg', 0, None, None), ('Index Scan', 0, None, None)]

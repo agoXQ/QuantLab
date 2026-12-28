@@ -1,0 +1,29 @@
+{
+  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+  "candidate": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+  "profile": "acceptance",
+  "workloads": {
+    "v2": {
+      "base": {
+        "artifact_manifest_digest": "a90e9b7e7ea1d0f6900346ff378100615965f2999a96eec3849e049f021f6868",
+        "binary_sha256": "da29ca8a7a8eced6b8e29e89913b0c4b3e25425143f85b05d0de72eec9099f8c"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "0b97c8740850ea3f6e89742fb66ced7f87227c7fd6d3fc1338309fff31dada4b",
+        "binary_sha256": "154d95dc979b30aab567540e11efb29cb86714a809182101b7e65ac2501257a6"
+      },
+      "initial_state_digest": {
+        "cold": "087494b5b7b0acf367678ddf4fc1bb64c1a324ff1b62125d33ee39b473370da2",
+        "warm": "1dee7ea10fb99119401a27645c3237f43b594cb8e4d6ab50c6dbad5e26c0359a"
+      },
+      "input_digest": "c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379",
+      "input_kind": "v2_fixture",
+      "observer_digest": "ff458817f3e184e99fe1f500691a9ade568050362011a076e9e5ac70954c1eda",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "e1e92d04173bf4232d8fd5b3618605bebe962cd5f33a093edb49adda4f086282"
+    }
+  }
+}

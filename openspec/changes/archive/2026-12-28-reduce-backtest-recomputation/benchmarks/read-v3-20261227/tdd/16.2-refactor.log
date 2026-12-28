@@ -1,0 +1,10 @@
+=== RUN   TestBatchedPreviewSourceCommitFailure
+--- PASS: TestBatchedPreviewSourceCommitFailure (0.58s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	1.272s
+=== RUN   TestCoveragePackedSlices
+--- PASS: TestCoveragePackedSlices (0.24s)
+=== RUN   TestCoverageRawEquivalent
+--- PASS: TestCoverageRawEquivalent (0.26s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.965s

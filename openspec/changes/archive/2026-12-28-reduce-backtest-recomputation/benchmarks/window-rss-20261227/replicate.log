@@ -1,0 +1,31 @@
+meter_index_drop_exact 818ce0967483f00f443e5d89f09691d48d8d3594f529c223ece587ec40ac1700
+meter_reuse 76db8f57f6574ed1bdec524bba3db8ea31a45e71992f43a9af4ddd87fbc6db8d
+index_reuse_exact 0877da8b884c3000ba17356d60ede474c455eaf947f2db7d5d644fbf33cfd8fc
+14:09:57 start meter_index_drop_exact:live2
+14:10:21 ok meter_index_drop_exact:live2 21.226 293.875 11008.574 386.0
+14:10:21 start meter_reuse:live3
+14:10:45 ok meter_reuse:live3 21.918 525.656 8946.272 312.0
+14:10:46 start index_reuse_exact:bounded1
+14:11:09 ok index_reuse_exact:bounded1 20.679 368.141 8289.866 298.0
+14:11:09 start meter_index_drop_exact:m3
+14:11:30 ok meter_index_drop_exact:m3 20.811 298.188 10987.587 351.0
+14:11:31 start candidate:tracep1a
+14:11:53 ok candidate:tracep1a 21.805 326.906 11590.564 342.0
+14:11:53 start index_drop_exact:tracep1b
+14:12:15 ok index_drop_exact:tracep1b 20.96 296.344 10987.262 357.0
+14:12:15 start index_drop_exact:tracep2b
+14:12:36 ok index_drop_exact:tracep2b 20.975 297.953 10987.634 348.0
+14:12:36 start candidate:tracep2a
+14:12:58 ok candidate:tracep2a 21.625 328.578 11590.869 334.0
+14:12:59 start candidate:tracep3a
+14:13:21 ok candidate:tracep3a 21.683 324.656 11590.537 340.0
+14:13:21 start index_drop_exact:tracep3b
+14:13:44 ok index_drop_exact:tracep3b 22.89 297.391 10987.677 341.0
+14:13:44 start index_drop_exact:tracep4b
+14:14:08 ok index_drop_exact:tracep4b 23.667 293.562 10987.955 333.0
+14:14:08 start candidate:tracep4a
+14:14:30 ok candidate:tracep4a 21.591 326.391 11590.02 338.0
+14:14:31 start candidate:tracep5a
+14:14:53 ok candidate:tracep5a 21.621 327.0 11590.618 346.0
+14:14:53 start index_drop_exact:tracep5b
+14:15:14 ok index_drop_exact:tracep5b 20.874 299.766 10987.676 348.0

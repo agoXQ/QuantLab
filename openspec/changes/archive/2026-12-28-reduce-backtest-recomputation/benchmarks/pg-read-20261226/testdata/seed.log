@@ -1,0 +1,43 @@
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+INSERT 0 5000
+Time: 11.137 ms
+INSERT 0 1948
+Time: 2.073 ms
+INSERT 0 6960000
+Time: 6994.018 ms (00:06.994)
+CREATE INDEX
+Time: 2916.019 ms (00:02.916)
+CREATE INDEX
+Time: 2230.295 ms (00:02.230)
+VACUUM
+Time: 476.574 ms
+ANALYZE
+Time: 0.576 ms
+ANALYZE
+Time: 1.705 ms
+  count  |    min     |    max     | pg_total_relation_size 
+---------+------------+------------+------------------------
+ 6960000 | 2020-09-01 | 2025-12-31 |             1379508224
+(1 row)
+
+Time: 138.489 ms
+ count 
+-------
+  1304
+(1 row)
+
+Time: 0.663 ms
+ALTER DATABASE
+Time: 0.369 ms
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+32MB
+512MB
+on
+stock_code|1
+trade_date|0.009273415

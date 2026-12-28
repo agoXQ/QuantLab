@@ -1,0 +1,19 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1 -v -run '^TestCoverage(OneReducer|Source|Compatibility|CodeSets)$'
+=== RUN   TestCoverageOneReducer
+--- PASS: TestCoverageOneReducer (0.07s)
+=== RUN   TestCoverageCodeSets
+--- PASS: TestCoverageCodeSets (0.02s)
+=== RUN   TestCoverageCompatibility
+--- PASS: TestCoverageCompatibility (0.04s)
+=== RUN   TestCoverageSource
+=== RUN   TestCoverageSource/codes=3/long=false
+=== RUN   TestCoverageSource/codes=999/long=false
+=== RUN   TestCoverageSource/codes=999/long=true
+=== RUN   TestCoverageSource/codes=1000/long=false
+--- PASS: TestCoverageSource (4.28s)
+    --- PASS: TestCoverageSource/codes=3/long=false (0.00s)
+    --- PASS: TestCoverageSource/codes=999/long=false (0.00s)
+    --- PASS: TestCoverageSource/codes=999/long=true (4.23s)
+    --- PASS: TestCoverageSource/codes=1000/long=false (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	4.901s

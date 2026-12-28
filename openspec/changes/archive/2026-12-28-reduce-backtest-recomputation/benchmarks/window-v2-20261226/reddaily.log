@@ -1,0 +1,24 @@
+=== RUN   TestReplayWindowDifferential
+=== RUN   TestReplayWindowDifferential/ordinary
+    replay_window_pg_test.go:174: ordinary reads with [index daily] disabled: map[batch_calls:3 converted_bars:2892 evaluate_ns:3524505 fallback_evals:242 history_rows:1450 index_rows:2897 ordinary_rows:1447]
+=== RUN   TestReplayWindowDifferential/research
+=== RUN   TestReplayWindowDifferential/research/index
+=== RUN   TestReplayWindowDifferential/research/digest
+=== RUN   TestReplayWindowDifferential/research/carry
+=== RUN   TestReplayWindowDifferential/research/decode
+=== RUN   TestReplayWindowDifferential/research/all
+=== RUN   TestReplayWindowDifferential/research/change-2024-03-01
+=== RUN   TestReplayWindowDifferential/research/change-2024-04-30
+--- FAIL: TestReplayWindowDifferential (0.54s)
+    --- FAIL: TestReplayWindowDifferential/ordinary (0.02s)
+    --- PASS: TestReplayWindowDifferential/research (0.50s)
+        --- PASS: TestReplayWindowDifferential/research/index (0.06s)
+        --- PASS: TestReplayWindowDifferential/research/digest (0.07s)
+        --- PASS: TestReplayWindowDifferential/research/carry (0.07s)
+        --- PASS: TestReplayWindowDifferential/research/decode (0.06s)
+        --- PASS: TestReplayWindowDifferential/research/all (0.07s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-03-01 (0.08s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-04-30 (0.03s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	1.487s
+FAIL

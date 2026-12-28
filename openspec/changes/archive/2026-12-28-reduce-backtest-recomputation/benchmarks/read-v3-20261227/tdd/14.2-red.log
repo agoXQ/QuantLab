@@ -1,0 +1,8 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1  -run '^TestCoverageRaw(Equivalent|Cancel)$'
+--- FAIL: TestCoverageRawEquivalent (0.12s)
+    coverage_raw_test.go:55: expected one complete raw read: map[metadata_field_bytes:18068 metadata_payload_bytes:122172 metadata_queries:1 source_bytes:179676 source_canonical_bytes:179676 source_codes:1001 source_completed:1 source_field_bytes:185686 source_path_packed:1 source_proof_queries:1 source_raw_process_peak:1146880 source_raw_released:1146880 source_raw_reserved:1146880 source_rows:2994 source_scans:1 source_sql:8]
+--- FAIL: TestCoverageRawCancel (0.03s)
+    coverage_raw_test.go:69: cancel leak or secondary query: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_batch_failures:1 source_bytes:23091 source_canonical_bytes:23091 source_codes:128 source_field_bytes:23865 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_raw_process_peak:1146880 source_raw_released:1146880 source_raw_reserved:1146880 source_rows:385 source_scans:1 source_sql:2] err=context canceled
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.581s
+FAIL

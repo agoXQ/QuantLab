@@ -1,0 +1,38 @@
+=== RUN   TestReplayWindowIndex
+--- PASS: TestReplayWindowIndex (0.00s)
+=== RUN   TestReplayWindowHistoryLength
+--- PASS: TestReplayWindowHistoryLength (0.00s)
+=== RUN   TestReplayWindowReference
+--- PASS: TestReplayWindowReference (0.36s)
+=== RUN   TestReplayWindowPrivateHistoryCapacity
+--- PASS: TestReplayWindowPrivateHistoryCapacity (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.729s
+=== RUN   TestReplayWindowObservations
+--- PASS: TestReplayWindowObservations (0.01s)
+=== RUN   TestReplayWindowLifetime
+=== RUN   TestReplayWindowLifetime/normal
+=== RUN   TestReplayWindowLifetime/frozen
+=== RUN   TestReplayWindowLifetime/second_load_cancelled
+2026/12/27 14:31:26 [backtest] diagnostic_id=1dc48a4f-d3bd-4243-8729-704c54f71eee stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowLifetime (0.00s)
+    --- PASS: TestReplayWindowLifetime/normal (0.00s)
+    --- PASS: TestReplayWindowLifetime/frozen (0.00s)
+    --- PASS: TestReplayWindowLifetime/second_load_cancelled (0.00s)
+=== RUN   TestReplayWindowFallback
+=== RUN   TestReplayWindowFallback/archive
+=== RUN   TestReplayWindowFallback/early
+=== RUN   TestReplayWindowFallback/late
+--- PASS: TestReplayWindowFallback (0.02s)
+    --- PASS: TestReplayWindowFallback/archive (0.00s)
+    --- PASS: TestReplayWindowFallback/early (0.00s)
+    --- PASS: TestReplayWindowFallback/late (0.00s)
+=== RUN   TestReplayWindowFirstDifference
+--- PASS: TestReplayWindowFirstDifference (0.01s)
+=== RUN   TestReplayWindowPhases
+2026/12/27 14:31:26 [backtest] diagnostic_id=451f1c7a-40fd-4dcf-b892-9f4e68c4f3a2 stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowPhases (0.00s)
+=== RUN   TestReplayWindowPrivateHistory
+--- PASS: TestReplayWindowPrivateHistory (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.544s

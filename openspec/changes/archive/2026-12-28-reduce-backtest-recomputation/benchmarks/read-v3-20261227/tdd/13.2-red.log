@@ -1,0 +1,6 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1  -run '^TestCoveragePackedSlices$'
+--- FAIL: TestCoveragePackedSlices (0.22s)
+    coverage_batch_test.go:52: need 41 disjoint queries and one completed coverage: map[source_bytes:923995 source_rows:15486 source_scans:1]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.713s
+FAIL

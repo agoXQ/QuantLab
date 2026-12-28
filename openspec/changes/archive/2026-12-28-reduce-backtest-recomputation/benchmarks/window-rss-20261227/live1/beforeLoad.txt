@@ -1,0 +1,22 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:05pm (CST)
+Showing nodes accounting for 61.93MB, 96.12% of 64.44MB total
+Showing top 16 nodes out of 112
+      flat  flat%   sum%        cum   cum%
+   49.44MB 76.73% 76.73%    49.44MB 76.73%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.retainReplayHistory /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:884
+    2.31MB  3.59% 80.32%     2.31MB  3.59%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+       2MB  3.11% 83.43%        2MB  3.11%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+    1.50MB  2.33% 85.76%     1.50MB  2.33%  encoding/gob.decString /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:423
+    1.04MB  1.61% 87.38%     1.04MB  1.61%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).save /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/window.go:172
+    0.55MB  0.86% 88.23%     0.55MB  0.86%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:555
+    0.54MB  0.84% 89.07%     0.54MB  0.84%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).startTail /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/window.go:159
+    0.52MB  0.81% 89.88%     0.52MB  0.81%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.retainReplayHistory /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:869
+    0.51MB  0.79% 90.68%     0.51MB  0.79%  github.com/agoXQ/QuantLab/app/backtest/pb.init /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/pb/backtest.pb.go:5676
+    0.50MB  0.78% 91.46%     0.50MB  0.78%  reflect.addReflectOff /Users/agoxq/sdk/go1.25.0/src/runtime/runtime1.go:748
+    0.50MB  0.78% 92.24%     0.50MB  0.78%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+    0.50MB  0.78% 93.01%     0.50MB  0.78%  slices.Clone[go.shape.[]github.com/agoXQ/QuantLab/app/backtest/domain/executor.Signal,go.shape.struct { StockCode string; Action github.com/agoXQ/QuantLab/app/backtest/domain/executor.SignalAction; Score float64 }] /Users/agoxq/sdk/go1.25.0/src/slices/slices.go:360
+    0.50MB  0.78% 93.79%     0.50MB  0.78%  runtime.gcBgMarkWorker /Users/agoxq/sdk/go1.25.0/src/runtime/mgc.go:1435
+    0.50MB  0.78% 94.57%     0.50MB  0.78%  runtime.malg /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:5123
+    0.50MB  0.78% 95.34%     0.50MB  0.78%  google.golang.org/protobuf/internal/impl.legacyLoadMessageInfo /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/protobuf@v1.36.11/internal/impl/legacy_message.go:55
+    0.50MB  0.78% 96.12%     0.50MB  0.78%  k8s.io/api/authorization/v1beta1.init /Users/agoxq/Documents/GoPath/pkg/mod/k8s.io/api@v0.29.3/authorization/v1beta1/types_swagger_doc_generated.go:167

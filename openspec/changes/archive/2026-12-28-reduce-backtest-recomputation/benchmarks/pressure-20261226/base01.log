@@ -1,0 +1,35 @@
+start 2026-12-26T12:18:48Z base01 base 5000 2021-01-01 2025-12-31 batch 1 2
+=== RUN   TestReplayServiceBench
+PRESS begin 1 batch
+{"@timestamp":"2026-12-26T20:19:50.495+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=34.6Mi, TotalAlloc=19257.2Mi, Sys=91.7Mi, NumGC=1287","level":"stat"}
+PRESS ready 5 114113141584 map[blocks:310 source_bytes:2727497600 source_rows:68200000 source_scans:10 unary_preflights:5]
+PRESS submitted 5 114231013125
+{"@timestamp":"2026-12-26T20:20:50.496+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=220.3Mi, TotalAlloc=50774.5Mi, Sys=356.7Mi, NumGC=2597","level":"stat"}
+PRESS report 1 131894372875
+PRESS report 2 149303532750
+PRESS report 3 166921370709
+{"@timestamp":"2026-12-26T20:21:50.496+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=193.9Mi, TotalAlloc=183789.4Mi, Sys=421.3Mi, NumGC=3743","level":"stat"}
+PRESS report 4 184530839167
+PRESS report 5 202003564917
+REPLAY_SAMPLE {"allocated_bytes":242107886400,"binary_sha256":"b8f031e3158ef35c99ff22b326f09642cc57466062cdc332051d0b6b31791aaa","counters":{"blocks":310,"converted_bars":195600000,"ma_points":195600000,"persisted_bytes":60200871,"raw_retained":0,"source_bytes":2727497600,"source_rows":68200000,"source_scans":10,"spool_bytes":0,"unary_preflights":5},"duplicate_charges":0,"elapsed_ns":202003568542,"end":"2025-12-31","failures":[],"input_digest":"4ec32cd7e26872df97e64b729f3b842f93c593a7b535ee0217ecfb4f53845f34","ok":true,"operation_ids":["113e5c87-854b-4869-8a97-99c6a3da5710","360aa793-223f-4c63-bfbd-2b9c358ed419","0ffa1ae1-ba3d-4745-b41a-0e37bab38d9a","76da6cc4-50b7-4575-96d8-0533364afc25","1422e33e-ee95-4352-a8d4-1a42c5a5e9ed"],"order":2,"output_digest":"d516a0a1bcf01b96f7239e162718d90ecc143ed6d9c2fa5011335d6c80ba36ec","pair":1,"process":"29bf340a-44cd-4a46-94d6-2a52d575142f","profile":"diagnostic","reports":5,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":498991104,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"slot_1_table_0":1304,"slot_1_table_1":20,"slot_1_table_2":20,"slot_1_table_3":1304,"slot_1_table_4":1,"slot_2_table_0":1304,"slot_2_table_1":19,"slot_2_table_2":19,"slot_2_table_3":1304,"slot_2_table_4":1,"slot_3_table_0":1304,"slot_3_table_1":15,"slot_3_table_2":15,"slot_3_table_3":1304,"slot_3_table_4":1,"slot_4_table_0":1304,"slot_4_table_1":11,"slot_4_table_2":11,"slot_4_table_3":1304,"slot_4_table_4":1,"stages":{"evaluate":57561229163,"load":22412726754,"match":45851292,"persist":3941510541,"preload":0,"preparation":114113141584,"queue":22347083,"readable":334707667,"verify":3396070167},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":5500,"manifests":0,"outputs":13157993,"physical":51855360,"previews":1080,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":450560,"previews":0,"raw":0},"completed":{"blocks":46598933,"jobs":5500,"manifests":195845,"outputs":13157993,"physical":51855360,"previews":242600,"raw":47036311}},"submitted":5,"version":"base","workload":"batch","workload_size":5000}
+--- PASS: TestReplayServiceBench (202.66s)
+PASS
+      204.76 real       189.33 user        12.85 sys
+           499056640  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              141094  page reclaims
+                 586  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               39980  messages sent
+             1082503  messages received
+               39046  signals received
+                9172  voluntary context switches
+             2456626  involuntary context switches
+       2777601378602  instructions retired
+        765793829756  cycles elapsed
+           408060888  peak memory footprint
+finish 2026-12-26T12:22:13Z

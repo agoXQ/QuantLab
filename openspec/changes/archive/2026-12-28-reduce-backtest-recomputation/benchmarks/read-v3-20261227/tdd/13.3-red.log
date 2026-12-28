@@ -1,0 +1,14 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1  -run '^TestCoverage(Partial|Cursor)Failure$'
+--- FAIL: TestCoveragePartialFailure (0.05s)
+    --- FAIL: TestCoveragePartialFailure/sink (0.03s)
+        coverage_failure_test.go:39: continued partial scan: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_bytes:23091 source_canonical_bytes:23091 source_codes:128 source_field_bytes:23865 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_rows:385 source_scans:1 source_sql:2] rows=385 err=disk failure
+    --- FAIL: TestCoveragePartialFailure/cancel (0.03s)
+        coverage_failure_test.go:39: continued partial scan: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_bytes:25597 source_canonical_bytes:25597 source_codes:128 source_field_bytes:26455 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_rows:429 source_scans:1 source_sql:2] rows=429 err=context canceled
+--- FAIL: TestCoverageCursorFailure (0.02s)
+    --- FAIL: TestCoverageCursorFailure/next (0.01s)
+        coverage_failure_test.go:142: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_bytes:0 source_canonical_bytes:0 source_codes:128 source_field_bytes:774 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_rows:0 source_scans:1 source_sql:2] next fault
+    --- FAIL: TestCoverageCursorFailure/close (0.01s)
+        coverage_failure_test.go:142: map[metadata_field_bytes:18000 metadata_payload_bytes:122000 metadata_queries:1 source_bytes:0 source_canonical_bytes:0 source_codes:128 source_field_bytes:1536 source_invalid:1 source_path_packed:1 source_proof_queries:1 source_rows:0 source_scans:1 source_sql:2] close fault
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.826s
+FAIL

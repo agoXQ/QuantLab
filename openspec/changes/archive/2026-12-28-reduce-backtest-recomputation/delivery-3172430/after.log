@@ -1,0 +1,32 @@
+2026-12-28T16:54:46+08:00
+running backtest 4014528 08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341
+running mcp 4014841 093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+Preflight HTTP/2 200  grpc-status: 7 
+PreflightBatch HTTP/2 200  grpc-status: 7 
+AcknowledgePreview HTTP/2 200  grpc-status: 7 
+MainPID=4014528
+NRestarts=0
+MemoryCurrent=266207232
+ActiveState=active
+MainPID=4014841
+NRestarts=0
+MemoryCurrent=9314304
+ActiveState=active
+backtest: OK
+mcp: OK
+internal.conf: OK
+units.tar: OK
+quantlab_backtest.dump: OK
+quantlab_mcp.dump: OK
+64514:1317155 regular file release.tar
+64514:1317156 directory unpack
+3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7  unpack/app/backtest/migrations/0006_preflight_delivery.sql
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  unpack/dist/backtest
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  unpack/dist/mcp
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  unpack/deploy/production/mcp/internal.conf
+2b095cda60e74e73153b6c7e80d9264b37d255d99bd16456365ca35af84fcbbb  release.tar
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 60573986816 10154717184  86% /
+/usr/bin/lsof
+/usr/bin/findmnt

@@ -1,0 +1,181 @@
+.........FF.
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (mode='zero budget')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 193, in test_conserve_work_for_variable_budget
+    validate_window_counters(window(1), reuse=False)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='carry_hits')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='block_misses')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='decodes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='digest_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='payload_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='block_read_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='windows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='index_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='pre_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='publish_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='cache_live_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='cache_peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='cache_process_peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='cache_rejections')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows) (key='raw_retained')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 203, in test_conserve_work_for_variable_budget
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_conserve_work_for_variable_budget (test_replay_bench.Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 205, in test_conserve_work_for_variable_budget
+    validate_window_counters(window(106))
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ordinary_is_not_research (test_replay_bench.Windows) (field='direct_queries')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 217, in test_ordinary_is_not_research
+    validate_window_counters(row | {"counters": bad})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ordinary_is_not_research (test_replay_bench.Windows) (field='batch_calls')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 217, in test_ordinary_is_not_research
+    validate_window_counters(row | {"counters": bad})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ordinary_is_not_research (test_replay_bench.Windows) (field='ordinary_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 217, in test_ordinary_is_not_research
+    validate_window_counters(row | {"counters": bad})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_ordinary_is_not_research (test_replay_bench.Windows) (field='decodes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 217, in test_ordinary_is_not_research
+    validate_window_counters(row | {"counters": bad})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_record_cache_peaks_and_rejections (test_replay_bench.Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 226, in test_record_cache_peaks_and_rejections
+    self.assertEqual(stats.get("cache_peak_bytes"), 16384)
+AssertionError: None != 16384
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.028s
+
+FAILED (failures=22)

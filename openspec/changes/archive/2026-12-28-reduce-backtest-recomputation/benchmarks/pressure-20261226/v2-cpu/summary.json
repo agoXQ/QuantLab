@@ -1,0 +1,139 @@
+{
+  "binary_sha256": "2fcd321382ff909b7292e8ec5d3bf35cf81aaa9e46f1e8088103ee8156215e05",
+  "command_metric": "dispatch to JSON response including fixture and hashing",
+  "end_unix_ns": 1798288323786186000,
+  "expected_trades": 87,
+  "input_digest": "c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379",
+  "levels": [
+    {
+      "command": {
+        "count": 10,
+        "max_ms": 441.601792,
+        "p50_ms": 410.7326045,
+        "p95_ms": 441.601792
+      },
+      "concurrency": 1,
+      "max_dispatch_skew_ns": 0,
+      "measured_peak_rss_bytes": 340623360,
+      "measured_span_ns": 4194455750,
+      "measured_tasks": 10,
+      "ok": true,
+      "peak_rss_bytes": 340623360,
+      "readings": 128,
+      "rounds": 10,
+      "run": {
+        "count": 10,
+        "max_ms": 254.582083,
+        "p50_ms": 232.2320625,
+        "p95_ms": 254.582083
+      },
+      "throughput_tasks_s": 2.3840995342482754,
+      "throughput_with_warmup_tasks_s": 2.0508600873449416,
+      "wall_ns": 4193466418,
+      "warmup_tasks": 1,
+      "warmup_wall_ns": 1169147583
+    },
+    {
+      "command": {
+        "count": 20,
+        "max_ms": 588.915125,
+        "p50_ms": 517.0228125,
+        "p95_ms": 582.836042
+      },
+      "concurrency": 2,
+      "max_dispatch_skew_ns": 4292,
+      "measured_peak_rss_bytes": 758792192,
+      "measured_span_ns": 5284661458,
+      "measured_tasks": 20,
+      "ok": true,
+      "peak_rss_bytes": 758792192,
+      "readings": 140,
+      "rounds": 10,
+      "run": {
+        "count": 20,
+        "max_ms": 353.154084,
+        "p50_ms": 310.432812,
+        "p95_ms": 346.672333
+      },
+      "throughput_tasks_s": 3.7845376016894514,
+      "throughput_with_warmup_tasks_s": 3.7380038485291465,
+      "wall_ns": 5283769999,
+      "warmup_tasks": 2,
+      "warmup_wall_ns": 600832750
+    },
+    {
+      "command": {
+        "count": 40,
+        "max_ms": 884.446667,
+        "p50_ms": 791.8935,
+        "p95_ms": 852.057041
+      },
+      "concurrency": 4,
+      "max_dispatch_skew_ns": 12167,
+      "measured_peak_rss_bytes": 1532215296,
+      "measured_span_ns": 8038103001,
+      "measured_tasks": 40,
+      "ok": true,
+      "peak_rss_bytes": 1532215296,
+      "readings": 208,
+      "rounds": 10,
+      "run": {
+        "count": 40,
+        "max_ms": 528.706708,
+        "p50_ms": 487.446667,
+        "p95_ms": 508.270916
+      },
+      "throughput_tasks_s": 4.976298511604504,
+      "throughput_with_warmup_tasks_s": 4.9842454650287005,
+      "wall_ns": 8036751168,
+      "warmup_tasks": 4,
+      "warmup_wall_ns": 789712625
+    },
+    {
+      "command": {
+        "count": 60,
+        "max_ms": 1083.557458,
+        "p50_ms": 965.763188,
+        "p95_ms": 1080.863417
+      },
+      "concurrency": 6,
+      "max_dispatch_skew_ns": 18833,
+      "measured_peak_rss_bytes": 2358444032,
+      "measured_span_ns": 9941941166,
+      "measured_tasks": 60,
+      "ok": true,
+      "peak_rss_bytes": 2358444032,
+      "readings": 258,
+      "rounds": 10,
+      "run": {
+        "count": 60,
+        "max_ms": 745.820875,
+        "p50_ms": 606.77375,
+        "p95_ms": 718.7995
+      },
+      "throughput_tasks_s": 6.03503873118776,
+      "throughput_with_warmup_tasks_s": 6.021680101759248,
+      "wall_ns": 9938291791,
+      "warmup_tasks": 6,
+      "warmup_wall_ns": 1018455083
+    }
+  ],
+  "mode": "native",
+  "ok": true,
+  "output_digest": "86ec90fae4d1e26b7bb1384e8eaa09200b47160522d8a08906ff8d17962cc375",
+  "percentile_metric": "median and nearest-rank p95",
+  "poll_ns": 40000000,
+  "resource_digest": "d8fea4fd43bd9564122368423f14257e6b5c8f20fc3a82a4d8246004d42afc80",
+  "rounds": 10,
+  "rss_cap_bytes": 3221225472,
+  "run_metric": "Go Run only",
+  "start_unix_ns": 1798288292659428000,
+  "target_levels": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "throughput_metric": "completed tasks per second across measured commands, warmup separate",
+  "unique_validated_operations": 143
+}

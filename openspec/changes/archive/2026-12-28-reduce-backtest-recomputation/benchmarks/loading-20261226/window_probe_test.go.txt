@@ -1,0 +1,118 @@
+package frozen
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	j "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	m "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	vo "github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
+	_ "github.com/lib/pq"
+	"os"
+	"reflect"
+	"testing"
+	"time"
+)
+
+// All data lives in a temporary table in one test transaction.
+func TestWindowProbe(t *testing.T) {
+	db, err := sql.Open("postgres", os.Getenv("QL_TEST_PG"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	tx, err := db.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	exec := func(q string, args ...any) {
+		t.Helper()
+		if _, err := tx.Exec(q, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec("CREATE TEMP TABLE replay_block(digest text primary key,payload bytea not null)")
+	day := func(i int) time.Time { return time.Date(2025, 1, 1+i, 0, 0, 0, 0, time.UTC) }
+	ctx, metrics := replaymetrics.Observe(t.Context())
+	r := reader{source: tx, version: "v"}
+	codes := []string{"a", "b", "c", "none"}
+	all := map[string][]m.Bar{}
+	for start := 0; start < 9; start += 3 {
+		rows := map[string][]m.Bar{}
+		for i := start; i < start+3; i++ {
+			rows["a"] = append(rows["a"], m.Bar{StockCode: "a", TradeDate: day(i), Close: 100 + float64(i), Halted: true, OpeningLimit: 1, Industry: "it", UpperLimit: 110, PreClose: 98, LimitKnown: true, Volume: 32})
+			if i != 4 {
+				rows["b"] = append(rows["b"], m.Bar{StockCode: "b", TradeDate: day(i)})
+			}
+			rows["c"] = append(rows["c"], m.Bar{StockCode: "c", TradeDate: day(i), Open: 1})
+		}
+		for code, v := range rows {
+			all[code] = append(all[code], v...)
+		}
+		data, err := encodeBlock(ctx, &j.BacktestJob{Universe: codes}, day(start), day(start+2), rows)
+		if err != nil {
+			t.Fatal(err)
+		}
+		p := part{day(start), day(start + 2), digest(data)}
+		exec("INSERT INTO replay_block VALUES($1,$2)", p.Digest, data)
+		r.Parts = append(r.Parts, p)
+	}
+	req := func(lo, hi int, pool []string) m.BarsRequest {
+		return m.BarsRequest{StockCodes: pool, Range: vo.DateRange{Start: day(lo), End: day(hi)}, DataVersion: "v"}
+	}
+	check := func(lo, hi int, pool []string) {
+		t.Helper()
+		got, e := r.LoadBars(ctx, req(lo, hi, pool))
+		if e != nil {
+			t.Fatal(e)
+		}
+		want := map[string][]m.Bar{}
+		for _, code := range pool {
+			want[code] = nil
+			for _, b := range all[code] {
+				if !b.TradeDate.Before(day(lo)) && !b.TradeDate.After(day(hi)) {
+					want[code] = append(want[code], b)
+				}
+			}
+		}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("%d..%d got %v want %v", lo, hi, got, want)
+		}
+		if len(got["a"]) > 0 {
+			got["a"][0].Close = -1
+		}
+	}
+	check(0, 3, codes)
+	check(3, 4, codes)
+	check(5, 5, []string{"c", "b"})
+	check(8, 8, codes)
+	check(0, 8, codes)
+	check(0, 0, []string{"a"})
+	check(1, 1, codes)
+	w := req(1, 1, codes)
+	w.DataVersion = "wrong"
+	if _, e := r.LoadBars(ctx, w); !errors.Is(e, changed) {
+		t.Fatal("version", e)
+	}
+	t.Logf("before faults %+v", metrics.Snapshot())
+	exec("UPDATE replay_block SET payload=payload||$1 WHERE digest=$2", []byte{1}, r.Parts[0].Digest)
+	if _, e := r.LoadBars(ctx, req(2, 2, codes)); !errors.Is(e, corrupt) {
+		t.Fatal("hit corruption", e)
+	}
+	if e := r.verify(ctx); !errors.Is(e, corrupt) {
+		t.Fatal("corrupt verify", e)
+	}
+	check(3, 3, codes)
+	exec("DELETE FROM replay_block WHERE digest=$1", r.Parts[1].Digest)
+	if _, e := r.LoadBars(ctx, req(4, 5, codes)); !errors.Is(e, missing) {
+		t.Fatal("missing", e)
+	}
+	check(6, 6, codes)
+	c, cancel := context.WithCancel(ctx)
+	cancel()
+	if _, e := r.LoadBars(c, req(7, 7, codes)); !errors.Is(e, context.Canceled) {
+		t.Fatal("cancel", e)
+	}
+}

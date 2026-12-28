@@ -1,0 +1,294 @@
+{
+  "runs": [
+    [
+      {
+        "name": "base01",
+        "version": "base",
+        "preparation_s": 114.113141584,
+        "rss_mib": 475.875,
+        "pg_container_peak_mib": 2094.859375,
+        "pg_anon_peak_mib": 291.19921875,
+        "counters": {
+          "blocks": 310,
+          "converted_bars": 195600000,
+          "ma_points": 195600000,
+          "persisted_bytes": 60200871,
+          "raw_retained": 0,
+          "source_bytes": 2727497600,
+          "source_rows": 68200000,
+          "source_scans": 10,
+          "spool_bytes": 0,
+          "unary_preflights": 5
+        },
+        "elapsed_s": 202.003568542,
+        "report_times_s": [
+          131.894372875,
+          149.30353275,
+          166.921370709,
+          184.530839167,
+          202.003564917
+        ],
+        "trades": [
+          20,
+          20,
+          19,
+          15,
+          11
+        ],
+        "orders": [
+          20,
+          20,
+          19,
+          15,
+          11
+        ],
+        "stages_s": {
+          "evaluate": 57.561229163,
+          "load": 22.412726754,
+          "match": 0.045851292,
+          "persist": 3.941510541,
+          "preload": 0.0,
+          "preparation": 114.113141584,
+          "queue": 0.022347083,
+          "readable": 0.334707667,
+          "verify": 3.396070167
+        },
+        "allocated_gib": 225.4805400967598
+      },
+      {
+        "name": "cand01",
+        "version": "candidate",
+        "preparation_s": 16.037256125,
+        "rss_mib": 391.5625,
+        "pg_container_peak_mib": 2045.18359375,
+        "pg_anon_peak_mib": 286.1640625,
+        "counters": {
+          "batch_preflights": 1,
+          "block_bytes": 46598933,
+          "block_read_bytes": 1011495895,
+          "block_reads": 1345,
+          "blocks": 62,
+          "compressions": 62,
+          "converted_bars": 0,
+          "fast_evals": 13040,
+          "ma_points": 32600000,
+          "persisted_bytes": 60201817,
+          "raw_retained": 0,
+          "source_bytes": 545499520,
+          "source_rows": 6820000,
+          "source_scans": 1,
+          "spool_bytes": 572388557
+        },
+        "elapsed_s": 61.514098625,
+        "report_times_s": [
+          25.610901125,
+          34.627040584,
+          43.565063167,
+          52.543006417,
+          61.514093125
+        ],
+        "trades": [
+          20,
+          20,
+          19,
+          15,
+          11
+        ],
+        "orders": [
+          20,
+          20,
+          19,
+          15,
+          11
+        ],
+        "stages_s": {
+          "evaluate": 16.220633954,
+          "load": 21.090068461,
+          "match": 0.04469921,
+          "persist": 4.012412751,
+          "preload": 0.0,
+          "preparation": 16.037256125,
+          "queue": 0.016644332,
+          "readable": 0.297212957,
+          "verify": 3.662014124
+        },
+        "allocated_gib": 52.326769821345806
+      }
+    ],
+    [
+      {
+        "name": "base02",
+        "version": "base",
+        "preparation_s": 112.133333708,
+        "rss_mib": 118.3125,
+        "pg_container_peak_mib": 3086.23828125,
+        "pg_anon_peak_mib": 298.125,
+        "counters": {
+          "blocks": 310,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 2727497600,
+          "source_rows": 68200000,
+          "source_scans": 10,
+          "spool_bytes": 0,
+          "unary_preflights": 5
+        }
+      },
+      {
+        "name": "cand02",
+        "version": "candidate",
+        "preparation_s": 18.058688083,
+        "rss_mib": 102.796875,
+        "pg_container_peak_mib": 3108.6640625,
+        "pg_anon_peak_mib": 282.328125,
+        "counters": {
+          "batch_preflights": 1,
+          "block_bytes": 46598933,
+          "block_read_bytes": 232994665,
+          "block_reads": 310,
+          "blocks": 62,
+          "compressions": 62,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 545499520,
+          "source_rows": 6820000,
+          "source_scans": 1,
+          "spool_bytes": 572388557
+        }
+      }
+    ],
+    [
+      {
+        "name": "base03",
+        "version": "base",
+        "preparation_s": 110.110813333,
+        "rss_mib": 117.546875,
+        "pg_container_peak_mib": 3312.16015625,
+        "pg_anon_peak_mib": 301.453125,
+        "counters": {
+          "blocks": 310,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 2727497600,
+          "source_rows": 68200000,
+          "source_scans": 10,
+          "spool_bytes": 0,
+          "unary_preflights": 5
+        }
+      },
+      {
+        "name": "cand03",
+        "version": "candidate",
+        "preparation_s": 18.046189208,
+        "rss_mib": 101.953125,
+        "pg_container_peak_mib": 3193.84765625,
+        "pg_anon_peak_mib": 291.9375,
+        "counters": {
+          "batch_preflights": 1,
+          "block_bytes": 46598933,
+          "block_read_bytes": 232994665,
+          "block_reads": 310,
+          "blocks": 62,
+          "compressions": 62,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 545499520,
+          "source_rows": 6820000,
+          "source_scans": 1,
+          "spool_bytes": 572388557
+        }
+      }
+    ],
+    [
+      {
+        "name": "base04",
+        "version": "base",
+        "preparation_s": 116.124964041,
+        "rss_mib": 118.046875,
+        "pg_container_peak_mib": 3370.0,
+        "pg_anon_peak_mib": 294.9140625,
+        "counters": {
+          "blocks": 310,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 2727497600,
+          "source_rows": 68200000,
+          "source_scans": 10,
+          "spool_bytes": 0,
+          "unary_preflights": 5
+        }
+      },
+      {
+        "name": "cand04",
+        "version": "candidate",
+        "preparation_s": 20.105145,
+        "rss_mib": 102.0625,
+        "pg_container_peak_mib": 3330.0546875,
+        "pg_anon_peak_mib": 287.88671875,
+        "counters": {
+          "batch_preflights": 1,
+          "block_bytes": 46598933,
+          "block_read_bytes": 232994665,
+          "block_reads": 310,
+          "blocks": 62,
+          "compressions": 62,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 545499520,
+          "source_rows": 6820000,
+          "source_scans": 1,
+          "spool_bytes": 572388557
+        }
+      }
+    ],
+    [
+      {
+        "name": "base05",
+        "version": "base",
+        "preparation_s": 118.153203,
+        "rss_mib": 119.625,
+        "pg_container_peak_mib": 3468.1171875,
+        "pg_anon_peak_mib": 313.21484375,
+        "counters": {
+          "blocks": 310,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 2727497600,
+          "source_rows": 68200000,
+          "source_scans": 10,
+          "spool_bytes": 0,
+          "unary_preflights": 5
+        }
+      },
+      {
+        "name": "cand05",
+        "version": "candidate",
+        "preparation_s": 20.063347167,
+        "rss_mib": 102.0625,
+        "pg_container_peak_mib": 3366.7578125,
+        "pg_anon_peak_mib": 288.15234375,
+        "counters": {
+          "batch_preflights": 1,
+          "block_bytes": 46598933,
+          "block_read_bytes": 232994665,
+          "block_reads": 310,
+          "blocks": 62,
+          "compressions": 62,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "source_bytes": 545499520,
+          "source_rows": 6820000,
+          "source_scans": 1,
+          "spool_bytes": 572388557
+        }
+      }
+    ]
+  ],
+  "median_preparation_s": [
+    114.113141584,
+    18.058688083
+  ],
+  "preparation_ratio": 0.1582524837396295,
+  "elapsed_ratio": 0.30451986105488116,
+  "rss_ratio": 0.8228263724717625
+}

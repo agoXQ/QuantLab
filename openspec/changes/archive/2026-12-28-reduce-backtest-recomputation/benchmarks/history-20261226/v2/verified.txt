@@ -1,0 +1,16 @@
+input_digest c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379
+output_digest 86ec90fae4d1e26b7bb1384e8eaa09200b47160522d8a08906ff8d17962cc375
+ordered_signal_digest fa8e63b16782377fa6d88c557c18360f34b7e8cb2522fefd861e8dd656c80f39
+ordered_trace_digest 6afb78c86626aa78ae7f6f681e2b9866d3fa957c2445e23a194039bc67bc510a
+signal_count 220720
+evaluations 163
+portfolios 120
+orders 108
+trades 87
+cold base median_ms=1815.30 max_MiB=404.17 alloc_GiB=5.189 signal_observer_median_ms=0.641 post_run_digest_ms=41.615 warmup_ms=0.00
+cold candidate median_ms=246.07 max_MiB=285.75 alloc_GiB=0.339 signal_observer_median_ms=0.752 post_run_digest_ms=39.159 warmup_ms=0.00
+cold elapsed=13.555% peak=70.700%
+warm base median_ms=1713.23 max_MiB=456.03 alloc_GiB=5.189 signal_observer_median_ms=0.577 post_run_digest_ms=40.648 warmup_ms=1811.75
+warm candidate median_ms=232.05 max_MiB=314.20 alloc_GiB=0.339 signal_observer_median_ms=0.615 post_run_digest_ms=38.172 warmup_ms=226.18
+warm elapsed=13.545% peak=68.899%
+V2-only pair and threshold checks passed. No decision for the remaining workloads.

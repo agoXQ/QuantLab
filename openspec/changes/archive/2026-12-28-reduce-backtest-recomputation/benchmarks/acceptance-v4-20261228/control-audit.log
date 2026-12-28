@@ -1,0 +1,15 @@
+control failed ['ordinary/cold: rss_bytes'] []
+ordinary/cold ['rss_bytes'] False
+ordinary/warm [] False
+research/cold [] False
+research/warm [] False
+batch/cold [] False
+batch/warm [] False
+inputs and outputs
+formal 66 154 56665 0.49649 0.0002583600512979789 Counter({5166: 66})
+increment 66 154 31339 0.27085 0.0005782513172231107 Counter({5166: 66})
+follow1 20 20 3792 0.17576 0.0002908790423190588 Counter({5166: 20})
+isolated 66 154 28122 0.13723 0.00020922718181015654 Counter({5166: 66})
+rsscheck 20 20 3439 0.1135 0.00023737371148468966 Counter({5166: 20})
+unique operations 502
+all observations reproduced

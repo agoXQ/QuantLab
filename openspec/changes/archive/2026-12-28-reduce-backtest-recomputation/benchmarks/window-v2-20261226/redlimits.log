@@ -1,0 +1,7 @@
+--- FAIL: TestWindowDeniesOversizedTailBeforeAllocating (0.04s)
+    window_test.go:367: allocated before checking estimate map[block_read_bytes:283 block_reads:1 blocks:3 cache_live_bytes:1081488 cache_peak_bytes:1081488 cache_process_peak_bytes:1081488 carry_hits:0 compressions:3 decoded:6 decodes:1 gob_ns:90418 inflate_bytes:453 inflate_ns:11583 load_bytes:283 load_reads:1 payload_reads:1 used:2 windows:1]
+--- FAIL: TestSpareIncludedUntilEndWindow (0.00s)
+    window_test.go:382: under-reported spare capacity
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.486s
+FAIL

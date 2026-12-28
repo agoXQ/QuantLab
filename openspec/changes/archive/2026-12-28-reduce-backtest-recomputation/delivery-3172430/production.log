@@ -1,0 +1,75 @@
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+prepare-release b31365866f3fa5e6d78851043af1a20f52c5188f368af383e321446670727c19
+production c3c34fecb4a9c5a1ebf21384ce7f107385dc90797773aee66965140b2dcb512a
+2026-12-28T16:48:57+08:00
+running backtest 3387529 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running mcp 2493150 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+backtest or unclaimed=0 mcp or settlement=0
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+Preflight HTTP/2 200  grpc-status: 7
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED_BASELINE
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+prepare-release b31365866f3fa5e6d78851043af1a20f52c5188f368af383e321446670727c19
+production c3c34fecb4a9c5a1ebf21384ce7f107385dc90797773aee66965140b2dcb512a
+running backtest 3387529 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running mcp 2493150 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+backtest or unclaimed=0 mcp or settlement=0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 59574104064 11154599936  85% /
+pg_dump and full archive read verified quantlab_backtest 213903076
+pg_dump and full archive read verified quantlab_mcp 522590
+backup verified /opt/quantlab/backups/bt-3172430-20261228-01
+BACKUP_OK
+running backtest 3387529 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running mcp 2493150 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+backtest or unclaimed=0 mcp or settlement=0
+STAGED_OK
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+old=62e483567c827f692e1efad228fa04eff9852fad dev=62e483567c827f692e1efad228fa04eff9852fad candidate=3172430f9b3f262324af8fe918dd8daffcce5bc0 reviewed=62e483567c827f692e1efad228fa04eff9852fad
+prepare-release b31365866f3fa5e6d78851043af1a20f52c5188f368af383e321446670727c19
+production c3c34fecb4a9c5a1ebf21384ce7f107385dc90797773aee66965140b2dcb512a
+running backtest 3387529 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running mcp 2493150 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+backtest or unclaimed=0 mcp or settlement=0
+delivery and two valid partial indexes verified
+backtest or unclaimed=0 mcp or settlement=0
+running backtest 3387529 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running backtest 4007941 08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341
+Preflight HTTP/2 200  grpc-status: 7
+delivery and two valid partial indexes verified
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Preflight HTTP/2 200  grpc-status: 7
+PreflightBatch HTTP/2 200  grpc-status: 7
+AcknowledgePreview HTTP/2 200  grpc-status: 7
+backtest or unclaimed=0 mcp or settlement=0
+running mcp 2493150 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+running mcp 4008285 093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+running backtest 4007941 08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341
+running mcp 4008285 093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c
+Preflight HTTP/2 200  grpc-status: 7
+PreflightBatch HTTP/2 200  grpc-status: 7
+AcknowledgePreview HTTP/2 200  grpc-status: 7
+delivery and two valid partial indexes verified
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+MainPID=4007941
+NRestarts=0
+MemoryCurrent=291168256
+ActiveState=active
+Failed to parse timestamp: 2026-12-28T16:50:24+08:00
+HALTED verify 2026-12-28T16:50:45+08:00
+backtest or unclaimed=0 mcp or settlement=0
+running mcp 4008885 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+backtest or unclaimed=0 mcp or settlement=0
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+running backtest 4009091 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+Preflight HTTP/2 200  grpc-status: 7
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+RECOVERED verified original services, no DB restore, additive migration retained
+remote rc=1, phases=['LOCKED_BASELINE', 'BACKUP_OK', 'STAGED_OK']

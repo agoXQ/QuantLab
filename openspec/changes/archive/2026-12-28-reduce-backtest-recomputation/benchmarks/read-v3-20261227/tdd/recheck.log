@@ -1,0 +1,13 @@
+stock/ordinary/cold 0.805 0.974 0.761 0.999 [] []
+stock/ordinary/warm 0.811 0.968 0.751 1.008 [] []
+date/ordinary/cold 0.795 0.974 0.721 1.007 [] []
+date/ordinary/warm 0.78 0.957 0.728 1.003 [] []
+stock/research/cold 1.002 1.045 0.698 0.701 [] []
+stock/research/warm 1.004 0.994 0.694 0.789 [] []
+date/research/cold 0.998 1.063 0.937 0.363 ['CPU direction unstable or within measurement noise'] ['rss_bytes']
+date/research/warm 1.003 1.017 0.883 0.582 [] []
+stock/batch/cold 0.963 1.009 0.755 0.71 [] []
+stock/batch/warm 0.958 0.992 0.751 0.813 [] []
+date/batch/cold 0.999 0.981 0.874 0.358 ['CPU direction unstable or within measurement noise', 'higher mean cores'] []
+date/batch/warm 1.005 1.011 0.887 0.398 [] []
+diagnostic status failed

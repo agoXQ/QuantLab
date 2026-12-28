@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "binding": {
+      "repo": "QuantLab",
+      "change": "reduce-backtest-recomputation",
+      "generation": 2,
+      "base": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+      "path": "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-prod-20261228/QuantLab",
+      "branch": "codex/reduce-backtest-recomputation-2",
+      "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+      "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation",
+      "reason": "QL-BT-20261228-RENEW"
+    },
+    "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+    "tree": "5e6371d5db59f02cae34f79979c788f7430be7bc",
+    "commits": [
+      "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+      "8cb39f47a7c65240841fab6ea1bdf13ff7b5cbcc",
+      "b8c058fcee2be548853caa6e04422581a35ce9b4",
+      "00af0cb492a92545020405ee29f77f48514dc3fe"
+    ],
+    "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  },
+  "source": [
+    "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+    "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+    "0fc5aa01d210d270466836cd9bd6fdb26d9ed660",
+    "0630438680f2b79cf29eb7f9d5bbac037af48dd6"
+  ],
+  "production": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+  "previous": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+  "delta_bytes": 817072,
+  "per_commit_equal": true,
+  "production_delta_equal": true
+}

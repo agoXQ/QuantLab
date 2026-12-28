@@ -1,0 +1,23 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:10pm (CST)
+Showing nodes accounting for 191.51MB, 95.00% of 201.59MB total
+Dropped 129 nodes (cum <= 1.01MB)
+Showing top 16 nodes out of 21
+      flat  flat%   sum%        cum   cum%
+  189.20MB 93.86% 93.86%   189.20MB 93.86%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.indexReplayWindow /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:1509
+    2.31MB  1.15% 95.00%     2.31MB  1.15%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+         0     0% 95.00%   192.26MB 95.37%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).RunQueued /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:203
+         0     0% 95.00%   192.26MB 95.37%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).executeJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:246
+         0     0% 95.00%     2.06MB  1.02%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:593
+         0     0% 95.00%   189.20MB 93.86%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:628
+         0     0% 95.00%     1.52MB  0.75%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*reader).LoadBars /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/store.go:487
+         0     0% 95.00%   192.26MB 95.37%  github.com/agoXQ/QuantLab/app/backtest/tests.(*serviceBench).measure /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/tests/replay_service_bench_test.go:384
+         0     0% 95.00%   192.76MB 95.62%  github.com/agoXQ/QuantLab/app/backtest/tests.TestReplayServiceBench /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/tests/replay_service_bench_test.go:169
+         0     0% 95.00%     2.31MB  1.15%  github.com/agoXQ/QuantLab/app/backtest/tests.newServiceBench.func2 /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/tests/replay_service_bench_test.go:127
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc.(*addrConn).connect /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/clientconn.go:999
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc.(*addrConn).createTransport /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/clientconn.go:1527
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc.(*addrConn).resetTransportAndUnlock /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/clientconn.go:1356
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc.(*addrConn).tryAllAddrs /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/clientconn.go:1473
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc/internal/transport.NewHTTP2Client /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/internal/transport/http2_client.go:224
+         0     0% 95.00%     2.31MB  1.15%  google.golang.org/grpc/internal/transport.dial /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/internal/transport/http2_client.go:179

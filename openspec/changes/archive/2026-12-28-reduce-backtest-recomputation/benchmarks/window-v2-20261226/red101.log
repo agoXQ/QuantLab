@@ -1,0 +1,5 @@
+--- FAIL: TestBoundedGobScratch (0.00s)
+    window_test.go:241: decode allocations 387, control 387
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.627s
+FAIL

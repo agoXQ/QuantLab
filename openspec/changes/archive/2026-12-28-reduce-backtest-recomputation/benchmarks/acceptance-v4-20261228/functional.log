@@ -1,0 +1,44 @@
+Suite, static checks, Python OK
+race OK
+trade trace OK
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/batchlife.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/concurrentlife.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/integration.log:12
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/postbad.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/postmissing.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/posttimeout.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/prebad.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/python.log:0
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/race.log:89
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/realretry.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/revisions.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/strategy.log:11
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/suite.log:0
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/feature/vet.log:0
+REGRESSION_OK
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/activation.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/claim.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:22
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/ma.log:1
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/routes.log:0
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/runner.log:10
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/scenario.log:41
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestClippedOpeningEvidence (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedOpening (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedSourceReplay (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedGroupPublication (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedRejectsChangedSelection (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedRejectsDamagedOutput (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPreparedSupplementAndCancellation (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestOverlappingMarketReads (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestStagedFileLifetime (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPublishChecksConflictingWriter (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowCancelBeforeEOF (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowConcurrentReadersAndLongWarmup (0.02s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowAccounting (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestPublishChecksActualDigest (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestVerifyDigestAndFallback (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowReusesOnlyAdjacentSuffix (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestRecheckCachedWindowFaults (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowDeniesOversizedTailBeforeAllocating (0.00s)
+/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/tdd/extended/frozen.log:--- SKIP: TestWindowBoundToVerifiedUniverse (0.00s)

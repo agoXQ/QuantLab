@@ -1,0 +1,33 @@
+start 2026-12-26T13:02:42Z ref01 candidate 5000 2021-01-01 2025-12-31 batch 1 1
+=== RUN   TestReplayServiceBench
+PRESS begin 1 batch
+PRESS ready 5 18070550209 map[batch_preflights:1 block_bytes:46598933 block_read_bytes:232994665 block_reads:310 blocks:62 compressions:62 source_bytes:545499520 source_rows:6820000 source_scans:1 spool_bytes:572388557]
+PRESS submitted 5 18170030250
+PRESS report 1 27354989125
+PRESS report 2 36429295834
+PRESS report 3 47346939584
+PRESS report 4 56505480084
+{"@timestamp":"2026-12-26T21:03:43.067+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=173.1Mi, TotalAlloc=47313.2Mi, Sys=349.9Mi, NumGC=894","level":"stat"}
+PRESS report 5 66760842834
+REPLAY_SAMPLE {"allocated_bytes":56184883568,"binary_sha256":"eb9d4105afad9fe465f960033a94ad91900d06b4ca975b02faed1f6ed2c4468e","counters":{"batch_preflights":1,"block_bytes":46598933,"block_read_bytes":1011495895,"block_reads":1345,"blocks":62,"compressions":62,"converted_bars":0,"fast_evals":13040,"ma_points":32600000,"persisted_bytes":60201821,"raw_retained":0,"source_bytes":545499520,"source_rows":6820000,"source_scans":1,"spool_bytes":572388557},"duplicate_charges":0,"elapsed_ns":66760847542,"end":"2025-12-31","failures":[],"input_digest":"4ec32cd7e26872df97e64b729f3b842f93c593a7b535ee0217ecfb4f53845f34","ok":true,"operation_ids":["173ec4cc-23da-4242-853c-67498b8f8f46","c1a463f7-21f5-4e1a-b5ca-e3302447098a","435f4c38-2fe5-4c73-abbf-bdec1e87b412","4206baea-5e4e-4daa-b94d-87c810f8968a","3d8630c2-8788-4243-a688-3f6f9f34b9b7"],"order":1,"output_digest":"d516a0a1bcf01b96f7239e162718d90ecc143ed6d9c2fa5011335d6c80ba36ec","pair":1,"process":"2bbec689-7a7b-4f53-8c3f-5d9f13252314","profile":"diagnostic","reports":5,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":398180352,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"slot_1_table_0":1304,"slot_1_table_1":20,"slot_1_table_2":20,"slot_1_table_3":1304,"slot_1_table_4":1,"slot_2_table_0":1304,"slot_2_table_1":19,"slot_2_table_2":19,"slot_2_table_3":1304,"slot_2_table_4":1,"slot_3_table_0":1304,"slot_3_table_1":15,"slot_3_table_2":15,"slot_3_table_3":1304,"slot_3_table_4":1,"slot_4_table_0":1304,"slot_4_table_1":11,"slot_4_table_2":11,"slot_4_table_3":1304,"slot_4_table_4":1,"stages":{"evaluate":17808098038,"load":22579960419,"match":49812126,"persist":3872680209,"preload":0,"preparation":18070550209,"queue":17463874,"readable":320067542,"verify":3893894083},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":6440,"manifests":0,"outputs":13157993,"physical":52412416,"previews":1090,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":466944,"previews":0,"raw":0},"completed":{"blocks":46598933,"jobs":6440,"manifests":195845,"outputs":13157993,"physical":52412416,"previews":242610,"raw":47036313}},"submitted":5,"version":"candidate","workload":"batch","workload_size":5000}
+--- PASS: TestReplayServiceBench (67.44s)
+PASS
+       68.41 real        50.76 user         4.01 sys
+           398180352  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               59176  page reclaims
+                 683  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+               38901  messages sent
+               95886  messages received
+                8466  signals received
+               20333  voluntary context switches
+              703611  involuntary context switches
+        733093843032  instructions retired
+        210372113917  cycles elapsed
+           364037008  peak memory footprint
+finish 2026-12-26T13:03:50Z

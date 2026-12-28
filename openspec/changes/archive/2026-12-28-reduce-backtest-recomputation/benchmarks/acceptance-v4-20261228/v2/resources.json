@@ -1,0 +1,13 @@
+{
+  "backend": "single in-process engine",
+  "database": null,
+  "env": {
+    "GOGC": "100",
+    "GOMAXPROCS": "6",
+    "GOMEMLIMIT": "2600MiB",
+    "GOTOOLCHAIN": "go1.25.0"
+  },
+  "memory": "RUSAGE_SELF Maxrss in bytes. Sampled after each trace digest, before stdout. Cumulative across warm process.",
+  "mode": "native",
+  "resources": "darwin arm64 go1.25.0 10 6 100 2600MiB"
+}

@@ -1,0 +1,10 @@
+=== RUN   TestHistoryNegativeControl
+--- PASS: TestHistoryNegativeControl (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.453s
+=== RUN   TestHistoryObservationParity
+    history_accept_test.go:24: trace={Signal:ac927887b9beb96d1e81d70bea8300890fc39c7a25a77080c6ed0bf4dc3c9c25 Trace:16b4efd3b041736900425ee54545d17bed3fa7ca907550fe606cca413697394b Days:120 Evaluations:163 Raw:2352 Decisions:2352 Orders:108 Trades:87 ObservedNS:1043831 Err:}
+    history_accept_test.go:24: trace={Signal:ac927887b9beb96d1e81d70bea8300890fc39c7a25a77080c6ed0bf4dc3c9c25 Trace:16b4efd3b041736900425ee54545d17bed3fa7ca907550fe606cca413697394b Days:120 Evaluations:163 Raw:2352 Decisions:2352 Orders:108 Trades:87 ObservedNS:769592 Err:}
+--- PASS: TestHistoryObservationParity (0.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.871s

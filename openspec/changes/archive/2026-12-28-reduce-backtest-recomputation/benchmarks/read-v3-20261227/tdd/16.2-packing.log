@@ -1,0 +1,16 @@
+=== RUN   TestColdPacking
+--- PASS: TestColdPacking (0.00s)
+=== RUN   TestCoveragePackedSlices
+--- PASS: TestCoveragePackedSlices (0.25s)
+=== RUN   TestCoveragePackedGuard
+--- PASS: TestCoveragePackedGuard (0.10s)
+=== RUN   TestCoveragePackedRevision
+--- PASS: TestCoveragePackedRevision (0.07s)
+=== RUN   TestCoveragePackedPlan
+--- PASS: TestCoveragePackedPlan (0.06s)
+=== RUN   TestCoverageOneReducer
+--- PASS: TestCoverageOneReducer (0.04s)
+=== RUN   TestCoverageRawEquivalent
+--- PASS: TestCoverageRawEquivalent (0.22s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	1.181s

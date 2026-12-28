@@ -1,0 +1,266 @@
+{
+  "kind": "isolated SQL only",
+  "groups": {
+    "stock": {
+      "legacy": {
+        "plans": [
+          {
+            "from": 0,
+            "query": 0,
+            "to": 5000,
+            "window": 0,
+            "duration_ms": 4331.875,
+            "temp_written_blocks": 154456,
+            "temp_read_blocks": 117771,
+            "shared_hits": 16,
+            "shared_reads": 99486,
+            "market_scans": [
+              {
+                "node": "Seq Scan",
+                "loops": 3,
+                "rows_per_loop": 2273333
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "external merge"
+            ]
+          }
+        ],
+        "rounds": 4,
+        "queries": 1,
+        "rows": 6820000,
+        "elapsed_s_median": 6.5554544375,
+        "cpu_s_median": 12.239906,
+        "cpu_s_total": 49.119733,
+        "anon_peak": 312418304,
+        "anon_shmem_peak": 889790464,
+        "container_peak": 4294967296,
+        "client_sampled_peak": 22183936,
+        "temp_peak": 970039296,
+        "temp_files": 24,
+        "temp_writes": 3873603584
+      },
+      "packed": {
+        "plans": [
+          {
+            "from": 0,
+            "query": 0,
+            "to": 91,
+            "window": 0,
+            "duration_ms": 71.692,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 266,
+            "shared_reads": 2300,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 2457,
+            "query": 27,
+            "to": 2548,
+            "window": 0,
+            "duration_ms": 59.263,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 267,
+            "shared_reads": 2299,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 4914,
+            "query": 54,
+            "to": 5000,
+            "window": 0,
+            "duration_ms": 56.659,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 352,
+            "shared_reads": 2075,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 39101
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          }
+        ],
+        "rounds": 4,
+        "queries": 55,
+        "rows": 6820000,
+        "elapsed_s_median": 5.887586354,
+        "cpu_s_median": 9.309501,
+        "cpu_s_total": 37.112497,
+        "anon_peak": 69615616,
+        "anon_shmem_peak": 647831552,
+        "container_peak": 3228823552,
+        "client_sampled_peak": 23773184,
+        "temp_peak": 0,
+        "temp_files": 0,
+        "temp_writes": 0,
+        "ratios_to_legacy": {
+          "anon_peak": 0.2228282245588274,
+          "anon_shmem_peak": 0.7280720329230231,
+          "cpu_s_total": 0.7555516842894892,
+          "elapsed_s_median": 0.8981202462975703
+        }
+      }
+    },
+    "date": {
+      "legacy": {
+        "plans": [
+          {
+            "from": 0,
+            "query": 0,
+            "to": 5000,
+            "window": 0,
+            "duration_ms": 2882.372,
+            "temp_written_blocks": 66794,
+            "temp_read_blocks": 66779,
+            "shared_hits": 49457,
+            "shared_reads": 50045,
+            "market_scans": [
+              {
+                "node": "Seq Scan",
+                "loops": 3,
+                "rows_per_loop": 2273333
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "external merge"
+            ]
+          }
+        ],
+        "rounds": 4,
+        "queries": 1,
+        "rows": 6820000,
+        "elapsed_s_median": 5.519785708,
+        "cpu_s_median": 9.276088,
+        "cpu_s_total": 37.134888,
+        "anon_peak": 1182965760,
+        "anon_shmem_peak": 1760337920,
+        "container_peak": 4294856704,
+        "client_sampled_peak": 21905408,
+        "temp_peak": 547061760,
+        "temp_files": 12,
+        "temp_writes": 2188132352
+      },
+      "packed": {
+        "plans": [
+          {
+            "from": 0,
+            "query": 0,
+            "to": 91,
+            "window": 0,
+            "duration_ms": 81.427,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 1447,
+            "shared_reads": 2427,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 2457,
+            "query": 27,
+            "to": 2548,
+            "window": 0,
+            "duration_ms": 107.708,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 2844,
+            "shared_reads": 1030,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 4914,
+            "query": 54,
+            "to": 5000,
+            "window": 0,
+            "duration_ms": 54.199,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 3639,
+            "shared_reads": 0,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 39101
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          }
+        ],
+        "rounds": 4,
+        "queries": 55,
+        "rows": 6820000,
+        "elapsed_s_median": 5.9723448335,
+        "cpu_s_median": 9.781881,
+        "cpu_s_total": 39.210641,
+        "anon_peak": 76464128,
+        "anon_shmem_peak": 654680064,
+        "container_peak": 2864193536,
+        "client_sampled_peak": 23642112,
+        "temp_peak": 0,
+        "temp_files": 0,
+        "temp_writes": 0,
+        "ratios_to_legacy": {
+          "anon_peak": 0.06463765105086389,
+          "anon_shmem_peak": 0.3719059031575028,
+          "cpu_s_total": 1.055897650748267,
+          "elapsed_s_median": 1.0819885317004412
+        }
+      }
+    }
+  },
+  "issues": []
+}

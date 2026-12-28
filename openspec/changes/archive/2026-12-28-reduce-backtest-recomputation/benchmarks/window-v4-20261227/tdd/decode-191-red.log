@@ -1,0 +1,42 @@
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+    segments_test.go:205: window admission want true, charge 0, stats {FromDay:20250102 ToDay:20250104 Stocks:3 Rows:3 Capacity:3 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:0 Misses:0 Allocations:3 Parts:3 Segments:3 Moved:3 Materialized:3 Buffered:0 Slots:0 Reserved:0 Reason:0}
+=== RUN   TestSegmentAdmission/four
+    segments_test.go:205: window admission want true, charge 0, stats {FromDay:20250102 ToDay:20250105 Stocks:3 Rows:4 Capacity:4 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:0 Misses:0 Allocations:4 Parts:4 Segments:4 Moved:6 Materialized:4 Buffered:0 Slots:0 Reserved:0 Reason:0}
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+    segments_test.go:205: window admission want true, charge 0, stats {FromDay:20250102 ToDay:20250104 Stocks:3 Rows:3 Capacity:3 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:0 Misses:0 Allocations:3 Parts:3 Segments:3 Moved:3 Materialized:3 Buffered:0 Slots:0 Reserved:0 Reason:0}
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+    segments_test.go:205: window admission want true, charge 0, stats {FromDay:20250102 ToDay:20250105 Stocks:3 Rows:4 Capacity:4 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:0 Misses:0 Allocations:4 Parts:4 Segments:4 Moved:6 Materialized:4 Buffered:0 Slots:0 Reserved:0 Reason:0}
+=== RUN   TestSegmentAdmission/subset
+    segments_test.go:205: window admission want true, charge 0, stats {FromDay:20250103 ToDay:20250105 Stocks:3 Rows:3 Capacity:3 OldRefs:0 Copied:0 Shared:0 Verified:0 Built:0 Misses:0 Allocations:3 Parts:3 Segments:3 Moved:3 Materialized:3 Buffered:0 Slots:0 Reserved:0 Reason:0}
+--- FAIL: TestSegmentAdmission (0.02s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- FAIL: TestSegmentAdmission/three (0.00s)
+    --- FAIL: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- FAIL: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- FAIL: TestSegmentAdmission/reordered (0.00s)
+    --- FAIL: TestSegmentAdmission/subset (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.469s
+FAIL

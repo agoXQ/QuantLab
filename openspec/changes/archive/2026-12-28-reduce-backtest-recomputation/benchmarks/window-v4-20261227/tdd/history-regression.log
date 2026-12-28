@@ -1,0 +1,54 @@
+test_commit_and_exports (test_replay_history.HistoryProtocol) ... ok
+test_disable_wrong_counts_and_wrong_baseline (test_replay_history.HistoryProtocol) ... ok
+test_failure_and_absence (test_replay_history.HistoryProtocol) ... ok
+test_formal_limits_unchanged (test_replay_history.HistoryProtocol) ... ok
+test_missing_or_mislabeled_evidence (test_replay_history.HistoryProtocol) ... ok
+test_no_protocol_downgrade (test_replay_history.HistoryProtocol) ... ok
+test_separate_modes (test_replay_history.HistoryProtocol) ... ok
+test_cli_reports (test_replay_history.HistoryV4) ... ok
+test_no_synthetic_or_missing_inputs (test_replay_history.HistoryV4) ... ok
+test_no_v2_or_v3_relabel (test_replay_history.HistoryV4) ... ok
+test_old_entrypoints_cannot_skip_external_commit (test_replay_history.HistoryV4) ... ok
+test_reviewed_version_and_distinct_reports (test_replay_history.HistoryV4) ... ok
+test_summary_objects_and_synthetic_logs_are_not_samples (test_replay_history.HistoryV4) ... ok
+test_unrounded_formal_thresholds (test_replay_history.HistoryV4) ... ok
+test_wrong_candidate_or_edited_export (test_replay_history.HistoryV4) ... ok
+test_diagnostic_cannot_approve (test_replay_bench.Budget) ... ok
+test_percentages_inclusive (test_replay_bench.Budget) ... ok
+test_refuse_incomplete_resource_and_result_manifest (test_replay_bench.Budget) ... ok
+test_single_outlier_and_missing_evidence (test_replay_bench.Budget) ... ok
+test_cannot_skip_manifest_evidence_when_iterating (test_replay_bench.Formal) ... ok
+test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal) ... ok
+test_incremental_can_never_grant_acceptance (test_replay_bench.Formal) ... ok
+test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal) ... ok
+test_reject_unsealed_synthetic_or_incomplete_evidence (test_replay_bench.Formal) ... ok
+test_single_component_ablation (test_replay_bench.Formal) ... ok
+test_requires_complete_matched_runs (test_replay_bench.Pairs) ... ok
+test_reject_shortcuts (test_replay_bench.Samples) ... ok
+test_group_max_and_simultaneous_peaks (test_replay_bench.Sampling) ... ok
+test_missing_samples_and_mixed_conditions (test_replay_bench.Sampling) ... ok
+test_preserve_slow_sample_and_refuse_failed_diagnostic (test_replay_bench.Sampling) ... ok
+test_conserve_work_for_variable_budget (test_replay_bench.Windows) ... ok
+test_ordinary_is_not_research (test_replay_bench.Windows) ... ok
+test_ordinary_rejects_cross_group_reads (test_replay_bench.Windows) ... ok
+test_record_cache_peaks_and_rejections (test_replay_bench.Windows) ... ok
+test_rejections_and_spare_high_water (test_replay_bench.Windows) ... ok
+test_budget (test_replay_read_bench.IncrementalTests) ... ok
+test_changed_inputs (test_replay_read_bench.IncrementalTests) ... ok
+test_concurrency_must_match_worker_measurements (test_replay_read_bench.IncrementalTests) ... ok
+test_invalid (test_replay_read_bench.IncrementalTests) ... ok
+test_reconstruct_pool_instead_of_trusting_tags (test_replay_read_bench.IncrementalTests) ... ok
+test_resources (test_replay_read_bench.IncrementalTests) ... ok
+test_trace_required_on_both_versions_and_preload (test_replay_read_bench.IncrementalTests) ... ok
+test_broken_increment (test_replay_read_bench.WindowIncrement) ... ok
+test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) ... ok
+test_accounting (test_replay_profile.ProfileTests) ... ok
+test_incomplete (test_replay_profile.ProfileTests) ... ok
+test_short_spill (test_replay_profile.ProfileTests) ... ok
+test_unlinked (test_replay_profile.ProfileTests) ... ok
+test_both_executors_preheated_once_before_first_measured_pair (test_replay_ma_pairs.Warmup) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.830s
+
+OK

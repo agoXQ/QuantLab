@@ -1,0 +1,38 @@
+replay_bench.py exit 0
+passed [] 8
+batch base 11 samples observed_ms 6057.35 inside_elapsed_pct 0.218
+batch candidate 11 samples observed_ms 5028.47 inside_elapsed_pct 0.658
+research base 11 samples observed_ms 1130.51 inside_elapsed_pct 0.22
+research candidate 11 samples observed_ms 943.05 inside_elapsed_pct 0.311
+ordinary base 11 samples observed_ms 1068.53 inside_elapsed_pct 0.338
+ordinary candidate 11 samples observed_ms 988.65 inside_elapsed_pct 0.564
+66 worker traces checked (not an acceptance decision)
+input_digest c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379
+output_digest 86ec90fae4d1e26b7bb1384e8eaa09200b47160522d8a08906ff8d17962cc375
+ordered_signal_digest fa8e63b16782377fa6d88c557c18360f34b7e8cb2522fefd861e8dd656c80f39
+ordered_trace_digest 6afb78c86626aa78ae7f6f681e2b9866d3fa957c2445e23a194039bc67bc510a
+signal_count 220720
+evaluations 163
+portfolios 120
+orders 108
+trades 87
+cold base median_ms=1815.30 max_MiB=404.17 alloc_GiB=5.189 signal_observer_median_ms=0.641 post_run_digest_ms=41.615 warmup_ms=0.00
+cold candidate median_ms=246.07 max_MiB=285.75 alloc_GiB=0.339 signal_observer_median_ms=0.752 post_run_digest_ms=39.159 warmup_ms=0.00
+cold elapsed=13.555% peak=70.700%
+warm base median_ms=1713.23 max_MiB=456.03 alloc_GiB=5.189 signal_observer_median_ms=0.577 post_run_digest_ms=40.648 warmup_ms=1811.75
+warm candidate median_ms=232.05 max_MiB=314.20 alloc_GiB=0.339 signal_observer_median_ms=0.615 post_run_digest_ms=38.172 warmup_ms=226.18
+warm elapsed=13.545% peak=68.899%
+V2-only pair and threshold checks passed. No decision for the remaining workloads.
+samples 66 PG readings 19120 reports 154
+batch/cold base 5 elapsed=262.857 rss=475.969 cpu=145.877 cpu_total=712.727 cores=0.551 p95_cores=3.006 db_peak=3958.406 anon_shmem=878.727 cpu_prep=135.063 db_tmp=777.195 max_gap_ms=345.871
+batch/cold candidate 5 elapsed=70.558 rss=379.609 cpu=23.000 cpu_total=112.413 cores=0.319 p95_cores=2.983 db_peak=3795.691 anon_shmem=836.453 cpu_prep=16.622 db_tmp=775.133 max_gap_ms=285.250
+batch/warm base 5 elapsed=227.823 rss=474.922 cpu=124.395 cpu_total=810.977 cores=0.546 p95_cores=3.006 db_peak=3899.309 anon_shmem=1008.855 cpu_prep=114.464 db_tmp=775.828 max_gap_ms=453.431
+batch/warm candidate 5 elapsed=66.808 rss=368.531 cpu=21.417 cpu_total=130.479 cores=0.317 p95_cores=2.976 db_peak=4095.270 anon_shmem=1007.617 cpu_prep=15.250 db_tmp=777.109 max_gap_ms=278.814
+research/cold base 5 elapsed=46.511 rss=459.672 cpu=24.557 cpu_total=124.547 cores=0.532 p95_cores=2.998 db_peak=3745.996 anon_shmem=827.211 cpu_prep=22.148 db_tmp=778.195 max_gap_ms=386.877
+research/cold candidate 5 elapsed=27.391 rss=362.141 cpu=14.334 cpu_total=72.512 cores=0.528 p95_cores=3.008 db_peak=3767.863 anon_shmem=819.199 cpu_prep=13.349 db_tmp=776.422 max_gap_ms=279.905
+research/warm base 5 elapsed=46.523 rss=491.141 cpu=25.768 cpu_total=149.178 cores=0.534 p95_cores=3.003 db_peak=3777.648 anon_shmem=975.320 cpu_prep=22.262 db_tmp=775.352 max_gap_ms=281.146
+research/warm candidate 5 elapsed=27.593 rss=372.125 cpu=14.827 cpu_total=89.514 cores=0.540 p95_cores=3.036 db_peak=3771.262 anon_shmem=1012.324 cpu_prep=13.697 db_tmp=775.445 max_gap_ms=266.021
+ordinary/cold base 5 elapsed=28.518 rss=437.391 cpu=10.501 cpu_total=52.530 cores=0.368 p95_cores=0.915 db_peak=3016.652 anon_shmem=565.625 cpu_prep=0.000 db_tmp=0.000 max_gap_ms=279.625
+ordinary/cold candidate 5 elapsed=15.743 rss=377.953 cpu=8.626 cpu_total=42.975 cores=0.544 p95_cores=0.815 db_peak=3037.812 anon_shmem=564.641 cpu_prep=0.000 db_tmp=0.000 max_gap_ms=261.591
+ordinary/warm base 5 elapsed=28.815 rss=449.547 cpu=10.474 cpu_total=63.321 cores=0.365 p95_cores=0.910 db_peak=3150.699 anon_shmem=585.320 cpu_prep=0.000 db_tmp=0.000 max_gap_ms=267.539
+ordinary/warm candidate 5 elapsed=15.857 rss=393.812 cpu=8.591 cpu_total=52.239 cores=0.541 p95_cores=0.814 db_peak=3155.152 anon_shmem=586.547 cpu_prep=0.000 db_tmp=0.000 max_gap_ms=261.785

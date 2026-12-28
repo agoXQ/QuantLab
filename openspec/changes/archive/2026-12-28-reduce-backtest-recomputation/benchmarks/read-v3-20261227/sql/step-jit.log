@@ -1,0 +1,13 @@
+SQL worker c4587967d59d7d8ecb94bd30ee7ac1cc3c89d7c200db765fb981cfc5041ffb1f
+=== RUN   TestV3SourceQueries
+stock 1 packed sql 55 elapsed 6.03 cpu 8.601 anon MiB 39.86 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 1 packed sql 55 elapsed 5.532 cpu 8.014 anon MiB 47.48 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 2 packed sql 55 elapsed 5.433 cpu 7.882 anon MiB 39.95 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 2 packed sql 55 elapsed 5.503 cpu 8.19 anon MiB 47.46 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock packed 3 plans
+=== RUN   TestV3SourceQueries
+date packed 3 plans

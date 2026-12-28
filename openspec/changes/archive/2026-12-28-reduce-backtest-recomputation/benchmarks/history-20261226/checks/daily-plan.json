@@ -1,0 +1,267 @@
+{
+  "label": "daily",
+  "plan": {
+    "Node Type": "Sort",
+    "Actual Rows": 7680,
+    "Actual Loops": 1,
+    "Sort Method": "quicksort",
+    "Sort Space Used": 1056,
+    "Sort Space Type": "Memory",
+    "Temp Read Blocks": 0,
+    "Temp Written Blocks": 0,
+    "Shared Hit Blocks": 296,
+    "Shared Read Blocks": 410,
+    "Plans": [
+      {
+        "Node Type": "Result",
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Shared Hit Blocks": 28,
+        "Shared Read Blocks": 2,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Shared Hit Blocks": 28,
+            "Shared Read Blocks": 2,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 25,
+                "Shared Read Blocks": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 3,
+                    "Shared Read Blocks": 0,
+                    "Relation Name": "pg_class",
+                    "Index Name": "pg_class_oid_index"
+                  },
+                  {
+                    "Node Type": "Seq Scan",
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 4,
+                    "Shared Read Blocks": 0,
+                    "Relation Name": "pg_index"
+                  },
+                  {
+                    "Node Type": "Aggregate",
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 18,
+                    "Shared Read Blocks": 2,
+                    "Strategy": "Plain",
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Actual Rows": 4,
+                        "Actual Loops": 1,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Shared Hit Blocks": 18,
+                        "Shared Read Blocks": 2,
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Actual Rows": 4,
+                            "Actual Loops": 1,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Shared Hit Blocks": 10,
+                            "Shared Read Blocks": 2,
+                            "Plans": [
+                              {
+                                "Node Type": "Function Scan",
+                                "Actual Rows": 4,
+                                "Actual Loops": 1,
+                                "Temp Read Blocks": 0,
+                                "Temp Written Blocks": 0,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 0
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Actual Rows": 4,
+                                "Actual Loops": 1,
+                                "Temp Read Blocks": 0,
+                                "Temp Written Blocks": 0,
+                                "Shared Hit Blocks": 10,
+                                "Shared Read Blocks": 2,
+                                "Peak Memory Usage": 9,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Actual Rows": 4,
+                                    "Actual Loops": 1,
+                                    "Temp Read Blocks": 0,
+                                    "Temp Written Blocks": 0,
+                                    "Shared Hit Blocks": 10,
+                                    "Shared Read Blocks": 2,
+                                    "Relation Name": "pg_attribute",
+                                    "Index Name": "pg_attribute_relid_attnam_index"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Actual Rows": 1,
+                            "Actual Loops": 4,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Shared Hit Blocks": 8,
+                            "Shared Read Blocks": 0,
+                            "Relation Name": "pg_opclass",
+                            "Index Name": "pg_opclass_oid_index"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Actual Rows": 1,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 3,
+                "Shared Read Blocks": 0,
+                "Relation Name": "pg_attribute",
+                "Index Name": "pg_attribute_relid_attnam_index"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Node Type": "Result",
+        "Actual Rows": 7680,
+        "Actual Loops": 1,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Shared Hit Blocks": 290,
+        "Shared Read Blocks": 410,
+        "Plans": [
+          {
+            "Node Type": "Append",
+            "Actual Rows": 7680,
+            "Actual Loops": 1,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Shared Hit Blocks": 290,
+            "Shared Read Blocks": 410,
+            "Plans": [
+              {
+                "Node Type": "Result",
+                "Actual Rows": 7680,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 290,
+                "Shared Read Blocks": 410,
+                "Plans": [
+                  {
+                    "Node Type": "CTE Scan",
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 28,
+                    "Shared Read Blocks": 2
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Actual Rows": 7680,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 262,
+                    "Shared Read Blocks": 408,
+                    "Relation Name": "market_bar",
+                    "Index Name": "idx_market_bar_code_date"
+                  }
+                ]
+              },
+              {
+                "Node Type": "Limit",
+                "Actual Rows": 0,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "CTE Scan",
+                    "Actual Rows": 1,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 0,
+                    "Shared Read Blocks": 0
+                  },
+                  {
+                    "Node Type": "Subquery Scan",
+                    "Actual Rows": 0,
+                    "Actual Loops": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 0,
+                    "Shared Read Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "WindowAgg",
+                        "Actual Rows": 0,
+                        "Actual Loops": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Actual Rows": 0,
+                            "Actual Loops": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 0,
+                            "Relation Name": "market_bar",
+                            "Index Name": "idx_market_bar_code_date"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_ms": 13.881,
+  "query_sha256": "d9ef514241f6d7f9cb1d63b86de1e494885fad5ca2831f27a2203151901104a3"
+}

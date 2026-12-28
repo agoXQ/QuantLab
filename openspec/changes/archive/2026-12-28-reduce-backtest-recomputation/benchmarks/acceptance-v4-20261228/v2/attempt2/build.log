@@ -1,0 +1,5 @@
+patching file 'app/backtest/infrastructure/strategy/formula_executor.go'
+patching file 'app/formula/infrastructure/evaluator/function.go'
+base ['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/base-overlay.json', '-o', '/private/tmp/ql-v4-acceptance-v2-20261228/base.test', './app/backtest/tests']
+candidate ['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/candidate-overlay.json', '-o', '/private/tmp/ql-v4-acceptance-v2-20261228/candidate.test', './app/backtest/tests']
+V2 plan sha256 4755dd0b072c71126b5306481ac15ce4429fe13cfeb4c218c271b11f524c9004

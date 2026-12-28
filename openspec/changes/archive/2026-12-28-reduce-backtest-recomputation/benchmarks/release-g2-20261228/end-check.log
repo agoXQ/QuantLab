@@ -1,0 +1,49 @@
+memory.events
+low 0
+high 0
+max 14220
+oom 0
+oom_kill 0
+oom_group_kill 0
+memory.max
+4294967296
+memory.peak
+4294971392
+memory.current
+3569930240
+memory.swap.max
+0
+memory.swap.current
+0
+memory.swap.peak
+0
+memory.pressure
+some avg10=0.00 avg60=0.00 avg300=0.00 total=1520454
+full avg10=0.00 avg60=0.00 avg300=0.00 total=1518387
+cpu.max
+400000 100000
+cpu.stat
+usage_usec 4912651648
+user_usec 3592226673
+system_usec 1320424974
+nice_usec 0
+nr_periods 95375
+nr_throttled 12
+throttled_usec 223652
+nr_bursts 0
+burst_usec 0
+anon 10059776
+file 3411873792
+shmem 579522560
+workingset_refault_file 2863223
+pgscan 8450940
+pgsteal 8450915
+pgscan_direct 3151885
+pgsteal_direct 3151881
+pgmajfault 109
+on
+75|0|594|80091897856
+6217667|tdx-none-64e4a632|tdx-none-64e4a632|1.000000|1.000000|0
+{"stocks": 5166, "rows": 5886929, "prehistory": 222795, "halts": 5814, "unexpected": 0, "digest": "f933746d615ef05b71242a753cc4945596b3be0ae46784afa795f8feeceef66f"}
+fc0913f6e7621aa14ab1658008b3d00526030469f6ffa246621c7601f2bd4c42  -
+DATA MATCH

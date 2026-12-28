@@ -1,0 +1,44 @@
+--- FAIL: TestDailyWindowQuery (0.09s)
+    --- FAIL: TestDailyWindowQuery/leap-day-limit (0.01s)
+        daily_window_test.go:52: want direct_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/under-limit (0.00s)
+        daily_window_test.go:52: want direct_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/over-limit (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/implicit-limit (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/non-day (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/implicit-period (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/all-versions (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/open-start (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/open-end (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/non-midnight (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/ambiguous-zone (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/missing (0.00s)
+        daily_window_test.go:52: want empty_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/view (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/partial-index (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/expression-index (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/deferrable (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/duplicates (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/stronger-key (0.00s)
+        daily_window_test.go:52: want direct_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/inherited (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+    --- FAIL: TestDailyWindowQuery/timestamp (0.00s)
+        daily_window_test.go:52: want ranked_queries=1, got map[]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.541s
+FAIL

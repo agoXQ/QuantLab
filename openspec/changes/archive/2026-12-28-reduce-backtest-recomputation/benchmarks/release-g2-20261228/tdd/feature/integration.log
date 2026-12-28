@@ -1,0 +1,74 @@
+=== RUN   TestRecomputationTrace
+--- PASS: TestRecomputationTrace (0.06s)
+=== RUN   TestReadPathTradingTrace
+--- PASS: TestReadPathTradingTrace (22.43s)
+=== RUN   TestReplayWindowDifferential
+=== RUN   TestReplayWindowDifferential/ordinary
+=== RUN   TestReplayWindowDifferential/ordinary/index
+=== RUN   TestReplayWindowDifferential/ordinary/daily
+=== RUN   TestReplayWindowDifferential/ordinary/all
+=== RUN   TestReplayWindowDifferential/research
+=== RUN   TestReplayWindowDifferential/research/index
+=== RUN   TestReplayWindowDifferential/research/digest
+=== RUN   TestReplayWindowDifferential/research/carry
+=== RUN   TestReplayWindowDifferential/research/decode
+=== RUN   TestReplayWindowDifferential/research/all
+=== RUN   TestReplayWindowDifferential/research/change-2024-03-01
+=== RUN   TestReplayWindowDifferential/research/change-2024-04-30
+--- PASS: TestReplayWindowDifferential (1.23s)
+    --- PASS: TestReplayWindowDifferential/ordinary (0.22s)
+        --- PASS: TestReplayWindowDifferential/ordinary/index (0.05s)
+        --- PASS: TestReplayWindowDifferential/ordinary/daily (0.06s)
+        --- PASS: TestReplayWindowDifferential/ordinary/all (0.05s)
+    --- PASS: TestReplayWindowDifferential/research (0.96s)
+        --- PASS: TestReplayWindowDifferential/research/index (0.13s)
+        --- PASS: TestReplayWindowDifferential/research/digest (0.14s)
+        --- PASS: TestReplayWindowDifferential/research/carry (0.13s)
+        --- PASS: TestReplayWindowDifferential/research/decode (0.13s)
+        --- PASS: TestReplayWindowDifferential/research/all (0.12s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-03-01 (0.10s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-04-30 (0.10s)
+=== RUN   TestReplayWindowObservations
+--- PASS: TestReplayWindowObservations (0.02s)
+=== RUN   TestReplayWindowLifetime
+=== RUN   TestReplayWindowLifetime/normal
+=== RUN   TestReplayWindowLifetime/frozen
+=== RUN   TestReplayWindowLifetime/second_load_cancelled
+2026/12/28 13:59:35 [backtest] diagnostic_id=b48b79bd-95cf-4046-80f7-f0788c465e56 stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowLifetime (0.01s)
+    --- PASS: TestReplayWindowLifetime/normal (0.00s)
+    --- PASS: TestReplayWindowLifetime/frozen (0.00s)
+    --- PASS: TestReplayWindowLifetime/second_load_cancelled (0.00s)
+=== RUN   TestReplayWindowFallback
+=== RUN   TestReplayWindowFallback/archive
+=== RUN   TestReplayWindowFallback/early
+=== RUN   TestReplayWindowFallback/late
+--- PASS: TestReplayWindowFallback (0.07s)
+    --- PASS: TestReplayWindowFallback/archive (0.02s)
+    --- PASS: TestReplayWindowFallback/early (0.02s)
+    --- PASS: TestReplayWindowFallback/late (0.02s)
+=== RUN   TestReplayWindowFirstDifference
+--- PASS: TestReplayWindowFirstDifference (0.03s)
+=== RUN   TestReplayWindowPhases
+2026/12/28 13:59:35 [backtest] diagnostic_id=351fa8a0-4717-4f16-aefc-fb75e6336a98 stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowPhases (0.02s)
+=== RUN   TestReplayWindowSharedIndex
+--- PASS: TestReplayWindowSharedIndex (0.02s)
+=== RUN   TestReplayWindowPrivateHistory
+--- PASS: TestReplayWindowPrivateHistory (0.03s)
+=== RUN   TestReplayWindowExactMerge
+--- PASS: TestReplayWindowExactMerge (0.02s)
+=== RUN   TestReplayWindowServiceEquivalence
+=== RUN   TestReplayWindowServiceEquivalence/frozen
+=== RUN   TestReplayWindowServiceEquivalence/unmarked
+=== RUN   TestReplayWindowServiceEquivalence/preloaded
+=== RUN   TestReplayWindowServiceEquivalence/early
+=== RUN   TestReplayWindowServiceEquivalence/late
+--- PASS: TestReplayWindowServiceEquivalence (0.22s)
+    --- PASS: TestReplayWindowServiceEquivalence/frozen (0.04s)
+    --- PASS: TestReplayWindowServiceEquivalence/unmarked (0.04s)
+    --- PASS: TestReplayWindowServiceEquivalence/preloaded (0.04s)
+    --- PASS: TestReplayWindowServiceEquivalence/early (0.04s)
+    --- PASS: TestReplayWindowServiceEquivalence/late (0.03s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	26.154s

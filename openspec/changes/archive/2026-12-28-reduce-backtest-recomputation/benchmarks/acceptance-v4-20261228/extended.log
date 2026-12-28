@@ -1,0 +1,4 @@
+ordinary/cold initial ['db_anon_shmem_peak'] False {'elapsed_ns': 0.8161695025620805, 'rss_bytes': 0.9873211828001835, 'db_anon_shmem_peak': 1.0558588425472455, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7995503942602069}
+ordinary/cold repeat [] True {'elapsed_ns': 0.8346001946981881, 'rss_bytes': 0.9879139473048103, 'db_anon_shmem_peak': 0.9502664183960775, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.777900344411999}
+ordinary/cold pooled [] True {'elapsed_ns': 0.8242200637049373, 'rss_bytes': 0.9879139473048103, 'db_anon_shmem_peak': 0.9931768541367335, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7850145124952248}
+COMPLETE

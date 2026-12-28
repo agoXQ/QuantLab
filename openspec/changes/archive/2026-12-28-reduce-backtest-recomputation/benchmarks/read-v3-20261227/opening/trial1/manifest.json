@@ -1,0 +1,18 @@
+{
+  "worker": "7836fbfd8214ea72a13c87aabf00b96dc0ea970a95bbf77df6660045088cc5c9",
+  "sources": {
+    "opening.go": "8e8dfb5bda054db016791f8578707e632ad1719e16ddddb25eda72afdf1bfff2",
+    "spool.go": "fdce84af6782dddbd67dc76b2ae97a0602dd844c88edc09440c7a9caa380adb2",
+    "replay_profile.py": "eeb133b168052dde1777b602677bc13a0884dd33de949888f4aa0f64dab1d549",
+    "metrics.go": "f49a78f0809a342ca83789d1752f94ad1dc255961cd43665d965591da132dd70",
+    "run_opening.py": "6293bd26f3e3c1455e12861f1de386973d02a88d1dd5d4e051a299a186004974",
+    "bridge.go.txt": "77d6c4268baf191b4fa7131fb9350ada2e5dabc670f185a0168b856587e9ada5",
+    "probe_test.go.txt": "fb4c4492d61b62c3c12fa4d21377c40738468a56a073cfa6eab5eb40e0c8f585"
+  },
+  "pairs": 6,
+  "database": "probe",
+  "stocks": 128,
+  "warmup": 60,
+  "days": 1304,
+  "setup": "one uncommitted fixture, one immutable spool restored outside timing"
+}

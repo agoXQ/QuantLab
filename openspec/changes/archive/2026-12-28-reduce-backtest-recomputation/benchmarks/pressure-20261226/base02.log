@@ -1,0 +1,27 @@
+start 2026-12-26T12:22:15Z base02 base 5000 2021-01-01 2025-12-31 batch 1 1
+=== RUN   TestReplayServiceBench
+PRESS begin 1 batch
+{"@timestamp":"2026-12-26T20:23:15.676+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=56.9Mi, TotalAlloc=17915.4Mi, Sys=88.0Mi, NumGC=1215","level":"stat"}
+PRESS ready 5 112133333708 map[blocks:310 source_bytes:2727497600 source_rows:68200000 source_scans:10 unary_preflights:5]
+REPLAY_SAMPLE {"binary_sha256":"b8f031e3158ef35c99ff22b326f09642cc57466062cdc332051d0b6b31791aaa","counters":{"blocks":310,"converted_bars":0,"ma_points":0,"source_bytes":2727497600,"source_rows":68200000,"source_scans":10,"spool_bytes":0,"unary_preflights":5},"end":"2025-12-31","failures":[],"order":1,"pair":1,"preparation_ns":112133333708,"process":"3feb5f13-a386-4329-86eb-cad8c1660338","profile":"diagnostic","ready":5,"rss_bytes":124059648,"start":"2021-01-01","state":"cold","storage":{"blocks":46598933,"jobs":0,"manifests":195845,"outputs":0,"physical":34422784,"previews":242560,"raw":47036312},"version":"base","workload":"batch","workload_size":5000}
+--- PASS: TestReplayServiceBench (112.33s)
+PASS
+      112.35 real        55.84 user         7.83 sys
+           124059648  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               66531  page reclaims
+                 586  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                2626  messages sent
+             1006297  messages received
+               18675  signals received
+                3749  voluntary context switches
+             1411994  involuntary context switches
+        875441525842  instructions retired
+        221035603600  cycles elapsed
+            89866960  peak memory footprint
+finish 2026-12-26T12:24:08Z

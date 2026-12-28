@@ -1,0 +1,5 @@
+patching file 'app/backtest/infrastructure/strategy/formula_executor.go'
+patching file 'app/formula/infrastructure/evaluator/function.go'
+base ['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/private/tmp/ql-history-20261226/v2/base-overlay.json', '-o', '/private/tmp/ql-history-20261226/v2/base.test', './app/backtest/tests']
+candidate ['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/private/tmp/ql-history-20261226/v2/candidate-overlay.json', '-o', '/private/tmp/ql-history-20261226/v2/candidate.test', './app/backtest/tests']
+V2 plan sha256 2c1300e411eda6a41e1f35e7fe8d28850ce41fd5714155be44aa93b415b6064c

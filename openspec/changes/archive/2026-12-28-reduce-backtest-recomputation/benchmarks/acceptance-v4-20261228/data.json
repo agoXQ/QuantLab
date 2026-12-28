@@ -1,0 +1,72 @@
+{
+  "archive": {
+    "active_rows": 5977452,
+    "archive": "64e4a6324fc8d5a860588326b769d8f2d6d1635ac0ef25cc2125e6fe38740e4b",
+    "days": 1455,
+    "files": 5527,
+    "gapped": 1113,
+    "gaps": 8313,
+    "hashes": {
+      "codes": "f1ff6700a7374335526961794a1d16773b9ef2065f17d904d2053edce36493c1",
+      "complete": "28193c94379f72df8d30aa0dda2664cb058a331312016a0195c45d19c7d1e58c",
+      "days.tsv": "9dd6dc8968c4e1a07eac2a54159554f2d15b48159b787d3b9a3e9e577e5c2a68",
+      "gaps.tsv": "d312bece62c6a974b62a5a4e136ab7fdd80111f4bbaf7cbd38dd880c62b3f053",
+      "quotes.tsv": "9135483a5da4b8eef43043e87ea4920317675880a10a28062bb9f4ab1a650d55",
+      "stocks.tsv": "9957d9a0c536c318c6755e054fbf892236e804aa2fecdeac8b43e17434b87d55"
+    },
+    "rows": 6878613,
+    "sessions": 1212,
+    "source": "TDX unadjusted stock daily export",
+    "stocks": 5453,
+    "warmup": "2020-10-09"
+  },
+  "pool": {
+    "halt_price_continuity_exclusions": 19,
+    "halt_rows": 5814,
+    "missing": 0,
+    "ordinary_rows": 5664134,
+    "pool_digest": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8",
+    "price_stream_sha256_5185_superset": "fc0913f6e7621aa14ab1658008b3d00526030469f6ffa246621c7601f2bd4c42",
+    "sessions": 1212,
+    "source_rows": 5886929,
+    "stock_count": 5166
+  },
+  "proof": "564cc2ef672701d5867455f80adaa5cf3aad12ed110eea21718f027978c2d535",
+  "sources": {
+    "book_sha256": "c7d3e805848a2c946881468a70ff396ca57b49c26a8a9fa781e76f3601067942",
+    "complete": 5190,
+    "confirmed": 6690,
+    "gap_rows": 8313,
+    "history_files": 2205,
+    "history_sha256": "5ae99e4644945d3b668d92b987f063fc86dcea013e23fb06c1176dd454fefc80",
+    "strict_added_rows": 6679,
+    "strict_complete": 5188,
+    "unconfirmed_rows": 1623,
+    "unconfirmed_stocks": 263
+  },
+  "split": "f59fca990140403e8fb79077751cd82699286a642093954e3bfec5cd95f988e4",
+  "support": {
+    "complete_codes": 5185,
+    "current_event_files_covered_codes": 4942,
+    "evidence_counts": {
+      "daoshare/suspend_d/full": 4943,
+      "no-local-event": 1062
+    },
+    "memberships": {
+      "BSE": 271,
+      "SSE": 2186,
+      "SZSE": 2728
+    },
+    "quotes": 6005,
+    "sha256": {
+      "dual-complete": "8d6e4ce13e4e67bf54ddcfb5fc90b6c69999f224103de3404d723b06d027d271",
+      "dual-quotes.tsv": "93ff1ea3448c5a9aa52a6581024b91c9e75f19f4aca43323da62406eb61ad9b4",
+      "dual-reverified": "c7a86f9764373ca122af16a6cc8e48660e9608679e3a948b51fc4d510693b515",
+      "dual-sources.tsv": "f4a5868063ad6afdb886cc037771aad79633c4ca3c0e76e63c75c68e93b6db34",
+      "dual-stocks.tsv": "689174bcbe54b4943752b42dc1fc478b1ccfa893904410cebc8d82077bc5c351",
+      "dual.py": "72f566c11831b2ee56c55decf0d6736fdc07d1e60f55df2443b5a0529674f13d"
+    },
+    "symbols_with_halts": 846
+  },
+  "validation": "same local files verified against 2026-12-26 summaries, isolated 2026-12-28 approval"
+}

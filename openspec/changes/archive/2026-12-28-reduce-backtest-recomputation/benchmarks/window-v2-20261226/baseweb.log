@@ -1,0 +1,26 @@
+start 2026-12-26T13:11:01Z baseweb candidate 5000 2021-01-01 2025-12-31 ordinary 1 1
+=== RUN   TestReplayServiceBench
+PRESS begin 1 ordinary
+PRESS report 1 20144201958
+REPLAY_SAMPLE {"allocated_bytes":9746352752,"binary_sha256":"eb9d4105afad9fe465f960033a94ad91900d06b4ca975b02faed1f6ed2c4468e","counters":{"blocks":0,"converted_bars":0,"fast_evals":1304,"ma_points":6520000,"persisted_bytes":1900428,"raw_retained":0,"source_bytes":0,"source_rows":0,"source_scans":0,"spool_bytes":0},"duplicate_charges":0,"elapsed_ns":20144206833,"end":"2025-12-31","failures":[],"input_digest":"8e3d2cafd06c379476efe6468c02ffc1bd225189a306c960526281b272fc0eb3","ok":true,"operation_ids":["8739541a-ea83-4c84-a697-5c1299582933/1"],"order":1,"output_digest":"dab8e9659c339e72f891735b3d1b8de26414eeba2b56f0e73a180f83f1b5ec3d","pair":1,"process":"8739541a-ea83-4c84-a697-5c1299582933","profile":"diagnostic","reports":1,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":394543104,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"stages":{"evaluate":4430319834,"load":14993084791,"match":12742291,"persist":635062625,"preload":0,"preparation":0,"queue":542,"readable":59615542,"verify":250},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":466944,"previews":0,"raw":0},"completed":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0}},"submitted":1,"version":"candidate","workload":"ordinary","workload_size":5000}
+--- PASS: TestReplayServiceBench (20.40s)
+PASS
+       20.55 real        11.64 user         2.60 sys
+           394543104  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               36642  page reclaims
+                2261  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                8758  messages sent
+              242157  messages received
+                 910  signals received
+                 134  voluntary context switches
+              585697  involuntary context switches
+        172813665593  instructions retired
+         48266243765  cycles elapsed
+           347030416  peak memory footprint
+finish 2026-12-26T13:11:22Z

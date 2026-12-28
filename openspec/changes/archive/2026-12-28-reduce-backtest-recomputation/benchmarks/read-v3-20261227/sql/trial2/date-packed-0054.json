@@ -1,0 +1,318 @@
+{
+  "from": 4914,
+  "plan": [
+    {
+      "Plan": {
+        "Node Type": "Merge Join",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Join Type": "Left",
+        "Startup Cost": 112181.08,
+        "Total Cost": 113569.48,
+        "Plan Rows": 2150,
+        "Plan Width": 64,
+        "Actual Rows": 86,
+        "Actual Loops": 1,
+        "Inner Unique": true,
+        "Merge Cond": "(p.code = (b.stock_code)::text)",
+        "Shared Hit Blocks": 3639,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 3.63,
+            "Total Cost": 3.84,
+            "Plan Rows": 86,
+            "Plan Width": 32,
+            "Actual Rows": 86,
+            "Actual Loops": 1,
+            "Sort Key": [
+              "p.code"
+            ],
+            "Sort Method": "quicksort",
+            "Sort Space Used": 26,
+            "Sort Space Type": "Memory",
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Function Name": "unnest",
+                "Alias": "p",
+                "Startup Cost": 0.0,
+                "Total Cost": 0.86,
+                "Plan Rows": 86,
+                "Plan Width": 32,
+                "Actual Rows": 86,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          },
+          {
+            "Node Type": "Aggregate",
+            "Strategy": "Sorted",
+            "Partial Mode": "Finalize",
+            "Parent Relationship": "Inner",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 112177.45,
+            "Total Cost": 113481.44,
+            "Plan Rows": 4999,
+            "Plan Width": 39,
+            "Actual Rows": 86,
+            "Actual Loops": 1,
+            "Group Key": [
+              "b.stock_code"
+            ],
+            "Shared Hit Blocks": 3639,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 112177.45,
+                "Total Cost": 113343.97,
+                "Plan Rows": 9998,
+                "Plan Width": 39,
+                "Actual Rows": 258,
+                "Actual Loops": 1,
+                "Workers Planned": 2,
+                "Workers Launched": 2,
+                "Shared Hit Blocks": 3639,
+                "Shared Read Blocks": 0,
+                "Shared Dirtied Blocks": 0,
+                "Shared Written Blocks": 0,
+                "Local Hit Blocks": 0,
+                "Local Read Blocks": 0,
+                "Local Dirtied Blocks": 0,
+                "Local Written Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 111177.43,
+                    "Total Cost": 111189.93,
+                    "Plan Rows": 4999,
+                    "Plan Width": 39,
+                    "Actual Rows": 86,
+                    "Actual Loops": 3,
+                    "Sort Key": [
+                      "b.stock_code"
+                    ],
+                    "Sort Method": "quicksort",
+                    "Sort Space Used": 3794,
+                    "Sort Space Type": "Memory",
+                    "Shared Hit Blocks": 3639,
+                    "Shared Read Blocks": 0,
+                    "Shared Dirtied Blocks": 0,
+                    "Shared Written Blocks": 0,
+                    "Local Hit Blocks": 0,
+                    "Local Read Blocks": 0,
+                    "Local Dirtied Blocks": 0,
+                    "Local Written Blocks": 0,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Workers": [
+                      {
+                        "Worker Number": 0,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 2981,
+                        "Sort Space Type": "Memory"
+                      },
+                      {
+                        "Worker Number": 1,
+                        "Sort Method": "quicksort",
+                        "Sort Space Used": 2472,
+                        "Sort Space Type": "Memory"
+                      }
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Strategy": "Hashed",
+                        "Partial Mode": "Partial",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Startup Cost": 110807.82,
+                        "Total Cost": 110870.31,
+                        "Plan Rows": 4999,
+                        "Plan Width": 39,
+                        "Actual Rows": 86,
+                        "Actual Loops": 3,
+                        "Group Key": [
+                          "b.stock_code"
+                        ],
+                        "Planned Partitions": 0,
+                        "HashAgg Batches": 1,
+                        "Peak Memory Usage": 7765,
+                        "Disk Usage": 0,
+                        "Shared Hit Blocks": 3623,
+                        "Shared Read Blocks": 0,
+                        "Shared Dirtied Blocks": 0,
+                        "Shared Written Blocks": 0,
+                        "Local Hit Blocks": 0,
+                        "Local Read Blocks": 0,
+                        "Local Dirtied Blocks": 0,
+                        "Local Written Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Workers": [
+                          {
+                            "Worker Number": 0,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 7445,
+                            "Disk Usage": 0
+                          },
+                          {
+                            "Worker Number": 1,
+                            "HashAgg Batches": 1,
+                            "Peak Memory Usage": 5653,
+                            "Disk Usage": 0
+                          }
+                        ],
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Parent Relationship": "Outer",
+                            "Parallel Aware": true,
+                            "Async Capable": false,
+                            "Relation Name": "market_bar",
+                            "Alias": "b",
+                            "Startup Cost": 3575.55,
+                            "Total Cost": 109225.33,
+                            "Plan Rows": 48692,
+                            "Plan Width": 53,
+                            "Actual Rows": 39101,
+                            "Actual Loops": 3,
+                            "Recheck Cond": "(((stock_code)::text = ANY ('{004915,004916,004917,004918,004919,004920,004921,004922,004923,004924,004925,004926,004927,004928,004929,004930,004931,004932,004933,004934,004935,004936,004937,004938,004939,004940,004941,004942,004943,004944,004945,004946,004947,004948,004949,004950,004951,004952,004953,004954,004955,004956,004957,004958,004959,004960,004961,004962,004963,004964,004965,004966,004967,004968,004969,004970,004971,004972,004973,004974,004975,004976,004977,004978,004979,004980,004981,004982,004983,004984,004985,004986,004987,004988,004989,004990,004991,004992,004993,004994,004995,004996,004997,004998,004999,005000}'::text[])) AND (trade_date >= '2020-10-09'::date) AND (trade_date <= '2025-12-31'::date))",
+                            "Rows Removed by Index Recheck": 0,
+                            "Filter": "(((period)::text = 'day'::text) AND ((data_version)::text = 'price-test'::text))",
+                            "Rows Removed by Filter": 0,
+                            "Exact Heap Blocks": 1156,
+                            "Lossy Heap Blocks": 0,
+                            "Shared Hit Blocks": 3611,
+                            "Shared Read Blocks": 0,
+                            "Shared Dirtied Blocks": 0,
+                            "Shared Written Blocks": 0,
+                            "Local Hit Blocks": 0,
+                            "Local Read Blocks": 0,
+                            "Local Dirtied Blocks": 0,
+                            "Local Written Blocks": 0,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Workers": [],
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Parent Relationship": "Outer",
+                                "Parallel Aware": false,
+                                "Async Capable": false,
+                                "Index Name": "idx_market_bar_code_date",
+                                "Startup Cost": 0.0,
+                                "Total Cost": 3546.12,
+                                "Plan Rows": 116862,
+                                "Plan Width": 0,
+                                "Actual Rows": 117304,
+                                "Actual Loops": 1,
+                                "Index Cond": "(((stock_code)::text = ANY ('{004915,004916,004917,004918,004919,004920,004921,004922,004923,004924,004925,004926,004927,004928,004929,004930,004931,004932,004933,004934,004935,004936,004937,004938,004939,004940,004941,004942,004943,004944,004945,004946,004947,004948,004949,004950,004951,004952,004953,004954,004955,004956,004957,004958,004959,004960,004961,004962,004963,004964,004965,004966,004967,004968,004969,004970,004971,004972,004973,004974,004975,004976,004977,004978,004979,004980,004981,004982,004983,004984,004985,004986,004987,004988,004989,004990,004991,004992,004993,004994,004995,004996,004997,004998,004999,005000}'::text[])) AND (trade_date >= '2020-10-09'::date) AND (trade_date <= '2025-12-31'::date))",
+                                "Shared Hit Blocks": 688,
+                                "Shared Read Blocks": 0,
+                                "Shared Dirtied Blocks": 0,
+                                "Shared Written Blocks": 0,
+                                "Local Hit Blocks": 0,
+                                "Local Read Blocks": 0,
+                                "Local Dirtied Blocks": 0,
+                                "Local Written Blocks": 0,
+                                "Temp Read Blocks": 0,
+                                "Temp Written Blocks": 0,
+                                "Workers": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Planning": {
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.133,
+      "Triggers": [],
+      "JIT": {
+        "Functions": 39,
+        "Options": {
+          "Inlining": false,
+          "Optimization": false,
+          "Expressions": true,
+          "Deforming": true
+        }
+      },
+      "Execution Time": 58.678
+    }
+  ],
+  "query": 54,
+  "to": 5000,
+  "window": 0
+}

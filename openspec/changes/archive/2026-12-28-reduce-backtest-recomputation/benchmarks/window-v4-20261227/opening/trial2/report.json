@@ -1,0 +1,99 @@
+{
+  "base": {
+    "allocated_bytes": 87938072.0,
+    "app_anonymous_peak": 12569866,
+    "app_sampled_rss_bytes": 26509312,
+    "db_anon_peak": 18325504,
+    "db_anon_shmem_peak": 610828288,
+    "db_cpu_ns": 14102360000,
+    "db_peak_bytes": 2834382848,
+    "elapsed_ns": 2470596750.0,
+    "gc_cycles": 43.0,
+    "opening_array_bytes": 4002186,
+    "opening_days": 57376,
+    "opening_rows": 174592,
+    "queries": 44,
+    "temp_files": 0,
+    "temp_peak_bytes": 0,
+    "temp_written_bytes": 0
+  },
+  "clip": {
+    "allocated_bytes": 84578760.0,
+    "app_anonymous_peak": 12569866,
+    "app_sampled_rss_bytes": 27082752,
+    "db_anon_peak": 18989056,
+    "db_anon_shmem_peak": 611491840,
+    "db_cpu_ns": 13297825000,
+    "db_peak_bytes": 2834817024,
+    "elapsed_ns": 2339331583.5,
+    "gc_cycles": 41.5,
+    "opening_array_bytes": 3826136,
+    "opening_days": 1304,
+    "opening_rows": 166912,
+    "queries": 43,
+    "temp_files": 0,
+    "temp_peak_bytes": 0,
+    "temp_written_bytes": 0
+  },
+  "clip_over_base": {
+    "allocated_bytes": 0.9617991169967883,
+    "app_anonymous_peak": 1.0,
+    "app_sampled_rss_bytes": 1.0216316440049444,
+    "db_anon_peak": 1.0362092087617345,
+    "db_anon_shmem_peak": 1.0010863151118503,
+    "db_cpu_ns": 0.9429503288811234,
+    "db_peak_bytes": 1.0001531818470841,
+    "elapsed_ns": 0.9468690442906152,
+    "gc_cycles": 0.9651162790697675,
+    "opening_array_bytes": 0.9560115396935575,
+    "opening_days": 0.022727272727272728,
+    "opening_rows": 0.9560117302052786,
+    "queries": 0.9772727272727273,
+    "temp_files": null,
+    "temp_peak_bytes": null,
+    "temp_written_bytes": null
+  },
+  "dbio_after": [
+    2,
+    6307840,
+    0
+  ],
+  "dbio_before": [
+    2,
+    6307840,
+    0
+  ],
+  "evidence_digest": "36a4749cdd7e2cc67b359127c587d066e9321e01a8fa8e726992115fe4544531",
+  "issues": [],
+  "samples": 12,
+  "setup": {
+    "index_first": {
+      "after": [
+        2,
+        6307840,
+        0
+      ],
+      "before": [
+        2,
+        6307840,
+        0
+      ],
+      "temp_files": 0,
+      "temp_written_bytes": 0
+    },
+    "original": {
+      "after": [
+        2,
+        6307840,
+        0
+      ],
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "temp_files": 2,
+      "temp_written_bytes": 6307840
+    }
+  }
+}

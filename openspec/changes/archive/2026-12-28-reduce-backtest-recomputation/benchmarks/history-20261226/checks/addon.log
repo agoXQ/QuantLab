@@ -1,0 +1,25 @@
+BEGIN
+CREATE TABLE
+COPY 5185
+UPDATE 5185
+COPY 6005
+SELECT 5185
+ANALYZE
+ANALYZE
+ANALYZE
+  rows   | stocks | halted | prehistory | before_listing 
+---------+--------+--------+------------+----------------
+ 5909651 |   5185 |   6005 |     223736 |              0
+(1 row)
+
+ mismatched | expected 
+------------+----------
+          0 |     5185
+(1 row)
+
+COMMIT
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+

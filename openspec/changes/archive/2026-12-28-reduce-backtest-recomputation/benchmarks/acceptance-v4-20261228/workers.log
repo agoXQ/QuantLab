@@ -1,0 +1,12 @@
+patching file 'app/backtest/infrastructure/strategy/formula_executor.go'
+patching file 'app/formula/infrastructure/evaluator/function.go'
+patching file 'app/market/infrastructure/postgres/coverage.go'
+patching file 'app/backtest/infrastructure/frozen/store.go'
+patching file 'app/backtest/tests/replay_service_bench_test.go'
+patching file 'scripts/replay_service_pairs.py'
+/private/tmp/ql-v4-acceptance-20261228/start/trace.json
+/private/tmp/ql-v4-acceptance-20261228/previous/trace.json
+/private/tmp/ql-v4-acceptance-20261228/current/trace.json
+73ddfbb8daabb1a61ea28ff5035c43c4fcdbaa3aa50182cdb9e4693f30c16c72  start/worker.test
+7e1a8f1de7dd85029408072f3415ffecf9001350911cfb24ab26e474b256da28  previous/worker.test
+cfa9e0c40b788e6d6d1995d14777474ee8e46a460cd84beecf4f2ba6ac3c8129  current/worker.test

@@ -1,0 +1,14 @@
+=== RUN   TestDailyWindowPlan
+    daily_window_test.go:166: ranked=false observed=false table scans=1 WindowAgg loops=1 rows=0
+    daily_window_test.go:168: unexpected query plan
+--- FAIL: TestDailyWindowPlan (0.04s)
+=== RUN   TestDailyWindowBounds
+--- PASS: TestDailyWindowBounds (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.496s
+=== RUN   TestDailyWindowOptIn
+    daily_window_test.go:70: n=127 daily=0 generic=1 err=<nil>
+--- FAIL: TestDailyWindowOptIn (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.815s
+FAIL

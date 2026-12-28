@@ -1,0 +1,11 @@
+diff OK e090262dc3035d9fc0b030566d92f60dcd1b5fbb 00af0cb492a92545020405ee29f77f48514dc3fe
+diff OK 0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9 b8c058fcee2be548853caa6e04422581a35ce9b4
+diff OK 0fc5aa01d210d270466836cd9bd6fdb26d9ed660 8cb39f47a7c65240841fab6ea1bdf13ff7b5cbcc
+diff OK 0630438680f2b79cf29eb7f9d5bbac037af48dd6 3172430f9b3f262324af8fe918dd8daffcce5bc0
+run 11 OK 2552 tracked files, extras: []
+run 12 OK 2552 tracked files, extras: ['dist/backtest-mcp-linux-amd64.tar', 'dist/mcp', 'dist/backtest', 'dist/release-linux-amd64.tar']
+archive OK dist/backtest 08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341
+archive OK dist/mcp 093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c
+archive OK app/backtest/migrations/0006_preflight_delivery.sql 3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7
+archive OK deploy/production/mcp/internal.conf 30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877
+Current renewal store preserved. Only mcp changed in Linux tar.

@@ -1,0 +1,44 @@
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+INSERT 0 5000
+Time: 20.573 ms
+INSERT 0 1948
+Time: 3.495 ms
+INSERT 0 6960000
+Time: 14856.337 ms (00:14.856)
+CREATE INDEX
+Time: 6588.449 ms (00:06.588)
+CREATE INDEX
+Time: 4201.243 ms (00:04.201)
+VACUUM
+Time: 796.842 ms
+ANALYZE
+Time: 0.887 ms
+ANALYZE
+Time: 4.024 ms
+  count  |    min     |    max     | pg_total_relation_size 
+---------+------------+------------+------------------------
+ 6960000 | 2020-09-01 | 2025-12-31 |             1379508224
+(1 row)
+
+Time: 146.589 ms
+ count 
+-------
+  1304
+(1 row)
+
+Time: 0.706 ms
+  attname   |  correlation  
+------------+---------------
+ stock_code | -0.0050877566
+ trade_date |             1
+(2 rows)
+
+Time: 1.466 ms
+ALTER DATABASE
+Time: 0.870 ms

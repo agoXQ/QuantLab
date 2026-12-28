@@ -1,0 +1,6 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1  -run '^TestCoverageOneReducer$'
+--- FAIL: TestCoverageOneReducer (0.05s)
+    coverage_fold_test.go:71: split 128 starts=3 rows=3/723 digest=7ef3a3f92878b8db0860260f091f78d1/b6d40a7273063a37f578c59b7e7b8129 examples=[{000127 2000-01-01 open INVALID_FIELD} {000127 2000-01-03 open INVALID_FIELD} {000130 2000-01-01 bar MISSING_BAR} {000131 2000-01-01 bar MISSING_BAR} {000132 2000-01-01 bar MISSING_BAR} {000133 2000-01-01 bar MISSING_BAR} {000134 2000-01-01 bar MISSING_BAR} {000135 2000-01-01 bar MISSING_BAR}]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.486s
+FAIL

@@ -1,0 +1,97 @@
+=== RUN   TestPreparedOpening
+=== RUN   TestPreparedOpening/1
+=== RUN   TestPreparedOpening/1000
+--- PASS: TestPreparedOpening (0.06s)
+    --- PASS: TestPreparedOpening/1 (0.01s)
+    --- PASS: TestPreparedOpening/1000 (0.02s)
+=== RUN   TestDaySpoolChecksAndCleanup
+--- PASS: TestDaySpoolChecksAndCleanup (0.00s)
+=== RUN   TestPreparedSourceReplay
+--- PASS: TestPreparedSourceReplay (0.09s)
+=== RUN   TestPreparedGroupPublication
+--- PASS: TestPreparedGroupPublication (0.10s)
+=== RUN   TestPreparedRejectsChangedSelection
+=== RUN   TestPreparedRejectsChangedSelection/sample
+=== RUN   TestPreparedRejectsChangedSelection/proof
+--- PASS: TestPreparedRejectsChangedSelection (0.07s)
+    --- PASS: TestPreparedRejectsChangedSelection/sample (0.00s)
+    --- PASS: TestPreparedRejectsChangedSelection/proof (0.00s)
+=== RUN   TestPreparedRejectsDamagedOutput
+--- PASS: TestPreparedRejectsDamagedOutput (0.08s)
+=== RUN   TestPreparedSupplementAndCancellation
+--- PASS: TestPreparedSupplementAndCancellation (0.11s)
+=== RUN   TestFrozenMarket
+--- PASS: TestFrozenMarket (0.13s)
+=== RUN   TestWindowProbe
+    window_probe_test.go:99: before faults map[block_read_bytes:2984 block_reads:10 blocks:3 compressions:3 decode_bytes:2984 decoded:86 decodes:10 filter_ns:7375 gob_ns:147457 inflate_bytes:5136 inflate_ns:83211 load_bytes:2984 load_calls:10 load_fetch_ns:4199375 load_hash_ns:8334 provider_ns:4460249 used:52 windows:8]
+--- PASS: TestWindowProbe (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	1.190s
+=== RUN   TestCycleFromFills
+--- PASS: TestCycleFromFills (0.00s)
+=== RUN   TestRepeatedClosingRead
+--- PASS: TestRepeatedClosingRead (0.00s)
+=== RUN   TestClosingAfterDelisting
+--- PASS: TestClosingAfterDelisting (0.00s)
+=== RUN   TestSplitBeforeAdditionalFill
+--- PASS: TestSplitBeforeAdditionalFill (0.00s)
+=== RUN   TestDecisionMatch
+--- PASS: TestDecisionMatch (0.00s)
+=== RUN   TestPlanFills
+--- PASS: TestPlanFills (0.00s)
+=== RUN   TestForwardPlan
+--- PASS: TestForwardPlan (0.00s)
+=== RUN   TestForwardOpen
+--- PASS: TestForwardOpen (0.00s)
+=== RUN   TestForwardResumedSchedule
+--- PASS: TestForwardResumedSchedule (0.00s)
+=== RUN   TestForwardSwapAndIdle
+--- PASS: TestForwardSwapAndIdle (0.00s)
+=== RUN   TestDailyMeanShardOwnership
+=== RUN   TestDailyMeanShardOwnership/4095
+=== RUN   TestDailyMeanShardOwnership/4096
+=== RUN   TestDailyMeanShardOwnership/4097
+--- PASS: TestDailyMeanShardOwnership (0.00s)
+    --- PASS: TestDailyMeanShardOwnership/4095 (0.00s)
+    --- PASS: TestDailyMeanShardOwnership/4096 (0.00s)
+    --- PASS: TestDailyMeanShardOwnership/4097 (0.00s)
+=== RUN   TestOpeningRestrictions
+--- PASS: TestOpeningRestrictions (0.00s)
+=== RUN   TestRetireZero
+--- PASS: TestRetireZero (0.00s)
+=== RUN   TestRetirementMerge
+--- PASS: TestRetirementMerge (0.00s)
+=== RUN   TestRetiredBook
+--- PASS: TestRetiredBook (0.00s)
+=== RUN   TestFrozenReuse
+--- PASS: TestFrozenReuse (0.00s)
+=== RUN   TestPureMarketSplit
+--- PASS: TestPureMarketSplit (0.00s)
+=== RUN   TestRankedBuySignalsMatchesFullSort
+--- PASS: TestRankedBuySignalsMatchesFullSort (0.02s)
+=== RUN   TestReplayPricesDoNotLeakAcrossDaysOrWindows
+--- PASS: TestReplayPricesDoNotLeakAcrossDaysOrWindows (0.00s)
+=== RUN   TestReplayCalendarNormalizesWithoutBars
+--- PASS: TestReplayCalendarNormalizesWithoutBars (0.00s)
+=== RUN   TestReplayHistoryRetainsPerStockBarsWithoutRetainingWindow
+--- PASS: TestReplayHistoryRetainsPerStockBarsWithoutRetainingWindow (0.00s)
+=== RUN   TestMatchingSnapshotIncludesOnlyRequestedOrders
+--- PASS: TestMatchingSnapshotIncludesOnlyRequestedOrders (0.00s)
+=== RUN   TestFlushExplainLogsReleasesPayloadsAfterSuccessfulWrite
+--- PASS: TestFlushExplainLogsReleasesPayloadsAfterSuccessfulWrite (0.00s)
+=== RUN   TestSignalsToExplainBoundsDiagnosticPayload
+--- PASS: TestSignalsToExplainBoundsDiagnosticPayload (0.00s)
+=== RUN   TestBarIndexReferencesSourceBarsWithoutCopyingValues
+--- PASS: TestBarIndexReferencesSourceBarsWithoutCopyingValues (0.00s)
+=== RUN   TestCreateLoadsDefaultUniverseFromSecuritySource
+--- PASS: TestCreateLoadsDefaultUniverseFromSecuritySource (0.00s)
+=== RUN   TestExecutionDateDuty
+--- PASS: TestExecutionDateDuty (0.00s)
+=== RUN   TestHistoricalSellOnlyDuty
+--- PASS: TestHistoricalSellOnlyDuty (0.00s)
+=== RUN   TestFrozenHalt
+--- PASS: TestFrozenHalt (0.00s)
+=== RUN   TestHistoryWindows
+--- PASS: TestHistoryWindows (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	1.020s

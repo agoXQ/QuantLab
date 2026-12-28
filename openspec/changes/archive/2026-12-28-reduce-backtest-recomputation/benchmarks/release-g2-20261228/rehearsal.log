@@ -1,0 +1,12 @@
+rehearsal=ql_bt_rehearsal_qVQQMgGR restore=ql_bt_rehearsal_qVQQMgGR_restore
+Pre-upgrade backup restored into an empty database. Legacy job, report, preview and reference match.
+CREATE INDEX backtest_preflight_unclaimed ON public.backtest_preflight USING btree (expires_at) WHERE ((delivery = 1) AND (command_id IS NULL) AND (body IS NOT NULL))
+CREATE INDEX backtest_receipt_created_job ON public.backtest_command_receipt USING btree (job_id, owner_id) WHERE ((action = 'backtest_run'::text) AND (reason = ''::text))
+0006 pass 1 verified
+psql:<stdin>:3: NOTICE:  column "delivery" of relation "backtest_preflight" already exists, skipping
+psql:<stdin>:5: NOTICE:  relation "backtest_preflight_unclaimed" already exists, skipping
+psql:<stdin>:7: NOTICE:  relation "backtest_receipt_created_job" already exists, skipping
+CREATE INDEX backtest_preflight_unclaimed ON public.backtest_preflight USING btree (expires_at) WHERE ((delivery = 1) AND (command_id IS NULL) AND (body IS NOT NULL))
+CREATE INDEX backtest_receipt_created_job ON public.backtest_command_receipt USING btree (job_id, owner_id) WHERE ((action = 'backtest_run'::text) AND (reason = ''::text))
+0006 pass 2 verified
+REHEARSAL OK. Restored baseline remains unmodified. No post-cutover data recovery tested.

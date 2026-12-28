@@ -1,0 +1,22 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:10pm (CST)
+Showing nodes accounting for 54.13MB, 99.08% of 54.63MB total
+Showing top 16 nodes out of 143
+      flat  flat%   sum%        cum   cum%
+   43.89MB 80.35% 80.35%    43.89MB 80.35%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.consumeOwned /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:1735
+    2.50MB  4.58% 84.93%     2.50MB  4.58%  encoding/gob.decString /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:423
+    1.16MB  2.12% 87.05%     1.16MB  2.12%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+    0.54MB  0.99% 88.03%     0.54MB  0.99%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).startTail /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/window.go:159
+    0.52MB  0.95% 88.99%     0.52MB  0.95%  github.com/gogo/protobuf/proto.RegisterType /Users/agoxq/Documents/GoPath/pkg/mod/github.com/gogo/protobuf@v1.3.2/proto/properties.go:559
+    0.51MB  0.94% 89.93%     0.51MB  0.94%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:562
+    0.50MB  0.92% 90.84%     0.50MB  0.92%  golang.org/x/net/http2/hpack.newInternalNode /Users/agoxq/Documents/GoPath/pkg/mod/golang.org/x/net@v0.51.0/http2/hpack/huffman.go:125
+    0.50MB  0.92% 91.76%     0.50MB  0.92%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+    0.50MB  0.92% 92.68%     0.50MB  0.92%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+    0.50MB  0.92% 93.59%     0.50MB  0.92%  runtime.gcBgMarkWorker /Users/agoxq/sdk/go1.25.0/src/runtime/mgc.go:1435
+    0.50MB  0.92% 94.51%     0.50MB  0.92%  runtime.malg /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:5123
+    0.50MB  0.92% 95.42%     0.50MB  0.92%  gopkg.in/yaml%2ev2.getStructInfo /Users/agoxq/Documents/GoPath/pkg/mod/gopkg.in/yaml.v2@v2.4.0/yaml.go:383
+    0.50MB  0.92% 96.34%     0.50MB  0.92%  k8s.io/api/admissionregistration/v1alpha1.init /Users/agoxq/Documents/GoPath/pkg/mod/k8s.io/api@v0.29.3/admissionregistration/v1alpha1/types_swagger_doc_generated.go:147
+    0.50MB  0.92% 97.25%     0.50MB  0.92%  regexp/syntax.(*parser).newRegexp /Users/agoxq/sdk/go1.25.0/src/regexp/syntax/parse.go:147
+    0.50MB  0.92% 98.17%     0.50MB  0.92%  google.golang.org/grpc.newClientStreamWithParams.func4 /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/stream.go:427
+    0.50MB  0.92% 99.08%     0.50MB  0.92%  github.com/segmentio/kafka-go/protocol.structDecodeFuncOf /Users/agoxq/Documents/GoPath/pkg/mod/github.com/segmentio/kafka-go@v0.4.51/protocol/decode.go:421

@@ -1,0 +1,159 @@
+=== RUN   TestPreviewDailyFrontier
+--- PASS: TestPreviewDailyFrontier (0.04s)
+=== RUN   TestVerifiedHistorySQL
+--- PASS: TestVerifiedHistorySQL (0.07s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	1.835s
+=== RUN   TestSharedBatchData
+--- PASS: TestSharedBatchData (0.27s)
+=== RUN   TestSharedBatchRevision
+--- PASS: TestSharedBatchRevision (0.23s)
+=== RUN   TestSharedBatchFaults
+--- PASS: TestSharedBatchFaults (0.23s)
+=== RUN   TestSlotDeadlineDuringSourceFailure
+--- PASS: TestSlotDeadlineDuringSourceFailure (0.00s)
+=== RUN   TestSharedSourceTimeout
+--- PASS: TestSharedSourceTimeout (0.21s)
+=== RUN   TestCompactComparison
+--- PASS: TestCompactComparison (0.00s)
+=== RUN   TestCompactRelease
+--- PASS: TestCompactRelease (0.13s)
+=== RUN   TestPreviewDeliveryUpgrade
+--- PASS: TestPreviewDeliveryUpgrade (0.10s)
+=== RUN   TestPreviewAcknowledgementAndLoss
+--- PASS: TestPreviewAcknowledgementAndLoss (0.25s)
+=== RUN   TestPreflightBatchRejects
+=== RUN   TestPreflightBatchRejects/unsigned
+=== RUN   TestPreflightBatchRejects/tampered
+=== RUN   TestPreflightBatchRejects/duplicate
+=== RUN   TestPreflightBatchRejects/bad_slot
+=== RUN   TestPreflightBatchRejects/too_many
+=== RUN   TestPreflightBatchRejects/empty
+=== RUN   TestPreflightBatchRejects/grant
+=== RUN   TestPreflightBatchRejects/client
+=== RUN   TestPreflightBatchRejects/retry
+--- PASS: TestPreflightBatchRejects (0.01s)
+    --- PASS: TestPreflightBatchRejects/unsigned (0.00s)
+    --- PASS: TestPreflightBatchRejects/tampered (0.00s)
+    --- PASS: TestPreflightBatchRejects/duplicate (0.00s)
+    --- PASS: TestPreflightBatchRejects/bad_slot (0.00s)
+    --- PASS: TestPreflightBatchRejects/too_many (0.00s)
+    --- PASS: TestPreflightBatchRejects/empty (0.00s)
+    --- PASS: TestPreflightBatchRejects/grant (0.00s)
+    --- PASS: TestPreflightBatchRejects/client (0.00s)
+    --- PASS: TestPreflightBatchRejects/retry (0.00s)
+=== RUN   TestPreflightBatchRoutes
+--- PASS: TestPreflightBatchRoutes (0.00s)
+=== RUN   TestPreflightBatchFrames
+--- PASS: TestPreflightBatchFrames (0.00s)
+=== RUN   TestRetryIntegrity
+=== RUN   TestRetryIntegrity/bad_manifest
+=== RUN   TestRetryIntegrity/bad_payload
+=== RUN   TestRetryIntegrity/detached_part
+=== RUN   TestRetryIntegrity/lost_block
+=== RUN   TestRetryIntegrity/no_input
+=== RUN   TestRetryIntegrity/lost_credential
+--- PASS: TestRetryIntegrity (0.60s)
+    --- PASS: TestRetryIntegrity/bad_manifest (0.10s)
+    --- PASS: TestRetryIntegrity/bad_payload (0.11s)
+    --- PASS: TestRetryIntegrity/detached_part (0.09s)
+    --- PASS: TestRetryIntegrity/lost_block (0.10s)
+    --- PASS: TestRetryIntegrity/no_input (0.10s)
+    --- PASS: TestRetryIntegrity/lost_credential (0.10s)
+=== RUN   TestRetryExpiry
+--- PASS: TestRetryExpiry (0.12s)
+=== RUN   TestRetryConcurrentCollection
+=== RUN   TestRetryConcurrentCollection/legacy
+=== RUN   TestRetryConcurrentCollection/activated
+--- PASS: TestRetryConcurrentCollection (0.40s)
+    --- PASS: TestRetryConcurrentCollection/legacy (0.20s)
+    --- PASS: TestRetryConcurrentCollection/activated (0.20s)
+=== RUN   TestOriginalVersionRetry
+--- PASS: TestOriginalVersionRetry (0.11s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	4.268s
+=== RUN   TestPreparedOpening
+=== RUN   TestPreparedOpening/1
+=== RUN   TestPreparedOpening/1000
+--- PASS: TestPreparedOpening (0.10s)
+    --- PASS: TestPreparedOpening/1 (0.02s)
+    --- PASS: TestPreparedOpening/1000 (0.04s)
+=== RUN   TestDaySpoolChecksAndCleanup
+--- PASS: TestDaySpoolChecksAndCleanup (0.00s)
+=== RUN   TestPreparedSourceReplay
+--- PASS: TestPreparedSourceReplay (0.10s)
+=== RUN   TestPreparedGroupPublication
+--- PASS: TestPreparedGroupPublication (0.11s)
+=== RUN   TestPreparedRejectsChangedSelection
+=== RUN   TestPreparedRejectsChangedSelection/sample
+=== RUN   TestPreparedRejectsChangedSelection/proof
+--- PASS: TestPreparedRejectsChangedSelection (0.08s)
+    --- PASS: TestPreparedRejectsChangedSelection/sample (0.00s)
+    --- PASS: TestPreparedRejectsChangedSelection/proof (0.00s)
+=== RUN   TestPreparedRejectsDamagedOutput
+--- PASS: TestPreparedRejectsDamagedOutput (0.08s)
+=== RUN   TestPreparedSupplementAndCancellation
+--- PASS: TestPreparedSupplementAndCancellation (0.10s)
+=== RUN   TestFrozenMarket
+--- PASS: TestFrozenMarket (0.17s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	2.066s
+=== RUN   TestCoverageCodeSets
+--- PASS: TestCoverageCodeSets (0.04s)
+=== RUN   TestCoverageCompatibility
+--- PASS: TestCoverageCompatibility (0.07s)
+=== RUN   TestCoverageSource
+=== RUN   TestCoverageSource/codes=3/long=false
+=== RUN   TestCoverageSource/codes=999/long=false
+=== RUN   TestCoverageSource/codes=999/long=true
+=== RUN   TestCoverageSource/codes=1000/long=false
+--- PASS: TestCoverageSource (5.09s)
+    --- PASS: TestCoverageSource/codes=3/long=false (0.00s)
+    --- PASS: TestCoverageSource/codes=999/long=false (0.02s)
+    --- PASS: TestCoverageSource/codes=999/long=true (4.99s)
+    --- PASS: TestCoverageSource/codes=1000/long=false (0.05s)
+=== RUN   TestCompactExact
+--- PASS: TestCompactExact (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	6.454s
+=== RUN   TestSixBatchItemsQueue
+--- PASS: TestSixBatchItemsQueue (0.03s)
+=== RUN   TestScheduleSignedPreflight
+--- PASS: TestScheduleSignedPreflight (0.00s)
+=== RUN   TestPreflightStreamRecovery
+=== RUN   TestPreflightStreamRecovery/legacy
+2026/12/28 02:22:19 falling back to legacy preflight (2 slots)
+=== RUN   TestPreflightStreamRecovery/failure
+=== RUN   TestPreflightStreamRecovery/after_final
+=== RUN   TestPreflightStreamRecovery/missing
+=== RUN   TestPreflightStreamRecovery/duplicate
+=== RUN   TestPreflightStreamRecovery/out_of_range
+=== RUN   TestPreflightStreamRecovery/missing_phase
+--- PASS: TestPreflightStreamRecovery (0.00s)
+    --- PASS: TestPreflightStreamRecovery/legacy (0.00s)
+    --- PASS: TestPreflightStreamRecovery/failure (0.00s)
+    --- PASS: TestPreflightStreamRecovery/after_final (0.00s)
+    --- PASS: TestPreflightStreamRecovery/missing (0.00s)
+    --- PASS: TestPreflightStreamRecovery/duplicate (0.00s)
+    --- PASS: TestPreflightStreamRecovery/out_of_range (0.00s)
+    --- PASS: TestPreflightStreamRecovery/missing_phase (0.00s)
+=== RUN   TestPreflightSlotBounds
+--- PASS: TestPreflightSlotBounds (0.00s)
+=== RUN   TestPreflightSlotTime
+--- PASS: TestPreflightSlotTime (0.00s)
+=== RUN   TestPreflightRetryOwnSlot
+--- PASS: TestPreflightRetryOwnSlot (0.00s)
+=== RUN   TestPreflightPolling
+--- PASS: TestPreflightPolling (0.00s)
+=== RUN   TestPreflightLimitsAndExpiry
+--- PASS: TestPreflightLimitsAndExpiry (0.00s)
+=== RUN   TestPreflightReceiptRevision
+--- PASS: TestPreflightReceiptRevision (0.00s)
+=== RUN   TestWarmupGroups
+--- PASS: TestWarmupGroups (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/interfaces/transport	1.551s
+=== RUN   TestObservation
+--- PASS: TestObservation (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/pkg/replaymetrics	1.169s

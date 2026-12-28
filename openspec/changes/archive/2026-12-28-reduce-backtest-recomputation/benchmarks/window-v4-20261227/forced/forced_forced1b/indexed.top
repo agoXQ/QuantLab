@@ -1,0 +1,19 @@
+File: worker.test
+Type: inuse_space
+Time: 2026-12-27 15:06:07 CST
+Showing nodes accounting for 138.47MB, 95.73% of 144.64MB total
+Dropped 91 nodes (cum <= 0.72MB)
+Showing top 12 nodes out of 44
+      flat  flat%   sum%        cum   cum%
+  118.76MB 82.11% 82.11%   118.76MB 82.11%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.indexReplayWindow
+    7.28MB  5.03% 87.14%     7.28MB  5.03%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).save
+    5.50MB  3.80% 90.94%     5.50MB  3.80%  encoding/gob.decString
+    2.31MB  1.60% 92.54%     2.31MB  1.60%  google.golang.org/grpc/test/bufconn.newPipe
+       2MB  1.39% 93.92%        2MB  1.39%  runtime.allocm
+    1.58MB  1.09% 95.02%   134.70MB 93.13%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob
+    1.04MB  0.72% 95.73%     1.04MB  0.72%  github.com/gogo/protobuf/proto.RegisterType
+         0     0% 95.73%     5.50MB  3.80%  encoding/gob.(*Decoder).Decode
+         0     0% 95.73%     5.50MB  3.80%  encoding/gob.(*Decoder).DecodeValue
+         0     0% 95.73%     5.50MB  3.80%  encoding/gob.(*Decoder).decOpFor.func3
+         0     0% 95.73%     5.50MB  3.80%  encoding/gob.(*Decoder).decOpFor.func4
+         0     0% 95.73%     5.50MB  3.80%  encoding/gob.(*Decoder).decodeArrayHelper

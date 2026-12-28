@@ -1,0 +1,77 @@
+......F..........FFF.
+======================================================================
+FAIL: test_incremental_can_never_grant_acceptance (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 334, in test_incremental_can_never_grant_acceptance
+    self.assertFalse(report([bad_base, candidate], incremental=True)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_ordinary_rejects_cross_group_reads (test_replay_bench.Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 289, in test_ordinary_rejects_cross_group_reads
+    validate_window_counters(row)
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_record_cache_peaks_and_rejections (test_replay_bench.Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 265, in test_record_cache_peaks_and_rejections
+    self.assertEqual(stats["counters"]["cache_peak_bytes"], 16384)
+AssertionError: 12288.0 != 16384
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows) (key='cache_reject_save')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 276, in test_rejections_and_spare_high_water
+    validate_window_counters(row | {"counters": row["counters"] | {key: value}})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows) (key='cache_spare_peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 276, in test_rejections_and_spare_high_water
+    validate_window_counters(row | {"counters": row["counters"] | {key: value}})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows) (key='batch_preflights')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 276, in test_rejections_and_spare_high_water
+    validate_window_counters(row | {"counters": row["counters"] | {key: value}})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows) (key='used')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 276, in test_rejections_and_spare_high_water
+    validate_window_counters(row | {"counters": row["counters"] | {key: value}})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows) (key='verify_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 276, in test_rejections_and_spare_high_water
+    validate_window_counters(row | {"counters": row["counters"] | {key: value}})
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rejections_and_spare_high_water (test_replay_bench.Windows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 278, in test_rejections_and_spare_high_water
+    self.assertEqual(group.get("cache_reject_start"), 10)
+AssertionError: None != 10
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.054s
+
+FAILED (failures=9)

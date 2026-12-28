@@ -1,0 +1,87 @@
+test_broken_increment (test_replay_read_bench.WindowIncrement) ... ok
+test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) ... FAIL
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='window_v4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 222, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan | {key: wrong})["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='window_v4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 222, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan | {key: wrong})["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='without')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 228, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='raw_trial')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 228, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='input_kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 228, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='window_shares')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 233, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='window_detached')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 233, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='decode_materialized_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 233, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement) (key='window_exact')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 233, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_locked_worker_and_paths (test_replay_read_bench.WindowIncrement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_read_bench.py", line 240, in test_locked_worker_and_paths
+    self.assertFalse(report(self.rows, self.plan)["within_limits"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.244s
+
+FAILED (failures=10)

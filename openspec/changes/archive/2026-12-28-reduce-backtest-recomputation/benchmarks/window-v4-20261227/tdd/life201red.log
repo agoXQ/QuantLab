@@ -1,0 +1,6 @@
+=== RUN   TestWindowBatchIsolation
+    replay_window_lifecycle_test.go:107: pq: update or delete on table "replay_block" violates foreign key constraint "replay_part_digest_fkey" on table "replay_part" (23503)
+--- FAIL: TestWindowBatchIsolation (0.50s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	1.296s
+FAIL

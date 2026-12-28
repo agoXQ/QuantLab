@@ -1,0 +1,93 @@
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='rss_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='peak')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='stale')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='temp_written_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='decode_segment_windows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='decode_moved_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='decode_materialized_rows')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='decoded')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='payload_reads')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='decodes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_false_savings (test_replay_window_bench.SegmentSelection) (case='source_sql')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_window_bench.py", line 138, in test_reject_false_savings
+    self.assertFalse(bench.report(rows, plan)["within_limits"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+FAILED (failures=11)

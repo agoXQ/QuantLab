@@ -1,0 +1,613 @@
+{
+  "version": 1,
+  "change": "reduce-backtest-recomputation",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-26",
+      "status": "approved",
+      "reference": "用户确认 PRD v1「确认以上需求范围和验收目标，继续进行技术设计和开发任务拆解。」",
+      "scope": "8ba64c8c28402fd4feb6c3e85ad5ee12ecfbd06b7611b92403e5c9579254f505"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-26",
+      "status": "approved",
+      "reference": "用户确认 TD v1「确认以上技术方案和开发任务，继续进行开发。」",
+      "scope": "d46bedc914388bfad8a3525a3cec86623418c678035feaa5ba7447534737e495"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-26",
+      "reference": "用户确认 TD v2「确认以上技术方案和开发任务，继续进行开发，注意控制峰值内存。」",
+      "scope": "2bed150af3d33476150516a88af3a7361b7b7ddd73f6e4a4ff6a9530e9ba778e"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-27",
+      "reference": "用户确认 TD v3「确认以上技术方案和开发任务，继续进行开发，注意控制应用和数据库的峰值内存，减少数据库的 CPU 和临时文件开销。」",
+      "scope": "030566da62dff7c6c1020c918131d502533fbbc7898fc4774130292719cc999c"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-27",
+      "reference": "用户确认 TD v4「确认以上技术方案和开发任务，继续进行开发，注意控制跨窗内存占用和 GC 峰值。」",
+      "scope": "e7ef35bab2bccbc6d7af4e859029c60b1939455ad94afbcd43ecf4a8a9c678f2"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "3172430 正式验收条件已满足，用户原文「确认此范围，通过检查后直接上线」",
+      "scope": "b31365866f3fa5e6d78851043af1a20f52c5188f368af383e321446670727c19"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "3172430 生产授权，用户原文「确认此范围，通过检查后直接上线」",
+      "scope": "c3c34fecb4a9c5a1ebf21384ce7f107385dc90797773aee66965140b2dcb512a"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "3172430 重试授权，用户原文「允许，检查通过后按原范围重试 02」",
+      "scope": "0a7b99f6a6aa721b0b7a1e6259b0817f856ec969090e6601f9e13e04571c6d15"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.4 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.2 项"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.3 项"
+    },
+    "5.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.4 项"
+    },
+    "5.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.5 项"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项"
+    },
+    "4.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.5 项"
+    },
+    "6.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 6.1 项"
+    },
+    "6.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 6.2 项"
+    },
+    "7.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 7.1 项与 benchmarks/window-v2-20261226/"
+    },
+    "7.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 7.2 项与 benchmarks/window-v2-20261226/"
+    },
+    "8.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 8.1 项与 benchmarks/window-v2-20261226/"
+    },
+    "8.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 8.2 项与 benchmarks/window-v2-20261226/"
+    },
+    "8.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 8.3 项与 benchmarks/window-v2-20261226/"
+    },
+    "9.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 9.1 项与 benchmarks/window-v2-20261226/"
+    },
+    "9.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 9.2 项与 benchmarks/window-v2-20261226/"
+    },
+    "9.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 9.3 项与 benchmarks/window-v2-20261226/"
+    },
+    "10.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 10.1 项与 benchmarks/window-v2-20261226/"
+    },
+    "10.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 10.2 项与 benchmarks/window-v2-20261226/"
+    },
+    "10.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 10.3 项与 benchmarks/window-v2-20261226/"
+    },
+    "11.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 11.1 项与 benchmarks/window-v2-20261226/"
+    },
+    "11.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 11.2 项与 benchmarks/window-v2-20261226/"
+    },
+    "11.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 11.3 项与 benchmarks/window-v2-20261226/"
+    },
+    "12.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 12.1 项与 benchmarks/read-v3-20261227/"
+    },
+    "12.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 12.2 项与 benchmarks/read-v3-20261227/"
+    },
+    "12.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 12.3 项与 benchmarks/read-v3-20261227/"
+    },
+    "13.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 13.1 项与 benchmarks/read-v3-20261227/"
+    },
+    "13.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 13.2 项与 benchmarks/read-v3-20261227/"
+    },
+    "13.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 13.3 项与 benchmarks/read-v3-20261227/"
+    },
+    "13.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 13.4 项与 benchmarks/read-v3-20261227/"
+    },
+    "14.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 14.1 项与 benchmarks/read-v3-20261227/"
+    },
+    "14.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 14.2 项与 benchmarks/read-v3-20261227/"
+    },
+    "14.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 14.3 项与 benchmarks/read-v3-20261227/"
+    },
+    "15.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 15.1 项与 benchmarks/read-v3-20261227/"
+    },
+    "15.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 15.2 项与 benchmarks/read-v3-20261227/"
+    },
+    "15.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 15.3 项与 benchmarks/read-v3-20261227/"
+    },
+    "15.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 15.4 项与 benchmarks/read-v3-20261227/"
+    },
+    "16.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 16.1 项与 benchmarks/read-v3-20261227/"
+    },
+    "16.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 16.2 项。验证工具正确拒绝超线和缺证，D22 性能主对照 failed，日期布局研究冷态 RSS 106.34%，见 benchmarks/read-v3-20261227/groups1/verdict.json"
+    },
+    "16.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 16.3 项与 benchmarks/read-v3-20261227/"
+    },
+    "17.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 17.1 项与 benchmarks/window-v4-20261227/"
+    },
+    "17.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 17.2 项与 benchmarks/window-v4-20261227/"
+    },
+    "17.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 17.3 项与 benchmarks/window-v4-20261227/"
+    },
+    "18.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 18.1 项与 benchmarks/window-v4-20261227/"
+    },
+    "18.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 18.2 项与 benchmarks/window-v4-20261227/"
+    },
+    "18.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 18.3 项与 benchmarks/window-v4-20261227/"
+    },
+    "18.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 18.4 项与 benchmarks/window-v4-20261227/"
+    },
+    "19.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 19.1 项与 benchmarks/window-v4-20261227/"
+    },
+    "19.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 19.2 项与 benchmarks/window-v4-20261227/"
+    },
+    "19.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 19.3 项与 benchmarks/window-v4-20261227/"
+    },
+    "19.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 19.4 项与 benchmarks/window-v4-20261227/"
+    },
+    "20.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 20.1 项与 benchmarks/window-v4-20261227/"
+    },
+    "20.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 20.2 项与 benchmarks/window-v4-20261227/"
+    },
+    "20.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 20.3 项与 benchmarks/window-v4-20261227/"
+    },
+    "21.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 21.1 项与 benchmarks/window-v4-20261227/"
+    },
+    "21.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 21.2 项与 benchmarks/window-v4-20261227/"
+    },
+    "21.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 21.3 项与 benchmarks/window-v4-20261227/"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-3.1": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+      "base": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+      "environment": "quantlab.wang production backtest + mcp + 0006 + two mTLS routes",
+      "testRun": 11,
+      "buildRun": 12,
+      "testCommand": "bash functional.sh, bash rehearsal.sh, bash run-all.sh, bash restart.sh, python3 -B audit.py (see Test generation 2 in test-report.md)",
+      "buildCommand": "bash build-linux.sh && python3 -B package.py",
+      "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+      "result": "pass",
+      "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+      "file": "dist/release-linux-amd64.tar",
+      "artifact": "2b095cda60e74e73153b6c7e80d9264b37d255d99bd16456365ca35af84fcbbb",
+      "artifacts": {
+        "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+        "dist/mcp": "093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c",
+        "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+        "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+      },
+      "evidence": "benchmarks/release-g2-20261228/README.md",
+      "attempt": "bt-3172430-20261228-02",
+      "guard": "mutex",
+      "history": [
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "environment": "local-darwin-arm64-test",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -p 5 -count=1 ./app/backtest/... ./app/mcp/... ./app/formula/... ./app/market/infrastructure/postgres ./pkg/replaymetrics，其余见 test-report.md",
+          "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && tar -cf dist/backtest-mcp.tar dist/backtest dist/mcp app/backtest/migrations/0006_preflight_delivery.sql deploy/production/mcp/internal.conf",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "blocked",
+          "file": "dist/backtest-mcp.tar",
+          "artifact": "c2bfbaf9b6738110c120a65941be9838471dd5030cfa4dfafe536f2de3bc5e23",
+          "supplementalRuns": [
+            {
+              "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 3,
+              "buildRun": 4,
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "blocked",
+              "file": "dist/pressure.tar",
+              "artifact": "076c04cd555be17f91bdd4008010d49906ad72965cf6330c4f1027b79dbc8f2f",
+              "testCommand": "bash launch.sh cand01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash launch.sh base01 base 5000 2021-01-01 2025-12-31 batch 1 2 && bash extra.sh && python3 -B v2_run4.py --rounds 10",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && go test -c -tags replaybench -o dist/v2.test ./app/backtest/tests && tar -cf dist/pressure.tar dist/v2.test dist/backtest dist/mcp",
+              "evidence": "benchmarks/pressure-20261226/README.md"
+            },
+            {
+              "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 5,
+              "buildRun": 6,
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "blocked",
+              "file": "dist/backtest",
+              "artifact": "6cffa8854d15af2928127b566e0ffb109ac50808715397acb79f6ecdbcf4803a",
+              "testCommand": "python3 -B analyze.py \"$root\" ref && VARIANT=ref bash launch.sh ref01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash variants.sh \"$root\" && bash extra.sh \"$root\" && bash checks.sh \"$root\" && python3 -B summarize.py \"$prior\"",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+              "evidence": "benchmarks/loading-20261226/README.md"
+            }
+          ]
+        },
+        {
+          "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "environment": "local-darwin-arm64-test",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "python3 -B -u run.py hist01 9f9d97ed5e1076d68b02f7cf6f1a67d202e48d16bfa7d9fe99e4ae5d54a1a439 && python3 -B \"$test7/scripts/replay_bench.py\" --manifest plan.json paired.jsonl，完整步骤见 test-report.md",
+          "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "scope": "AC-3.1",
+          "file": "dist/backtest",
+          "artifact": "5e1e4c547a8fb762070c2e873a20eee1dd4178fba84793c2901fcec7855633e8",
+          "artifacts": {
+            "dist/mcp": "436748d48cb0577b031647088989c3e1ed936ed0bd62108814c09ed2f1c43c6e"
+          },
+          "evidence": "benchmarks/history-20261226/README.md"
+        },
+        {
+          "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "environment": "local-darwin-arm64-test",
+          "testRun": 9,
+          "buildRun": 10,
+          "testCommand": "bash functional.sh (initial skips), bash frozen-recheck.sh, bash run-all.sh, python3 -B extend.py, bash isolate.sh, bash rss-check.sh, bash rehearsal.sh, python3 -B reproduce.py. See Test v4 in test-report.md",
+          "buildCommand": "bash \"$E/build-linux.sh\" (run 10, GOOS=linux GOARCH=amd64 CGO_ENABLED=0)",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "failed",
+          "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+          "file": "dist/backtest-mcp-linux-amd64.tar",
+          "artifact": "6d02051ab983de89408a39032ad4dbda9edebba6a79b4c63af3de6d11ae8ae0e",
+          "artifacts": {
+            "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+            "dist/mcp": "4be402ad3a99558f4ff637336f3a05a5bf2eef7e767d0cf8d4e3a8d88e33959b",
+            "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+            "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+          },
+          "evidence": "benchmarks/acceptance-v4-20261228/README.md",
+          "checks": {
+            "AC-1.1": "pass",
+            "AC-1.2": "pass",
+            "AC-2.1": "pass",
+            "AC-2.2": "pass",
+            "AC-3.1": "failed"
+          }
+        }
+      ],
+      "smoke": "pass",
+      "status": "success",
+      "receipt": "delivery-3172430/production02.log sha256 0f4c6533c9bcd85ffc891c6a40222559aae4244d911d2ef5dd285e9b1f382c5c"
+    }
+  }
+}

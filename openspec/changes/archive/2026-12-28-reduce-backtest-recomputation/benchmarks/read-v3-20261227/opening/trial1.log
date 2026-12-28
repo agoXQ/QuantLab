@@ -1,0 +1,86 @@
+opening worker 7836fbfd8214ea72a13c87aabf00b96dc0ea970a95bbf77df6660045088cc5c9
+=== RUN   TestV3OpeningProbe
+1 base seconds 2.59 PG CPU 2.422 anon MiB 12.75 temp 0 issues []
+1 clip seconds 2.442 PG CPU 2.314 anon MiB 12.87 temp 0 issues []
+2 clip seconds 2.371 PG CPU 2.229 anon MiB 12.88 temp 0 issues []
+2 base seconds 2.445 PG CPU 2.289 anon MiB 12.91 temp 0 issues []
+3 base seconds 2.494 PG CPU 2.359 anon MiB 12.92 temp 0 issues []
+3 clip seconds 2.38 PG CPU 2.235 anon MiB 12.92 temp 0 issues []
+4 clip seconds 2.36 PG CPU 2.211 anon MiB 12.93 temp 0 issues []
+4 base seconds 2.442 PG CPU 2.307 anon MiB 12.93 temp 0 issues []
+5 base seconds 2.504 PG CPU 2.355 anon MiB 12.93 temp 0 issues []
+5 clip seconds 2.398 PG CPU 2.247 anon MiB 12.93 temp 0 issues []
+6 clip seconds 2.364 PG CPU 2.212 anon MiB 12.93 temp 0 issues []
+6 base seconds 2.497 PG CPU 2.344 anon MiB 12.93 temp 0 issues []
+{
+  "issues": [
+    "temp counters outside measured intervals or delayed until rollback"
+  ],
+  "dbio_before": [
+    2,
+    13053888,
+    0
+  ],
+  "dbio_after": [
+    4,
+    19361728,
+    0
+  ],
+  "samples": 12,
+  "evidence_digest": "36a4749cdd7e2cc67b359127c587d066e9321e01a8fa8e726992115fe4544531",
+  "base": {
+    "queries": 44,
+    "opening_rows": 174592,
+    "opening_days": 57376,
+    "opening_array_bytes": 4002186,
+    "app_sampled_rss_bytes": 26312704,
+    "app_anonymous_peak": 12569866,
+    "db_peak_bytes": 2693263360,
+    "db_anon_peak": 13561856,
+    "db_anon_shmem_peak": 587280384,
+    "temp_peak_bytes": 0,
+    "elapsed_ns": 2495481937.5,
+    "allocated_bytes": 87943232.0,
+    "gc_cycles": 42.5,
+    "db_cpu_ns": 14076869000,
+    "temp_files": 0,
+    "temp_written_bytes": 0
+  },
+  "clip": {
+    "queries": 43,
+    "opening_rows": 166912,
+    "opening_days": 1304,
+    "opening_array_bytes": 3826136,
+    "app_sampled_rss_bytes": 25591808,
+    "app_anonymous_peak": 12569866,
+    "db_peak_bytes": 2693238784,
+    "db_anon_peak": 13561856,
+    "db_anon_shmem_peak": 587280384,
+    "temp_peak_bytes": 0,
+    "elapsed_ns": 2375292521.0,
+    "allocated_bytes": 84585192.0,
+    "gc_cycles": 41.0,
+    "db_cpu_ns": 13448330000,
+    "temp_files": 0,
+    "temp_written_bytes": 0
+  },
+  "clip_over_base": {
+    "queries": 0.9772727272727273,
+    "opening_rows": 0.9560117302052786,
+    "opening_days": 0.022727272727272728,
+    "opening_array_bytes": 0.9560115396935575,
+    "app_sampled_rss_bytes": 0.9726027397260274,
+    "app_anonymous_peak": 1.0,
+    "db_peak_bytes": 0.9999908750104557,
+    "db_anon_peak": 1.0,
+    "db_anon_shmem_peak": 1.0,
+    "temp_peak_bytes": null,
+    "elapsed_ns": 0.9518371923699809,
+    "allocated_bytes": 0.961815822279536,
+    "gc_cycles": 0.9647058823529412,
+    "db_cpu_ns": 0.9553495169984177,
+    "temp_files": null,
+    "temp_written_bytes": null
+  }
+}
+

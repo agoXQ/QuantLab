@@ -1,0 +1,26 @@
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.11s)
+=== RUN   TestRefreshReplayProtection
+=== RUN   TestRefreshReplayProtection/delayed
+=== RUN   TestRefreshReplayProtection/older-generation
+=== RUN   TestRefreshReplayProtection/tied-time
+=== RUN   TestRefreshReplayProtection/clock-reversal
+--- PASS: TestRefreshReplayProtection (0.10s)
+    --- PASS: TestRefreshReplayProtection/delayed (0.02s)
+    --- PASS: TestRefreshReplayProtection/older-generation (0.02s)
+    --- PASS: TestRefreshReplayProtection/tied-time (0.02s)
+    --- PASS: TestRefreshReplayProtection/clock-reversal (0.02s)
+=== RUN   TestRefreshConcurrentStores
+--- PASS: TestRefreshConcurrentStores (0.04s)
+=== RUN   TestRefreshInactiveGrant
+=== RUN   TestRefreshInactiveGrant/expires_at=clock_timestamp()
+=== RUN   TestRefreshInactiveGrant/revoked_at=clock_timestamp()
+--- PASS: TestRefreshInactiveGrant (0.05s)
+    --- PASS: TestRefreshInactiveGrant/expires_at=clock_timestamp() (0.02s)
+    --- PASS: TestRefreshInactiveGrant/revoked_at=clock_timestamp() (0.02s)
+=== RUN   TestRefreshGrantExpiresWhileWaitingForLock
+--- PASS: TestRefreshGrantExpiresWhileWaitingForLock (0.29s)
+=== RUN   TestRefreshConflictBoundary
+--- PASS: TestRefreshConflictBoundary (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth	2.109s

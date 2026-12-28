@@ -1,0 +1,6 @@
+=== RUN   TestReplayWindowPrivateHistory
+    window_observer_test.go:102: want two private handoffs and no final copy, got map[fast_evals:121 history_rows:484 index_rows:484]
+--- FAIL: TestReplayWindowPrivateHistory (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	0.552s
+FAIL

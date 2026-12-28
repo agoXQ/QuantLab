@@ -1,0 +1,617 @@
+{
+  "failures": [
+    "ordinary/warm: elapsed_ns",
+    "batch/cold: preparation_ns"
+  ],
+  "groups": {
+    "batch/cold": {
+      "base": {
+        "active_ns": 2405450791,
+        "allocated_bytes": 57197520,
+        "counters": {
+          "blocks": 15,
+          "converted_bars": 0,
+          "ma_points": 960,
+          "persisted_bytes": 185740,
+          "raw_retained": 0,
+          "source_bytes": 338680,
+          "source_rows": 5760,
+          "source_scans": 5,
+          "spool_bytes": 380215
+        },
+        "elapsed_ns": 2405450791,
+        "preparation_ns": 2021794292,
+        "rss_bytes": 59949056,
+        "samples": 5,
+        "stages": {
+          "evaluate": 53390667,
+          "load": 14970625,
+          "match": 34296418,
+          "persist": 98152208,
+          "preload": 0,
+          "preparation": 2021794292,
+          "queue": 10787877,
+          "readable": 27703291,
+          "verify": 32661792
+        },
+        "total_ns": 12042168583,
+        "warmup_ns": 0
+      },
+      "candidate": {
+        "active_ns": 2420785667,
+        "allocated_bytes": 38605080,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 960,
+          "persisted_bytes": 186680,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 2420785667,
+        "preparation_ns": 2030882708,
+        "rss_bytes": 59621376,
+        "samples": 5,
+        "stages": {
+          "evaluate": 56051915,
+          "load": 14047084,
+          "match": 35436333,
+          "persist": 105826168,
+          "preload": 0,
+          "preparation": 2030882708,
+          "queue": 10174749,
+          "readable": 30082042,
+          "verify": 32066208
+        },
+        "total_ns": 12101951709,
+        "warmup_ns": 0
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "preparation_ns": 70,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 1.0063750528829671,
+        "preparation_ns": 1.0044952228997588,
+        "rss_bytes": 0.9945340256900792
+      },
+      "violations": [
+        "preparation_ns"
+      ]
+    },
+    "batch/warm": {
+      "base": {
+        "active_ns": 2402356792,
+        "allocated_bytes": 53576216,
+        "counters": {
+          "blocks": 15,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "persisted_bytes": 185749,
+          "raw_retained": 0,
+          "source_bytes": 338680,
+          "source_rows": 5760,
+          "source_scans": 5,
+          "spool_bytes": 380215
+        },
+        "elapsed_ns": 2402496875,
+        "preparation_ns": 2020491042,
+        "rss_bytes": 62046208,
+        "samples": 5,
+        "stages": {
+          "evaluate": 54707999,
+          "load": 14939291,
+          "match": 34278916,
+          "persist": 101023543,
+          "preload": 0,
+          "preparation": 2020491042,
+          "queue": 10285042,
+          "readable": 27953459,
+          "verify": 26785584
+        },
+        "total_ns": 14398935667,
+        "warmup_ns": 2393327083
+      },
+      "candidate": {
+        "active_ns": 2420760000,
+        "allocated_bytes": 34647448,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "persisted_bytes": 186689,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 2430800459,
+        "preparation_ns": 2027941667,
+        "rss_bytes": 63029248,
+        "samples": 5,
+        "stages": {
+          "evaluate": 55422250,
+          "load": 13539835,
+          "match": 34088293,
+          "persist": 108832082,
+          "preload": 0,
+          "preparation": 2027941667,
+          "queue": 10358083,
+          "readable": 30299332,
+          "verify": 29858875
+        },
+        "total_ns": 14577905126,
+        "warmup_ns": 2389875042
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 1.011780903565171,
+        "rss_bytes": 1.01584367573277
+      },
+      "violations": []
+    },
+    "ordinary/cold": {
+      "base": {
+        "active_ns": 61814792,
+        "allocated_bytes": 3751368,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 22063,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 61814792,
+        "preparation_ns": 0,
+        "rss_bytes": 49528832,
+        "samples": 5,
+        "stages": {
+          "evaluate": 12765167,
+          "load": 2581917,
+          "match": 8143208,
+          "persist": 23700583,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 541,
+          "readable": 3605917,
+          "verify": 1958
+        },
+        "total_ns": 310229875,
+        "warmup_ns": 0
+      },
+      "candidate": {
+        "active_ns": 62395833,
+        "allocated_bytes": 3691456,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 22063,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 62395833,
+        "preparation_ns": 0,
+        "rss_bytes": 48873472,
+        "samples": 5,
+        "stages": {
+          "evaluate": 13125667,
+          "load": 2088541,
+          "match": 9101250,
+          "persist": 23571833,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 625,
+          "readable": 3848458,
+          "verify": 1750
+        },
+        "total_ns": 312329291,
+        "warmup_ns": 0
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 1.009399708082816,
+        "rss_bytes": 0.9867681111478663
+      },
+      "violations": []
+    },
+    "ordinary/warm": {
+      "base": {
+        "active_ns": 55195750,
+        "allocated_bytes": 881880,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 22075,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 55195750,
+        "preparation_ns": 0,
+        "rss_bytes": 53690368,
+        "samples": 5,
+        "stages": {
+          "evaluate": 11355625,
+          "load": 1835041,
+          "match": 7828667,
+          "persist": 22020917,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 500,
+          "readable": 3787334,
+          "verify": 334
+        },
+        "total_ns": 330057293,
+        "warmup_ns": 56244125
+      },
+      "candidate": {
+        "active_ns": 54224875,
+        "allocated_bytes": 884648,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 22075,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 60456375,
+        "preparation_ns": 0,
+        "rss_bytes": 53805056,
+        "samples": 5,
+        "stages": {
+          "evaluate": 11819292,
+          "load": 1891250,
+          "match": 9251667,
+          "persist": 21494000,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 667,
+          "readable": 3227000,
+          "verify": 333
+        },
+        "total_ns": 352476292,
+        "warmup_ns": 60937417
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 1.0953085156012918,
+        "rss_bytes": 1.0021361000915472
+      },
+      "violations": [
+        "elapsed_ns"
+      ]
+    },
+    "research/cold": {
+      "base": {
+        "active_ns": 105626958,
+        "allocated_bytes": 11826136,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 46175,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 105626958,
+        "preparation_ns": 22116292,
+        "rss_bytes": 54951936,
+        "samples": 5,
+        "stages": {
+          "evaluate": 12712543,
+          "load": 3536000,
+          "match": 8723417,
+          "persist": 23101250,
+          "preload": 0,
+          "preparation": 22116292,
+          "queue": 2092584,
+          "readable": 6214584,
+          "verify": 9347791
+        },
+        "total_ns": 538967126,
+        "warmup_ns": 0
+      },
+      "candidate": {
+        "active_ns": 99101500,
+        "allocated_bytes": 11970808,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 192,
+          "persisted_bytes": 46359,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 99101500,
+        "preparation_ns": 20477583,
+        "rss_bytes": 55738368,
+        "samples": 5,
+        "stages": {
+          "evaluate": 12391833,
+          "load": 2349625,
+          "match": 7557916,
+          "persist": 20375250,
+          "preload": 0,
+          "preparation": 20477583,
+          "queue": 2163834,
+          "readable": 5665250,
+          "verify": 7949792
+        },
+        "total_ns": 494767877,
+        "warmup_ns": 0
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 0.9382216611785791,
+        "rss_bytes": 1.0143112701252237
+      },
+      "violations": []
+    },
+    "research/warm": {
+      "base": {
+        "active_ns": 90076000,
+        "allocated_bytes": 8675712,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "persisted_bytes": 46184,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 95060125,
+        "preparation_ns": 17408709,
+        "rss_bytes": 61472768,
+        "samples": 5,
+        "stages": {
+          "evaluate": 10367333,
+          "load": 2252792,
+          "match": 8469958,
+          "persist": 20379042,
+          "preload": 0,
+          "preparation": 17408709,
+          "queue": 1823041,
+          "readable": 4931292,
+          "verify": 4913417
+        },
+        "total_ns": 576200250,
+        "warmup_ns": 117701541
+      },
+      "candidate": {
+        "active_ns": 95023208,
+        "allocated_bytes": 8597880,
+        "counters": {
+          "blocks": 3,
+          "converted_bars": 0,
+          "ma_points": 0,
+          "persisted_bytes": 46368,
+          "raw_retained": 0,
+          "source_bytes": 67736,
+          "source_rows": 1152,
+          "source_scans": 1,
+          "spool_bytes": 76043
+        },
+        "elapsed_ns": 97158250,
+        "preparation_ns": 18819625,
+        "rss_bytes": 61734912,
+        "samples": 5,
+        "stages": {
+          "evaluate": 12179584,
+          "load": 2288917,
+          "match": 7788375,
+          "persist": 20680500,
+          "preload": 0,
+          "preparation": 18819625,
+          "queue": 1847750,
+          "readable": 4776292,
+          "verify": 6011209
+        },
+        "total_ns": 587362708,
+        "warmup_ns": 110138292
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 1.022071557343313,
+        "rss_bytes": 1.004264392324094
+      },
+      "violations": []
+    },
+    "v2/cold": {
+      "base": {
+        "active_ns": 1788949584,
+        "allocated_bytes": 5571624744,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 16728000,
+          "ma_points": 32934000,
+          "persisted_bytes": 0,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 1788949584,
+        "preparation_ns": 0,
+        "rss_bytes": 433176576,
+        "samples": 5,
+        "stages": {
+          "evaluate": 1662897036,
+          "load": 63585791,
+          "match": 20702334,
+          "persist": 26042,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 0,
+          "readable": 0,
+          "verify": 417
+        },
+        "total_ns": 9104505459,
+        "warmup_ns": 0
+      },
+      "candidate": {
+        "active_ns": 266543000,
+        "allocated_bytes": 377552728,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 714000,
+          "persisted_bytes": 0,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 266543000,
+        "preparation_ns": 0,
+        "rss_bytes": 297451520,
+        "samples": 5,
+        "stages": {
+          "evaluate": 146045410,
+          "load": 66989208,
+          "match": 19153462,
+          "persist": 28375,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 0,
+          "readable": 0,
+          "verify": 417
+        },
+        "total_ns": 1310027291,
+        "warmup_ns": 0
+      },
+      "limits_percent": {
+        "elapsed_ns": 70,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 0.14899413733282715,
+        "rss_bytes": 0.6866749877075532
+      },
+      "violations": []
+    },
+    "v2/warm": {
+      "base": {
+        "active_ns": 1777379125,
+        "allocated_bytes": 5571622088,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 16728000,
+          "ma_points": 32934000,
+          "persisted_bytes": 0,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 1785697333,
+        "preparation_ns": 0,
+        "rss_bytes": 486391808,
+        "samples": 5,
+        "stages": {
+          "evaluate": 1654076916,
+          "load": 60147708,
+          "match": 21205581,
+          "persist": 23333,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 0,
+          "readable": 0,
+          "verify": 292
+        },
+        "total_ns": 10638725292,
+        "warmup_ns": 1793386042
+      },
+      "candidate": {
+        "active_ns": 233365750,
+        "allocated_bytes": 377549392,
+        "counters": {
+          "blocks": 0,
+          "converted_bars": 0,
+          "ma_points": 714000,
+          "persisted_bytes": 0,
+          "raw_retained": 0,
+          "source_bytes": 0,
+          "source_rows": 0,
+          "source_scans": 0,
+          "spool_bytes": 0
+        },
+        "elapsed_ns": 257971042,
+        "preparation_ns": 0,
+        "rss_bytes": 354353152,
+        "samples": 5,
+        "stages": {
+          "evaluate": 126763591,
+          "load": 60078667,
+          "match": 18062125,
+          "persist": 24000,
+          "preload": 0,
+          "preparation": 0,
+          "queue": 0,
+          "readable": 0,
+          "verify": 292
+        },
+        "total_ns": 1499610210,
+        "warmup_ns": 267281875
+      },
+      "limits_percent": {
+        "elapsed_ns": 105,
+        "rss_bytes": 105
+      },
+      "ratios": {
+        "elapsed_ns": 0.14446515500283832,
+        "rss_bytes": 0.7285343753157948
+      },
+      "violations": []
+    }
+  },
+  "passed": false,
+  "profile": "diagnostic",
+  "within_limits": false
+}

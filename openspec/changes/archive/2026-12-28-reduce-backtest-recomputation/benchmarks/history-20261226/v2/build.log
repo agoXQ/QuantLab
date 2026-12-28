@@ -1,0 +1,10 @@
+patching file 'app/backtest/infrastructure/strategy/formula_executor.go'
+patching file 'app/formula/infrastructure/evaluator/function.go'
+base ['go', 'test', '-c', '-tags=replaybench', '-overlay', '/private/tmp/ql-history-20261226/v2/base-overlay.json', '-o', '/private/tmp/ql-history-20261226/v2/base.test', './app/backtest/tests']
+go: go.work requires go >= 1.25.0 (running go 1.23.3; GOTOOLCHAIN=local)
+Traceback (most recent call last):
+  File "/private/tmp/ql-history-20261226/v2/build.py", line 83, in <module>
+    subprocess.run(cmd,cwd=root,env=e,check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['go', 'test', '-c', '-tags=replaybench', '-overlay', '/private/tmp/ql-history-20261226/v2/base-overlay.json', '-o', '/private/tmp/ql-history-20261226/v2/base.test', './app/backtest/tests']' returned non-zero exit status 1.

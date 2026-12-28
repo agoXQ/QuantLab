@@ -1,0 +1,42 @@
+=== RUN   TestReplayWindowIndex
+--- PASS: TestReplayWindowIndex (0.00s)
+=== RUN   TestReplayWindowHistoryLength
+--- PASS: TestReplayWindowHistoryLength (0.00s)
+=== RUN   TestReplayWindowExactCapacity
+--- PASS: TestReplayWindowExactCapacity (0.00s)
+=== RUN   TestReplayWindowReference
+--- PASS: TestReplayWindowReference (0.27s)
+=== RUN   TestReplayWindowPrivateHistoryCapacity
+--- PASS: TestReplayWindowPrivateHistoryCapacity (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.677s
+=== RUN   TestReplayWindowObservations
+--- PASS: TestReplayWindowObservations (0.00s)
+=== RUN   TestReplayWindowLifetime
+=== RUN   TestReplayWindowLifetime/normal
+=== RUN   TestReplayWindowLifetime/frozen
+=== RUN   TestReplayWindowLifetime/second_load_cancelled
+2026/12/27 14:32:08 [backtest] diagnostic_id=85220757-6eb9-46a5-958f-db8bf27daadf stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowLifetime (0.00s)
+    --- PASS: TestReplayWindowLifetime/normal (0.00s)
+    --- PASS: TestReplayWindowLifetime/frozen (0.00s)
+    --- PASS: TestReplayWindowLifetime/second_load_cancelled (0.00s)
+=== RUN   TestReplayWindowFallback
+=== RUN   TestReplayWindowFallback/archive
+=== RUN   TestReplayWindowFallback/early
+=== RUN   TestReplayWindowFallback/late
+--- PASS: TestReplayWindowFallback (0.01s)
+    --- PASS: TestReplayWindowFallback/archive (0.00s)
+    --- PASS: TestReplayWindowFallback/early (0.00s)
+    --- PASS: TestReplayWindowFallback/late (0.00s)
+=== RUN   TestReplayWindowFirstDifference
+--- PASS: TestReplayWindowFirstDifference (0.01s)
+=== RUN   TestReplayWindowPhases
+2026/12/27 14:32:08 [backtest] diagnostic_id=deb6d686-d425-4a16-96f9-e4a0ac7ea831 stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowPhases (0.00s)
+=== RUN   TestReplayWindowPrivateHistory
+--- PASS: TestReplayWindowPrivateHistory (0.00s)
+=== RUN   TestReplayWindowExactMerge
+--- PASS: TestReplayWindowExactMerge (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.638s

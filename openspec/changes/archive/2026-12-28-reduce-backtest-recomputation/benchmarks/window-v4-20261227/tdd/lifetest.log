@@ -1,0 +1,6 @@
+=== RUN   TestWindowBatchIsolation
+    replay_window_lifecycle_test.go:122: job 1 quota=pending ready=false
+--- FAIL: TestWindowBatchIsolation (1.45s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	2.214s
+FAIL

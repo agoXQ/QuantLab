@@ -1,0 +1,19 @@
+go version go1.25.0 darwin/arm64
+linux
+amd64
+0
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+dist/backtest: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=9d6d4c4a2979735c81f8e5dd3d747e5f90da18fb, stripped
+dist/mcp: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=bf7fdf165e2a854171e321381d1e436a589ab2fa, stripped
+dist/backtest
+dist/mcp
+app/backtest/migrations/0006_preflight_delivery.sql
+deploy/production/mcp/internal.conf
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  dist/backtest
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  dist/mcp
+3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7  app/backtest/migrations/0006_preflight_delivery.sql
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  deploy/production/mcp/internal.conf
+e62c54a54b9a366c680b5ae0df76764938b1d2beafa2ab9abe56033d72922f20  dist/backtest-mcp-linux-amd64.tar

@@ -1,0 +1,95 @@
+{
+  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+  "candidate": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+  "profile": "acceptance",
+  "workloads": {
+    "batch": {
+      "base": {
+        "artifact_manifest_digest": "a6de0aff0792f7d6402f5fe4ab48b95da6a7220047810975c01f03889f748d53",
+        "binary_sha256": "a7ecb8404013fd7ea5b3088b58fd088c154fa6b14df2bc99f0bbcfd66f9024ec"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "bb90c298eb12507ef4f760173637677d741a786a2bcdd6f810decad1db29411e",
+        "binary_sha256": "985a870b2f8239b5f3f5454337ca388811e2d75524d217ca59b2d5b86d90b307"
+      },
+      "initial_state_digest": {
+        "cold": "8cb79bb8db74d7e5af399e4f7ac9ff24d4b4f83369de1309f9ffa07ee7ed35a4",
+        "warm": "80e886534504f5fbd81886bad7ed8c32074011bde0549c8ac4c26d9ec28eacbb"
+      },
+      "input_digest": "d33a6f052fbf0d4f50ca2181db3b9ec490b150f49938bf73cad07860f3511d97",
+      "input_kind": "historical",
+      "observer_digest": "7595b3f4a948b0c2b665a4d4713bb01528d8d3ee427b5506ea7e1b1a546ff9b7",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc"
+    },
+    "ordinary": {
+      "base": {
+        "artifact_manifest_digest": "a6de0aff0792f7d6402f5fe4ab48b95da6a7220047810975c01f03889f748d53",
+        "binary_sha256": "a7ecb8404013fd7ea5b3088b58fd088c154fa6b14df2bc99f0bbcfd66f9024ec"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "bb90c298eb12507ef4f760173637677d741a786a2bcdd6f810decad1db29411e",
+        "binary_sha256": "985a870b2f8239b5f3f5454337ca388811e2d75524d217ca59b2d5b86d90b307"
+      },
+      "initial_state_digest": {
+        "cold": "1b1f0150b2643d5d02ce702d81b95de1bd89a31ab82830b1b4e2d66f38416bc6",
+        "warm": "8f984c046928c1a2c8f365e4de41a85bd64b4bcb12208bcb2417ea041a02318d"
+      },
+      "input_digest": "1984b184ade45cb516831e11ca354b4a851816c0e9e698c6e56975117e6437e0",
+      "input_kind": "historical",
+      "observer_digest": "7595b3f4a948b0c2b665a4d4713bb01528d8d3ee427b5506ea7e1b1a546ff9b7",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc"
+    },
+    "research": {
+      "base": {
+        "artifact_manifest_digest": "a6de0aff0792f7d6402f5fe4ab48b95da6a7220047810975c01f03889f748d53",
+        "binary_sha256": "a7ecb8404013fd7ea5b3088b58fd088c154fa6b14df2bc99f0bbcfd66f9024ec"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "bb90c298eb12507ef4f760173637677d741a786a2bcdd6f810decad1db29411e",
+        "binary_sha256": "985a870b2f8239b5f3f5454337ca388811e2d75524d217ca59b2d5b86d90b307"
+      },
+      "initial_state_digest": {
+        "cold": "4e440333b61555ee0e9797f5aa4c890b2c850fcea8113d9c23f5a0aaebc4a33c",
+        "warm": "e03efb6ed5b3db411680b07662889cf78c293dedead4d6f55de4bea2cf62c729"
+      },
+      "input_digest": "4083eef87c325cd0dffec6c80e10b45b4320390b7ac763109c17a0ad9300c209",
+      "input_kind": "historical",
+      "observer_digest": "7595b3f4a948b0c2b665a4d4713bb01528d8d3ee427b5506ea7e1b1a546ff9b7",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc"
+    },
+    "v2": {
+      "base": {
+        "artifact_manifest_digest": "a90e9b7e7ea1d0f6900346ff378100615965f2999a96eec3849e049f021f6868",
+        "binary_sha256": "da29ca8a7a8eced6b8e29e89913b0c4b3e25425143f85b05d0de72eec9099f8c"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "0b97c8740850ea3f6e89742fb66ced7f87227c7fd6d3fc1338309fff31dada4b",
+        "binary_sha256": "154d95dc979b30aab567540e11efb29cb86714a809182101b7e65ac2501257a6"
+      },
+      "initial_state_digest": {
+        "cold": "087494b5b7b0acf367678ddf4fc1bb64c1a324ff1b62125d33ee39b473370da2",
+        "warm": "1dee7ea10fb99119401a27645c3237f43b594cb8e4d6ab50c6dbad5e26c0359a"
+      },
+      "input_digest": "c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379",
+      "input_kind": "v2_fixture",
+      "observer_digest": "ff458817f3e184e99fe1f500691a9ade568050362011a076e9e5ac70954c1eda",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "e1e92d04173bf4232d8fd5b3618605bebe962cd5f33a093edb49adda4f086282"
+    }
+  }
+}

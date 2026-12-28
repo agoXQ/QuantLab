@@ -1,0 +1,30 @@
+m1 4575 323.39 MiB 219 markers 0 forced
+live 151.8 17 beforeLoad
+goal 304.1 17 beforeLoad
+objects 264.1 17 beforeLoad
+committed 294.2 18 beforeLoad
+unused 60.3 9 indexed
+free 208.0 22 persist
+high GC live [(151.8, 17, 'beforeLoad'), (150.9, 3, 'beforeLoad'), (149.4, 5, 'tailHalf'), (142.1, 1, 'tailHalf'), (138.7, 17, 'mergeHalf'), (137.1, 5, 'mergeHalf'), (136.2, 8, 'mergeHalf'), (136.1, 14, 'indexed'), (136.0, 16, 'indexed')]
+new RSS [(3, 'beforeLoad', 303.0, 3.5, 257, 2, 4, 274), (3, 'beforeLoad', 305.8, 1.5, 214, 48, 5, 277), (3, 'beforeLoad', 304.3, 1.3, 259, 2, 4, 276), (3, 'indexed', 312.0, 1.3, 221, 0, 51, 283), (17, 'indexed', 321.9, 1.3, 227, 0, 55, 293), (3, 'indexed', 309.4, 1.2, 218, 0, 51, 280)]
+beforeLoad 134.58 loaded 0.08 beforeMerge 57.39 mergeHalf 57.4 indexed 56.28 played 22.91 tailHalf 22.6 tailEnd 0.0 afterTail 0.0 handoff 0.0 
+m2 2709 322.27 MiB 219 markers 0 forced
+live 156.1 18 beforeLoad
+goal 312.7 18 beforeLoad
+objects 267.6 18 beforeLoad
+committed 290.5 11 beforeLoad
+unused 58.5 20 indexed
+free 199.3 10 beforeLoad
+high GC live [(156.1, 18, 'beforeLoad'), (152.6, 20, 'tailHalf'), (152.4, 14, 'beforeLoad'), (152.1, 7, 'beforeLoad'), (150.8, 9, 'beforeLoad'), (148.1, 1, 'indexed'), (143.8, 17, 'mergeHalf'), (142.3, 20, 'mergeHalf'), (136.7, 13, 'indexed')]
+new RSS [(2, 'beforeLoad', 303.5, 3.5, 259, 0, 5, 273), (2, 'beforeLoad', 306.7, 3.3, 262, 0, 5, 277), (5, 'indexed', 318.4, 2.1, 226, 0, 51, 288), (5, 'indexed', 315.5, 1.7, 223, 0, 51, 285), (5, 'indexed', 320.0, 1.6, 228, 0, 51, 289), (4, 'indexed', 311.9, 1.4, 213, 0, 58, 281)]
+beforeLoad 134.35 loaded 0.08 beforeMerge 57.4 mergeHalf 57.35 indexed 55.97 played 22.91 tailHalf 22.6 tailEnd 0.0 afterTail 0.0 handoff 0.0 
+m3 2374 298.19 MiB 219 markers 0 forced
+live 119.9 20 beforeMerge
+goal 240.4 20 beforeMerge
+objects 211.6 7 tailHalf
+committed 265.4 15 indexed
+unused 58.2 6 indexed
+free 172.9 9 beforeLoad
+high GC live [(119.9, 20, 'beforeMerge'), (117.8, 17, 'indexed'), (117.3, 7, 'mergeHalf'), (116.7, 10, 'mergeHalf'), (116.5, 14, 'indexed'), (115.8, 19, 'mergeHalf'), (115.7, 6, 'played'), (115.5, 16, 'beforeMerge'), (114.7, 13, 'mergeHalf')]
+new RSS []
+beforeLoad 135.45 loaded 0.08 beforeMerge 44.03 mergeHalf 44.11 indexed 56.05 played 22.92 tailHalf 23.54 tailEnd 0.0 afterTail 0.0 handoff 0.0 

@@ -1,0 +1,22 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:10pm (CST)
+Showing nodes accounting for 8913.45kB, 100% of 8913.45kB total
+Showing top 16 nodes out of 128
+      flat  flat%   sum%        cum   cum%
+ 1537.50kB 17.25% 17.25%  1537.50kB 17.25%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+ 1184.27kB 13.29% 30.54%  1184.27kB 13.29%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+  536.37kB  6.02% 36.55%   536.37kB  6.02%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*signalCache).load /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/reuse.go:97
+  532.26kB  5.97% 42.52%   532.26kB  5.97%  github.com/gogo/protobuf/proto.RegisterType /Users/agoxq/Documents/GoPath/pkg/mod/github.com/gogo/protobuf@v1.3.2/proto/properties.go:559
+  513.12kB  5.76% 48.28%   513.12kB  5.76%  golang.org/x/net/http2/hpack.newInternalNode /Users/agoxq/Documents/GoPath/pkg/mod/golang.org/x/net@v0.51.0/http2/hpack/huffman.go:125
+     513kB  5.76% 54.04%      513kB  5.76%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+  512.25kB  5.75% 59.78%   512.25kB  5.75%  runtime.gcBgMarkWorker /Users/agoxq/sdk/go1.25.0/src/runtime/mgc.go:1435
+  512.22kB  5.75% 65.53%   512.22kB  5.75%  runtime.malg /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:5123
+  512.19kB  5.75% 71.28%   512.19kB  5.75%  gopkg.in/yaml%2ev2.getStructInfo /Users/agoxq/Documents/GoPath/pkg/mod/gopkg.in/yaml.v2@v2.4.0/yaml.go:383
+  512.14kB  5.75% 77.02%   512.14kB  5.75%  k8s.io/api/admissionregistration/v1alpha1.init /Users/agoxq/Documents/GoPath/pkg/mod/k8s.io/api@v0.29.3/admissionregistration/v1alpha1/types_swagger_doc_generated.go:147
+  512.05kB  5.74% 82.77%   512.05kB  5.74%  regexp/syntax.(*parser).newRegexp /Users/agoxq/sdk/go1.25.0/src/regexp/syntax/parse.go:147
+  512.05kB  5.74% 88.51%   512.05kB  5.74%  google.golang.org/grpc.newClientStreamWithParams.func4 /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/stream.go:427
+  512.02kB  5.74% 94.26%   512.02kB  5.74%  github.com/segmentio/kafka-go/protocol.structDecodeFuncOf /Users/agoxq/Documents/GoPath/pkg/mod/github.com/segmentio/kafka-go@v0.4.51/protocol/decode.go:421
+  512.01kB  5.74%   100%   512.01kB  5.74%  encoding/json.typeFields /Users/agoxq/sdk/go1.25.0/src/encoding/json/encode.go:1212
+         0     0%   100%   512.01kB  5.74%  encoding/json.(*encodeState).marshal /Users/agoxq/sdk/go1.25.0/src/encoding/json/encode.go:343
+         0     0%   100%   512.01kB  5.74%  encoding/json.(*encodeState).reflectValue /Users/agoxq/sdk/go1.25.0/src/encoding/json/encode.go:367

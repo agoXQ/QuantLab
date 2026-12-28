@@ -1,0 +1,22 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:10pm (CST)
+Showing nodes accounting for 10573.63kB, 100% of 10573.63kB total
+Showing top 16 nodes out of 129
+      flat  flat%   sum%        cum   cum%
+ 2368.55kB 22.40% 22.40%  2368.55kB 22.40%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+ 1026.19kB  9.71% 32.11%  1026.19kB  9.71%  regexp/syntax.(*compiler).inst /Users/agoxq/sdk/go1.25.0/src/regexp/syntax/compile.go:164
+    1025kB  9.69% 41.80%     1025kB  9.69%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+  516.01kB  4.88% 46.68%   516.01kB  4.88%  golang.org/x/net/trace.init /Users/agoxq/Documents/GoPath/pkg/mod/golang.org/x/net@v0.51.0/trace/events.go:397
+  516.01kB  4.88% 51.56%   516.01kB  4.88%  google.golang.org/protobuf/internal/filedesc.(*File).initDecls /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/protobuf@v1.36.11/internal/filedesc/desc_init.go:51
+     513kB  4.85% 56.41%      513kB  4.85%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+  512.25kB  4.84% 61.26%   512.25kB  4.84%  runtime.gcBgMarkWorker /Users/agoxq/sdk/go1.25.0/src/runtime/mgc.go:1435
+  512.22kB  4.84% 66.10%   512.22kB  4.84%  runtime.malg /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:5123
+  512.10kB  4.84% 70.94%   512.10kB  4.84%  github.com/segmentio/encoding/json.constructStructType /Users/agoxq/Documents/GoPath/pkg/mod/github.com/segmentio/encoding@v0.5.3/json/codec.go:500
+  512.10kB  4.84% 75.79%   512.10kB  4.84%  github.com/segmentio/kafka-go/protocol.makeTypes /Users/agoxq/Documents/GoPath/pkg/mod/github.com/segmentio/kafka-go@v0.4.51/protocol/protocol.go:274
+  512.08kB  4.84% 80.63%   512.08kB  4.84%  internal/sync.newIndirectNode[go.shape.interface {},go.shape.interface {}] /Users/agoxq/sdk/go1.25.0/src/internal/sync/hashtriemap.go:550
+  512.05kB  4.84% 85.47%   512.05kB  4.84%  github.com/zeromicro/go-zero/core/proc.init.1.func1 /Users/agoxq/Documents/GoPath/pkg/mod/github.com/zeromicro/go-zero@v1.8.1/core/proc/signals.go:24
+  512.05kB  4.84% 90.32%   512.05kB  4.84%  runtime.acquireSudog /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:509
+  512.02kB  4.84% 95.16%   512.02kB  4.84%  github.com/segmentio/kafka-go/protocol.structEncodeFuncOf /Users/agoxq/Documents/GoPath/pkg/mod/github.com/segmentio/kafka-go@v0.4.51/protocol/encode.go:471
+     512kB  4.84%   100%      512kB  4.84%  github.com/zeromicro/go-zero/core/metric.NewHistogramVec /Users/agoxq/Documents/GoPath/pkg/mod/github.com/zeromicro/go-zero@v1.8.1/core/metric/histogram.go:49
+         0     0%   100%     1025kB  9.69%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).RunQueued /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:203

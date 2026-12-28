@@ -1,0 +1,5 @@
+--- FAIL: TestObservedReplayBatches (0.00s)
+    daily_window_test.go:24: expected two batches and four converted rows, got map[]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.507s
+FAIL

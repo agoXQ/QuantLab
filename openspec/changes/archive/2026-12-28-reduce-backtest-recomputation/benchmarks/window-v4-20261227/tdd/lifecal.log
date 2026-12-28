@@ -1,0 +1,6 @@
+=== RUN   TestWindowBatchIsolation
+    replay_window_lifecycle_test.go:98: distinct inputs=5, scans=1 completed=1
+--- FAIL: TestWindowBatchIsolation (0.49s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	1.275s
+FAIL

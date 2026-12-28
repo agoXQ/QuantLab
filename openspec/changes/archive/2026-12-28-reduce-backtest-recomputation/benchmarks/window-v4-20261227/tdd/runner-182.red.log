@@ -1,0 +1,6 @@
+=== RUN   TestReplayWindowExactMerge
+    window_observer_test.go:120: expected 8 exact expansions for 3 windows: {FromDay:0 ToDay:0 Stocks:4 Rows:480 Capacity:508 OldRefs:0 Copied:240 Shared:0 Verified:0 Built:240 Misses:0 Allocations:4 Parts:0 Segments:0 Moved:240 Materialized:0 Buffered:0 Slots:0 Reserved:0 Reason:0}, work=map[fast_evals:121 history_rows:484 index_rows:484 window_detached:2]
+--- FAIL: TestReplayWindowExactMerge (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	0.711s
+FAIL

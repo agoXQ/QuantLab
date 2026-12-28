@@ -1,0 +1,40 @@
+1:  e090262 ! 1:  00af0cb Reuse daily backtest preparation and moving averages, release completed inputs
+    @@ Metadata
+      ## Commit message ##
+         Reuse daily backtest preparation and moving averages, release completed inputs
+     
+    +    (cherry picked from commit e090262dc3035d9fc0b030566d92f60dcd1b5fbb)
+    +
+      ## api/backtest/v1/backtest.proto ##
+     @@ api/backtest/v1/backtest.proto: service BacktestService {
+        rpc CompareReports(ComparisonQuery) returns (EvidenceResult);
+2:  0e16491 ! 2:  b8c058f perf(backtest): bound window reuse and reduce replay payloads
+    @@ Metadata
+      ## Commit message ##
+         perf(backtest): bound window reuse and reduce replay payloads
+     
+    +    (cherry picked from commit 0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9)
+    +
+      ## app/backtest/application/backtest/runner.go ##
+     @@ app/backtest/application/backtest/runner.go: import (
+      	"github.com/agoXQ/QuantLab/app/formula/domain/trading"
+3:  0fc5aa0 ! 3:  8cb39f4 perf(backtest): bound market preflight reads and stream unadjusted daily windows
+    @@ Commit message
+     
+         D22 found one remaining cold research RSS overrun in the date layout. This development candidate has no acceptance or release approval.
+     
+    +    (cherry picked from commit 0fc5aa01d210d270466836cd9bd6fdb26d9ed660)
+    +
+      ## app/backtest/infrastructure/frozen/opening_range_test.go (new) ##
+     @@
+     +package frozen
+4:  0630438 ! 4:  3172430 perf(backtest): shorten replay window lifetimes and bound multi-block assembly
+    @@ Metadata
+      ## Commit message ##
+         perf(backtest): shorten replay window lifetimes and bound multi-block assembly
+     
+    +    (cherry picked from commit 0630438680f2b79cf29eb7f9d5bbac037af48dd6)
+    +
+      ## app/backtest/application/backtest/runner.go ##
+     @@ app/backtest/application/backtest/runner.go: func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
+      	lastProgressWrite := time.Time{}

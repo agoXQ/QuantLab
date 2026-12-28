@@ -1,0 +1,12 @@
+test_cycle_boundaries_and_units (test_replay_window_bench.NaturalCycles) ... ok
+test_invalid_interval (test_replay_window_bench.NaturalCycles) ... ok
+test_nearest_rank_counts_individual_pauses (test_replay_window_bench.NaturalCycles) ... ok
+test_reject_incomplete_or_forced (test_replay_window_bench.NaturalCycles) ... ok
+test_same_process_slices_and_zero_cycles (test_replay_window_bench.NaturalCycles) ... ok
+test_reject_false_savings (test_replay_window_bench.SegmentSelection) ... ok
+test_structural_and_allocation_gain (test_replay_window_bench.SegmentSelection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.037s
+
+OK

@@ -1,0 +1,23 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:05pm (CST)
+Showing nodes accounting for 104.05MB, 93.18% of 111.66MB total
+Dropped 63 nodes (cum <= 0.56MB)
+Showing top 16 nodes out of 49
+      flat  flat%   sum%        cum   cum%
+   90.63MB 81.16% 81.16%    90.63MB 81.16%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.indexReplayWindow /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:1505
+       5MB  4.48% 85.64%        5MB  4.48%  encoding/gob.decString /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:423
+    2.60MB  2.33% 87.97%     2.60MB  2.33%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).save /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/infrastructure/frozen/window.go:172
+    2.31MB  2.07% 90.04%     2.31MB  2.07%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+       2MB  1.79% 91.83%        2MB  1.79%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+    1.50MB  1.34% 93.18%     1.50MB  1.34%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).Decode /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decoder.go:206
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).DecodeValue /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decoder.go:231
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decOpFor.func3 /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:885
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decOpFor.func4 /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:897
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decodeArrayHelper /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:565
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decodeSingle /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:461
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decodeSlice /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:667
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decodeStruct /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:494
+         0     0% 93.18%        5MB  4.48%  encoding/gob.(*Decoder).decodeValue /Users/agoxq/sdk/go1.25.0/src/encoding/gob/decode.go:1252
+         0     0% 93.18%   101.83MB 91.19%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).RunQueued /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:203

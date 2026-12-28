@@ -1,0 +1,28 @@
+=== RUN   TestReplayWindowDifferential
+=== RUN   TestReplayWindowDifferential/ordinary
+=== RUN   TestReplayWindowDifferential/ordinary/index
+=== RUN   TestReplayWindowDifferential/ordinary/daily
+=== RUN   TestReplayWindowDifferential/ordinary/all
+=== RUN   TestReplayWindowDifferential/research
+=== RUN   TestReplayWindowDifferential/research/index
+=== RUN   TestReplayWindowDifferential/research/digest
+=== RUN   TestReplayWindowDifferential/research/carry
+=== RUN   TestReplayWindowDifferential/research/decode
+=== RUN   TestReplayWindowDifferential/research/all
+=== RUN   TestReplayWindowDifferential/research/change-2024-03-01
+=== RUN   TestReplayWindowDifferential/research/change-2024-04-30
+--- PASS: TestReplayWindowDifferential (0.36s)
+    --- PASS: TestReplayWindowDifferential/ordinary (0.06s)
+        --- PASS: TestReplayWindowDifferential/ordinary/index (0.01s)
+        --- PASS: TestReplayWindowDifferential/ordinary/daily (0.01s)
+        --- PASS: TestReplayWindowDifferential/ordinary/all (0.01s)
+    --- PASS: TestReplayWindowDifferential/research (0.26s)
+        --- PASS: TestReplayWindowDifferential/research/index (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/digest (0.04s)
+        --- PASS: TestReplayWindowDifferential/research/carry (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/decode (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/all (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-03-01 (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-04-30 (0.03s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	1.244s

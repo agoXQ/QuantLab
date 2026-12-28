@@ -1,0 +1,91 @@
+{
+  "kind": "isolated SQL only",
+  "groups": {
+    "date": {
+      "packed": {
+        "plans": [
+          {
+            "from": 0,
+            "query": 0,
+            "to": 91,
+            "window": 0,
+            "duration_ms": 74.649,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 1439,
+            "shared_reads": 2435,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 2457,
+            "query": 27,
+            "to": 2548,
+            "window": 0,
+            "duration_ms": 53.549,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 3059,
+            "shared_reads": 815,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 41375
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          },
+          {
+            "from": 4914,
+            "query": 54,
+            "to": 5000,
+            "window": 0,
+            "duration_ms": 50.473,
+            "temp_written_blocks": 0,
+            "temp_read_blocks": 0,
+            "shared_hits": 3639,
+            "shared_reads": 0,
+            "market_scans": [
+              {
+                "node": "Bitmap Heap Scan",
+                "loops": 3,
+                "rows_per_loop": 39101
+              }
+            ],
+            "sorts": [
+              "quicksort",
+              "quicksort"
+            ]
+          }
+        ],
+        "rounds": 2,
+        "queries": 55,
+        "rows": 6820000,
+        "elapsed_s_median": 6.123031625,
+        "cpu_s_median": 9.2222185,
+        "cpu_s_total": 18.444437,
+        "anon_peak": 75681792,
+        "anon_shmem_peak": 653897728,
+        "container_peak": 3092770816,
+        "client_sampled_peak": 23527424,
+        "temp_peak": 0,
+        "temp_files": 0,
+        "temp_writes": 0
+      }
+    }
+  },
+  "issues": []
+}

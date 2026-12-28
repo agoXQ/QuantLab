@@ -1,0 +1,21 @@
+test_cli_reports (test_replay_history.HistoryV4) ... ok
+test_no_synthetic_or_missing_inputs (test_replay_history.HistoryV4) ... ok
+test_no_v2_or_v3_relabel (test_replay_history.HistoryV4) ... ok
+test_old_entrypoints_cannot_skip_external_commit (test_replay_history.HistoryV4) ... FAIL
+test_reviewed_version_and_distinct_reports (test_replay_history.HistoryV4) ... ok
+test_summary_objects_and_synthetic_logs_are_not_samples (test_replay_history.HistoryV4) ... ok
+test_unrounded_formal_thresholds (test_replay_history.HistoryV4) ... ok
+test_wrong_candidate_or_edited_export (test_replay_history.HistoryV4) ... ok
+
+======================================================================
+FAIL: test_old_entrypoints_cannot_skip_external_commit (test_replay_history.HistoryV4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_history.py", line 312, in test_old_entrypoints_cannot_skip_external_commit
+    self.assertFalse(replay_bench.report(rows, manifest=cfg)["passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.230s
+
+FAILED (failures=1)

@@ -1,0 +1,20 @@
+test_no_synthetic_or_missing_inputs (test_replay_history.HistoryV4) ... ok
+test_no_v2_or_v3_relabel (test_replay_history.HistoryV4) ... ok
+test_reviewed_version_and_distinct_reports (test_replay_history.HistoryV4) ... ok
+test_unrounded_formal_thresholds (test_replay_history.HistoryV4) ... test_wrong_candidate_or_edited_export (test_replay_history.HistoryV4) ... ok
+
+======================================================================
+FAIL: test_unrounded_formal_thresholds (test_replay_history.HistoryV4) (workload='batch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_history.py", line 305, in test_unrounded_formal_thresholds
+    self.assertEqual(judge(rows, cfg)["status"], "failed")
+AssertionError: 'blocked' != 'failed'
+- blocked
++ failed
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.110s
+
+FAILED (failures=1)

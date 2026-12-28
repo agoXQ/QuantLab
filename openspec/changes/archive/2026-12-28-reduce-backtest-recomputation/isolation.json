@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "change": "reduce-backtest-recomputation",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "reduce-backtest-recomputation",
+          "generation": 1,
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "path": "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab",
+          "branch": "codex/reduce-backtest-recomputation-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "reduce-backtest-recomputation",
+          "generation": 2,
+          "base": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+          "path": "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-prod-20261228/QuantLab",
+          "branch": "codex/reduce-backtest-recomputation-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation",
+          "reason": "QL-BT-20261228-RENEW"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-test-1",
+          "run": 1
+        },
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-build-2",
+          "run": 2
+        },
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-test-3",
+          "run": 3
+        },
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-build-4",
+          "run": 4
+        },
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-test-5",
+          "run": 5
+        },
+        {
+          "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+          "tree": "5b5bdb94a48f80552dcc7655c384905af46158de",
+          "digest": "26e73b80ec9d37cb29602180b38ebd32e956a22ad5bed6c69882debfbed9ce4f",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-e090262-build-6",
+          "run": 6
+        },
+        {
+          "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+          "tree": "721efbb08b36432f41eb97340b1cf1c0e82d068e",
+          "digest": "7bd9b1b603a7d9954493e992cc937482eb26487f7fc2ba1f75be38d996ab9a64",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0e16491-test-7",
+          "run": 7
+        },
+        {
+          "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+          "tree": "721efbb08b36432f41eb97340b1cf1c0e82d068e",
+          "digest": "7bd9b1b603a7d9954493e992cc937482eb26487f7fc2ba1f75be38d996ab9a64",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0e16491-build-8",
+          "run": 8
+        },
+        {
+          "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+          "tree": "204ceffacfae56a2da4e7da9a25a7b4d4fc37d3c",
+          "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0630438-test-9",
+          "run": 9
+        },
+        {
+          "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+          "tree": "204ceffacfae56a2da4e7da9a25a7b4d4fc37d3c",
+          "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0630438-build-10",
+          "run": 10
+        },
+        {
+          "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+          "tree": "5e6371d5db59f02cae34f79979c788f7430be7bc",
+          "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-3172430-test-11",
+          "run": 11
+        },
+        {
+          "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+          "tree": "5e6371d5db59f02cae34f79979c788f7430be7bc",
+          "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-3172430-build-12",
+          "run": 12
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+          "base": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+          "environment": "quantlab.wang production backtest + mcp + 0006 + two mTLS routes",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "bash functional.sh, bash rehearsal.sh, bash run-all.sh, bash restart.sh, python3 -B audit.py (see Test generation 2 in test-report.md)",
+          "buildCommand": "bash build-linux.sh && python3 -B package.py",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+          "file": "dist/release-linux-amd64.tar",
+          "artifact": "2b095cda60e74e73153b6c7e80d9264b37d255d99bd16456365ca35af84fcbbb",
+          "artifacts": {
+            "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+            "dist/mcp": "093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c",
+            "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+            "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+          },
+          "evidence": "benchmarks/release-g2-20261228/README.md",
+          "attempt": "bt-3172430-20261228-01",
+          "guard": "mutex",
+          "history": [
+            {
+              "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 1,
+              "buildRun": 2,
+              "testCommand": "go test -p 5 -count=1 ./app/backtest/... ./app/mcp/... ./app/formula/... ./app/market/infrastructure/postgres ./pkg/replaymetrics，其余见 test-report.md",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && tar -cf dist/backtest-mcp.tar dist/backtest dist/mcp app/backtest/migrations/0006_preflight_delivery.sql deploy/production/mcp/internal.conf",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "blocked",
+              "file": "dist/backtest-mcp.tar",
+              "artifact": "c2bfbaf9b6738110c120a65941be9838471dd5030cfa4dfafe536f2de3bc5e23",
+              "supplementalRuns": [
+                {
+                  "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+                  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+                  "environment": "local-darwin-arm64-test",
+                  "testRun": 3,
+                  "buildRun": 4,
+                  "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+                  "result": "blocked",
+                  "file": "dist/pressure.tar",
+                  "artifact": "076c04cd555be17f91bdd4008010d49906ad72965cf6330c4f1027b79dbc8f2f",
+                  "testCommand": "bash launch.sh cand01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash launch.sh base01 base 5000 2021-01-01 2025-12-31 batch 1 2 && bash extra.sh && python3 -B v2_run4.py --rounds 10",
+                  "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && go test -c -tags replaybench -o dist/v2.test ./app/backtest/tests && tar -cf dist/pressure.tar dist/v2.test dist/backtest dist/mcp",
+                  "evidence": "benchmarks/pressure-20261226/README.md"
+                },
+                {
+                  "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+                  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+                  "environment": "local-darwin-arm64-test",
+                  "testRun": 5,
+                  "buildRun": 6,
+                  "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+                  "result": "blocked",
+                  "file": "dist/backtest",
+                  "artifact": "6cffa8854d15af2928127b566e0ffb109ac50808715397acb79f6ecdbcf4803a",
+                  "testCommand": "python3 -B analyze.py \"$root\" ref && VARIANT=ref bash launch.sh ref01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash variants.sh \"$root\" && bash extra.sh \"$root\" && bash checks.sh \"$root\" && python3 -B summarize.py \"$prior\"",
+                  "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+                  "evidence": "benchmarks/loading-20261226/README.md"
+                }
+              ]
+            },
+            {
+              "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 7,
+              "buildRun": 8,
+              "testCommand": "python3 -B -u run.py hist01 9f9d97ed5e1076d68b02f7cf6f1a67d202e48d16bfa7d9fe99e4ae5d54a1a439 && python3 -B \"$test7/scripts/replay_bench.py\" --manifest plan.json paired.jsonl，完整步骤见 test-report.md",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "pass",
+              "scope": "AC-3.1",
+              "file": "dist/backtest",
+              "artifact": "5e1e4c547a8fb762070c2e873a20eee1dd4178fba84793c2901fcec7855633e8",
+              "artifacts": {
+                "dist/mcp": "436748d48cb0577b031647088989c3e1ed936ed0bd62108814c09ed2f1c43c6e"
+              },
+              "evidence": "benchmarks/history-20261226/README.md"
+            },
+            {
+              "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 9,
+              "buildRun": 10,
+              "testCommand": "bash functional.sh (initial skips), bash frozen-recheck.sh, bash run-all.sh, python3 -B extend.py, bash isolate.sh, bash rss-check.sh, bash rehearsal.sh, python3 -B reproduce.py. See Test v4 in test-report.md",
+              "buildCommand": "bash \"$E/build-linux.sh\" (run 10, GOOS=linux GOARCH=amd64 CGO_ENABLED=0)",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "failed",
+              "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+              "file": "dist/backtest-mcp-linux-amd64.tar",
+              "artifact": "6d02051ab983de89408a39032ad4dbda9edebba6a79b4c63af3de6d11ae8ae0e",
+              "artifacts": {
+                "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+                "dist/mcp": "4be402ad3a99558f4ff637336f3a05a5bf2eef7e767d0cf8d4e3a8d88e33959b",
+                "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+                "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+              },
+              "evidence": "benchmarks/acceptance-v4-20261228/README.md",
+              "checks": {
+                "AC-1.1": "pass",
+                "AC-1.2": "pass",
+                "AC-2.1": "pass",
+                "AC-2.2": "pass",
+                "AC-3.1": "failed"
+              }
+            }
+          ],
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "delivery-3172430/production.log sha256 98a68ed9e8c2046506f23894eb7cde96fa74b302b2ae73936c32334b4fd83a37",
+          "recovery": "delivery-3172430/recovery.log sha256 30bcd5df63c38a353f55b694fa2fd40615bd9f762932e9aee5e0ca9fec9ba666 2f06604 active, 0006 retained"
+        },
+        {
+          "commit": "3172430f9b3f262324af8fe918dd8daffcce5bc0",
+          "base": "2f0660472f03bc0bde404589f5c210f6a866cb66",
+          "environment": "quantlab.wang production backtest + mcp + 0006 + two mTLS routes",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "bash functional.sh, bash rehearsal.sh, bash run-all.sh, bash restart.sh, python3 -B audit.py (see Test generation 2 in test-report.md)",
+          "buildCommand": "bash build-linux.sh && python3 -B package.py",
+          "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+          "file": "dist/release-linux-amd64.tar",
+          "artifact": "2b095cda60e74e73153b6c7e80d9264b37d255d99bd16456365ca35af84fcbbb",
+          "artifacts": {
+            "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+            "dist/mcp": "093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c",
+            "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+            "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+          },
+          "evidence": "benchmarks/release-g2-20261228/README.md",
+          "attempt": "bt-3172430-20261228-02",
+          "guard": "mutex",
+          "history": [
+            {
+              "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 1,
+              "buildRun": 2,
+              "testCommand": "go test -p 5 -count=1 ./app/backtest/... ./app/mcp/... ./app/formula/... ./app/market/infrastructure/postgres ./pkg/replaymetrics，其余见 test-report.md",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && tar -cf dist/backtest-mcp.tar dist/backtest dist/mcp app/backtest/migrations/0006_preflight_delivery.sql deploy/production/mcp/internal.conf",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "blocked",
+              "file": "dist/backtest-mcp.tar",
+              "artifact": "c2bfbaf9b6738110c120a65941be9838471dd5030cfa4dfafe536f2de3bc5e23",
+              "supplementalRuns": [
+                {
+                  "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+                  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+                  "environment": "local-darwin-arm64-test",
+                  "testRun": 3,
+                  "buildRun": 4,
+                  "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+                  "result": "blocked",
+                  "file": "dist/pressure.tar",
+                  "artifact": "076c04cd555be17f91bdd4008010d49906ad72965cf6330c4f1027b79dbc8f2f",
+                  "testCommand": "bash launch.sh cand01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash launch.sh base01 base 5000 2021-01-01 2025-12-31 batch 1 2 && bash extra.sh && python3 -B v2_run4.py --rounds 10",
+                  "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp && go test -c -tags replaybench -o dist/v2.test ./app/backtest/tests && tar -cf dist/pressure.tar dist/v2.test dist/backtest dist/mcp",
+                  "evidence": "benchmarks/pressure-20261226/README.md"
+                },
+                {
+                  "commit": "e090262dc3035d9fc0b030566d92f60dcd1b5fbb",
+                  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+                  "environment": "local-darwin-arm64-test",
+                  "testRun": 5,
+                  "buildRun": 6,
+                  "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+                  "result": "blocked",
+                  "file": "dist/backtest",
+                  "artifact": "6cffa8854d15af2928127b566e0ffb109ac50808715397acb79f6ecdbcf4803a",
+                  "testCommand": "python3 -B analyze.py \"$root\" ref && VARIANT=ref bash launch.sh ref01 candidate 5000 2021-01-01 2025-12-31 batch 1 1 && bash variants.sh \"$root\" && bash extra.sh \"$root\" && bash checks.sh \"$root\" && python3 -B summarize.py \"$prior\"",
+                  "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+                  "evidence": "benchmarks/loading-20261226/README.md"
+                }
+              ]
+            },
+            {
+              "commit": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 7,
+              "buildRun": 8,
+              "testCommand": "python3 -B -u run.py hist01 9f9d97ed5e1076d68b02f7cf6f1a67d202e48d16bfa7d9fe99e4ae5d54a1a439 && python3 -B \"$test7/scripts/replay_bench.py\" --manifest plan.json paired.jsonl，完整步骤见 test-report.md",
+              "buildCommand": "go build -trimpath -o dist/backtest ./app/backtest && go build -trimpath -o dist/mcp ./app/mcp",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "pass",
+              "scope": "AC-3.1",
+              "file": "dist/backtest",
+              "artifact": "5e1e4c547a8fb762070c2e873a20eee1dd4178fba84793c2901fcec7855633e8",
+              "artifacts": {
+                "dist/mcp": "436748d48cb0577b031647088989c3e1ed936ed0bd62108814c09ed2f1c43c6e"
+              },
+              "evidence": "benchmarks/history-20261226/README.md"
+            },
+            {
+              "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+              "base": "62e483567c827f692e1efad228fa04eff9852fad",
+              "environment": "local-darwin-arm64-test",
+              "testRun": 9,
+              "buildRun": 10,
+              "testCommand": "bash functional.sh (initial skips), bash frozen-recheck.sh, bash run-all.sh, python3 -B extend.py, bash isolate.sh, bash rss-check.sh, bash rehearsal.sh, python3 -B reproduce.py. See Test v4 in test-report.md",
+              "buildCommand": "bash \"$E/build-linux.sh\" (run 10, GOOS=linux GOARCH=amd64 CGO_ENABLED=0)",
+              "dependencyLock": "go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work.sum sha256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+              "result": "failed",
+              "scope": "AC-1.1, AC-1.2, AC-2.1, AC-2.2, AC-3.1",
+              "file": "dist/backtest-mcp-linux-amd64.tar",
+              "artifact": "6d02051ab983de89408a39032ad4dbda9edebba6a79b4c63af3de6d11ae8ae0e",
+              "artifacts": {
+                "dist/backtest": "08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341",
+                "dist/mcp": "4be402ad3a99558f4ff637336f3a05a5bf2eef7e767d0cf8d4e3a8d88e33959b",
+                "app/backtest/migrations/0006_preflight_delivery.sql": "3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7",
+                "deploy/production/mcp/internal.conf": "30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877"
+              },
+              "evidence": "benchmarks/acceptance-v4-20261228/README.md",
+              "checks": {
+                "AC-1.1": "pass",
+                "AC-1.2": "pass",
+                "AC-2.1": "pass",
+                "AC-2.2": "pass",
+                "AC-3.1": "failed"
+              }
+            }
+          ],
+          "smoke": "pass",
+          "status": "success",
+          "receipt": "delivery-3172430/production02.log sha256 0f4c6533c9bcd85ffc891c6a40222559aae4244d911d2ef5dd285e9b1f382c5c"
+        }
+      ]
+    }
+  }
+}

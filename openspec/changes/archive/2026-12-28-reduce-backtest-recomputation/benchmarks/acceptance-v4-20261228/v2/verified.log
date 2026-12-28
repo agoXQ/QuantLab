@@ -1,0 +1,8 @@
+Verified plan, exports, artifacts, 12 PIDs, 22 stdout records, AB/BA order, preheats and exact business digests.
+cold base active_ns=1667635584 elapsed_ns=1667635584 rss_bytes=453296128 allocated_bytes=5571579624 warmup_ns=0 total_ns=8340825999
+cold candidate active_ns=224909708 elapsed_ns=224909708 rss_bytes=299139072 allocated_bytes=363727136 warmup_ns=0 total_ns=1136751250
+cold {'active_ns': 0.13486741957168502, 'allocated_bytes': 0.06528258780206925, 'elapsed_ns': 0.13486741957168502, 'rss_bytes': 0.6599197600028915}
+warm base active_ns=1705226709 elapsed_ns=1784524500 rss_bytes=507691008 allocated_bytes=5571571768 warmup_ns=1652173375 total_ns=10278790292
+warm candidate active_ns=220621791 elapsed_ns=221985500 rss_bytes=307560448 allocated_bytes=363723840 warmup_ns=243741959 total_ns=1334063625
+warm {'active_ns': 0.12937974161182342, 'allocated_bytes': 0.06528208827696105, 'elapsed_ns': 0.12439476174185336, 'rss_bytes': 0.6058024332784716}
+V2 only. Full eight-group validation and database metrics are separate.

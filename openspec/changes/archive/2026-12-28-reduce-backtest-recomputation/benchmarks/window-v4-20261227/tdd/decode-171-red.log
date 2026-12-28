@@ -1,0 +1,9 @@
+=== RUN   TestDecodeMovement
+    segments_test.go:112: prefix copies must be 10 + 32 + 54, with 60 new rows, got map[block_read_bytes:1476 block_reads:4 decoded:60 decodes:4 gob_ns:114208 inflate_bytes:2714 inflate_ns:34083 load_bytes:1476 load_reads:4 payload_reads:4 used:60 windows:1]
+--- FAIL: TestDecodeMovement (0.00s)
+=== RUN   TestFrozenReplayWindowCapability
+    segments_test.go:117: format 2 reader lacks window capability
+--- FAIL: TestFrozenReplayWindowCapability (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.644s
+FAIL

@@ -1,0 +1,46 @@
+=== RUN   TestDecodeMovement
+--- PASS: TestDecodeMovement (0.00s)
+=== RUN   TestDecodeStats
+--- PASS: TestDecodeStats (0.00s)
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+=== RUN   TestSegmentAdmission/four
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+=== RUN   TestSegmentAdmission/subset
+--- PASS: TestSegmentAdmission (0.01s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- PASS: TestSegmentAdmission/three (0.00s)
+    --- PASS: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- PASS: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- PASS: TestSegmentAdmission/reordered (0.00s)
+    --- PASS: TestSegmentAdmission/subset (0.00s)
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.00s)
+=== RUN   TestBoundedGobScratch
+--- PASS: TestBoundedGobScratch (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.503s

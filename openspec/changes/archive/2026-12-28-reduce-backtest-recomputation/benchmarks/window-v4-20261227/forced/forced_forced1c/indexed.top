@@ -1,0 +1,19 @@
+File: worker.test
+Type: inuse_space
+Time: 2026-12-27 15:06:30 CST
+Showing nodes accounting for 103.59MB, 94.05% of 110.15MB total
+Dropped 82 nodes (cum <= 0.55MB)
+Showing top 12 nodes out of 53
+      flat  flat%   sum%        cum   cum%
+   89.56MB 81.31% 81.31%    89.56MB 81.31%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.mergeReplayWindow
+       5MB  4.54% 85.85%        5MB  4.54%  encoding/gob.decString
+    3.64MB  3.30% 89.15%     3.64MB  3.30%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).save
+    2.31MB  2.10% 91.25%     2.31MB  2.10%  google.golang.org/grpc/test/bufconn.newPipe
+       1MB  0.91% 92.16%        1MB  0.91%  runtime.allocm
+    0.55MB   0.5% 92.66%    99.80MB 90.61%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob
+    0.52MB  0.48% 93.14%     9.16MB  8.32%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*reader).LoadBars
+    0.50MB  0.45% 93.59%        1MB  0.91%  runtime.gcBgMarkWorker
+    0.50MB  0.45% 94.05%        1MB  0.91%  github.com/segmentio/kafka-go/protocol.structEncodeFuncOf
+         0     0% 94.05%        5MB  4.54%  encoding/gob.(*Decoder).Decode
+         0     0% 94.05%        5MB  4.54%  encoding/gob.(*Decoder).DecodeValue
+         0     0% 94.05%        5MB  4.54%  encoding/gob.(*Decoder).decOpFor.func3

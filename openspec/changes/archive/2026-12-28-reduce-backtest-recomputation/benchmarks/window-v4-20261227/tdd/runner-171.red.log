@@ -1,0 +1,6 @@
+=== RUN   TestReplayWindowPhases
+    window_observer_test.go:84: phases=[] want [beforeLoad loaded beforeMerge mergeHalf indexed played tailHalf tailEnd afterTail handoff beforeLoad loaded beforeMerge mergeHalf indexed played tailHalf tailEnd afterTail handoff beforeLoad loaded beforeMerge mergeHalf indexed played afterTail handoff persist]
+--- FAIL: TestReplayWindowPhases (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	0.539s
+FAIL

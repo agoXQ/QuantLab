@@ -1,0 +1,22 @@
+File: worker.test
+Type: inuse_space
+Time: Dec 27, 2026 at 2:05pm (CST)
+Showing nodes accounting for 13735.44kB, 93.06% of 14759.47kB total
+Showing top 16 nodes out of 93
+      flat  flat%   sum%        cum   cum%
+ 2368.55kB 16.05% 16.05%  2368.55kB 16.05%  google.golang.org/grpc/test/bufconn.newPipe /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/grpc@v1.81.1/test/bufconn/bufconn.go:137
+    2052kB 13.90% 29.95%     2052kB 13.90%  runtime.allocm /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:2325
+    2050kB 13.89% 43.84%     2050kB 13.89%  github.com/agoXQ/QuantLab/app/backtest/domain/portfolio.(*Portfolio).Snapshot /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/domain/portfolio/portfolio.go:132
+ 1024.94kB  6.94% 50.78%  1024.94kB  6.94%  slices.Clone[go.shape.[]github.com/agoXQ/QuantLab/app/backtest/domain/executor.Signal,go.shape.struct { StockCode string; Action github.com/agoXQ/QuantLab/app/backtest/domain/executor.SignalAction; Score float64 }] /Users/agoxq/sdk/go1.25.0/src/slices/slices.go:360
+  565.76kB  3.83% 54.62%   565.76kB  3.83%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/runner.go:555
+  536.37kB  3.63% 58.25%  1048.40kB  7.10%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*signalCache).load /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/application/backtest/reuse.go:97
+  524.09kB  3.55% 61.80%   524.09kB  3.55%  github.com/agoXQ/QuantLab/app/backtest/pb.init /Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/app/backtest/pb/backtest.pb.go:5676
+  516.64kB  3.50% 65.30%   516.64kB  3.50%  reflect.addReflectOff /Users/agoxq/sdk/go1.25.0/src/runtime/runtime1.go:748
+  512.25kB  3.47% 68.77%   512.25kB  3.47%  runtime.gcBgMarkWorker /Users/agoxq/sdk/go1.25.0/src/runtime/mgc.go:1435
+  512.22kB  3.47% 72.24%   512.22kB  3.47%  runtime.malg /Users/agoxq/sdk/go1.25.0/src/runtime/proc.go:5123
+  512.19kB  3.47% 75.71%   512.19kB  3.47%  google.golang.org/protobuf/internal/impl.legacyLoadMessageInfo /Users/agoxq/Documents/GoPath/pkg/mod/google.golang.org/protobuf@v1.36.11/internal/impl/legacy_message.go:55
+  512.14kB  3.47% 79.18%   512.14kB  3.47%  k8s.io/api/authorization/v1beta1.init /Users/agoxq/Documents/GoPath/pkg/mod/k8s.io/api@v0.29.3/authorization/v1beta1/types_swagger_doc_generated.go:167
+  512.14kB  3.47% 82.65%   512.14kB  3.47%  k8s.io/api/autoscaling/v2.init /Users/agoxq/Documents/GoPath/pkg/mod/k8s.io/api@v0.29.3/autoscaling/v2/types_swagger_doc_generated.go:117
+  512.08kB  3.47% 86.12%   512.08kB  3.47%  regexp.compile /Users/agoxq/sdk/go1.25.0/src/regexp/regexp.go:184
+  512.05kB  3.47% 89.59%   512.05kB  3.47%  github.com/prometheus/client_golang/prometheus.(*goCollector).Describe /Users/agoxq/Documents/GoPath/pkg/mod/github.com/prometheus/client_golang@v1.21.0/prometheus/go_collector_latest.go:298
+  512.02kB  3.47% 93.06%   512.02kB  3.47%  container/list.(*List).insertValue /Users/agoxq/sdk/go1.25.0/src/container/list/list.go:104 (inline)

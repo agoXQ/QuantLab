@@ -1,0 +1,27 @@
+m1 first load to persistence, cycles and allocated MiB 95 7919.5
+m1 max pairing distance ms 7.437
+window, phase, difference ms, resident, maxrss, live, goal, objects, free, unused, sys-released (MiB)
+at peak live (17, 'beforeLoad', 0.8, 300.22, 320.38, 151.79, 304.14, 151.79, 82.84, 10.08, 255.17)
+at peak objects (17, 'beforeLoad', 0.26, 313.45, 320.38, 151.79, 304.14, 264.14, 3.61, 4.29, 282.57)
+at peak resident (19, 'beforeLoad', 0.11, 323.39, 323.39, 82.65, 165.86, 140.9, 95.2, 4.86, 251.49)
+at peak free (22, 'persist', 0.9, 321.05, 323.39, 10.26, 21.09, 10.26, 207.98, 3.15, 231.89)
+last (22, 'persist', 1.31, 316.27, 323.39, 10.26, 21.09, 17.54, 200.68, 3.17, 231.89)
+median allocated in W3-21 134.58 114.83 56.28 45.51
+m2 first load to persistence, cycles and allocated MiB 95 7919.79
+m2 max pairing distance ms 4.235
+window, phase, difference ms, resident, maxrss, live, goal, objects, free, unused, sys-released (MiB)
+at peak live (18, 'beforeLoad', 0.42, 315.17, 322.27, 156.08, 312.73, 162.76, 79.92, 21.88, 275.1)
+at peak objects (18, 'beforeLoad', 0.1, 319.72, 322.27, 156.08, 312.73, 267.59, 0.27, 4.92, 283.93)
+at peak resident (12, 'beforeLoad', 1.98, 322.27, 322.22, 94.27, 189.11, 120.37, 108.96, 6.08, 246.0)
+at peak free (10, 'beforeLoad', 2.41, 320.78, 320.78, 61.9, 124.36, 64.08, 199.27, 7.18, 280.81)
+last (22, 'persist', 1.56, 288.31, 322.27, 126.86, 254.28, 178.16, 12.66, 35.91, 237.97)
+median allocated in W3-21 134.35 114.84 55.97 45.51
+m3 first load to persistence, cycles and allocated MiB 101 7316.56
+m3 max pairing distance ms 2.938
+window, phase, difference ms, resident, maxrss, live, goal, objects, free, unused, sys-released (MiB)
+at peak live (20, 'beforeMerge', 1.66, 298.17, 298.17, 119.93, 240.42, 166.92, 48.2, 3.95, 230.02)
+at peak objects (7, 'tailHalf', 0.16, 290.78, 290.78, 117.32, 235.21, 211.65, 7.05, 26.65, 255.62)
+at peak resident (22, 'persist', 0.52, 298.19, 298.19, 94.95, 190.47, 108.24, 95.85, 4.76, 219.73)
+at peak free (9, 'beforeLoad', 0.86, 296.83, 296.86, 72.28, 145.12, 73.32, 172.88, 4.65, 261.09)
+last (22, 'persist', 0.74, 274.59, 298.19, 94.95, 190.47, 118.45, 85.61, 4.79, 219.73)
+median allocated in W3-21 135.45 88.14 56.05 46.65

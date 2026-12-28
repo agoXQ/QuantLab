@@ -1,0 +1,94 @@
+package backtest
+import (
+ "os"
+ "time"
+ "runtime"
+ "runtime/pprof"
+ "runtime/metrics"
+ "sync"
+ "syscall"
+ "strconv"
+ "unsafe"
+ dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+)
+
+var rssProbe struct {
+ sync.Mutex
+ out *os.File
+ live bool
+ done,stopped chan struct{}
+ w int
+ phase string
+ capRows,rows,stocks int
+ shared int
+ sample []metrics.Sample
+}
+func probeStart(){
+ p:=&rssProbe
+ root:=os.Getenv("QL_RSS_OUT")
+ var err error
+ p.out,err=os.Create(root+"/marks.csv")
+ if err!=nil{panic(err)}
+ p.live=os.Getenv("QL_RSS_CHECK")=="1"
+ p.out.WriteString("ns,window,phase,event,capRows,rows,stocks,barBytes,shared,maxrss,cycles,live,goal,objects,unused,free,released,sys,stack,scan,allocs,frees,forcedCycles\n")
+ for _,name:=range []string{"/gc/cycles/total:gc-cycles","/gc/heap/live:bytes","/gc/heap/goal:bytes","/memory/classes/heap/objects:bytes","/memory/classes/heap/unused:bytes","/memory/classes/heap/free:bytes","/memory/classes/heap/released:bytes","/memory/classes/total:bytes","/memory/classes/heap/stacks:bytes","/gc/scan/heap:bytes","/gc/heap/allocs:bytes","/gc/heap/frees:bytes","/gc/cycles/forced:gc-cycles"}{p.sample=append(p.sample,metrics.Sample{Name:name})}
+ p.done=make(chan struct{})
+ p.stopped=make(chan struct{})
+ go func(){
+  t:=time.NewTicker(3*time.Millisecond)
+  defer t.Stop()
+  defer close(p.stopped)
+  for {
+   select{
+   case <-t.C:p.Lock();probePoint("tick");p.Unlock()
+   case <-p.done:return
+   }
+  }
+ }()
+}
+func probeEnd(){
+ p:=&rssProbe
+ close(p.done)
+ <-p.stopped
+ if err:=p.out.Close();err!=nil{panic(err)}
+}
+func probePoint(event string){
+ p:=&rssProbe
+ var usage syscall.Rusage
+ if err:=syscall.Getrusage(syscall.RUSAGE_SELF,&usage);err!=nil{panic(err)}
+ metrics.Read(p.sample)
+ var buf [548]byte
+ b:=strconv.AppendInt(buf[:0],time.Now().UnixNano(),10)
+ add:=func(x uint64){b=strconv.AppendUint(append(b,','),x,10)}
+ add(uint64(p.w))
+ b=append(b,',' );b=append(b,p.phase...); b=append(b,',');b=append(b,event...)
+ add(uint64(p.capRows)); add(uint64(p.rows)); add(uint64(p.stocks));add(uint64(unsafe.Sizeof(dommarket.Bar{})));add(uint64(p.shared));add(uint64(usage.Maxrss))
+ for _,s:=range p.sample{add(s.Value.Uint64())}
+ if _,err:=p.out.Write(append(b,'\n'));err!=nil{panic(err)}
+}
+func probeShape(m map[string][]dommarket.Bar){
+ if !rssProbe.live{return}
+ var c,n int
+ for _,b:=range m {n+=len(b);c+=cap(b)}
+ p:=&rssProbe
+ p.Lock();p.rows=n;p.capRows=c;p.stocks=len(m);p.Unlock()
+}
+func probeStage(phase string){
+ p:=&rssProbe
+ p.Lock()
+ defer p.Unlock()
+ if phase=="beforeLoad"{p.w++}
+ p.phase=phase
+ probePoint("mark")
+ if p.live && (p.w==7 || p.w==8 || p.w==22 && phase=="persist") {
+  runtime.GC()
+  runtime.GC()
+  probePoint("forced")
+  if p.w==7 || phase=="persist"{
+   f,e:=os.Create(os.Getenv("QL_RSS_OUT")+"/"+phase+".pprof")
+   if e!=nil{panic(e)}
+   if err:=pprof.WriteHeapProfile(f);err!=nil{panic(err)}
+   f.Close()
+  }
+ }
+}

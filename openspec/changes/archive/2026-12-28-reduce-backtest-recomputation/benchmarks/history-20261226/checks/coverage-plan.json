@@ -1,0 +1,165 @@
+{
+  "label": "coverage",
+  "plan": {
+    "Node Type": "Merge Join",
+    "Actual Rows": 5166,
+    "Actual Loops": 1,
+    "Temp Read Blocks": 98659,
+    "Temp Written Blocks": 128016,
+    "Shared Hit Blocks": 42376,
+    "Shared Read Blocks": 63471,
+    "Plans": [
+      {
+        "Node Type": "Sort",
+        "Actual Rows": 5166,
+        "Actual Loops": 1,
+        "Sort Method": "quicksort",
+        "Sort Space Used": 435,
+        "Sort Space Type": "Memory",
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 127,
+        "Plans": [
+          {
+            "Node Type": "Hash Join",
+            "Actual Rows": 5166,
+            "Actual Loops": 1,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 127,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 5166,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0
+              },
+              {
+                "Node Type": "Hash",
+                "Actual Rows": 5453,
+                "Actual Loops": 1,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 127,
+                "Peak Memory Usage": 336,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Actual Rows": 5453,
+                    "Actual Loops": 1,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Shared Hit Blocks": 0,
+                    "Shared Read Blocks": 127,
+                    "Relation Name": "security"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "Node Type": "Aggregate",
+        "Actual Rows": 5166,
+        "Actual Loops": 1,
+        "Temp Read Blocks": 98659,
+        "Temp Written Blocks": 128016,
+        "Shared Hit Blocks": 42376,
+        "Shared Read Blocks": 63344,
+        "Strategy": "Sorted",
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Actual Rows": 7183,
+            "Actual Loops": 1,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Temp Read Blocks": 98659,
+            "Temp Written Blocks": 128016,
+            "Shared Hit Blocks": 42376,
+            "Shared Read Blocks": 63344,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 2394,
+                "Actual Loops": 3,
+                "Sort Method": "external merge",
+                "Sort Space Used": 150696,
+                "Sort Space Type": "Disk",
+                "Temp Read Blocks": 98659,
+                "Temp Written Blocks": 128016,
+                "Shared Hit Blocks": 42376,
+                "Shared Read Blocks": 63344,
+                "Plans": [
+                  {
+                    "Node Type": "Aggregate",
+                    "Actual Rows": 2394,
+                    "Actual Loops": 3,
+                    "Temp Read Blocks": 41589,
+                    "Temp Written Blocks": 70934,
+                    "Shared Hit Blocks": 42360,
+                    "Shared Read Blocks": 63344,
+                    "Peak Memory Usage": 67992,
+                    "Disk Usage": 114472,
+                    "HashAgg Batches": 5,
+                    "Strategy": "Hashed",
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Actual Rows": 1962310,
+                        "Actual Loops": 3,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Shared Hit Blocks": 42360,
+                        "Shared Read Blocks": 63344,
+                        "Relation Name": "market_bar",
+                        "Workers": []
+                      }
+                    ],
+                    "Workers": [
+                      {
+                        "Peak Memory Usage": 85071,
+                        "Disk Usage": 106440,
+                        "HashAgg Batches": 5,
+                        "Worker Number": 0
+                      },
+                      {
+                        "Peak Memory Usage": 65815,
+                        "Disk Usage": 114032,
+                        "HashAgg Batches": 5,
+                        "Worker Number": 1
+                      }
+                    ]
+                  }
+                ],
+                "Workers": [
+                  {
+                    "Sort Method": "external merge",
+                    "Sort Space Used": 156064,
+                    "Sort Space Type": "Disk",
+                    "Worker Number": 0
+                  },
+                  {
+                    "Sort Method": "external merge",
+                    "Sort Space Used": 149800,
+                    "Sort Space Type": "Disk",
+                    "Worker Number": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "elapsed_ms": 3670.225,
+  "query_sha256": "7a1a7ea9a4dd56aba6d44842fc53ac317130aa9c45fafbef4db443f411748cab"
+}

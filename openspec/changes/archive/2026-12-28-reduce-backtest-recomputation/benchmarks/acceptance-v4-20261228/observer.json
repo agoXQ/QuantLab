@@ -1,0 +1,27 @@
+{
+  "app": "6P GOGC 100 GOMEMLIMIT 2600MiB single service worker",
+  "cache": "PG natural, cold=new application, warm=per binary same application and result DB",
+  "cpu": "PG16.16 4 cores 4 GiB shared_buffers=512MiB work_mem=32MiB",
+  "files": {
+    "instrument.py": "1da66a8c90c6ccd9a2f925fdbf1e4ab731f5fb72dc2304ec803cbea275ac693f",
+    "population.py": "a967e850eb09f86deecc9e84c61c6e598946558d07ada05c66065a67df908c6d",
+    "seal.py": "1f1817756f8e4e4603f1f578847382108ba3a2e1a0b1e8f22b5b6b5cbf719ddd",
+    "trial.py": "96fa63468a6498cf432673031d7178ae9e26d34f94708753cb553bb7f20c0be7",
+    "workers.sh": "b1f05fdb321cb254a1b7934e3dbb057e738cc8312a4e50733221da9b205e88a1"
+  },
+  "fixture": {
+    "compile.py": "247098e65c739c32e87c66d406d89eef04b313832a5dfbd58f2c98bd9ab708cd",
+    "original.go.txt": "474bf12a6740e18640921ec39f92b34e248b48b591e720e0038adf6358ecd8d6",
+    "trace/prepare.py": "b82d34e74c90888412023d6fd41a38adf3ac64cc5c0d2d07fd4ba4daa98743de",
+    "trace/trace_fixture_test.go": "9f7a413416f2ac8650a9f48755048e4dc12ad0e48a16da8e4f21e25f37b095ce",
+    "trace/trace_observer.go": "eb3aab73b06054d57da7ba9cc18e75e33589bb77ac04c8e654e6e0d8eadf2e3b"
+  },
+  "sample": "replay_profile Monitor at 80ms, PG+single process from PRESS begin to readable",
+  "tools": {
+    "replay_bench.py": "b16e9a53461ebe72b13e8cc9c23eb4ea52c4cfc076a690aa397c499c45523084",
+    "replay_history.py": "560ed8ae9bac795c923b0b411a0f69573ad1fc5cc7e319d8154a95e6a0adaa4b",
+    "replay_profile.py": "eeb133b168052dde1777b602677bc13a0884dd33de949888f4aa0f64dab1d549",
+    "replay_read_bench.py": "8d50ae23be1589db74f8e53b9a8434796db4d0c2445f5764eae14bee420b14d2"
+  },
+  "trace": "streaming business digests, no forced GC, no heap probes, no per-stock clocks"
+}

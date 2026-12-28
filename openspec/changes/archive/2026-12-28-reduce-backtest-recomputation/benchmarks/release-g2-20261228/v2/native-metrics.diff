@@ -1,0 +1,72 @@
+--- a/app/backtest/infrastructure/strategy/formula_executor.go
++++ b/app/backtest/infrastructure/strategy/formula_executor.go
+@@ -20,6 +20,7 @@
+ 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+ 	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
+ 	"github.com/agoXQ/QuantLab/pkg/replaydata"
++	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
+ )
+ 
+ // FormulaExecutor wraps formula.EvaluatorService and a DataPort. The
+@@ -89,15 +90,16 @@
+ 		if cached, ok := p.cache.loadBars(key); ok {
+ 			return cached, nil
+ 		}
+-		out := p.loadReplayBars(req)
++		out := p.loadReplayBars(ctx, req)
+ 		p.cache.storeBars(key, out)
+ 		return out, nil
+ 	}
+-	return p.loadReplayBars(req), nil
+-}
+-
+-func (p replayDataPort) loadReplayBars(req domainEval.BarsRequest) map[string][]series.Bar {
++	return p.loadReplayBars(ctx, req), nil
++}
++
++func (p replayDataPort) loadReplayBars(ctx context.Context, req domainEval.BarsRequest) map[string][]series.Bar {
+ 	out := make(map[string][]series.Bar, len(req.StockCodes))
++	converted := 0
+ 	for _, code := range req.StockCodes {
+ 		bars := p.bars[code]
+ 		if len(bars) == 0 {
+@@ -114,7 +116,9 @@
+ 			start = end - (req.LookbackBars + 1)
+ 		}
+ 		out[code] = marketBarsToSeries(bars[start:end])
+-	}
++		converted += end - start
++	}
++	replaymetrics.Add(ctx, "converted_bars", int64(converted))
+ 	return out
+ }
+ 
+@@ -411,7 +415,7 @@
+ }
+ 
+ func (p replayDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
+-	out := p.loadReplayBars(req)
++	out := p.loadReplayBars(ctx, req)
+ 	var external []string
+ 	for _, code := range req.StockCodes {
+ 		if _, replayed := p.bars[code]; !replayed {
+--- a/app/formula/infrastructure/evaluator/function.go
++++ b/app/formula/infrastructure/evaluator/function.go
+@@ -13,6 +13,7 @@
+ 	domainInd "github.com/agoXQ/QuantLab/app/formula/domain/indicators"
+ 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+ 	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
++	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
+ )
+ 
+ // evalFunctionCall resolves the function in the indicator library, evaluates
+@@ -170,6 +171,9 @@
+ 		return value{}, domainErrors.NewError(domainErrors.ErrInvalidArgCount,
+ 			fmt.Sprintf("evaluator: %s: %s", strings.ToUpper(call.Name), err.Error()))
+ 	}
++	if c.runtime != nil && strings.EqualFold(name, "MA") {
++		replaymetrics.Add(c.runtime.ctx, "ma_points", int64(out.Len()))
++	}
+ 	return finish(seriesValue(out), nil)
+ }
+ 

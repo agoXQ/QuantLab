@@ -1,0 +1,16 @@
+TDX input hashes match
+Only change is check.py working directory. Original summary reproduced. aba6d3ab44ca6d1360911b285730609b62b692b4bd5d3c31742bb7959cfecae1 81d74be90aaefd7816cf24a4da7be782b46814ffaa9b55cda942acdeff6bb865
+Verified all 2205 source files, historical bundle and all derived rows.
+supplement evidence matched
+original pool and SQL hashes match
+{
+  "halt_price_continuity_exclusions": 19,
+  "halt_rows": 5814,
+  "missing": 0,
+  "ordinary_rows": 5664134,
+  "pool_digest": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8",
+  "price_stream_sha256_5185_superset": "fc0913f6e7621aa14ab1658008b3d00526030469f6ffa246621c7601f2bd4c42",
+  "sessions": 1212,
+  "source_rows": 5886929,
+  "stock_count": 5166
+}

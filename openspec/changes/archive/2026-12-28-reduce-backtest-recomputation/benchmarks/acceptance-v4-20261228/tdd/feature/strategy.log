@@ -1,0 +1,85 @@
+=== RUN   TestDailyCloseV2Trading
+    daily_close_replay_test.go:62: size=32 trades=87 held_only_trades=300 first_diff=2024-02-29 MA(CLOSE,5)<MA(CLOSE,60) signal[1] expected {StockCode:000011 Action:BUY Score:1}, missing full_series=34.222584ms map[allocated_bytes:62835040 converted_bars:178432 evaluate_ns:30469216 fallback_evals:163 history_rows:1920 index_rows:3840 ma_points:351296 window_date_miss:0 window_index_built:3840 window_index_verified:0 window_length_miss:0 window_offset_miss:0 window_shares:0] last_point=3.727833ms map[allocated_bytes:6450128 evaluate_ns:1276835 fast_evals:163 history_rows:1920 index_rows:3840 ma_points:7616 window_date_miss:0 window_index_built:3840 window_index_verified:0 window_length_miss:0 window_offset_miss:0 window_shares:0]
+--- PASS: TestDailyCloseV2Trading (0.05s)
+=== RUN   TestDailyCloseV2Rotate
+--- PASS: TestDailyCloseV2Rotate (0.00s)
+=== RUN   TestDailyCloseSinglePoint
+=== RUN   TestDailyCloseSinglePoint/MA(CLOSE,5)<MA(CLOSE,60)
+=== RUN   TestDailyCloseSinglePoint/CLOSE>0
+=== RUN   TestDailyCloseSinglePoint/10<C
+=== RUN   TestDailyCloseSinglePoint/C>=MA(C,5)
+=== RUN   TestDailyCloseSinglePoint/C<=10
+=== RUN   TestDailyCloseSinglePoint/C=10
+=== RUN   TestDailyCloseSinglePoint/C==10
+=== RUN   TestDailyCloseSinglePoint/C!=10
+=== RUN   TestDailyCloseSinglePoint/ma(c,3)>0
+--- PASS: TestDailyCloseSinglePoint (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/MA(CLOSE,5)<MA(CLOSE,60) (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/CLOSE>0 (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/10<C (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/C>=MA(C,5) (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/C<=10 (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/C=10 (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/C==10 (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/C!=10 (0.00s)
+    --- PASS: TestDailyCloseSinglePoint/ma(c,3)>0 (0.00s)
+=== RUN   TestDailyCloseSharing
+--- PASS: TestDailyCloseSharing (0.00s)
+=== RUN   TestDailyCloseActualWindows
+--- PASS: TestDailyCloseActualWindows (0.00s)
+=== RUN   TestDailyCloseVisibility
+--- PASS: TestDailyCloseVisibility (0.00s)
+=== RUN   TestDailyCloseContextIsolation
+=== RUN   TestDailyCloseContextIsolation/owner
+=== RUN   TestDailyCloseContextIsolation/indicator
+=== RUN   TestDailyCloseContextIsolation/order
+=== RUN   TestDailyCloseContextIsolation/account
+=== RUN   TestDailyCloseContextIsolation/day
+=== RUN   TestDailyCloseContextIsolation/window
+=== RUN   TestDailyCloseContextIsolation/daily
+=== RUN   TestDailyCloseContextIsolation/version
+=== RUN   TestDailyCloseContextIsolation/input
+--- PASS: TestDailyCloseContextIsolation (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/owner (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/indicator (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/order (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/account (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/day (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/window (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/daily (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/version (0.00s)
+    --- PASS: TestDailyCloseContextIsolation/input (0.00s)
+=== RUN   TestDailyCloseFallback
+=== RUN   TestDailyCloseFallback/REF(C,1)>0
+=== RUN   TestDailyCloseFallback/CROSS(MA(C,5),MA(C,60))
+=== RUN   TestDailyCloseFallback/X:=MA(C,5);X>0
+=== RUN   TestDailyCloseFallback/MA(H,5)>0
+=== RUN   TestDailyCloseFallback/C+1
+=== RUN   TestDailyCloseFallback/EMA(C,5)>0
+=== RUN   TestDailyCloseFallback/C>MA(C,5)_AND_C>0
+=== RUN   TestDailyCloseFallback/MA(C,0)>0
+=== RUN   TestDailyCloseFallback/MA(C,C)>0
+=== RUN   TestDailyCloseFallback/POSITION_QTY>0
+=== RUN   TestDailyCloseFallback/FILTER(C>0,3)
+=== RUN   TestDailyCloseFallback/LAST_TF("5m",C>0)
+--- PASS: TestDailyCloseFallback (0.00s)
+    --- PASS: TestDailyCloseFallback/REF(C,1)>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/CROSS(MA(C,5),MA(C,60)) (0.00s)
+    --- PASS: TestDailyCloseFallback/X:=MA(C,5);X>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/MA(H,5)>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/C+1 (0.00s)
+    --- PASS: TestDailyCloseFallback/EMA(C,5)>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/C>MA(C,5)_AND_C>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/MA(C,0)>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/MA(C,C)>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/POSITION_QTY>0 (0.00s)
+    --- PASS: TestDailyCloseFallback/FILTER(C>0,3) (0.00s)
+    --- PASS: TestDailyCloseFallback/LAST_TF("5m",C>0) (0.00s)
+=== RUN   TestRecomputationTrace
+--- PASS: TestRecomputationTrace (0.01s)
+=== RUN   TestRecomputationEvaluationTiming
+--- PASS: TestRecomputationEvaluationTiming (0.00s)
+=== RUN   TestReplayMADigest
+--- PASS: TestReplayMADigest (0.03s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.637s

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "base02",
+    "from_lag_s": 2,
+    "to_lag_s": 2,
+    "temp_files": 30,
+    "temp_mib": 4619.2109375
+  },
+  {
+    "name": "cand02",
+    "from_lag_s": 2,
+    "to_lag_s": 4,
+    "temp_files": 6,
+    "temp_mib": 923.2578125
+  },
+  {
+    "name": "base03",
+    "from_lag_s": 0,
+    "to_lag_s": 3,
+    "temp_files": 30,
+    "temp_mib": 4620.046875
+  },
+  {
+    "name": "cand03",
+    "from_lag_s": 4,
+    "to_lag_s": 0,
+    "temp_files": 6,
+    "temp_mib": 923.9765625
+  },
+  {
+    "name": "base04",
+    "from_lag_s": 3,
+    "to_lag_s": 4,
+    "temp_files": 30,
+    "temp_mib": 4621.3125
+  },
+  {
+    "name": "cand04",
+    "from_lag_s": 4,
+    "to_lag_s": 4,
+    "temp_files": 6,
+    "temp_mib": 922.0234375
+  },
+  {
+    "name": "base05",
+    "from_lag_s": 4,
+    "to_lag_s": 3,
+    "temp_files": 30,
+    "temp_mib": 4616.1171875
+  },
+  {
+    "name": "cand05",
+    "from_lag_s": 4,
+    "to_lag_s": 4,
+    "temp_files": 6,
+    "temp_mib": 924.265625
+  }
+]

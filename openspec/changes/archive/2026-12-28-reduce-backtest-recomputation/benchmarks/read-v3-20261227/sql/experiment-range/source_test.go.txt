@@ -1,0 +1,279 @@
+package postgres
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"os"
+	"testing"
+	"time"
+
+	"github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
+	"github.com/lib/pq"
+)
+
+// Use exactly the existing production query builders. Drain into transient
+// lib/pq scan buffers. No reducer, Bar slices, scratch files, or formula work.
+type sourceBenchDB interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+type sourceBenchQuery struct {
+	text                  string
+	args                  []any
+	rows, columns, marker int
+	packed                bool
+	window, from, to      int
+}
+
+func (s sourceBenchQuery) drain(ctx context.Context, db sourceBenchDB) (int, error) {
+	rows, e := db.QueryContext(ctx, s.text, s.args...)
+	if e != nil {
+		return 0, e
+	}
+	defer rows.Close()
+	var data [12]sql.RawBytes
+	var dest [12]any
+	for i := 0; i < s.columns; i++ {
+		dest[i] = &data[i]
+	}
+	if s.marker >= 0 {
+		dest[s.marker] = dailyMarker{}
+	}
+	n, driverRows := 0, 0
+	for rows.Next() {
+		if e = rows.Scan(dest[:s.columns]...); e != nil {
+			return n, e
+		}
+		driverRows++
+		if s.packed {
+			text := data[s.columns-1]
+			if len(text) > 0 {
+				n += 1 + bytes.Count(text, []byte(";"))
+			}
+		} else {
+			n++
+		}
+	}
+	if e = rows.Err(); e != nil {
+		return n, e
+	}
+	if e = rows.Close(); e != nil {
+		return n, e
+	}
+	if n != s.rows || (s.packed && driverRows != s.to-s.from) {
+		return n, fmt.Errorf("drained %d rows, %d bars, expected %d bars", driverRows, n, s.rows)
+	}
+	return n, nil
+}
+
+func sourceBenchDates(ctx context.Context, db *sql.DB) ([]time.Time, error) {
+	rs, e := db.QueryContext(ctx, `SELECT trade_date FROM trading_calendar
+      WHERE is_open AND trade_date BETWEEN
+       (SELECT min(trade_date) FROM (SELECT trade_date FROM trading_calendar
+           WHERE is_open AND trade_date<DATE '2021-01-01' ORDER BY trade_date DESC LIMIT 60) d)
+       AND DATE '2025-12-31' ORDER BY trade_date`)
+	if e != nil {
+		return nil, e
+	}
+	defer rs.Close()
+	var dates []time.Time
+	for rs.Next() {
+		var date time.Time
+		if e = rs.Scan(&date); e != nil {
+			return nil, e
+		}
+		dates = append(dates, date)
+	}
+	return dates, rs.Err()
+}
+
+type sourceBenchSink struct{ CoverageRows }
+
+// Simulate only the source SQL phase and the metadata/eligibility needed to
+// pick its actual size. A service trial is required to measure reducer costs.
+func TestV3SourceQueries(t *testing.T) {
+	dsn, variant := os.Getenv("READ_SQL_DSN"), os.Getenv("READ_SQL_VARIANT")
+	if dsn == "" {
+		t.Fatal("missing isolated test DSN")
+	}
+	ctx := t.Context()
+	db, e := sql.Open("postgres", dsn)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	var name, ro string
+	if e = db.QueryRowContext(ctx, "SELECT current_database(),current_setting('default_transaction_read_only')").Scan(&name, &ro); e != nil {
+		t.Fatal(e)
+	}
+	if (name != "v3bench" && name != "v3day") || ro != "on" {
+		t.Fatal("expected isolated read-only SQL fixture")
+	}
+	dates, e := sourceBenchDates(ctx, db)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if len(dates) != 1364 || dates[60].Format(time.DateOnly) != "2021-01-01" {
+		t.Fatal("unexpected calendar")
+	}
+	codes := make([]string, 5000)
+	for i := range codes {
+		codes[i] = fmt.Sprintf("%06d", i+1)
+	}
+	plans := os.Getenv("READ_SQL_PLANS") == "1"
+	control := bufio.NewScanner(os.Stdin)
+	fmt.Println("SQL_READY")
+	if !control.Scan() {
+		t.Fatal("missing start")
+	}
+	start := time.Now()
+	var reader sourceBenchDB = db
+	var tx *sql.Tx
+	var queries []sourceBenchQuery
+	size := 128
+	phase := "execution"
+	switch variant {
+	case "legacy", "packed", "raw":
+		phase = "preparation"
+		tx, e = db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer tx.Rollback()
+		reader = tx
+		q := &pb.CoverageRequest{Codes: codes, Start: "2021-01-01", End: "2025-12-31", DataVersion: "price-test", Warmup: 60}
+		first := dates[0].Format(time.DateOnly)
+		f := coverageFold{q: q, out: &CoverageDetails{CoverageResult: &pb.CoverageResult{WarmupStart: first}}, sink: sourceBenchSink{}}
+		if variant == "legacy" {
+			ctx = replaymetrics.Without(ctx, "packed")
+		}
+		if variant == "raw" {
+			ctx = replaymetrics.WithTrial(ctx, "raw")
+		}
+		p, e := f.plan(ctx, tx)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if p.raw != nil {
+			defer p.raw.release(ctx)
+		}
+		if p.path != variant {
+			t.Fatalf("refused path %s, selected %s", variant, p.path)
+		}
+		size = p.size
+		for i := 0; i < len(codes); i += size {
+			end := min(i+size, len(codes))
+			s := sourceBenchQuery{from: i, to: end, rows: (end - i) * len(dates), marker: -1, packed: variant != "raw"}
+			s.args = []any{pq.Array(p.ordered[i:end]), first, q.End, q.DataVersion, false, false}
+			switch variant {
+			case "legacy":
+				s.text, s.columns = coverageByRange, 7
+			case "packed":
+				s.text, s.columns = `
+ WITH bars AS (
+ SELECT b.stock_code,coalesce(string_agg(pg_catalog.concat(
+ b.trade_date-date '2000-01-01','|', CASE WHEN (b.open_price>0) IS NOT TRUE THEN 'open'
+ WHEN (b.close_price>0) IS NOT TRUE THEN 'close'
+ WHEN (b.low_price>0) IS NOT TRUE THEN 'low'
+ WHEN (b.high_price>=b.low_price) IS NOT TRUE THEN 'high'
+ WHEN (b.volume>=0) IS NOT TRUE THEN 'volume'
+ WHEN $5 AND (b.adj_factor>0) IS NOT TRUE THEN 'adj_factor'
+ WHEN $6 AND b.amount IS NULL THEN 'amount' ELSE '' END,'|',
+ CASE WHEN b.volume=0 THEN '1' ELSE '0' END,
+ CASE WHEN b.amount IS NULL THEN '1' ELSE '0' END,
+ b.open_price,',',b.high_price,',',b.low_price,',',b.close_price,',',
+ b.volume,',',b.amount,',',b.adj_factor,')'),';'),'') AS data
+ FROM market_bar b WHERE b.trade_date BETWEEN $2::date AND $3::date
+ AND b.period='day' AND b.data_version=$4 AND b.stock_code=ANY($1::text[])
+ AND b.stock_code BETWEEN ($1::text[])[1] AND ($1::text[])[array_upper($1::text[],1)]
+ GROUP BY b.stock_code
+ )
+ SELECT p.code,coalesce(bars.data,'') FROM unnest($1::text[]) AS p(code)
+ LEFT JOIN bars ON bars.stock_code=p.code ORDER BY p.code`, 2
+			case "raw":
+				s.text, s.columns = coverageRawSQL, 10
+			}
+			queries = append(queries, s)
+		}
+	case "old11", "new8":
+		where := "stock_code = ANY($1) AND period = $2 AND trade_date >= $3 AND trade_date <= $4 AND data_version = $5"
+		text := batchStatement(where, 6, true, true)
+		if variant == "new8" {
+			text = rawDailyStatement(true, false)
+		}
+		for lo := 60; lo < len(dates); lo += 60 {
+			hi := min(lo+60, len(dates))
+			for i := 0; i < len(codes); i += size {
+				end := min(i+size, len(codes))
+				s := sourceBenchQuery{text: text, from: i, to: end, window: (lo - 60) / 60, rows: (end - i) * (hi - lo), columns: 9, marker: 0}
+				s.args = []any{pq.Array(codes[i:end]), "day", dates[lo], dates[hi-1], "price-test"}
+				if variant == "old11" {
+					s.args = append(s.args, 10000)
+					s.columns, s.marker = 12, 11
+				}
+				queries = append(queries, s)
+			}
+		}
+	default:
+		t.Fatalf("unknown variant %q", variant)
+	}
+	n := 0
+	for i, s := range queries {
+		if plans {
+			// Ordinary has 40 stock batches in each of 22 windows. Take a
+			// full middle segment rather than repeating window 11's first.
+			middle := len(queries) / 2
+			if phase == "execution" {
+				middle += 20
+			}
+			if i != 0 && i != middle && i != len(queries)-1 {
+				continue
+			}
+			var plan json.RawMessage
+			if e := reader.QueryRowContext(ctx, "EXPLAIN (ANALYZE,BUFFERS,TIMING OFF,FORMAT JSON) "+s.text, s.args...).Scan(&plan); e != nil {
+				t.Fatal(e)
+			}
+			result, e := json.Marshal(map[string]any{"query": i, "window": s.window, "from": s.from, "to": s.to, "plan": plan})
+			if e != nil {
+				t.Fatal(e)
+			}
+			fmt.Println("SQL_PLAN", string(result))
+			continue
+		}
+		count, e := s.drain(ctx, reader)
+		if e != nil {
+			t.Fatal(e)
+		}
+		n += count
+	}
+	if tx != nil {
+		if e = tx.Commit(); e != nil {
+			t.Fatal(e)
+		}
+	}
+	elapsed := time.Since(start).Nanoseconds()
+	prep := int64(0)
+	if phase == "preparation" {
+		prep = elapsed
+	}
+	result, e := json.Marshal(map[string]any{
+		"database": name, "variant": variant, "phase": phase, "elapsed_ns": elapsed, "batch_size": size,
+		"queries": len(queries), "rows": n, "stages": map[string]int64{"preparation": prep},
+		"statement_sha256": fmt.Sprintf("%x", sha256.Sum256([]byte(queries[0].text))),
+	})
+	if e != nil {
+		t.Fatal(e)
+	}
+	fmt.Println("SQL_DATA", string(result))
+	if !control.Scan() {
+		t.Fatal("missing stop")
+	}
+}

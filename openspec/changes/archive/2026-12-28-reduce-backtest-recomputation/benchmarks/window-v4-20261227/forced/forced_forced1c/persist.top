@@ -1,0 +1,18 @@
+File: worker.test
+Type: inuse_space
+Time: 2026-12-27 15:06:34 CST
+Showing nodes accounting for 9113.76kB, 74.79% of 12186.23kB total
+Showing top 12 nodes out of 120
+      flat  flat%   sum%        cum   cum%
+ 2368.55kB 19.44% 19.44%  2368.55kB 19.44%  google.golang.org/grpc/test/bufconn.newPipe
+    1026kB  8.42% 27.86%     1026kB  8.42%  runtime.allocm
+ 1024.88kB  8.41% 36.27%  1024.88kB  8.41%  slices.Clone[go.shape.[]github.com/agoXQ/QuantLab/app/backtest/domain/executor.Signal,go.shape.struct { StockCode string; Action github.com/agoXQ/QuantLab/app/backtest/domain/executor.SignalAction; Score float64 }] (inline)
+  565.76kB  4.64% 40.91%  1590.63kB 13.05%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob
+  525.43kB  4.31% 45.22%   525.43kB  4.31%  github.com/go-playground/validator/v10.map.init.7
+  525.43kB  4.31% 49.53%   525.43kB  4.31%  k8s.io/apimachinery/pkg/api/meta.init
+  515.19kB  4.23% 53.76%   515.19kB  4.23%  html/template.map.init.0
+  513.69kB  4.22% 57.97%   513.69kB  4.22%  google.golang.org/protobuf/internal/strs.(*Builder).grow
+  512.25kB  4.20% 62.18%  1024.30kB  8.41%  runtime.gcBgMarkWorker
+  512.22kB  4.20% 66.38%   512.22kB  4.20%  runtime.malg
+  512.19kB  4.20% 70.58%   512.19kB  4.20%  google.golang.org/protobuf/internal/filedesc.(*Message).unmarshalFull
+  512.19kB  4.20% 74.79%   512.19kB  4.20%  google.golang.org/protobuf/internal/impl.legacyLoadMessageInfo

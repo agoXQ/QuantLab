@@ -1,0 +1,58 @@
+package backtest
+import (
+    "context"
+    "time"
+    "testing"
+    "reflect"
+    "fmt"
+    "math/rand"
+    "slices"
+    dommarket "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+    "github.com/agoXQ/QuantLab/pkg/replaymetrics"
+)
+
+// The baseline function is copied directly from the pinned source at check time.
+func TestDiagnosticOwnedWindows(t *testing.T) {
+  clone:=func(in map[string][]dommarket.Bar)map[string][]dommarket.Bar{
+    out:=map[string][]dommarket.Bar{}
+    for code,rows:=range in{out[code]=slices.Clone(rows)}
+    return out
+  }
+  g:=rand.New(rand.NewSource(31882))
+  for repeat:=0;repeat<80;repeat++{
+   history:=map[string][]dommarket.Bar{}
+   current:=map[string][]dommarket.Bar{}
+   cut:=[]int{0,1,59,60,61,80}[repeat%6]
+   date:=time.Date(2025,1,3,13,30,0,0,time.FixedZone("fixture",8*3600))
+   for i:=0;i<72;i++{
+    code:=fmt.Sprintf("s%d",i)
+    length:=g.Intn(66)
+    if i<30{length=61}
+    for j:=-length;j<0;j++{history[code]=append(history[code],dommarket.Bar{StockCode:code,TradeDate:date.AddDate(0,0,j),Close:float64(i*1000+j)})}
+    if i%11==5 { continue }
+    if i%9==8 { current[code]=nil;continue }
+    for j:=0;j<60;j++{
+     d:=j
+     if i>=30{
+      if g.Intn(11)==2{continue}
+      if g.Intn(7)==3{d--}
+      if g.Intn(5)==2{d=g.Intn(60)}
+     }
+     current[code]=append(current[code],dommarket.Bar{StockCode:code,TradeDate:date.AddDate(0,0,d),Close:float64(i*1000+j)})
+    }
+   }
+   for _,skip:=range []bool{false,true}{
+    a,b:=clone(current),clone(current)
+    h,i:=clone(history),clone(history)
+    want,x:=oldIndex(t.Context(),a,h,skip)
+    got,y:=indexReplayWindow(t.Context(),b,i,skip)
+    if x!=y || !reflect.DeepEqual(got,want) || !reflect.DeepEqual(a,b) || !reflect.DeepEqual(h,i){t.Fatalf("case=%d, skip=%t: wrong map/offset",repeat,skip)}
+    retained:=retainReplayHistory(a,cut)
+    aliases:=make([][]dommarket.Bar,0,len(b))
+    for _,rows:=range b{aliases=append(aliases,rows)}
+    kept:=consumeOwned(b,cut)
+    for _,rows:=range aliases{clear(rows)}
+    if !reflect.DeepEqual(retained,kept){t.Fatalf("history leaked previous window: %d %v",repeat,skip)}
+   }
+  }
+}

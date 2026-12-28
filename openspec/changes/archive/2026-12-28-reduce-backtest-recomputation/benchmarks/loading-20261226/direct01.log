@@ -1,0 +1,26 @@
+start 2026-12-26T12:45:32Z direct01 candidate 5000 2021-01-01 2025-12-31 ordinary 1 2
+=== RUN   TestReplayServiceBench
+PRESS begin 1 ordinary
+PRESS report 1 19675563042
+REPLAY_SAMPLE {"allocated_bytes":9744504128,"binary_sha256":"75cd4b1ded88bf02256247bea847b92c1f72537c8e08c5ad831dbcb8d2433caf","counters":{"batch_calls":880,"blocks":0,"cal_ns":572021459,"convert_ns":158185209,"converted_bars":0,"direct_queries":880,"fast_evals":1304,"history_rows":6400000,"index_ns":627561544,"index_rows":12920000,"ma_points":6520000,"merge_grows":105000,"merge_ns":298173875,"ordinary_rows":6520000,"persisted_bytes":1900428,"query_open_ns":1214759554,"range_ns":12270300326,"raw_retained":0,"retain_ns":105039875,"scan_ns":11040119327,"source_bytes":0,"source_rows":0,"source_scans":0,"spool_bytes":0},"duplicate_charges":0,"elapsed_ns":19675568417,"end":"2025-12-31","failures":[],"input_digest":"8e3d2cafd06c379476efe6468c02ffc1bd225189a306c960526281b272fc0eb3","ok":true,"operation_ids":["6fbfbcf2-1217-48b0-bd65-216cc1487120/1"],"order":2,"output_digest":"dab8e9659c339e72f891735b3d1b8de26414eeba2b56f0e73a180f83f1b5ec3d","pair":1,"process":"6fbfbcf2-1217-48b0-bd65-216cc1487120","profile":"diagnostic","reports":1,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":383369216,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"stages":{"evaluate":4881321497,"load":14048931545,"match":10475500,"persist":655601917,"preload":0,"preparation":0,"queue":667,"readable":63223125,"verify":375},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":466944,"previews":0,"raw":0},"completed":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0}},"submitted":1,"version":"candidate","workload":"ordinary","workload_size":5000}
+--- PASS: TestReplayServiceBench (19.97s)
+PASS
+       22.15 real        12.64 user         2.22 sys
+           383369216  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               46173  page reclaims
+                 581  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                8758  messages sent
+              242138  messages received
+                 985  signals received
+                 165  voluntary context switches
+              426369  involuntary context switches
+        171096975917  instructions retired
+         45389174264  cycles elapsed
+           347571088  peak memory footprint
+finish 2026-12-26T12:45:54Z

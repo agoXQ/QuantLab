@@ -1,0 +1,170 @@
+{
+  "baseweb": {
+    "db_anon_bytes": 12591104,
+    "db_cpu_ns": 12979189000,
+    "db_file_bytes": 2997424128,
+    "db_peak_bytes": 3111882752,
+    "db_temp_bytes_at_end": {
+      "baseweb": 0,
+      "quotes": 5344665600
+    },
+    "max_gap_ns": 1102242834,
+    "samples": 22
+  },
+  "best": {
+    "db_anon_bytes": 306638848,
+    "db_cpu_ns": 21051155000,
+    "db_file_bytes": 3590463488,
+    "db_peak_bytes": 4028760064,
+    "db_temp_bytes_at_end": {
+      "best": 0,
+      "quotes": 7282311168
+    },
+    "max_gap_ns": 1103288251,
+    "samples": 59
+  },
+  "best2": {
+    "db_anon_bytes": 303214592,
+    "db_cpu_ns": 26034024000,
+    "db_file_bytes": 3755278336,
+    "db_peak_bytes": 4166152192,
+    "db_temp_bytes_at_end": {
+      "best2": 0,
+      "quotes": 12125921280
+    },
+    "max_gap_ns": 1117614334,
+    "samples": 60
+  },
+  "bestweb": {
+    "db_anon_bytes": 14708736,
+    "db_cpu_ns": 10395693000,
+    "db_file_bytes": 3017650176,
+    "db_peak_bytes": 3135971328,
+    "db_temp_bytes_at_end": {
+      "bestweb": 0,
+      "quotes": 5344665600
+    },
+    "max_gap_ns": 1095711542,
+    "samples": 22
+  },
+  "finalbase": {
+    "db_anon_bytes": 13541376,
+    "db_cpu_ns": 14998526000,
+    "db_file_bytes": 2981380096,
+    "db_peak_bytes": 3111485440,
+    "db_temp_bytes_at_end": {
+      "finalbase": 0,
+      "quotes": 11158118400
+    },
+    "max_gap_ns": 1092400167,
+    "samples": 24
+  },
+  "finalweb": {
+    "db_anon_bytes": 15368192,
+    "db_cpu_ns": 11141997000,
+    "db_file_bytes": 3002372096,
+    "db_peak_bytes": 3134525440,
+    "db_temp_bytes_at_end": {
+      "finalweb": 0,
+      "quotes": 11158118400
+    },
+    "max_gap_ns": 1088822959,
+    "samples": 23
+  },
+  "nodaily": {
+    "db_anon_bytes": 16265216,
+    "db_cpu_ns": 17558643000,
+    "db_file_bytes": 3025944576,
+    "db_peak_bytes": 3163738112,
+    "db_temp_bytes_at_end": {
+      "nodaily": 0,
+      "quotes": 11158118400
+    },
+    "max_gap_ns": 1163724876,
+    "samples": 27
+  },
+  "nodecode": {
+    "db_anon_bytes": 301318144,
+    "db_cpu_ns": 24853768000,
+    "db_file_bytes": 3638251520,
+    "db_peak_bytes": 4077096960,
+    "db_temp_bytes_at_end": {
+      "nodecode": 0,
+      "quotes": 11158118400
+    },
+    "max_gap_ns": 1145887668,
+    "samples": 61
+  },
+  "nohash": {
+    "db_anon_bytes": 295243776,
+    "db_cpu_ns": 23074045000,
+    "db_file_bytes": 3614199808,
+    "db_peak_bytes": 4043476992,
+    "db_temp_bytes_at_end": {
+      "nohash": 0,
+      "quotes": 8252448768
+    },
+    "max_gap_ns": 1104214543,
+    "samples": 63
+  },
+  "noindex": {
+    "db_anon_bytes": 318132224,
+    "db_cpu_ns": 21069385000,
+    "db_file_bytes": 3615825920,
+    "db_peak_bytes": 4068274176,
+    "db_temp_bytes_at_end": {
+      "noindex": 0,
+      "quotes": 9221496832
+    },
+    "max_gap_ns": 1141342792,
+    "samples": 56
+  },
+  "norankopt": {
+    "db_anon_bytes": 16486400,
+    "db_cpu_ns": 14552195000,
+    "db_file_bytes": 3048280064,
+    "db_peak_bytes": 3168415744,
+    "db_temp_bytes_at_end": {
+      "norankopt": 0,
+      "quotes": 5344665600
+    },
+    "max_gap_ns": 1113010583,
+    "samples": 22
+  },
+  "noreuse": {
+    "db_anon_bytes": 297263104,
+    "db_cpu_ns": 26305491000,
+    "db_file_bytes": 3584368640,
+    "db_peak_bytes": 4016222208,
+    "db_temp_bytes_at_end": {
+      "noreuse": 0,
+      "quotes": 10189012992
+    },
+    "max_gap_ns": 1159452292,
+    "samples": 60
+  },
+  "rebase": {
+    "db_anon_bytes": 296169472,
+    "db_cpu_ns": 21659872000,
+    "db_file_bytes": 3618570240,
+    "db_peak_bytes": 4007665664,
+    "db_temp_bytes_at_end": {
+      "quotes": 6313009152,
+      "rebase": 0
+    },
+    "max_gap_ns": 1139615750,
+    "samples": 65
+  },
+  "rebase2": {
+    "db_anon_bytes": 303157248,
+    "db_cpu_ns": 24209578000,
+    "db_file_bytes": 3739881472,
+    "db_peak_bytes": 4193574912,
+    "db_temp_bytes_at_end": {
+      "quotes": 13094928384,
+      "rebase2": 0
+    },
+    "max_gap_ns": 1145547667,
+    "samples": 69
+  }
+}

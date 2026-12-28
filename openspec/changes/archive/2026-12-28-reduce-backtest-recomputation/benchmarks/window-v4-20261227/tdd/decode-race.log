@@ -1,0 +1,278 @@
+=== RUN   TestDecodeMovement
+--- PASS: TestDecodeMovement (0.01s)
+=== RUN   TestFrozenReplayWindowCapability
+--- PASS: TestFrozenReplayWindowCapability (0.00s)
+=== RUN   TestDecodeStats
+--- PASS: TestDecodeStats (0.00s)
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+=== RUN   TestSegmentAdmission/four
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+=== RUN   TestSegmentAdmission/subset
+--- PASS: TestSegmentAdmission (0.04s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- PASS: TestSegmentAdmission/three (0.00s)
+    --- PASS: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- PASS: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- PASS: TestSegmentAdmission/reordered (0.00s)
+    --- PASS: TestSegmentAdmission/subset (0.00s)
+=== RUN   TestSegmentCharge
+--- PASS: TestSegmentCharge (0.00s)
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.01s)
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+=== RUN   TestSegmentCarryAndFallback/split
+=== RUN   TestSegmentCarryAndFallback/mixed
+=== RUN   TestSegmentCarryAndFallback/reverse
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- PASS: TestSegmentCarryAndFallback (0.05s)
+    --- PASS: TestSegmentCarryAndFallback/crossPage (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/split (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/mixed (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/reverse (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.01s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.01s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+=== RUN   TestSegmentFailures
+=== RUN   TestSegmentFailures/missing
+=== RUN   TestSegmentFailures/digest
+=== RUN   TestSegmentFailures/checksum
+=== RUN   TestSegmentFailures/cancelBeforeEOF
+=== RUN   TestSegmentFailures/cancelDuringDrain
+--- PASS: TestSegmentFailures (0.03s)
+    --- PASS: TestSegmentFailures/missing (0.00s)
+    --- PASS: TestSegmentFailures/digest (0.00s)
+    --- PASS: TestSegmentFailures/checksum (0.01s)
+    --- PASS: TestSegmentFailures/cancelBeforeEOF (0.01s)
+    --- PASS: TestSegmentFailures/cancelDuringDrain (0.01s)
+=== RUN   TestSegmentStreamClose
+--- PASS: TestSegmentStreamClose (0.00s)
+=== RUN   TestSegmentConcurrentBudget
+--- PASS: TestSegmentConcurrentBudget (0.00s)
+=== RUN   TestReaderWindowOwnership
+--- PASS: TestReaderWindowOwnership (0.00s)
+=== RUN   TestBoundedGobScratch
+--- PASS: TestBoundedGobScratch (0.01s)
+=== RUN   TestCacheBudgetConcurrent
+--- PASS: TestCacheBudgetConcurrent (0.00s)
+=== RUN   TestSpareIncludedUntilEndWindow
+--- PASS: TestSpareIncludedUntilEndWindow (0.00s)
+=== RUN   TestDecodeMovement
+--- PASS: TestDecodeMovement (0.00s)
+=== RUN   TestFrozenReplayWindowCapability
+--- PASS: TestFrozenReplayWindowCapability (0.00s)
+=== RUN   TestDecodeStats
+--- PASS: TestDecodeStats (0.00s)
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+=== RUN   TestSegmentAdmission/four
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+=== RUN   TestSegmentAdmission/subset
+--- PASS: TestSegmentAdmission (0.04s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- PASS: TestSegmentAdmission/three (0.00s)
+    --- PASS: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- PASS: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- PASS: TestSegmentAdmission/reordered (0.00s)
+    --- PASS: TestSegmentAdmission/subset (0.00s)
+=== RUN   TestSegmentCharge
+--- PASS: TestSegmentCharge (0.00s)
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.01s)
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+=== RUN   TestSegmentCarryAndFallback/split
+=== RUN   TestSegmentCarryAndFallback/mixed
+=== RUN   TestSegmentCarryAndFallback/reverse
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- PASS: TestSegmentCarryAndFallback (0.04s)
+    --- PASS: TestSegmentCarryAndFallback/crossPage (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/split (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/mixed (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/reverse (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.01s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.01s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+=== RUN   TestSegmentFailures
+=== RUN   TestSegmentFailures/missing
+=== RUN   TestSegmentFailures/digest
+=== RUN   TestSegmentFailures/checksum
+=== RUN   TestSegmentFailures/cancelBeforeEOF
+=== RUN   TestSegmentFailures/cancelDuringDrain
+--- PASS: TestSegmentFailures (0.02s)
+    --- PASS: TestSegmentFailures/missing (0.00s)
+    --- PASS: TestSegmentFailures/digest (0.00s)
+    --- PASS: TestSegmentFailures/checksum (0.00s)
+    --- PASS: TestSegmentFailures/cancelBeforeEOF (0.01s)
+    --- PASS: TestSegmentFailures/cancelDuringDrain (0.01s)
+=== RUN   TestSegmentStreamClose
+--- PASS: TestSegmentStreamClose (0.00s)
+=== RUN   TestSegmentConcurrentBudget
+--- PASS: TestSegmentConcurrentBudget (0.00s)
+=== RUN   TestReaderWindowOwnership
+--- PASS: TestReaderWindowOwnership (0.00s)
+=== RUN   TestBoundedGobScratch
+--- PASS: TestBoundedGobScratch (0.01s)
+=== RUN   TestCacheBudgetConcurrent
+--- PASS: TestCacheBudgetConcurrent (0.00s)
+=== RUN   TestSpareIncludedUntilEndWindow
+--- PASS: TestSpareIncludedUntilEndWindow (0.00s)
+=== RUN   TestDecodeMovement
+--- PASS: TestDecodeMovement (0.00s)
+=== RUN   TestFrozenReplayWindowCapability
+--- PASS: TestFrozenReplayWindowCapability (0.00s)
+=== RUN   TestDecodeStats
+--- PASS: TestDecodeStats (0.00s)
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+=== RUN   TestSegmentAdmission/four
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+=== RUN   TestSegmentAdmission/subset
+--- PASS: TestSegmentAdmission (0.04s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- PASS: TestSegmentAdmission/three (0.00s)
+    --- PASS: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- PASS: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- PASS: TestSegmentAdmission/reordered (0.00s)
+    --- PASS: TestSegmentAdmission/subset (0.00s)
+=== RUN   TestSegmentCharge
+--- PASS: TestSegmentCharge (0.00s)
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.01s)
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+=== RUN   TestSegmentCarryAndFallback/split
+=== RUN   TestSegmentCarryAndFallback/mixed
+=== RUN   TestSegmentCarryAndFallback/reverse
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- PASS: TestSegmentCarryAndFallback (0.05s)
+    --- PASS: TestSegmentCarryAndFallback/crossPage (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/split (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/mixed (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/reverse (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.01s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.01s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+=== RUN   TestSegmentFailures
+=== RUN   TestSegmentFailures/missing
+=== RUN   TestSegmentFailures/digest
+=== RUN   TestSegmentFailures/checksum
+=== RUN   TestSegmentFailures/cancelBeforeEOF
+=== RUN   TestSegmentFailures/cancelDuringDrain
+--- PASS: TestSegmentFailures (0.02s)
+    --- PASS: TestSegmentFailures/missing (0.00s)
+    --- PASS: TestSegmentFailures/digest (0.00s)
+    --- PASS: TestSegmentFailures/checksum (0.01s)
+    --- PASS: TestSegmentFailures/cancelBeforeEOF (0.00s)
+    --- PASS: TestSegmentFailures/cancelDuringDrain (0.00s)
+=== RUN   TestSegmentStreamClose
+--- PASS: TestSegmentStreamClose (0.00s)
+=== RUN   TestSegmentConcurrentBudget
+--- PASS: TestSegmentConcurrentBudget (0.00s)
+=== RUN   TestReaderWindowOwnership
+--- PASS: TestReaderWindowOwnership (0.00s)
+=== RUN   TestBoundedGobScratch
+--- PASS: TestBoundedGobScratch (0.01s)
+=== RUN   TestCacheBudgetConcurrent
+--- PASS: TestCacheBudgetConcurrent (0.00s)
+=== RUN   TestSpareIncludedUntilEndWindow
+--- PASS: TestSpareIncludedUntilEndWindow (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	1.985s

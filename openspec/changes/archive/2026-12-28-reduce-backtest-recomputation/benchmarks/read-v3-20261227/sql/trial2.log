@@ -1,0 +1,33 @@
+SQL worker 9627f783d49427c449d1532cdb5bcc8eaa3aefa02c34a3bf39a8216d6dad603a
+=== RUN   TestV3SourceQueries
+stock 1 legacy sql 1 elapsed 7.372 cpu 13.433 anon MiB 297.16 temp 968187904 issues []
+=== RUN   TestV3SourceQueries
+stock 1 packed sql 55 elapsed 5.847 cpu 9.437 anon MiB 65.49 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 1 legacy sql 1 elapsed 5.936 cpu 10.125 anon MiB 1126.99 temp 547020800 issues []
+=== RUN   TestV3SourceQueries
+date 1 packed sql 55 elapsed 6.473 cpu 10.686 anon MiB 70.48 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 2 packed sql 55 elapsed 6.098 cpu 9.704 anon MiB 66.01 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock 2 legacy sql 1 elapsed 6.752 cpu 13.146 anon MiB 297.14 temp 967950336 issues []
+=== RUN   TestV3SourceQueries
+date 2 packed sql 55 elapsed 6.114 cpu 10.026 anon MiB 72.4 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 2 legacy sql 1 elapsed 5.809 cpu 10.25 anon MiB 1126.05 temp 547028992 issues []
+=== RUN   TestV3SourceQueries
+stock 3 legacy sql 1 elapsed 6.902 cpu 12.751 anon MiB 297.09 temp 967843840 issues []
+=== RUN   TestV3SourceQueries
+stock 3 packed sql 55 elapsed 5.882 cpu 9.455 anon MiB 65.86 temp 0 issues []
+=== RUN   TestV3SourceQueries
+date 3 legacy sql 1 elapsed 5.691 cpu 9.677 anon MiB 1125.36 temp 547028992 issues []
+=== RUN   TestV3SourceQueries
+date 3 packed sql 55 elapsed 6.211 cpu 9.973 anon MiB 70.1 temp 0 issues []
+=== RUN   TestV3SourceQueries
+stock legacy 1 plans
+=== RUN   TestV3SourceQueries
+stock packed 3 plans
+=== RUN   TestV3SourceQueries
+date legacy 1 plans
+=== RUN   TestV3SourceQueries
+date packed 3 plans

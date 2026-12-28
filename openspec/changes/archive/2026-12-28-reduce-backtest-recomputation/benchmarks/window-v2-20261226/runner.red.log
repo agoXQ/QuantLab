@@ -1,0 +1,34 @@
+=== RUN   TestReplayWindowDifferential
+=== RUN   TestReplayWindowDifferential/ordinary
+=== RUN   TestReplayWindowDifferential/ordinary/index
+    replay_window_pg_test.go:178: orders[39] &{ID:40 JobID:1 StockCode:000012 Side:SELL Quantity:59600 LimitPrice:0 Status:FILLED Reason: SubmittedAt:2024-02-29 07:00:00 +0000 UTC FilledAt:2024-03-01 01:30:00 +0000 UTC FilledPrice:16.1 FilledQty:59600} vs &{ID:40 JobID:1 StockCode:000012 Side:SELL Quantity:59600 LimitPrice:0 Status:FILLED Reason: SubmittedAt:2024-02-29 07:00:00 +0000 UTC FilledAt:2024-03-01 01:30:00 +0000 UTC FilledPrice:16.19 FilledQty:59600}
+=== RUN   TestReplayWindowDifferential/ordinary/daily
+=== RUN   TestReplayWindowDifferential/ordinary/all
+    replay_window_pg_test.go:178: orders[39] &{ID:40 JobID:1 StockCode:000012 Side:SELL Quantity:59600 LimitPrice:0 Status:FILLED Reason: SubmittedAt:2024-02-29 07:00:00 +0000 UTC FilledAt:2024-03-01 01:30:00 +0000 UTC FilledPrice:16.1 FilledQty:59600} vs &{ID:40 JobID:1 StockCode:000012 Side:SELL Quantity:59600 LimitPrice:0 Status:FILLED Reason: SubmittedAt:2024-02-29 07:00:00 +0000 UTC FilledAt:2024-03-01 01:30:00 +0000 UTC FilledPrice:16.19 FilledQty:59600}
+=== RUN   TestReplayWindowDifferential/research
+=== RUN   TestReplayWindowDifferential/research/index
+    replay_window_pg_test.go:178: evaluation 168: 2024-04-22 MA(CLOSE,5)<MA(CLOSE,60) vs 2024-04-21 CLOSE>0
+=== RUN   TestReplayWindowDifferential/research/digest
+=== RUN   TestReplayWindowDifferential/research/carry
+=== RUN   TestReplayWindowDifferential/research/decode
+=== RUN   TestReplayWindowDifferential/research/all
+    replay_window_pg_test.go:178: evaluation 168: 2024-04-22 MA(CLOSE,5)<MA(CLOSE,60) vs 2024-04-21 CLOSE>0
+=== RUN   TestReplayWindowDifferential/research/change-2024-03-01
+=== RUN   TestReplayWindowDifferential/research/change-2024-04-30
+    replay_window_pg_test.go:203: missed or premature change to 000002 close on 2024-04-30: evaluation 168: 2024-04-22 MA(CLOSE,5)<MA(CLOSE,60) vs 2024-04-21 CLOSE>0
+--- FAIL: TestReplayWindowDifferential (0.38s)
+    --- FAIL: TestReplayWindowDifferential/ordinary (0.06s)
+        --- FAIL: TestReplayWindowDifferential/ordinary/index (0.01s)
+        --- PASS: TestReplayWindowDifferential/ordinary/daily (0.02s)
+        --- FAIL: TestReplayWindowDifferential/ordinary/all (0.01s)
+    --- FAIL: TestReplayWindowDifferential/research (0.30s)
+        --- FAIL: TestReplayWindowDifferential/research/index (0.04s)
+        --- PASS: TestReplayWindowDifferential/research/digest (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/carry (0.04s)
+        --- PASS: TestReplayWindowDifferential/research/decode (0.03s)
+        --- FAIL: TestReplayWindowDifferential/research/all (0.03s)
+        --- PASS: TestReplayWindowDifferential/research/change-2024-03-01 (0.04s)
+        --- FAIL: TestReplayWindowDifferential/research/change-2024-04-30 (0.04s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	1.192s
+FAIL

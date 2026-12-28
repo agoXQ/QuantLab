@@ -1,0 +1,16 @@
+=== RUN   TestSegmentFailures
+=== RUN   TestSegmentFailures/missing
+=== RUN   TestSegmentFailures/digest
+=== RUN   TestSegmentFailures/checksum
+=== RUN   TestSegmentFailures/cancelBeforeEOF
+=== RUN   TestSegmentFailures/cancelDuringDrain
+    segments_test.go:462: partial output=true err=<nil> phase="decode" stats=map[block_read_bytes:1047 block_reads:4 cache_live_bytes:65680 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:0 decode_allocations:8 decode_buffered_rows:16 decode_copied_rows:27 decode_materialized_rows:27 decode_moved_rows:24 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_windows:1 decode_slots_peak:3 decoded:28 decodes:4 gob_ns:102624 inflate_bytes:1706 inflate_ns:48458 load_bytes:1047 load_reads:4 payload_reads:4 used:27 windows:1]
+--- FAIL: TestSegmentFailures (0.01s)
+    --- PASS: TestSegmentFailures/missing (0.00s)
+    --- PASS: TestSegmentFailures/digest (0.00s)
+    --- PASS: TestSegmentFailures/checksum (0.00s)
+    --- PASS: TestSegmentFailures/cancelBeforeEOF (0.00s)
+    --- FAIL: TestSegmentFailures/cancelDuringDrain (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.476s
+FAIL

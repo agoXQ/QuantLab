@@ -1,0 +1,18 @@
+File: worker.test
+Type: inuse_space
+Time: 2026-12-27 15:06:11 CST
+Showing nodes accounting for 10319.88kB, 77.05% of 13393.06kB total
+Showing top 12 nodes out of 123
+      flat  flat%   sum%        cum   cum%
+ 2368.55kB 17.68% 17.68%  2368.55kB 17.68%  google.golang.org/grpc/test/bufconn.newPipe
+    2052kB 15.32% 33.01%     2052kB 15.32%  runtime.allocm
+ 1064.52kB  7.95% 40.95%  1064.52kB  7.95%  github.com/gogo/protobuf/proto.RegisterType
+  583.01kB  4.35% 45.31%   583.01kB  4.35%  encoding/gob.NewDecoder
+  565.76kB  4.22% 49.53%  3217.99kB 24.03%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob
+  553.04kB  4.13% 53.66%   553.04kB  4.13%  github.com/lib/pq.(*StringArray).scanBytes
+  532.26kB  3.97% 57.64%   532.26kB  3.97%  github.com/agoXQ/QuantLab/app/formula/infrastructure/function.(*registry).registerBuiltins
+  532.26kB  3.97% 61.61%   532.26kB  3.97%  reflect.growslice
+  528.17kB  3.94% 65.55%   528.17kB  3.94%  bufio.NewReaderSize
+  514.63kB  3.84% 69.40%   514.63kB  3.84%  regexp.makeOnePass.func1
+  513.12kB  3.83% 73.23%   513.12kB  3.83%  encoding/gob.setTypeId
+  512.56kB  3.83% 77.05%   512.56kB  3.83%  k8s.io/api/events/v1beta1.map.init.0

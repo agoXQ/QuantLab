@@ -1,0 +1,586 @@
+2026-12-26 21:33:07 start hist01 9f9d97ed5e1076d68b02f7cf6f1a67d202e48d16bfa7d9fe99e4ae5d54a1a439 [83723291, 31268463, 20900777, 10367686, 0, 0, 3603456000, 5492736, 3494912000, 569909248, 0, 0]
+2026-12-26 21:33:07 create hist01_1_cold_batch_base
+2026-12-26 21:33:07 start hist01_1_cold_batch_base_1
+2026-12-26 21:33:07 hist01_1_cold_batch_base_1 PRESS begin 1 batch
+2026-12-26 21:35:11 hist01_1_cold_batch_base_1 PRESS ready 5 124095626375 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 21:35:11 hist01_1_cold_batch_base_1 PRESS submitted 5 124209056208
+2026-12-26 21:35:33 hist01_1_cold_batch_base_1 PRESS report 1 145679153208
+2026-12-26 21:35:54 hist01_1_cold_batch_base_1 PRESS report 2 166396682583
+2026-12-26 21:36:15 hist01_1_cold_batch_base_1 PRESS report 3 187343655333
+2026-12-26 21:36:36 hist01_1_cold_batch_base_1 PRESS report 4 208500925917
+2026-12-26 21:36:59 hist01_1_cold_batch_base_1 PRESS report 5 231449258417
+2026-12-26 21:36:59 hist01_1_cold_batch_base_1 PRESS readable 231449262750
+2026-12-26 21:37:00 done hist01_1_cold_batch_base_1 231.449 473.281 112.981 0.488 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:37:00 exit hist01_1_cold_batch_base 0
+2026-12-26 21:37:00 create hist01_2_cold_batch_candidate
+2026-12-26 21:37:01 start hist01_2_cold_batch_candidate_1
+2026-12-26 21:37:01 hist01_2_cold_batch_candidate_1 PRESS begin 1 batch
+2026-12-26 21:37:21 hist01_2_cold_batch_candidate_1 PRESS ready 5 20054539792 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 21:37:21 hist01_2_cold_batch_candidate_1 PRESS submitted 5 20152756292
+2026-12-26 21:37:32 hist01_2_cold_batch_candidate_1 PRESS report 1 30804286625
+2026-12-26 21:37:41 hist01_2_cold_batch_candidate_1 PRESS report 2 40497700584
+2026-12-26 21:37:52 hist01_2_cold_batch_candidate_1 PRESS report 3 50801887084
+2026-12-26 21:38:02 hist01_2_cold_batch_candidate_1 PRESS report 4 61062011667
+2026-12-26 21:38:11 hist01_2_cold_batch_candidate_1 PRESS report 5 70558102625
+2026-12-26 21:38:11 hist01_2_cold_batch_candidate_1 PRESS readable 70558108125
+2026-12-26 21:38:12 done hist01_2_cold_batch_candidate_1 70.558 374.703 23.127 0.328 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:38:12 exit hist01_2_cold_batch_candidate 0
+2026-12-26 21:38:12 create hist01_3_cold_batch_candidate
+2026-12-26 21:38:12 start hist01_3_cold_batch_candidate_2
+2026-12-26 21:38:13 hist01_3_cold_batch_candidate_2 PRESS begin 2 batch
+2026-12-26 21:38:33 hist01_3_cold_batch_candidate_2 PRESS ready 5 20074225625 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 21:38:33 hist01_3_cold_batch_candidate_2 PRESS submitted 5 20170385459
+2026-12-26 21:38:43 hist01_3_cold_batch_candidate_2 PRESS report 1 30340789917
+2026-12-26 21:38:54 hist01_3_cold_batch_candidate_2 PRESS report 2 40931068167
+2026-12-26 21:39:04 hist01_3_cold_batch_candidate_2 PRESS report 3 51366079375
+2026-12-26 21:39:14 hist01_3_cold_batch_candidate_2 PRESS report 4 61471338959
+2026-12-26 21:39:24 hist01_3_cold_batch_candidate_2 PRESS report 5 71259412417
+2026-12-26 21:39:24 hist01_3_cold_batch_candidate_2 PRESS readable 71259417000
+2026-12-26 21:39:25 done hist01_3_cold_batch_candidate_2 71.259 365.938 21.486 0.302 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:39:25 exit hist01_3_cold_batch_candidate 0
+2026-12-26 21:39:25 create hist01_4_cold_batch_base
+2026-12-26 21:39:25 start hist01_4_cold_batch_base_2
+2026-12-26 21:39:26 hist01_4_cold_batch_base_2 PRESS begin 2 batch
+2026-12-26 21:41:54 hist01_4_cold_batch_base_2 PRESS ready 5 148161961083 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 21:41:54 hist01_4_cold_batch_base_2 PRESS submitted 5 148296149833
+2026-12-26 21:42:17 hist01_4_cold_batch_base_2 PRESS report 1 171529012500
+2026-12-26 21:42:39 hist01_4_cold_batch_base_2 PRESS report 2 193850948541
+2026-12-26 21:43:02 hist01_4_cold_batch_base_2 PRESS report 3 216930632000
+2026-12-26 21:43:26 hist01_4_cold_batch_base_2 PRESS report 4 240056684083
+2026-12-26 21:43:48 hist01_4_cold_batch_base_2 PRESS report 5 262857322166
+2026-12-26 21:43:48 hist01_4_cold_batch_base_2 PRESS readable 262857327791
+2026-12-26 21:43:50 done hist01_4_cold_batch_base_2 262.857 475.969 145.877 0.555 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:43:50 exit hist01_4_cold_batch_base 0
+2026-12-26 21:43:50 create hist01_5_cold_batch_base
+2026-12-26 21:43:50 start hist01_5_cold_batch_base_3
+2026-12-26 21:43:50 hist01_5_cold_batch_base_3 PRESS begin 3 batch
+2026-12-26 21:46:14 hist01_5_cold_batch_base_3 PRESS ready 5 144141506000 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 21:46:14 hist01_5_cold_batch_base_3 PRESS submitted 5 144268636458
+2026-12-26 21:46:37 hist01_5_cold_batch_base_3 PRESS report 1 167120211916
+2026-12-26 21:47:00 hist01_5_cold_batch_base_3 PRESS report 2 189673673708
+2026-12-26 21:47:22 hist01_5_cold_batch_base_3 PRESS report 3 212145178583
+2026-12-26 21:47:45 hist01_5_cold_batch_base_3 PRESS report 4 235102487958
+2026-12-26 21:48:08 hist01_5_cold_batch_base_3 PRESS report 5 257612522583
+2026-12-26 21:48:08 hist01_5_cold_batch_base_3 PRESS readable 257612527916
+2026-12-26 21:48:09 done hist01_5_cold_batch_base_3 257.613 458.812 139.361 0.541 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:48:09 exit hist01_5_cold_batch_base 0
+2026-12-26 21:48:09 create hist01_6_cold_batch_candidate
+2026-12-26 21:48:10 start hist01_6_cold_batch_candidate_3
+2026-12-26 21:48:10 hist01_6_cold_batch_candidate_3 PRESS begin 3 batch
+2026-12-26 21:48:30 hist01_6_cold_batch_candidate_3 PRESS ready 5 20041105250 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 21:48:30 hist01_6_cold_batch_candidate_3 PRESS submitted 5 20130773250
+2026-12-26 21:48:40 hist01_6_cold_batch_candidate_3 PRESS report 1 30150426209
+2026-12-26 21:48:49 hist01_6_cold_batch_candidate_3 PRESS report 2 39738548375
+2026-12-26 21:48:59 hist01_6_cold_batch_candidate_3 PRESS report 3 49691118917
+2026-12-26 21:49:10 hist01_6_cold_batch_candidate_3 PRESS report 4 60103658375
+2026-12-26 21:49:20 hist01_6_cold_batch_candidate_3 PRESS report 5 70175957334
+2026-12-26 21:49:20 hist01_6_cold_batch_candidate_3 PRESS readable 70175963459
+2026-12-26 21:49:21 done hist01_6_cold_batch_candidate_3 70.176 373.859 23.0 0.328 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:49:21 exit hist01_6_cold_batch_candidate 0
+2026-12-26 21:49:21 create hist01_7_cold_batch_candidate
+2026-12-26 21:49:21 start hist01_7_cold_batch_candidate_4
+2026-12-26 21:49:21 hist01_7_cold_batch_candidate_4 PRESS begin 4 batch
+2026-12-26 21:49:41 hist01_7_cold_batch_candidate_4 PRESS ready 5 20060076334 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 21:49:41 hist01_7_cold_batch_candidate_4 PRESS submitted 5 20172577167
+2026-12-26 21:49:51 hist01_7_cold_batch_candidate_4 PRESS report 1 29677352250
+2026-12-26 21:50:01 hist01_7_cold_batch_candidate_4 PRESS report 2 39480158625
+2026-12-26 21:50:11 hist01_7_cold_batch_candidate_4 PRESS report 3 49358510709
+2026-12-26 21:50:20 hist01_7_cold_batch_candidate_4 PRESS report 4 58989882042
+2026-12-26 21:50:30 hist01_7_cold_batch_candidate_4 PRESS report 5 68671553500
+2026-12-26 21:50:30 hist01_7_cold_batch_candidate_4 PRESS readable 68671557292
+2026-12-26 21:50:31 done hist01_7_cold_batch_candidate_4 68.672 379.609 21.479 0.313 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:50:31 exit hist01_7_cold_batch_candidate 0
+2026-12-26 21:50:31 create hist01_8_cold_batch_base
+2026-12-26 21:50:31 start hist01_8_cold_batch_base_4
+2026-12-26 21:50:31 hist01_8_cold_batch_base_4 PRESS begin 4 batch
+2026-12-26 21:53:14 hist01_8_cold_batch_base_4 PRESS ready 5 162174864959 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 21:53:14 hist01_8_cold_batch_base_4 PRESS submitted 5 162292918167
+2026-12-26 21:53:37 hist01_8_cold_batch_base_4 PRESS report 1 185318403125
+2026-12-26 21:54:00 hist01_8_cold_batch_base_4 PRESS report 2 208432557209
+2026-12-26 21:54:22 hist01_8_cold_batch_base_4 PRESS report 3 230176387125
+2026-12-26 21:54:44 hist01_8_cold_batch_base_4 PRESS report 4 252852685417
+2026-12-26 21:55:06 hist01_8_cold_batch_base_4 PRESS report 5 274753890959
+2026-12-26 21:55:06 hist01_8_cold_batch_base_4 PRESS readable 274753895667
+2026-12-26 21:55:08 done hist01_8_cold_batch_base_4 274.754 456.781 162.96 0.593 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:55:08 exit hist01_8_cold_batch_base 0
+2026-12-26 21:55:08 create hist01_9_cold_batch_base
+2026-12-26 21:55:08 start hist01_9_cold_batch_base_5
+2026-12-26 21:55:08 hist01_9_cold_batch_base_5 PRESS begin 5 batch
+2026-12-26 21:57:40 hist01_9_cold_batch_base_5 PRESS ready 5 152140569583 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 21:57:40 hist01_9_cold_batch_base_5 PRESS submitted 5 152263538208
+2026-12-26 21:58:03 hist01_9_cold_batch_base_5 PRESS report 1 175007237417
+2026-12-26 21:58:26 hist01_9_cold_batch_base_5 PRESS report 2 197356348292
+2026-12-26 21:58:48 hist01_9_cold_batch_base_5 PRESS report 3 219858128542
+2026-12-26 21:59:11 hist01_9_cold_batch_base_5 PRESS report 4 242355917000
+2026-12-26 21:59:34 hist01_9_cold_batch_base_5 PRESS report 5 265850946250
+2026-12-26 21:59:34 hist01_9_cold_batch_base_5 PRESS readable 265850951625
+2026-12-26 21:59:36 done hist01_9_cold_batch_base_5 265.851 469.469 151.549 0.57 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 21:59:36 exit hist01_9_cold_batch_base 0
+2026-12-26 21:59:36 create hist01_10_cold_batch_candidate
+2026-12-26 21:59:36 start hist01_10_cold_batch_candidate_5
+2026-12-26 21:59:36 hist01_10_cold_batch_candidate_5 PRESS begin 5 batch
+2026-12-26 21:59:56 hist01_10_cold_batch_candidate_5 PRESS ready 5 20069549084 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 21:59:56 hist01_10_cold_batch_candidate_5 PRESS submitted 5 20183960500
+2026-12-26 22:00:06 hist01_10_cold_batch_candidate_5 PRESS report 1 30192437417
+2026-12-26 22:00:16 hist01_10_cold_batch_candidate_5 PRESS report 2 40356202250
+2026-12-26 22:00:27 hist01_10_cold_batch_candidate_5 PRESS report 3 50751652875
+2026-12-26 22:00:37 hist01_10_cold_batch_candidate_5 PRESS report 4 61052993834
+2026-12-26 22:00:48 hist01_10_cold_batch_candidate_5 PRESS report 5 71462676709
+2026-12-26 22:00:48 hist01_10_cold_batch_candidate_5 PRESS readable 71462679917
+2026-12-26 22:00:49 done hist01_10_cold_batch_candidate_5 71.463 376.078 23.321 0.326 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:00:49 exit hist01_10_cold_batch_candidate 0
+2026-12-26 22:00:49 finished batch cold
+2026-12-26 22:00:49 create hist01_11_warm_batch_base
+2026-12-26 22:00:49 start hist01_11_warm_batch_base_0
+2026-12-26 22:00:49 hist01_11_warm_batch_base_0 PRESS begin 0 batch
+2026-12-26 22:03:29 hist01_11_warm_batch_base_0 PRESS ready 5 160158886291 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:03:29 hist01_11_warm_batch_base_0 PRESS submitted 5 160294713458
+2026-12-26 22:03:53 hist01_11_warm_batch_base_0 PRESS report 1 183744129541
+2026-12-26 22:04:15 hist01_11_warm_batch_base_0 PRESS report 2 206514917666
+2026-12-26 22:04:38 hist01_11_warm_batch_base_0 PRESS report 3 229044389583
+2026-12-26 22:05:01 hist01_11_warm_batch_base_0 PRESS report 4 251915932958
+2026-12-26 22:05:24 hist01_11_warm_batch_base_0 PRESS report 5 274657012083
+2026-12-26 22:05:24 hist01_11_warm_batch_base_0 PRESS readable 274657016208
+2026-12-26 22:05:25 done hist01_11_warm_batch_base_0 274.657 474.922 158.859 0.578 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:05:25 create hist01_12_warm_batch_candidate
+2026-12-26 22:05:25 start hist01_12_warm_batch_candidate_0
+2026-12-26 22:05:25 hist01_12_warm_batch_candidate_0 PRESS begin 0 batch
+2026-12-26 22:05:47 hist01_12_warm_batch_candidate_0 PRESS ready 5 22050493750 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:05:48 hist01_12_warm_batch_candidate_0 PRESS submitted 5 22150490958
+2026-12-26 22:05:57 hist01_12_warm_batch_candidate_0 PRESS report 1 32052703875
+2026-12-26 22:06:08 hist01_12_warm_batch_candidate_0 PRESS report 2 42216957167
+2026-12-26 22:06:18 hist01_12_warm_batch_candidate_0 PRESS report 3 52324365250
+2026-12-26 22:06:28 hist01_12_warm_batch_candidate_0 PRESS report 4 62376400875
+2026-12-26 22:06:37 hist01_12_warm_batch_candidate_0 PRESS report 5 72060632000
+2026-12-26 22:06:37 hist01_12_warm_batch_candidate_0 PRESS readable 72060636208
+2026-12-26 22:06:39 done hist01_12_warm_batch_candidate_0 72.061 368.531 24.655 0.342 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:06:39 start hist01_11_warm_batch_base_1
+2026-12-26 22:06:39 hist01_11_warm_batch_base_1 PRESS begin 1 batch
+2026-12-26 22:09:11 hist01_11_warm_batch_base_1 PRESS ready 5 152156327666 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:09:11 hist01_11_warm_batch_base_1 PRESS submitted 5 152287857666
+2026-12-26 22:09:34 hist01_11_warm_batch_base_1 PRESS report 1 175198343625
+2026-12-26 22:09:57 hist01_11_warm_batch_base_1 PRESS report 2 197930668333
+2026-12-26 22:10:20 hist01_11_warm_batch_base_1 PRESS report 3 220551481083
+2026-12-26 22:10:42 hist01_11_warm_batch_base_1 PRESS report 4 243159473166
+2026-12-26 22:11:05 hist01_11_warm_batch_base_1 PRESS report 5 265407655625
+2026-12-26 22:11:05 hist01_11_warm_batch_base_1 PRESS readable 265407660666
+2026-12-26 22:11:06 done hist01_11_warm_batch_base_1 265.408 474.922 149.791 0.564 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:11:06 start hist01_12_warm_batch_candidate_1
+2026-12-26 22:11:06 hist01_12_warm_batch_candidate_1 PRESS begin 1 batch
+2026-12-26 22:11:26 hist01_12_warm_batch_candidate_1 PRESS ready 5 20052155042 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:11:26 hist01_12_warm_batch_candidate_1 PRESS submitted 5 20141063708
+2026-12-26 22:11:36 hist01_12_warm_batch_candidate_1 PRESS report 1 29925111500
+2026-12-26 22:11:46 hist01_12_warm_batch_candidate_1 PRESS report 2 40094473708
+2026-12-26 22:11:57 hist01_12_warm_batch_candidate_1 PRESS report 3 50294602458
+2026-12-26 22:12:07 hist01_12_warm_batch_candidate_1 PRESS report 4 60358598458
+2026-12-26 22:12:17 hist01_12_warm_batch_candidate_1 PRESS report 5 70829080292
+2026-12-26 22:12:17 hist01_12_warm_batch_candidate_1 PRESS readable 70829084958
+2026-12-26 22:12:18 done hist01_12_warm_batch_candidate_1 70.829 368.531 23.179 0.327 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:12:18 start hist01_12_warm_batch_candidate_2
+2026-12-26 22:12:18 hist01_12_warm_batch_candidate_2 PRESS begin 2 batch
+2026-12-26 22:12:38 hist01_12_warm_batch_candidate_2 PRESS ready 5 20056962458 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:12:39 hist01_12_warm_batch_candidate_2 PRESS submitted 5 20200371375
+2026-12-26 22:12:49 hist01_12_warm_batch_candidate_2 PRESS report 1 30318580041
+2026-12-26 22:12:59 hist01_12_warm_batch_candidate_2 PRESS report 2 40290534625
+2026-12-26 22:13:09 hist01_12_warm_batch_candidate_2 PRESS report 3 50871755333
+2026-12-26 22:13:19 hist01_12_warm_batch_candidate_2 PRESS report 4 60768135125
+2026-12-26 22:13:29 hist01_12_warm_batch_candidate_2 PRESS report 5 70910683375
+2026-12-26 22:13:29 hist01_12_warm_batch_candidate_2 PRESS readable 70910687750
+2026-12-26 22:13:30 done hist01_12_warm_batch_candidate_2 70.911 368.531 21.774 0.307 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:13:30 start hist01_11_warm_batch_base_2
+2026-12-26 22:13:30 hist01_11_warm_batch_base_2 PRESS begin 2 batch
+2026-12-26 22:16:01 hist01_11_warm_batch_base_2 PRESS ready 5 150161115583 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:16:01 hist01_11_warm_batch_base_2 PRESS submitted 5 150282325833
+2026-12-26 22:16:24 hist01_11_warm_batch_base_2 PRESS report 1 173150421875
+2026-12-26 22:16:48 hist01_11_warm_batch_base_2 PRESS report 2 197886949375
+2026-12-26 22:17:12 hist01_11_warm_batch_base_2 PRESS report 3 221793960833
+2026-12-26 22:17:35 hist01_11_warm_batch_base_2 PRESS report 4 244762314333
+2026-12-26 22:17:57 hist01_11_warm_batch_base_2 PRESS report 5 266967936000
+2026-12-26 22:17:57 hist01_11_warm_batch_base_2 PRESS readable 266967943167
+2026-12-26 22:17:59 done hist01_11_warm_batch_base_2 266.968 474.922 146.927 0.55 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:17:59 start hist01_11_warm_batch_base_3
+2026-12-26 22:17:59 hist01_11_warm_batch_base_3 PRESS begin 3 batch
+2026-12-26 22:20:05 hist01_11_warm_batch_base_3 PRESS ready 5 126103638792 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:20:05 hist01_11_warm_batch_base_3 PRESS submitted 5 126200146875
+2026-12-26 22:20:25 hist01_11_warm_batch_base_3 PRESS report 1 146301452875
+2026-12-26 22:20:46 hist01_11_warm_batch_base_3 PRESS report 2 166662676250
+2026-12-26 22:21:06 hist01_11_warm_batch_base_3 PRESS report 3 187274468542
+2026-12-26 22:21:26 hist01_11_warm_batch_base_3 PRESS report 4 207486615084
+2026-12-26 22:21:47 hist01_11_warm_batch_base_3 PRESS report 5 227822772084
+2026-12-26 22:21:47 hist01_11_warm_batch_base_3 PRESS readable 227822779125
+2026-12-26 22:21:48 done hist01_11_warm_batch_base_3 227.823 474.922 124.395 0.546 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:21:48 start hist01_12_warm_batch_candidate_3
+2026-12-26 22:21:48 hist01_12_warm_batch_candidate_3 PRESS begin 3 batch
+2026-12-26 22:22:07 hist01_12_warm_batch_candidate_3 PRESS ready 5 18042339584 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:22:07 hist01_12_warm_batch_candidate_3 PRESS submitted 5 18136969042
+2026-12-26 22:22:16 hist01_12_warm_batch_candidate_3 PRESS report 1 27415096834
+2026-12-26 22:22:25 hist01_12_warm_batch_candidate_3 PRESS report 2 36609336375
+2026-12-26 22:22:35 hist01_12_warm_batch_candidate_3 PRESS report 3 46059754334
+2026-12-26 22:22:44 hist01_12_warm_batch_candidate_3 PRESS report 4 55149755292
+2026-12-26 22:22:54 hist01_12_warm_batch_candidate_3 PRESS report 5 65307359125
+2026-12-26 22:22:54 hist01_12_warm_batch_candidate_3 PRESS readable 65307364459
+2026-12-26 22:22:55 done hist01_12_warm_batch_candidate_3 65.307 368.531 20.137 0.308 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:22:55 start hist01_12_warm_batch_candidate_4
+2026-12-26 22:22:55 hist01_12_warm_batch_candidate_4 PRESS begin 4 batch
+2026-12-26 22:23:13 hist01_12_warm_batch_candidate_4 PRESS ready 5 18044208708 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:23:13 hist01_12_warm_batch_candidate_4 PRESS submitted 5 18125035000
+2026-12-26 22:23:23 hist01_12_warm_batch_candidate_4 PRESS report 1 27812465833
+2026-12-26 22:23:34 hist01_12_warm_batch_candidate_4 PRESS report 2 38915791667
+2026-12-26 22:23:43 hist01_12_warm_batch_candidate_4 PRESS report 3 48122980083
+2026-12-26 22:23:53 hist01_12_warm_batch_candidate_4 PRESS report 4 57536230917
+2026-12-26 22:24:02 hist01_12_warm_batch_candidate_4 PRESS report 5 66807559833
+2026-12-26 22:24:02 hist01_12_warm_batch_candidate_4 PRESS readable 66807564375
+2026-12-26 22:24:03 done hist01_12_warm_batch_candidate_4 66.808 368.531 21.417 0.321 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:24:03 start hist01_11_warm_batch_base_4
+2026-12-26 22:24:03 hist01_11_warm_batch_base_4 PRESS begin 4 batch
+2026-12-26 22:26:07 hist01_11_warm_batch_base_4 PRESS ready 5 124148397750 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:26:07 hist01_11_warm_batch_base_4 PRESS submitted 5 124280441166
+2026-12-26 22:26:27 hist01_11_warm_batch_base_4 PRESS report 1 144646385791
+2026-12-26 22:26:48 hist01_11_warm_batch_base_4 PRESS report 2 164920522375
+2026-12-26 22:27:09 hist01_11_warm_batch_base_4 PRESS report 3 185955798958
+2026-12-26 22:27:29 hist01_11_warm_batch_base_4 PRESS report 4 206174074583
+2026-12-26 22:27:49 hist01_11_warm_batch_base_4 PRESS report 5 226246829375
+2026-12-26 22:27:49 hist01_11_warm_batch_base_4 PRESS readable 226246834875
+2026-12-26 22:27:50 done hist01_11_warm_batch_base_4 226.247 474.922 118.01 0.522 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:27:50 start hist01_11_warm_batch_base_5
+2026-12-26 22:27:50 hist01_11_warm_batch_base_5 PRESS begin 5 batch
+2026-12-26 22:29:52 hist01_11_warm_batch_base_5 PRESS ready 5 122145550583 map[blocks:310 source_bytes:2331711055 source_rows:58
+2026-12-26 22:29:53 hist01_11_warm_batch_base_5 PRESS submitted 5 122277150125
+2026-12-26 22:30:14 hist01_11_warm_batch_base_5 PRESS report 1 143528236292
+2026-12-26 22:30:35 hist01_11_warm_batch_base_5 PRESS report 2 164169057000
+2026-12-26 22:30:55 hist01_11_warm_batch_base_5 PRESS report 3 184444624458
+2026-12-26 22:31:15 hist01_11_warm_batch_base_5 PRESS report 4 204970249917
+2026-12-26 22:31:36 hist01_11_warm_batch_base_5 PRESS report 5 225178444667
+2026-12-26 22:31:36 hist01_11_warm_batch_base_5 PRESS readable 225178448958
+2026-12-26 22:31:37 done hist01_11_warm_batch_base_5 225.178 474.922 112.995 0.502 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:31:37 start hist01_12_warm_batch_candidate_5
+2026-12-26 22:31:37 hist01_12_warm_batch_candidate_5 PRESS begin 5 batch
+2026-12-26 22:31:55 hist01_12_warm_batch_candidate_5 PRESS ready 5 18086872542 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:31:55 hist01_12_warm_batch_candidate_5 PRESS submitted 5 18206608375
+2026-12-26 22:32:05 hist01_12_warm_batch_candidate_5 PRESS report 1 27729031625
+2026-12-26 22:32:14 hist01_12_warm_batch_candidate_5 PRESS report 2 37360836792
+2026-12-26 22:32:24 hist01_12_warm_batch_candidate_5 PRESS report 3 46761363959
+2026-12-26 22:32:33 hist01_12_warm_batch_candidate_5 PRESS report 4 56324574750
+2026-12-26 22:32:43 hist01_12_warm_batch_candidate_5 PRESS report 5 65661613834
+2026-12-26 22:32:43 hist01_12_warm_batch_candidate_5 PRESS readable 65661617584
+2026-12-26 22:32:44 done hist01_12_warm_batch_candidate_5 65.662 368.531 19.316 0.294 1.0 6e9ec58576 5b29d80aa1 329f274753 8d92c354d2
+2026-12-26 22:32:44 exit hist01_12_warm_batch_candidate 0
+2026-12-26 22:32:44 exit hist01_11_warm_batch_base 0
+2026-12-26 22:32:44 finished batch warm
+2026-12-26 22:32:44 create hist01_13_cold_research_base
+2026-12-26 22:32:44 start hist01_13_cold_research_base_1
+2026-12-26 22:32:44 hist01_13_cold_research_base_1 PRESS begin 1 research
+2026-12-26 22:33:10 hist01_13_cold_research_base_1 PRESS ready 1 26026941167 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:33:10 hist01_13_cold_research_base_1 PRESS submitted 1 26056387167
+2026-12-26 22:33:30 hist01_13_cold_research_base_1 PRESS report 1 46219186167
+2026-12-26 22:33:30 hist01_13_cold_research_base_1 PRESS readable 46219193584
+2026-12-26 22:33:31 done hist01_13_cold_research_base_1 46.219 421.234 23.03 0.498 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:33:31 exit hist01_13_cold_research_base 0
+2026-12-26 22:33:31 create hist01_14_cold_research_candidate
+2026-12-26 22:33:31 start hist01_14_cold_research_candidate_1
+2026-12-26 22:33:31 hist01_14_cold_research_candidate_1 PRESS begin 1 research
+2026-12-26 22:33:49 hist01_14_cold_research_candidate_1 PRESS ready 1 18021796250 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:33:49 hist01_14_cold_research_candidate_1 PRESS submitted 1 18059385792
+2026-12-26 22:33:58 hist01_14_cold_research_candidate_1 PRESS report 1 27390624292
+2026-12-26 22:33:58 hist01_14_cold_research_candidate_1 PRESS readable 27390627917
+2026-12-26 22:33:59 done hist01_14_cold_research_candidate_1 27.391 361.047 15.75 0.575 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:33:59 exit hist01_14_cold_research_candidate 0
+2026-12-26 22:33:59 create hist01_15_cold_research_candidate
+2026-12-26 22:33:59 start hist01_15_cold_research_candidate_2
+2026-12-26 22:33:59 hist01_15_cold_research_candidate_2 PRESS begin 2 research
+2026-12-26 22:34:17 hist01_15_cold_research_candidate_2 PRESS ready 1 18022270834 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:34:17 hist01_15_cold_research_candidate_2 PRESS submitted 1 18059688750
+2026-12-26 22:34:26 hist01_15_cold_research_candidate_2 PRESS report 1 27335137500
+2026-12-26 22:34:26 hist01_15_cold_research_candidate_2 PRESS readable 27335142125
+2026-12-26 22:34:26 done hist01_15_cold_research_candidate_2 27.335 362.141 14.334 0.524 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:34:26 exit hist01_15_cold_research_candidate 0
+2026-12-26 22:34:26 create hist01_16_cold_research_base
+2026-12-26 22:34:27 start hist01_16_cold_research_base_2
+2026-12-26 22:34:27 hist01_16_cold_research_base_2 PRESS begin 2 research
+2026-12-26 22:34:53 hist01_16_cold_research_base_2 PRESS ready 1 26022629959 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:34:53 hist01_16_cold_research_base_2 PRESS submitted 1 26059673417
+2026-12-26 22:35:13 hist01_16_cold_research_base_2 PRESS report 1 45986242167
+2026-12-26 22:35:13 hist01_16_cold_research_base_2 PRESS readable 45986248875
+2026-12-26 22:35:13 done hist01_16_cold_research_base_2 45.986 433.641 24.557 0.534 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:35:13 exit hist01_16_cold_research_base 0
+2026-12-26 22:35:13 create hist01_17_cold_research_base
+2026-12-26 22:35:13 start hist01_17_cold_research_base_3
+2026-12-26 22:35:14 hist01_17_cold_research_base_3 PRESS begin 3 research
+2026-12-26 22:35:40 hist01_17_cold_research_base_3 PRESS ready 1 26021671416 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:35:40 hist01_17_cold_research_base_3 PRESS submitted 1 26047470000
+2026-12-26 22:36:00 hist01_17_cold_research_base_3 PRESS report 1 46511364833
+2026-12-26 22:36:00 hist01_17_cold_research_base_3 PRESS readable 46511368666
+2026-12-26 22:36:01 done hist01_17_cold_research_base_3 46.511 459.672 24.043 0.517 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:36:01 exit hist01_17_cold_research_base 0
+2026-12-26 22:36:01 create hist01_18_cold_research_candidate
+2026-12-26 22:36:01 start hist01_18_cold_research_candidate_3
+2026-12-26 22:36:01 hist01_18_cold_research_candidate_3 PRESS begin 3 research
+2026-12-26 22:36:19 hist01_18_cold_research_candidate_3 PRESS ready 1 18025034750 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:36:19 hist01_18_cold_research_candidate_3 PRESS submitted 1 18061090958
+2026-12-26 22:36:29 hist01_18_cold_research_candidate_3 PRESS report 1 27556355583
+2026-12-26 22:36:29 hist01_18_cold_research_candidate_3 PRESS readable 27556362500
+2026-12-26 22:36:29 done hist01_18_cold_research_candidate_3 27.556 353.75 14.317 0.52 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:36:29 exit hist01_18_cold_research_candidate 0
+2026-12-26 22:36:29 create hist01_19_cold_research_candidate
+2026-12-26 22:36:29 start hist01_19_cold_research_candidate_4
+2026-12-26 22:36:29 hist01_19_cold_research_candidate_4 PRESS begin 4 research
+2026-12-26 22:36:47 hist01_19_cold_research_candidate_4 PRESS ready 1 18022905125 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:36:47 hist01_19_cold_research_candidate_4 PRESS submitted 1 18058872958
+2026-12-26 22:36:57 hist01_19_cold_research_candidate_4 PRESS report 1 27344842083
+2026-12-26 22:36:57 hist01_19_cold_research_candidate_4 PRESS readable 27344845458
+2026-12-26 22:36:57 done hist01_19_cold_research_candidate_4 27.345 351.594 13.623 0.498 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:36:57 exit hist01_19_cold_research_candidate 0
+2026-12-26 22:36:57 create hist01_20_cold_research_base
+2026-12-26 22:36:57 start hist01_20_cold_research_base_4
+2026-12-26 22:36:57 hist01_20_cold_research_base_4 PRESS begin 4 research
+2026-12-26 22:37:23 hist01_20_cold_research_base_4 PRESS ready 1 26020857459 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:37:23 hist01_20_cold_research_base_4 PRESS submitted 1 26060358667
+2026-12-26 22:37:44 hist01_20_cold_research_base_4 PRESS report 1 46543268084
+2026-12-26 22:37:44 hist01_20_cold_research_base_4 PRESS readable 46543272209
+2026-12-26 22:37:44 done hist01_20_cold_research_base_4 46.543 434.516 25.756 0.553 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:37:44 exit hist01_20_cold_research_base 0
+2026-12-26 22:37:44 create hist01_21_cold_research_base
+2026-12-26 22:37:44 start hist01_21_cold_research_base_5
+2026-12-26 22:37:45 hist01_21_cold_research_base_5 PRESS begin 5 research
+2026-12-26 22:38:13 hist01_21_cold_research_base_5 PRESS ready 1 28034849417 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:38:13 hist01_21_cold_research_base_5 PRESS submitted 1 28060171459
+2026-12-26 22:38:33 hist01_21_cold_research_base_5 PRESS report 1 48726649459
+2026-12-26 22:38:33 hist01_21_cold_research_base_5 PRESS readable 48726653709
+2026-12-26 22:38:34 done hist01_21_cold_research_base_5 48.727 417.234 27.161 0.557 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:38:34 exit hist01_21_cold_research_base 0
+2026-12-26 22:38:34 create hist01_22_cold_research_candidate
+2026-12-26 22:38:34 start hist01_22_cold_research_candidate_5
+2026-12-26 22:38:34 hist01_22_cold_research_candidate_5 PRESS begin 5 research
+2026-12-26 22:38:52 hist01_22_cold_research_candidate_5 PRESS ready 1 18027205916 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:38:52 hist01_22_cold_research_candidate_5 PRESS submitted 1 18062527958
+2026-12-26 22:39:02 hist01_22_cold_research_candidate_5 PRESS report 1 27646002666
+2026-12-26 22:39:02 hist01_22_cold_research_candidate_5 PRESS readable 27646005458
+2026-12-26 22:39:02 done hist01_22_cold_research_candidate_5 27.646 360.141 14.487 0.524 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:39:02 exit hist01_22_cold_research_candidate 0
+2026-12-26 22:39:02 finished research cold
+2026-12-26 22:39:02 create hist01_23_warm_research_base
+2026-12-26 22:39:02 start hist01_23_warm_research_base_0
+2026-12-26 22:39:02 hist01_23_warm_research_base_0 PRESS begin 0 research
+2026-12-26 22:39:28 hist01_23_warm_research_base_0 PRESS ready 1 26028831625 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:39:28 hist01_23_warm_research_base_0 PRESS submitted 1 26070012041
+2026-12-26 22:39:49 hist01_23_warm_research_base_0 PRESS report 1 46932966541
+2026-12-26 22:39:49 hist01_23_warm_research_base_0 PRESS readable 46932971583
+2026-12-26 22:39:50 done hist01_23_warm_research_base_0 46.933 413.516 24.709 0.526 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:39:50 create hist01_24_warm_research_candidate
+2026-12-26 22:39:50 start hist01_24_warm_research_candidate_0
+2026-12-26 22:39:50 hist01_24_warm_research_candidate_0 PRESS begin 0 research
+2026-12-26 22:40:08 hist01_24_warm_research_candidate_0 PRESS ready 1 18023367541 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:40:08 hist01_24_warm_research_candidate_0 PRESS submitted 1 18059228833
+2026-12-26 22:40:18 hist01_24_warm_research_candidate_0 PRESS report 1 27491566500
+2026-12-26 22:40:18 hist01_24_warm_research_candidate_0 PRESS readable 27491570750
+2026-12-26 22:40:18 done hist01_24_warm_research_candidate_0 27.492 372.125 15.343 0.558 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:40:18 start hist01_23_warm_research_base_1
+2026-12-26 22:40:18 hist01_23_warm_research_base_1 PRESS begin 1 research
+2026-12-26 22:40:44 hist01_23_warm_research_base_1 PRESS ready 1 26037529542 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:40:44 hist01_23_warm_research_base_1 PRESS submitted 1 26078362042
+2026-12-26 22:41:05 hist01_23_warm_research_base_1 PRESS report 1 46605292375
+2026-12-26 22:41:05 hist01_23_warm_research_base_1 PRESS readable 46605296875
+2026-12-26 22:41:05 done hist01_23_warm_research_base_1 46.605 475.359 24.781 0.532 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:41:05 start hist01_24_warm_research_candidate_1
+2026-12-26 22:41:05 hist01_24_warm_research_candidate_1 PRESS begin 1 research
+2026-12-26 22:41:23 hist01_24_warm_research_candidate_1 PRESS ready 1 18023278208 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:41:23 hist01_24_warm_research_candidate_1 PRESS submitted 1 18055317875
+2026-12-26 22:41:33 hist01_24_warm_research_candidate_1 PRESS report 1 27934964417
+2026-12-26 22:41:33 hist01_24_warm_research_candidate_1 PRESS readable 27934968208
+2026-12-26 22:41:34 done hist01_24_warm_research_candidate_1 27.935 372.125 15.19 0.544 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:41:34 start hist01_24_warm_research_candidate_2
+2026-12-26 22:41:34 hist01_24_warm_research_candidate_2 PRESS begin 2 research
+2026-12-26 22:41:52 hist01_24_warm_research_candidate_2 PRESS ready 1 18019049667 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:41:52 hist01_24_warm_research_candidate_2 PRESS submitted 1 18046793917
+2026-12-26 22:42:01 hist01_24_warm_research_candidate_2 PRESS report 1 27382505708
+2026-12-26 22:42:01 hist01_24_warm_research_candidate_2 PRESS readable 27382509833
+2026-12-26 22:42:01 done hist01_24_warm_research_candidate_2 27.383 372.125 13.874 0.507 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:42:01 start hist01_23_warm_research_base_2
+2026-12-26 22:42:01 hist01_23_warm_research_base_2 PRESS begin 2 research
+2026-12-26 22:42:27 hist01_23_warm_research_base_2 PRESS ready 1 26029107125 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:42:27 hist01_23_warm_research_base_2 PRESS submitted 1 26059232209
+2026-12-26 22:42:48 hist01_23_warm_research_base_2 PRESS report 1 46401057834
+2026-12-26 22:42:48 hist01_23_warm_research_base_2 PRESS readable 46401062250
+2026-12-26 22:42:48 done hist01_23_warm_research_base_2 46.401 489.938 22.876 0.493 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:42:48 start hist01_23_warm_research_base_3
+2026-12-26 22:42:48 hist01_23_warm_research_base_3 PRESS begin 3 research
+2026-12-26 22:43:14 hist01_23_warm_research_base_3 PRESS ready 1 26023599375 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:43:14 hist01_23_warm_research_base_3 PRESS submitted 1 26068571125
+2026-12-26 22:43:34 hist01_23_warm_research_base_3 PRESS report 1 46276168250
+2026-12-26 22:43:34 hist01_23_warm_research_base_3 PRESS readable 46276174542
+2026-12-26 22:43:35 done hist01_23_warm_research_base_3 46.276 489.938 26.636 0.576 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:43:35 start hist01_24_warm_research_candidate_3
+2026-12-26 22:43:35 hist01_24_warm_research_candidate_3 PRESS begin 3 research
+2026-12-26 22:43:53 hist01_24_warm_research_candidate_3 PRESS ready 1 18028433125 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:43:53 hist01_24_warm_research_candidate_3 PRESS submitted 1 18064088250
+2026-12-26 22:44:02 hist01_24_warm_research_candidate_3 PRESS report 1 27593285833
+2026-12-26 22:44:02 hist01_24_warm_research_candidate_3 PRESS readable 27593292708
+2026-12-26 22:44:03 done hist01_24_warm_research_candidate_3 27.593 372.125 14.827 0.537 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:44:03 start hist01_24_warm_research_candidate_4
+2026-12-26 22:44:03 hist01_24_warm_research_candidate_4 PRESS begin 4 research
+2026-12-26 22:44:21 hist01_24_warm_research_candidate_4 PRESS ready 1 18024645042 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:44:21 hist01_24_warm_research_candidate_4 PRESS submitted 1 18056976708
+2026-12-26 22:44:30 hist01_24_warm_research_candidate_4 PRESS report 1 27559123500
+2026-12-26 22:44:30 hist01_24_warm_research_candidate_4 PRESS readable 27559127917
+2026-12-26 22:44:31 done hist01_24_warm_research_candidate_4 27.559 372.125 14.385 0.522 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:44:31 start hist01_23_warm_research_base_4
+2026-12-26 22:44:31 hist01_23_warm_research_base_4 PRESS begin 4 research
+2026-12-26 22:44:57 hist01_23_warm_research_base_4 PRESS ready 1 26029340750 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:44:57 hist01_23_warm_research_base_4 PRESS submitted 1 26063157250
+2026-12-26 22:45:17 hist01_23_warm_research_base_4 PRESS report 1 46523162875
+2026-12-26 22:45:17 hist01_23_warm_research_base_4 PRESS readable 46523167750
+2026-12-26 22:45:17 done hist01_23_warm_research_base_4 46.523 491.141 25.768 0.554 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:45:17 start hist01_23_warm_research_base_5
+2026-12-26 22:45:18 hist01_23_warm_research_base_5 PRESS begin 5 research
+2026-12-26 22:45:44 hist01_23_warm_research_base_5 PRESS ready 1 26020397917 map[blocks:62 source_bytes:466342211 source_rows:11773
+2026-12-26 22:45:44 hist01_23_warm_research_base_5 PRESS submitted 1 26053181667
+2026-12-26 22:46:04 hist01_23_warm_research_base_5 PRESS report 1 46636945375
+2026-12-26 22:46:04 hist01_23_warm_research_base_5 PRESS readable 46636949375
+2026-12-26 22:46:05 done hist01_23_warm_research_base_5 46.637 491.141 24.408 0.523 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:46:05 start hist01_24_warm_research_candidate_5
+2026-12-26 22:46:05 hist01_24_warm_research_candidate_5 PRESS begin 5 research
+2026-12-26 22:46:23 hist01_24_warm_research_candidate_5 PRESS ready 1 18021231541 map[batch_preflights:1 block_bytes:167083224 block_mis
+2026-12-26 22:46:23 hist01_24_warm_research_candidate_5 PRESS submitted 1 18059208458
+2026-12-26 22:46:32 hist01_24_warm_research_candidate_5 PRESS report 1 27657031041
+2026-12-26 22:46:32 hist01_24_warm_research_candidate_5 PRESS readable 27657034708
+2026-12-26 22:46:33 done hist01_24_warm_research_candidate_5 27.657 372.125 15.895 0.575 1.0 1d4f82c25c c259d2a687 e5bf6d14fd 98c1dddd90
+2026-12-26 22:46:33 exit hist01_24_warm_research_candidate 0
+2026-12-26 22:46:33 exit hist01_23_warm_research_base 0
+2026-12-26 22:46:33 finished research warm
+2026-12-26 22:46:33 create hist01_25_cold_ordinary_base
+2026-12-26 22:46:33 start hist01_25_cold_ordinary_base_1
+2026-12-26 22:46:33 hist01_25_cold_ordinary_base_1 PRESS begin 1 ordinary
+2026-12-26 22:47:01 hist01_25_cold_ordinary_base_1 PRESS report 1 28227307083
+2026-12-26 22:47:01 hist01_25_cold_ordinary_base_1 PRESS readable 28227312500
+2026-12-26 22:47:02 done hist01_25_cold_ordinary_base_1 28.227 434.125 10.645 0.377 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:47:02 exit hist01_25_cold_ordinary_base 0
+2026-12-26 22:47:02 create hist01_26_cold_ordinary_candidate
+2026-12-26 22:47:02 start hist01_26_cold_ordinary_candidate_1
+2026-12-26 22:47:02 hist01_26_cold_ordinary_candidate_1 PRESS begin 1 ordinary
+2026-12-26 22:47:17 hist01_26_cold_ordinary_candidate_1 PRESS report 1 15467131917
+2026-12-26 22:47:17 hist01_26_cold_ordinary_candidate_1 PRESS readable 15467138334
+2026-12-26 22:47:18 done hist01_26_cold_ordinary_candidate_1 15.467 358.438 8.357 0.54 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:47:18 exit hist01_26_cold_ordinary_candidate 0
+2026-12-26 22:47:18 create hist01_27_cold_ordinary_candidate
+2026-12-26 22:47:18 start hist01_27_cold_ordinary_candidate_2
+2026-12-26 22:47:18 hist01_27_cold_ordinary_candidate_2 PRESS begin 2 ordinary
+2026-12-26 22:47:34 hist01_27_cold_ordinary_candidate_2 PRESS report 1 15923624541
+2026-12-26 22:47:34 hist01_27_cold_ordinary_candidate_2 PRESS readable 15923630666
+2026-12-26 22:47:34 done hist01_27_cold_ordinary_candidate_2 15.924 364.406 8.606 0.54 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:47:34 exit hist01_27_cold_ordinary_candidate 0
+2026-12-26 22:47:34 create hist01_28_cold_ordinary_base
+2026-12-26 22:47:34 start hist01_28_cold_ordinary_base_2
+2026-12-26 22:47:34 hist01_28_cold_ordinary_base_2 PRESS begin 2 ordinary
+2026-12-26 22:48:04 hist01_28_cold_ordinary_base_2 PRESS report 1 29042940542
+2026-12-26 22:48:04 hist01_28_cold_ordinary_base_2 PRESS readable 29042946042
+2026-12-26 22:48:04 done hist01_28_cold_ordinary_base_2 29.043 435.172 10.655 0.367 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:48:04 exit hist01_28_cold_ordinary_base 0
+2026-12-26 22:48:04 create hist01_29_cold_ordinary_base
+2026-12-26 22:48:04 start hist01_29_cold_ordinary_base_3
+2026-12-26 22:48:04 hist01_29_cold_ordinary_base_3 PRESS begin 3 ordinary
+2026-12-26 22:48:33 hist01_29_cold_ordinary_base_3 PRESS report 1 28425012500
+2026-12-26 22:48:33 hist01_29_cold_ordinary_base_3 PRESS readable 28425017667
+2026-12-26 22:48:33 done hist01_29_cold_ordinary_base_3 28.425 432.672 10.42 0.367 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:48:33 exit hist01_29_cold_ordinary_base 0
+2026-12-26 22:48:33 create hist01_30_cold_ordinary_candidate
+2026-12-26 22:48:33 start hist01_30_cold_ordinary_candidate_3
+2026-12-26 22:48:33 hist01_30_cold_ordinary_candidate_3 PRESS begin 3 ordinary
+2026-12-26 22:48:49 hist01_30_cold_ordinary_candidate_3 PRESS report 1 15743274875
+2026-12-26 22:48:49 hist01_30_cold_ordinary_candidate_3 PRESS readable 15743282500
+2026-12-26 22:48:49 done hist01_30_cold_ordinary_candidate_3 15.743 372.516 8.626 0.548 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:48:49 exit hist01_30_cold_ordinary_candidate 0
+2026-12-26 22:48:49 create hist01_31_cold_ordinary_candidate
+2026-12-26 22:48:49 start hist01_31_cold_ordinary_candidate_4
+2026-12-26 22:48:49 hist01_31_cold_ordinary_candidate_4 PRESS begin 4 ordinary
+2026-12-26 22:49:06 hist01_31_cold_ordinary_candidate_4 PRESS report 1 16088954584
+2026-12-26 22:49:06 hist01_31_cold_ordinary_candidate_4 PRESS readable 16088961209
+2026-12-26 22:49:06 done hist01_31_cold_ordinary_candidate_4 16.089 377.953 8.687 0.54 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:49:06 exit hist01_31_cold_ordinary_candidate 0
+2026-12-26 22:49:06 create hist01_32_cold_ordinary_base
+2026-12-26 22:49:06 start hist01_32_cold_ordinary_base_4
+2026-12-26 22:49:06 hist01_32_cold_ordinary_base_4 PRESS begin 4 ordinary
+2026-12-26 22:49:35 hist01_32_cold_ordinary_base_4 PRESS report 1 28704238750
+2026-12-26 22:49:35 hist01_32_cold_ordinary_base_4 PRESS readable 28704244625
+2026-12-26 22:49:35 done hist01_32_cold_ordinary_base_4 28.704 437.391 10.501 0.366 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:49:35 exit hist01_32_cold_ordinary_base 0
+2026-12-26 22:49:35 create hist01_33_cold_ordinary_base
+2026-12-26 22:49:35 start hist01_33_cold_ordinary_base_5
+2026-12-26 22:49:35 hist01_33_cold_ordinary_base_5 PRESS begin 5 ordinary
+2026-12-26 22:50:04 hist01_33_cold_ordinary_base_5 PRESS report 1 28518379667
+2026-12-26 22:50:04 hist01_33_cold_ordinary_base_5 PRESS readable 28518385125
+2026-12-26 22:50:04 done hist01_33_cold_ordinary_base_5 28.518 426.844 10.31 0.362 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:50:04 exit hist01_33_cold_ordinary_base 0
+2026-12-26 22:50:04 create hist01_34_cold_ordinary_candidate
+2026-12-26 22:50:04 start hist01_34_cold_ordinary_candidate_5
+2026-12-26 22:50:05 hist01_34_cold_ordinary_candidate_5 PRESS begin 5 ordinary
+2026-12-26 22:50:20 hist01_34_cold_ordinary_candidate_5 PRESS report 1 15708901625
+2026-12-26 22:50:20 hist01_34_cold_ordinary_candidate_5 PRESS readable 15708909333
+2026-12-26 22:50:21 done hist01_34_cold_ordinary_candidate_5 15.709 370.203 8.7 0.554 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:50:21 exit hist01_34_cold_ordinary_candidate 0
+2026-12-26 22:50:21 finished ordinary cold
+2026-12-26 22:50:21 create hist01_35_warm_ordinary_base
+2026-12-26 22:50:21 start hist01_35_warm_ordinary_base_0
+2026-12-26 22:50:21 hist01_35_warm_ordinary_base_0 PRESS begin 0 ordinary
+2026-12-26 22:50:50 hist01_35_warm_ordinary_base_0 PRESS report 1 29241807584
+2026-12-26 22:50:50 hist01_35_warm_ordinary_base_0 PRESS readable 29241814292
+2026-12-26 22:50:50 done hist01_35_warm_ordinary_base_0 29.242 432.531 10.92 0.373 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:50:50 create hist01_36_warm_ordinary_candidate
+2026-12-26 22:50:50 start hist01_36_warm_ordinary_candidate_0
+2026-12-26 22:50:51 hist01_36_warm_ordinary_candidate_0 PRESS begin 0 ordinary
+2026-12-26 22:51:06 hist01_36_warm_ordinary_candidate_0 PRESS report 1 15704226417
+2026-12-26 22:51:06 hist01_36_warm_ordinary_candidate_0 PRESS readable 15704231708
+2026-12-26 22:51:07 done hist01_36_warm_ordinary_candidate_0 15.704 393.812 8.634 0.55 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:51:07 start hist01_35_warm_ordinary_base_1
+2026-12-26 22:51:07 hist01_35_warm_ordinary_base_1 PRESS begin 1 ordinary
+2026-12-26 22:51:35 hist01_35_warm_ordinary_base_1 PRESS report 1 28696566708
+2026-12-26 22:51:35 hist01_35_warm_ordinary_base_1 PRESS readable 28696573125
+2026-12-26 22:51:36 done hist01_35_warm_ordinary_base_1 28.697 449.547 10.434 0.364 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:51:36 start hist01_36_warm_ordinary_candidate_1
+2026-12-26 22:51:36 hist01_36_warm_ordinary_candidate_1 PRESS begin 1 ordinary
+2026-12-26 22:51:52 hist01_36_warm_ordinary_candidate_1 PRESS report 1 15899205166
+2026-12-26 22:51:52 hist01_36_warm_ordinary_candidate_1 PRESS readable 15899210166
+2026-12-26 22:51:52 done hist01_36_warm_ordinary_candidate_1 15.899 393.812 8.752 0.55 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:51:52 start hist01_36_warm_ordinary_candidate_2
+2026-12-26 22:51:52 hist01_36_warm_ordinary_candidate_2 PRESS begin 2 ordinary
+2026-12-26 22:52:08 hist01_36_warm_ordinary_candidate_2 PRESS report 1 15857366416
+2026-12-26 22:52:08 hist01_36_warm_ordinary_candidate_2 PRESS readable 15857373500
+2026-12-26 22:52:08 done hist01_36_warm_ordinary_candidate_2 15.857 393.812 8.591 0.542 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:52:08 start hist01_35_warm_ordinary_base_2
+2026-12-26 22:52:08 hist01_35_warm_ordinary_base_2 PRESS begin 2 ordinary
+2026-12-26 22:52:37 hist01_35_warm_ordinary_base_2 PRESS report 1 28814734500
+2026-12-26 22:52:37 hist01_35_warm_ordinary_base_2 PRESS readable 28814739208
+2026-12-26 22:52:37 done hist01_35_warm_ordinary_base_2 28.815 449.547 10.474 0.363 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:52:37 start hist01_35_warm_ordinary_base_3
+2026-12-26 22:52:37 hist01_35_warm_ordinary_base_3 PRESS begin 3 ordinary
+2026-12-26 22:53:06 hist01_35_warm_ordinary_base_3 PRESS report 1 28605710375
+2026-12-26 22:53:06 hist01_35_warm_ordinary_base_3 PRESS readable 28605715583
+2026-12-26 22:53:06 done hist01_35_warm_ordinary_base_3 28.606 449.547 10.328 0.361 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:53:06 start hist01_36_warm_ordinary_candidate_3
+2026-12-26 22:53:06 hist01_36_warm_ordinary_candidate_3 PRESS begin 3 ordinary
+2026-12-26 22:53:22 hist01_36_warm_ordinary_candidate_3 PRESS report 1 15485557291
+2026-12-26 22:53:22 hist01_36_warm_ordinary_candidate_3 PRESS readable 15485562583
+2026-12-26 22:53:22 done hist01_36_warm_ordinary_candidate_3 15.486 393.812 8.41 0.543 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:53:22 start hist01_36_warm_ordinary_candidate_4
+2026-12-26 22:53:22 hist01_36_warm_ordinary_candidate_4 PRESS begin 4 ordinary
+2026-12-26 22:53:40 hist01_36_warm_ordinary_candidate_4 PRESS report 1 17785420500
+2026-12-26 22:53:40 hist01_36_warm_ordinary_candidate_4 PRESS readable 17785427167
+2026-12-26 22:53:40 done hist01_36_warm_ordinary_candidate_4 17.785 393.812 9.282 0.522 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:53:40 start hist01_35_warm_ordinary_base_4
+2026-12-26 22:53:40 hist01_35_warm_ordinary_base_4 PRESS begin 4 ordinary
+2026-12-26 22:54:10 hist01_35_warm_ordinary_base_4 PRESS report 1 29729463417
+2026-12-26 22:54:10 hist01_35_warm_ordinary_base_4 PRESS readable 29729468417
+2026-12-26 22:54:10 done hist01_35_warm_ordinary_base_4 29.729 449.547 10.942 0.368 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:54:10 start hist01_35_warm_ordinary_base_5
+2026-12-26 22:54:10 hist01_35_warm_ordinary_base_5 PRESS begin 5 ordinary
+2026-12-26 22:54:39 hist01_35_warm_ordinary_base_5 PRESS report 1 28579969583
+2026-12-26 22:54:39 hist01_35_warm_ordinary_base_5 PRESS readable 28579975292
+2026-12-26 22:54:39 done hist01_35_warm_ordinary_base_5 28.58 449.547 10.223 0.358 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:54:39 start hist01_36_warm_ordinary_candidate_5
+2026-12-26 22:54:39 hist01_36_warm_ordinary_candidate_5 PRESS begin 5 ordinary
+2026-12-26 22:54:55 hist01_36_warm_ordinary_candidate_5 PRESS report 1 15741732667
+2026-12-26 22:54:55 hist01_36_warm_ordinary_candidate_5 PRESS readable 15741738125
+2026-12-26 22:54:55 done hist01_36_warm_ordinary_candidate_5 15.742 393.812 8.572 0.544 1.0 67c5567506 ad7ecd75bb cd6f127632 b0f90dfbc5
+2026-12-26 22:54:55 exit hist01_36_warm_ordinary_candidate 0
+2026-12-26 22:54:55 exit hist01_35_warm_ordinary_base 0
+2026-12-26 22:54:55 finished ordinary warm
+2026-12-26 22:54:55 COMPLETE

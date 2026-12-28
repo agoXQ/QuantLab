@@ -1,0 +1,45 @@
+......FFF.
+======================================================================
+FAIL: test_group_max_and_simultaneous_peaks (test_replay_bench.Sampling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 142, in test_group_max_and_simultaneous_peaks
+    self.assertEqual(group["base"].get("peak_by_service"), {"engine": 8000, "mcp": 3500})
+AssertionError: None != {'engine': 8000, 'mcp': 3500}
+
+======================================================================
+FAIL: test_missing_samples_and_mixed_conditions (test_replay_bench.Sampling) (change={'sampling_complete': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 155, in test_missing_samples_and_mixed_conditions
+    self.assertFalse(report(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_samples_and_mixed_conditions (test_replay_bench.Sampling) (change={'planned_pairs': 6})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 155, in test_missing_samples_and_mixed_conditions
+    self.assertFalse(report(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_missing_samples_and_mixed_conditions (test_replay_bench.Sampling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 159, in test_missing_samples_and_mixed_conditions
+    self.assertFalse(report(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_preserve_slow_sample_and_refuse_failed_diagnostic (test_replay_bench.Sampling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 166, in test_preserve_slow_sample_and_refuse_failed_diagnostic
+    self.assertEqual(out.get("max_elapsed_ns"), 1000)
+AssertionError: None != 1000
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.027s
+
+FAILED (failures=5)

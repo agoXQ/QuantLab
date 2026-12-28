@@ -1,0 +1,59 @@
+{
+  "profile": "read-v3",
+  "base": "0e16491f55694ee0b64c53e0c6fc9b7fefcc60b9",
+  "candidate": "1a4e354bb157d685dc37520ff97842f74ae75ddcd32a4a0aa9ae0425dc4415a7",
+  "layouts": [
+    "stock",
+    "date"
+  ],
+  "concurrency": 1,
+  "pairs": 5,
+  "workloads": {
+    "ordinary": {
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc",
+      "input_digest": "7542bd9731836bb92082810bce477f2efed52513cab6eac86564380e4e08e9e6",
+      "ordered_signal_digest": "3f63e5cbbcda4d1fdf9c1eb57b6ba748e5142c121d9d3248bb644d627f39e5ef",
+      "ordered_trace_digest": "1ac75a8b36fe03884f8ff5098325df4c7633857bb32f7a6a43fa5372b70b4d41",
+      "actual_input_digest": "bdf6829193ff712df085431b79fbc7e8ee095206b3a279f0ca134cae649eb5c2"
+    },
+    "research": {
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc",
+      "input_digest": "e31ae957b4eafca87b61bffe0e40d5536b186ac29e26895aaa6674dd6f71152f",
+      "ordered_signal_digest": "55e7a7e245c86b13aa619dc471a13e754e6add9e9cfc56bb7c14840bce5e3951",
+      "ordered_trace_digest": "367cc5afd8120e8f3eb1ca9d36ac88728467e1a987cdea739000fdf27498d563",
+      "actual_input_digest": "068c45f2ca549dedd18e5032d18bb2609e27a0997e5fa4196b9e0d7771875b2d",
+      "pool": {
+        "start": "2020-10-09",
+        "end": "2025-12-31",
+        "mode": "strict",
+        "version": "price-test",
+        "requested": "d6722b6797c26c2c15a77270b289d6bafffc6fa2fa71f07e266fa1ca85d290b7",
+        "ordered": "d6722b6797c26c2c15a77270b289d6bafffc6fa2fa71f07e266fa1ca85d290b7"
+      }
+    },
+    "batch": {
+      "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc",
+      "input_digest": "a11d6f8a8002b9942a56b3a82ffebd8cf05d06e65ce7e1cd693e9077e73fe67b",
+      "ordered_signal_digest": "db5ae0a40abd6228f6f5fa05d4856606f3e7b4f8ca8bac8e6079b2334bfdd710",
+      "ordered_trace_digest": "f4d8bb4b7d93ea7fdcb048e730304f55ea5cf32ee2a1e70b2b46659885f9a939",
+      "actual_input_digest": "63a1813f2382f79c8259a6cce411e36224ee603db3c00f1457d21bf446872d0d",
+      "pool": {
+        "start": "2020-10-09",
+        "end": "2025-12-31",
+        "mode": "strict",
+        "version": "price-test",
+        "requested": "d6722b6797c26c2c15a77270b289d6bafffc6fa2fa71f07e266fa1ca85d290b7",
+        "ordered": "d6722b6797c26c2c15a77270b289d6bafffc6fa2fa71f07e266fa1ca85d290b7"
+      }
+    }
+  },
+  "files": {
+    "base": "d1df1d326f977cb117636d636f02cd67083bded7de1e5115842f6588e802605a",
+    "candidate": "a91c716a9d18742146bd2a68a892b4135f7ab6ae2aaecc509ab0103b50d74733"
+  },
+  "inputs": {
+    "build.py": "6de6088a1d4b44bf81f3c4820fbb1344fb5a64b1e6e3b9c257a4c38424f39750",
+    "run.py": "d5417ff2c488a567f7a4dfaa4e865d2750a280b040d56926eef9112245427c91",
+    "seed.sql": "e84f1bdcf60cd5012492ada0a3de9614ea756f31fb836bd5720985682b1fde4b"
+  }
+}

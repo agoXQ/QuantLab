@@ -1,0 +1,37 @@
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+Timing is on.
+INSERT 0 5000
+Time: 13.392 ms
+INSERT 0 1948
+Time: 2.748 ms
+INSERT 0 6960000
+Time: 6908.148 ms (00:06.908)
+CREATE INDEX
+Time: 2423.317 ms (00:02.423)
+CREATE INDEX
+Time: 2237.508 ms (00:02.238)
+VACUUM
+Time: 586.722 ms
+ANALYZE
+Time: 2.034 ms
+ANALYZE
+Time: 2.899 ms
+  count  |    min     |    max     | pg_total_relation_size 
+---------+------------+------------+------------------------
+ 6960000 | 2020-09-01 | 2025-12-31 |             1379508224
+(1 row)
+
+Time: 188.746 ms
+ count 
+-------
+  1304
+(1 row)
+
+Time: 1.606 ms
+ALTER DATABASE
+Time: 0.579 ms

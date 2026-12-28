@@ -1,0 +1,18 @@
+File: worker.test
+Type: inuse_space
+Time: 2026-12-27 15:06:30 CST
+Showing nodes accounting for 51.41MB, 91.95% of 55.91MB total
+Showing top 12 nodes out of 135
+      flat  flat%   sum%        cum   cum%
+   38.34MB 68.59% 68.59%    38.34MB 68.59%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.copyWindowHistory
+    3.64MB  6.51% 75.09%     3.64MB  6.51%  github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen.(*windowState).save
+    2.50MB  4.47% 79.57%     2.50MB  4.47%  encoding/gob.decString
+    2.31MB  4.14% 83.70%     2.31MB  4.14%  google.golang.org/grpc/test/bufconn.newPipe
+       1MB  1.79% 85.50%        1MB  1.79%  runtime.allocm
+    0.55MB  0.99% 86.48%    45.56MB 81.49%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.(*service).runJob
+    0.52MB  0.94% 87.42%     0.52MB  0.94%  github.com/agoXQ/QuantLab/app/backtest/application/backtest.privateWindowHistory (inline)
+    0.51MB  0.92% 88.34%     0.51MB  0.92%  github.com/go-playground/validator/v10.map.init.7
+    0.51MB  0.92% 89.26%     0.51MB  0.92%  k8s.io/apimachinery/pkg/api/meta.init
+    0.50MB   0.9% 90.16%     0.50MB   0.9%  html/template.map.init.0
+    0.50MB   0.9% 91.05%     0.50MB   0.9%  google.golang.org/protobuf/internal/strs.(*Builder).grow
+    0.50MB  0.89% 91.95%        1MB  1.79%  runtime.gcBgMarkWorker

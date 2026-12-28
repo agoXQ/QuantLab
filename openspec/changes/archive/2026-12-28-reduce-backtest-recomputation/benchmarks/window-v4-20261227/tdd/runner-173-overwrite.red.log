@@ -1,0 +1,5 @@
+--- FAIL: TestReplayWindowReference (0.00s)
+    window_reference_test.go:142: handoff map case=0 skip=true s00 2024-11-03 row 0: want {OpeningLimit:0 Halted:false Industry: PreClose:0 UpperLimit:0 LimitKnown:false StockCode:s00 TradeDate:2024-11-03 01:30:00 +0800 fixture Open:0 High:0 Low:0 Close:-61 Volume:0 Amount:0}, got {OpeningLimit:0 Halted:false Industry: PreClose:0 UpperLimit:0 LimitKnown:false StockCode:s00 TradeDate:2024-11-03 01:30:00 +0800 fixture Open:0 High:0 Low:0 Close:-60 Volume:0 Amount:0}
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.394s
+FAIL

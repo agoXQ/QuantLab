@@ -1,0 +1,5 @@
+--- FAIL: TestWindowAccounting (0.05s)
+    window_test.go:55: unbalanced window reads: map[block_read_bytes:1959 block_reads:7 blocks:3 compressions:3]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.556s
+FAIL

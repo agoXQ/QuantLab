@@ -1,0 +1,9 @@
+=== RUN   TestSegmentMerge
+    segments_test.go:240: expected a single final copy after 54 prefix rows map[block_read_bytes:1476 block_reads:4 cache_live_bytes:8192 cache_peak_bytes:0 cache_process_peak_bytes:8192 cache_spare_peak_bytes:8192 carry_hits:0 decode_allocations:4 decode_materialized_rows:60 decode_moved_rows:96 decode_reserved_peak:8192 decode_segment_admissions:1 decode_slots_peak:3 decoded:60 decodes:4 gob_ns:169916 inflate_bytes:2714 inflate_ns:45874 load_bytes:1476 load_reads:4 payload_reads:4 used:60 windows:1]
+--- FAIL: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+    segments_test.go:279: clipped groups differ <nil> map[block_read_bytes:2058 block_reads:4 cache_live_bytes:65680 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:0 decode_allocations:6 decode_materialized_rows:146 decode_moved_rows:215 decode_reserved_peak:8192 decode_segment_admissions:1 decode_slots_peak:3 decoded:154 decodes:4 gob_ns:131833 inflate_bytes:5631 inflate_ns:75667 load_bytes:2058 load_reads:4 payload_reads:4 used:146 windows:1]
+--- FAIL: TestSegmentSparseAndScratch (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.454s
+FAIL

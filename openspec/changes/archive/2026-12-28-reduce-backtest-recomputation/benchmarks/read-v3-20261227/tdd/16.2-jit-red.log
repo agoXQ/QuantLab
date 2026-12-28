@@ -1,0 +1,6 @@
+=== RUN   TestCoveragePackedSettings
+    coverage_failure_test.go:185: unexpected JIT scope: start=on stop=false suspended=0 restored=0
+--- FAIL: TestCoveragePackedSettings (0.07s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.582s
+FAIL

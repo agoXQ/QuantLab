@@ -1,0 +1,6 @@
+=== RUN   TestWindowConcurrentCancellation
+    replay_window_lifecycle_test.go:185: attempt=0 live=132608 process_peak=132608
+--- FAIL: TestWindowConcurrentCancellation (0.75s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests	1.538s
+FAIL

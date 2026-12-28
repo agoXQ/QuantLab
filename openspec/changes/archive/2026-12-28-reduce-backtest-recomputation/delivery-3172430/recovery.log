@@ -1,0 +1,25 @@
+2026-12-28T16:51:19+08:00
+running backtest 4009091 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01
+running mcp 4008885 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9
+health, metrics, OAuth discovery, protected resource and anonymous 401 verified
+Preflight HTTP/2 200  grpc-status: 7 
+backtest or unclaimed=0 mcp or settlement=0
+quantlab@backtest.service journal lines 47 critical 0
+quantlab-mcp.service journal lines 10 critical 0
+0|NO|smallint
+CREATE INDEX backtest_preflight_unclaimed ON public.backtest_preflight USING btree (expires_at) WHERE ((delivery = 1) AND (command_id IS NULL) AND (body IS NOT NULL))
+CREATE INDEX backtest_receipt_created_job ON public.backtest_command_receipt USING btree (job_id, owner_id) WHERE ((action = 'backtest_run'::text) AND (reason = ''::text))
+0
+backtest: OK
+mcp: OK
+internal.conf: OK
+units.tar: OK
+quantlab_backtest.dump: OK
+quantlab_mcp.dump: OK
+NRestarts=0
+MemoryCurrent=234160128
+ActiveState=active
+NRestarts=0
+MemoryCurrent=9199616
+ActiveState=active
+2026-12-28T16:51:22+08:00

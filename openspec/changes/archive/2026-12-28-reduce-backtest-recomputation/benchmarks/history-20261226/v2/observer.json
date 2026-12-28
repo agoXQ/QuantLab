@@ -1,0 +1,14 @@
+{
+  "after_run": "Original unrounded output digest plus signal and business digests calculated separately after Run and counted in post_run_digest_ns. All RSS observations include digest computation.",
+  "controller": "390b993573db7fec271173594b0a40ed9722e0e36b6cf7770c3a1f5460b27a4c",
+  "in_run": "Capture ordered signal copies and evaluator duration. Sampled observer_ns is the timed signal collector, including the lock and result copy. Runtime metric-update overhead is included in elapsed, not separately estimated.",
+  "source": {
+    "app/backtest/infrastructure/strategy/formula_executor.go": "dd3d4bcd339443d1e984f9fc2bfa9c8eb1a2ee8a06bb5e7d14403a5fe1dded84",
+    "app/backtest/tests/daily_close_replay_test.go": "89471f556fd6b87aca0cc13e9c489272586ff3b4d11daf4ef96b8b44c08f06e8",
+    "app/backtest/tests/recomputation_test.go": "f1ef98519698889d606b6845b92527a6044edd236d5d72953713872aad35a85a",
+    "app/backtest/tests/replay_ma_worker_test.go": "096fdf4d462286377bf3d7e4aeb64dbb28929eff3499122f3d1044faa4fc553b",
+    "app/backtest/tests/service_test.go": "ec4c283b06b5731b46674eb1c897a0da75ea8666f5572e885c3ec6f04e731b38",
+    "app/formula/infrastructure/evaluator/function.go": "e2c99e3fcc054ba0c9424adb541a81f8c755902ea54b3668499b9b9ac0e741ae",
+    "pkg/replaymetrics/metrics.go": "721b84b861e61bbb55f80d6bfeeed0fd08a1cd308eccc90998ca698e62e47183"
+  }
+}

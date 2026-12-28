@@ -1,0 +1,5 @@
+--- FAIL: TestReplayWindowReference (0.00s)
+    window_reference_test.go:142: handoff map case=0 skip=true s00: want 121 rows (nil false), got 0 (nil true, present false)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.401s
+FAIL

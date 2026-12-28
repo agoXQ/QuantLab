@@ -1,0 +1,5 @@
+--- FAIL: TestReplayWindowReference (0.00s)
+    window_reference_test.go:124: case=0 skip=true s00 2025-01-03: offset want 61, got 0 (present true)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.403s
+FAIL

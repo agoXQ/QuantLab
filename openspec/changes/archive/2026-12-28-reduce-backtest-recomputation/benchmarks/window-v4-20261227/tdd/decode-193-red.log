@@ -1,0 +1,29 @@
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+    segments_test.go:354: a page boundary split one group map[block_read_bytes:2725 block_reads:4 cache_live_bytes:0 cache_peak_bytes:106640 cache_process_peak_bytes:114832 cache_spare_peak_bytes:8192 carry_hits:1 decode_allocations:12 decode_buffered_rows:1 decode_copied_rows:261 decode_materialized_rows:262 decode_moved_rows:556 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_shape:1 decode_segment_windows:1 decode_slots_peak:3 decoded:262 decodes:3 digest_reads:1 gob_ns:94832 hit_bytes:32 hit_reads:1 inflate_bytes:8761 inflate_ns:53001 load_bytes:2693 load_reads:3 payload_reads:3 used:262 windows:2]
+=== RUN   TestSegmentCarryAndFallback/split
+    segments_test.go:362: did not detect repeated tail group map[block_read_bytes:683 block_reads:4 cache_live_bytes:0 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:1 decode_allocations:5 decode_buffered_rows:1 decode_copied_rows:4 decode_materialized_rows:5 decode_moved_rows:4 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_shape:1 decode_segment_windows:1 decode_slots_peak:3 decoded:5 decodes:3 digest_reads:1 gob_ns:57250 hit_bytes:32 hit_reads:1 inflate_bytes:813 inflate_ns:19250 load_bytes:651 load_reads:3 payload_reads:3 used:5 windows:2]
+=== RUN   TestSegmentCarryAndFallback/mixed
+    segments_test.go:362: did not detect repeated tail group map[block_read_bytes:683 block_reads:4 cache_live_bytes:0 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:1 decode_allocations:5 decode_buffered_rows:1 decode_copied_rows:4 decode_materialized_rows:5 decode_moved_rows:4 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_shape:1 decode_segment_windows:1 decode_slots_peak:3 decoded:5 decodes:3 digest_reads:1 gob_ns:68835 hit_bytes:32 hit_reads:1 inflate_bytes:803 inflate_ns:28624 load_bytes:651 load_reads:3 payload_reads:3 used:5 windows:2]
+=== RUN   TestSegmentCarryAndFallback/reverse
+    segments_test.go:362: did not detect repeated tail group map[block_read_bytes:673 block_reads:4 cache_live_bytes:0 cache_peak_bytes:57488 cache_process_peak_bytes:65680 cache_spare_peak_bytes:8192 carry_hits:1 decode_allocations:4 decode_buffered_rows:1 decode_copied_rows:4 decode_materialized_rows:4 decode_moved_rows:4 decode_reserved_peak:8192 decode_segment_admissions:1 decode_segment_shape:1 decode_segment_windows:1 decode_slots_peak:3 decoded:4 decodes:3 digest_reads:1 gob_ns:54500 hit_bytes:32 hit_reads:1 inflate_bytes:778 inflate_ns:20791 load_bytes:641 load_reads:3 payload_reads:3 used:4 windows:2]
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- FAIL: TestSegmentCarryAndFallback (0.01s)
+    --- FAIL: TestSegmentCarryAndFallback/crossPage (0.00s)
+    --- FAIL: TestSegmentCarryAndFallback/split (0.00s)
+    --- FAIL: TestSegmentCarryAndFallback/mixed (0.00s)
+    --- FAIL: TestSegmentCarryAndFallback/reverse (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.00s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.00s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.465s
+FAIL

@@ -1,0 +1,22 @@
+{
+  "application": "GOMAXPROCS=6 GOGC=100 GOMEMLIMIT=2600MiB",
+  "cores": 4,
+  "db_cache": "persist across AB/BA, no eviction",
+  "interval_seconds": 2,
+  "limit": 4294967296,
+  "machine": "go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB",
+  "observer": {
+    "cgroup": "2bbb87f2512008d6d99533146758562ad467ced6e503b700e9420b47959e1262",
+    "cpu": "PostgreSQL container cgroup usage_usec inclusive of background and sampling",
+    "fixture": "247098e65c739c32e87c66d406d89eef04b313832a5dfbd58f2c98bd9ab708cd",
+    "instrumentation": "same-process engine and in-memory gRPC MCP, streamed history traces",
+    "max_gap_ms": 1500,
+    "pool": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8",
+    "sample_target_ms": 250,
+    "script": "a65952c90de5be016f3d0e5ddf59cff9e083cf9f237ae2689277660a7861eadf",
+    "src": "474bf12a6740e18640921ec39f92b34e248b48b591e720e0038adf6358ecd8d6",
+    "trace": "b82d34e74c90888412023d6fd41a38adf3ac64cc5c0d2d07fd4ba4daa98743de"
+  },
+  "output_db": "empty per process; warm retained",
+  "worker_count": 1
+}

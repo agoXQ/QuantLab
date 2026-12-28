@@ -1,0 +1,58 @@
+=== RUN   TestDailyWindowQuery
+=== RUN   TestDailyWindowQuery/leap-day-limit
+=== RUN   TestDailyWindowQuery/under-limit
+=== RUN   TestDailyWindowQuery/over-limit
+=== RUN   TestDailyWindowQuery/implicit-limit
+=== RUN   TestDailyWindowQuery/non-day
+=== RUN   TestDailyWindowQuery/implicit-period
+=== RUN   TestDailyWindowQuery/all-versions
+=== RUN   TestDailyWindowQuery/open-start
+=== RUN   TestDailyWindowQuery/open-end
+=== RUN   TestDailyWindowQuery/non-midnight
+=== RUN   TestDailyWindowQuery/ambiguous-zone
+=== RUN   TestDailyWindowQuery/missing
+=== RUN   TestDailyWindowQuery/view
+=== RUN   TestDailyWindowQuery/partial-index
+=== RUN   TestDailyWindowQuery/expression-index
+=== RUN   TestDailyWindowQuery/deferrable
+=== RUN   TestDailyWindowQuery/duplicates
+=== RUN   TestDailyWindowQuery/stronger-key
+=== RUN   TestDailyWindowQuery/inherited
+=== RUN   TestDailyWindowQuery/timestamp
+--- PASS: TestDailyWindowQuery (0.10s)
+    --- PASS: TestDailyWindowQuery/leap-day-limit (0.01s)
+    --- PASS: TestDailyWindowQuery/under-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/over-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/implicit-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/non-day (0.00s)
+    --- PASS: TestDailyWindowQuery/implicit-period (0.00s)
+    --- PASS: TestDailyWindowQuery/all-versions (0.00s)
+    --- PASS: TestDailyWindowQuery/open-start (0.00s)
+    --- PASS: TestDailyWindowQuery/open-end (0.00s)
+    --- PASS: TestDailyWindowQuery/non-midnight (0.00s)
+    --- PASS: TestDailyWindowQuery/ambiguous-zone (0.00s)
+    --- PASS: TestDailyWindowQuery/missing (0.00s)
+    --- PASS: TestDailyWindowQuery/view (0.00s)
+    --- PASS: TestDailyWindowQuery/partial-index (0.00s)
+    --- PASS: TestDailyWindowQuery/expression-index (0.00s)
+    --- PASS: TestDailyWindowQuery/deferrable (0.00s)
+    --- PASS: TestDailyWindowQuery/duplicates (0.00s)
+    --- PASS: TestDailyWindowQuery/stronger-key (0.00s)
+    --- PASS: TestDailyWindowQuery/inherited (0.00s)
+    --- PASS: TestDailyWindowQuery/timestamp (0.00s)
+=== RUN   TestDailyWindowPlan
+    daily_window_test.go:166: ranked=false observed=false table scans=1 WindowAgg loops=0 rows=0
+    daily_window_test.go:166: ranked=false observed=true table scans=1 WindowAgg loops=0 rows=0
+    daily_window_test.go:166: ranked=true observed=false table scans=1 WindowAgg loops=1 rows=60
+    daily_window_test.go:166: ranked=true observed=true table scans=1 WindowAgg loops=1 rows=60
+--- PASS: TestDailyWindowPlan (0.02s)
+=== RUN   TestDailyWindowBounds
+--- PASS: TestDailyWindowBounds (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.990s
+=== RUN   TestObservedReplayBatches
+--- PASS: TestObservedReplayBatches (0.00s)
+=== RUN   TestDailyWindowOptIn
+--- PASS: TestDailyWindowOptIn (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.427s

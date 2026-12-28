@@ -1,0 +1,5 @@
+=== RUN   TestDailyCloseV2Trading
+    daily_close_replay_test.go:62: size=3000 trades=87 held_only_trades=300 first_diff=2024-02-29 MA(CLOSE,5)<MA(CLOSE,60) signal[1] expected {StockCode:000011 Action:BUY Score:1}, missing full_series=1.695417125s map[allocated_bytes:5557807024 converted_bars:16728000 evaluate_ns:1583815877 fallback_evals:163 history_rows:180000 index_rows:360000 ma_points:32934000 window_date_miss:0 window_index_built:360000 window_index_verified:0 window_length_miss:0 window_offset_miss:0 window_shares:0] last_point=201.430667ms map[allocated_bytes:363724944 evaluate_ns:117960457 fast_evals:163 history_rows:180000 index_rows:360000 ma_points:714000 window_date_miss:0 window_index_built:360000 window_index_verified:0 window_length_miss:0 window_offset_miss:0 window_shares:0]
+--- PASS: TestDailyCloseV2Trading (2.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	2.384s

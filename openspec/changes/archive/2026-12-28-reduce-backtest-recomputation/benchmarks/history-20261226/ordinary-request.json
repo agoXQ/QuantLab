@@ -1,0 +1,36 @@
+{
+  "adjustment": "none",
+  "expected": {
+    "halt_price_continuity_exclusions": 19,
+    "halt_rows": 5814,
+    "missing": 0,
+    "ordinary_rows": 5664134,
+    "pool_digest": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8",
+    "price_stream_sha256_5185_superset": "fc0913f6e7621aa14ab1658008b3d00526030469f6ffa246621c7601f2bd4c42",
+    "sessions": 1212,
+    "source_rows": 5886929,
+    "stock_count": 5166
+  },
+  "hashes": {
+    "input.json": "c9c431ea2140100b8619c3970edda15a5569aa7de425d432779b22eb8854b1b3",
+    "sql.sha": "cf9166eac4f08f7d6d3bba7001c6752b918c40bcc7be4b34dc1ec1c31bfd5ae7",
+    "supplement/anchors.json": "60e1239c686667e9c97d96c0efa6d365fb6a67ae5a8393501f10fb1d97fbb199",
+    "supplement/dual.json": "94178df4db8d12315e89175a0c4cd32690b1c3d571cdecb35e1778adb6b91ae3",
+    "universe": "0762c6710d62a1c8413d348814a8b08bbca07a6af436365a6b89003fbaa763c8"
+  },
+  "quality": "strict",
+  "source": "TDX non-adjusted with verified halt records",
+  "strategies": [
+    [
+      1,
+      2,
+      "MA(CLOSE,5)>20.07"
+    ]
+  ],
+  "version": "tdx-none-64e4a632",
+  "window": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "workload": "ordinary"
+}

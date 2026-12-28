@@ -1,0 +1,11 @@
+=== RUN   TestBatchedPreviewSourceCommitFailure
+    batch_commit_test.go:78: slot 1 published after failed commit
+    batch_commit_test.go:78: slot 2 published after failed commit
+    batch_commit_test.go:78: slot 3 published after failed commit
+    batch_commit_test.go:78: slot 4 published after failed commit
+    batch_commit_test.go:78: slot 5 published after failed commit
+    batch_commit_test.go:93: commit attempts=1 unavailable=0 active=0 counters=map[block_bytes:205790 block_misses:3 block_read_bytes:480 block_reads:15 blocks:3 compressions:3 digest_probes:5 digest_reads:15 metadata_field_bytes:38000 metadata_payload_bytes:142000 metadata_queries:1 publish_bytes:480 publish_reads:15 source_bytes:5111000 source_canonical_bytes:5111000 source_codes:1000 source_completed:1 source_field_bytes:5117000 source_path_packed:1 source_proof_queries:1 source_rows:72000 source_scans:1 source_sql:8 spool_bytes:5105486 stage_file_live_bytes:0 stage_file_peak_bytes:5105486 stage_file_written_bytes:5105486]
+--- FAIL: TestBatchedPreviewSourceCommitFailure (0.68s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/server	1.456s
+FAIL

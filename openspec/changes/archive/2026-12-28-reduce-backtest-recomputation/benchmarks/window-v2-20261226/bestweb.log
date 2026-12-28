@@ -1,0 +1,26 @@
+start 2026-12-26T13:11:24Z bestweb candidate 5000 2021-01-01 2025-12-31 ordinary 1 2
+=== RUN   TestReplayServiceBench
+PRESS begin 1 ordinary
+PRESS report 1 17717340583
+REPLAY_SAMPLE {"allocated_bytes":9276257520,"binary_sha256":"11b386bb302a1094e973cc338b7d2f84c6ab014c0f594c1753812c7577200ad9","counters":{"batch_calls":880,"blocks":0,"converted_bars":0,"direct_queries":880,"fast_evals":1304,"history_rows":6400000,"index_rows":6520000,"ma_points":6520000,"ordinary_rows":6520000,"persisted_bytes":1900428,"raw_retained":0,"source_bytes":0,"source_rows":0,"source_scans":0,"spool_bytes":0},"duplicate_charges":0,"elapsed_ns":17717349042,"end":"2025-12-31","failures":[],"input_digest":"8e3d2cafd06c379476efe6468c02ffc1bd225189a306c960526281b272fc0eb3","ok":true,"operation_ids":["1e59cbc0-fc94-44eb-ad7f-18b22d3c74c0/1"],"order":2,"output_digest":"dab8e9659c339e72f891735b3d1b8de26414eeba2b56f0e73a180f83f1b5ec3d","pair":1,"process":"1e59cbc0-fc94-44eb-ad7f-18b22d3c74c0","profile":"diagnostic","reports":1,"resource_digest":"9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc","resources":"go1.25.0darwinarm6410 61002600MiBPostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit/32MB/512MB","rss_bytes":389414912,"slot_0_table_0":1304,"slot_0_table_1":20,"slot_0_table_2":20,"slot_0_table_3":1304,"slot_0_table_4":1,"stages":{"evaluate":3956927709,"load":13051416082,"match":11449875,"persist":629354042,"preload":0,"preparation":0,"queue":500,"readable":49498042,"verify":334},"start":"2021-01-01","state":"cold","storage":{"after":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0},"before":{"blocks":0,"jobs":0,"manifests":0,"outputs":0,"physical":466944,"previews":0,"raw":0},"completed":{"blocks":0,"jobs":605,"manifests":0,"outputs":1899823,"physical":2940928,"previews":0,"raw":0}},"submitted":1,"version":"candidate","workload":"ordinary","workload_size":5000}
+--- PASS: TestReplayServiceBench (17.98s)
+PASS
+       20.07 real         9.56 user         1.23 sys
+           389414912  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               32502  page reclaims
+                 582  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                8758  messages sent
+              250660  messages received
+                 874  signals received
+                 167  voluntary context switches
+              220073  involuntary context switches
+        157518226406  instructions retired
+         39106236820  cycles elapsed
+           349701008  peak memory footprint
+finish 2026-12-26T13:11:45Z

@@ -1,0 +1,19 @@
+ordinary/cold initial ['db_anon_shmem_peak'] False {'elapsed_ns': 0.8161695025620805, 'rss_bytes': 0.9873211828001835, 'db_anon_shmem_peak': 1.0558588425472455, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7995503942602069}
+ordinary/cold repeat [] True {'elapsed_ns': 0.8346001946981881, 'rss_bytes': 0.9879139473048103, 'db_anon_shmem_peak': 0.9502664183960775, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.777900344411999}
+ordinary/cold pooled [] True {'elapsed_ns': 0.8242200637049373, 'rss_bytes': 0.9879139473048103, 'db_anon_shmem_peak': 0.9931768541367335, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7850145124952248}
+increment base b4_increment_8_4 db_anon_shmem_peak 597987328
+increment candidate b4_increment_2_1 db_anon_shmem_peak 631390208
+over budget MiB 3.341
+ordinary/cold initial ['rss_bytes'] False {'elapsed_ns': 0.7792833560412508, 'rss_bytes': 1.0565193060996083, 'db_anon_shmem_peak': 0.998976534858816, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7166684683152678}
+ordinary/cold repeat [] False {'elapsed_ns': 0.7801693995286367, 'rss_bytes': 0.9883211080604843, 'db_anon_shmem_peak': 1.0005053227327854, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7006666425742772}
+ordinary/cold pooled [] False {'elapsed_ns': 0.787919253244703, 'rss_bytes': 1.0057779781174445, 'db_anon_shmem_peak': 1.0005053227327854, 'app_anonymous_peak': None, 'app_written_bytes': None, 'temp_peak_bytes': None, 'temp_written_bytes': None, 'db_cpu_ns': 0.7061873050387043}
+isolated base b4_isolated_1_1 rss_bytes 380616704
+isolated candidate b4_isolated_2_1 rss_bytes 402128896
+over budget MiB 2.366
+('b4_formal_36', '1') backtest_explain_log backend RssAnon increase MiB 31.37890625
+('b4_formal_36', '2') backtest_explain_log backend RssAnon increase MiB 30.625
+('b4_formal_36', '3') backtest_explain_log backend RssAnon increase MiB 30.625
+('b4_increment_36', '1') backtest_explain_log backend RssAnon increase MiB 31.37109375
+('b4_increment_36', '2') backtest_explain_log backend RssAnon increase MiB 30.625
+('b4_increment_36', '3') backtest_explain_log backend RssAnon increase MiB 30.625
+Both original failures confirmed. No comparison is replaced.

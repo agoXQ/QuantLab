@@ -1,0 +1,21 @@
+package postgres
+
+import (
+	"context"
+	"database/sql"
+	"github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
+)
+
+// Overlay only. Exercise the production conditional check and staged SQL,
+// without charging either arm for rebuilding the coverage or replay blocks.
+func ProbeV3Opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, rows CoverageRows) (*replaydata.Opening, error) {
+	var out CoverageDetails
+	if err := opening(ctx, tx, q, &out, rows); err != nil {
+		return nil, err
+	}
+	if out.SessionsProof == nil {
+		return nil, nil
+	}
+	return out.SessionsProof.Opening, nil
+}

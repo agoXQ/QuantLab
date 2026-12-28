@@ -1,0 +1,5 @@
+threshold MiB 345.03984375 {'batch': 'groups1', 'pair': 2, 'version': 'candidate', 'request': 'rv3_groups1_39_2', 'prepare_s': 14.023363833, 'peak_s': 20.742689625, 'first_high_s': 16.430482583, 'last_high_s': 21.050032541, 'count_high': 59, 'rss_mib': 349.4375, 'sampled_peak_mib': 349.4375, 'preparation_peak_mib': 99.578125, 'allocated_mib': 11590.30941772461, 'cycles': 353, 'peak_at1': 313.359375, 'peak_at2': 318.1875, 'peak_at4': 349.265625}
+before and after [(16.274, 318.266), (16.353, 332.297), (16.43, 346.391), (16.509, 346.391), (16.589, 346.406)]
+base median 326.59375 314.578125 318.40625 324.03125 11589.085250854492 355
+candidate median 327.625 311.15625 318.375 323.921875 11590.858428955078 349
+maximum RSS observation gap MiB 0.046875

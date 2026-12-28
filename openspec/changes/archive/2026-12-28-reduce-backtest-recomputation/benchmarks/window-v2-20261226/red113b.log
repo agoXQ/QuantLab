@@ -1,0 +1,45 @@
+....FF.............
+======================================================================
+FAIL: test_cannot_skip_manifest_evidence_when_iterating (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 325, in test_cannot_skip_manifest_evidence_when_iterating
+    self.assertFalse(accept(iter(rows))["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal) (key='db_peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 313, in test_formal_evidence_must_include_resource_and_warmup_costs
+    self.assertFalse(accept(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal) (key='db_cpu_ns')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 313, in test_formal_evidence_must_include_resource_and_warmup_costs
+    self.assertFalse(accept(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal) (key='temp_peak_bytes')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 313, in test_formal_evidence_must_include_resource_and_warmup_costs
+    self.assertFalse(accept(rows)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_formal_evidence_must_include_resource_and_warmup_costs (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 317, in test_formal_evidence_must_include_resource_and_warmup_costs
+    self.assertFalse(accept(rows)["passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.063s
+
+FAILED (failures=5)

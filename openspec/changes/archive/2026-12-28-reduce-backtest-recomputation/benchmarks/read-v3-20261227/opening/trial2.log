@@ -1,0 +1,115 @@
+workers {'original': '05e75440fba8e7751a941fabba2332d58e02a678c8a5a48ba7853feb235c5c93', 'index_first': '850675a0fca9a93e95bd757c632f6a9e112943d431e2934318f246d84e6aa750'}
+seed only original {'before': [4, 19361728, 0], 'after': [6, 25669568, 0], 'temp_files': 2, 'temp_written_bytes': 6307840}
+seed only index_first {'before': [6, 25669568, 0], 'after': [6, 25669568, 0], 'temp_files': 0, 'temp_written_bytes': 0}
+=== RUN   TestV3OpeningProbe
+1 base seconds 2.507 PG CPU 2.35 anon MiB 16.16 temp 0 issues []
+1 clip seconds 2.4 PG CPU 2.278 anon MiB 16.17 temp 0 issues []
+2 clip seconds 2.359 PG CPU 2.212 anon MiB 16.17 temp 0 issues []
+2 base seconds 2.45 PG CPU 2.306 anon MiB 16.17 temp 0 issues []
+3 base seconds 2.451 PG CPU 2.305 anon MiB 16.17 temp 0 issues []
+3 clip seconds 2.355 PG CPU 2.215 anon MiB 16.18 temp 0 issues []
+4 clip seconds 2.346 PG CPU 2.208 anon MiB 17.11 temp 0 issues []
+4 base seconds 2.503 PG CPU 2.341 anon MiB 16.18 temp 0 issues []
+5 base seconds 2.484 PG CPU 2.345 anon MiB 16.19 temp 0 issues []
+5 clip seconds 2.374 PG CPU 2.224 anon MiB 16.19 temp 0 issues []
+6 clip seconds 2.394 PG CPU 2.223 anon MiB 16.19 temp 0 issues []
+6 base seconds 2.465 PG CPU 2.309 anon MiB 16.19 temp 0 issues []
+{
+  "issues": [],
+  "dbio_before": [
+    6,
+    25669568,
+    0
+  ],
+  "dbio_after": [
+    6,
+    25669568,
+    0
+  ],
+  "samples": 12,
+  "evidence_digest": "36a4749cdd7e2cc67b359127c587d066e9321e01a8fa8e726992115fe4544531",
+  "base": {
+    "queries": 44,
+    "opening_rows": 174592,
+    "opening_days": 57376,
+    "opening_array_bytes": 4002186,
+    "app_sampled_rss_bytes": 26394624,
+    "app_anonymous_peak": 12569866,
+    "db_peak_bytes": 2774159360,
+    "db_anon_peak": 16977920,
+    "db_anon_shmem_peak": 592687104,
+    "temp_peak_bytes": 0,
+    "elapsed_ns": 2474835541.5,
+    "allocated_bytes": 87938464.0,
+    "gc_cycles": 42.5,
+    "db_cpu_ns": 13956707000,
+    "temp_files": 0,
+    "temp_written_bytes": 0
+  },
+  "clip": {
+    "queries": 43,
+    "opening_rows": 166912,
+    "opening_days": 1304,
+    "opening_array_bytes": 3826136,
+    "app_sampled_rss_bytes": 26820608,
+    "app_anonymous_peak": 12569866,
+    "db_peak_bytes": 2774482944,
+    "db_anon_peak": 17944576,
+    "db_anon_shmem_peak": 593653760,
+    "temp_peak_bytes": 0,
+    "elapsed_ns": 2366527041.5,
+    "allocated_bytes": 84587776.0,
+    "gc_cycles": 41.0,
+    "db_cpu_ns": 13360935000,
+    "temp_files": 0,
+    "temp_written_bytes": 0
+  },
+  "clip_over_base": {
+    "queries": 0.9772727272727273,
+    "opening_rows": 0.9560117302052786,
+    "opening_days": 0.022727272727272728,
+    "opening_array_bytes": 0.9560115396935575,
+    "app_sampled_rss_bytes": 1.016139044072005,
+    "app_anonymous_peak": 1.0,
+    "db_peak_bytes": 1.0001166421816516,
+    "db_anon_peak": 1.0569360675512667,
+    "db_anon_shmem_peak": 1.0016309718795569,
+    "temp_peak_bytes": null,
+    "elapsed_ns": 0.9562360818794633,
+    "allocated_bytes": 0.961897355860116,
+    "gc_cycles": 0.9647058823529412,
+    "db_cpu_ns": 0.9573128532396646,
+    "temp_files": null,
+    "temp_written_bytes": null
+  },
+  "setup": {
+    "original": {
+      "before": [
+        4,
+        19361728,
+        0
+      ],
+      "after": [
+        6,
+        25669568,
+        0
+      ],
+      "temp_files": 2,
+      "temp_written_bytes": 6307840
+    },
+    "index_first": {
+      "before": [
+        6,
+        25669568,
+        0
+      ],
+      "after": [
+        6,
+        25669568,
+        0
+      ],
+      "temp_files": 0,
+      "temp_written_bytes": 0
+    }
+  }
+}

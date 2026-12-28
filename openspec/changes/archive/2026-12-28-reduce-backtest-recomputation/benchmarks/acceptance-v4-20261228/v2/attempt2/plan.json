@@ -1,0 +1,58 @@
+{
+  "base": "62e483567c827f692e1efad228fa04eff9852fad",
+  "candidate": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+  "exports": {
+    "build": {
+      "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+      "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0"
+      },
+      "generation": 1,
+      "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0630438-build-10",
+      "run": 10,
+      "tree": "204ceffacfae56a2da4e7da9a25a7b4d4fc37d3c"
+    },
+    "test": {
+      "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+      "digest": "0a8e5b5a45afc6dabea8b17636bff7930e9bd2040c820bbc79cda3f06e46db76",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0"
+      },
+      "generation": 1,
+      "path": "/private/tmp/QuantLab-reduce-backtest-recomputation-0630438-test-9",
+      "run": 9,
+      "tree": "204ceffacfae56a2da4e7da9a25a7b4d4fc37d3c"
+    }
+  },
+  "profile": "acceptance",
+  "protocol": "read-history-v4",
+  "workloads": {
+    "v2": {
+      "base": {
+        "artifact_manifest_digest": "5f1030285d16ff1b03c2b9d817c228887700e4667e30231536d64c8c74b333f3",
+        "binary_sha256": "b335b7e47b86136d28ff9a65078904706905208b8bf59e99046c65c718af8f59"
+      },
+      "candidate": {
+        "artifact_manifest_digest": "a1b9e88f9186d9ff7e0e84f5c83d8b620b2975a9a3a69952afdf595765dfff4b",
+        "binary_sha256": "093cdf9619d15622b0eb0d0c1d84398b6498504892a29e19d9bd8825bca10872"
+      },
+      "initial_state_digest": {
+        "cold": "087494b5b7b0acf367678ddf4fc1bb64c1a324ff1b62125d33ee39b473370da2",
+        "warm": "1dee7ea10fb99119401a27645c3237f43b594cb8e4d6ab50c6dbad5e26c0359a"
+      },
+      "input_digest": "c2a85e36fc9ba2f2370d9a818df2fba63c115412fae99d64c5458ba248223379",
+      "input_kind": "v2_fixture",
+      "observer_digest": "398feee62509d351d21afd1c0275660eace119e2289fda555f48b3450635c6c2",
+      "pairs": {
+        "cold": 5,
+        "warm": 5
+      },
+      "resource_digest": "e1e92d04173bf4232d8fd5b3618605bebe962cd5f33a093edb49adda4f086282"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+=== RUN   TestReplayWindowServiceEquivalence
+=== RUN   TestReplayWindowServiceEquivalence/frozen
+=== RUN   TestReplayWindowServiceEquivalence/unmarked
+=== RUN   TestReplayWindowServiceEquivalence/preloaded
+=== RUN   TestReplayWindowServiceEquivalence/early
+=== RUN   TestReplayWindowServiceEquivalence/late
+--- PASS: TestReplayWindowServiceEquivalence (0.03s)
+    --- PASS: TestReplayWindowServiceEquivalence/frozen (0.01s)
+    --- PASS: TestReplayWindowServiceEquivalence/unmarked (0.01s)
+    --- PASS: TestReplayWindowServiceEquivalence/preloaded (0.00s)
+    --- PASS: TestReplayWindowServiceEquivalence/early (0.00s)
+    --- PASS: TestReplayWindowServiceEquivalence/late (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.544s

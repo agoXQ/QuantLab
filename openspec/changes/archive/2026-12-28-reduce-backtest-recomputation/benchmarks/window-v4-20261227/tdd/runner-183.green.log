@@ -1,0 +1,46 @@
+=== RUN   TestReplayWindowIndex
+--- PASS: TestReplayWindowIndex (0.00s)
+=== RUN   TestReplayWindowHistoryLength
+--- PASS: TestReplayWindowHistoryLength (0.00s)
+=== RUN   TestReplayWindowExactCapacity
+--- PASS: TestReplayWindowExactCapacity (0.00s)
+=== RUN   TestReplayWindowTemplate
+--- PASS: TestReplayWindowTemplate (0.00s)
+=== RUN   TestReplayWindowReference
+--- PASS: TestReplayWindowReference (0.27s)
+=== RUN   TestReplayWindowPrivateHistoryCapacity
+--- PASS: TestReplayWindowPrivateHistoryCapacity (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.675s
+=== RUN   TestReplayWindowObservations
+--- PASS: TestReplayWindowObservations (0.01s)
+=== RUN   TestReplayWindowLifetime
+=== RUN   TestReplayWindowLifetime/normal
+=== RUN   TestReplayWindowLifetime/frozen
+=== RUN   TestReplayWindowLifetime/second_load_cancelled
+2026/12/27 14:32:52 [backtest] diagnostic_id=aafa5d48-c36e-46f3-8b44-6e63f3080855 stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowLifetime (0.00s)
+    --- PASS: TestReplayWindowLifetime/normal (0.00s)
+    --- PASS: TestReplayWindowLifetime/frozen (0.00s)
+    --- PASS: TestReplayWindowLifetime/second_load_cancelled (0.00s)
+=== RUN   TestReplayWindowFallback
+=== RUN   TestReplayWindowFallback/archive
+=== RUN   TestReplayWindowFallback/early
+=== RUN   TestReplayWindowFallback/late
+--- PASS: TestReplayWindowFallback (0.02s)
+    --- PASS: TestReplayWindowFallback/archive (0.00s)
+    --- PASS: TestReplayWindowFallback/early (0.00s)
+    --- PASS: TestReplayWindowFallback/late (0.00s)
+=== RUN   TestReplayWindowFirstDifference
+--- PASS: TestReplayWindowFirstDifference (0.01s)
+=== RUN   TestReplayWindowPhases
+2026/12/27 14:32:52 [backtest] diagnostic_id=3745035f-a569-452f-9cf7-8411d4bb36fc stage=LOADING_DATA error_code=MARKET_DATA_READ_FAILED
+--- PASS: TestReplayWindowPhases (0.00s)
+=== RUN   TestReplayWindowSharedIndex
+--- PASS: TestReplayWindowSharedIndex (0.00s)
+=== RUN   TestReplayWindowPrivateHistory
+--- PASS: TestReplayWindowPrivateHistory (0.00s)
+=== RUN   TestReplayWindowExactMerge
+--- PASS: TestReplayWindowExactMerge (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.637s

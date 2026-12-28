@@ -1,0 +1,61 @@
+....FFF.........
+======================================================================
+FAIL: test_incremental_can_never_grant_acceptance (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 287, in test_incremental_can_never_grant_acceptance
+    self.assertTrue(outcome["within_limits"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal) (field='profile')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 274, in test_manifest_comparison_and_missing_pairs
+    self.assertFalse(report(boundary(), manifest=plan() | {field: value})["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal) (field='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 274, in test_manifest_comparison_and_missing_pairs
+    self.assertFalse(report(boundary(), manifest=plan() | {field: value})["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal) (field='candidate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 274, in test_manifest_comparison_and_missing_pairs
+    self.assertFalse(report(boundary(), manifest=plan() | {field: value})["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal) (field='base')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 274, in test_manifest_comparison_and_missing_pairs
+    self.assertFalse(report(boundary(), manifest=plan() | {field: value})["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_manifest_comparison_and_missing_pairs (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 277, in test_manifest_comparison_and_missing_pairs
+    self.assertFalse(report(boundary(), manifest=m)["passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_reject_unsealed_synthetic_or_incomplete_evidence (test_replay_bench.Formal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agoxq/.codex/worktrees/reduce-backtest-recomputation-20261226/QuantLab/scripts/test_replay_bench.py", line 258, in test_reject_unsealed_synthetic_or_incomplete_evidence
+    self.assertFalse(report(boundary())["passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.035s
+
+FAILED (failures=7)

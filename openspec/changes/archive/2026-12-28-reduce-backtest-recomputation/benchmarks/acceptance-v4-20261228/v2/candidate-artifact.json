@@ -1,0 +1,28 @@
+{
+  "binary_sha256": "093cdf9619d15622b0eb0d0c1d84398b6498504892a29e19d9bd8825bca10872",
+  "cmd": [
+    "go",
+    "test",
+    "-c",
+    "-vet=off",
+    "-tags=replaybench",
+    "-overlay",
+    "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/candidate-overlay.json",
+    "-o",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/candidate.test",
+    "./app/backtest/tests"
+  ],
+  "commit": "0630438680f2b79cf29eb7f9d5bbac037af48dd6",
+  "go": "go version go1.25.0 darwin/arm64",
+  "locks": {
+    "go.mod": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110",
+    "go.sum": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+    "go.work": "4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb",
+    "go.work.sum": "195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a"
+  },
+  "overlay": {
+    "app/backtest/tests/recomputation_test.go": "f1ef98519698889d606b6845b92527a6044edd236d5d72953713872aad35a85a",
+    "app/backtest/tests/replay_ma_worker_test.go": "096fdf4d462286377bf3d7e4aeb64dbb28929eff3499122f3d1044faa4fc553b"
+  },
+  "root": "/private/tmp/QuantLab-reduce-backtest-recomputation-0630438-test-9"
+}

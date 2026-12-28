@@ -1,0 +1,13 @@
+patching file 'app/backtest/infrastructure/strategy/formula_executor.go'
+patching file 'app/formula/infrastructure/evaluator/function.go'
+base ['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/base-overlay.json', '-o', '/private/tmp/ql-v4-acceptance-v2-20261228/base.test', './app/backtest/tests']
+# github.com/agoXQ/QuantLab/app/backtest/tests
+app/backtest/tests/async_test.go:10:2: open /Users/agoxq/Library/Caches/go-build/f5/f5cd5fa917d80ac8d8f82026452e0ada02f5ddd1d330d0bfbb2924742089a4ba-d: operation not permitted
+FAIL	github.com/agoXQ/QuantLab/app/backtest/tests [setup failed]
+FAIL
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/build.py", line 90, in <module>
+    subprocess.run(cmd,cwd=root,env=e,check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['go', 'test', '-c', '-vet=off', '-tags=replaybench', '-overlay', '/Users/agoxq/Documents/Project/QuantLab/openspec/changes/reduce-backtest-recomputation/benchmarks/acceptance-v4-20261228/v2/base-overlay.json', '-o', '/private/tmp/ql-v4-acceptance-v2-20261228/base.test', './app/backtest/tests']' returned non-zero exit status 1.

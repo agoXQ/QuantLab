@@ -1,0 +1,15 @@
+COVERAGE_SCAN_TEST_DSN='<isolated>/cov?sslmode=disable' go test ./app/market/infrastructure/postgres -count=1 -v -run '^TestCoverage(Packed.*|Sizes|OneReducer)$'
+=== RUN   TestCoveragePackedSlices
+--- PASS: TestCoveragePackedSlices (0.22s)
+=== RUN   TestCoveragePackedGuard
+--- PASS: TestCoveragePackedGuard (0.09s)
+=== RUN   TestCoveragePackedRevision
+--- PASS: TestCoveragePackedRevision (0.06s)
+=== RUN   TestCoverageSizes
+--- PASS: TestCoverageSizes (0.00s)
+=== RUN   TestCoveragePackedPlan
+--- PASS: TestCoveragePackedPlan (0.06s)
+=== RUN   TestCoverageOneReducer
+--- PASS: TestCoverageOneReducer (0.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.928s

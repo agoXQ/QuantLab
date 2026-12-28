@@ -1,0 +1,32 @@
+{
+  "profile": "window-v4",
+  "mode": "p0",
+  "comparison": "diagnostic",
+  "pairs": 5,
+  "base": "0fc5aa01d210d270466836cd9bd6fdb26d9ed660",
+  "candidate": "74da8d6845c12451a81d8727a3bea56a637034982670204b4b7b4a56b62327bf",
+  "builds": {
+    "base": "current",
+    "candidate": "trial4"
+  },
+  "segments": false,
+  "files": {
+    "plain": {
+      "base": "8199d607ec39bfb03c77203d5b1b5bd996e0442f01796d3bec3fe2a4e70e5515",
+      "candidate": "54008795be6fe47b5ed1bb404c1e77ddcfe1e775aa708893b0edc9dd73a25581"
+    },
+    "trace": {
+      "base": "60a1fdf6bd41bd75749e4d29ddb04c250d2bd6323f818485885457065424c326",
+      "candidate": "5485110792e254773fda39f2c3c15e8917ffc9dcbb880c89de1f74f415fcf477"
+    }
+  },
+  "disabled": {
+    "base": "",
+    "candidate": "detach,exact,segments"
+  },
+  "input_digest": "068c45f2ca549dedd18e5032d18bb2609e27a0997e5fa4196b9e0d7771875b2d",
+  "ordered_signal_digest": "55e7a7e245c86b13aa619dc471a13e754e6add9e9cfc56bb7c14840bce5e3951",
+  "ordered_trace_digest": "367cc5afd8120e8f3eb1ca9d36ac88728467e1a987cdea739000fdf27498d563",
+  "resource_digest": "9bfd865b139f863b2e7c59b0bc6dd06f78d63ca0dce67614210eb51db8dab0dc",
+  "output_digest": "e527414d063309188eec8c32c49ef840916089f7d48fafee27cc57e3fa7a26b2"
+}

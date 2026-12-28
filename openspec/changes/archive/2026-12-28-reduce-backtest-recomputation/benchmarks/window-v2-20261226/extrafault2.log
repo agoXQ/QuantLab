@@ -1,0 +1,42 @@
+=== RUN   TestPublishChecksConflictingWriter
+=== RUN   TestPublishChecksConflictingWriter/commit
+=== RUN   TestPublishChecksConflictingWriter/rollback
+=== RUN   TestPublishChecksConflictingWriter/corrupt
+--- PASS: TestPublishChecksConflictingWriter (0.12s)
+    --- PASS: TestPublishChecksConflictingWriter/commit (0.04s)
+    --- PASS: TestPublishChecksConflictingWriter/rollback (0.03s)
+    --- PASS: TestPublishChecksConflictingWriter/corrupt (0.02s)
+=== RUN   TestWindowInvalidDigestAndInterruptedRead
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/busy
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/closed
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/malformed
+--- PASS: TestWindowInvalidDigestAndInterruptedRead (0.08s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/busy (0.03s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/closed (0.03s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/malformed (0.02s)
+=== RUN   TestWindowCancelBeforeEOF
+--- PASS: TestWindowCancelBeforeEOF (0.02s)
+=== RUN   TestWindowBoundToVerifiedUniverse
+--- PASS: TestWindowBoundToVerifiedUniverse (0.02s)
+=== RUN   TestPublishChecksConflictingWriter
+=== RUN   TestPublishChecksConflictingWriter/commit
+=== RUN   TestPublishChecksConflictingWriter/rollback
+=== RUN   TestPublishChecksConflictingWriter/corrupt
+--- PASS: TestPublishChecksConflictingWriter (0.12s)
+    --- PASS: TestPublishChecksConflictingWriter/commit (0.04s)
+    --- PASS: TestPublishChecksConflictingWriter/rollback (0.04s)
+    --- PASS: TestPublishChecksConflictingWriter/corrupt (0.02s)
+=== RUN   TestWindowInvalidDigestAndInterruptedRead
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/busy
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/closed
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/malformed
+--- PASS: TestWindowInvalidDigestAndInterruptedRead (0.06s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/busy (0.02s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/closed (0.02s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/malformed (0.02s)
+=== RUN   TestWindowCancelBeforeEOF
+--- PASS: TestWindowCancelBeforeEOF (0.02s)
+=== RUN   TestWindowBoundToVerifiedUniverse
+--- PASS: TestWindowBoundToVerifiedUniverse (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	2.000s

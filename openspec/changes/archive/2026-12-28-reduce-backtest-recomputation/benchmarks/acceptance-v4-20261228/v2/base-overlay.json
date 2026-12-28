@@ -1,0 +1,11 @@
+{
+  "Replace": {
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/backtest/infrastructure/strategy/formula_executor.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/backtest/infrastructure/strategy/formula_executor.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/backtest/tests/daily_close_replay_test.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/backtest/tests/daily_close_replay_test.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/backtest/tests/recomputation_test.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/backtest/tests/recomputation_test.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/backtest/tests/replay_ma_worker_test.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/backtest/tests/replay_ma_worker_test.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/backtest/tests/service_test.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/backtest/tests/service_test.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/app/formula/infrastructure/evaluator/function.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/app/formula/infrastructure/evaluator/function.go",
+    "/private/tmp/ql-v4-acceptance-v2-20261228/base/pkg/replaymetrics/metrics.go": "/private/tmp/ql-v4-acceptance-v2-20261228/overlay/pkg/replaymetrics/metrics.go"
+  }
+}
