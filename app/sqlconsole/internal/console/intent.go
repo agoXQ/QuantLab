@@ -9,6 +9,18 @@ import (
 	"time"
 )
 
+// Unaccepted previews are valid only in the current executor lifetime.
+// An audit outage cannot reliably invalidate anything in the control DB.
+// Dropping this actor's nonce makes outstanding proofs unusable immediately,
+// including after restart. Accepted intents still resolve by receipt alone.
+func (s *Service) proof(actor, code string) string {
+	epoch, ok := s.proofEpoch.Load(actor)
+	if !ok {
+		epoch, _ = s.proofEpoch.LoadOrStore(actor, secret())
+	}
+	return s.digest("proof", actor, epoch, code)
+}
+
 type intent struct {
 	event
 	Session, Req, Snap, Proof string
@@ -90,7 +102,7 @@ func (s *Service) authorizeIntent(ctx context.Context, q request) (*intent, erro
 	if !s.now().Before(i.Expires) {
 		next = "EXPIRED"
 	} else if q.Path == "confirm" {
-		proof := s.digest("proof", q.Confirmation)
+		proof := s.proof(q.Actor, q.Confirmation)
 		req := s.digest("request", i.ID, q.Session, q.Actor, t.ID, q.SQL)
 		if !hmac.Equal([]byte(i.Proof), []byte(proof)) || !hmac.Equal([]byte(i.Req), []byte(req)) {
 			next = "REJECTED"

@@ -48,13 +48,14 @@ type Rule struct {
 	StructureVersion string   `json:"structureVersion"`
 }
 type Service struct {
-	active   sync.Map
-	onLocked func(time.Duration)
-	cfg      Config
-	key      []byte
-	ctl      *sql.DB
-	targets  map[string]*target
-	now      func() time.Time
+	active     sync.Map
+	proofEpoch sync.Map // actor -> in-memory nonce, one per authorized actor
+	onLocked   func(time.Duration)
+	cfg        Config
+	key        []byte
+	ctl        *sql.DB
+	targets    map[string]*target
+	now        func() time.Time
 }
 type target struct {
 	Target

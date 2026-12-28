@@ -185,7 +185,7 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
  request_hash,snapshot_hash,confirmation_hash,state,expires_at,grants)
  VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,'PREVIEWED',$15,$16)`,
 		e.ID, q.Actor, q.Session, e.Policy, t.ID, t.Generation, tab.Schema, tab.Table, tab.OID, plan.Op, n,
-		s.digest("request", e.ID, q.Session, q.Actor, t.ID, q.SQL), s.snapshot(plan, changes, versions), s.digest("proof", code), until, pq.Array(e.Grants))
+		s.digest("request", e.ID, q.Session, q.Actor, t.ID, q.SQL), s.snapshot(plan, changes, versions), s.proof(q.Actor, code), until, pq.Array(e.Grants))
 	if err != nil || logEvent(ctx, ctl, *e) != nil || ctl.Commit() != nil {
 		return nil, auditDown
 	}

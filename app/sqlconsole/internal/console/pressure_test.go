@@ -356,3 +356,55 @@ func TestPressureRecovery(t *testing.T) {
 		t.Fatal("leaked locks on demo_note", err)
 	}
 }
+
+// Check the exact reader backend as well as the original whole-table assertion.
+// Receiving a local error is not proof that the remote transaction went away.
+func TestCancelledReaderReleasesTable(t *testing.T) {
+	l := setup(t)
+	session := l.open()
+	exec(t, l.db, "INSERT INTO public.demo_note SELECT i,'same' FROM generate_series(1000,20999)i; ANALYZE public.demo_note")
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	client := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { l.s.ServeHTTP(w, r.WithContext(ctx)) })
+	input, _ := json.Marshal(SQL("SELECT count(a.id) FROM demo_note a JOIN demo_note b ON a.note=b.note"))
+	done := make(chan int, 1)
+	go func() { done <- call(client, "1", "query", session, string(input)).Code }()
+	var pid int
+	until := time.Now().Add(2 * time.Second)
+	for pid == 0 {
+		if e := l.db.QueryRow("SELECT coalesce(max(pid),0) FROM pg_stat_activity WHERE datname=current_database() AND usename=$1 AND state='active' AND clock_timestamp()-query_start>interval '50 ms' AND query LIKE 'SELECT CASE WHEN %'", l.s.targets["demo"].reader).Scan(&pid); e != nil {
+			t.Fatal(e)
+		}
+		if time.Now().After(until) {
+			t.Fatal("no long query")
+		}
+		time.Sleep(time.Millisecond * 5)
+	}
+	at := time.Now()
+	cancel()
+	select {
+	case code := <-done:
+		if code < 400 {
+			t.Fatal(code)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("no response")
+	}
+	released := time.Since(at)
+	var samples int
+	for {
+		var active bool
+		if e := l.db.QueryRow("SELECT EXISTS(SELECT 1 FROM pg_locks WHERE pid=$1 AND relation='public.demo_note'::regclass AND granted)", pid).Scan(&active); e != nil {
+			t.Fatal(e)
+		}
+		if !active {
+			break
+		}
+		samples++
+		if time.Since(at) > 2*time.Second {
+			t.Fatalf("reader retained a lock > 2s after cancel; client returned at %v", released)
+		}
+		time.Sleep(time.Millisecond * 15)
+	}
+	t.Logf("request returned at %v, lock gone by %v, positive samples after return %d", released, time.Since(at), samples)
+}

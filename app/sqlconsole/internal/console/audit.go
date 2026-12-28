@@ -198,7 +198,22 @@ func (s *Service) history(ctx context.Context, q request) (object, error) {
 	}
 	return object{"items": items, "nextCursor": cursor}, nil
 }
-func (s *Service) dispatch(ctx context.Context, q request, t *target) (any, error) {
+func (s *Service) dispatch(ctx context.Context, q request, t *target) (out any, err error) {
+	if q.Path == "catalog" || q.Path == "preview" || q.Path == "query" || q.Path == "confirm" {
+		if _, loaded := s.active.LoadOrStore(q.Actor, true); loaded {
+			return nil, capacity
+		}
+		defer s.active.Delete(q.Actor)
+	}
+	// Rotate before releasing the actor slot so an immediate retry cannot
+	// reuse a proof whose admission may have lost its audit connection.
+	if q.Path == "confirm" || q.Path == "preview" || q.Path == "cancel" || q.Path == "revoke" || q.Resolve {
+		defer func() {
+			if err == auditDown {
+				s.proofEpoch.Delete(q.Actor)
+			}
+		}()
+	}
 	if q.Path == "open" {
 		return s.open(ctx, q)
 	}
@@ -210,12 +225,6 @@ func (s *Service) dispatch(ctx context.Context, q request, t *target) (any, erro
 	}
 	if q.Path == "history" || q.Path == "status" && !q.Resolve {
 		return s.history(ctx, q)
-	}
-	if q.Path == "catalog" || q.Path == "preview" || q.Path == "query" || q.Path == "confirm" {
-		if _, loaded := s.active.LoadOrStore(q.Actor, true); loaded {
-			return nil, capacity
-		}
-		defer s.active.Delete(q.Actor)
 	}
 	if q.Path == "catalog" {
 		tx, e := t.ro.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
