@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-// TestBrowserExecutorPG exercises the built application against setup's disposable
+// The browser paths exercise the built application against disposable
 // databases. The loopback adapter supplies only the gateway identity, not SQL data.
 func TestBrowserExecutorPG(t *testing.T) {
 	fe := os.Getenv("QL_SQL_FE_ROOT")
@@ -32,7 +32,23 @@ func TestBrowserExecutorPG(t *testing.T) {
 		t.Fatal("cannot open frontend dist")
 	}
 	defer dist.Close()
-	l := setup(t)
+	runBrowserExecutor(t, setup(t), dist, fe)
+}
+
+func TestBrowserDirectPG(t *testing.T) {
+	fe := os.Getenv("QL_SQL_FE_ROOT")
+	if !filepath.IsAbs(fe) {
+		t.Fatal("set QL_SQL_FE_ROOT to built frontend")
+	}
+	dist, err := os.OpenRoot(filepath.Join(fe, "dist"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer dist.Close()
+	runBrowserExecutor(t, directLab(t), dist, fe)
+}
+
+func runBrowserExecutor(t *testing.T, l *lab, dist *os.Root, fe string) {
 	var version int
 	if err := l.db.QueryRow("SHOW server_version_num").Scan(&version); err != nil || version/10000 != 16 {
 		t.Fatal("expected disposable PostgreSQL 16")

@@ -115,10 +115,13 @@ func parseBody(b []byte, q *request) bool {
 	return q.Limit >= 1 && q.Limit <= 50
 }
 func (t *target) allowed(actor string) bool {
+	if t.DirectSQL && actor != "1" {
+		return false
+	}
 	return slices.Contains(t.Readers, actor) || slices.Contains(t.Admins, actor)
 }
 func (t *target) writable(actor string) bool {
-	return t.WriteEnabled && slices.Contains(t.Admins, actor)
+	return t.WriteEnabled && t.allowed(actor) && slices.Contains(t.Admins, actor)
 }
 func (t *target) public(actor string) object {
 	return object{"targetId": t.ID, "env": t.Env, "database": t.Database, "writeEnabled": t.writable(actor)}

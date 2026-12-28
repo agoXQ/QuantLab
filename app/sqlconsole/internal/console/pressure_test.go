@@ -299,7 +299,9 @@ func TestSQLPressure(t *testing.T) {
 	round, _ := strconv.Atoi(os.Getenv("QL_SQL_PRESS_ROUND"))
 	warm := pressurePeriod(t, "QL_SQL_PRESS_WARMUP", 2*time.Minute)
 	window := pressurePeriod(t, "QL_SQL_PRESS_DURATION", 10*time.Minute)
-	l := setup(t)
+	// Measure the live discovery path on all three arms with the original
+	// schedule, sample periods, business load, and safety budgets.
+	l := directLab(t)
 	seedPressure(l)
 	l.s.cfg.Enabled = mode != "off"
 	l.s.targets["demo"].WriteEnabled = mode == "write"

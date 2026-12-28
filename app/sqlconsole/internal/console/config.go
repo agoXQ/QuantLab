@@ -35,7 +35,8 @@ type Target struct {
 	WriteFile    string   `json:"writeFile"`
 	Readers      []string `json:"readers"`
 	Admins       []string `json:"admins"`
-	Tables       []Rule   `json:"tables"`
+	DirectSQL    bool     `json:"directSql,omitempty"`
+	Tables       []Rule   `json:"tables,omitempty"`
 }
 type Rule struct {
 	Schema           string   `json:"schema"`

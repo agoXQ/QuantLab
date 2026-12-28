@@ -61,8 +61,10 @@ def validate(path, secrets):
     credential(cfg["controlFile"], "ql_console_control")
     require(isinstance(cfg["targets"], list) and cfg["targets"])
     for target in cfg["targets"]:
-        fields = {"targetId", "generation", "env", "database", "writeEnabled", "admins", "readers", "tables", "readFile"}
-        require(set(target) in (fields, fields | {"writeFile"}))
+        fields = {"targetId", "generation", "env", "database", "writeEnabled", "admins", "readers", "readFile"}
+        require(fields <= set(target) <= fields | {"writeFile", "tables", "directSql"})
+        direct = target.get("directSql", False)
+        require(type(direct) is bool)
         tid = target["targetId"]
         require(re.fullmatch("[A-Za-z0-9_-]{1,64}", tid) and tid not in ids)
         ids.add(tid)
@@ -79,9 +81,14 @@ def validate(path, secrets):
         credential(target["readFile"], db)
         if target.get("writeFile"):
             credential(target["writeFile"], db)
+        tables = target.get("tables", [])
+        require(isinstance(tables, list))
+        if direct:
+            require(target["admins"] == ["1"] and not target["readers"] and not tables)
+            continue
+        require(tables)
         seen = set()
-        require(isinstance(target["tables"], list) and target["tables"])
-        for rule in target["tables"]:
+        for rule in tables:
             require(set(rule) == {"schema", "table", "read", "insert", "update", "delete", "primaryKey", "structureVersion"})
             require(re.fullmatch("[a-f0-9]{64}", rule["structureVersion"]))
             require(not cfg["enabled"] or rule["structureVersion"] != "0" * 64)

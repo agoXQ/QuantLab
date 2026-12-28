@@ -200,9 +200,22 @@ func (s *Service) snapshot(p *engine.Plan, changes []engine.Change, versions []s
 	return s.digest("snapshot", p.Op, fmt.Sprintf("%#v", p.Tables), p.Bindings(), changes, versions)
 }
 func sameTable(a, b engine.Table) bool {
-	return a.OID == b.OID && a.Schema == b.Schema && a.Table == b.Table && a.Partial == b.Partial && slices.Equal(a.Columns, b.Columns) && slices.Equal(a.PrimaryKey, b.PrimaryKey) && slices.Equal(a.Actions, b.Actions)
+	return a.StructureVersion == b.StructureVersion && a.OID == b.OID && a.Schema == b.Schema && a.Table == b.Table && a.Partial == b.Partial && slices.Equal(a.Columns, b.Columns) && slices.Equal(a.PrimaryKey, b.PrimaryKey) && slices.Equal(a.Actions, b.Actions)
 }
 func (t *target) inspect(ctx context.Context, tx *sql.Tx, tab engine.Table, rw, admin bool) (engine.Table, error) {
+	if t.DirectSQL {
+		if tab.Schema == "" || tab.Table == "" {
+			return engine.Table{}, deny
+		}
+		names, err := t.discover(ctx, tx, tab.Schema, tab.Table)
+		if err != nil {
+			return engine.Table{}, err
+		}
+		if len(names) != 1 {
+			return engine.Table{}, deny
+		}
+		return t.metadata(ctx, tx, names[0], admin, rw)
+	}
 	for _, r := range t.Tables {
 		if r.Schema == tab.Schema && r.Table == tab.Table {
 			return t.metadata(ctx, tx, r, admin, rw)

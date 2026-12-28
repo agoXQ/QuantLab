@@ -5,13 +5,14 @@ package engine
 import "errors"
 
 type Table struct {
-	Schema     string   `json:"schema"`
-	Table      string   `json:"table"`
-	Columns    []Column `json:"columns"`
-	PrimaryKey []string `json:"primaryKey"`
-	Actions    []string `json:"actions"`
-	OID        int64    `json:"-"`
-	Partial    bool     `json:"-"`
+	Schema           string   `json:"schema"`
+	Table            string   `json:"table"`
+	Columns          []Column `json:"columns"`
+	PrimaryKey       []string `json:"primaryKey"`
+	Actions          []string `json:"actions"`
+	OID              int64    `json:"-"`
+	Partial          bool     `json:"-"`
+	StructureVersion string   `json:"-"`
 }
 type Column struct {
 	Name       string `json:"name"`
@@ -20,8 +21,16 @@ type Column struct {
 	Updatable  bool   `json:"updatable"`
 	Generated  bool   `json:"-"`
 	NotNull    bool   `json:"-"`
+	HasDefault bool   `json:"-"`
 	TypeMod    int32  `json:"-"`
 }
+
+// RequiresInsertValue prevents an omitted column from evaluating a default
+// outside the preview. An explicit NULL still follows the column's nullability.
+func (c Column) RequiresInsertValue() bool {
+	return !c.Generated && (c.NotNull || c.HasDefault)
+}
+
 type Change struct {
 	Key       map[string]*string `json:"key"`
 	Before    map[string]*string `json:"before"`

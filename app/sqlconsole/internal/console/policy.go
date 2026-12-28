@@ -29,6 +29,9 @@ func validate(c Config) error {
 				files[f] = true
 			}
 		}
+		if t.DirectSQL && (len(t.Admins) != 1 || t.Admins[0] != "1" || len(t.Readers) != 0 || len(t.Tables) != 0) {
+			return invalid
+		}
 		for _, group := range [][]string{t.Readers, t.Admins} {
 			for _, id := range group {
 				if !actorID.MatchString(id) {

@@ -88,6 +88,36 @@ class DeploymentTest(unittest.TestCase):
                 check(2)
                 rule.clear()
                 rule.update(origin)
+            # Explicit direct mode authorizes one administrator, never a blanket
+            # fallback for missing rules. Both modes keep the credential checks.
+            direct = {**target, "directSql": True, "readers": []}
+            del direct["tables"]
+            readonly = {**direct, "writeEnabled": False}
+            del readonly["writeFile"]
+            for name, enabled, candidate, code in (
+                ("direct closed", False, readonly, 0),
+                ("direct read only", True, readonly, 0),
+                ("direct write", True, direct, 0),
+                ("direct empty rules", True, {**direct, "tables": []}, 0),
+                ("legacy explicit", True, {**target, "directSql": False}, 0),
+                ("legacy empty rules", True, {**target, "tables": []}, 2),
+                ("implicit direct", True, {k: v for k, v in direct.items() if k != "directSql"}, 2),
+                ("non-boolean", True, {**direct, "directSql": 1}, 2),
+                ("mixed rules", True, {**direct, "tables": [rule]}, 2),
+                ("null rules", True, {**direct, "tables": None}, 2),
+                ("other admin", True, {**direct, "admins": ["2"]}, 2),
+                ("extra admin", True, {**direct, "admins": ["1", "2"]}, 2),
+                ("extra reader", True, {**direct, "readers": ["2"]}, 2),
+                ("missing readers", True, {k: v for k, v in direct.items() if k != "readers"}, 2),
+                ("write while closed", False, direct, 2),
+                ("missing writer", True, {**readonly, "writeEnabled": True}, 2),
+                ("shared credential", True, {**direct, "writeFile": direct["readFile"]}, 2),
+                ("unexpected field", True, {**direct, "allTables": True}, 2),
+            ):
+                with self.subTest(name):
+                    cfg.update(enabled=enabled, targets=[candidate])
+                    check(code)
+            cfg.update(enabled=True, targets=[target])
             for role, mode in (("reader", "verify-full"), ("writer", "disable"), ("postgres", "verify-full")):
                 secret(target["writeFile"], dsn(role, target["database"], mode))
                 check(2)

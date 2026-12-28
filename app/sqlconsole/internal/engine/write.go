@@ -154,7 +154,7 @@ func (c *compiler) target(r *pg.RangeVar, targets []*pg.Node, src *pg.SelectStmt
 		require(len(src.ValuesLists) <= 100, errLimit)
 		for _, col := range t.Columns {
 			if !provided[col.Name] && !col.Generated {
-				require(!col.NotNull && !slices.Contains(t.PrimaryKey, col.Name), errConstraint)
+				require(!col.RequiresInsertValue() && !slices.Contains(t.PrimaryKey, col.Name), errConstraint)
 			}
 		}
 		for _, line := range src.ValuesLists {

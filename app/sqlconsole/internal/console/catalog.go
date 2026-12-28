@@ -94,6 +94,49 @@ const columnSQL = `SELECT a.attname,t.typname,a.atttypmod,a.attnotnull,
  FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
  WHERE a.attrelid=$1 AND a.attnum>0 AND NOT a.attisdropped ORDER BY a.attnum`
 
+// Direct targets resolve names in the current transaction. Only the database
+// role grants access; the name checks below can only narrow that access.
+const discoverSQL = `SELECT n.nspname, c.relname
+ FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+ WHERE c.relkind='r' AND c.relpersistence='p' AND NOT c.relispartition
+ AND NOT c.relrowsecurity AND NOT c.relhasrules AND n.nspname !~ '^(pg_|_timescaledb_)'
+ AND n.nspname NOT IN ('information_schema','ql_console')
+ AND ($1::text='' OR n.nspname=$1) AND ($2::text='' OR c.relname=$2)
+ AND has_schema_privilege(n.oid,'USAGE') AND has_any_column_privilege(c.oid,'SELECT')
+ AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d WHERE d.classid='pg_class'::regclass
+   AND d.objid=c.oid AND d.deptype='e')
+ ORDER BY 1,2`
+
+func directObject(schema, name string) bool {
+	if !safeObject(schema) || !safeObject(name) {
+		return false
+	}
+	// OAuth storage also contains credentials under otherwise innocuous names.
+	if schema == "mcp" && (name == "clients" || name == "codes" || name == "grants") {
+		return false
+	}
+	return true
+}
+
+func (t *target) discover(ctx context.Context, tx *sql.Tx, schema, name string) ([]Rule, error) {
+	rows, err := tx.QueryContext(ctx, discoverSQL, schema, name)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var names []Rule
+	for rows.Next() {
+		var r Rule
+		if err := rows.Scan(&r.Schema, &r.Table); err != nil {
+			return nil, err
+		}
+		if directObject(r.Schema, r.Table) {
+			names = append(names, r)
+		}
+	}
+	return names, rows.Err()
+}
+
 func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asWriter bool) (engine.Table, error) {
 	item := engine.Table{Schema: rule.Schema, Table: rule.Table, Actions: []string{"SELECT"}, PrimaryKey: []string{}}
 	var safe bool
@@ -112,7 +155,9 @@ func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asW
 	if err := tx.QueryRowContext(ctx, pinSQL, rule.Schema, rule.Table).Scan(&version); err != nil {
 		return item, err
 	}
-	if version != rule.StructureVersion || !slices.Equal(item.PrimaryKey, rule.PrimaryKey) {
+	if t.DirectSQL {
+		item.StructureVersion = version
+	} else if version != rule.StructureVersion || !slices.Equal(item.PrimaryKey, rule.PrimaryKey) {
 		return item, sql.ErrNoRows
 	}
 	rows, err := tx.QueryContext(ctx, columnSQL, item.OID, t.writer, t.reader, rule.Schema)
@@ -122,22 +167,29 @@ func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asW
 	defer rows.Close()
 	canWrite := write && safe && len(item.PrimaryKey) > 0
 	ins, upd := false, false
+	allRequired := true
 	for rows.Next() {
 		var c engine.Column
 		var def, generated, read, writerRead, insert, update, builtin bool
 		if err := rows.Scan(&c.Name, &c.Type, &c.TypeMod, &c.NotNull, &c.Generated, &def, &generated, &read, &writerRead, &insert, &update, &builtin); err != nil {
 			return item, err
 		}
-		if !builtin || !slices.Contains([]string{"int2", "int4", "int8", "numeric", "text", "varchar", "bool", "date", "timestamp", "timestamptz", "uuid", "float4", "float8"}, c.Type) || !safeObject(c.Name) || !read || !slices.Contains(rule.Read, c.Name) || generated {
+		if !builtin || !slices.Contains([]string{"int2", "int4", "int8", "numeric", "text", "varchar", "bool", "date", "timestamp", "timestamptz", "uuid", "float4", "float8"}, c.Type) || !safeObject(c.Name) || !read || (!t.DirectSQL && !slices.Contains(rule.Read, c.Name)) || generated {
 			item.Partial = true
 			canWrite = false
 			continue
 		}
-		if !writerRead || (def && !c.Generated) || (c.Generated && !slices.Contains(item.PrimaryKey, c.Name)) || strings.HasPrefix(c.Type, "float") {
+		// Direct INSERT requires all ordinary defaults explicitly. UPDATE and
+		// DELETE do not evaluate unrelated defaults. Preserve legacy restrictions.
+		c.HasDefault = t.DirectSQL && def
+		if !writerRead || (!t.DirectSQL && def && !c.Generated) || (c.Generated && !slices.Contains(item.PrimaryKey, c.Name)) || strings.HasPrefix(c.Type, "float") {
 			canWrite = false
 		}
-		c.Insertable = slices.Contains(rule.Insert, c.Name) && insert
-		c.Updatable = slices.Contains(rule.Update, c.Name) && update && !slices.Contains(item.PrimaryKey, c.Name) && !c.Generated
+		c.Insertable = (t.DirectSQL || slices.Contains(rule.Insert, c.Name)) && insert
+		if t.DirectSQL && c.RequiresInsertValue() && !c.Insertable {
+			allRequired = false
+		}
+		c.Updatable = (t.DirectSQL || slices.Contains(rule.Update, c.Name)) && update && !slices.Contains(item.PrimaryKey, c.Name) && !c.Generated
 		ins = ins || c.Insertable
 		upd = upd || c.Updatable
 		item.Columns = append(item.Columns, c)
@@ -153,13 +205,17 @@ func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asW
 		}
 	}
 	if canWrite {
-		if ins {
+		if !allRequired {
+			for i := range item.Columns {
+				item.Columns[i].Insertable = false
+			}
+		} else if ins {
 			item.Actions = append(item.Actions, "INSERT")
 		}
 		if upd {
 			item.Actions = append(item.Actions, "UPDATE")
 		}
-		if rule.Delete {
+		if t.DirectSQL || rule.Delete {
 			del := true
 			if t.writer != "" {
 				if err := tx.QueryRowContext(ctx, "SELECT has_table_privilege($2::name,$1::oid,'DELETE')", item.OID, t.writer).Scan(&del); err != nil {
@@ -185,13 +241,22 @@ func catalogFor(ctx context.Context, tx *sql.Tx, t *target, admin bool) ([]engin
 	return t.lookup(ctx, tx, admin)("", "")
 }
 
-// Only inspect configured candidates. Share results between aliases in this
+// Resolve only matching candidates. Share results between aliases in this
 // parse, never across requests or with the fresh inspection under table lock.
 func (t *target) lookup(ctx context.Context, tx *sql.Tx, admin bool) engine.TableLookup {
-	seen := make(map[int]engine.Table)
+	seen := make(map[string]engine.Table)
 	return func(schema, name string) ([]engine.Table, error) {
 		out := []engine.Table{}
-		for k, rule := range t.Tables {
+		candidates := t.Tables
+		if t.DirectSQL {
+			var err error
+			candidates, err = t.discover(ctx, tx, schema, name)
+			if err != nil {
+				return nil, err
+			}
+		}
+		for _, rule := range candidates {
+			k := rule.Schema + "." + rule.Table
 			if (name != "" && name != rule.Table) || (schema != "" && schema != rule.Schema) {
 				continue
 			}
