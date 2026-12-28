@@ -54,6 +54,7 @@ func runBrowserExecutor(t *testing.T, l *lab, dist *os.Root, fe string) {
 		t.Fatal("expected disposable PostgreSQL 16")
 	}
 	t.Logf("server_version_num=%d", version)
+	l.s.onLocked = func(d time.Duration) { t.Logf("write lock window %s", d) }
 	credential := secret()
 	server := browserServer(t, l.s, dist, credential)
 	defer server.Close()

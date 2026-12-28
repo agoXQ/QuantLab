@@ -401,8 +401,9 @@ func TestPressureRecovery(t *testing.T) {
 		t.Fatal("wrong receipt count/row after recovery", err)
 	}
 	var held bool
-	if err = l.db.QueryRow("SELECT EXISTS(SELECT 1 FROM pg_locks WHERE relation='public.demo_note'::regclass AND pid<>pg_backend_pid() AND database=(SELECT oid FROM pg_database WHERE datname=current_database()))").Scan(&held); err != nil || held {
-		t.Fatal("leaked locks on demo_note", err)
+	var details string
+	if err = l.db.QueryRow("SELECT count(*)>0,coalesce(string_agg(format('%s/%s/%s/%s/%s/%s',l.pid,l.mode,l.granted,a.backend_type,a.state,a.usename),','),'') FROM pg_locks l LEFT JOIN pg_stat_activity a ON a.pid=l.pid WHERE l.relation='public.demo_note'::regclass AND l.pid<>pg_backend_pid() AND l.database=(SELECT oid FROM pg_database WHERE datname=current_database())").Scan(&held, &details); err != nil || held {
+		t.Fatal("leaked locks on demo_note", err, details)
 	}
 }
 

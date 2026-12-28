@@ -111,8 +111,9 @@ func directObject(schema, name string) bool {
 	if !safeObject(schema) || !safeObject(name) {
 		return false
 	}
-	// OAuth storage also contains credentials under otherwise innocuous names.
-	if schema == "mcp" && (name == "clients" || name == "codes" || name == "grants") {
+	// Credential and entitlement tables whose names pass the generic filter.
+	switch schema + "." + name {
+	case "mcp.clients", "mcp.codes", "mcp.grants", "mcp.compute_limits", "public.backtest_evidence_access":
 		return false
 	}
 	return true

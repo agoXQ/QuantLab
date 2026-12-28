@@ -27,6 +27,11 @@ func (s *Service) scope(actor string, t *target) string {
 	if t == nil {
 		return ""
 	}
+	if t.DirectSQL {
+		// Omitted and empty rule lists are equivalent. Live grants are still
+		// checked for each operation before returning it to the actor.
+		return s.digest("direct-visibility", actor, t.ID, t.Database, t.Generation, slicesAdmin(t, actor))
+	}
 	return s.digest("visibility", actor, t.ID, t.Database, t.Generation, t.Tables, slicesAdmin(t, actor))
 }
 func slicesAdmin(t *target, a string) bool {
@@ -145,10 +150,29 @@ func (s *Service) visibleOperations(ctx context.Context, q request, applied *int
 			return nil, deny
 		}
 	}
+	// A single operation belongs to one database. Resolve that database
+	// from the audited event, then recheck *all* dependencies there. Neither
+	// client input nor an unrelated offline target should decide visibility.
+	var targetID string
+	if applied != nil {
+		targetID = applied.Target
+	} else if q.Path != "history" {
+		err := s.ctl.QueryRowContext(ctx, `SELECT target FROM ql_console.event
+    WHERE id=$1 AND actor=$2 ORDER BY seq DESC LIMIT 1`, q.ID, q.Actor).Scan(&targetID)
+		if err == sql.ErrNoRows {
+			return nil, deny
+		}
+		if err != nil {
+			return nil, auditDown
+		}
+		if s.targets[targetID] == nil {
+			return nil, deny
+		}
+	}
 	scopes := []string{}
 	grants := []string{}
 	for _, t := range s.targets {
-		if t.allowed(q.Actor) && (applied == nil || t.ID == applied.Target) {
+		if t.allowed(q.Actor) && (targetID == "" || t.ID == targetID) {
 			allowed, err := s.liveGrants(ctx, q.Actor, t, applied)
 			if err != nil {
 				return nil, databaseError(err)

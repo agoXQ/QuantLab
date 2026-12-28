@@ -60,6 +60,7 @@ async function exercise(page) {
       page.waitForResponse((r) => new URL(r.url()).pathname === prefix + key),
       action(),
     ])
+    if (response.status() !== 200) console.log('HTTP', key, response.status())
     assert.equal(response.status(), 200)
     assert.equal(response.headers()['cache-control'], 'no-store')
     const body = await response.json()
@@ -94,10 +95,12 @@ async function exercise(page) {
 
   step = 'confirm'
   const submitted = await collect('confirm', () => click('确认写入'))
+  step = 'confirm result'
   assert.equal(submitted.operationId, pending.operationId)
   assert.equal(submitted.state, 'COMMITTED')
   assert.equal(submitted.actorId, '1')
   assert.equal(submitted.affected, 1)
+  step = 'confirm display'
   await page.getByText('已提交').first().waitFor()
 
   step = 'primary-key verification'
