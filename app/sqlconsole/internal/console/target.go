@@ -96,20 +96,22 @@ func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
 		return false, uncertain
 	}
 	// No control-store or user RPC is allowed while holding the target lock.
-	short, stop := context.WithTimeout(ctx, 500*time.Millisecond)
+	// Reserve 200 ms of the 500 ms lock budget for network cancellation,
+	// rollback and close. PostgreSQL cuts off one slow command first.
+	const lockWindow = 300 * time.Millisecond
+	short, stop := context.WithTimeout(ctx, lockWindow)
 	defer stop()
 	// Commit has no context parameter. Also cancel the owning transaction if
 	// the lock budget expires while the driver is waiting for the server.
-	timer := time.AfterFunc(500*time.Millisecond, cancel)
+	timer := time.AfterFunc(lockWindow, cancel)
 	defer timer.Stop()
-	if _, e = tx.ExecContext(short, "SET LOCAL statement_timeout='450ms'"); e != nil {
+	if _, e = tx.ExecContext(short, "SET LOCAL statement_timeout='250ms'; SET LOCAL idle_in_transaction_session_timeout='300ms'"); e != nil {
 		return false, e
 	}
-	start := time.Now()
+	lockStart = time.Now()
 	if e = lock(short, tx, i); e != nil {
 		return false, e
 	}
-	lockStart = start
 	table, e := t.inspect(short, tx, engine.Table{Table: i.Table, Schema: i.Schema}, true, true)
 	if e != nil || table.OID != i.OID {
 		return false, stale
