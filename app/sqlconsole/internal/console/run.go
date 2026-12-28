@@ -68,25 +68,35 @@ func (s *Service) execute(ctx context.Context, q request, t *target) (any, error
 	}
 	return result, databaseError(err)
 }
-func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any, error) {
+func (s *Service) read(ctx context.Context, q request, t *target, e *event) (outcome any, resultErr error) {
 	start := time.Now()
 	tx, err := t.ro.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
 		return nil, err
 	}
-	var pid int
+	if err = configure(ctx, tx); err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
+	pid, err := checkDatabaseRole(ctx, tx, t.Database, "")
+	if err != nil {
+		_ = tx.Rollback()
+		return nil, err
+	}
+	// Start the cleanup budget on cancellation. A fresh reader connection
+	// can be dialing while the query socket and rollback unwind.
+	settled := make(chan struct{})
+	drained := make(chan error, 1)
+	stop := context.AfterFunc(ctx, func() { drained <- t.waitForReader(pid, settled) })
 	defer func() {
 		_ = tx.Rollback()
-		if pid != 0 && ctx.Err() != nil {
-			t.waitForReader(pid)
+		close(settled)
+		if !stop() {
+			if drainErr := <-drained; drainErr != nil {
+				outcome, resultErr = nil, drainErr
+			}
 		}
 	}()
-	if err = configure(ctx, tx); err != nil {
-		return nil, err
-	}
-	if pid, err = checkDatabaseRole(ctx, tx, t.Database, ""); err != nil {
-		return nil, err
-	}
 	plan, err := engine.ParseWithLookup(q.SQL, t.lookup(ctx, tx, t.writable(q.Actor)))
 	if err != nil {
 		return nil, err
@@ -228,24 +238,46 @@ func (t *target) inspect(ctx context.Context, tx *sql.Tx, tab engine.Table, rw, 
 // actor slot while checking only this reader's PID on the same target. Never
 // retry the business SQL, acquire extra privileges, or exceed the pool quota.
 const readerLocksSQL = `SELECT EXISTS (SELECT FROM pg_catalog.pg_locks
- WHERE pid=$1 AND locktype='relation' AND granted)`
+ WHERE pid=$1 AND pid<>pg_backend_pid() AND locktype='relation' AND granted)`
 
-func (t *target) waitForReader(pid int) {
-	ctx, cancel := context.WithTimeout(context.Background(), 800*time.Millisecond)
+// Wait for a post-rollback sample. A failed probe does not prove release.
+// Keep 250 ms of the two-second cancellation budget for the audit and reply.
+func (t *target) waitForReader(pid int, settled <-chan struct{}) error {
+	ctx, cancel := context.WithTimeout(context.Background(), 1750*time.Millisecond)
 	defer cancel()
-	conn, err := t.ro.Conn(ctx)
-	if err != nil {
-		return
-	}
-	defer conn.Close()
-	for ctx.Err() == nil {
-		var held bool
-		if err = conn.QueryRowContext(ctx, readerLocksSQL, pid).Scan(&held); err != nil || !held {
-			return
+	var conn *sql.Conn
+	defer func() {
+		if conn != nil {
+			conn.Close()
+		}
+	}()
+	for {
+		if conn == nil {
+			// A cancelling transaction can still own a slot. Retry the observation
+			// only, under the same physical connection quotas as ordinary reads.
+			var err error
+			conn, err = t.ro.Conn(ctx)
+			if err == nil && settled != nil {
+				select {
+				case <-settled:
+					settled = nil
+				case <-ctx.Done():
+					return ctx.Err()
+				}
+			}
+		}
+		if conn != nil {
+			var held bool
+			if err := conn.QueryRowContext(ctx, readerLocksSQL, pid).Scan(&held); err != nil {
+				conn.Close()
+				conn = nil
+			} else if !held {
+				return nil
+			}
 		}
 		select {
 		case <-ctx.Done():
-			return
+			return ctx.Err()
 		case <-time.After(10 * time.Millisecond):
 		}
 	}

@@ -285,7 +285,7 @@ func TestReaderDrain(t *testing.T) {
 	_, _ = hold()
 	reader, pid := hold()
 	done := make(chan struct{})
-	go func() { defer close(done); l.s.targets["demo"].waitForReader(pid) }()
+	go func() { defer close(done); l.s.targets["demo"].waitForReader(pid, nil) }()
 	select {
 	case <-done:
 		t.Fatal("cleanup finished before target PID released lock")
@@ -298,5 +298,50 @@ func TestReaderDrain(t *testing.T) {
 	case <-done:
 	case <-time.After(500 * time.Millisecond):
 		t.Fatal("cleanup waited for unrelated reader")
+	}
+}
+
+// The client-side cancellation deadline and server-side lock release are
+// different events. A slow but responsive PG must still drain before return.
+func TestReaderDrainAfterSlowCancel(t *testing.T) {
+	l := setup(t)
+	tx, err := l.db.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	var pid int
+	if err = tx.QueryRow("select pg_backend_pid() from demo_note where id=42").Scan(&pid); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan struct{})
+	start := time.Now()
+	go func() { defer close(done); l.s.targets["demo"].waitForReader(pid, nil) }()
+	select {
+	case <-done:
+		t.Fatal("cleanup returned while the delayed reader still held the table")
+	case <-time.After(1150 * time.Millisecond):
+	}
+	if err = tx.Rollback(); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-done:
+	case <-time.After(time.Until(start.Add(2 * time.Second))):
+		t.Fatal("cleanup exceeded cancellation budget")
+	}
+}
+
+// A read may have just committed as its context is cancelled. If the pool
+// reuses that backend, the probe must not wait on its own pg_locks scan.
+func TestReaderDrainReusedConnection(t *testing.T) {
+	l := setup(t)
+	tg := l.s.targets["demo"]
+	var pid int
+	if err := tg.ro.QueryRow("SELECT pg_backend_pid()").Scan(&pid); err != nil {
+		t.Fatal(err)
+	}
+	if err := tg.waitForReader(pid, nil); err != nil {
+		t.Fatal("probe mistook its own locks for the cancelled query", err)
 	}
 }
