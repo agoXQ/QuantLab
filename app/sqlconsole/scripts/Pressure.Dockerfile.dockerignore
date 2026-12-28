@@ -1,0 +1,14 @@
+**
+!go.mod
+!go.sum
+!internal
+internal/**
+!internal/engine
+!internal/console
+internal/*/**
+!internal/engine/*.go
+!internal/console/*.go
+!migrations
+migrations/**
+!migrations/embed.go
+!migrations/*.sql

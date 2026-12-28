@@ -20,7 +20,7 @@ python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
 
 ## 独立压力测试
 
-在本模块目录运行 `python3 -B scripts/pressure.py /path/to/new-output-directory`。输出目录必须尚不存在。使用三个临时 PG16 实例，轮换关闭、只读和短写三种负载，每轮预热两分钟、测量十分钟，共三轮。可加 `--smoke` 做一次短时检查，短测不能用于验收。完整测试会另外启用默认测试集不运行的 TestSQLPressure。
+在本模块目录运行 `python3 -B scripts/pressure.py /path/to/new-output-directory`。输出目录必须尚不存在。默认在 Linux 容器内运行测试程序，每个客户端与其专用 PG16 共享独立的回环网络，数据库没有宿主机端口。客户端与数据库分别限额，PG16 为 1 CPU 和 1 GiB，客户端为 1 CPU 和 256 MiB。添加 `--host-client` 可独立排查宿主机端口转发带来的差异。使用三个临时 PG16 实例，轮换关闭、只读和短写三种负载，每轮预热两分钟、测量十分钟，共三轮。可加 `--smoke` 做一次短时检查，短测不能用于验收。完整测试会另外启用默认测试集不运行的 TestSQLPressure。
 
 逐轮查看 report.json 及各组原始测量文件。业务 p95 恶化或 TPS 下降超过 5%、业务失败、回执数量不一致、连接或持锁超额、残留事务均需调查。隔离对照结果只能反映这组数据和负载。
 
