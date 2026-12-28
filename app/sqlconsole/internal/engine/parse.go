@@ -15,7 +15,7 @@ import (
 // operators, internal aliases and bind positions reach the generated statement.
 type compiler struct {
 	*Plan
-	catalog []Table
+	lookup  TableLookup
 	names   []string
 	refs    []Table
 	outputs map[string][]string
@@ -31,7 +31,16 @@ func require(ok bool, err error) {
 	}
 }
 func allow(ok bool) { require(ok, errUnsupported) }
-func Parse(input string, catalog []Table) (plan *Plan, err error) {
+
+// TableLookup supplies candidates for a single parsed relation. An unqualified
+// name can match multiple schemas. The compiler must still reject ambiguity.
+type TableLookup func(schema, name string) ([]Table, error)
+
+func Parse(input string, catalog []Table) (*Plan, error) {
+	return ParseWithLookup(input, func(string, string) ([]Table, error) { return catalog, nil })
+}
+
+func ParseWithLookup(input string, lookup TableLookup) (plan *Plan, err error) {
 	defer func() {
 		if r := recover(); r != nil {
 			if bad, ok := r.(rejected); ok {
@@ -70,7 +79,7 @@ func Parse(input string, catalog []Table) (plan *Plan, err error) {
 	budget := 2000
 	checkTree(tree.ProtoReflect(), 0, &budget)
 	p := &Plan{}
-	c := compiler{Plan: p, catalog: catalog, outputs: map[string][]string{}, bounds: map[string]int{}}
+	c := compiler{Plan: p, lookup: lookup, outputs: map[string][]string{}, bounds: map[string]int{}}
 	root := tree.Stmts[0].Stmt
 	switch {
 	case root.GetSelectStmt() != nil:
@@ -129,7 +138,9 @@ func alias(i int) string       { return "r" + strconv.Itoa(i) }
 func (c *compiler) relation(r *pg.RangeVar) string {
 	allow(r != nil && r.Catalogname == "" && r.Inh && r.Relpersistence == "p")
 	var t Table
-	for _, candidate := range c.catalog {
+	candidates, err := c.lookup(r.Schemaname, r.Relname)
+	require(err == nil, err)
+	for _, candidate := range candidates {
 		if candidate.Table == r.Relname && (r.Schemaname == "" || r.Schemaname == candidate.Schema) {
 			require(t.Table == "", errDenied)
 			t = candidate

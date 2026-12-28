@@ -74,15 +74,20 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
 	if err != nil {
 		return nil, err
 	}
-	defer tx.Rollback()
+	var pid int
+	defer func() {
+		_ = tx.Rollback()
+		if pid != 0 && ctx.Err() != nil {
+			t.waitForReader(pid)
+		}
+	}()
 	if err = configure(ctx, tx); err != nil {
 		return nil, err
 	}
-	tables, err := catalogFor(ctx, tx, t, t.writable(q.Actor))
-	if err != nil {
+	if pid, err = checkDatabaseRole(ctx, tx, t.Database, ""); err != nil {
 		return nil, err
 	}
-	plan, err := engine.Parse(q.SQL, tables)
+	plan, err := engine.ParseWithLookup(q.SQL, t.lookup(ctx, tx, t.writable(q.Actor)))
 	if err != nil {
 		return nil, err
 	}
@@ -204,4 +209,31 @@ func (t *target) inspect(ctx context.Context, tx *sql.Tx, tab engine.Table, rw, 
 		}
 	}
 	return engine.Table{}, deny
+}
+
+// Cancellation and connection close are asynchronous on the server. Keep the
+// actor slot while checking only this reader's PID on the same target. Never
+// retry the business SQL, acquire extra privileges, or exceed the pool quota.
+const readerLocksSQL = `SELECT EXISTS (SELECT FROM pg_catalog.pg_locks
+ WHERE pid=$1 AND locktype='relation' AND granted)`
+
+func (t *target) waitForReader(pid int) {
+	ctx, cancel := context.WithTimeout(context.Background(), 800*time.Millisecond)
+	defer cancel()
+	conn, err := t.ro.Conn(ctx)
+	if err != nil {
+		return
+	}
+	defer conn.Close()
+	for ctx.Err() == nil {
+		var held bool
+		if err = conn.QueryRowContext(ctx, readerLocksSQL, pid).Scan(&held); err != nil || !held {
+			return
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(10 * time.Millisecond):
+		}
+	}
 }

@@ -112,6 +112,9 @@ func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
 	if e = lock(short, tx, i); e != nil {
 		return false, e
 	}
+	if _, e = checkDatabaseRole(short, tx, t.Database, t.reader); e != nil {
+		return false, e
+	}
 	table, e := t.inspect(short, tx, engine.Table{Table: i.Table, Schema: i.Schema}, true, true)
 	if e != nil || table.OID != i.OID {
 		return false, stale
@@ -180,5 +183,5 @@ func (s *Service) applyIntent(ctx context.Context, q request, t *target, i inten
 	if !ok && state != "UNKNOWN" {
 		return nil, databaseError(err)
 	}
-	return s.history(ctx, q)
+	return s.visibleOperations(ctx, q, &i)
 }

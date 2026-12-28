@@ -90,10 +90,14 @@ func connect(file string, q *quota) (*sql.DB, error) {
 	if q == nil {
 		db = sql.OpenDB(connector)
 		db.SetMaxOpenConns(2)
+		db.SetMaxIdleConns(0)
 	} else {
 		db = sql.OpenDB(limitedConnector{connector, q, dsn})
+		db.SetMaxIdleConns(1)
+		db.SetConnMaxIdleTime(5 * time.Second)
+		db.SetConnMaxLifetime(time.Minute)
+		q.pools = append(q.pools, db)
 	}
-	db.SetMaxIdleConns(0)
 	return db, nil
 }
 func Open(ctx context.Context, c Config) (*Service, error) {
@@ -117,8 +121,11 @@ func Open(ctx context.Context, c Config) (*Service, error) {
 		}
 	}()
 	total := make(chan struct{}, 4)
+	var quotas []*quota
+	var pools []*sql.DB
 	for _, t := range c.Targets {
-		q := &quota{total, make(chan struct{}, 2)}
+		q := &quota{total: total, local: make(chan struct{}, 2)}
+		quotas = append(quotas, q)
 		if t.Generation <= 0 || t.ID == "" || t.Database == "" || t.Env == "" || s.targets[t.ID] != nil {
 			return nil, invalid
 		}
@@ -147,6 +154,10 @@ func Open(ctx context.Context, c Config) (*Service, error) {
 		if t.WriteEnabled && item.rw == nil {
 			return nil, invalid
 		}
+		pools = append(pools, q.pools...)
+	}
+	for _, q := range quotas {
+		q.all = pools
 	}
 	if err = s.publish(ctx); err != nil {
 		return nil, err

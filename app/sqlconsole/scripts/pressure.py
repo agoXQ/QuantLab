@@ -82,14 +82,14 @@ def client_command(binary, instance):
             "--cpus=1", "--memory=256m", "--tmpfs", "/tmp:rw,nosuid,noexec,size=16m,mode=1777",
             "--env", "QL_SQL_TEST_DSN", "--env", "QL_SQL_PRESS_MODE",
             "--env", "QL_SQL_PRESS_ROUND", "--env", "QL_SQL_PRESS_WARMUP",
-            "--env", "QL_SQL_PRESS_DURATION", binary, *flags]
+            "--env", "QL_SQL_PRESS_DURATION", "--env", "QL_SQL_PRESS_START", binary, *flags]
 
 
-def measure(binary, directory, slot, db, number, mode, smoke):
+def measure(binary, directory, slot, db, number, mode, smoke, start):
     instance, dsn = db
     prefix = directory / f"round-{number}-slot-{slot}-{mode}"
     env = dict(os.environ, QL_SQL_TEST_DSN=dsn, QL_SQL_PRESS_MODE=mode,
-               QL_SQL_PRESS_ROUND=str(number), QL_SQL_PRESS_WARMUP="1s" if smoke else "2m",
+               QL_SQL_PRESS_START=str(start), QL_SQL_PRESS_ROUND=str(number), QL_SQL_PRESS_WARMUP="1s" if smoke else "2m",
                QL_SQL_PRESS_DURATION="5s" if smoke else "10m")
     stop = threading.Event()
     with concurrent.futures.ThreadPoolExecutor(1) as sampler:
@@ -115,6 +115,9 @@ def measure(binary, directory, slot, db, number, mode, smoke):
 
 
 def compare(samples):
+    starts = {samples[mode].get("StartUnixMS") for mode in MODES}
+    if len(starts) != 1 or not samples["off"].get("StartUnixMS"):
+        raise RuntimeError("business replay clocks are not aligned")
     baseline = samples["off"]
     if baseline["P95MS"] <= 0 or baseline["TPS"] <= 0:
         raise RuntimeError("invalid baseline")
@@ -148,9 +151,13 @@ def main():
             raise RuntimeError("test instances use different image digests")
         print("Started", ids[0], "smoke" if args.smoke else "full", flush=True)
         for number in range(1, 2 if args.smoke else 4):
+            # The Linux clients share one VM clock. Allow for fixture setup;
+            # a late client fails instead of shifting its replay window.
+            now = time.time() if args.host_client else int(run("docker", "exec", dbs[0][0], "date", "+%s"))
+            start = int(now) + 12
             with concurrent.futures.ThreadPoolExecutor(3) as pool:
                 jobs = [pool.submit(measure, binary, out, slot+1, db, number,
-                                    MODES[(slot + number - 1) % 3], args.smoke)
+                                    MODES[(slot + number - 1) % 3], args.smoke, start)
                         for slot, db in enumerate(dbs)]
                 samples = {m["Mode"]: m for m in (j.result() for j in jobs)}
             compare(samples)

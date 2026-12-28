@@ -121,6 +121,16 @@ func (s *Service) cursor(actor string, started time.Time, id string) string {
 	return value + "." + s.digest("cursor", actor, value)
 }
 func (s *Service) history(ctx context.Context, q request) (object, error) {
+	return s.visibleOperations(ctx, q, nil)
+}
+
+// The immediate write response already has a server-authorized, single-table
+// intent. Resolve only that scope. History and arbitrary status requests must
+// continue to check every grant, including join dependencies.
+func (s *Service) visibleOperations(ctx context.Context, q request, applied *intent) (object, error) {
+	if applied != nil && (q.Path != "confirm" || q.ID != applied.ID || q.Actor != applied.Actor || q.TargetID != applied.Target) {
+		return nil, deny
+	}
 	before := time.Date(9999, 12, 31, 0, 0, 0, 0, time.UTC)
 	lastID := "ffffffff-ffff-ffff-ffff-ffffffffffff"
 	if q.Cursor != "" {
@@ -138,8 +148,8 @@ func (s *Service) history(ctx context.Context, q request) (object, error) {
 	scopes := []string{}
 	grants := []string{}
 	for _, t := range s.targets {
-		if t.allowed(q.Actor) {
-			allowed, err := s.liveGrants(ctx, q.Actor, t)
+		if t.allowed(q.Actor) && (applied == nil || t.ID == applied.Target) {
+			allowed, err := s.liveGrants(ctx, q.Actor, t, applied)
 			if err != nil {
 				return nil, databaseError(err)
 			}
@@ -261,7 +271,7 @@ func (s *Service) grant(actor string, t *target, table engine.Table, op string) 
 	}
 	return s.digest("grant", actor, t.ID, t.Generation, table.Schema, table.Table, table.OID, op, cols, visible)
 }
-func (s *Service) liveGrants(ctx context.Context, actor string, t *target) ([]string, error) {
+func (s *Service) liveGrants(ctx context.Context, actor string, t *target, applied *intent) ([]string, error) {
 	tx, e := t.ro.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if e != nil {
 		return nil, e
@@ -271,7 +281,14 @@ func (s *Service) liveGrants(ctx context.Context, actor string, t *target) ([]st
 		return nil, e
 	}
 	// An operational write freeze must not obscure existing receipts.
-	tables, e := catalogFor(ctx, tx, t, slicesAdmin(t, actor))
+	if e = checkRole(ctx, tx, t.Database); e != nil {
+		return nil, e
+	}
+	var schema, name string
+	if applied != nil {
+		schema, name = applied.Schema, applied.Table
+	}
+	tables, e := t.lookup(ctx, tx, slicesAdmin(t, actor))(schema, name)
 	if e != nil {
 		return nil, e
 	}

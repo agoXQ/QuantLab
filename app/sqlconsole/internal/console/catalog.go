@@ -31,20 +31,32 @@ func safeObject(n string) bool {
 }
 func qualified(a, b string) string { return pq.QuoteIdentifier(a) + "." + pq.QuoteIdentifier(b) }
 func checkRole(ctx context.Context, tx *sql.Tx, name string) error {
+	_, err := checkDatabaseRole(ctx, tx, name, "")
+	return err
+}
+
+// A pooled session outlives the login exchange. Verify current capabilities
+// on every transaction, including the reader used to authorize a preview.
+func checkDatabaseRole(ctx context.Context, tx *sql.Tx, name, role string) (int, error) {
+	var pid int
 	var allowed bool
-	err := tx.QueryRowContext(ctx, `SELECT current_database()=$1 AND NOT pg_is_in_recovery() AND NOT
+	err := tx.QueryRowContext(ctx, `SELECT pg_backend_pid(), current_database()=$1 AND NOT pg_is_in_recovery()
+ AND rolcanlogin AND (rolvaliduntil IS NULL OR rolvaliduntil>clock_timestamp())
+ AND has_database_privilege(r.oid,current_database(),'CONNECT') AND NOT
   (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls OR rolreplication OR
   EXISTS (SELECT 1 FROM pg_auth_members WHERE member=r.oid) OR
   EXISTS (SELECT 1 FROM pg_database WHERE datname=current_database() AND datdba=r.oid))
-  FROM pg_roles r WHERE rolname=current_user`, name).Scan(&allowed)
+  FROM pg_roles r WHERE rolname=COALESCE(NULLIF($2::name,''),current_user)`, name, role).Scan(&pid, &allowed)
 	if err != nil {
-		return err
+		return 0, err
 	}
 	if !allowed {
-		return deny
+		return 0, deny
 	}
-	return nil
+	return pid, nil
 }
+
+var pinSQL = "SELECT structure_version FROM (" + migrations.Pins + ") AS pins WHERE schema_name=$1 AND table_name=$2"
 
 const tableSQL = `SELECT c.oid::bigint,c.relkind::text,
   NOT (c.relhasrules OR c.relispartition OR c.relhastriggers OR c.relrowsecurity
@@ -97,7 +109,7 @@ func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asW
 		return item, err
 	}
 	var version string
-	if err := tx.QueryRowContext(ctx, "SELECT structure_version FROM ("+migrations.Pins+") AS pins WHERE schema_name=$1 AND table_name=$2", rule.Schema, rule.Table).Scan(&version); err != nil {
+	if err := tx.QueryRowContext(ctx, pinSQL, rule.Schema, rule.Table).Scan(&version); err != nil {
 		return item, err
 	}
 	if version != rule.StructureVersion || !slices.Equal(item.PrimaryKey, rule.PrimaryKey) {
@@ -170,20 +182,36 @@ func catalogFor(ctx context.Context, tx *sql.Tx, t *target, admin bool) ([]engin
 	if err := checkRole(ctx, tx, t.Database); err != nil {
 		return nil, err
 	}
-	out := []engine.Table{}
-	for _, rule := range t.Tables {
-		table, err := t.metadata(ctx, tx, rule, admin, false)
-		if err == sql.ErrNoRows {
-			continue
+	return t.lookup(ctx, tx, admin)("", "")
+}
+
+// Only inspect configured candidates. Share results between aliases in this
+// parse, never across requests or with the fresh inspection under table lock.
+func (t *target) lookup(ctx context.Context, tx *sql.Tx, admin bool) engine.TableLookup {
+	seen := make(map[int]engine.Table)
+	return func(schema, name string) ([]engine.Table, error) {
+		out := []engine.Table{}
+		for k, rule := range t.Tables {
+			if (name != "" && name != rule.Table) || (schema != "" && schema != rule.Schema) {
+				continue
+			}
+			table, ok := seen[k]
+			if !ok {
+				var err error
+				table, err = t.metadata(ctx, tx, rule, admin, false)
+				if err == sql.ErrNoRows {
+					table = engine.Table{}
+				} else if err != nil {
+					return nil, err
+				}
+				seen[k] = table
+			}
+			if len(table.Columns) > 0 {
+				out = append(out, table)
+			}
 		}
-		if err != nil {
-			return nil, err
-		}
-		if len(table.Columns) > 0 {
-			out = append(out, table)
-		}
+		return out, nil
 	}
-	return out, nil
 }
 func configure(ctx context.Context, tx *sql.Tx) error {
 	_, err := tx.ExecContext(ctx, `SET LOCAL search_path=pg_catalog; SET LOCAL statement_timeout='3s';

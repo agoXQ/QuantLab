@@ -17,12 +17,14 @@ import (
 // Failure in any independent budget blocks a full run. Pressure numbers are
 // observations, not acceptance evidence when the fixture is shortened.
 type pressureMetrics struct {
+	StartUnixMS                                                int64
 	PeakLockWaiters, ResidualTransactions                      int
 	MaxWaitSampleMS                                            float64
 	Mode                                                       string
 	Round                                                      int
 	WarmupSec, DurationSec                                     float64
 	Requests, Errors                                           int
+	P95DispatchMS, P95RoundTripMS, P95ConsoleMS                float64
 	P95MS, TPS                                                 float64
 	ConsoleRequests, ConsoleErrors, Busy, Commits, ReceiptDiff int
 	PeakTarget, PeakControl                                    int
@@ -77,17 +79,21 @@ func pressurePeriod(t *testing.T, key string, def time.Duration) time.Duration {
 // independent of the console mode. Measure from scheduled start, including lag.
 func businessLoad(l *lab, start time.Time, window time.Duration, done chan<- pressureMetrics) {
 	m := pressureMetrics{}
-	tick := time.NewTicker(20 * time.Millisecond)
-	defer tick.Stop()
+	const period = 20 * time.Millisecond
 	latencies := make([]float64, 0, int(window/(20*time.Millisecond)))
+	dispatch := make([]float64, 0, cap(latencies))
+	roundTrips := make([]float64, 0, cap(latencies))
 	stop := start.Add(window)
-	for now := range tick.C {
-		if !now.Before(stop) {
-			break
-		}
+	// Keep ticker semantics: charge late wakeups to the original due
+	// time, skip whole missed periods and never generate catch-up bursts.
+	for next := start.Add(period); next.Before(stop); {
+		now := next
+		time.Sleep(time.Until(now))
+		next = now.Add(period * (1 + time.Since(now)/period))
 		m.Requests++
 		id := 1000 + (m.Requests*97)%8500
 		ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+		before := time.Now()
 		var err error
 		if m.Requests%8 == 0 {
 			_, err = l.db.ExecContext(ctx, "UPDATE public.demo_note SET note=$1 WHERE id=$2", strconv.Itoa(m.Requests), id)
@@ -102,10 +108,17 @@ func businessLoad(l *lab, start time.Time, window time.Duration, done chan<- pre
 		if err != nil {
 			m.Errors++
 		}
-		latencies = append(latencies, float64(time.Since(now))/float64(time.Millisecond))
+		end := time.Now()
+		// Keep the original scheduled-to-completion percentile as the gate.
+		// Breakdown percentiles are diagnostic only and cannot be subtracted.
+		latencies = append(latencies, float64(end.Sub(now))/float64(time.Millisecond))
+		dispatch = append(dispatch, float64(before.Sub(now))/float64(time.Millisecond))
+		roundTrips = append(roundTrips, float64(end.Sub(before))/float64(time.Millisecond))
 	}
 	m.TPS = float64(m.Requests-m.Errors) / time.Since(start).Seconds()
 	m.P95MS = qlP95(latencies)
+	m.P95DispatchMS = qlP95(dispatch)
+	m.P95RoundTripMS = qlP95(roundTrips)
 	done <- m
 }
 
@@ -200,9 +213,9 @@ func observePools(l *lab, stop <-chan struct{}, done chan<- pressureMetrics) {
 	}
 }
 
-func pressurePhase(l *lab, mode, session string, duration time.Duration) pressureMetrics {
-	m := pressureMetrics{Mode: mode, DurationSec: duration.Seconds()}
-	var hold []float64
+func pressurePhase(l *lab, mode, session string, duration time.Duration, start time.Time) pressureMetrics {
+	m := pressureMetrics{Mode: mode, DurationSec: duration.Seconds(), StartUnixMS: start.UnixMilli()}
+	var hold, service []float64
 	l.s.onLocked = func(d time.Duration) { hold = append(hold, float64(d)/float64(time.Millisecond)) }
 	defer func() { l.s.onLocked = nil }()
 	receiptCount := func() int {
@@ -215,8 +228,8 @@ func pressurePhase(l *lab, mode, session string, duration time.Duration) pressur
 	base := receiptCount()
 	stop := make(chan struct{})
 	pools, done := make(chan pressureMetrics, 1), make(chan pressureMetrics, 1)
+	time.Sleep(time.Until(start))
 	go observePools(l, stop, pools)
-	start := time.Now()
 	go businessLoad(l, start, duration, done)
 	// A single operator at a fixed cadence. No retry on contention or failure.
 	if mode != "off" {
@@ -225,7 +238,9 @@ func pressurePhase(l *lab, mode, session string, duration time.Duration) pressur
 			if time.Since(start) >= duration {
 				break
 			}
+			before := time.Now()
 			pressureConsole(l, session, &m)
+			service = append(service, float64(time.Since(before))/float64(time.Millisecond))
 		}
 	}
 	results := <-done
@@ -234,6 +249,8 @@ func pressurePhase(l *lab, mode, session string, duration time.Duration) pressur
 	m.PeakTarget, m.PeakControl, m.PeakHeapBytes = peaks.PeakTarget, peaks.PeakControl, peaks.PeakHeapBytes
 	m.PeakLockWaiters, m.MaxWaitSampleMS = peaks.PeakLockWaiters, peaks.MaxWaitSampleMS
 	m.Requests, m.Errors, m.TPS, m.P95MS = results.Requests, results.Errors+peaks.Errors, results.TPS, results.P95MS
+	m.P95DispatchMS, m.P95RoundTripMS = results.P95DispatchMS, results.P95RoundTripMS
+	m.P95ConsoleMS = qlP95(service)
 	m.P95LockMS = qlP95(hold)
 	if len(hold) > 0 {
 		m.MaxLockMS = hold[len(hold)-1]
@@ -267,8 +284,15 @@ func TestSQLPressure(t *testing.T) {
 	if mode != "off" {
 		sess = l.open()
 	}
-	pre := pressurePhase(l, mode, sess, warm)
-	result := pressurePhase(l, mode, sess, window)
+	epoch, err := strconv.ParseInt(os.Getenv("QL_SQL_PRESS_START"), 10, 64)
+	clock := time.Now()
+	// Convert once and retain Go's monotonic clock for both phases.
+	start := clock.Add(time.Unix(epoch, 0).Sub(clock))
+	if err != nil || !start.After(clock) || start.Sub(clock) > time.Minute {
+		t.Fatal("missing or late shared start")
+	}
+	pre := pressurePhase(l, mode, sess, warm, start)
+	result := pressurePhase(l, mode, sess, window, start.Add(warm))
 	result.Round, result.WarmupSec = round, warm.Seconds()
 	raw, err := json.Marshal(result)
 	if err != nil {
@@ -360,7 +384,10 @@ func TestPressureRecovery(t *testing.T) {
 // Check the exact reader backend as well as the original whole-table assertion.
 // Receiving a local error is not proof that the remote transaction went away.
 func TestCancelledReaderReleasesTable(t *testing.T) {
-	l := setup(t)
+	checkCancelledReader(t, setup(t))
+}
+
+func checkCancelledReader(t *testing.T, l *lab) {
 	session := l.open()
 	exec(t, l.db, "INSERT INTO public.demo_note SELECT i,'same' FROM generate_series(1000,20999)i; ANALYZE public.demo_note")
 	ctx, cancel := context.WithCancel(context.Background())
@@ -407,4 +434,31 @@ func TestCancelledReaderReleasesTable(t *testing.T) {
 		time.Sleep(time.Millisecond * 15)
 	}
 	t.Logf("request returned at %v, lock gone by %v, positive samples after return %d", released, time.Since(at), samples)
+	if samples != 0 {
+		t.Errorf("reader PID %d still held the table after response", pid)
+	}
+}
+
+func TestPressurePhaseBreakdown(t *testing.T) {
+	l := setup(t)
+	s := l.open()
+	start := time.Now().Add(200 * time.Millisecond)
+	m := pressurePhase(l, "read", s, time.Second, start)
+	if m.StartUnixMS != start.UnixMilli() || m.Requests <= 0 || m.Requests > 49 || time.Since(start) < 980*time.Millisecond {
+		t.Fatal("wrong replay clock or cadence")
+	}
+	raw, e := json.Marshal(m)
+	if e != nil {
+		t.Fatal(e)
+	}
+	var fields map[string]any
+	if e = json.Unmarshal(raw, &fields); e != nil {
+		t.Fatal(e)
+	}
+	for _, key := range []string{"P95DispatchMS", "P95RoundTripMS", "P95ConsoleMS"} {
+		v, ok := fields[key].(float64)
+		if !ok || v <= 0 || (key != "P95ConsoleMS" && v > m.P95MS) {
+			t.Errorf("missing or inconsistent %s", key)
+		}
+	}
 }
