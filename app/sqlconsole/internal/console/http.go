@@ -126,9 +126,20 @@ func (t *target) public(actor string) object {
 
 var codes = map[string]int{"DENIED": 403, "INVALID_SQL": 400, "UNSUPPORTED": 400, "TOO_LARGE": 413, "UNSAFE_WRITE": 422, "WRITE_LIMIT": 422, "BUSY": 409, "PREVIEW_STALE": 409, "CONSTRAINT": 409, "EXPIRED": 409, "CAPACITY": 429, "TIMEOUT": 504, "AUTH_UNAVAILABLE": 503, "TARGET_UNAVAILABLE": 503, "AUDIT_UNAVAILABLE": 503}
 
+const responseLimit = 2 << 20
+
+func successEnvelope(id string, data any) object {
+	return object{"request_id": id, "code": 0, "data": data}
+}
+
+func fitsResponse(id string, data any) bool {
+	b, err := json.Marshal(successEnvelope(id, data))
+	return err == nil && len(b) <= responseLimit
+}
+
 func respond(w http.ResponseWriter, id string, data any, err error) {
 	code := 200
-	out := object{"request_id": id, "code": 0, "data": data}
+	out := successEnvelope(id, data)
 	if err != nil {
 		reason := err.Error()
 		if errors.Is(err, context.DeadlineExceeded) {
@@ -143,7 +154,7 @@ func respond(w http.ResponseWriter, id string, data any, err error) {
 		code = 202
 	}
 	b, e := json.Marshal(out)
-	if e != nil || len(b) > 2<<20 {
+	if e != nil || len(b) > responseLimit {
 		respond(w, id, nil, errors.New("TOO_LARGE"))
 		return
 	}

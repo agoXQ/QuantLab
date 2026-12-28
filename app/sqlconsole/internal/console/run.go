@@ -3,7 +3,6 @@ package console
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine"
@@ -122,7 +121,7 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
 		e.Count = &n
 		e.Elapsed = time.Since(start).Milliseconds()
 		out := object{"operationId": e.ID, "columns": result.Columns, "rows": result.Rows, "returned": n, "truncated": result.Truncated, "elapsedMs": e.Elapsed}
-		if !fits(out) {
+		if !fitsResponse(q.RequestID, out) {
 			return nil, errors.New("TOO_LARGE")
 		}
 		if err = logEvent(ctx, s.ctl, *e); err != nil {
@@ -161,9 +160,6 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
 	if q.Expires.Before(until) {
 		until = q.Expires.UTC()
 	}
-	if !fits(out) {
-		return nil, errors.New("TOO_LARGE")
-	}
 	ctl, err := s.ctl.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, auditDown
@@ -180,6 +176,10 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
 		until = expiry.UTC()
 	}
 	out["expiresAt"] = until
+	// Include the final expiry before persisting a confirmation.
+	if !fitsResponse(q.RequestID, out) {
+		return nil, errors.New("TOO_LARGE")
+	}
 	_, err = ctl.ExecContext(ctx, `INSERT INTO ql_console.intent
  (id,actor,session_hash,policy,target,generation,schema_name,table_name,relation_oid,action,expected,
  request_hash,snapshot_hash,confirmation_hash,state,expires_at,grants)
@@ -191,7 +191,6 @@ func (s *Service) read(ctx context.Context, q request, t *target, e *event) (any
 	}
 	return out, nil
 }
-func fits(x any) bool { b, e := json.Marshal(x); return e == nil && len(b) < (2<<20)-512 }
 func (s *Service) snapshot(p *engine.Plan, changes []engine.Change, versions []string) string {
 	return s.digest("snapshot", p.Op, fmt.Sprintf("%#v", p.Tables), p.Bindings(), changes, versions)
 }
