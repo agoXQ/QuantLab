@@ -124,6 +124,33 @@ func (i *JWTIssuer) Issue(userID int64) (appUser.TokenPair, error) {
 // kind selects which audience the token must carry; pass an empty
 // string to skip the audience check (useful in tests).
 func (i *JWTIssuer) Verify(token string, kind TokenKind) (int64, error) {
+	id, _, err := i.verifyClaims(token, kind)
+	return id, err
+}
+
+// AccessIdentity is derived from the authenticated claims of one access
+// token. Callers may bind short-lived grants to its ID without storing a bearer.
+type AccessIdentity struct {
+	UserID    int64
+	TokenID   string
+	ExpiresAt time.Time
+	Issuer    string
+}
+
+// VerifyAccessIdentity additionally requires the configured issuer, a unique
+// token ID and an explicit deadline. Verify retains its legacy semantics.
+func (i *JWTIssuer) VerifyAccessIdentity(raw string) (AccessIdentity, error) {
+	id, claims, err := i.verifyClaims(raw, KindAccess)
+	if err != nil {
+		return AccessIdentity{}, err
+	}
+	if claims.Issuer != i.cfg.Issuer || claims.ID == "" || claims.ExpiresAt == nil {
+		return AccessIdentity{}, userErr.ErrTokenInvalid
+	}
+	return AccessIdentity{UserID: id, TokenID: claims.ID, ExpiresAt: claims.ExpiresAt.Time, Issuer: claims.Issuer}, nil
+}
+
+func (i *JWTIssuer) verifyClaims(token string, kind TokenKind) (int64, *jwt.RegisteredClaims, error) {
 	parsed, err := jwt.ParseWithClaims(token, &jwt.RegisteredClaims{}, func(t *jwt.Token) (any, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
 			return nil, userErr.ErrTokenInvalid
@@ -137,22 +164,22 @@ func (i *JWTIssuer) Verify(token string, kind TokenKind) (int64, error) {
 	})
 	if err != nil {
 		if isExpired(err) {
-			return 0, userErr.ErrTokenExpired
+			return 0, nil, userErr.ErrTokenExpired
 		}
-		return 0, userErr.ErrTokenInvalid
+		return 0, nil, userErr.ErrTokenInvalid
 	}
 	claims, ok := parsed.Claims.(*jwt.RegisteredClaims)
 	if !ok || !parsed.Valid {
-		return 0, userErr.ErrTokenInvalid
+		return 0, nil, userErr.ErrTokenInvalid
 	}
 	if kind != "" && !audienceMatches(claims.Audience, string(kind)) {
-		return 0, userErr.ErrTokenInvalid
+		return 0, nil, userErr.ErrTokenInvalid
 	}
 	id, err := strconv.ParseInt(claims.Subject, 10, 64)
 	if err != nil || id <= 0 {
-		return 0, userErr.ErrTokenInvalid
+		return 0, nil, userErr.ErrTokenInvalid
 	}
-	return id, nil
+	return id, claims, nil
 }
 
 func (i *JWTIssuer) signClaims(now time.Time, userID int64, kind string, ttl time.Duration) (string, error) {

@@ -1,0 +1,193 @@
+package console
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine"
+	"github.com/agoXQ/QuantLab/app/sqlconsole/migrations"
+	"github.com/lib/pq"
+	"slices"
+	"strings"
+)
+
+var deny = errors.New("DENIED")
+var unsafeWrite = errors.New("UNSAFE_WRITE")
+var targetDown = errors.New("TARGET_UNAVAILABLE")
+var auditDown = errors.New("AUDIT_UNAVAILABLE")
+var stale = errors.New("PREVIEW_STALE")
+var busyErr = errors.New("BUSY")
+
+func safeObject(n string) bool {
+	if !ident.MatchString(n) || strings.HasPrefix(n, "pg_") {
+		return false
+	}
+	for _, s := range []string{"password", "passwd", "credential", "token", "secret", "api_key", "private_key", "audit", "permission", "account", "app_user", "ql_console", "information_schema", "auth", "session", "user_role"} {
+		if strings.Contains(n, s) {
+			return false
+		}
+	}
+	return true
+}
+func qualified(a, b string) string { return pq.QuoteIdentifier(a) + "." + pq.QuoteIdentifier(b) }
+func checkRole(ctx context.Context, tx *sql.Tx, name string) error {
+	var allowed bool
+	err := tx.QueryRowContext(ctx, `SELECT current_database()=$1 AND NOT pg_is_in_recovery() AND NOT
+  (rolsuper OR rolcreaterole OR rolcreatedb OR rolbypassrls OR rolreplication OR
+  EXISTS (SELECT 1 FROM pg_auth_members WHERE member=r.oid) OR
+  EXISTS (SELECT 1 FROM pg_database WHERE datname=current_database() AND datdba=r.oid))
+  FROM pg_roles r WHERE rolname=current_user`, name).Scan(&allowed)
+	if err != nil {
+		return err
+	}
+	if !allowed {
+		return deny
+	}
+	return nil
+}
+
+const tableSQL = `SELECT c.oid::bigint,c.relkind::text,
+  NOT (c.relhasrules OR c.relispartition OR c.relhastriggers OR c.relrowsecurity
+  OR EXISTS(SELECT 1 FROM pg_inherits WHERE inhparent=c.oid OR inhrelid=c.oid)
+  OR EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid=c.oid AND contype NOT IN ('p','u','n'))
+  OR EXISTS(SELECT 1 FROM pg_index i JOIN pg_class ic ON ic.oid=i.indexrelid
+    JOIN pg_am am ON am.oid=ic.relam WHERE i.indrelid=c.oid AND
+    (i.indexprs IS NOT NULL OR i.indpred IS NOT NULL OR am.amname!='btree'
+     OR EXISTS (SELECT 1 FROM pg_opclass oc WHERE oc.oid=ANY(i.indclass) AND oc.opcnamespace<>11)))),
+  COALESCE((SELECT array_agg(a.attname::text ORDER BY k.ord)
+    FROM pg_constraint p CROSS JOIN LATERAL unnest(p.conkey) WITH ORDINALITY k(attnum,ord)
+    JOIN pg_attribute a ON a.attrelid=p.conrelid AND a.attnum=k.attnum
+    WHERE p.contype='p' AND p.conrelid=c.oid AND NOT p.condeferrable),'{}')
+ FROM pg_class c JOIN pg_namespace ns ON ns.oid=c.relnamespace
+ WHERE ns.nspname=$1 AND c.relname=$2 AND c.relkind='r' AND NOT c.relrowsecurity AND NOT c.relispartition
+ AND NOT c.relhasrules AND c.relpersistence='p' AND c.relowner<>current_user::regrole
+ AND has_schema_privilege(ns.oid,'USAGE') AND has_schema_privilege($3::name, ns.oid,'USAGE') AND current_user=$4::name`
+const columnSQL = `SELECT a.attname,t.typname,a.atttypmod,a.attnotnull,
+ a.attidentity<>'' OR CASE WHEN a.atthasdef AND $2::text<>'' THEN EXISTS (
+ SELECT 1 FROM pg_attrdef d JOIN pg_depend dep ON dep.objid=d.oid AND dep.classid='pg_attrdef'::regclass
+ JOIN pg_class seq ON seq.oid=dep.refobjid AND dep.refclassid='pg_class'::regclass
+ JOIN pg_depend owned ON owned.classid='pg_class'::regclass AND owned.objid=seq.oid
+ WHERE d.adrelid=a.attrelid AND d.adnum=a.attnum AND seq.relkind='S' AND owned.deptype='a'
+ AND owned.refclassid='pg_class'::regclass AND owned.refobjid=a.attrelid AND owned.refobjsubid=a.attnum
+ AND pg_get_expr(d.adbin,d.adrelid)=format('nextval(%L::regclass)',seq.oid::regclass::text)
+ AND CASE WHEN seq.relkind='S' THEN has_sequence_privilege($2::name,seq.oid,'USAGE') ELSE false END
+ ) ELSE false END,a.atthasdef,a.attgenerated<>'',
+ has_column_privilege(a.attrelid,a.attnum,'SELECT') AND has_column_privilege($3::name,a.attrelid,a.attnum,'SELECT'),
+ CASE WHEN $2::text='' THEN false ELSE has_column_privilege($2::name,a.attrelid,a.attnum,'SELECT')
+ AND has_schema_privilege($2::name,$4,'USAGE') END,
+ CASE WHEN $2::text='' THEN false ELSE a.attidentity<>'a' AND has_column_privilege($2::name,a.attrelid,a.attnum,'INSERT') AND has_column_privilege($2::name,a.attrelid,a.attnum,'SELECT') END,
+ CASE WHEN $2::text='' THEN false ELSE has_column_privilege($2::name,a.attrelid,a.attnum,'UPDATE') AND has_column_privilege($2::name,a.attrelid,a.attnum,'SELECT') END,
+ t.typnamespace=11 AND t.typtype='b' AND
+   (a.attcollation=0 OR EXISTS (SELECT 1 FROM pg_collation c WHERE c.oid=a.attcollation AND c.collnamespace=11 AND c.collisdeterministic))
+ FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
+ WHERE a.attrelid=$1 AND a.attnum>0 AND NOT a.attisdropped ORDER BY a.attnum`
+
+func (t *target) metadata(ctx context.Context, tx *sql.Tx, rule Rule, write, asWriter bool) (engine.Table, error) {
+	item := engine.Table{Schema: rule.Schema, Table: rule.Table, Actions: []string{"SELECT"}, PrimaryKey: []string{}}
+	var safe bool
+	var kind string
+	if !safeObject(rule.Schema) || !safeObject(rule.Table) {
+		return item, deny
+	}
+	role := t.reader
+	if asWriter {
+		role = t.writer
+	}
+	if err := tx.QueryRowContext(ctx, tableSQL, rule.Schema, rule.Table, t.reader, role).Scan(&item.OID, &kind, &safe, pq.Array(&item.PrimaryKey)); err != nil {
+		return item, err
+	}
+	var version string
+	if err := tx.QueryRowContext(ctx, "SELECT structure_version FROM ("+migrations.Pins+") AS pins WHERE schema_name=$1 AND table_name=$2", rule.Schema, rule.Table).Scan(&version); err != nil {
+		return item, err
+	}
+	if version != rule.StructureVersion || !slices.Equal(item.PrimaryKey, rule.PrimaryKey) {
+		return item, sql.ErrNoRows
+	}
+	rows, err := tx.QueryContext(ctx, columnSQL, item.OID, t.writer, t.reader, rule.Schema)
+	if err != nil {
+		return item, err
+	}
+	defer rows.Close()
+	canWrite := write && safe && len(item.PrimaryKey) > 0
+	ins, upd := false, false
+	for rows.Next() {
+		var c engine.Column
+		var def, generated, read, writerRead, insert, update, builtin bool
+		if err := rows.Scan(&c.Name, &c.Type, &c.TypeMod, &c.NotNull, &c.Generated, &def, &generated, &read, &writerRead, &insert, &update, &builtin); err != nil {
+			return item, err
+		}
+		if !builtin || !slices.Contains([]string{"int2", "int4", "int8", "numeric", "text", "varchar", "bool", "date", "timestamp", "timestamptz", "uuid", "float4", "float8"}, c.Type) || !safeObject(c.Name) || !read || !slices.Contains(rule.Read, c.Name) || generated {
+			item.Partial = true
+			canWrite = false
+			continue
+		}
+		if !writerRead || (def && !c.Generated) || (c.Generated && !slices.Contains(item.PrimaryKey, c.Name)) || strings.HasPrefix(c.Type, "float") {
+			canWrite = false
+		}
+		c.Insertable = slices.Contains(rule.Insert, c.Name) && insert
+		c.Updatable = slices.Contains(rule.Update, c.Name) && update && !slices.Contains(item.PrimaryKey, c.Name) && !c.Generated
+		ins = ins || c.Insertable
+		upd = upd || c.Updatable
+		item.Columns = append(item.Columns, c)
+	}
+	if err := rows.Err(); err != nil {
+		return item, err
+	}
+	for _, pk := range item.PrimaryKey {
+		if !slices.ContainsFunc(item.Columns, func(c engine.Column) bool { return c.Name == pk }) {
+			item.PrimaryKey = []string{}
+			canWrite = false
+			break
+		}
+	}
+	if canWrite {
+		if ins {
+			item.Actions = append(item.Actions, "INSERT")
+		}
+		if upd {
+			item.Actions = append(item.Actions, "UPDATE")
+		}
+		if rule.Delete {
+			del := true
+			if t.writer != "" {
+				if err := tx.QueryRowContext(ctx, "SELECT has_table_privilege($2::name,$1::oid,'DELETE')", item.OID, t.writer).Scan(&del); err != nil {
+					return item, err
+				}
+			}
+			if del {
+				item.Actions = append(item.Actions, "DELETE")
+			}
+		}
+	} else {
+		for i := range item.Columns {
+			item.Columns[i].Insertable = false
+			item.Columns[i].Updatable = false
+		}
+	}
+	return item, nil
+}
+func catalogFor(ctx context.Context, tx *sql.Tx, t *target, admin bool) ([]engine.Table, error) {
+	if err := checkRole(ctx, tx, t.Database); err != nil {
+		return nil, err
+	}
+	out := []engine.Table{}
+	for _, rule := range t.Tables {
+		table, err := t.metadata(ctx, tx, rule, admin, false)
+		if err == sql.ErrNoRows {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		if len(table.Columns) > 0 {
+			out = append(out, table)
+		}
+	}
+	return out, nil
+}
+func configure(ctx context.Context, tx *sql.Tx) error {
+	_, err := tx.ExecContext(ctx, `SET LOCAL search_path=pg_catalog; SET LOCAL statement_timeout='3s';
+ SET LOCAL lock_timeout='100ms'; SET LOCAL client_connection_check_interval='100ms'; SET LOCAL idle_in_transaction_session_timeout='2s';
+ SET LOCAL DateStyle='ISO, YMD'; SET LOCAL TIME ZONE 'UTC'; SET LOCAL max_parallel_workers_per_gather=0`)
+	return err
+}
