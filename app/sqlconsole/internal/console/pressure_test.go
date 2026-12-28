@@ -23,13 +23,30 @@ type pressureMetrics struct {
 	Mode                                                       string
 	Round                                                      int
 	WarmupSec, DurationSec                                     float64
-	Requests, Errors                                           int
+	Requests, Errors, BusinessErrors, ObserverErrors           int
+	MaxLockEndUnixMS                                           int64
+	MaxDispatchMS                                              float64
 	P95DispatchMS, P95RoundTripMS, P95ConsoleMS                float64
 	P95MS, TPS                                                 float64
 	ConsoleRequests, ConsoleErrors, Busy, Commits, ReceiptDiff int
 	PeakTarget, PeakControl                                    int
 	PeakHeapBytes                                              uint64
 	MaxLockMS, P95LockMS                                       float64
+}
+
+func (m *pressureMetrics) recordErrors(business, observer int) {
+	m.BusinessErrors, m.ObserverErrors = business, observer
+	m.Errors = business + observer
+}
+
+// The interval includes the attempt to acquire the lock and driver cleanup.
+// Timestamp the upper bound for correlation without recording SQL or rows.
+func (m *pressureMetrics) recordLock(elapsed time.Duration) float64 {
+	ms := float64(elapsed) / float64(time.Millisecond)
+	if ms > m.MaxLockMS {
+		m.MaxLockMS, m.MaxLockEndUnixMS = ms, time.Now().UnixMilli()
+	}
+	return ms
 }
 
 func TestPressureBudget(t *testing.T) {
@@ -118,6 +135,9 @@ func businessLoad(l *lab, start time.Time, window time.Duration, done chan<- pre
 	m.TPS = float64(m.Requests-m.Errors) / time.Since(start).Seconds()
 	m.P95MS = qlP95(latencies)
 	m.P95DispatchMS = qlP95(dispatch)
+	if len(dispatch) > 0 {
+		m.MaxDispatchMS = dispatch[len(dispatch)-1]
+	}
 	m.P95RoundTripMS = qlP95(roundTrips)
 	done <- m
 }
@@ -213,10 +233,14 @@ func observePools(l *lab, stop <-chan struct{}, done chan<- pressureMetrics) {
 	}
 }
 
+func seedPressure(l *lab) {
+	exec(l.t, l.db, "INSERT INTO public.demo_note SELECT i,repeat('x',64) FROM generate_series(1000,10999) i; ANALYZE public.demo_note")
+}
+
 func pressurePhase(l *lab, mode, session string, duration time.Duration, start time.Time) pressureMetrics {
 	m := pressureMetrics{Mode: mode, DurationSec: duration.Seconds(), StartUnixMS: start.UnixMilli()}
 	var hold, service []float64
-	l.s.onLocked = func(d time.Duration) { hold = append(hold, float64(d)/float64(time.Millisecond)) }
+	l.s.onLocked = func(d time.Duration) { hold = append(hold, m.recordLock(d)) }
 	defer func() { l.s.onLocked = nil }()
 	receiptCount := func() int {
 		var count int
@@ -248,13 +272,12 @@ func pressurePhase(l *lab, mode, session string, duration time.Duration, start t
 	peaks := <-pools
 	m.PeakTarget, m.PeakControl, m.PeakHeapBytes = peaks.PeakTarget, peaks.PeakControl, peaks.PeakHeapBytes
 	m.PeakLockWaiters, m.MaxWaitSampleMS = peaks.PeakLockWaiters, peaks.MaxWaitSampleMS
-	m.Requests, m.Errors, m.TPS, m.P95MS = results.Requests, results.Errors+peaks.Errors, results.TPS, results.P95MS
+	m.Requests, m.TPS, m.P95MS = results.Requests, results.TPS, results.P95MS
+	m.recordErrors(results.Errors, peaks.Errors)
+	m.MaxDispatchMS = results.MaxDispatchMS
 	m.P95DispatchMS, m.P95RoundTripMS = results.P95DispatchMS, results.P95RoundTripMS
 	m.P95ConsoleMS = qlP95(service)
 	m.P95LockMS = qlP95(hold)
-	if len(hold) > 0 {
-		m.MaxLockMS = hold[len(hold)-1]
-	}
 	m.ReceiptDiff = receiptCount() - base - m.Commits
 	if err := l.db.QueryRow(`SELECT count(*) FROM pg_stat_activity WHERE datname=current_database()
  AND pid<>pg_backend_pid() AND xact_start IS NOT NULL`).Scan(&m.ResidualTransactions); err != nil {
@@ -277,7 +300,7 @@ func TestSQLPressure(t *testing.T) {
 	warm := pressurePeriod(t, "QL_SQL_PRESS_WARMUP", 2*time.Minute)
 	window := pressurePeriod(t, "QL_SQL_PRESS_DURATION", 10*time.Minute)
 	l := setup(t)
-	exec(t, l.db, "INSERT INTO public.demo_note SELECT i,repeat('x',64) FROM generate_series(1000,10999) i; ANALYZE public.demo_note")
+	seedPressure(l)
 	l.s.cfg.Enabled = mode != "off"
 	l.s.targets["demo"].WriteEnabled = mode == "write"
 	var sess string
@@ -441,10 +464,11 @@ func checkCancelledReader(t *testing.T, l *lab) {
 
 func TestPressurePhaseBreakdown(t *testing.T) {
 	l := setup(t)
+	seedPressure(l)
 	s := l.open()
 	start := time.Now().Add(200 * time.Millisecond)
 	m := pressurePhase(l, "read", s, time.Second, start)
-	if m.StartUnixMS != start.UnixMilli() || m.Requests <= 0 || m.Requests > 49 || time.Since(start) < 980*time.Millisecond {
+	if !m.valid() || m.MaxDispatchMS < m.P95DispatchMS || m.StartUnixMS != start.UnixMilli() || m.Requests <= 0 || m.Requests > 49 || time.Since(start) < 980*time.Millisecond {
 		t.Fatal("wrong replay clock or cadence")
 	}
 	raw, e := json.Marshal(m)
@@ -459,6 +483,32 @@ func TestPressurePhaseBreakdown(t *testing.T) {
 		v, ok := fields[key].(float64)
 		if !ok || v <= 0 || (key != "P95ConsoleMS" && v > m.P95MS) {
 			t.Errorf("missing or inconsistent %s", key)
+		}
+	}
+}
+
+// Keep the combined gate while distinguishing an observer timeout from a
+// failed business operation. Durations cover client-side cleanup too.
+func TestPressureWriteBreakdown(t *testing.T) {
+	m := pressureMetrics{Mode: "write", Requests: 10, Commits: 1, ConsoleRequests: 1}
+	m.recordLock(500 * time.Millisecond)
+	end := m.MaxLockEndUnixMS
+	m.recordLock(time.Millisecond)
+	if end == 0 || m.MaxLockEndUnixMS != end || m.MaxLockMS != 500 || !m.valid() {
+		t.Fatal("lost maximum", m)
+	}
+	m.recordErrors(1, 2)
+	if m.Errors != 3 || m.BusinessErrors != 1 || m.ObserverErrors != 2 || m.valid() {
+		t.Fatal("lost error attribution", m)
+	}
+	raw, err := json.Marshal(m)
+	var fields map[string]any
+	if err != nil || json.Unmarshal(raw, &fields) != nil {
+		t.Fatal("invalid pressure metrics")
+	}
+	for _, key := range []string{"BusinessErrors", "ObserverErrors", "MaxLockEndUnixMS", "MaxDispatchMS"} {
+		if _, ok := fields[key].(float64); !ok {
+			t.Errorf("missing pressure diagnostic %s", key)
 		}
 	}
 }

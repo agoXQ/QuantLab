@@ -82,7 +82,12 @@ func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
 		return false, e
 	}
 	var lockStart time.Time
+	var timer *time.Timer
 	defer func() {
+		// Keep the watchdog armed until deferred Rollback has returned.
+		if timer != nil {
+			timer.Stop()
+		}
 		if s.onLocked != nil && !lockStart.IsZero() {
 			s.onLocked(time.Since(lockStart))
 		}
@@ -101,10 +106,9 @@ func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
 	const lockWindow = 300 * time.Millisecond
 	short, stop := context.WithTimeout(ctx, lockWindow)
 	defer stop()
-	// Commit has no context parameter. Also cancel the owning transaction if
+	// Commit and Rollback have no context parameter. Also cancel the owning transaction if
 	// the lock budget expires while the driver is waiting for the server.
-	timer := time.AfterFunc(lockWindow, cancel)
-	defer timer.Stop()
+	timer = time.AfterFunc(lockWindow, cancel)
 	if _, e = tx.ExecContext(short, "SET LOCAL statement_timeout='250ms'; SET LOCAL idle_in_transaction_session_timeout='300ms'"); e != nil {
 		return false, e
 	}
