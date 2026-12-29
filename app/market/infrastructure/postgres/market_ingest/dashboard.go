@@ -105,7 +105,13 @@ const sectorLabel = `
   AND f.trade_date=p.trade_date AND f.code=p.ts_code`
 
 func (d Dashboard) Sectors(ctx context.Context, date string) (json.RawMessage, error) {
-	return d.query(ctx, snapshotDate+`
+	return d.query(ctx, `
+	WITH selected AS (
+		SELECT coalesce(nullif($1,'')::date, (
+			SELECT max(trade_date) FROM market_ingest.sector_daily
+			WHERE source='daoshare'
+		)) AS day
+	)
 	SELECT jsonb_build_object('date',s.day,'source','daoshare','updated_at',b.last_success_at,
 		'status',coalesce(b.status,'missing'),
 		'items',coalesce((SELECT jsonb_agg(to_jsonb(q) ORDER BY q.pct_chg DESC NULLS LAST,q.code)
@@ -115,7 +121,13 @@ func (d Dashboard) Sectors(ctx context.Context, date string) (json.RawMessage, e
 }
 
 func (d Dashboard) Sector(ctx context.Context, date, code string) (json.RawMessage, error) {
-	return d.query(ctx, snapshotDate+`
+	return d.query(ctx, `
+	WITH selected AS (
+		SELECT coalesce(nullif($1,'')::date, (
+			SELECT max(trade_date) FROM market_ingest.sector_daily
+			WHERE source='daoshare' AND ts_code=$2
+		)) AS day
+	)
 	SELECT jsonb_build_object('date',s.day,'source','daoshare',
 		'sector',(SELECT to_jsonb(q) FROM (SELECT `+sectorColumns+`
 			FROM market_ingest.sector_daily p `+sectorLabel+`
@@ -136,7 +148,18 @@ func (d Dashboard) Sector(ctx context.Context, date, code string) (json.RawMessa
 }
 
 func (d Dashboard) ETFs(ctx context.Context, date, index string) (json.RawMessage, error) {
-	return d.query(ctx, snapshotDate+`, catalogue AS (
+	// Pick a day with a listed ETF before applying the optional index filter.
+	return d.query(ctx, `
+	WITH selected AS (
+		SELECT coalesce(nullif($1,'')::date, (
+			SELECT p.trade_date FROM market_ingest.daily_price p
+			WHERE p.source='daoshare' AND p.dataset='fund_daily'
+				AND EXISTS (SELECT 1 FROM market_ingest.security_reference r
+					WHERE r.source=p.source AND r.dataset='etf_basic' AND r.ts_code=p.ts_code
+						AND (r.list_date IS NULL OR r.list_date<=p.trade_date))
+			ORDER BY p.trade_date DESC LIMIT 1
+		)) AS day
+	), catalogue AS (
 		SELECT DISTINCT ON (r.ts_code) r.ts_code,r.name,r.index_code,r.index_name
 		FROM market_ingest.security_reference r CROSS JOIN selected s WHERE source='daoshare' AND dataset='etf_basic'
 			AND (r.list_date IS NULL OR r.list_date<=s.day)
