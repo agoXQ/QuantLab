@@ -1,0 +1,18 @@
+✔ latest close follows the overview without pinning a date at 656px (2008.92925ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2131.792667ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1125.15325ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3181.074833ms)
+✔ other market views ignore the cached close at 656px (1612.12075ms)
+✔ latest close follows the overview without pinning a date at 1280px (1518.500875ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (2311.310125ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1138.122ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3126.884083ms)
+✔ other market views ignore the cached close at 1280px (1608.472958ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20134.132166

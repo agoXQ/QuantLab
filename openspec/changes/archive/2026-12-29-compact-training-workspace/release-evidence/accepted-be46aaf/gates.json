@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "change": "compact-training-workspace",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户确认 PRD v2 及 preview.html 0fd56346，原文「这个可以，K线训练页面就按这版原型来，需求确认，继续做技术设计和任务拆分。」",
+      "scope": "7a2fba3d7047265be74447465ed30861370f41a656a913d969aa3f34ca3e6f9d"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户确认 TD v1 和 9 项任务，原文「技术方案和任务拆分确认，就按这版方案开始开发吧。」",
+      "scope": "1ba1ab08fb566b962ae84a67591c66b544e46a0f257d56c58376035566ce2576"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项及对应测试脚本"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项及对应测试脚本"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项及对应测试脚本"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项及对应测试脚本"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项及对应测试脚本"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项及对应测试脚本、3.2 遮挡复验"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项及对应测试脚本"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项及对应测试脚本"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项及对应测试脚本"
+    }
+  },
+  "checks": {
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-18": "pass",
+    "AC-24": "pass",
+    "AC-25": "pass",
+    "unit": "pass",
+    "training-quote": "pass",
+    "training-workspace": "pass",
+    "training-panes": "pass",
+    "chart": "pass",
+    "chart-status": "pass",
+    "legacy-chart": "pass",
+    "listener-stability": "pass",
+    "lint": "pass",
+    "build": "pass",
+    "forward-dist": "pass",
+    "training-dist-preview": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "be46aafb608311418183bedfdba413f494e1f881",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "export TRAINING_URL=http://127.0.0.1:5297 && node scripts/training-panes.browser.cjs && node scripts/training-quote.browser.cjs && node scripts/training-workspace.browser.cjs && node scripts/chart.browser.mjs && node scripts/chart-status.browser.mjs && npm run lint && node --test scripts/*.test.mjs",
+      "buildCommand": "npm run build && tar -czf training-be46aaf.tar.gz -C dist .",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "training-be46aaf.tar.gz",
+      "artifact": "6009d33f2c803159458e83b0b07512a0126c1e8583d45f35686a124a2881fd81"
+    }
+  }
+}

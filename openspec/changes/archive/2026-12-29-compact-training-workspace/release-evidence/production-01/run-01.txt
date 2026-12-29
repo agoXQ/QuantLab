@@ -1,0 +1,45 @@
+2026-12-29T21:03:42+08:00 HTTPS pages match 745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb health ok
+OLD_READY
+2026-12-29T21:03:47+08:00 locked install and release
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-29T21:03:47+08:00 pre free bytes /var/www/quantlab 8617324544
+2026-12-29T21:03:47+08:00 pre free bytes /opt/quantlab/backups 8617324544
+2026-12-29T21:03:48+08:00 dashboard metrics ok
+2026-12-29T21:03:48+08:00 BASE /var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446 745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb
+BASE_OK
+2026-12-29T21:03:50+08:00 QuantLab old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=aa036e76fca6d45c96132a775e932aebd0a2df6d reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d
+2026-12-29T21:03:52+08:00 QuantLab-FE old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=fc4f1eaf40161d151210ff0f26e128734a96cbf8 reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6
+2026-12-29T21:03:53+08:00 Change 'compact-training-workspace' is valid
+2026-12-29T21:03:53+08:00 prepare-release PASS 613a30fbf664832f69f816baee61c2ac0ec94c30ac17283f9359014b7362a42b
+2026-12-29T21:03:54+08:00 production PASS c6491cf189e7e8d22bdbeb8b7208f60d0b2c9d09f4415a36e5bace5be53601c7
+2026-12-29T21:03:54+08:00 VERIFIED BACKUP /opt/quantlab/backups/web-training-fc4f1ea-01:64514:1311910 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446
+SEND_PACKAGE
+2026-12-29T21:03:55+08:00 in-memory original 1365260 b7925ab3257b4efe675dc786e8ce8f9b04a0f51dea35b557972c7b42b4b566b3
+2026-12-29T21:03:55+08:00 new directory /var/www/quantlab/releases/web-training-fc4f1ea-01:64514:2503889
+2026-12-29T21:03:55+08:00 STAGED 8cbb9c7d3e4cae07315501432a4daae37dd0b65f901aa6ded1eb16b361966257 a53b7cc18acdb628663c90fd16d2198f675db32499adfceb92c904fe9ebcbf63
+2026-12-29T21:03:56+08:00 dashboard metrics ok
+STAGED_OK
+2026-12-29T21:03:56+08:00 staged original and verified rollback target
+2026-12-29T21:03:56+08:00 SWITCHED /var/www/quantlab/releases/web-training-fc4f1ea-01
+VERIFY_WEB
+2026-12-29T21:03:56+08:00 HTTPS pages match a53b7cc18acdb628663c90fd16d2198f675db32499adfceb92c904fe9ebcbf63 health ok
+2026-12-29T21:04:05+08:00 Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Old tab lazy-loaded previous training JS
+Refreshed at /trainings, 656x665 193 px, quote 17.82 to 18.59 to 17.82
+Order price 17.82, draft 20 x 2 retained at 18.30, no submission
+Mobile, 4 panes and retained main position OK. HTML/JS/CSS verified: 48 unique. Errors []
+2026-12-29T21:04:13+08:00 overview 2026-12-29 breadth 2026-12-24 rows 4
+funds 2026-12-29 inflow page 2 of 229 rank 13 verified
+funds 2026-12-29 outflow page 2 of 321 rank 13 verified
+public markets PASS 5287 ms
+2026-12-29T21:04:13+08:00 HTTPS pages match a53b7cc18acdb628663c90fd16d2198f675db32499adfceb92c904fe9ebcbf63 health ok
+2026-12-29T21:04:14+08:00 dashboard metrics ok
+2026-12-29T21:04:14+08:00 PRODUCTION_OK /var/www/quantlab/releases/web-training-fc4f1ea-01 3955808bf0e001b106664d1c0e0596a30db9065a29a8d7b12f12e596f9a77c22 post free bytes 8689545216
+2026-12-29T21:04:14+08:00 All release checks passed

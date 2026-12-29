@@ -1,0 +1,11 @@
+v26.9.0
+11.19.1
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 6s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K 线训练 · 紧凑布局样稿</title>
+<style>
+:root {
+  color-scheme:dark;
+  --base:#0d151f; --panel:#141e2b; --soft:#1b2939; --line:#293749; --grid:#202e3d;
+  --ink:#edf4fc; --muted:#a1b2c7; --faint:#8598b0; --blue:#83b6ff; --gold:#ffc659;
+  --cyan:#4ec9ff; --positive:#27d5a0; --negative:#ff687c;
+  --up:#1bce96; --down:#f55c70;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--base); color:var(--ink); font:13px/1.3 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased;
+}
+button {
+  display:inline-flex; justify-content:center; align-items:center; gap:5px; flex:none;
+  border:1px solid transparent; border-radius:6px; background:transparent; color:inherit;
+  padding:0 8px; min-height:28px; font:inherit; font-weight:550; cursor:pointer; touch-action:manipulation; white-space:nowrap;
+}
+button:hover:enabled {background-color:#24354b; color:white}
+button:active:enabled {filter:brightness(.9)}
+button:focus-visible {outline:2px solid var(--cyan); outline-offset:-2px}
+button:disabled {cursor:default; opacity:.48}
+button[aria-pressed=true],button[aria-expanded=true] {background:#1b3b3a; color:#57edbf; border-color:#267865}
+.icon {width:16px;height:16px;vertical-align:middle;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon.drop {width:11px;height:11px;stroke-width:2.3}
+.iconButton {padding:0;width:30px;color:var(--muted)}
+.row {display:flex;align-items:center}
+.grow {flex:1}
+.gap {gap:6px}
+.muted {color:var(--muted)}
+.gain {color:var(--positive)}
+.loss {color:var(--negative)}
+#app {height:100dvh;min-height:440px;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+header {background:var(--panel);min-height:40px;gap:12px;border-bottom:1px solid var(--line);padding:0 10px 0 6px;white-space:nowrap}
+header b {font-size:13px;font-weight:600}
+header .day {margin-left:-6px}
+#phase {display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#50e4b7}
+#phase:before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#back {color:var(--ink)}
+#back svg {width:19px;height:19px}
+#end, .tool {font-size:12px;border-color:#344459;background:var(--soft)}
+#end {margin-left:auto;color:#d6e2f2}
+#quote {gap:9px;font-size:13px;font-weight:550;border-left:1px solid #394659;padding-left:16px;margin-left:5px}
+#quote strong {font-size:19px;letter-spacing:.2px}
+#quote .dot {color:var(--muted);margin:0 3px}
+#quote .period {font-size:12px;color:#bbcade}
+#body {min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+main {min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+#toolbar {min-height:34px;gap:6px;padding:0 9px 0 12px;flex:none;font-size:12px;white-space:nowrap}
+#legend {gap:12px;font-size:12px}
+#legend i, .read i {font-style:normal;display:flex;align-items:center;gap:4px;font-weight:500}
+#legend i:before {content:"";height:2px;width:12px;background:currentColor;border-radius:1px}
+#tools {margin-left:auto;gap:6px}
+#tools button {min-height:26px}
+#zoom, .zoom {gap:1px;padding-right:5px;margin-right:2px;border-right:1px solid var(--line)}
+#zoom button, .zoom button {min-width:28px;color:#c6d4e6;padding:0 6px}
+#tools .icon {width:14px;height:14px}
+#tools .drop {width:11px;height:11px}
+#badge {color:#80bbff}
+#surface {flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+#price {min-height:190px;flex:1 0 190px;position:relative}
+#subplots {flex:none;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;scroll-snap-type:y proximity}
+#subplots::-webkit-scrollbar {display:none}
+#subplots section {scroll-snap-align:start;border-top:1px solid var(--line)}
+.cap {height:27px;background:#121d2a;padding:0 6px 0 7px;font-size:12px;gap:3px}
+.indicator {min-height:26px;color:#94bcfa;font-size:13px;font-weight:650;gap:4px;padding:0 5px}
+.read {gap:12px;font-size:12px;white-space:nowrap;margin-left:4px}
+.cap .iconButton {min-height:26px;width:27px}
+.cap .help {width:24px;margin-left:0}
+.cap .help svg {width:14px;height:14px}
+.cap .more {font-size:11px;gap:4px;color:var(--muted);padding:0 5px;min-height:24px}
+#axis {height:22px;flex:none;border-top:1px solid #223144}
+.graph {position:relative;touch-action:pan-y;cursor:crosshair}
+.graph svg, #axis svg {display:block;width:100%;height:100%;overflow:visible}
+svg text {font:11px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+#price svg text.price {font-size:12px;font-weight:650;fill:#051d18}
+.line {position:absolute;top:0;bottom:0;border-left:1px dashed #dce6f3aa;pointer-events:none}
+aside {padding:0 10px 0;background:var(--panel);border-top:1px solid #354356;display:grid;gap:5px;align-content:start}
+#account {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+#account div {display:flex;gap:5px;flex-wrap:wrap;align-items:baseline;white-space:nowrap;font-size:12px}
+#account span {color:var(--muted)}
+#account b {font-size:13px;font-weight:650}
+#account small {font-size:12px;color:#c8d4e5}
+#account .wide {display:none}
+#quick,#pair {display:grid;gap:6px}
+#quick {grid-template-columns:repeat(4,minmax(0,1fr))}
+#quick button {gap:7px;padding:0;height:36px;font-weight:600}
+#quick small {font-weight:450;font-size:12px}
+#quick .buy {background:#103831;color:#57e6b9;border-color:#206353}
+#quick .sell {background:#402431;color:#ff98a8;border-color:#784153}
+#pair {grid-template-columns:1fr 1.25fr}
+#pair button {font-size:14px;font-weight:600;height:38px}
+#ticket {background:#132e2e;border-color:#26a885;color:#68ebbf}
+#next {background:#2bd39e;color:#06231b}
+#next:hover, #ticket:hover, #quick button:hover:enabled {filter:brightness(1.14)}
+#foot {justify-content:space-between;gap:5px;min-height:25px;font-size:11.5px;color:var(--muted);margin-top:-3px}
+#foot button {padding:0 1px;min-height:26px;color:#67e5bc;font-size:12px;gap:2px}
+#recent {margin-left:auto;margin-right:7px}
+#eight {display:none}
+#app.empty #eight {display:grid}
+.metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 12px;background:#152130;font-size:12px}
+.metrics span {display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+#overlay {position:fixed;inset:0;background:rgba(2,8,16,.36);z-index:10;display:flex;align-items:flex-start;justify-content:center}
+#overlay[hidden], [hidden] {display:none!important}
+#panel {margin-top:6px;width:min(430px,calc(100% - 16px));max-height:calc(100dvh - 16px);overflow:auto;background:#172435;border:1px solid #3b4e65;box-shadow:0 10px 38px #01081399;border-radius:12px;padding:12px 14px;color:#e9f1ff}
+#panel h2 {margin:0;font-size:15px;font-weight:650}
+#panel .top {justify-content:space-between;margin-bottom:7px}
+#panel .choice {display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}
+#panel .choice:last-child {padding-bottom:1px}
+#panel .choice>span {color:#bacadd;min-width:54px}
+#panel .choice button {background-color:#1f3044;border:1px solid #35495f;min-height:34px}
+#panel .choice button[aria-pressed=true] {background:#113d35;border-color:#38ad8b;color:#58eabf}
+#panel .choice.count button {flex:1}
+#panel .metrics {padding:9px 0;gap:11px 6px;background:none;font-size:14px}
+#panel p {color:#c1cfe1;margin:10px 0 6px;line-height:1.6}
+#notice {position:fixed;bottom:26%;left:50%;transform:translateX(-50%);z-index:50;font-size:13px;color:#edf5ff;background:#24364bfa;border:1px solid #48627f;padding:9px 14px;border-radius:8px;max-width:92%;width:max-content;box-shadow:0 5px 24px #05080b80}
+@media(min-width:841px) {
+  #body {grid-template-columns:minmax(0,1fr) clamp(280px,26vw,360px);grid-template-rows:minmax(0,1fr)}
+  header {min-height:46px;gap:17px}
+  #toolbar {min-height:39px}
+  #eight {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;border-block:1px solid var(--line);font-size:13px}
+  #legend {gap:9px}
+  .cap {height:29px}
+  aside {border-left:1px solid var(--line);border-top:none;align-content:stretch;grid-template-rows:auto auto auto auto;gap:14px;padding:16px}
+  #account {display:grid;grid-template-columns:1fr 1fr;row-gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  #account div, #account .wide {display:flex;flex-direction:column;font-size:13px}
+  #account b {font-size:16px}
+  #account .pnl {grid-column:span 2;display:grid;grid-template-columns:1fr auto;align-items:baseline}
+  #account .pnl span {grid-column:span 2}
+  #account .pnl > div {grid-column:span 2;flex-direction:row;align-items:baseline;justify-content:space-between;width:100%}
+  #account .pnl b {font-size:26px}
+  #account .pnl small {font-size:16px}
+  #quick {grid-template-columns:1fr 1fr;gap:8px}
+  #quick button {height:100%;min-height:54px;flex-direction:column;gap:3px;font-size:14px}
+  #pair {grid-template-columns:1fr;gap:8px}
+  #pair button {height:100%;min-height:40px}
+  #foot {flex-wrap:wrap;align-content:space-between;font-size:12px}
+  #foot > :first-child {width:100%}
+  #recent {margin:0}
+}
+@media(max-width:600px), (min-width:841px) and (max-width:875px) {
+  #zoom {display:none}
+}
+@media(max-width:570px) {
+  header {display:grid;grid-template-columns:auto auto 1fr auto;min-height:36px;gap:9px;padding:0 8px 0 4px}
+  header .day {margin-left:0}
+  #quote {position:absolute;left:10px;top:36px;border:none;padding:0;margin:0;gap:6px;height:35px;font-size:12px}
+  #quote strong {font-size:17px}
+  #toolbar {height:59px;flex-direction:column-reverse;align-items:stretch;justify-content:space-between;gap:0;padding:0 8px 3px 10px}
+  #tools {height:35px;gap:4px}
+  #tools button {padding:0 6px;gap:3px}
+  #legend {gap:10px;font-size:11.5px}
+  #legend i:before {width:9px}
+  #account div {flex-direction:column;gap:2px;font-size:11px}
+  #account div.pnl {display:grid;grid-template-columns:auto auto;column-gap:4px}
+  #account .pnl > div {flex-direction:row;align-items:baseline;gap:4px}
+  #account .pnl span {grid-column:span 2}
+  #account b {font-size:12px}
+  #account small {font-size:11px}
+  #account {min-height:44px;gap:3px}
+  #quick {gap:4px}
+  #quick button {height:44px;flex-direction:column;gap:1px;font-size:12.5px}
+  #quick small {font-size:11px}
+  #pair button {font-size:13px}
+  aside {padding:0 7px;gap:5px}
+  #foot {font-size:10.5px}
+  #foot button {font-size:11px}
+  #recent {display:none}
+  .read {gap:6px;font-size:11px;margin-left:0}
+  .cap {padding:0 3px;gap:0}
+  .cap .indicator {font-size:12px}
+}
+@media(max-width:410px) {
+  #tools button {padding:0 4px}
+  #tools .symbol {display:none}
+  #quote {gap:5px}
+  #account div.pnl {display:flex;gap:2px}
+  #account div.pnl small {display:inline}
+  #legend i:before {display:none}
+  .cap .more {font-size:10px;padding:0 2px}
+}
+@media(max-width:355px) {
+  #quote .period, #quote .dot, #badge, #recent, #account .pnl small {display:none}
+  #foot {flex-wrap:wrap}
+  #legend {gap:5px;font-size:11px}
+}
+</style>
+<body>
+<div id="app">
+  <header class="row">
+    <button id="back" class="iconButton" data-action="back" aria-label="返回训练看板" data-icon="back"></button>
+    <b class="day">第 1 / 30 天</b>
+    <span id="phase">开盘阶段</span>
+    <div class="row" id="quote">
+      <span>匿名股票<span class="dot"> · </span><span class="period">日 K</span></span>
+      <strong id="quotePrice"></strong><span id="quoteChange"></span>
+    </div>
+    <button id="end" data-action="end">结束训练</button>
+  </header>
+  <div id="body">
+    <main>
+      <div id="toolbar" class="row">
+        <div id="legend" class="row"></div>
+        <div id="tools" class="row">
+          <div id="zoom" class="row"></div>
+          <button class="tool" data-action="board"><span data-icon="board" class="symbol"></span>看板</button>
+          <button class="tool" id="settings" data-action="settings"><span data-icon="sliders" class="symbol"></span>指标 <span id="badge">2</span><span data-icon="drop"></span></button>
+        </div>
+      </div>
+      <div id="eight" class="metrics"></div>
+      <div id="surface">
+        <div class="graph" id="price" aria-label="匿名股票日 K 线和均线"></div>
+        <div id="subplots" aria-label="指标副图"></div>
+      </div>
+      <div id="axis"></div>
+    </main>
+    <aside>
+      <div id="account">
+        <div class="pnl"><span>本局收益</span><div><b>0.00</b><small>0.00%</small></div></div>
+        <div><span>可用资金</span><b>44,945.00</b></div>
+        <div><span>仓位</span><b>0%</b></div>
+        <div><span>持仓</span><b>0 手</b></div>
+        <div><span>可卖</span><b>0 手</b></div>
+        <div class="wide"><span>持仓成本</span><b>—</b></div>
+        <div class="wide"><span>账户总值</span><b>44,945.00</b></div>
+        <div class="wide"><span>浮动盈亏</span><b>0.00</b></div>
+      </div>
+      <div id="quick">
+        <button data-action="trade" class="buy">半仓买入 <small>12 手</small></button>
+        <button data-action="trade" class="buy">全仓买入 <small>25 手</small></button>
+        <button class="sell" disabled>半仓卖出 <small>0 手</small></button>
+        <button class="sell" disabled>全部卖出 <small>0 手</small></button>
+      </div>
+      <div id="pair">
+        <button id="ticket" data-action="trade"><span data-icon="sliders"></span>自定义委托</button>
+        <button id="next" data-action="advance">观望至今日收盘 <span data-icon="forward"></span></button>
+      </div>
+      <div id="foot" class="row">
+        <span>委托成功后自动进入今日收盘 · 买入已计费用</span>
+        <span id="recent">暂无成交</span>
+        <button data-action="orders">委托与成交 <span data-icon="right"></span></button>
+      </div>
+    </aside>
+  </div>
+</div>
+<div id="overlay" hidden>
+  <div id="panel" role="dialog" aria-labelledby="panel-title" aria-modal="true"></div>
+</div>
+<div role="status" id="notice" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const paths = {
+  back:'M20 12H4M11 5l-7 7 7 7', forward:'M4 12h16m-7-7 7 7-7 7', right:'M9 5l7 7-7 7',
+  drop:'M5 9l7 7 7-7', close:'M6 6l12 12M6 18 18 6', info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 11v5m0-9v.5',
+  sliders:'M5 3v5m0 4v9m7-18v10m0 4v4m7-18v3m0 4v11M3 8h4v4H3zM10 13h4v4h-4zM17 6h4v4h-4z',
+  board:'M3 4h18v16H3zM3 10h18M10 10v10', plus:'M4 12h16m-8-8v16', minus:'M4 12h16',
+  up:'M5 15l7-7 7 7'
+};
+const icon = name => '<svg class="icon '+name+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=icon(node.dataset.icon));
+const zoomButtons = '<button data-action="minus" aria-label="缩小">'+icon('minus')+'</button><button data-action="plus" aria-label="放大">'+icon('plus')+'</button><button data-action="reset">还原</button>';
+$('zoom').innerHTML=zoomButtons;
+
+// 训练布局样稿的模拟日线。价格单位元，成交量单位亿股。最后一天只揭示开盘价。
+const bars = (() => {
+  let seed = 97021;
+  const rand = () => ((seed = Math.imul(1664525, seed) + 1013904223 >>> 0) / 4294967296);
+  const round = x => Math.round(x * 100) / 100;
+  const closes = [
+    10.41,10.67,10.56,10.79,11.26,11.37,11.02,11.64,
+    12.13,12.48,12.08,12.23,11.79,11.59,11.74,11.41,11.17,11.29,
+    11.23,11.54,11.65,12.22,12.16,12.73,13.11,12.47,12.64,12.35,
+    11.88,11.96,11.57,11.89,12.23,12.11,12.46,13.19,13.62,13.39,
+    13.89,14.19,13.81,13.86,13.51,13.13,13.07,13.32,12.91,12.78,
+    13.22,13.17,13.43,13.99,14.33,14.02,13.96,14.35,14.13,14.87,
+    15.58,15.21,15.68,16.84,17.15,16.53,17.39,18.59,18.30,
+  ];
+  const data = [];
+  let prev = 9.73, ema12 = prev, ema26 = prev, atr = 0, dea = 0, up = 0, change = 0;
+  for (let i = 0; i < 119; i++) {
+    const c = i < 52 ? round(9.72 + i * .015 + .44 * Math.sin(i * .36) + (rand() - .5) * .43) : closes[i - 52];
+    const o = round(prev * (1 + (rand() + rand() - 1) * .031));
+    const volatility = 1 + .72 * Math.cos((i - 58) * Math.PI / 9);
+    const h = round(Math.min(prev * 1.1, Math.max(o, c) * (1.003 + rand() ** 1.5 * .033 * volatility)));
+    const l = round(Math.max(prev * .9, Math.min(o, c) * (.997 - rand() ** 1.5 * .034 * volatility)));
+    const d = c - prev;
+    const v = i === 118 ? 1.42 : round((.22 + .42 * rand() + Math.abs(d / prev) * 12) * (i > 108 ? 1.46 : 1) * ([60,76,87,103,113,117].includes(i) ? 1.55 : 1));
+    ema12 += (c - ema12) * 2 / 13;
+    ema26 += (c - ema26) * 2 / 27;
+    const dif = ema12 - ema26;
+    dea += (dif - dea) / 5;
+    const macd = 2 * (dif - dea);
+    const tr = Math.max(h, prev) - Math.min(l, prev);
+    atr += (tr - atr) / Math.min(i + 1, 14);
+    up += (Math.max(d, 0) - up) / 6;
+    change += (Math.abs(d) - change) / 6;
+    const rsi = change ? up / change * 100 : 50;
+    data.push({o,h,l,c,v,ema12,ema26,atr,dif,dea,macd,rsi});
+    prev = c;
+  }
+  return [...data, {o: 17.82}];
+})();
+
+
+const paneNames = ['VOL','ATR','MACD','RSI'];
+const info = {
+  VOL:'成交量显示每个交易日的成交股数。看柱子的高低，比较相邻交易日的交易活跃程度。',
+  ATR:'ATR14 是近 14 日的平均真实波幅，衡量价格波动幅度。它没有方向含义。',
+  MACD:'DIF 为 12 日与 26 日指数均线之差，DEA 为 DIF 的 9 日指数均线。柱子表示两者差值的两倍。',
+  RSI:'RSI6 展示近 6 个交易日价格变化的相对强弱，范围为 0 到 100。'
+};
+const params = new URLSearchParams(location.search);
+const preset = params.get('panes')?.split(',').filter(id=>paneNames.includes(id));
+let panes = preset?.length ? Array.from(new Set(preset)) : ['VOL','ATR'];
+if (params.get('panes') === '0') panes = [];
+let zoom=1, selection=null, pinned=null, visibleCount, start, endX, pitch, mainType='EMA', lastMenu;
+const last=bars.length-1;
+// 训练当前阶段决定交易参考价。光标只改变顶部读数。
+const stagePrice=bars[last].c ?? bars[last].o;
+const fmt = n => n==null?'—':n.toFixed(2);
+let displayedIndex;
+function showQuote(index) {
+  if(index===displayedIndex) return;
+  displayedIndex=index;
+  const price=index===last ? stagePrice : bars[index].c;
+  const previous=bars[index-1]?.c;
+  const change=price!=null && previous>0 ? (price/previous-1)*100 : null;
+  $('quotePrice').textContent=fmt(price);
+  const pct=$('quoteChange');
+  pct.className=change>0?'gain':change<0?'loss':'';
+  pct.textContent=change==null?'—':(change>0?'+':change<0?'−':'')+fmt(Math.abs(change))+'%';
+}
+const colors={ema12:'var(--gold)',ema26:'var(--cyan)',atr:'var(--gold)',rsi:'var(--cyan)',dif:'var(--gold)',dea:'var(--cyan)'};
+const label=(value,color)=>'<i style="color:'+color+'">'+value+'</i>';
+const nLabel = n => n===last?'今日':'T−'+(last-n);
+const point = index => endX - pitch*(last-index);
+const svg = (width,height,content) => '<svg width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" aria-hidden="true">'+content+'</svg>';
+const ln = (x,y,xx,yy,col='var(--grid)',style='') => '<path d="M'+x+' '+y+'L'+xx+' '+yy+'" stroke="'+col+'" '+style+'/>';
+const box = (x,y,w,h,col,r=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+col+'"/>';
+const txt = (x,y,value,align='start',style='') => '<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" dominant-baseline="middle" '+style+'>'+value+'</text>';
+const metric = (k,v)=>'<div><span>'+k+'</span><b>'+v+'</b></div>';
+function metrics(index) {
+  const b=bars[index], prev=index===last ? null : bars[index-1]?.c;
+  return metric('开盘',fmt(b.o))+metric('最高',fmt(b.h))+metric('最低',fmt(b.l))+metric('收盘',fmt(b.c))+
+    metric('昨收',fmt(prev))+metric('振幅',prev?fmt(100*(b.h-b.l)/prev)+'%':'—')+
+    metric('成交量',b.v?fmt(b.v)+'亿':'—')+metric('成交额',b.v?fmt(b.v*(b.o+b.c)/2)+'亿':'—');
+}
+function showReadings() {
+  const i=selection??last, j=Math.min(i,last-1), b=bars[j];
+  const prefix=i===last?'上一根已收盘':'第 '+(201+i)+' 根收盘';
+  $('legend').innerHTML='<span class="muted">'+prefix+'</span>'+(mainType==='EMA' ? label('EMA12 '+fmt(b.ema12),colors.ema12)+label('EMA26 '+fmt(b.ema26),colors.ema26):'');
+  $('eight').innerHTML=metrics(i);
+  const values={
+    VOL:label('成交量 '+fmt(b.v)+'亿','var(--cyan)'),
+    ATR:label('ATR14 '+fmt(b.atr),colors.atr),
+    RSI:label('RSI6 '+fmt(b.rsi),colors.rsi),
+    MACD:label('DIF '+fmt(b.dif),colors.dif)+label('DEA '+fmt(b.dea),colors.dea)+label('柱 '+fmt(b.macd),'#dfadff')
+  };
+  for (const id of panes) $('read-'+id).innerHTML=values[id];
+  document.querySelectorAll('.line').forEach(el=>{
+    el.hidden=selection==null || selection<start;
+    el.style.left=point(i)+'px';
+  });
+}
+function panelHTML(id,index) {
+  return '<section><div class="cap row">'+
+    '<button class="indicator" data-action="replace" data-index="'+index+'">'+id+icon('drop')+'</button>'+
+    '<button class="iconButton help" aria-label="'+id+' 说明" data-action="explain" data-index="'+index+'">'+icon('info')+'</button>'+
+    '<div class="read row" id="read-'+id+'"></div><span class="grow"></span>'+
+    '<button class="more" data-action="scroll" data-index="'+index+'" hidden></button>'+
+    '<button class="iconButton" aria-label="移除 '+id+'" data-action="remove" data-index="'+index+'">'+icon('close')+'</button>'+
+    '</div><div class="graph" aria-label="'+id+' 副图" id="plot-'+id+'"></div></section>';
+}
+function compose() {
+  $('app').classList.toggle('empty', panes.length===0);
+  $('subplots').innerHTML=panes.map(panelHTML).join('');
+  $('subplots').scrollTop=0;
+  $('badge').textContent=panes.length;
+  $('eight').innerHTML=metrics(selection??last);
+  draw();
+}
+function draw() {
+  const width=$('surface').clientWidth, height=$('surface').clientHeight;
+  const w=width-(width<450?53:63), cap=panes.length?document.querySelector('.cap').offsetHeight+1:0;
+  const n=panes.length, mainMin=n<2?220:190, netPad=6;
+  // 随可用高度增大绘图区。较短窗口仅在副图容器内浏览后续指标。
+  const minSub=cap+80+netPad;
+  const room=height-mainMin;
+  const fit=Math.max(2,Math.floor(room/minSub));
+  const shown=Math.min(fit,n);
+  const h=n===1?Math.max(minSub,128):Math.max(minSub, Math.min(Math.floor(room/Math.max(1,shown)), Math.round(height/(2.1+shown))));
+  const subHeight=h-cap;
+  $('subplots').style.height=(shown*h)+'px';
+  $('price').style.minHeight=mainMin+'px';
+  const mainHeight=Math.max(mainMin,height-shown*h);
+  $('price').style.height=mainHeight+'px';
+  $('price').style.flexBasis=mainHeight+'px';
+  visibleCount=Math.max(20, Math.min(112,Math.round((width<480?39:width<770?65:92)/zoom)));
+  if(selection!=null) visibleCount=Math.max(visibleCount,bars.length-selection);
+  start=last-visibleCount+1;
+  endX=w-(width<480?17:27);
+  pitch=(endX-8)/(visibleCount-1);
+  const slice=bars.slice(start,last);
+  const barWidth=Math.max(1.5,Math.floor(pitch*.72));
+  const ticks=[], count=Math.max(4,Math.floor(w/88));
+  for(let t=0;t<count;t++) ticks.push(Math.round(start+((t+.32)/count)*(visibleCount-1)));
+  const grid=height => ticks.map(i=>ln(Math.round(point(i))+.5,0,Math.round(point(i))+.5,height)).join('')+ln(w+.5,0,w+.5,height,'var(--line)');
+  const dash='stroke-dasharray="3 3"';
+  const vertical=height=>ln(endX,0,endX,height,'#dcae49',dash);
+  function curve(key,y) {
+    const pts=slice.map((b,i)=>point(start+i).toFixed(1)+','+y(b[key]).toFixed(1)).join(' ');
+    return '<polyline fill="none" stroke="'+colors[key]+'" points="'+pts+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.55"/>';
+  }
+  const lo=Math.min(...slice.map(b=>Math.min(b.l,b.ema26))), hi=Math.max(...slice.map(b=>b.h));
+  const y=v=>mainHeight-12-(v-lo)/(hi-lo)*(mainHeight-32);
+  const current=stagePrice, pos=y(current);
+  let chart=grid(mainHeight);
+  const step=(hi-lo)>6?(mainHeight>300?1:2):1;
+  for(let value=Math.ceil(lo/step)*step;value<=hi+.25;value+=step) {
+    const yp=Math.round(y(value))+.5;
+    chart+=ln(0,yp,w,yp);
+    if(Math.abs(yp-pos)>18 && yp>7 && yp<mainHeight-7) chart+=txt(w+7,yp,fmt(value));
+  }
+  slice.forEach((b,i)=>{
+    const x=point(start+i), fill=b.c>=b.o?'var(--up)':'var(--down)';
+    chart+=ln(x,y(b.h),x,y(b.l),fill,'stroke-width="1.15"');
+    chart+=box(x-barWidth/2,Math.min(y(b.o),y(b.c)),barWidth,Math.max(1.2,Math.abs(y(b.o)-y(b.c))),fill);
+  });
+  if(mainType==='EMA') chart+=curve('ema12',y)+curve('ema26',y);
+  chart+=vertical(mainHeight)+ln(0,pos,w,pos,'#28d4a688',dash);
+  chart+=box(endX-4,pos-1.6,8,3.2,'var(--positive)')+box(w,pos-9.5,width-w-4,19,'var(--positive)',3);
+  chart+=txt(w+(width-w-4)/2,pos+.5,fmt(current),'middle','class="price"');
+  chart+=txt(endX-4,10,'训练','end','style="fill:var(--gold);font-weight:550"');
+  $('price').innerHTML=svg(width,mainHeight,chart)+'<div class="line" hidden></div>';
+  for(const [index,id] of panes.entries()) {
+    const node=$('plot-'+id);
+    node.style.height=subHeight+'px';
+    const more=node.parentElement.querySelector('.more');
+    more.hidden=n<=shown || (id==='MACD'&&width<400);
+    const forward=index<n-1;
+    more.innerHTML=(index+1)+' / '+n+icon(forward?'drop':'up');
+    more.setAttribute('aria-label',forward?'查看下一张副图':'回到第一张副图');
+    let content=grid(subHeight), min=0,max=1, marks=[],unit='';
+    if(id==='VOL'){
+      max=Math.ceil(Math.max(...slice.map(b=>b.v))*2)/2;marks=[max*.75,max*.25];unit='亿';
+    }else if(id==='ATR'){
+      min=Math.floor(Math.min(...slice.map(b=>b.atr))*10)/10;max=Math.ceil(Math.max(...slice.map(b=>b.atr))*10)/10;
+      marks=[min+.8*(max-min),min+.2*(max-min)];
+    }else if(id==='MACD'){
+      min=Math.min(0,...slice.flatMap(b=>[b.dif,b.dea,b.macd]));
+      max=Math.max(0,...slice.flatMap(b=>[b.dif,b.dea,b.macd]));
+      marks=[.75*max,0];
+    }else {max=100;marks=[80,20]}
+    const sy=v=>subHeight-3-(v-min)/(max-min)*(subHeight-netPad);
+    for(const mark of marks) {
+      const yp=sy(mark);
+      content+=ln(0,yp,w,yp,mark===0?'#556880':'var(--grid)');
+      content+=txt(w+6,Math.min(subHeight-7,Math.max(7,yp)),id==='RSI'?mark:fmt(mark)+unit);
+    }
+    if(id==='VOL'||id==='MACD'){
+      slice.forEach((b,i)=>{
+        const v=id==='VOL'?b.v:b.macd, positive=id==='VOL'?b.c>=b.o:v>=0;
+        content+=box(point(start+i)-barWidth/2,Math.min(sy(0),sy(v)),barWidth,Math.max(1,Math.abs(sy(0)-sy(v))),positive?'var(--up)':'var(--down)');
+      });
+    }
+    if(id==='MACD') content+=curve('dif',sy)+curve('dea',sy);
+    if(id==='ATR'||id==='RSI') content+=curve(id.toLowerCase(),sy);
+    content+=vertical(subHeight);
+    node.innerHTML=svg(width,subHeight,content)+'<div class="line" hidden></div>';
+  }
+  $('axis').innerHTML=svg(width,21,ticks.map(i=>txt(point(i),11,nLabel(i),'middle')).join('')+txt(endX,11,'今日','middle','style="fill:var(--gold)"'));
+  showReadings();
+}
+
+
+let timer;
+function toast(text) {
+  clearTimeout(timer);
+  $('notice').textContent=text;$('notice').hidden=false;
+  timer=setTimeout(()=>$('notice').hidden=true,2100);
+}
+function openPanel(title,body,origin) {
+  lastMenu=origin??lastMenu;
+  $('overlay').hidden=false;
+  $('panel').innerHTML='<div class="row top"><h2 id="panel-title">'+title+'</h2><button class="iconButton" aria-label="关闭" data-action="close">'+icon('close')+'</button></div>'+body;
+  const bottom=$('toolbar').getBoundingClientRect().bottom;
+  const available=innerHeight-bottom-10;
+  $('panel').style.marginTop=(available>$('panel').offsetHeight?bottom:8)+'px';
+  $('panel').querySelector('button').focus({preventScroll:true});
+}
+function closePanel(){
+  $('overlay').hidden=true;
+  $('panel').replaceChildren();
+  if(lastMenu?.isConnected) lastMenu.focus({preventScroll:true});
+}
+const btn=(action,name,index,selected,disabled=false)=>'<button data-action="'+action+'" data-index="'+index+'" aria-pressed="'+selected+'" '+(disabled?'disabled':'')+'>'+name+'</button>';
+function settings(origin) {
+  openPanel('指标设置',
+    '<div class="choice count"><span>副图数量</span>'+[0,1,2,3,4].map(n=>btn('count',n,n,n===panes.length)).join('')+'</div>'+
+    '<div class="choice"><span>副图</span>'+paneNames.map((name,i)=>btn('toggle',name,i,panes.includes(name))).join('')+'</div>'+
+    '<div class="choice"><span>主图</span>'+btn('main','EMA (12, 26)',1,mainType==='EMA')+btn('main','无均线',0,mainType==='none')+'<button disabled>成本线</button></div>'+
+    '<div class="choice"><span>缩放</span>'+zoomButtons+'</div>'+
+    '<div class="choice"><button data-action="default">默认双图</button><button data-action="sample">VOL + ATR</button></div>',origin);
+}
+function board(origin) {
+  const i=selection??last;
+  openPanel('第 '+(201+i)+' 根 · '+(i===last?'今日开盘':'历史日 K'),
+    '<div class="metrics">'+metrics(i)+'</div>'+
+    '<div class="choice"><span>'+(i===last?'仅显示已揭示行情':'模拟行情')+'</span><span class="grow"></span><button data-action="details">展开明细</button></div>'+
+    '<div id="extra" class="metrics" hidden>'+['换手率','20 日量比','外盘','内盘','总市值','流通市值','PE TTM','PB','超大单净额','大单净额','两档合计','融资净买入'].map(k=>metric(k,'—')).join('')+'</div>', origin);
+}
+function updateSelection(i,quoteIndex=i??last){
+  showQuote(quoteIndex);
+  if(selection===i) return;
+  selection=i;
+  showReadings();
+}
+function hover(e) {
+  const rect=e.target.closest('.graph').getBoundingClientRect();
+  return Math.min(last,Math.max(start,last-Math.round((endX-(e.clientX-rect.left))/pitch)));
+}
+// 点选保留给看板，离开绘图区后顶部始终回到当前阶段。
+function leavePlot(){updateSelection(pinned,last)}
+$('surface').addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch') return;
+  if(e.target.closest('.graph')) updateSelection(hover(e));
+  else leavePlot();
+});
+$('surface').addEventListener('pointerleave',leavePlot);
+$('surface').addEventListener('pointercancel',leavePlot);
+window.addEventListener('blur',leavePlot);
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('.graph')) leavePlot();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(!$('overlay').hidden) closePanel();
+    else {pinned=null; updateSelection(null)}
+  }
+});
+document.addEventListener('click',e=>{
+  if(e.target===$('overlay')) return closePanel();
+  if(e.target.closest('.graph')){
+    const index=hover(e);
+    pinned=pinned===index?null:index;
+    updateSelection(pinned);
+    return;
+  }
+  const button=e.target.closest('button[data-action]');
+  if(!button) return;
+  const {action}=button.dataset, i=Number(button.dataset.index);
+  const use=items=>{panes=items;closePanel();compose()};
+  switch(action){
+    case 'close': return closePanel();
+    case 'board':return board(button);
+    case 'details':
+      $('extra').hidden=!$('extra').hidden;
+      button.textContent=$('extra').hidden?'展开明细':'收起明细';return;
+    case 'settings': return settings(button);
+    case 'explain': return openPanel(panes[i]+' · 指标说明','<p>'+info[panes[i]]+'</p>',button);
+    case 'replace': return openPanel('替换第 '+(i+1)+' 张副图','<div class="choice">'+paneNames.map((id,j)=>btn('choose',id,i*10+j,id===panes[i],panes.includes(id)&&panes[i]!==id)).join('')+'</div>',button);
+    case 'choose': return use(panes.map((id,k)=>k===Math.floor(i/10)?paneNames[i%10]:id));
+    case 'toggle':return use(panes.includes(paneNames[i])?panes.filter(id=>id!==paneNames[i]):[...panes,paneNames[i]]);
+    case 'remove':return use(panes.filter((_,j)=>j!==i));
+    case 'main':mainType=i?'EMA':'none';closePanel();return draw();
+    case 'default':return use(['VOL','MACD']);
+    case 'sample':return use(['VOL','ATR']);
+    case 'count':return use([...panes,...paneNames.filter(id=>!panes.includes(id))].slice(0,i));
+    case 'scroll':{
+      const area=$('subplots'), h=area.firstElementChild.offsetHeight;
+      area.scrollTo({top:i===panes.length-1?0:Math.min(area.scrollTop+h,area.scrollHeight-area.clientHeight),behavior:'smooth'});return;
+    }
+    case 'minus': case 'plus': case 'reset':
+      zoom=action==='reset'?1:Math.min(2.1,Math.max(.58,zoom*(action==='plus'?1.25:.8)));
+      if(!$('overlay').hidden)closePanel();
+      draw();
+      if(selection!=null && selection<start){pinned=null;updateSelection(null)}
+      return;
+    case 'orders':return openPanel('委托与成交','<p>暂无委托 · 暂无成交</p>',button);
+    case 'trade':return toast('模拟下单参考价 ¥'+fmt(stagePrice)+' · 未提交委托');
+    case 'advance':return toast('布局样稿，未推进训练');
+    case 'end':case 'back':return toast('布局样稿，不影响当前训练');
+  }
+});
+showQuote(last);
+compose();
+new ResizeObserver(draw).observe($('surface'));
+</script>
+</body>
+</html>

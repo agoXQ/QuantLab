@@ -1,0 +1,19 @@
+✔ independent full rankings and layout at 1280px (2228.613125ms)
+✔ independent full rankings and layout at 656px (1506.588041ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (844.322125ms)
+✔ category boundaries and separate page indices (1548.471125ms)
+✔ only the failed direction retries its target page (2619.388875ms)
+✔ category and date switches discard late pages and keep the selected category (1611.000708ms)
+✔ missing trade date does not send ranking requests (999.399167ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1389.5485ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1231.984208ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (1049.452875ms)
+✔ later pages open details on the actual date and keep return links (1937.265208ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17389.957

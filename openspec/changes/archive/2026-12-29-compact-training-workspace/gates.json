@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "change": "compact-training-workspace",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户确认 PRD v2 及 preview.html 0fd56346，原文「这个可以，K线训练页面就按这版原型来，需求确认，继续做技术设计和任务拆分。」",
+      "scope": "7a2fba3d7047265be74447465ed30861370f41a656a913d969aa3f34ca3e6f9d"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户确认 TD v1 和 9 项任务，原文「技术方案和任务拆分确认，就按这版方案开始开发吧。」",
+      "scope": "1ba1ab08fb566b962ae84a67591c66b544e46a0f257d56c58376035566ce2576"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户针对 QuantLab-FE `be46aaf` 回复「这版可以，验收通过，继续准备上线吧。」",
+      "scope": "ec9aa0a6ff65a67a0cc3dba96a37ff0981378106be10a9b044e45d90ba887bd8"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户针对整合版 fc4f1ea 回复「验收整合版，完成上线准备」",
+      "scope": "613a30fbf664832f69f816baee61c2ac0ec94c30ac17283f9359014b7362a42b"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户「确认，授权将前端整合版 fc4f1ea 发布到 quantlab.wang 生产环境，按方案完成上线验证，如有异常及时回滚。」",
+      "scope": "c6491cf189e7e8d22bdbeb8b7208f60d0b2c9d09f4415a36e5bace5be53601c7"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项及对应测试脚本"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项及对应测试脚本"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项及对应测试脚本"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项及对应测试脚本"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项及对应测试脚本"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项及对应测试脚本、3.2 遮挡复验"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项及对应测试脚本"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项及对应测试脚本"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项及对应测试脚本"
+    }
+  },
+  "checks": {
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-18": "pass",
+    "AC-24": "pass",
+    "AC-25": "pass",
+    "unit": "pass",
+    "training-quote": "pass",
+    "training-workspace": "pass",
+    "training-panes": "pass",
+    "chart": "pass",
+    "chart-status": "pass",
+    "legacy-chart": "pass",
+    "listener-stability": "pass",
+    "lint": "pass",
+    "build": "pass",
+    "forward-dist": "pass",
+    "training-dist-preview": "pass",
+    "fund-rankings": "pass",
+    "breadth": "pass",
+    "market-overview-date-on": "pass",
+    "market-overview-date-off": "pass",
+    "package-integrity": "pass",
+    "screenshot-comparison": "pass",
+    "local-switch-rollback": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "export TRAINING_URL=http://127.0.0.1:5307 && node scripts/training-panes.browser.cjs && node scripts/training-quote.browser.cjs && node scripts/training-workspace.browser.cjs && node scripts/chart.browser.mjs && node scripts/chart-status.browser.mjs && npm run lint && node --test scripts/*.test.mjs && VITE_MARKET_BREADTH=true node --test scripts/fund-rankings.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=false node --test scripts/market-overview-date.browser.mjs",
+      "buildCommand": "VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf training-fc4f1ea.tar.gz -C dist . && shasum -a 256 training-fc4f1ea.tar.gz",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "training-fc4f1ea.tar.gz",
+      "artifact": "b7925ab3257b4efe675dc786e8ce8f9b04a0f51dea35b557972c7b42b4b566b3",
+      "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+      "environment": "production https://quantlab.wang (Web)",
+      "guard": "mutex",
+      "attempt": "web-training-fc4f1ea-01",
+      "receipt": "release-evidence/production-01/run-01.txt SHA-256 ee2f97f48d487e4032c92cec48cc33475edf36f0f8e6f0a9a3b07cc4fcd608d0，/opt/quantlab/backups/web-training-fc4f1ea-01/verified.txt SHA-256 3955808bf0e001b106664d1c0e0596a30db9065a29a8d7b12f12e596f9a77c22",
+      "status": "success",
+      "smoke": "pass"
+    }
+  }
+}

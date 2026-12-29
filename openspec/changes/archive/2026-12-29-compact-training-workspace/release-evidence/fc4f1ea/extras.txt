@@ -1,0 +1,25 @@
+149.0.7827.55
+{ x: 0, y: 70, width: 656, height: 452 } { x: 563.4736938476562, y: 70, width: 1, height: 452 } { x: 0, y: 70, width: 572, height: 193 }
+HOVER 18.59+6.90%
+4 charts: 4
+dist demo verification PASS
+0 { win: 25, doc: 23, canvasTree: 92, sameMain: true }
+move [ 0, 0 ] requests 0
+wheel range writes [ 1, 0 ] stable [ 1, 0 ]
+1 { win: 25, doc: 23, canvasTree: 92, sameMain: true }
+move [ 0, 0 ] requests 0
+wheel range writes [ 1, 0 ] stable [ 1, 0 ]
+2 { win: 25, doc: 23, canvasTree: 92, sameMain: true }
+move [ 0, 0 ] requests 0
+wheel range writes [ 1, 0 ] stable [ 1, 0 ]
+3 { win: 25, doc: 23, canvasTree: 92, sameMain: true }
+move [ 0, 0 ] requests 0
+wheel range writes [ 1, 0 ] stable [ 1, 0 ]
+initial sample { charts: 2, same: true, frames: 16.59999990463257, heap: 56800000 }
+[
+  { charts: 2, same: true, frames: 16.59999990463257, heap: 56800000 },
+  { charts: 2, same: true, frames: 16.899999618530273, heap: 56800000 },
+  { charts: 2, same: true, frames: 16.699999809265137, heap: 56800000 },
+  { charts: 2, same: true, frames: 16.59999990463257, heap: 56800000 }
+]
+Legacy chart and custom order entry PASS

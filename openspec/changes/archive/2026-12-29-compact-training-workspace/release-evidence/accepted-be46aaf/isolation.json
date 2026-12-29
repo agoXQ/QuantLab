@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "change": "compact-training-workspace",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "compact-training-workspace",
+          "generation": 1,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-training-compact-1229/QuantLab-FE",
+          "branch": "codex/compact-training-workspace-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/compact-training-workspace"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "8ea0137b22b60e69936980783b286669bf08360c",
+          "tree": "6f5bafe1b953e07833632bed4719210fa863505a",
+          "digest": "6d281a41b9f33797e2fa3ede2d8d71f555049bd96ad9dcf6bd1bdd08c702f7f5",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-8ea0137-1229-test-1",
+          "run": 1
+        },
+        {
+          "commit": "8ea0137b22b60e69936980783b286669bf08360c",
+          "tree": "6f5bafe1b953e07833632bed4719210fa863505a",
+          "digest": "6d281a41b9f33797e2fa3ede2d8d71f555049bd96ad9dcf6bd1bdd08c702f7f5",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-8ea0137-1229-build-2",
+          "run": 2
+        },
+        {
+          "commit": "be46aafb608311418183bedfdba413f494e1f881",
+          "tree": "3d97146ed0c466a7848e39fab894f4b4bea0cf63",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-be46aaf-1229-test-3",
+          "run": 3
+        },
+        {
+          "commit": "be46aafb608311418183bedfdba413f494e1f881",
+          "tree": "3d97146ed0c466a7848e39fab894f4b4bea0cf63",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-be46aaf-1229-build-4",
+          "run": 4
+        }
+      ],
+      "attempts": []
+    }
+  }
+}

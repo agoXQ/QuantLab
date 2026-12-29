@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "change": "compact-training-workspace",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "compact-training-workspace",
+          "generation": 1,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-training-compact-1229/QuantLab-FE",
+          "branch": "codex/compact-training-workspace-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/compact-training-workspace"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "compact-training-workspace",
+          "generation": 2,
+          "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "path": "/Users/agoxq/.codex/worktrees/ql-training-compact-funds-1229/QuantLab-FE",
+          "branch": "codex/compact-training-workspace-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/compact-training-workspace",
+          "reason": "按发布基线检查结果将训练页两项提交迁至已上线的 887c01c，保留资金榜分页并重新验证。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "8ea0137b22b60e69936980783b286669bf08360c",
+          "tree": "6f5bafe1b953e07833632bed4719210fa863505a",
+          "digest": "6d281a41b9f33797e2fa3ede2d8d71f555049bd96ad9dcf6bd1bdd08c702f7f5",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-8ea0137-1229-test-1",
+          "run": 1
+        },
+        {
+          "commit": "8ea0137b22b60e69936980783b286669bf08360c",
+          "tree": "6f5bafe1b953e07833632bed4719210fa863505a",
+          "digest": "6d281a41b9f33797e2fa3ede2d8d71f555049bd96ad9dcf6bd1bdd08c702f7f5",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-8ea0137-1229-build-2",
+          "run": 2
+        },
+        {
+          "commit": "be46aafb608311418183bedfdba413f494e1f881",
+          "tree": "3d97146ed0c466a7848e39fab894f4b4bea0cf63",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-be46aaf-1229-test-3",
+          "run": 3
+        },
+        {
+          "commit": "be46aafb608311418183bedfdba413f494e1f881",
+          "tree": "3d97146ed0c466a7848e39fab894f4b4bea0cf63",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-be46aaf-1229-build-4",
+          "run": 4
+        },
+        {
+          "commit": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+          "tree": "0697c7d12cab6d41c413956fcbdaeadd57d6beaa",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-fc4f1ea-1229-test-5",
+          "run": 5
+        },
+        {
+          "commit": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+          "tree": "0697c7d12cab6d41c413956fcbdaeadd57d6beaa",
+          "digest": "2044cc4854a53c23a2c9cfe95f116fb0cf5b512a0fd60ffd8a97025bd205a07e",
+          "generation": 2,
+          "path": "/private/tmp/QuantLab-FE-compact-training-workspace-fc4f1ea-1229-build-6",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "export TRAINING_URL=http://127.0.0.1:5307 && node scripts/training-panes.browser.cjs && node scripts/training-quote.browser.cjs && node scripts/training-workspace.browser.cjs && node scripts/chart.browser.mjs && node scripts/chart-status.browser.mjs && npm run lint && node --test scripts/*.test.mjs && VITE_MARKET_BREADTH=true node --test scripts/fund-rankings.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=false node --test scripts/market-overview-date.browser.mjs",
+          "buildCommand": "VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf training-fc4f1ea.tar.gz -C dist . && shasum -a 256 training-fc4f1ea.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "training-fc4f1ea.tar.gz",
+          "artifact": "b7925ab3257b4efe675dc786e8ce8f9b04a0f51dea35b557972c7b42b4b566b3",
+          "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "environment": "production https://quantlab.wang (Web)",
+          "guard": "mutex",
+          "attempt": "web-training-fc4f1ea-01",
+          "receipt": "release-evidence/production-01/run-01.txt SHA-256 ee2f97f48d487e4032c92cec48cc33475edf36f0f8e6f0a9a3b07cc4fcd608d0，/opt/quantlab/backups/web-training-fc4f1ea-01/verified.txt SHA-256 3955808bf0e001b106664d1c0e0596a30db9065a29a8d7b12f12e596f9a77c22",
+          "status": "success",
+          "smoke": "pass"
+        }
+      ]
+    }
+  }
+}
