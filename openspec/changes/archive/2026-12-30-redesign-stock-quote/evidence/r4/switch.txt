@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'2026-12-28' !== ''
+
+    at checkFirst (file:///private/tmp/qlq-redesign-fe-bef2999a20-build-01/[eval1]:66:14)
+    at async file:///private/tmp/qlq-redesign-fe-bef2999a20-build-01/[eval1]:74:5 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '2026-12-28',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

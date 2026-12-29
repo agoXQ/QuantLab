@@ -1,0 +1,38 @@
+2026-12-29T20:53:43+08:00
+VM-0-11-ubuntu
+x86_64
+deactivating
+active
+active
+/opt/quantlab/bin/market (deleted)
+e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e  /opt/quantlab/bin/market
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /proc/1894018/exe
+/opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /proc/1894149/exe
+/opt/quantlab/bin/market owner=root:root mode=755 size=98923234
+38c24e81148b539ad5aa95b229b0120dd14f18d06430278d3f5faf1da64e0123  /etc/systemd/system/quantlab@.service
+/opt/quantlab/bin/gateway owner=root:root mode=755 size=88695236
+38c24e81148b539ad5aa95b229b0120dd14f18d06430278d3f5faf1da64e0123  /etc/systemd/system/quantlab@.service
+557060857c74fa7e284f15828c1876c34a5fadedaab8eddabce29d0dba0f1ac9  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/old.json
+677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json
+NEXT                        LEFT          LAST                        PASSED    UNIT                           ACTIVATES
+Tue 2026-12-29 21:00:00 CST 6min left     Tue 2026-12-29 20:45:00 CST 8min ago  quantlab-market-breadth.timer  quantlab-market-breadth.service
+Wed 2026-12-30 01:15:00 CST 4h 21min left Tue 2026-12-29 01:15:00 CST 19h ago   quantlab-market-history.timer  quantlab-market-history.service
+Wed 2026-12-30 20:33:22 CST 23h left      Tue 2026-12-29 20:33:01 CST 20min ago quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 8min ago  quantlab-market-backfill.timer quantlab-market-backfill.service
+
+4 timers listed.
+     Avail
+8745758720
+8745758720
+/var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01
+745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb  index.html
+0
+1125
+80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446  -
+quantlab-market-backfill.service
+{"status":"ok"}
+2026-12-29T20:53:46+08:00
+745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb  -
+{"status":"ok"}

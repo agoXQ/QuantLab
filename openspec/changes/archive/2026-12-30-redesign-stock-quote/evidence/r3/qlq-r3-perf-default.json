@@ -1,0 +1,122 @@
+{
+  "root": "/private/tmp/qlq-redesign-fe-178f07f96e-test-01",
+  "startedAt": "2026-12-29T13:31:20.979Z",
+  "chromium": "149.0.7827.55",
+  "vite": "7.3.5",
+  "node": "v26.9.0",
+  "playwright": "1.61.0",
+  "legacy": true,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "samplesPerMode": 5,
+  "fixtureBars": 300,
+  "source": "Vite development server, Playwright HTTP fixtures, no database or upstream calls",
+  "methodology": {
+    "session": "Five isolated browser contexts. Each visits the raw daily view and selects previously uncached adjusted daily, weekly and monthly series. A warm-up context is excluded.",
+    "firstMs": "XHR send to first rendered K chart, including the local HTTP fixture and two animation frames after candle data installation.",
+    "appendMs": "First earlier-page XHR send to first rendered prepended data, including the fixture and the same two animation frames.",
+    "firstHttpMs": "First request send to response. Browser routing and synthetic JSON payload only.",
+    "appendHttpMs": "First earlier-page request send to response. Browser routing and synthetic JSON payload only.",
+    "ma250Ms": "First target-series XHR send until MA250 is populated at the latest visible bar with the expected arithmetic mean, including necessary page requests and paints.",
+    "navigationMs": "Only for day-none. Browser navigation to first rendered chart, including loading the application modules.",
+    "quantile": "nearest rank for p50 and p95",
+    "chart": "The served chart module is instrumented only in the test browser to observe the candle count and render frames. No file modification.",
+    "baseline": "Original fixed MA defaults, no MA250. Earlier page obtained by scrolling the timeline."
+  },
+  "raw": {
+    "day-none": [
+      {
+        "firstMs": 99.2,
+        "appendMs": 57.7,
+        "firstHttpMs": 22.7,
+        "appendHttpMs": 11,
+        "navigationMs": 631.3,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA5 12.47MA10 12.46MA20 12.44MA60 12.36"
+      },
+      {
+        "firstMs": 101.9,
+        "appendMs": 50.4,
+        "firstHttpMs": 22.6,
+        "appendHttpMs": 9.6,
+        "navigationMs": 600.4,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA5 12.47MA10 12.46MA20 12.44MA60 12.36"
+      },
+      {
+        "firstMs": 81.5,
+        "appendMs": 42.1,
+        "firstHttpMs": 13.3,
+        "appendHttpMs": 5.9,
+        "navigationMs": 579.2,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA5 12.47MA10 12.46MA20 12.44MA60 12.36"
+      },
+      {
+        "firstMs": 72.8,
+        "appendMs": 40.2,
+        "firstHttpMs": 4.8,
+        "appendHttpMs": 2.6,
+        "navigationMs": 562.3,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA5 12.47MA10 12.46MA20 12.44MA60 12.36"
+      },
+      {
+        "firstMs": 93.3,
+        "appendMs": 46.7,
+        "firstHttpMs": 17.5,
+        "appendHttpMs": 5.6,
+        "navigationMs": 595.5,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA5 12.47MA10 12.46MA20 12.44MA60 12.36"
+      }
+    ]
+  },
+  "summary": {
+    "day-none": {
+      "n": 5,
+      "firstMs": {
+        "p50": 93.3,
+        "p95": 101.9
+      },
+      "appendMs": {
+        "p50": 46.7,
+        "p95": 57.7
+      },
+      "firstHttpMs": {
+        "p50": 17.5,
+        "p95": 22.7
+      },
+      "appendHttpMs": {
+        "p50": 5.9,
+        "p95": 11
+      },
+      "navigationMs": {
+        "p50": 595.5,
+        "p95": 631.3
+      }
+    }
+  }
+}

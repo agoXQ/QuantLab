@@ -1,0 +1,27 @@
+Port 5173 is in use, trying another one...
+✔ latest close follows the overview without pinning a date at 656px (3064.47725ms)
+✔ manual selection, deep link and both ways back to latest at 656px (1443.8215ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1158.626875ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (2659.815584ms)
+✔ other market views ignore the cached close at 656px (1218.915875ms)
+✔ latest close follows the overview without pinning a date at 1280px (1180.075209ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1856.321625ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1267.237875ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3306.623375ms)
+✔ other market views ignore the cached close at 1280px (2801.694084ms)
+✔ unselected dashboards show their own close at 360px (6304.197458ms)
+✔ unselected dashboards show their own close at 656px (5682.571834ms)
+✔ unselected dashboards show their own close at 1280px (6432.662084ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (3461.099792ms)
+✔ a late fund response cannot leak into another view or a manual selection (1097.496042ms)
+✔ missing dates stay empty and retries populate the active view (3581.64ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (671.141417ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (1242.384833ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49557.57075

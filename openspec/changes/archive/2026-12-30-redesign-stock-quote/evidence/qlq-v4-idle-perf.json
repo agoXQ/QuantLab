@@ -1,0 +1,446 @@
+{
+  "root": "/private/tmp/qlq-redesign-fe-4888121bdc-test-01",
+  "startedAt": "2026-12-29T12:35:15.557Z",
+  "chromium": "149.0.7827.55",
+  "vite": "7.3.5",
+  "node": "v26.9.0",
+  "playwright": "1.61.0",
+  "legacy": false,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "samplesPerMode": 5,
+  "fixtureBars": 300,
+  "source": "Vite development server, Playwright HTTP fixtures, no database or upstream calls",
+  "methodology": {
+    "session": "Five isolated browser contexts. Each visits the raw daily view and selects previously uncached adjusted daily, weekly and monthly series. A warm-up context is excluded.",
+    "firstMs": "XHR send to first rendered K chart, including the local HTTP fixture and two animation frames after candle data installation.",
+    "appendMs": "First earlier-page XHR send to first rendered prepended data, including the fixture and the same two animation frames.",
+    "firstHttpMs": "First request send to response. Browser routing and synthetic JSON payload only.",
+    "appendHttpMs": "First earlier-page request send to response. Browser routing and synthetic JSON payload only.",
+    "ma250Ms": "First target-series XHR send until MA250 is populated at the latest visible bar with the expected arithmetic mean, including necessary page requests and paints.",
+    "navigationMs": "Only for day-none. Browser navigation to first rendered chart, including loading the application modules.",
+    "quantile": "nearest rank for p50 and p95",
+    "chart": "The served chart module is instrumented only in the test browser to observe the candle count and render frames. No file modification.",
+    "baseline": "Stock MA250 preference restored before mount, older pages requested through the chart or the visible earlier-data control."
+  },
+  "raw": {
+    "day-none": [
+      {
+        "firstMs": 149.6,
+        "appendMs": 64.6,
+        "firstHttpMs": 46.8,
+        "appendHttpMs": 13.4,
+        "navigationMs": 770.5,
+        "ma250Ms": 316.3,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 106.2,
+        "appendMs": 84.9,
+        "firstHttpMs": 7.9,
+        "appendHttpMs": 15.7,
+        "navigationMs": 692.2,
+        "ma250Ms": 260.4,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 152.7,
+        "appendMs": 85.1,
+        "firstHttpMs": 36.2,
+        "appendHttpMs": 20,
+        "navigationMs": 846.1,
+        "ma250Ms": 315.8,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 146.4,
+        "appendMs": 66,
+        "firstHttpMs": 33.6,
+        "appendHttpMs": 7.4,
+        "navigationMs": 887.4,
+        "ma250Ms": 284.9,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 158.6,
+        "appendMs": 55.7,
+        "firstHttpMs": 47.2,
+        "appendHttpMs": 8,
+        "navigationMs": 860.7,
+        "ma250Ms": 301.5,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      }
+    ],
+    "day-pre": [
+      {
+        "firstMs": 71.5,
+        "appendMs": 56.1,
+        "firstHttpMs": 11.5,
+        "appendHttpMs": 11.4,
+        "ma250Ms": 366.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 66.2,
+        "appendMs": 36.1,
+        "firstHttpMs": 7,
+        "appendHttpMs": 9.8,
+        "ma250Ms": 316.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 74.6,
+        "appendMs": 53.6,
+        "firstHttpMs": 11.5,
+        "appendHttpMs": 12.6,
+        "ma250Ms": 385.6,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 61.7,
+        "appendMs": 51.6,
+        "firstHttpMs": 8.2,
+        "appendHttpMs": 14.3,
+        "ma250Ms": 343.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 60.8,
+        "appendMs": 49.2,
+        "firstHttpMs": 5.5,
+        "appendHttpMs": 11.2,
+        "ma250Ms": 349.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ],
+    "week-pre": [
+      {
+        "firstMs": 113.5,
+        "appendMs": 56.4,
+        "firstHttpMs": 62,
+        "appendHttpMs": 14.6,
+        "ma250Ms": 370.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 138.9,
+        "appendMs": 57.5,
+        "firstHttpMs": 69.4,
+        "appendHttpMs": 16.5,
+        "ma250Ms": 396.3,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 108.7,
+        "appendMs": 48.8,
+        "firstHttpMs": 56,
+        "appendHttpMs": 13.8,
+        "ma250Ms": 325.7,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 83.5,
+        "appendMs": 47.6,
+        "firstHttpMs": 51.6,
+        "appendHttpMs": 12.2,
+        "ma250Ms": 264,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 94.3,
+        "appendMs": 44.9,
+        "firstHttpMs": 47.7,
+        "appendHttpMs": 12.6,
+        "ma250Ms": 293.5,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ],
+    "month-pre": [
+      {
+        "firstMs": 44.6,
+        "appendMs": 48.2,
+        "firstHttpMs": 13.2,
+        "appendHttpMs": 13.9,
+        "ma250Ms": 308.8,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 44.5,
+        "appendMs": 34,
+        "firstHttpMs": 15,
+        "appendHttpMs": 9.8,
+        "ma250Ms": 243.4,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 42.5,
+        "appendMs": 48.5,
+        "firstHttpMs": 13.9,
+        "appendHttpMs": 10.4,
+        "ma250Ms": 310.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 42.5,
+        "appendMs": 33.8,
+        "firstHttpMs": 13.8,
+        "appendHttpMs": 10.3,
+        "ma250Ms": 259.4,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 36.6,
+        "appendMs": 33.7,
+        "firstHttpMs": 7.2,
+        "appendHttpMs": 10,
+        "ma250Ms": 237.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ]
+  },
+  "summary": {
+    "day-none": {
+      "n": 5,
+      "firstMs": {
+        "p50": 149.6,
+        "p95": 158.6
+      },
+      "appendMs": {
+        "p50": 66,
+        "p95": 85.1
+      },
+      "firstHttpMs": {
+        "p50": 36.2,
+        "p95": 47.2
+      },
+      "appendHttpMs": {
+        "p50": 13.4,
+        "p95": 20
+      },
+      "navigationMs": {
+        "p50": 846.1,
+        "p95": 887.4
+      },
+      "ma250Ms": {
+        "p50": 301.5,
+        "p95": 316.3
+      }
+    },
+    "day-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 66.2,
+        "p95": 74.6
+      },
+      "appendMs": {
+        "p50": 51.6,
+        "p95": 56.1
+      },
+      "firstHttpMs": {
+        "p50": 8.2,
+        "p95": 11.5
+      },
+      "appendHttpMs": {
+        "p50": 11.4,
+        "p95": 14.3
+      },
+      "ma250Ms": {
+        "p50": 349.9,
+        "p95": 385.6
+      }
+    },
+    "week-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 108.7,
+        "p95": 138.9
+      },
+      "appendMs": {
+        "p50": 48.8,
+        "p95": 57.5
+      },
+      "firstHttpMs": {
+        "p50": 56,
+        "p95": 69.4
+      },
+      "appendHttpMs": {
+        "p50": 13.8,
+        "p95": 16.5
+      },
+      "ma250Ms": {
+        "p50": 325.7,
+        "p95": 396.3
+      }
+    },
+    "month-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 42.5,
+        "p95": 44.6
+      },
+      "appendMs": {
+        "p50": 34,
+        "p95": 48.5
+      },
+      "firstHttpMs": {
+        "p50": 13.8,
+        "p95": 15
+      },
+      "appendHttpMs": {
+        "p50": 10.3,
+        "p95": 13.9
+      },
+      "ma250Ms": {
+        "p50": 259.4,
+        "p95": 310.1
+      }
+    }
+  }
+}

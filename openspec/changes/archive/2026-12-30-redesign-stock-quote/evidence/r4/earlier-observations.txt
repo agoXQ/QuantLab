@@ -1,0 +1,80 @@
+2026-12-29T22:04:20+08:00
+VM-0-11-ubuntu
+x86_64
+active
+active
+active
+/opt/quantlab/bin/market
+e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e  /opt/quantlab/bin/market
+e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e  /proc/2031527/exe
+/opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /proc/1894149/exe
+ed3bd835ee303aedca2f043b4aeccc3d2f872a5b318a9f81ba76ac128a7b2704  /opt/quantlab/backups/market-dates-2afd82e-558b844-03/deployed.json
+557060857c74fa7e284f15828c1876c34a5fadedaab8eddabce29d0dba0f1ac9  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/old.json
+677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json
+d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7  /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01/restored.txt
+NRestarts=0
+Id=quantlab@market.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 21:45:48 CST
+
+NRestarts=0
+Id=quantlab@gateway.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 20:05:41 CST
+NEXT                        LEFT          LAST                        PASSED       UNIT                           ACTIVATES
+Tue 2026-12-29 22:15:00 CST 10min left    Tue 2026-12-29 22:00:00 CST 4min 22s ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Wed 2026-12-30 01:15:00 CST 3h 10min left Tue 2026-12-29 01:15:00 CST 20h ago      quantlab-market-history.timer  quantlab-market-history.service
+Wed 2026-12-30 20:33:22 CST 22h left      Tue 2026-12-29 20:33:01 CST 1h 31min ago quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 22h left      Tue 2026-12-29 20:45:00 CST 1h 19min ago quantlab-market-backfill.timer quantlab-market-backfill.service
+
+4 timers listed.
+quantlab-chart-daily.service failed failed
+quantlab-chart-history.service failed failed
+quantlab-chart-repair.service failed failed
+quantlab-market-backfill.service failed failed
+quantlab-market-history.service failed failed
+ExecMainStartTimestamp=Tue 2026-12-29 21:45:48 CST
+SubState=running
+FragmentPath=/etc/systemd/system/quantlab@.service
+ExecMainStartTimestamp=Tue 2026-12-29 20:05:41 CST
+SubState=running
+FragmentPath=/etc/systemd/system/quantlab@.service
+Execution locks in use
+Last delivery backup inventory
+current 51 600
+deployed.json 861 600
+market 98923226 600
+market.yaml 797 600
+old-web.sha256 116362 600
+systemd 896 600
+tasks 2005 600
+timers 2135 600
+unit 627 600
+verified.txt 74 600
+Local DB backup or restore verification metadata
+2026-12-28 16:52 522661 quantlab_mcp.dump
+2026-12-28 16:52 213904142 quantlab_backtest.dump
+2026-12-28 16:49 522590 quantlab_mcp.dump
+2026-12-28 16:49 213903076 quantlab_backtest.dump
+2026-12-25 23:45 8177 portfolio.dump
+NEXT                        LEFT          LAST                        PASSED  UNIT                 ACTIVATES
+Wed 2026-12-30 00:00:00 CST 1h 55min left Tue 2026-12-29 00:00:00 CST 22h ago dpkg-db-backup.timer dpkg-db-backup.service
+
+1 timers listed.
+     Avail
+8600129536
+8600129536
+/var/www/quantlab/releases/market-dates-2afd82e-558b844-03
+d283f7d729405d63863a141e80245f3c6efedb7a58f9d2c378644076c0ce7b94  index.html
+0
+1257
+c655814c37c1289c4b25e4ab65c58fad512741d7ce84e21f4ff9a6f7e7a56a57  -
+{"status":"ok"}
+metrics 504 ms 3365
+metrics 200 fields_ok True ms 914
+metrics 200 fields_ok True ms 878
+2026-12-29T22:04:32+08:00
+d283f7d729405d63863a141e80245f3c6efedb7a58f9d2c378644076c0ce7b94  -
+{"status":"ok"}

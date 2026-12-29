@@ -1,0 +1,30 @@
+=== RUN   TestDashboardTradingDates
+=== RUN   TestDashboardTradingDates/empty_sectors
+=== RUN   TestDashboardTradingDates/empty_sector
+=== RUN   TestDashboardTradingDates/empty_ETFs
+=== RUN   TestDashboardTradingDates/latest_sector_list
+=== RUN   TestDashboardTradingDates/latest_by_code
+=== RUN   TestDashboardTradingDates/unknown_code
+=== RUN   TestDashboardTradingDates/latest_eligible_ETFs
+=== RUN   TestDashboardTradingDates/filter_after_date
+=== RUN   TestDashboardTradingDates/explicit_sector_day
+=== RUN   TestDashboardTradingDates/explicit_ETF_day
+=== RUN   TestDashboardTradingDates/empty_requested_sector_list
+=== RUN   TestDashboardTradingDates/empty_requested_sector
+=== RUN   TestDashboardTradingDates/empty_requested_ETFs
+--- PASS: TestDashboardTradingDates (0.20s)
+    --- PASS: TestDashboardTradingDates/empty_sectors (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_ETFs (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_sector_list (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_by_code (0.00s)
+    --- PASS: TestDashboardTradingDates/unknown_code (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_eligible_ETFs (0.00s)
+    --- PASS: TestDashboardTradingDates/filter_after_date (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_sector_day (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_ETF_day (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector_list (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_ETFs (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	1.249s

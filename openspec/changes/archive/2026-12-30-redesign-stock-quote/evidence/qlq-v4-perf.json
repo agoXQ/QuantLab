@@ -1,0 +1,446 @@
+{
+  "root": "/private/tmp/qlq-redesign-fe-4888121bdc-test-01",
+  "startedAt": "2026-12-29T12:34:11.403Z",
+  "chromium": "149.0.7827.55",
+  "vite": "7.3.5",
+  "node": "v26.9.0",
+  "playwright": "1.61.0",
+  "legacy": false,
+  "viewport": {
+    "width": 1366,
+    "height": 768
+  },
+  "samplesPerMode": 5,
+  "fixtureBars": 300,
+  "source": "Vite development server, Playwright HTTP fixtures, no database or upstream calls",
+  "methodology": {
+    "session": "Five isolated browser contexts. Each visits the raw daily view and selects previously uncached adjusted daily, weekly and monthly series. A warm-up context is excluded.",
+    "firstMs": "XHR send to first rendered K chart, including the local HTTP fixture and two animation frames after candle data installation.",
+    "appendMs": "First earlier-page XHR send to first rendered prepended data, including the fixture and the same two animation frames.",
+    "firstHttpMs": "First request send to response. Browser routing and synthetic JSON payload only.",
+    "appendHttpMs": "First earlier-page request send to response. Browser routing and synthetic JSON payload only.",
+    "ma250Ms": "First target-series XHR send until MA250 is populated at the latest visible bar with the expected arithmetic mean, including necessary page requests and paints.",
+    "navigationMs": "Only for day-none. Browser navigation to first rendered chart, including loading the application modules.",
+    "quantile": "nearest rank for p50 and p95",
+    "chart": "The served chart module is instrumented only in the test browser to observe the candle count and render frames. No file modification.",
+    "baseline": "Stock MA250 preference restored before mount, older pages requested through the chart or the visible earlier-data control."
+  },
+  "raw": {
+    "day-none": [
+      {
+        "firstMs": 154.9,
+        "appendMs": 103.8,
+        "firstHttpMs": 29.4,
+        "appendHttpMs": 13.2,
+        "navigationMs": 841.4,
+        "ma250Ms": 316.1,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 187.2,
+        "appendMs": 64.5,
+        "firstHttpMs": 50.5,
+        "appendHttpMs": 9.3,
+        "navigationMs": 832.4,
+        "ma250Ms": 341.3,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 175,
+        "appendMs": 69.6,
+        "firstHttpMs": 34.8,
+        "appendHttpMs": 9.5,
+        "navigationMs": 953.5,
+        "ma250Ms": 332.1,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 188.2,
+        "appendMs": 87.9,
+        "firstHttpMs": 34.1,
+        "appendHttpMs": 20.8,
+        "navigationMs": 1117.4,
+        "ma250Ms": 376.7,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      },
+      {
+        "firstMs": 170.4,
+        "appendMs": 92,
+        "firstHttpMs": 64.3,
+        "appendHttpMs": 13.5,
+        "navigationMs": 1309.6,
+        "ma250Ms": 372.5,
+        "requestCount": 2,
+        "observedBars": [
+          240,
+          300
+        ],
+        "legend": "MA250 12.70"
+      }
+    ],
+    "day-pre": [
+      {
+        "firstMs": 82.6,
+        "appendMs": 60.8,
+        "firstHttpMs": 7,
+        "appendHttpMs": 19.9,
+        "ma250Ms": 407.8,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 80.6,
+        "appendMs": 57.1,
+        "firstHttpMs": 13.6,
+        "appendHttpMs": 12.9,
+        "ma250Ms": 376.5,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 82.5,
+        "appendMs": 64.1,
+        "firstHttpMs": 6.8,
+        "appendHttpMs": 16.7,
+        "ma250Ms": 492.3,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 82.5,
+        "appendMs": 67.8,
+        "firstHttpMs": 10.1,
+        "appendHttpMs": 18.3,
+        "ma250Ms": 355.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 95,
+        "appendMs": 134.8,
+        "firstHttpMs": 19.7,
+        "appendHttpMs": 101.9,
+        "ma250Ms": 496.3,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ],
+    "week-pre": [
+      {
+        "firstMs": 104.1,
+        "appendMs": 55.2,
+        "firstHttpMs": 72.4,
+        "appendHttpMs": 14.3,
+        "ma250Ms": 360.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 152,
+        "appendMs": 71.9,
+        "firstHttpMs": 89.4,
+        "appendHttpMs": 36.8,
+        "ma250Ms": 427.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 88.4,
+        "appendMs": 43.6,
+        "firstHttpMs": 60.7,
+        "appendHttpMs": 16,
+        "ma250Ms": 420.2,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 80.8,
+        "appendMs": 46.9,
+        "firstHttpMs": 52.8,
+        "appendHttpMs": 11.2,
+        "ma250Ms": 298.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 124.4,
+        "appendMs": 60.6,
+        "firstHttpMs": 61.8,
+        "appendHttpMs": 11.6,
+        "ma250Ms": 476.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ],
+    "month-pre": [
+      {
+        "firstMs": 82.4,
+        "appendMs": 57.2,
+        "firstHttpMs": 24.7,
+        "appendHttpMs": 20.8,
+        "ma250Ms": 377.9,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 108.8,
+        "appendMs": 63.3,
+        "firstHttpMs": 41.3,
+        "appendHttpMs": 14.9,
+        "ma250Ms": 477.2,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 75.6,
+        "appendMs": 63.6,
+        "firstHttpMs": 13.8,
+        "appendHttpMs": 17.3,
+        "ma250Ms": 550.1,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 66.3,
+        "appendMs": 58.5,
+        "firstHttpMs": 10.2,
+        "appendHttpMs": 21.4,
+        "ma250Ms": 413.2,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      },
+      {
+        "firstMs": 36.4,
+        "appendMs": 50,
+        "firstHttpMs": 8.5,
+        "appendHttpMs": 10.9,
+        "ma250Ms": 407.5,
+        "requestCount": 5,
+        "observedBars": [
+          60,
+          120,
+          180,
+          240,
+          300
+        ],
+        "legend": "MA250 12.18"
+      }
+    ]
+  },
+  "summary": {
+    "day-none": {
+      "n": 5,
+      "firstMs": {
+        "p50": 175,
+        "p95": 188.2
+      },
+      "appendMs": {
+        "p50": 87.9,
+        "p95": 103.8
+      },
+      "firstHttpMs": {
+        "p50": 34.8,
+        "p95": 64.3
+      },
+      "appendHttpMs": {
+        "p50": 13.2,
+        "p95": 20.8
+      },
+      "navigationMs": {
+        "p50": 953.5,
+        "p95": 1309.6
+      },
+      "ma250Ms": {
+        "p50": 341.3,
+        "p95": 376.7
+      }
+    },
+    "day-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 82.5,
+        "p95": 95
+      },
+      "appendMs": {
+        "p50": 64.1,
+        "p95": 134.8
+      },
+      "firstHttpMs": {
+        "p50": 10.1,
+        "p95": 19.7
+      },
+      "appendHttpMs": {
+        "p50": 18.3,
+        "p95": 101.9
+      },
+      "ma250Ms": {
+        "p50": 407.8,
+        "p95": 496.3
+      }
+    },
+    "week-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 104.1,
+        "p95": 152
+      },
+      "appendMs": {
+        "p50": 55.2,
+        "p95": 71.9
+      },
+      "firstHttpMs": {
+        "p50": 61.8,
+        "p95": 89.4
+      },
+      "appendHttpMs": {
+        "p50": 14.3,
+        "p95": 36.8
+      },
+      "ma250Ms": {
+        "p50": 420.2,
+        "p95": 476.9
+      }
+    },
+    "month-pre": {
+      "n": 5,
+      "firstMs": {
+        "p50": 75.6,
+        "p95": 108.8
+      },
+      "appendMs": {
+        "p50": 58.5,
+        "p95": 63.6
+      },
+      "firstHttpMs": {
+        "p50": 13.8,
+        "p95": 41.3
+      },
+      "appendHttpMs": {
+        "p50": 17.3,
+        "p95": 21.4
+      },
+      "ma250Ms": {
+        "p50": 413.2,
+        "p95": 550.1
+      }
+    }
+  }
+}

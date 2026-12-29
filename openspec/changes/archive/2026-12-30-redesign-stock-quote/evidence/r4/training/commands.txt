@@ -1,0 +1,17 @@
+QuantLab-FE run 11 (test), bef2999a20b5646ee35e5cf50785052e6db23e89, tree 7b7834dd858975b0d6253d895f46e0b3a86d1e87
+cd /private/tmp/qlq-redesign-fe-bef2999a20-test-01
+v26.9.0
+vite 7.3.5, playwright 1.61.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+node --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs
+Unit exit 0
+sh /private/tmp/qlq-r4-training/browser.sh
+Vite API, configLoader=runner, cacheDir=$EVIDENCE/vite, host=127.0.0.1, port=5246, strictPort=true
+TRAINING_URL=http://127.0.0.1:5246, TRAINING_SCREEN=$EVIDENCE/screens/panes-, TMPDIR=$EVIDENCE
+node --require /private/tmp/qlq-r4-training/redirect-screens.cjs scripts/training-workspace.browser.cjs
+workspace exit 0
+node --require /private/tmp/qlq-r4-training/redirect-screens.cjs scripts/training-quote.browser.cjs
+quote exit 0
+node --require /private/tmp/qlq-r4-training/redirect-screens.cjs scripts/training-panes.browser.cjs
+panes exit 0
+Stopped Vite

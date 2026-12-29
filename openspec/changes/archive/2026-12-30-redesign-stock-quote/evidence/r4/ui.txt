@@ -1,0 +1,334 @@
+v26.9.0
+11.19.1
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 5s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✔ 1.1 ordered unique panes, old preference and explicit zero (0.672666ms)
+✔ 1.2 classic sample (8.697834ms)
+✔ 2.1 frozen breakout, relative volume and efficiency (1.283375ms)
+✔ 2.2 volatility rank, spread and drawdown (2.833666ms)
+✔ 3.2 context invalidation and missing points (0.558375ms)
+✔ 3.4 market breadth and relative (0.756625ms)
+✔ 3.5 flow and percentiles (0.330375ms)
+✔ 3.6 sector flow and sentiment (0.164666ms)
+✔ 4.2 chips, winner, margin (0.169625ms)
+✔ 4.3 sparse events (0.299625ms)
+✔ 4.4 catalogue coverage (0.525125ms)
+✔ unchanged recursive values after prepending history (3.209666ms)
+✔ frame and reverse drag (1.751791ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.3075ms)
+✔ clamp a captured drag outside either chart edge (0.156ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.269875ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.231292ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.33875ms)
+✔ Daoshare identifies official adjustments without invented coverage (0.53425ms)
+✔ preview, watchlist and all use separate click-to-paint limits (0.391542ms)
+✔ only the current user, source and latest run or history entry can restore (0.503917ms)
+(node:17161) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (0.341375ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (3.860333ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (0.777834ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.20675ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (9.748333ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.268667ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (0.50225ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (1.072542ms)
+✔ 4.2 BOLL validates decimal text before converting (0.321833ms)
+✔ 4.2 corrupted values affect only one selection or group (0.464667ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (12.060167ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (1.995041ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (1.165125ms)
+✔ preserve date and unique order across overlapping pages (0.115417ms)
+✔ complete row capacity respects exact boundaries (0.059792ms)
+✔ pages preserve the first visible stock and clamp short lists (1.132959ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.809209
+{
+  member: true,
+  viewport: [ 656, 665 ],
+  heights: [ 232.75, 92 ],
+  axis: 611,
+  bottom: 616,
+  width: 648,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 360, 740 ],
+  heights: [ 233.7, 87.21818181818182 ],
+  axis: 682,
+  bottom: 691,
+  width: 352,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 390, 844 ],
+  heights: [ 307.79999999999995, 113.18030050083472 ],
+  axis: 786,
+  bottom: 795,
+  width: 382,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 1366, 768 ],
+  heights: [ 281.20000000000005, 109.05663716814159 ],
+  axis: 755,
+  bottom: 768,
+  width: 891.203125,
+  columns: true,
+  aligned: true,
+  count: 10,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 1366, 900 ],
+  heights: [ 375.25, 142.04591104734575 ],
+  axis: 887,
+  bottom: 900,
+  width: 891.203125,
+  columns: true,
+  aligned: true,
+  count: 12,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 1366, 1080 ],
+  heights: [ 503.5, 187.036488027366 ],
+  axis: 1067,
+  bottom: 1080,
+  width: 891.203125,
+  columns: true,
+  aligned: true,
+  count: 16,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 1440, 900 ],
+  heights: [ 400.9, 151 ],
+  axis: 887,
+  bottom: 900,
+  width: 950.40625,
+  columns: true,
+  aligned: true,
+  count: 12,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: true,
+  viewport: [ 1920, 1080 ],
+  heights: [ 529.1500000000001, 196 ],
+  axis: 1067,
+  bottom: 1080,
+  width: 1372,
+  columns: true,
+  aligned: true,
+  count: 16,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 656, 665 ],
+  heights: [ 258.4, 101 ],
+  axis: 652,
+  bottom: 665,
+  width: 648,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 360, 740 ],
+  heights: [ 262.20000000000005, 97.20186915887851 ],
+  axis: 727,
+  bottom: 740,
+  width: 352,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 390, 844 ],
+  heights: [ 336.29999999999995, 123.16901408450704 ],
+  axis: 831,
+  bottom: 844,
+  width: 382,
+  columns: false,
+  aligned: true,
+  count: 0,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 1366, 768 ],
+  heights: [ 297.35, 114.16354344122658 ],
+  axis: 755,
+  bottom: 768,
+  width: 1057.609375,
+  columns: true,
+  aligned: true,
+  count: 9,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 1366, 900 ],
+  heights: [ 391.4, 147.1335187760779 ],
+  axis: 887,
+  bottom: 900,
+  width: 1057.609375,
+  columns: true,
+  aligned: true,
+  count: 12,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 1366, 1080 ],
+  heights: [ 519.6500000000001, 192.1067853170189 ],
+  axis: 1067,
+  bottom: 1080,
+  width: 1057.609375,
+  columns: true,
+  aligned: true,
+  count: 16,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 1440, 900 ],
+  heights: [ 391.4, 147.1335187760779 ],
+  axis: 887,
+  bottom: 900,
+  width: 1116.8125,
+  columns: true,
+  aligned: true,
+  count: 12,
+  scroll: false,
+  metrics: 8
+}
+{
+  member: false,
+  viewport: [ 1920, 1080 ],
+  heights: [ 519.6500000000001, 192.1067853170189 ],
+  axis: 1067,
+  bottom: 1080,
+  width: 1580,
+  columns: true,
+  aligned: true,
+  count: 16,
+  scroll: false,
+  metrics: 8
+}
+✔ 5.1 visible plot heights exclude chrome and margins in both shells (16896.62075ms)
+✔ 2.5 volume and MACD follow the period, daily-only pane keeps its place (1400.50975ms)
+✔ 5.2 compact historical readout and details share the selected bar (1140.512208ms)
+✔ 5.3 desktop direct actions, intermediate overflow, mobile sheet and cancel (4010.443917ms)
+✔ 5.4 touch lock, zoom and rotation preserve the visible range (2771.47325ms)
+✔ 5.5 same business actions and dates for the selected target (4181.806416ms)
+before swipe 882.390625 [ 0, 629, 977, [ 236, 120, 120, 120, 120 ] ]
+after swipe 585.390625 [ 297, 629, 977, [ 236, 120, 120, 120, 120 ] ]
+✔ 5.4 horizontal touch pans time without navigating, vertical touch scrolls to pane four (2835.640792ms)
+✔ 2.5 daily context conflict only refreshes the series on demand (1302.656542ms)
+✔ 2.4 initial and reset windows use about sixty bars independent of width (3449.007417ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38037.848958
+chart timeout, retry, empty, zero PASS
+Port 5173 is in use, trying another one...
+Port 5174 is in use, trying another one...
+Port 5175 is in use, trying another one...
+✔ 2.4 original daily and all eight /series routes, same-stock failure retains last chart (3242.748417ms)
+✔ 4.1 / 4.2 draft cancellation, field rejection, persistence, reset and denied storage (4080.30625ms)
+✔ 3.3 / 3.4 360 px single and five share data, keep gaps, retry only timed-out day and resume pre-adjusted day (1600.757625ms)
+✔ 3.4 403, 429, missing calendar and timeout have independent recovery controls (1871.127125ms)
+✔ 2.4 pending raw day cannot displace later post-adjusted month and stock change drops the old chart (1083.383709ms)
+✔ 2.4 continuation carries fixed basis, conflict never merges, retry only reads the same earlier page (1433.738333ms)
+✔ 3.4 selected historical day, separate five-day upper bound, switch during a pending minute (1663.866875ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15018.018292
+AC-3.7 qlq-redesign-fe-bef2999a20-test-01 v26.9.0 149.0.7827.55 /private/tmp/qlq-ac37-results-oSGlPc
+first view 1366 { from: 108, to: 167 }
+initial 489 135 {"head":"2025-11-17 31.35 0.03%","metrics":{"开盘":"31.30","最高":"31.45","最低":"31.25","收盘":"31.35","昨收":"31.34","振幅":"0.64%","成交量":"3135.00股","成交额":"9.83万元"},"vol":"VOL ▾\nⓘ\n成交量 3135.00\n×"}
+initial 680 135 {"head":"2025-11-17 31.35 0.03%","metrics":{"开盘":"31.30","最高":"31.45","最低":"31.25","收盘":"31.35","昨收":"31.34","振幅":"0.64%","成交量":"3135.00股","成交额":"9.83万元"},"vol":"VOL ▾\nⓘ\n成交量 3135.00\n×"}
+dragged 489 124 {"head":"2025-11-06 31.24 0.03%","metrics":{"开盘":"31.19","最高":"31.34","最低":"31.14","收盘":"31.24","昨收":"31.23","振幅":"0.64%","成交量":"3124.00股","成交额":"9.76万元"},"vol":"VOL ▾\nⓘ\n成交量 3124.00\n×"}
+dragged 680 124 {"head":"2025-11-06 31.24 0.03%","metrics":{"开盘":"31.19","最高":"31.34","最低":"31.14","收盘":"31.24","昨收":"31.23","振幅":"0.64%","成交量":"3124.00股","成交额":"9.76万元"},"vol":"VOL ▾\nⓘ\n成交量 3124.00\n×"}
+zoom 489 131 {"head":"2025-11-13 31.31 0.03%","metrics":{"开盘":"31.26","最高":"31.41","最低":"31.21","收盘":"31.31","昨收":"31.30","振幅":"0.64%","成交量":"3131.00股","成交额":"9.8万元"},"vol":"VOL ▾\nⓘ\n成交量 3131.00\n×"}
+zoom 680 131 {"head":"2025-11-13 31.31 0.03%","metrics":{"开盘":"31.26","最高":"31.41","最低":"31.21","收盘":"31.31","昨收":"31.30","振幅":"0.64%","成交量":"3131.00股","成交额":"9.8万元"},"vol":"VOL ▾\nⓘ\n成交量 3131.00\n×"}
+desktop OK 1366 768 {
+  initial: { from: 108, to: 167 },
+  dragged: { from: 96.39901477832512, to: 155.39901477832512 },
+  zoom: { from: 111, to: 155 },
+  restored: { from: 108, to: 167 }
+}
+first view 360 { from: 108, to: 167 }
+预测走势 { bottom: 710.5, limit: 740, ok: true }
+形态选股 { bottom: 658.5, limit: 740, ok: true }
+公式选股 { bottom: 606.5, limit: 740, ok: true }
+phone OK 360 740 {
+  items: [ { stock_code: '600001', stock_name: '样本股1', exchange: 'SSE' } ],
+  import_local: false
+} http://127.0.0.1:5175/markets/600004?date=2025-12-19
+first view 390 { from: 108, to: 167 }
+预测走势 { bottom: 814.5, limit: 844, ok: true }
+形态选股 { bottom: 762.5, limit: 844, ok: true }
+公式选股 { bottom: 710.5, limit: 844, ok: true }
+phone OK 390 844 {
+  items: [ { stock_code: '600001', stock_name: '样本股1', exchange: 'SSE' } ],
+  import_local: false
+} http://127.0.0.1:5175/markets/600004?date=2025-12-19

@@ -1,0 +1,12 @@
+package quotecontract
+
+import (
+	"database/sql"
+	"github.com/agoXQ/QuantLab/app/market/internal/server"
+	"github.com/agoXQ/QuantLab/app/market/pb"
+	"google.golang.org/grpc"
+)
+
+func Register(g *grpc.Server, db *sql.DB) {
+	pb.RegisterMarketDashboardServiceServer(g, server.NewDashboardServer(db))
+}

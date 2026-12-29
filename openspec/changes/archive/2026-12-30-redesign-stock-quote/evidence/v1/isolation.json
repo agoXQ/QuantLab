@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "change": "redesign-stock-quote",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "redesign-stock-quote",
+          "generation": 1,
+          "base": "6fc66de95d705173606399f49cf39a1001117cee",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab",
+          "branch": "codex/redesign-stock-quote-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "22eb83b48411aaec0063a0fb164ec4375630e595",
+          "tree": "391effaa1150cf9101c20dcc5507ed0ca81d7931",
+          "digest": "86ca31ba8c151354ad116199f67222bd20b38487b7c4515286b867dceebe6253",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-be-22eb83b484-test-01",
+          "run": 1
+        },
+        {
+          "commit": "22eb83b48411aaec0063a0fb164ec4375630e595",
+          "tree": "391effaa1150cf9101c20dcc5507ed0ca81d7931",
+          "digest": "86ca31ba8c151354ad116199f67222bd20b38487b7c4515286b867dceebe6253",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-be-22eb83b484-build-01",
+          "run": 2
+        }
+      ],
+      "attempts": []
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-stock-quote",
+          "generation": 1,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab-FE",
+          "branch": "codex/redesign-stock-quote-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "0a673dd69a6cae6da247a677ec178f66e772854e",
+          "tree": "d55ebf00c93dd497cd4a8d8e53be3f29bfb608b3",
+          "digest": "7cff782203adbffbe84f574f047bd206a35489ba0fb9eee918998818fc564edd",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-0a673dd69a-test-01",
+          "run": 1
+        },
+        {
+          "commit": "0a673dd69a6cae6da247a677ec178f66e772854e",
+          "tree": "d55ebf00c93dd497cd4a8d8e53be3f29bfb608b3",
+          "digest": "7cff782203adbffbe84f574f047bd206a35489ba0fb9eee918998818fc564edd",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-0a673dd69a-build-01",
+          "run": 2
+        },
+        {
+          "commit": "e47a011524f1b6b79892c96697f133461d41b599",
+          "tree": "e720842f9dbc9ab1f67586588c43af8307acbbda",
+          "digest": "42bb81ae6f2328b09fbc292522bcf96c81eba75981a9e925d06728b9a63bb9d6",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-e47a011524-test-01",
+          "run": 3
+        },
+        {
+          "commit": "e47a011524f1b6b79892c96697f133461d41b599",
+          "tree": "e720842f9dbc9ab1f67586588c43af8307acbbda",
+          "digest": "42bb81ae6f2328b09fbc292522bcf96c81eba75981a9e925d06728b9a63bb9d6",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-e47a011524-build-01",
+          "run": 4
+        },
+        {
+          "commit": "4888121bdc5f539d472102101728e7c23f80a133",
+          "tree": "d84c719e457968ec3c7c54fce3215520f559744e",
+          "digest": "23a4d42b8043358e515ad2858b5a2a22da97b4539cdcb33db78afa5c2afa83f0",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-4888121bdc-test-01",
+          "run": 5
+        },
+        {
+          "commit": "4888121bdc5f539d472102101728e7c23f80a133",
+          "tree": "d84c719e457968ec3c7c54fce3215520f559744e",
+          "digest": "23a4d42b8043358e515ad2858b5a2a22da97b4539cdcb33db78afa5c2afa83f0",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-4888121bdc-build-01",
+          "run": 6
+        }
+      ],
+      "attempts": []
+    }
+  }
+}

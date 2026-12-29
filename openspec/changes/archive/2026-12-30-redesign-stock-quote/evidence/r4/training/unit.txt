@@ -1,0 +1,38 @@
+✔ 1.1 ordered unique panes, old preference and explicit zero (1.736375ms)
+✔ 1.2 classic sample (2.08175ms)
+✔ 2.1 frozen breakout, relative volume and efficiency (0.987333ms)
+✔ 2.2 volatility rank, spread and drawdown (3.010459ms)
+✔ 3.2 context invalidation and missing points (0.441417ms)
+✔ 3.4 market breadth and relative (0.128583ms)
+✔ 3.5 flow and percentiles (0.222375ms)
+✔ 3.6 sector flow and sentiment (0.071875ms)
+✔ 4.2 chips, winner, margin (0.154291ms)
+✔ 4.3 sparse events (0.28625ms)
+✔ 4.4 catalogue coverage (0.217125ms)
+✔ unchanged recursive values after prepending history (3.326584ms)
+✔ single pane 160 / 36 (0.474917ms)
+✔ single pane 216.5 / 64.2 (0.060125ms)
+✔ single pane 709 / 32 (0.043959ms)
+✔ volume axis keeps small counts and abbreviates large values (0.070125ms)
+✔ double pane fit at 446px with 26, 27 and 28px headers (0.249209ms)
+✔ double pane fit at 448px with 26, 27 and 28px headers (0.072583ms)
+✔ double pane fit at 452px with 26, 27 and 28px headers (0.059042ms)
+✔ fractional pixels never overstate available height or understate a wrapped header (4.318916ms)
+✔ resizing distributes extra space to the price and indicator panes (0.189875ms)
+✔ a short chart scrolls outside only if even one complete pane would be clipped (0.161208ms)
+✔ waits for usable measurements and leaves zero or one indicator to the existing layout (0.102292ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.79225ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.748584ms)
+✔ both numeric and string terminal statuses finish training (0.146417ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (4.041375ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.258083ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.19975ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.198584ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 324.913833

@@ -1,0 +1,147 @@
+✔ 1.1 directory pagination, search, guest and account isolation (12260.159ms)
+✔ 1.2 selected row, filters, folding and chart resize (2126.708125ms)
+✔ 1.3 keep source, date, page and cache across switches (2489.867875ms)
+✔ 1.4 independent retries and late results (3569.063083ms)
+✔ 1.5 mobile touch, escape, keyboard and width (5524.747708ms)
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✔ 2.1 equal desktop panels and accessible chart panes (3075.71475ms)
+full rows [ 10, 13, 16, 10 ]
+✔ 2.2 complete rows through resizing and paging (3622.862625ms)
+✔ 2.3 signed-in short list, errors, folding and compact fallback (4087.666875ms)
+✔ numeric pages jump directly, validate input, and ignore stale responses (2653.240792ms)
+✔ mobile pager stays in the drawer and keeps page after selection (2768.86225ms)
+✔ watchlist pages are local and shrink to the last available page (2225.488708ms)
+✔ a smaller market refreshes a cached last page (1973.763041ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46445.262917
+✔ 1.3 unopened drawer and first/last row at 9 (7851.345917ms)
+✔ 1.3 unopened drawer and first/last row at 12 (2368.042875ms)
+✔ 1.4 directory and back retain actual scope, query and date (1364.485125ms)
+✔ 1.5 single PageDown starts exactly one move (1108.397042ms)
+✔ 1.3 first, last, singleton and missing code (2426.607292ms)
+✔ 1.3 resize during a move re-centers target without a second step (2703.295208ms)
+✔ 1.4 private order and date guest (2341.213625ms)
+✔ 1.4 private order and date account (2508.868417ms)
+✔ 1.4 private order and date screen (2532.364375ms)
+✔ 1.4 sector and ranking keep their origin with full-market order (3023.888375ms)
+✔ 1.5 keyboard event guards, de-duplication, failure and retry (2754.112375ms)
+✔ 1.5 late B cannot replace C loading (2256.970917ms)
+✔ 1.5 late B cannot replace C success (1975.347334ms)
+✔ 1.5 late B cannot replace C empty (1673.968875ms)
+✔ 1.5 late B cannot replace C error (1887.608084ms)
+✔ 1.4 manual watchlist survives guest-to-member shell change without market fallback (1892.834792ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40780.124792
+✔ screen navigation sidebar (9209.34625ms)
+✔ screen navigation adjacent (3174.293291ms)
+✔ screen navigation return (3064.684042ms)
+✔ screen navigation back (2667.038083ms)
+✔ screen navigation new batch (3166.672209ms)
+✔ screen navigation mobile (3751.651875ms)
+✔ screen navigation pagination (2505.468167ms)
+✔ screen navigation draft (2842.504334ms)
+✔ screen navigation failure (2773.298292ms)
+✔ screen navigation late (2699.826083ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35950.94675
+Port 5173 is in use, trying another one...
+656 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+320 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+360 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+390 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+768 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+1280 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+360 1.3 PASS
+360 1.4 PASS
+360 1.5 PASS
+360 1.6 PASS
+360 stock context and cursor PASS
+360 coverage, retry and fallback PASS
+1366 1.3 PASS
+1366 1.4 PASS
+1366 1.5 PASS
+1366 1.6 PASS
+p95 100 switches / 300 cursor frames [ 45.5, 17.59999990463257 ]
+1366 stock context and cursor PASS
+320 1.3 PASS
+320 1.4 PASS
+320 1.5 PASS
+320 1.6 PASS
+320 stock context and cursor PASS
+390 1.3 PASS
+390 1.4 PASS
+390 1.5 PASS
+390 1.6 PASS
+390 stock context and cursor PASS
+697 1.3 PASS
+697 1.4 PASS
+697 1.5 PASS
+697 1.6 PASS
+697 stock context and cursor PASS
+977 1.3 PASS
+977 1.4 PASS
+977 1.5 PASS
+977 1.6 PASS
+977 stock context and cursor PASS
+1280 1.3 PASS
+1280 1.4 PASS
+1280 1.5 PASS
+1280 1.6 PASS
+1280 stock context and cursor PASS

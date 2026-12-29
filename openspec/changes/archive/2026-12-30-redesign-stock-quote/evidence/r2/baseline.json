@@ -1,0 +1,30 @@
+{
+  "be": {
+    "original": "22eb83b48411aaec0063a0fb164ec4375630e595",
+    "current": "9d50e16c079cb68c9740c16cfba04108dd706d8f",
+    "firstFetch": "aa036e76fca6d45c96132a775e932aebd0a2df6d\naa036e76fca6d45c96132a775e932aebd0a2df6d\n",
+    "firstScript": "fatal: unable to access 'https://github.com/agoXQ/QuantLab.git/': LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443 \n",
+    "firstRetry": "old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=22eb83b48411aaec0063a0fb164ec4375630e595 reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d\nintegrate latest dev and repeat verification\n",
+    "originalCheck": {
+      "allowed": false,
+      "missing": [
+        "unknown or changed baseline: verify dependencies, replace and retest"
+      ]
+    },
+    "candidateCheck": "old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=9d50e16c079cb68c9740c16cfba04108dd706d8f reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d\n"
+  },
+  "fe": {
+    "original": "4888121bdc5f539d472102101728e7c23f80a133",
+    "current": "f7c4a245d678dac4980af7924fdfae338febda6d",
+    "firstFetch": "887c01c172367b43256f29e4f1cdbd106b032ba6\n887c01c172367b43256f29e4f1cdbd106b032ba6\n",
+    "firstScript": "fatal: unable to access 'https://github.com/agoXQ/QuantLab-FE.git/': LibreSSL SSL_connect: SSL_ERROR_SYSCALL in connection to github.com:443 \n",
+    "firstRetry": "old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=4888121bdc5f539d472102101728e7c23f80a133 reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6\nintegrate latest dev and repeat verification\n",
+    "originalCheck": {
+      "allowed": false,
+      "missing": [
+        "unknown or changed baseline: verify dependencies, replace and retest"
+      ]
+    },
+    "candidateCheck": "old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=f7c4a245d678dac4980af7924fdfae338febda6d reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6\n"
+  }
+}

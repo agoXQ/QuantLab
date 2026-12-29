@@ -1,0 +1,150 @@
+grep: /private/tmp/qlq-candidate-r3ui.log: No such file or directory
+grep: /private/tmp/qlq-candidate-r3ui.log: No such file or directory
+✔ 1.1 directory pagination, search, guest and account isolation (1835.475417ms)
+✔ 1.2 selected row, filters, folding and chart resize (2050.519125ms)
+✔ 1.3 keep source, date, page and cache across switches (1565.027542ms)
+✔ 1.4 independent retries and late results (2232.599209ms)
+✔ 1.5 mobile touch, escape, keyboard and width (4310.933125ms)
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✔ 2.1 equal desktop panels and accessible chart panes (2234.417583ms)
+full rows [ 10, 13, 16, 10 ]
+✔ 2.2 complete rows through resizing and paging (2288.103ms)
+✔ 2.3 signed-in short list, errors, folding and compact fallback (2979.024625ms)
+✔ numeric pages jump directly, validate input, and ignore stale responses (1709.357042ms)
+✔ mobile pager stays in the drawer and keeps page after selection (2253.540334ms)
+✔ watchlist pages are local and shrink to the last available page (1662.162542ms)
+✔ a smaller market refreshes a cached last page (1366.727417ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26516.785667
+Port 5173 is in use, trying another one...
+✔ 1.3 unopened drawer and first/last row at 9 (2297.631208ms)
+✔ 1.3 unopened drawer and first/last row at 12 (2438.567333ms)
+✔ 1.4 directory and back retain actual scope, query and date (1007.032625ms)
+✔ 1.5 single PageDown starts exactly one move (1107.751167ms)
+✔ 1.3 first, last, singleton and missing code (1868.857375ms)
+✔ 1.3 resize during a move re-centers target without a second step (1657.002875ms)
+✔ 1.4 private order and date guest (1395.212042ms)
+✔ 1.4 private order and date account (1414.534791ms)
+✔ 1.4 private order and date screen (1818.748459ms)
+✔ 1.4 sector and ranking keep their origin with full-market order (2070.491459ms)
+✔ 1.5 keyboard event guards, de-duplication, failure and retry (2131.545208ms)
+✔ 1.5 late B cannot replace C loading (1319.800083ms)
+✔ 1.5 late B cannot replace C success (1353.232125ms)
+✔ 1.5 late B cannot replace C empty (1264.665167ms)
+✔ 1.5 late B cannot replace C error (1294.427916ms)
+✔ 1.4 manual watchlist survives guest-to-member shell change without market fallback (1685.507667ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26254.316292
+✔ screen navigation sidebar (2418.439833ms)
+✔ screen navigation adjacent (1576.72125ms)
+✔ screen navigation return (1224.347416ms)
+✔ screen navigation back (1152.588583ms)
+✔ screen navigation new batch (1611.754875ms)
+✔ screen navigation mobile (2350.608125ms)
+✔ screen navigation pagination (1576.4215ms)
+✔ screen navigation draft (1600.140375ms)
+✔ screen navigation failure (1443.895375ms)
+✔ screen navigation late (1353.889375ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16340.513417
+Port 5173 is in use, trying another one...
+656 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+320 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+360 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+390 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+768 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+1280 {
+  aligned: true,
+  merged: true,
+  fits: true,
+  linksVisible: true,
+  fields: 8
+}
+360 1.3 PASS
+360 1.4 PASS
+360 1.5 PASS
+360 1.6 PASS
+360 stock context and cursor PASS
+360 coverage, retry and fallback PASS
+1366 1.3 PASS
+1366 1.4 PASS
+1366 1.5 PASS
+1366 1.6 PASS
+p95 100 switches / 300 cursor frames [ 23.5, 17.600000381469727 ]
+1366 stock context and cursor PASS
+320 1.3 PASS
+320 1.4 PASS
+320 1.5 PASS
+320 1.6 PASS
+320 stock context and cursor PASS
+390 1.3 PASS
+390 1.4 PASS
+390 1.5 PASS
+390 1.6 PASS
+390 stock context and cursor PASS
+697 1.3 PASS
+697 1.4 PASS
+697 1.5 PASS
+697 1.6 PASS
+697 stock context and cursor PASS
+977 1.3 PASS
+977 1.4 PASS
+977 1.5 PASS
+977 1.6 PASS
+977 stock context and cursor PASS
+1280 1.3 PASS
+1280 1.4 PASS
+1280 1.5 PASS
+1280 1.6 PASS
+1280 stock context and cursor PASS

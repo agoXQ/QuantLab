@@ -1,0 +1,9 @@
+const fe="/private/tmp/qlq-redesign-fe-178f07f96e-test-01"
+const fs=require('node:fs');const path=require('node:path');
+const esbuild=require(path.join(fe,'node_modules/esbuild'));
+esbuild.build({
+ absWorkingDir:fe,entryPoints:[__dirname+'/probe.ts'],alias:{'@':fe+'/src'},outfile:__dirname+'/probe.cjs',platform:'node',format:'cjs',bundle:true,
+ plugins:[{name:'test-only-exports',setup(build){
+ build.onLoad({filter:/useStock(Quote|Intraday)\.ts$/},({path})=>({contents:fs.readFileSync(path,'utf-8')+'\nexport { '+(path.endsWith('Quote.ts')?'readSeries, failure':'reason')+' };',loader:'ts'}))
+ }}],
+}).catch(e=>{console.error(e);process.exitCode=1})

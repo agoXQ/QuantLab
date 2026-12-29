@@ -1,0 +1,20 @@
+QuantLab-FE run 9 (test), 178f07f96ea647edf7193d0dc87fe8195ea7504b, tree 3a7fedac6efbcdd5bc9389bf66b82432c1406aa6
+cd /private/tmp/qlq-redesign-fe-178f07f96e-test-01
+v26.9.0
+vite 7.3.5, playwright 1.61.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+node --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs
+Unit exit 0
+sh /private/tmp/qlq-r3-training/browser.sh
+Vite API, configLoader=runner, cacheDir=$EVIDENCE/vite, host=127.0.0.1, port=5246, strictPort=true
+Runner bootstrap exit 2 on __dirname before browser tests. Retry with globalThis.__dirname = process.cwd() for vite.config.ts.
+sh /private/tmp/qlq-r3-training/browser.sh
+Vite API, configLoader=runner, cacheDir=$EVIDENCE/vite, host=127.0.0.1, port=5246, strictPort=true
+TRAINING_URL=http://127.0.0.1:5246, TRAINING_SCREEN=$EVIDENCE/screens/panes-, TMPDIR=$EVIDENCE
+node --require /private/tmp/qlq-r3-training/redirect-screens.cjs scripts/training-workspace.browser.cjs
+workspace exit 0
+node --require /private/tmp/qlq-r3-training/redirect-screens.cjs scripts/training-quote.browser.cjs
+quote exit 0
+node --require /private/tmp/qlq-r3-training/redirect-screens.cjs scripts/training-panes.browser.cjs
+panes exit 0
+Stopped Vite

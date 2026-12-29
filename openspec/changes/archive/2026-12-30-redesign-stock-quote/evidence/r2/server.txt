@@ -1,0 +1,441 @@
+go version go1.25.0 darwin/arm64
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+=== RUN   TestSidebarLocate
+--- PASS: TestSidebarLocate (0.19s)
+=== RUN   TestSidebarLocateSnapshot
+--- PASS: TestSidebarLocateSnapshot (0.05s)
+=== RUN   TestSidebarLocateDeepPages
+    sidebar_locate_test.go:184: page 1 keyword="" rows=9 n=20 median/p95 old=7.895083ms/35.530125ms locate=8.033333ms/22.478625ms
+    sidebar_locate_test.go:184: page 317 keyword="" rows=9 n=20 median/p95 old=9.142667ms/26.616917ms locate=12.202417ms/28.320375ms
+    sidebar_locate_test.go:184: page 586 keyword="" rows=1 n=20 median/p95 old=12.607875ms/35.525583ms locate=16.985875ms/64.201792ms
+    sidebar_locate_test.go:184: page 2 keyword="aB%_" rows=9 n=20 median/p95 old=18.106584ms/52.302416ms locate=15.72825ms/55.578041ms
+--- PASS: TestSidebarLocateDeepPages (3.03s)
+=== RUN   TestSidebarPage
+    sidebar_page_test.go:44: 1 5266 13.034666ms
+    sidebar_page_test.go:44: 317 5266 19.338625ms
+    sidebar_page_test.go:44: 586 5266 8.593708ms
+    sidebar_page_test.go:44: 2147483647 5266 3.405875ms
+    sidebar_page_test.go:44: 2 20 13.702541ms
+    sidebar_page_test.go:44: 3 20 12.547791ms
+    sidebar_page_test.go:44: 1 0 11.68275ms
+--- PASS: TestSidebarPage (0.13s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	3.985s
+=== RUN   TestChartRevision
+--- PASS: TestChartRevision (0.69s)
+=== RUN   TestIntradayBudgetAndCache
+--- PASS: TestIntradayBudgetAndCache (0.65s)
+=== RUN   TestIntradayTransportTimeout
+--- PASS: TestIntradayTransportTimeout (0.00s)
+=== RUN   TestIntradaySessions
+--- PASS: TestIntradaySessions (0.33s)
+=== RUN   TestIntradayCalendarFallback
+--- PASS: TestIntradayCalendarFallback (0.27s)
+=== RUN   TestIntradayCalendarValidation
+--- PASS: TestIntradayCalendarValidation (0.00s)
+=== RUN   TestParseMinutesUsesFieldNamesAndSorts
+--- PASS: TestParseMinutesUsesFieldNamesAndSorts (0.00s)
+=== RUN   TestResearchCalendarAndAdjustedReturns
+--- PASS: TestResearchCalendarAndAdjustedReturns (0.85s)
+=== RUN   TestStockBars
+--- PASS: TestStockBars (0.00s)
+=== RUN   TestStockBarsAdjustment
+--- PASS: TestStockBarsAdjustment (0.00s)
+=== RUN   TestStockPublication
+--- PASS: TestStockPublication (0.81s)
+=== RUN   TestStockPublicationLimit
+--- PASS: TestStockPublicationLimit (0.00s)
+=== RUN   TestStockSeriesPage
+--- PASS: TestStockSeriesPage (0.88s)
+=== RUN   TestStockSeriesLongWindow
+    stock_series_window_test.go:81: history page=1 n=5 P50=12.170167ms P95=23.615708ms revision_rows=0.0
+    stock_series_window_test.go:81: history page=2 n=5 P50=10.784792ms P95=52.378125ms revision_rows=0.0
+    stock_series_window_test.go:81: day page=1 n=5 P50=33.464292ms P95=85.234958ms revision_rows=130.0
+    stock_series_window_test.go:81: day page=2 n=5 P50=115.374667ms P95=178.264792ms revision_rows=150.0
+    stock_series_window_test.go:81: week page=1 n=5 P50=274.469875ms P95=325.64125ms revision_rows=614.0
+    stock_series_window_test.go:81: week page=2 n=5 P50=140.359708ms P95=213.521583ms revision_rows=640.0
+    stock_series_window_test.go:81: month page=1 n=5 P50=81.733208ms P95=126.03ms revision_rows=2616.0
+    stock_series_window_test.go:81: month page=2 n=5 P50=134.328708ms P95=151.23875ms revision_rows=2636.0
+--- PASS: TestStockSeriesLongWindow (5.32s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	10.951s
+=== RUN   TestIntradayStatus
+--- PASS: TestIntradayStatus (0.00s)
+=== RUN   TestSidebarLocateRPC
+--- PASS: TestSidebarLocateRPC (0.00s)
+=== RUN   TestSidebarPageRPC
+--- PASS: TestSidebarPageRPC (0.00s)
+=== RUN   TestStockSeriesRPCValidation
+--- PASS: TestStockSeriesRPCValidation (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	1.423s
+=== RUN   TestRejectNonFinite
+--- PASS: TestRejectNonFinite (0.00s)
+=== RUN   TestFixedAnchor
+--- PASS: TestFixedAnchor (0.00s)
+=== RUN   TestRawBarsCannotBeAdjusted
+--- PASS: TestRawBarsCannotBeAdjusted (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/adjustment	0.523s
+testing: warning: no tests to run
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare	2.011s [no tests to run]
+=== RUN   TestForwardAdjustmentRescalesByLatestFactor
+--- PASS: TestForwardAdjustmentRescalesByLatestFactor (0.00s)
+=== RUN   TestPostAdjustmentMultipliesByFactor
+--- PASS: TestPostAdjustmentMultipliesByFactor (0.00s)
+=== RUN   TestHTTP_GetBarsApplyAdjustment
+--- PASS: TestHTTP_GetBarsApplyAdjustment (0.00s)
+=== RUN   TestService_GetBarsAppliesAdjustment
+--- PASS: TestService_GetBarsAppliesAdjustment (0.00s)
+=== RUN   TestParseAdjustmentDefaultsPre
+--- PASS: TestParseAdjustmentDefaultsPre (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/tests	0.648s
+=== RUN   TestAccountFormulaRoutesUseAuthenticatedCaller
+--- PASS: TestAccountFormulaRoutesUseAuthenticatedCaller (0.00s)
+=== RUN   TestFormulaCallerUsesAuthenticatedIdentity
+--- PASS: TestFormulaCallerUsesAuthenticatedIdentity (0.00s)
+=== RUN   TestIntradayFailuresHTTP
+--- PASS: TestIntradayFailuresHTTP (0.00s)
+=== RUN   TestIntradaySessionsHTTP
+--- PASS: TestIntradaySessionsHTTP (0.00s)
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/default
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/daily
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile
+--- PASS: TestSaveSignalsChecksTheStoredFormulaProfile (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/default (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/daily (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile (0.00s)
+=== RUN   TestSidebarLocateGateway
+--- PASS: TestSidebarLocateGateway (0.00s)
+=== RUN   TestSidebarPageGateway
+--- PASS: TestSidebarPageGateway (0.00s)
+=== RUN   TestStockSeriesHTTP
+--- PASS: TestStockSeriesHTTP (0.00s)
+=== RUN   TestStockSeriesHTTPParams
+--- PASS: TestStockSeriesHTTPParams (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.229s
+=== RUN   TestDailyMarketStrictValidation
+=== RUN   TestDailyMarketStrictValidation/ok
+=== RUN   TestDailyMarketStrictValidation/missing_factor
+=== RUN   TestDailyMarketStrictValidation/factor_error
+=== RUN   TestDailyMarketStrictValidation/wrong_date
+=== RUN   TestDailyMarketStrictValidation/short_row
+=== RUN   TestDailyMarketStrictValidation/missing_field
+=== RUN   TestDailyMarketStrictValidation/empty
+=== RUN   TestDailyMarketStrictValidation/fractional_volume
+--- PASS: TestDailyMarketStrictValidation (0.01s)
+    --- PASS: TestDailyMarketStrictValidation/ok (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/missing_factor (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/factor_error (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/wrong_date (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/short_row (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/missing_field (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/empty (0.00s)
+    --- PASS: TestDailyMarketStrictValidation/fractional_volume (0.00s)
+=== RUN   TestDailyPagination
+--- PASS: TestDailyPagination (0.00s)
+=== RUN   TestRequestIntervalCancellation
+--- PASS: TestRequestIntervalCancellation (0.00s)
+=== RUN   TestMasterIncludesLifecycleStatuses
+--- PASS: TestMasterIncludesLifecycleStatuses (0.00s)
+=== RUN   TestAPIIntervalCancellation
+--- PASS: TestAPIIntervalCancellation (0.00s)
+=== RUN   TestRawDailyDoesNotCallRestrictedAPIs
+=== RUN   TestRawDailyDoesNotCallRestrictedAPIs/false
+=== RUN   TestRawDailyDoesNotCallRestrictedAPIs/true
+--- PASS: TestRawDailyDoesNotCallRestrictedAPIs (0.00s)
+    --- PASS: TestRawDailyDoesNotCallRestrictedAPIs/false (0.00s)
+    --- PASS: TestRawDailyDoesNotCallRestrictedAPIs/true (0.00s)
+=== RUN   TestRequestBudgetStopsHTTP
+--- PASS: TestRequestBudgetStopsHTTP (0.00s)
+=== RUN   TestIndependentFactorFetch
+--- PASS: TestIndependentFactorFetch (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare	0.325s
+=== RUN   TestForwardAdjustmentRescalesByLatestFactor
+--- PASS: TestForwardAdjustmentRescalesByLatestFactor (0.00s)
+=== RUN   TestPostAdjustmentMultipliesByFactor
+--- PASS: TestPostAdjustmentMultipliesByFactor (0.00s)
+=== RUN   TestNoneReturnsInputUnchanged
+--- PASS: TestNoneReturnsInputUnchanged (0.00s)
+=== RUN   TestCachedService_GetSecurityCachesValue
+--- PASS: TestCachedService_GetSecurityCachesValue (0.00s)
+=== RUN   TestHTTP_GetSecurityOK
+--- PASS: TestHTTP_GetSecurityOK (0.00s)
+=== RUN   TestHTTP_GetSecurityNotFound
+--- PASS: TestHTTP_GetSecurityNotFound (0.00s)
+=== RUN   TestHTTP_ListSecurities
+--- PASS: TestHTTP_ListSecurities (0.00s)
+=== RUN   TestHTTP_SearchSecuritiesByCodeAndName
+--- PASS: TestHTTP_SearchSecuritiesByCodeAndName (0.00s)
+=== RUN   TestHTTP_GetBarsApplyAdjustment
+--- PASS: TestHTTP_GetBarsApplyAdjustment (0.00s)
+=== RUN   TestHTTP_GetBarsInvalidPeriod
+--- PASS: TestHTTP_GetBarsInvalidPeriod (0.00s)
+=== RUN   TestHTTP_GetBarsInvalidDate
+--- PASS: TestHTTP_GetBarsInvalidDate (0.00s)
+=== RUN   TestHTTP_GetCalendar
+--- PASS: TestHTTP_GetCalendar (0.00s)
+=== RUN   TestHTTP_ListVersions
+--- PASS: TestHTTP_ListVersions (0.00s)
+=== RUN   TestHTTP_HealthEnvelope
+--- PASS: TestHTTP_HealthEnvelope (0.00s)
+=== RUN   TestHTTP_GetFinancials
+--- PASS: TestHTTP_GetFinancials (0.00s)
+=== RUN   TestHTTP_GetFinancialsRequiresStockCode
+--- PASS: TestHTTP_GetFinancialsRequiresStockCode (0.00s)
+=== RUN   TestHTTP_GetFinancialsInvalidReportType
+--- PASS: TestHTTP_GetFinancialsInvalidReportType (0.00s)
+=== RUN   TestHTTP_GetFactors
+--- PASS: TestHTTP_GetFactors (0.00s)
+=== RUN   TestHTTP_GetFactorsRequiresStockCode
+--- PASS: TestHTTP_GetFactorsRequiresStockCode (0.00s)
+=== RUN   TestHTTP_GetIndex
+--- PASS: TestHTTP_GetIndex (0.00s)
+=== RUN   TestHTTP_GetIndexRequiresCode
+--- PASS: TestHTTP_GetIndexRequiresCode (0.00s)
+=== RUN   TestHTTP_GetCalendarReturnsSeededDays
+--- PASS: TestHTTP_GetCalendarReturnsSeededDays (0.00s)
+=== RUN   TestHTTP_GetCalendarInvalidRange
+--- PASS: TestHTTP_GetCalendarInvalidRange (0.00s)
+=== RUN   TestHTTP_ListSecuritiesPaginationMeta
+--- PASS: TestHTTP_ListSecuritiesPaginationMeta (0.00s)
+=== RUN   TestHTTP_GetBarsResolvesRequestedVersionMissing
+--- PASS: TestHTTP_GetBarsResolvesRequestedVersionMissing (0.00s)
+=== RUN   TestHTTP_UnknownRouteReturns404
+--- PASS: TestHTTP_UnknownRouteReturns404 (0.00s)
+=== RUN   TestIngestion_BarsEmitsEvent
+--- PASS: TestIngestion_BarsEmitsEvent (0.00s)
+=== RUN   TestIngestion_SecuritiesNormalizes
+--- PASS: TestIngestion_SecuritiesNormalizes (0.00s)
+=== RUN   TestBasicDatasetDefaultsToRaw
+--- PASS: TestBasicDatasetDefaultsToRaw (0.00s)
+=== RUN   TestService_GetSecurityNotFound
+--- PASS: TestService_GetSecurityNotFound (0.00s)
+=== RUN   TestService_GetSecurityNormalized
+--- PASS: TestService_GetSecurityNormalized (0.00s)
+=== RUN   TestService_GetBarsValidatesInput
+--- PASS: TestService_GetBarsValidatesInput (0.00s)
+=== RUN   TestService_GetBarsAppliesAdjustment
+--- PASS: TestService_GetBarsAppliesAdjustment (0.00s)
+=== RUN   TestService_GetBarsResolvesLatestVersion
+--- PASS: TestService_GetBarsResolvesLatestVersion (0.00s)
+=== RUN   TestService_ListVersions
+--- PASS: TestService_ListVersions (0.00s)
+=== RUN   TestParsePeriod
+--- PASS: TestParsePeriod (0.00s)
+=== RUN   TestParseAdjustmentDefaultsPre
+--- PASS: TestParseAdjustmentDefaultsPre (0.00s)
+=== RUN   TestParseDate
+--- PASS: TestParseDate (0.00s)
+=== RUN   TestDateRangeValidate
+--- PASS: TestDateRangeValidate (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/tests	0.390s
+=== RUN   TestAccountFormulaRoutesUseAuthenticatedCaller
+--- PASS: TestAccountFormulaRoutesUseAuthenticatedCaller (0.00s)
+=== RUN   TestBacktestListWhenServiceIsUnconfigured
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/anonymous
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/authenticated
+--- PASS: TestBacktestListWhenServiceIsUnconfigured (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/anonymous (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/authenticated (0.00s)
+=== RUN   TestBreadthBrowser
+    breadth_fixture_test.go:18: opt-in browser integration
+--- SKIP: TestBreadthBrowser (0.00s)
+=== RUN   TestBreadthRoutes
+--- PASS: TestBreadthRoutes (0.00s)
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:22: requires local fixture RPC
+--- SKIP: TestChartWindowHTTP (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestDashboardMetrics
+--- PASS: TestDashboardMetrics (0.00s)
+=== RUN   TestDashboardWindowUsesShanghaiCalendarDay
+--- PASS: TestDashboardWindowUsesShanghaiCalendarDay (0.00s)
+=== RUN   TestDashboardMetricsUnavailableIsNotZero
+--- PASS: TestDashboardMetricsUnavailableIsNotZero (0.00s)
+=== RUN   TestDecisionGateway
+--- PASS: TestDecisionGateway (0.00s)
+=== RUN   TestDeletionRequiresLogin
+--- PASS: TestDeletionRequiresLogin (0.00s)
+=== RUN   TestDeletionRoutes
+--- PASS: TestDeletionRoutes (0.00s)
+=== RUN   TestFormulaCallerUsesAuthenticatedIdentity
+--- PASS: TestFormulaCallerUsesAuthenticatedIdentity (0.00s)
+=== RUN   TestForwardHTTP
+    forward_integration_test.go:40: dedicated PostgreSQL required
+--- SKIP: TestForwardHTTP (0.00s)
+=== RUN   TestForwardRoutes
+--- PASS: TestForwardRoutes (0.00s)
+=== RUN   TestForwardOff
+--- PASS: TestForwardOff (0.00s)
+=== RUN   TestFundRankingsBrowser
+    fund_rankings_fixture_test.go:21: set FUND_RANKINGS_FE and FUND_RANKINGS_RPC for browser integration
+--- SKIP: TestFundRankingsBrowser (0.00s)
+=== RUN   TestFundRankingsInvalidPage
+--- PASS: TestFundRankingsInvalidPage (0.00s)
+=== RUN   TestFundRankingsRouting
+--- PASS: TestFundRankingsRouting (0.00s)
+=== RUN   TestFundRankingsErrors
+--- PASS: TestFundRankingsErrors (0.00s)
+=== RUN   TestFundRankingsExistingRoutes
+--- PASS: TestFundRankingsExistingRoutes (0.00s)
+=== RUN   TestGrafanaPermissions
+=== RUN   TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED
+--- PASS: TestGrafanaPermissions (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED (0.00s)
+=== RUN   TestGrafanaSingleUse
+--- PASS: TestGrafanaSingleUse (0.00s)
+=== RUN   TestGrafanaExpiryAndCapacity
+--- PASS: TestGrafanaExpiryAndCapacity (0.00s)
+=== RUN   TestGrafanaSessionBounds
+--- PASS: TestGrafanaSessionBounds (0.00s)
+=== RUN   TestIntradayFailuresHTTP
+--- PASS: TestIntradayFailuresHTTP (0.00s)
+=== RUN   TestIntradaySessionsHTTP
+--- PASS: TestIntradaySessionsHTTP (0.00s)
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/default
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/daily
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile
+--- PASS: TestSaveSignalsChecksTheStoredFormulaProfile (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/default (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/daily (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile (0.00s)
+=== RUN   TestMCPRequiresWebsiteSession
+--- PASS: TestMCPRequiresWebsiteSession (0.00s)
+=== RUN   TestMCPIntentRequiresSession
+--- PASS: TestMCPIntentRequiresSession (0.00s)
+=== RUN   TestQuotaAdminLogin
+--- PASS: TestQuotaAdminLogin (0.00s)
+=== RUN   TestOpsAccess
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=68.25µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=96.458µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=3.416µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=3.708µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.959µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=1.708µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=4.125µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.917µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=12.75µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=3.917µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.708µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=2.5µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=21.792µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=78.875µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=5.75µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=96.666µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=5.084µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=3.208µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=3.834µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=3.25µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=4.959µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=3.708µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=3.5µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=3.542µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=3.375µs
+--- PASS: TestOpsAccess (0.01s)
+=== RUN   TestOpsSocketRollback
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=5.30925ms
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=1.699ms
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=413 elapsed=37.334µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=200 elapsed=1.001542ms
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/database status=400 elapsed=87.208µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=502 elapsed=238.709µs
+2026/12/29 20:49:18 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=6.875µs
+--- PASS: TestOpsSocketRollback (0.01s)
+=== RUN   TestPatternEndpoints
+--- PASS: TestPatternEndpoints (0.00s)
+=== RUN   TestPatternWatchlistInput
+--- PASS: TestPatternWatchlistInput (0.00s)
+=== RUN   TestPatternCallBudget
+--- PASS: TestPatternCallBudget (0.00s)
+=== RUN   TestPatternHTTPFixture
+    pattern_test.go:98: manual browser fixture
+--- SKIP: TestPatternHTTPFixture (0.00s)
+=== RUN   TestQuotaAdminBoundaries
+--- PASS: TestQuotaAdminBoundaries (0.00s)
+=== RUN   TestMyQuota
+--- PASS: TestMyQuota (0.00s)
+=== RUN   TestWorkspaceRankingUnavailable
+--- PASS: TestWorkspaceRankingUnavailable (0.00s)
+=== RUN   TestResearchRoutes
+--- PASS: TestResearchRoutes (0.00s)
+=== RUN   TestResearchGlobalSort
+--- PASS: TestResearchGlobalSort (0.00s)
+=== RUN   TestSidebarLocateGateway
+--- PASS: TestSidebarLocateGateway (0.00s)
+=== RUN   TestSidebarPageGateway
+--- PASS: TestSidebarPageGateway (0.00s)
+=== RUN   TestStockSeriesHTTP
+--- PASS: TestStockSeriesHTTP (0.00s)
+=== RUN   TestStockSeriesHTTPParams
+--- PASS: TestStockSeriesHTTPParams (0.00s)
+=== RUN   TestStrategyVersionPayloadHidesFormulaForNonOwner
+--- PASS: TestStrategyVersionPayloadHidesFormulaForNonOwner (0.00s)
+=== RUN   TestCanViewStrategyFormulaAllowsPublicAndOwner
+--- PASS: TestCanViewStrategyFormulaAllowsPublicAndOwner (0.00s)
+=== RUN   TestStrategyGetRecordsAuthorizedPublicView
+--- PASS: TestStrategyGetRecordsAuthorizedPublicView (0.00s)
+=== RUN   TestStrategyGetDoesNotRecordForbiddenView
+--- PASS: TestStrategyGetDoesNotRecordForbiddenView (0.00s)
+=== RUN   TestStrategyVersionPayloadIncludesCalculationProfile
+--- PASS: TestStrategyVersionPayloadIncludesCalculationProfile (0.00s)
+=== RUN   TestRequireTrainingRejectsAnonymousBeforeServiceLookup
+--- PASS: TestRequireTrainingRejectsAnonymousBeforeServiceLookup (0.00s)
+=== RUN   TestRequireTrainingReportsMissingServiceForLoggedInUser
+--- PASS: TestRequireTrainingReportsMissingServiceForLoggedInUser (0.00s)
+=== RUN   TestUserProfileUsesLiveSourceCounts
+--- PASS: TestUserProfileUsesLiveSourceCounts (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.006s
+=== RUN   TestForwardHTTP
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=205.375µs result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=12.875µs result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=2.560458ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=2.367375ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=31µs result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=8.792µs result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=2.771166ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=3.219458ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=7.182583ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=2.581459ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=3.450291ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=8.48525ms result=ok
+2026/12/29 20:49:40 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=291ns result=ok
+--- PASS: TestForwardHTTP (0.28s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.258s
+=== RUN   TestFundRankingsValidation
+--- PASS: TestFundRankingsValidation (0.00s)
+=== RUN   TestFundRankingsRPC
+=== RUN   TestFundRankingsRPC/industry/inflow
+=== RUN   TestFundRankingsRPC/industry/outflow
+=== RUN   TestFundRankingsRPC/concept/inflow
+=== RUN   TestFundRankingsRPC/concept/outflow
+=== RUN   TestFundRankingsRPC/region/inflow
+=== RUN   TestFundRankingsRPC/region/outflow
+=== RUN   TestFundRankingsRPC/stock/inflow
+=== RUN   TestFundRankingsRPC/stock/outflow
+--- PASS: TestFundRankingsRPC (1.11s)
+    --- PASS: TestFundRankingsRPC/industry/inflow (0.01s)
+    --- PASS: TestFundRankingsRPC/industry/outflow (0.00s)
+    --- PASS: TestFundRankingsRPC/concept/inflow (0.01s)
+    --- PASS: TestFundRankingsRPC/concept/outflow (0.03s)
+    --- PASS: TestFundRankingsRPC/region/inflow (0.03s)
+    --- PASS: TestFundRankingsRPC/region/outflow (0.01s)
+    --- PASS: TestFundRankingsRPC/stock/inflow (0.00s)
+    --- PASS: TestFundRankingsRPC/stock/outflow (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	1.913s

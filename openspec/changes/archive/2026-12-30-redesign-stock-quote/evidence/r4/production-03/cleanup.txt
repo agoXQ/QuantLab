@@ -1,0 +1,31 @@
+# clean403res exit=1
+all control hashes, logs and screenshots matched 32
+Traceback (most recent call last):
+  File "<stdin>", line 30, in <module>
+AssertionError
+
+# clean403bres exit=0
+all control hashes, logs and screenshots matched 32
+no external open files, service references or container binds 10
+free bytes before 11329953792
+removed temporary local control directory /private/tmp/qlq-p4-control-03 free bytes after 11332087808
+
+# r403cleanhealth exit=0
+2026-12-30T01:34:50+08:00
+2026-12-30T01:34:50+08:00 receipt 5861966367ced62af2af355ed841315564905082c70959179fe450b5f33cbf20
+{"backups": "/opt/quantlab/backups/stock-quote-4128797-bef2999-03", "batch": "stock-quote-4128797-bef2999-03", "datetime": "2026-12-30T01:33:10.043200+08:00", "gateway": "368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225", "gateway_pid": 2322087, "manifest": "6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73", "market": "a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d", "market_pid": 2321875, "previous": "/var/www/quantlab/releases/market-dates-2afd82e-558b844-03", "previous_gateway": "352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858", "previous_market": "e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e", "service_archive": "32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874", "verification": "passed", "web": "/var/www/quantlab/releases/stock-quote-4128797-bef2999-03", "web_archive": "2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9"}
+2026-12-30T01:34:50+08:00 service market 2321875 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d 0
+2026-12-30T01:34:50+08:00 service gateway 2322087 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225 0
+2026-12-30T01:34:50+08:00 current /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 1329 6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73
+2026-12-30T01:34:51+08:00 old web, old services and current website verified; no temporary file or link remains
+2026-12-30T01:34:51+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T01:34:51+08:00 backtest jobs,dispatch,active workers,db transactions 0|0|0|0
+2026-12-30T01:34:51+08:00 health ok
+2026-12-30T01:34:51+08:00 gateway and market error journal since launch 0 0
+2026-12-30T01:34:51+08:00 dashboard/metrics 200 0.004s
+2026-12-30T01:34:53+08:00 dashboard/metrics 200 0.004s
+2026-12-30T01:34:55+08:00 dashboard/metrics 200 0.005s
+     Avail
+8249376768
+8249376768
+2026-12-30T01:34:57+08:00

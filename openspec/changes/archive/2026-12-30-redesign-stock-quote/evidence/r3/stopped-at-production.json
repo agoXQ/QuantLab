@@ -1,0 +1,46 @@
+{
+  "decision": "ok，新版验收通过，授权后端 cc63a9f、前端 178f07f 发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+  "observed": "2026-12-29T22:00:11+08:00",
+  "executed": false,
+  "attempt": "stock-quote-cc63a9f-178f07f-01",
+  "repos": {
+    "QuantLab": {
+      "scope": "1774a4234f44489fefbd2d9333814951737eecb88db3011b26c0785cab948a36",
+      "accept": "b42f456b85b91a298802b7d18d241510d05aeccc87bd5bebf079ae9aa327db2f",
+      "commit": "cc63a9fc446f4af03e186c57512642f207a8da0e",
+      "fetch": [
+        "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+        "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1"
+      ],
+      "baseline": "old=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 dev=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 candidate=cc63a9fc446f4af03e186c57512642f207a8da0e reviewed=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1\nintegrate latest dev and repeat verification",
+      "exit": 3,
+      "observedBase": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+      "prepare": {
+        "allowed": false,
+        "missing": [
+          "unknown or changed baseline: verify dependencies, replace and retest"
+        ]
+      },
+      "productionCheck": "未执行"
+    },
+    "QuantLab-FE": {
+      "scope": "370f3cd3f6f52573334603a23b8428c729424081bc4f67c5ebde465183ba81c0",
+      "accept": "ffd2e2aeb2587fd1941c3c177a659fa67752f795bfe78d13dd96f9c62c9b33f8",
+      "commit": "178f07f96ea647edf7193d0dc87fe8195ea7504b",
+      "fetch": [
+        "558b8443d1810e6655c8e32cad8d31e96229b074",
+        "558b8443d1810e6655c8e32cad8d31e96229b074"
+      ],
+      "baseline": "old=558b8443d1810e6655c8e32cad8d31e96229b074 dev=558b8443d1810e6655c8e32cad8d31e96229b074 candidate=178f07f96ea647edf7193d0dc87fe8195ea7504b reviewed=558b8443d1810e6655c8e32cad8d31e96229b074\nintegrate latest dev and repeat verification",
+      "exit": 3,
+      "observedBase": "558b8443d1810e6655c8e32cad8d31e96229b074",
+      "prepare": {
+        "allowed": false,
+        "missing": [
+          "unknown or changed baseline: verify dependencies, replace and retest"
+        ]
+      },
+      "productionCheck": "未执行"
+    }
+  }
+}

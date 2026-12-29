@@ -1,0 +1,222 @@
+BEGIN
+       tablename       |          indexname          |                                                            indexdef                                                             
+-----------------------+-----------------------------+---------------------------------------------------------------------------------------------------------------------------------
+ daily_price           | daily_price_pkey            | CREATE UNIQUE INDEX daily_price_pkey ON market_ingest.daily_price USING btree (source, dataset, trade_date, ts_code)
+ daily_price           | idx_daily_price_symbol_date | CREATE INDEX idx_daily_price_symbol_date ON market_ingest.daily_price USING btree (source, dataset, ts_code, trade_date DESC)
+ money_flow            | money_flow_pkey             | CREATE UNIQUE INDEX money_flow_pkey ON market_ingest.money_flow USING btree (source, scope, trade_date, code)
+ sector_member         | sector_member_pkey          | CREATE UNIQUE INDEX sector_member_pkey ON market_ingest.sector_member USING btree (source, trade_date, ts_code, con_code)
+ stock_trade_direction | stock_trade_direction_pkey  | CREATE UNIQUE INDEX stock_trade_direction_pkey ON market_ingest.stock_trade_direction USING btree (source, trade_date, ts_code)
+(5 rows)
+
+PREPARE
+                                                                                                                                                                                                                                                                                           QUERY PLAN                                                                                                                                                                                                                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=5690.43..5690.44 rows=1 width=32) (actual time=780.753..780.898 rows=1 loops=1)
+   Output: jsonb_build_object('version', '480'::text, 'next', CASE WHEN ($2 > 250) THEN min(p.trade_date) ELSE NULL::date END, 'units', jsonb_build_object('amount', '元', 'volume', '股', 'rate', '%'), 'rows', COALESCE(jsonb_agg(jsonb_build_object('trade_date', p.trade_date, 'bar_close', p.bar_close, 'values', COALESCE((SubPlan 4), '{}'::jsonb), 'events', '[]'::jsonb, 'top_ready', p.top_ready, 'limit_ready', p.limit_ready, 'status', CASE WHEN (COALESCE((SubPlan 5), '{}'::jsonb) = '{}'::jsonb) THEN 'missing'::text ELSE 'ok'::text END) ORDER BY p.trade_date), '[]'::jsonb))
+   Buffers: shared hit=16328
+   CTE days
+     ->  Limit  (cost=0.43..437.12 rows=239 width=41) (actual time=0.083..3.479 rows=240 loops=1)
+           Output: daily_price.trade_date, daily_price.pre_close, daily_price.close
+           Buffers: shared hit=9
+           ->  Index Scan using idx_daily_price_symbol_date on market_ingest.daily_price  (cost=0.43..437.12 rows=239 width=41) (actual time=0.083..3.454 rows=240 loops=1)
+                 Output: daily_price.trade_date, daily_price.pre_close, daily_price.close
+                 Index Cond: ((daily_price.source = 'daoshare'::text) AND (daily_price.dataset = 'daily'::text) AND (daily_price.ts_code = '688017.SH'::text) AND (daily_price.trade_date >= '2025-12-29'::date) AND (daily_price.trade_date <= '2026-12-24'::date))
+                 Buffers: shared hit=9
+   CTE rev
+     ->  Unique  (cost=38.70..40.50 rows=240 width=32) (actual time=3.367..3.522 rows=480 loops=1)
+           Output: daily_revision.dataset, daily_revision.trade_date, daily_revision.id, daily_revision.withdrawn, daily_revision.visible_at
+           Buffers: shared hit=16
+           ->  Sort  (cost=38.70..39.30 rows=240 width=32) (actual time=3.365..3.441 rows=480 loops=1)
+                 Output: daily_revision.dataset, daily_revision.trade_date, daily_revision.id, daily_revision.withdrawn, daily_revision.visible_at
+                 Sort Key: daily_revision.dataset, daily_revision.trade_date, daily_revision.visible_at DESC, daily_revision.id DESC
+                 Sort Method: quicksort  Memory: 56kB
+                 Buffers: shared hit=16
+                 ->  Hash Join  (cost=9.88..29.21 rows=240 width=32) (actual time=2.459..2.833 rows=480 loops=1)
+                       Output: daily_revision.dataset, daily_revision.trade_date, daily_revision.id, daily_revision.withdrawn, daily_revision.visible_at
+                       Inner Unique: true
+                       Hash Cond: (daily_revision.trade_date = days.day)
+                       Buffers: shared hit=7
+                       ->  Seq Scan on market_ingest.daily_revision  (cost=0.00..15.40 rows=480 width=32) (actual time=0.093..0.363 rows=480 loops=1)
+                             Output: daily_revision.dataset, daily_revision.trade_date, daily_revision.id, daily_revision.withdrawn, daily_revision.visible_at
+                             Filter: ((daily_revision.source = 'daoshare'::text) AND (daily_revision.dataset = ANY ('{margin_detail,cyq_perf,limit_list_d,top_list}'::text[])))
+                             Buffers: shared hit=7
+                       ->  Hash  (cost=7.38..7.38 rows=200 width=4) (actual time=2.318..2.329 rows=240 loops=1)
+                             Output: days.day
+                             Buckets: 1024  Batches: 1  Memory Usage: 17kB
+                             ->  HashAggregate  (cost=5.38..7.38 rows=200 width=4) (actual time=0.110..0.150 rows=240 loops=1)
+                                   Output: days.day
+                                   Group Key: days.day
+                                   Batches: 1  Memory Usage: 61kB
+                                   ->  CTE Scan on days  (cost=0.00..4.78 rows=239 width=4) (actual time=0.002..0.030 rows=240 loops=1)
+                                         Output: days.day
+   InitPlan 3 (returns $2)
+     ->  Aggregate  (cost=5.38..5.39 rows=1 width=8) (actual time=0.066..0.067 rows=1 loops=1)
+           Output: count(*)
+           ->  CTE Scan on days days_1  (cost=0.00..4.78 rows=239 width=0) (actual time=0.006..0.039 rows=240 loops=1)
+                 Output: days_1.day, days_1.pre_close, days_1.close
+   ->  Sort  (cost=4451.58..4452.18 rows=239 width=340) (actual time=758.694..758.876 rows=240 loops=1)
+         Output: p.trade_date, p.bar_close, p.*, p.top_ready, p.limit_ready
+         Sort Key: p.trade_date
+         Sort Method: quicksort  Memory: 53kB
+         Buffers: shared hit=16328
+         ->  Subquery Scan on p  (cost=420.37..4442.14 rows=239 width=340) (actual time=722.752..758.412 rows=240 loops=1)
+               Output: p.trade_date, p.bar_close, p.*, p.top_ready, p.limit_ready
+               Buffers: shared hit=16328
+               ->  Limit  (cost=420.37..4439.75 rows=239 width=278) (actual time=722.614..758.081 rows=240 loops=1)
+                     Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready, td.inner_volume, td.outer_volume, td.outer_volume, td.inner_volume, f.super_large_net, f.large_net, f.medium_net, f.small_net, f.net_amount, f.net_amount_rate, sector.sector_rate, sector.up, sector.down, mkt.net_amount_rate
+                     Buffers: shared hit=16328
+                     InitPlan 6 (returns $5)
+                       ->  Aggregate  (cost=5.38..5.39 rows=1 width=4) (actual time=0.036..0.048 rows=1 loops=1)
+                             Output: min(days_2.day)
+                             ->  CTE Scan on days days_2  (cost=0.00..4.78 rows=239 width=4) (actual time=0.001..0.020 rows=240 loops=1)
+                                   Output: days_2.day, days_2.pre_close, days_2.close
+                     InitPlan 7 (returns $6)
+                       ->  Aggregate  (cost=5.38..5.39 rows=1 width=4) (actual time=0.036..0.047 rows=1 loops=1)
+                             Output: max(days_3.day)
+                             ->  CTE Scan on days days_3  (cost=0.00..4.78 rows=239 width=4) (actual time=0.000..0.021 rows=240 loops=1)
+                                   Output: days_3.day, days_3.pre_close, days_3.close
+                     ->  Nested Loop Left Join  (cost=409.59..4428.97 rows=239 width=278) (actual time=722.597..757.994 rows=240 loops=1)
+                           Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready, td.inner_volume, td.outer_volume, td.outer_volume, td.inner_volume, f.super_large_net, f.large_net, f.medium_net, f.small_net, f.net_amount, f.net_amount_rate, sector.sector_rate, sector.up, sector.down, mkt.net_amount_rate
+                           Join Filter: (sector.member_day = p_1.day)
+                           Rows Removed by Join Filter: 57360
+                           Buffers: shared hit=16328
+                           ->  Nested Loop Left Join  (cost=27.92..4035.44 rows=239 width=255) (actual time=12.126..39.514 rows=240 loops=1)
+                                 Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready, td.inner_volume, td.outer_volume, f.super_large_net, f.large_net, f.medium_net, f.small_net, f.net_amount, f.net_amount_rate, mkt.net_amount_rate
+                                 Inner Unique: true
+                                 Join Filter: (mkt.trade_date = p_1.day)
+                                 Buffers: shared hit=1948
+                                 ->  Nested Loop Left Join  (cost=27.49..4025.65 rows=239 width=250) (actual time=12.024..39.258 rows=240 loops=1)
+                                       Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready, td.inner_volume, td.outer_volume, f.super_large_net, f.large_net, f.medium_net, f.small_net, f.net_amount, f.net_amount_rate
+                                       Inner Unique: true
+                                       Buffers: shared hit=1945
+                                       ->  Nested Loop Left Join  (cost=27.06..2025.41 rows=239 width=112) (actual time=11.923..22.903 rows=240 loops=1)
+                                             Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready, td.inner_volume, td.outer_volume
+                                             Inner Unique: true
+                                             Buffers: shared hit=985
+                                             ->  Merge Left Join  (cost=26.63..29.74 rows=239 width=102) (actual time=11.796..12.175 rows=240 loops=1)
+                                                   Output: p_1.day, p_1.close, p_1.pre_close, raw.events, raw.top_ready, raw.limit_ready
+                                                   Inner Unique: true
+                                                   Merge Cond: (p_1.day = raw.trade_date)
+                                                   Buffers: shared hit=25
+                                                   ->  Sort  (cost=14.22..14.82 rows=239 width=68) (actual time=7.740..7.834 rows=240 loops=1)
+                                                         Output: p_1.day, p_1.close, p_1.pre_close
+                                                         Sort Key: p_1.day DESC
+                                                         Sort Method: quicksort  Memory: 34kB
+                                                         Buffers: shared hit=9
+                                                         ->  CTE Scan on days p_1  (cost=0.00..4.78 rows=239 width=68) (actual time=0.087..7.634 rows=240 loops=1)
+                                                               Output: p_1.day, p_1.close, p_1.pre_close
+                                                               Buffers: shared hit=9
+                                                   ->  Sort  (cost=12.41..12.70 rows=113 width=38) (actual time=4.049..4.144 rows=240 loops=1)
+                                                         Output: raw.events, raw.top_ready, raw.limit_ready, raw.trade_date
+                                                         Sort Key: raw.trade_date DESC
+                                                         Sort Method: quicksort  Memory: 32kB
+                                                         Buffers: shared hit=16
+                                                         ->  Subquery Scan on raw  (cost=6.30..8.56 rows=113 width=38) (actual time=3.879..3.962 rows=240 loops=1)
+                                                               Output: raw.events, raw.top_ready, raw.limit_ready, raw.trade_date
+                                                               Buffers: shared hit=16
+                                                               ->  HashAggregate  (cost=6.30..7.43 rows=113 width=38) (actual time=3.878..3.935 rows=240 loops=1)
+                                                                     Output: rev.trade_date, NULL::jsonb, bool_or((rev.dataset = 'top_list'::text)), bool_or((rev.dataset = 'limit_list_d'::text))
+                                                                     Group Key: rev.trade_date
+                                                                     Batches: 1  Memory Usage: 77kB
+                                                                     Buffers: shared hit=16
+                                                                     ->  CTE Scan on rev  (cost=0.00..4.80 rows=120 width=36) (actual time=3.373..3.660 rows=480 loops=1)
+                                                                           Output: rev.dataset, rev.trade_date, rev.id, rev.withdrawn
+                                                                           Filter: (NOT rev.withdrawn)
+                                                                           Buffers: shared hit=16
+                                             ->  Index Scan using stock_trade_direction_pkey on market_ingest.stock_trade_direction td  (cost=0.43..8.38 rows=1 width=14) (actual time=0.043..0.043 rows=1 loops=240)
+                                                   Output: td.source, td.trade_date, td.ts_code, td.inner_volume, td.outer_volume
+                                                   Index Cond: ((td.source = 'daoshare'::text) AND (td.trade_date = p_1.day) AND (td.ts_code = '688017.SH'::text))
+                                                   Buffers: shared hit=960
+                                       ->  Index Scan using money_flow_pkey on market_ingest.money_flow f  (cost=0.43..8.40 rows=1 width=142) (actual time=0.067..0.067 rows=1 loops=240)
+                                             Output: f.source, f.scope, f.trade_date, f.code, f.name, f.category, f.pct_change, f.net_amount, f.net_amount_rate, f.super_large_net, f.large_net, f.medium_net, f.small_net
+                                             Index Cond: ((f.source = 'daoshare'::text) AND (f.scope = 'moneyflow_dc'::text) AND (f.trade_date = p_1.day) AND (f.code = '688017.SH'::text))
+                                             Buffers: shared hit=960
+                                 ->  Materialize  (cost=0.43..6.21 rows=1 width=9) (actual time=0.001..0.001 rows=0 loops=240)
+                                       Output: mkt.net_amount_rate, mkt.trade_date
+                                       Buffers: shared hit=3
+                                       ->  Index Scan using money_flow_pkey on market_ingest.money_flow mkt  (cost=0.43..6.21 rows=1 width=9) (actual time=0.095..0.095 rows=0 loops=1)
+                                             Output: mkt.net_amount_rate, mkt.trade_date
+                                             Index Cond: ((mkt.source = 'daoshare'::text) AND (mkt.scope = 'moneyflow_mkt_dc'::text) AND (mkt.trade_date >= $5) AND (mkt.trade_date <= $6) AND (mkt.code = ''::text))
+                                             Buffers: shared hit=3
+                           ->  Materialize  (cost=381.67..389.95 rows=1 width=17) (actual time=2.953..2.973 rows=240 loops=240)
+                                 Output: sector.sector_rate, sector.up, sector.down, sector.member_day
+                                 Buffers: shared hit=14380
+                                 ->  Subquery Scan on sector  (cost=381.67..389.95 rows=1 width=17) (actual time=708.614..710.267 rows=240 loops=1)
+                                       Output: sector.sector_rate, sector.up, sector.down, sector.member_day
+                                       Buffers: shared hit=14380
+                                       ->  Nested Loop Left Join  (cost=381.67..389.94 rows=1 width=17) (actual time=708.613..710.235 rows=240 loops=1)
+                                             Output: m.trade_date, (max(l.up_num)), (max(l.down_num)), s.net_amount_rate
+                                             Inner Unique: true
+                                             Buffers: shared hit=14380
+                                             CTE memberships
+                                               ->  Nested Loop Semi Join  (cost=11.20..372.98 rows=1 width=7) (actual time=5.967..704.464 rows=240 loops=1)
+                                                     Output: c.trade_date, c.ts_code
+                                                     Join Filter: (c.trade_date = days_6.day)
+                                                     Rows Removed by Join Filter: 28680
+                                                     Buffers: shared hit=12940
+                                                     InitPlan 8 (returns $7)
+                                                       ->  Aggregate  (cost=5.38..5.39 rows=1 width=4) (actual time=0.038..0.042 rows=1 loops=1)
+                                                             Output: min(days_4.day)
+                                                             ->  CTE Scan on days days_4  (cost=0.00..4.78 rows=239 width=4) (actual time=0.000..0.016 rows=240 loops=1)
+                                                                   Output: days_4.day, days_4.pre_close, days_4.close
+                                                     InitPlan 9 (returns $8)
+                                                       ->  Aggregate  (cost=5.38..5.39 rows=1 width=4) (actual time=0.031..0.032 rows=1 loops=1)
+                                                             Output: max(days_5.day)
+                                                             ->  CTE Scan on days days_5  (cost=0.00..4.78 rows=239 width=4) (actual time=0.000..0.014 rows=240 loops=1)
+                                                                   Output: days_5.day, days_5.pre_close, days_5.close
+                                                     ->  Index Only Scan using sector_member_pkey on market_ingest.sector_member c  (cost=0.43..354.44 rows=1 width=7) (actual time=5.930..697.630 rows=240 loops=1)
+                                                           Output: c.source, c.trade_date, c.ts_code, c.con_code
+                                                           Index Cond: ((c.source = 'daoshare'::text) AND (c.trade_date >= $7) AND (c.trade_date <= $8) AND (c.con_code = '688017.SH'::text))
+                                                           Heap Fetches: 0
+                                                           Buffers: shared hit=12940
+                                                     ->  CTE Scan on days days_6  (cost=0.00..4.78 rows=239 width=4) (actual time=0.001..0.012 rows=120 loops=240)
+                                                           Output: days_6.day, days_6.pre_close, days_6.close
+                                             ->  GroupAggregate  (cost=8.27..8.30 rows=1 width=44) (actual time=708.486..708.636 rows=240 loops=1)
+                                                   Output: m.trade_date, max(m.ts_code), max(l.up_num), max(l.down_num)
+                                                   Group Key: m.trade_date
+                                                   Filter: (count(*) = 1)
+                                                   Buffers: shared hit=13420
+                                                   ->  Sort  (cost=8.27..8.27 rows=1 width=44) (actual time=708.461..708.482 rows=240 loops=1)
+                                                         Output: m.trade_date, m.ts_code, l.up_num, l.down_num
+                                                         Sort Key: m.trade_date
+                                                         Sort Method: quicksort  Memory: 34kB
+                                                         Buffers: shared hit=13420
+                                                         ->  Nested Loop  (cost=0.14..8.26 rows=1 width=44) (actual time=6.047..708.033 rows=240 loops=1)
+                                                               Output: m.trade_date, m.ts_code, l.up_num, l.down_num
+                                                               Inner Unique: true
+                                                               Buffers: shared hit=13420
+                                                               ->  CTE Scan on memberships m  (cost=0.00..0.02 rows=1 width=36) (actual time=5.973..705.040 rows=240 loops=1)
+                                                                     Output: m.trade_date, m.ts_code
+                                                                     Buffers: shared hit=12940
+                                                               ->  Index Scan using idx_sector_label_history on market_ingest.sector_label l  (cost=0.14..8.17 rows=1 width=15) (actual time=0.008..0.008 rows=1 loops=240)
+                                                                     Output: l.source, l.trade_date, l.ts_code, l.name, l.idx_type, l.up_num, l.down_num
+                                                                     Index Cond: ((l.source = 'daoshare'::text) AND (l.ts_code = m.ts_code) AND (l.trade_date = m.trade_date))
+                                                                     Filter: (l.idx_type = '行业板块'::text)
+                                                                     Buffers: shared hit=480
+                                             ->  Index Scan using money_flow_pkey on market_ingest.money_flow s  (cost=0.43..8.45 rows=1 width=18) (actual time=0.006..0.006 rows=1 loops=240)
+                                                   Output: s.source, s.scope, s.trade_date, s.code, s.name, s.category, s.pct_change, s.net_amount, s.net_amount_rate, s.super_large_net, s.large_net, s.medium_net, s.small_net
+                                                   Index Cond: ((s.source = 'daoshare'::text) AND (s.scope = 'moneyflow_ind_dc'::text) AND (s.trade_date = m.trade_date) AND (s.code = (max(m.ts_code))))
+                                                   Buffers: shared hit=960
+   SubPlan 4
+     ->  Aggregate  (cost=1.56..1.57 rows=1 width=32) (actual time=0.026..0.026 rows=1 loops=240)
+           Output: jsonb_object_agg(jsonb_each.key, jsonb_each.value)
+           ->  Function Scan on pg_catalog.jsonb_each  (cost=0.04..1.53 rows=11 width=64) (actual time=0.018..0.019 rows=6 loops=240)
+                 Output: jsonb_each.key, jsonb_each.value
+                 Function Call: jsonb_each(jsonb_strip_nulls(to_jsonb(p.*)))
+                 Filter: (jsonb_each.key = ANY ('{elg,lg,md,sm,buy,sell,net_amount_rate,sector_rate,market_rate,up,down}'::text[]))
+                 Rows Removed by Filter: 6
+   SubPlan 5
+     ->  Aggregate  (cost=1.56..1.57 rows=1 width=32) (actual time=0.020..0.020 rows=1 loops=240)
+           Output: jsonb_object_agg(jsonb_each_1.key, jsonb_each_1.value)
+           ->  Function Scan on pg_catalog.jsonb_each jsonb_each_1  (cost=0.04..1.53 rows=11 width=64) (actual time=0.013..0.015 rows=6 loops=240)
+                 Output: jsonb_each_1.key, jsonb_each_1.value
+                 Function Call: jsonb_each(jsonb_strip_nulls(to_jsonb(p.*)))
+                 Filter: (jsonb_each_1.key = ANY ('{elg,lg,md,sm,buy,sell,net_amount_rate,sector_rate,market_rate,up,down}'::text[]))
+                 Rows Removed by Filter: 6
+ Planning:
+   Buffers: shared hit=391
+ Planning Time: 13.920 ms
+ Execution Time: 782.706 ms
+(206 rows)
+
+ROLLBACK

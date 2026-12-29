@@ -1,0 +1,8 @@
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:49: 688017 chips 0 514.23375ms
+    chart_window_test.go:49: 688017 chips 1 114.355333ms
+    chart_window_test.go:49: 688017 valuation 0 77.042917ms
+    chart_window_test.go:49: 688017 valuation 1 32.031584ms
+    chart_window_test.go:47: 688017 flow status=504 time=2.00400975s rows=0
+--- FAIL: TestChartWindowHTTP (2.77s)
+FAIL

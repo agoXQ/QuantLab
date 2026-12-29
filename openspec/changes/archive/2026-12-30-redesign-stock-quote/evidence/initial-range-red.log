@@ -1,0 +1,26 @@
+✖ 2.4 initial and reset windows use about sixty bars independent of width (9465.236041ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13820.242375
+
+✖ failing tests:
+
+test at scripts/quote-workspace.browser.mjs:350:1
+✖ 2.4 initial and reset windows use about sixty bars independent of width (9465.236041ms)
+  AssertionError [ERR_ASSERTION]: {"width":1366,"from":115.57142857142857,"to":238}
+      at check (file:///Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab-FE/scripts/quote-workspace.browser.mjs:357:14)
+      at async TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab-FE/scripts/quote-workspace.browser.mjs:359:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,146 @@
+# bep403beforefetch exit=0
+f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+
+# bep403beforescript exit=0
+old=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 dev=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 candidate=41287977803a758fad1d9b28837e0d93ef4be2c6 reviewed=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+
+# fep403beforefetch exit=0
+558b8443d1810e6655c8e32cad8d31e96229b074
+558b8443d1810e6655c8e32cad8d31e96229b074
+
+# fep403beforescript exit=0
+old=558b8443d1810e6655c8e32cad8d31e96229b074 dev=558b8443d1810e6655c8e32cad8d31e96229b074 candidate=bef2999a20b5646ee35e5cf50785052e6db23e89 reviewed=558b8443d1810e6655c8e32cad8d31e96229b074
+
+# wat403a exit=0
+2026-12-30T01:27:19+08:00
+2026-12-30T01:27:19+08:00
+release locks
+/var/www/quantlab/releases/market-dates-2afd82e-558b844-03
+market
+MainPID=2031527
+ActiveState=active
+gateway
+MainPID=1894149
+ActiveState=active
+backtest
+MainPID=4014528
+ActiveState=active
+formula
+MainPID=929922
+ActiveState=active
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/memory.pressure:full avg10=0.00 avg60=0.00 avg300=0.46 total=7967514516
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/io.pressure:full avg10=0.00 avg60=0.00 avg300=0.68 total=10967862552
+494587904
+425680896
+2026-12-30T01:27:19+08:00
+
+# obs403b exit=0
+2026-12-30T01:27:40+08:00
+2026-12-30T01:27:40+08:00
+release locks
+/var/www/quantlab/releases/market-dates-2afd82e-558b844-03
+market
+MainPID=2031527
+ActiveState=active
+gateway
+MainPID=1894149
+ActiveState=active
+backtest
+MainPID=4014528
+ActiveState=active
+formula
+MainPID=929922
+ActiveState=active
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/memory.pressure:full avg10=0.00 avg60=0.00 avg300=0.42 total=7967514516
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/io.pressure:full avg10=0.00 avg60=0.00 avg300=0.63 total=10967862552
+494583808
+425680896
+2026-12-30T01:27:40+08:00
+2026-12-30T01:27:41+08:00 verified old service, gateway, web, health, RPC 2031527 1894149
+2026-12-30T01:27:41+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T01:27:41+08:00 backtest jobs,dispatch,active workers,db transactions 0|0|0|0
+2026-12-30T01:27:41+08:00 dashboard/metrics 200 0.004s
+2026-12-30T01:27:43+08:00 dashboard/metrics 200 0.004s
+2026-12-30T01:27:45+08:00 dashboard/metrics 200 0.004s
+2026-12-30T01:27:45+08:00 dashboard/metrics verified 3
+missing factors|2026-12-29
+missing factors|2026-12-28
+missing factors|2022-12-15
+adj_factor|2026-12-21|2026-12-22 15:15:12.568565+00|2|f
+adj_factor|2026-12-22|2026-12-22 15:15:14.364292+00|1|f
+adj_factor|2026-12-23|2026-12-23 15:15:24.799331+00|1|f
+adj_factor|2026-12-24|2026-12-24 13:50:29.084579+00|1|f
+adj_factor|2026-12-25|2026-12-26 15:15:15.933503+00|2|f
+daily|2026-12-21|2026-12-21 12:45:17.287601+00|1|f
+daily|2026-12-22|2026-12-22 12:45:19.342156+00|1|f
+daily|2026-12-23|2026-12-23 12:45:24.225545+00|1|f
+daily|2026-12-24|2026-12-24 12:45:31.04464+00|1|f
+daily|2026-12-25|2026-12-25 12:45:22.809396+00|1|f
+daily|2026-12-28|2026-12-28 12:45:28.519084+00|1|f
+daily|2026-12-29|2026-12-29 12:45:24.411271+00|1|f
+adj_factor|2026-12-23|2026-12-25 15:15:21.915578+00
+adj_factor|2026-12-24|2026-12-26 15:15:14.91206+00
+adj_factor|2026-12-25|2026-12-27 15:15:15.07157+00
+2026-12-30T01:27:45+08:00
+
+# db403 exit=0
+2026-12-30T01:28:22+08:00
+NEXT                        LEFT          LAST                        PASSED       UNIT                               ACTIVATES
+Wed 2026-12-30 01:30:00 CST 1min 37s left Wed 2026-12-30 01:15:01 CST 13min ago    quantlab-market-breadth.timer      quantlab-market-breadth.service
+Wed 2026-12-30 15:00:00 CST 13h left      Tue 2026-12-29 15:00:01 CST 10h ago      quantlab-chart-repair.timer        quantlab-chart-repair.service
+Wed 2026-12-30 20:33:22 CST 19h left      Tue 2026-12-29 20:33:01 CST 4h 55min ago quantlab-market-sync.timer         quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 19h left      Tue 2026-12-29 20:45:00 CST 4h 43min ago quantlab-market-backfill.timer     quantlab-market-backfill.service
+Wed 2026-12-30 23:00:30 CST 21h left      Tue 2026-12-29 23:01:42 CST 2h 26min ago quantlab-external-factors.timer    quantlab-external@factors.service
+Wed 2026-12-30 23:15:00 CST 21h left      Tue 2026-12-29 23:15:00 CST 2h 13min ago quantlab-chart-daily.timer         quantlab-chart-daily.service
+Thu 2026-12-31 00:10:00 CST 22h left      Wed 2026-12-30 00:10:01 CST 1h 18min ago quantlab-chart-history.timer       quantlab-chart-history.service
+Thu 2026-12-31 01:15:00 CST 23h left      Wed 2026-12-30 01:15:01 CST 13min ago    quantlab-market-history.timer      quantlab-market-history.service
+Sun 2027-01-03 20:00:33 CST 4 days left   Sun 2026-12-27 20:01:56 CST 2 days ago   quantlab-external-securities.timer quantlab-external@securities.service
+
+9 timers listed.
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 2026-12-20 22:29:02.341610835 +0800 600 1311679
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump: OK
+market_ingest 20
+     Avail
+8443691008
+8443691008
+2026-12-30T01:28:43+08:00
+
+# p403covres exit=0
+2026-12-30T01:29:09+08:00
+2026-12-30T01:29:09+08:00
+release locks
+/var/www/quantlab/releases/market-dates-2afd82e-558b844-03
+market
+MainPID=2031527
+ActiveState=active
+gateway
+MainPID=1894149
+ActiveState=active
+backtest
+MainPID=4014528
+ActiveState=active
+formula
+MainPID=929922
+ActiveState=active
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/memory.pressure:full avg10=0.00 avg60=0.00 avg300=0.30 total=7967537919
+/sys/fs/cgroup/system.slice/system-quantlab.slice/quantlab@backtest.service/io.pressure:full avg10=0.05 avg60=0.02 avg300=0.46 total=10967896770
+489140224
+426999808
+2026-12-30T01:29:09+08:00
+recent|suspend_d|2021-12-01|2026-12-25|0|1230|0
+recent|daily|2021-12-01|2026-12-25|1230|1230|0
+Time: 1831.175 ms (00:01.831)
+open|1230
+Time: 0.824 ms
+recent|suspend_d|2025-11-07|2026-12-25|0|277|0
+recent|daily|2025-11-07|2026-12-25|277|277|0
+recent|adj_factor|2025-11-07|2026-12-25|277|277|277
+Time: 676.446 ms
+open|277
+Time: 0.387 ms
+daily|2026-12-29
+adj_factor|2026-12-25
+Time: 1.927 ms
+Time: 0.131 ms
+2026-12-30T01:29:12+08:00

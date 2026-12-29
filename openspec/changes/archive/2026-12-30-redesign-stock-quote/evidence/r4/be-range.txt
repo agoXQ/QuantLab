@@ -1,0 +1,9 @@
+1:  cc63a9f ! 1:  4128797 feat(market): 按名单定位相邻股票，支持复权周期 K 线和五日分时日历
+    @@ Commit message
+     
+         (cherry picked from commit 22eb83b48411aaec0063a0fb164ec4375630e595)
+         (cherry picked from commit 9d50e16c079cb68c9740c16cfba04108dd706d8f)
+    +    (cherry picked from commit cc63a9fc446f4af03e186c57512642f207a8da0e)
+     
+      ## api/market/v1/dashboard.proto ##
+     @@ api/market/v1/dashboard.proto: service MarketDashboardService {

@@ -1,0 +1,54 @@
+Port 5173 is in use, trying another one...
+✔ independent full rankings and layout at 1280px (4944.060042ms)
+✔ independent full rankings and layout at 656px (1582.772083ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (1573.158ms)
+✔ category boundaries and separate page indices (1979.368167ms)
+✔ only the failed direction retries its target page (3300.649792ms)
+✔ category and date switches discard late pages and keep the selected category (2386.608ms)
+✔ missing trade date does not send ranking requests (862.486875ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1828.927667ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1019.933417ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (801.963416ms)
+✔ later pages open details on the actual date and keep return links (2293.477125ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22789.511083
+Port 5173 is in use, trying another one...
+✔ latest close follows the overview without pinning a date at 656px (4508.960292ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2330.50425ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1585.234833ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3698.680916ms)
+✔ other market views ignore the cached close at 656px (1838.082333ms)
+✔ latest close follows the overview without pinning a date at 1280px (1878.428375ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1641.815958ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1232.980083ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (2447.133458ms)
+✔ other market views ignore the cached close at 1280px (1625.269209ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22878.212208
+✔ scope, exclusions and mobile (2342.278667ms)
+✔ independent trend lines (1321.933583ms)
+✔ details and return (1963.5215ms)
+✔ delayed data and snapshot conflict (1896.156125ms)
+✔ roster date 360 (2745.913542ms)
+✔ roster date 1280 (2337.351583ms)
+✔ previous close stays dated in the panel and details (1555.470292ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14216.906875

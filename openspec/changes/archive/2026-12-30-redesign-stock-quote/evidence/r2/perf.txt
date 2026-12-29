@@ -1,0 +1,32 @@
+warm-up day-none {"firstMs":130.3,"appendMs":64.9,"firstHttpMs":18,"appendHttpMs":12.7,"navigationMs":1112.9}
+sample 1 day-none {"firstMs":126.5,"appendMs":63.1,"firstHttpMs":20.2,"appendHttpMs":7.9,"navigationMs":746.2}
+sample 2 day-none {"firstMs":151.2,"appendMs":51.3,"firstHttpMs":29.3,"appendHttpMs":6.3,"navigationMs":771.1}
+sample 3 day-none {"firstMs":167.6,"appendMs":83.5,"firstHttpMs":41.6,"appendHttpMs":16.9,"navigationMs":783.1}
+sample 4 day-none {"firstMs":126.5,"appendMs":62.2,"firstHttpMs":22.2,"appendHttpMs":13.9,"navigationMs":783.8}
+sample 5 day-none {"firstMs":154.7,"appendMs":68.9,"firstHttpMs":28.9,"appendHttpMs":5.6,"navigationMs":735.8}
+/private/tmp/qlq-r2-perf-default.json {"day-none":{"n":5,"firstMs":{"p50":151.2,"p95":167.6},"appendMs":{"p50":63.1,"p95":83.5},"firstHttpMs":{"p50":28.9,"p95":41.6},"appendHttpMs":{"p50":7.9,"p95":16.9},"navigationMs":{"p50":771.1,"p95":783.8}}}
+warm-up day-none {"firstMs":168,"appendMs":94.2,"firstHttpMs":46.2,"appendHttpMs":26,"navigationMs":3601.4,"ma250Ms":382.2}
+warm-up day-pre {"firstMs":77.9,"appendMs":66.3,"firstHttpMs":14.3,"appendHttpMs":22,"ma250Ms":393.8}
+warm-up week-pre {"firstMs":82.9,"appendMs":41.5,"firstHttpMs":50.4,"appendHttpMs":16.5,"ma250Ms":291.4}
+warm-up month-pre {"firstMs":64.7,"appendMs":59.4,"firstHttpMs":7.1,"appendHttpMs":14.5,"ma250Ms":346.7}
+sample 1 day-none {"firstMs":148.9,"appendMs":79.6,"firstHttpMs":35.3,"appendHttpMs":12.3,"navigationMs":972.8,"ma250Ms":306.1}
+sample 1 day-pre {"firstMs":130.1,"appendMs":157.4,"firstHttpMs":15.8,"appendHttpMs":106.8,"ma250Ms":519.7}
+sample 1 week-pre {"firstMs":91.7,"appendMs":40.6,"firstHttpMs":63.3,"appendHttpMs":17.9,"ma250Ms":303.5}
+sample 1 month-pre {"firstMs":57.4,"appendMs":65.9,"firstHttpMs":6.2,"appendHttpMs":14.5,"ma250Ms":346.4}
+sample 2 day-none {"firstMs":149,"appendMs":53.6,"firstHttpMs":33.1,"appendHttpMs":9.6,"navigationMs":765.5,"ma250Ms":276.8}
+sample 2 day-pre {"firstMs":33.5,"appendMs":40.2,"firstHttpMs":5.7,"appendHttpMs":10.2,"ma250Ms":314.5}
+sample 2 week-pre {"firstMs":109.2,"appendMs":50.9,"firstHttpMs":53.9,"appendHttpMs":12.4,"ma250Ms":346.5}
+sample 2 month-pre {"firstMs":43.2,"appendMs":32.4,"firstHttpMs":13.2,"appendHttpMs":11.4,"ma250Ms":208.4}
+sample 3 day-none {"firstMs":153.2,"appendMs":51,"firstHttpMs":33.3,"appendHttpMs":7,"navigationMs":746.8,"ma250Ms":278.4}
+sample 3 day-pre {"firstMs":38.5,"appendMs":40.7,"firstHttpMs":5.8,"appendHttpMs":11.7,"ma250Ms":300.5}
+sample 3 week-pre {"firstMs":94,"appendMs":47.6,"firstHttpMs":43.1,"appendHttpMs":9.9,"ma250Ms":330.8}
+sample 3 month-pre {"firstMs":40.9,"appendMs":35.5,"firstHttpMs":12.3,"appendHttpMs":11.9,"ma250Ms":241.3}
+sample 4 day-none {"firstMs":138.5,"appendMs":52.5,"firstHttpMs":26.6,"appendHttpMs":7.9,"navigationMs":785.3,"ma250Ms":270.9}
+sample 4 day-pre {"firstMs":58.5,"appendMs":58.9,"firstHttpMs":6,"appendHttpMs":13.1,"ma250Ms":361}
+sample 4 week-pre {"firstMs":120.2,"appendMs":59,"firstHttpMs":51.1,"appendHttpMs":14.7,"ma250Ms":346.1}
+sample 4 month-pre {"firstMs":42.6,"appendMs":34.2,"firstHttpMs":13.5,"appendHttpMs":11.1,"ma250Ms":226.2}
+sample 5 day-none {"firstMs":151.4,"appendMs":49.3,"firstHttpMs":34.7,"appendHttpMs":7,"navigationMs":749.1,"ma250Ms":273.7}
+sample 5 day-pre {"firstMs":35.7,"appendMs":38.3,"firstHttpMs":5.5,"appendHttpMs":10.4,"ma250Ms":297.3}
+sample 5 week-pre {"firstMs":94.5,"appendMs":47.2,"firstHttpMs":42.5,"appendHttpMs":10.8,"ma250Ms":346.4}
+sample 5 month-pre {"firstMs":42.2,"appendMs":33,"firstHttpMs":13.5,"appendHttpMs":9.8,"ma250Ms":241.4}
+/private/tmp/qlq-r2-perf-perf.json {"day-none":{"n":5,"firstMs":{"p50":149,"p95":153.2},"appendMs":{"p50":52.5,"p95":79.6},"firstHttpMs":{"p50":33.3,"p95":35.3},"appendHttpMs":{"p50":7.9,"p95":12.3},"navigationMs":{"p50":765.5,"p95":972.8},"ma250Ms":{"p50":276.8,"p95":306.1}},"day-pre":{"n":5,"firstMs":{"p50":38.5,"p95":130.1},"appendMs":{"p50":40.7,"p95":157.4},"firstHttpMs":{"p50":5.8,"p95":15.8},"appendHttpMs":{"p50":11.7,"p95":106.8},"ma250Ms":{"p50":314.5,"p95":519.7}},"week-pre":{"n":5,"firstMs":{"p50":94.5,"p95":120.2},"appendMs":{"p50":47.6,"p95":59},"firstHttpMs":{"p50":51.1,"p95":63.3},"appendHttpMs":{"p50":12.4,"p95":17.9},"ma250Ms":{"p50":346.1,"p95":346.5}},"month-pre":{"n":5,"firstMs":{"p50":42.6,"p95":57.4},"appendMs":{"p50":34.2,"p95":65.9},"firstHttpMs":{"p50":13.2,"p95":13.5},"appendHttpMs":{"p50":11.4,"p95":14.5},"ma250Ms":{"p50":241.3,"p95":346.4}}}

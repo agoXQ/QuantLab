@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "change": "redesign-stock-quote",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "ok，那prd验收通过",
+      "scope": "12414d5e50bf96b7ae67985ddb5f233bdda0f003dec8221acaafd02341a43bf3"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "ok，TD v1 和任务清单确认通过，开始开发吧",
+      "scope": "c0f81635c3675a7cda8e1f90372c2c314e947469df4dce95384094d1d0221bef"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "ok，这个版本产品验收通过，准备发布吧",
+      "scope": "a4207b3224f928de224ad331e7a33c37bfb2cac25611d01d056c0b4d62ca1e2e",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "ok，这个版本产品验收通过，准备发布吧",
+      "scope": "1ba20654f4e3d042cece8624837f21f7dd7478f81725d4c83aa13c0311d93274",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，继续准备发布吧",
+      "scope": "4ab67372076d82993e1b65f3a969ca371417cf259ed5d2da2a621515bab03cd6",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，继续准备发布吧",
+      "scope": "ffd1f33f43fd60d662e7e93482217275e289a9595c448626e6da16a2fed4fbcf",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "ok，授权上述版本发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "1fe459cb123b5ecf8d921080ab31fbd6ac1c6de0476e7fc7e9726070f5df0397",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "ok，授权上述版本发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "efcf12d2118f5ba0b2b09b9762ac425bbe27a88a95422da798208be7e912d72d",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，授权后端 cc63a9f、前端 178f07f 发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "b42f456b85b91a298802b7d18d241510d05aeccc87bd5bebf079ae9aa327db2f",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，授权后端 cc63a9f、前端 178f07f 发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "1774a4234f44489fefbd2d9333814951737eecb88db3011b26c0785cab948a36",
+      "status": "approved"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，授权后端 cc63a9f、前端 178f07f 发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "ffd2e2aeb2587fd1941c3c177a659fa67752f795bfe78d13dd96f9c62c9b33f8",
+      "status": "approved"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "ok，新版验收通过，授权后端 cc63a9f、前端 178f07f 发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+      "scope": "370f3cd3f6f52573334603a23b8428c729424081bc4f67c5ebde465183ba81c0",
+      "status": "approved"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项 · AC-3.2 位置快照"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项 · AC-3.2 请求契约"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项 · AC-3.2 跨页"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项 · AC-3.2 来源与失效"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项 · AC-3.2 乱序保护"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项 · AC-3.5 可见快照"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项 · AC-3.4、3.5 复权聚合"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项 · AC-3.4、3.5 续页"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项 · AC-3.4、3.5 视窗和版本，含 2.4、5.4 复验"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.5 项 · AC-3.4 日频槽位及 D5 冲突复验 2311336"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项 · AC-3.6 交易日"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项 · AC-3.6 额度"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项 · AC-3.6 分时读数"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项 · AC-3.6 切换和重试"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项 · AC-3.3 数值"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项 · AC-3.3 偏好"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项 · AC-3.1、3.7 净高及四图悬停复验"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.2 项 · AC-3.1 看板"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.3 项 · AC-3.1、3.7 折叠"
+    },
+    "5.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.4 项 · AC-3.7 触控"
+    },
+    "5.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.5 项 · AC-3.7 原入口"
+    }
+  },
+  "checks": {
+    "AC-3.1": "pass",
+    "AC-3.2": "pass",
+    "AC-3.3": "pass",
+    "AC-3.4": "pass",
+    "AC-3.5": "pass",
+    "AC-3.6": "pass",
+    "AC-3.7": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "cc63a9fc446f4af03e186c57512642f207a8da0e",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "export SIDEBAR_TEST_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\"\nexport QUOTE_SERIES_TEST_DSN=\"$QLQ_PREFIX/quote_perf?sslmode=disable\"\nexport MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/quote_market_ingest?sslmode=disable\"\nexport GIN_MODE=release GOPROXY=off GOMAXPROCS=4 DAOSHARE_API_KEY=''\ngo version\nshasum -a 256 go.mod go.sum\ngo test -count=1 -v ./app/market/infrastructure/postgres ./app/market/infrastructure/postgres/market_ingest ./app/market/internal/server ./app/market/infrastructure/adjustment ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler -run '^Test(Sidebar|Intraday|ParseMinutes|StockSeries|StockPublication|StockBars|FixedAnchor|ForwardAdjustment|PostAdjustment|HTTP_GetBarsApplyAdjustment|Service_GetBarsAppliesAdjustment|ParseAdjustment|RawBars|RejectNonFinite|ResearchCalendarAndAdjustedReturns|ChartRevision|FormulaCaller|AccountFormulaRoutes|SaveSignalsChecks)'\ngo test -count=1 -v ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler\ngo vet ./app/market/... ./app/gateway/...\nFORWARD_TEST_DSN=\"$QLQ_PREFIX/quote_forward_http?sslmode=disable\" go test ./app/gateway/interfaces/handler -count=1 -run '^TestForwardHTTP$' -v\nMARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankings(Validation|RPC)$' -v\nexport QLQ_ADMIN_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\" VITE_MARKET_BREADTH=true\nnode /private/tmp/qlq-r3-live/build.cjs\nQLQ_NODE_PROBE=/private/tmp/qlq-r3-live/probe.cjs GIN_MODE=release go test -overlay=/private/tmp/qlq-r3-live/overlay.json ./app/gateway/interfaces/handler -count=1 -v -run '^TestRealQuoteHTTP$'\nexport PLAYWRIGHT_MODULE=/private/tmp/qlq-redesign-fe-178f07f96e-test-01/node_modules/playwright/index.mjs\npython3 openspec/changes/archive/2026-12-15-paginate-stock-sidebar/integration/run.py \"/private/tmp/qlq-redesign-be-cc63a9fc44-test-01\" \"/private/tmp/qlq-redesign-fe-178f07f96e-test-01\"\nFUND_RANKINGS_FE=/private/tmp/qlq-redesign-fe-178f07f96e-test-01 MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankingsBrowserRPC$' -v",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\ngo version\nshasum -a 256 go.mod go.sum\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\nfile dist/market dist/gateway\ntar --no-mac-metadata -czf dist/quote-services-linux-amd64.tar.gz -C dist market gateway\nshasum -a 256 dist/market dist/gateway dist/quote-services-linux-amd64.tar.gz",
+      "dependencyLock": "go.mod sha256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "dist/quote-services-linux-amd64.tar.gz",
+      "artifact": "8e1c1137ffbfb51980ad72e9d75322b66be888f1187ae315eb4da6bf8587065e",
+      "base": "9103ef29cbb51d0c8e44284610381a4f00a84fad",
+      "environment": "production https://quantlab.wang",
+      "guard": "mutex",
+      "attempt": "stock-quote-cc63a9f-178f07f-01"
+    },
+    "QuantLab-FE": {
+      "commit": "178f07f96ea647edf7193d0dc87fe8195ea7504b",
+      "testRun": 9,
+      "buildRun": 10,
+      "testCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nmkdir -p /private/tmp/qlq-shots-178f07f\nexport SHOTS=/private/tmp/qlq-shots-178f07f\nnode --test scripts/stock-*.test.mjs scripts/chart.test.mjs scripts/screen-navigation.test.mjs scripts/pattern.test.mjs\nnode scripts/quote-workspace.browser.mjs\nnode scripts/chart-status.browser.mjs\nnode scripts/stock-data.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-ac37.mjs \"$PWD\"\nnode_modules/.bin/eslint scripts/quote-workspace.browser.mjs scripts/stock-data.browser.mjs scripts/stock-location-fixture.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-navigation.browser.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs src/components/StockMainEditor.tsx src/components/StockQuoteHeader.tsx src/components/quotePlot.ts src/hooks/stockMinutes.ts src/hooks/stockSeries.ts src/hooks/useStockIntraday.ts src/hooks/useStockQuote.ts src/indicators/stockMainPreferences.ts src/pages/useSidebar.ts scripts/screen-return.browser.mjs scripts/stock-sidebar.browser.mjs src/api/market.ts src/api/marketDashboard.ts src/components/ChartWorkspace.tsx src/components/PatternScreen.tsx src/components/StockIntradayDialog.tsx src/components/StockPrediction.tsx src/components/StockQuotePanel.tsx src/components/TrainingKLineChart.tsx src/components/useChartContext.ts src/features/research/screening/navigation.ts src/indicators/stockIndicators.ts src/pages/StockBoard.tsx src/utils/stocks.ts scripts/chart-status.browser.mjs\nnode scripts/stock-sidebar.browser.mjs\nnode scripts/stock-navigation.browser.mjs\nnode scripts/screen-return.browser.mjs\nnode scripts/quote-layout.browser.mjs\nnode scripts/chart.browser.mjs\nexport VITE_MARKET_BREADTH=true\nnpm run lint\nexport VITE_MARKET_BREADTH=true\nnode scripts/fund-rankings.browser.mjs\nnode scripts/market-overview-date.browser.mjs\nnode scripts/breadth.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/quote-readouts.mjs \"$PWD\" /private/tmp/qlq-redesign-fe-178f07f96e-build-01 /private/tmp/qlq-shots-178f07f\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs\nsh /private/tmp/qlq-r3-training/browser.sh\nexport VITE_MARKET_BREADTH=true\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r3-perf-default.json --legacy\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r3-perf-perf.json\ncd /private/tmp/qlq-redesign-fe-178f07f96e-build-01\nWEB_DIST=\"$PWD/dist\" node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/archive/2026-12-29-paginate-fund-rankings/evidence/web-release-check.mjs\nOLD_WEB_DIST=/private/tmp/QuantLab-FE-compact-training-workspace-fc4f1ea-1229-build-6/dist node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/old-tab.mjs",
+      "buildCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nnpm run build\ntar --no-mac-metadata -czf quote-web.tar.gz -C dist .\nshasum -a 256 quote-web.tar.gz",
+      "dependencyLock": "package-lock.json sha256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "quote-web.tar.gz",
+      "artifact": "170a876d32407420c6b713c3f2d2229740b297496c60cc7e2ef93a5b6dc31d2f",
+      "base": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+      "environment": "production https://quantlab.wang",
+      "guard": "mutex",
+      "attempt": "stock-quote-cc63a9f-178f07f-01"
+    }
+  }
+}

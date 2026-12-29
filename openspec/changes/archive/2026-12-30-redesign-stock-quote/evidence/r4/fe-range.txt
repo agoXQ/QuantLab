@@ -1,0 +1,36 @@
+1:  37bbba7 ! 1:  6943172 feat(markets): 紧凑自适应看盘、跨页切股、可调指标和多周期分时
+    @@ Commit message
+     
+         (cherry picked from commit 0a673dd69a6cae6da247a677ec178f66e772854e)
+         (cherry picked from commit 0f2b88be4e2bd436813646944a136ac1d17aea20)
+    +    (cherry picked from commit 37bbba7d800eb20dd5e5e5a1e5bccadbfe92e5ce)
+     
+      ## scripts/quote-workspace.browser.mjs (new) ##
+     @@
+2:  753403f ! 2:  d735817 test(markets): 按手动刷新契约验证版本冲突及原始收盘校验
+    @@ Commit message
+     
+         (cherry picked from commit 23113361cdc65caf1cb08ce7e4d9845b115bf20d)
+         (cherry picked from commit 6d779e6efa9cecea79808034c03f6b9ed624c426)
+    +    (cherry picked from commit 753403f2189ca5ceb67f50b1ee2165db72bdf83b)
+     
+      ## scripts/chart-status.browser.mjs ##
+     @@ scripts/chart-status.browser.mjs: try {
+3:  cf45b9c ! 3:  3095bd4 fix(markets): 避免副图初始化覆盖个股首屏和复位范围
+    @@ Commit message
+     
+         (cherry picked from commit e47a011524f1b6b79892c96697f133461d41b599)
+         (cherry picked from commit 23840c583da008a71fcef10f661b51438b4314e4)
+    +    (cherry picked from commit cf45b9cbf4d42e4319214da12d5f48dd0d8d627f)
+     
+      ## scripts/quote-workspace.browser.mjs ##
+     @@ scripts/quote-workspace.browser.mjs: test('2.5 daily context conflict only refreshes the series on demand', async t =
+4:  178f07f ! 4:  bef2999 fix(markets): 让均线样本提示随读数显示，避免四副图滚动跳位
+    @@ Commit message
+     
+         (cherry picked from commit 4888121bdc5f539d472102101728e7c23f80a133)
+         (cherry picked from commit f7c4a245d678dac4980af7924fdfae338febda6d)
+    +    (cherry picked from commit 178f07f96ea647edf7193d0dc87fe8195ea7504b)
+     
+      ## scripts/stock-sidebar.browser.mjs ##
+     @@ scripts/stock-sidebar.browser.mjs: test('2.1 equal desktop panels and accessible chart panes', async (t) => {

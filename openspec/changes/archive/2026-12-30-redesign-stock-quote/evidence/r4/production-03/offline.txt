@@ -1,0 +1,92 @@
+local market /private/tmp/qlq-p4-control-03/tmpn99a8vi7 16777234 38113877
+2026-12-30T01:28:52+08:00 locked stock-quote-4128797-bef2999-03
+2026-12-30T01:28:52+08:00 await GATES
+2026-12-30T01:28:52+08:00 verified backup /private/tmp/qlq-p4-control-03/tmpn99a8vi7/backup 16777234 38115101 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c
+2026-12-30T01:28:52+08:00 await STREAM
+2026-12-30T01:28:52+08:00 matched package 40595380 32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874
+2026-12-30T01:28:52+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpn99a8vi7/app/bin/.next-market 16777234 38116332 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-30T01:28:52+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpn99a8vi7/app/bin/.next-gateway 16777234 38116333 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-30T01:28:52+08:00 matched package 1378496 2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9
+2026-12-30T01:28:52+08:00 staged /private/tmp/qlq-p4-control-03/tmpn99a8vi7/next a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4 1215 f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+2026-12-30T01:28:52+08:00 await ACTIVATE
+2026-12-30T01:28:53+08:00 STOP RuntimeError simulated restart failure 44
+2026-12-30T01:28:53+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmpn99a8vi7/app/bin/.next-market 16777234 38117668
+2026-12-30T01:28:53+08:00 ROLLED BACK 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023
+simulated market PASS [('market', True), ('market', False)]
+local gateway /private/tmp/qlq-p4-control-03/tmpbk0hwxft 16777234 38117670
+2026-12-30T01:28:53+08:00 locked stock-quote-4128797-bef2999-03
+2026-12-30T01:28:53+08:00 await GATES
+2026-12-30T01:28:53+08:00 verified backup /private/tmp/qlq-p4-control-03/tmpbk0hwxft/backup 16777234 38118895 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c
+2026-12-30T01:28:53+08:00 await STREAM
+2026-12-30T01:28:53+08:00 matched package 40595380 32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874
+2026-12-30T01:28:54+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpbk0hwxft/app/bin/.next-market 16777234 38120125 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-30T01:28:54+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpbk0hwxft/app/bin/.next-gateway 16777234 38120126 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-30T01:28:54+08:00 matched package 1378496 2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9
+2026-12-30T01:28:54+08:00 staged /private/tmp/qlq-p4-control-03/tmpbk0hwxft/next a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4 1215 f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+2026-12-30T01:28:54+08:00 await ACTIVATE
+2026-12-30T01:28:54+08:00 old gateway and new market compatibility OK
+2026-12-30T01:28:54+08:00 STOP RuntimeError simulated restart failure 44
+2026-12-30T01:28:55+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmpbk0hwxft/app/bin/.next-gateway 16777234 38121462
+2026-12-30T01:28:55+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmpbk0hwxft/app/bin/.next-market 16777234 38121465
+2026-12-30T01:28:55+08:00 ROLLED BACK 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023
+simulated gateway PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+local browser /private/tmp/qlq-p4-control-03/tmptgr0wcwe 16777234 38121467
+2026-12-30T01:28:55+08:00 locked stock-quote-4128797-bef2999-03
+2026-12-30T01:28:55+08:00 await GATES
+2026-12-30T01:28:55+08:00 verified backup /private/tmp/qlq-p4-control-03/tmptgr0wcwe/backup 16777234 38122693 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c
+2026-12-30T01:28:55+08:00 await STREAM
+2026-12-30T01:28:55+08:00 matched package 40595380 32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874
+2026-12-30T01:28:55+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmptgr0wcwe/app/bin/.next-market 16777234 38123922 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-30T01:28:55+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmptgr0wcwe/app/bin/.next-gateway 16777234 38123923 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-30T01:28:55+08:00 matched package 1378496 2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9
+2026-12-30T01:28:56+08:00 staged /private/tmp/qlq-p4-control-03/tmptgr0wcwe/next a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4 1215 f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+2026-12-30T01:28:56+08:00 await ACTIVATE
+2026-12-30T01:28:56+08:00 old gateway and new market compatibility OK
+2026-12-30T01:28:56+08:00 temporary link /private/tmp/qlq-p4-control-03/tmptgr0wcwe/link 16777234 38125258
+2026-12-30T01:28:56+08:00 web active /private/tmp/qlq-p4-control-03/tmptgr0wcwe/next
+2026-12-30T01:28:56+08:00 await VERIFIED
+2026-12-30T01:28:56+08:00 STOP RuntimeError missing confirmation VERIFIED 23
+2026-12-30T01:28:56+08:00 temporary link /private/tmp/qlq-p4-control-03/tmptgr0wcwe/link 16777234 38125259
+2026-12-30T01:28:56+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmptgr0wcwe/app/bin/.next-gateway 16777234 38125260
+2026-12-30T01:28:56+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmptgr0wcwe/app/bin/.next-market 16777234 38125261
+2026-12-30T01:28:56+08:00 ROLLED BACK 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023
+simulated browser PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+local metrics /private/tmp/qlq-p4-control-03/tmpft_li8ao 16777234 38125263
+2026-12-30T01:28:57+08:00 locked stock-quote-4128797-bef2999-03
+2026-12-30T01:28:57+08:00 await GATES
+2026-12-30T01:28:57+08:00 verified backup /private/tmp/qlq-p4-control-03/tmpft_li8ao/backup 16777234 38126488 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c
+2026-12-30T01:28:57+08:00 await STREAM
+2026-12-30T01:28:57+08:00 matched package 40595380 32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874
+2026-12-30T01:28:57+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpft_li8ao/app/bin/.next-market 16777234 38127717 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-30T01:28:57+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpft_li8ao/app/bin/.next-gateway 16777234 38127718 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-30T01:28:57+08:00 matched package 1378496 2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9
+2026-12-30T01:28:58+08:00 staged /private/tmp/qlq-p4-control-03/tmpft_li8ao/next a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4 1215 f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+2026-12-30T01:28:58+08:00 await ACTIVATE
+2026-12-30T01:28:58+08:00 old gateway and new market compatibility OK
+2026-12-30T01:28:58+08:00 temporary link /private/tmp/qlq-p4-control-03/tmpft_li8ao/link 16777234 38129053
+2026-12-30T01:28:58+08:00 web active /private/tmp/qlq-p4-control-03/tmpft_li8ao/next
+2026-12-30T01:28:58+08:00 await VERIFIED
+2026-12-30T01:28:58+08:00 STOP RuntimeError simulated 504 47
+2026-12-30T01:28:58+08:00 temporary link /private/tmp/qlq-p4-control-03/tmpft_li8ao/link 16777234 38129054
+2026-12-30T01:28:58+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmpft_li8ao/app/bin/.next-gateway 16777234 38129055
+2026-12-30T01:28:58+08:00 restore temporary file /private/tmp/qlq-p4-control-03/tmpft_li8ao/app/bin/.next-market 16777234 38129056
+2026-12-30T01:28:58+08:00 ROLLED BACK 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023
+simulated metrics PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+local pass /private/tmp/qlq-p4-control-03/tmpwq5exogi 16777234 38129058
+2026-12-30T01:28:59+08:00 locked stock-quote-4128797-bef2999-03
+2026-12-30T01:28:59+08:00 await GATES
+2026-12-30T01:28:59+08:00 verified backup /private/tmp/qlq-p4-control-03/tmpwq5exogi/backup 16777234 38130283 78cfef47fa25877d4d5eafecb3a9d9b18b977f63603efe59444dea1631132023 9bbad93205324d1e5655ac572d05cce5ce353afd9fab4d9ec4422f5bf7291cd8 25aeea839ee656cb7b66b6e76926f4dc4377186df5bd8dae7d2908a7c79bc00c
+2026-12-30T01:28:59+08:00 await STREAM
+2026-12-30T01:28:59+08:00 matched package 40595380 32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874
+2026-12-30T01:28:59+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpwq5exogi/app/bin/.next-market 16777234 38131512 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-30T01:28:59+08:00 verified temporary service /private/tmp/qlq-p4-control-03/tmpwq5exogi/app/bin/.next-gateway 16777234 38131513 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-30T01:28:59+08:00 matched package 1378496 2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9
+2026-12-30T01:29:00+08:00 staged /private/tmp/qlq-p4-control-03/tmpwq5exogi/next a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4 1215 f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+2026-12-30T01:29:00+08:00 await ACTIVATE
+2026-12-30T01:29:00+08:00 old gateway and new market compatibility OK
+2026-12-30T01:29:00+08:00 temporary link /private/tmp/qlq-p4-control-03/tmpwq5exogi/link 16777234 38132848
+2026-12-30T01:29:00+08:00 web active /private/tmp/qlq-p4-control-03/tmpwq5exogi/next
+2026-12-30T01:29:00+08:00 await VERIFIED
+2026-12-30T01:29:00+08:00 receipt /private/tmp/qlq-p4-control-03/tmpwq5exogi/backup/deployed.json d6816f45076f0564b161f7642fa7b907de1af5b8357528973bcee1710c3edbe8
+2026-12-30T01:29:00+08:00 SUCCESS stock-quote-4128797-bef2999-03 market 11 gateway 21 web f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4
+simulated pass PASS [('market', True), ('gateway', True)]

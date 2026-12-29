@@ -1,0 +1,33 @@
+2026-12-29T22:33:42+08:00 QuantLab old=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 dev=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 candidate=41287977803a758fad1d9b28837e0d93ef4be2c6 reviewed=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+2026-12-29T22:33:42+08:00 QuantLab prepare-release PASS b8d40ad0998e49630daf94f9ad69e9e480d0b52b42c1a33e93fd044d86a2da3e
+2026-12-29T22:33:43+08:00 QuantLab production PASS 44c2147c0a013fefa68ffb96ff85db45f87ba700262a5867b455473c59bfe004
+2026-12-29T22:33:45+08:00 QuantLab-FE old=558b8443d1810e6655c8e32cad8d31e96229b074 dev=558b8443d1810e6655c8e32cad8d31e96229b074 candidate=bef2999a20b5646ee35e5cf50785052e6db23e89 reviewed=558b8443d1810e6655c8e32cad8d31e96229b074
+2026-12-29T22:33:45+08:00 QuantLab-FE prepare-release PASS 759afcffc72cda7f0ee78e4d108410ec96f4d563c0f9072f910e002f3fbb634c
+2026-12-29T22:33:45+08:00 QuantLab-FE production PASS b70776336048ee1c16acc4d9a468e4e1a53fb2909af90dfc56617832274035b9
+2026-12-29T22:33:49+08:00 OLD_READY
+2026-12-29T22:33:50+08:00 locked stock-quote-4128797-bef2999-01
+2026-12-29T22:33:51+08:00 verified old service, gateway, web, health, RPC 2031527 1894149
+2026-12-29T22:33:52+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-29T22:33:52+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|2
+2026-12-29T22:33:54+08:00 await GATES
+2026-12-29T22:33:57+08:00 QuantLab old=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 dev=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 candidate=41287977803a758fad1d9b28837e0d93ef4be2c6 reviewed=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+2026-12-29T22:33:57+08:00 QuantLab prepare-release PASS b8d40ad0998e49630daf94f9ad69e9e480d0b52b42c1a33e93fd044d86a2da3e
+2026-12-29T22:33:58+08:00 QuantLab production PASS 44c2147c0a013fefa68ffb96ff85db45f87ba700262a5867b455473c59bfe004
+2026-12-29T22:33:59+08:00 QuantLab-FE old=558b8443d1810e6655c8e32cad8d31e96229b074 dev=558b8443d1810e6655c8e32cad8d31e96229b074 candidate=bef2999a20b5646ee35e5cf50785052e6db23e89 reviewed=558b8443d1810e6655c8e32cad8d31e96229b074
+2026-12-29T22:34:00+08:00 QuantLab-FE prepare-release PASS 759afcffc72cda7f0ee78e4d108410ec96f4d563c0f9072f910e002f3fbb634c
+2026-12-29T22:34:00+08:00 QuantLab-FE production PASS b70776336048ee1c16acc4d9a468e4e1a53fb2909af90dfc56617832274035b9
+2026-12-29T22:34:01+08:00 verified old service, gateway, web, health, RPC 2031527 1894149
+2026-12-29T22:34:03+08:00 dashboard/metrics 504 2.561s
+Traceback (most recent call last):
+File "<string>", line 353, in <module>
+File "<string>", line 81, in metrics
+File "<string>", line 23, in require
+RuntimeError: dashboard 504
+Traceback (most recent call last):
+  File "/private/tmp/qlq-p4-control/deploy.py", line 133, in <module>
+    if __name__=='__main__':launch()
+  File "/private/tmp/qlq-p4-control/deploy.py", line 117, in launch
+    require(remote.wait(timeout=20)==0 and passed,'deployment did not confirm success')
+  File "/private/tmp/qlq-p4-control/deploy.py", line 24, in require
+    if not ok:raise RuntimeError(m)
+RuntimeError: deployment did not confirm success

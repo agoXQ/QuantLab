@@ -1,0 +1,38 @@
+COMMAND    PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+rpc.test 51042 agoxq    7u  IPv4 0x99ebed41c1041ccc      0t0  TCP 127.0.0.1:5191 (LISTEN)
+round 1
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:49: 688017 chips 0 91.818083ms
+    chart_window_test.go:49: 688017 chips 1 31.099875ms
+    chart_window_test.go:49: 688017 valuation 0 34.097334ms
+    chart_window_test.go:49: 688017 valuation 1 27.157458ms
+    chart_window_test.go:49: 688017 flow 0 730.404083ms
+    chart_window_test.go:49: 688017 flow 1 482.665875ms
+    chart_window_test.go:49: 688017 margin 0 63.176916ms
+    chart_window_test.go:49: 688017 margin 1 34.822875ms
+    chart_window_test.go:49: 688017 chips,valuation,flow,margin 0 237.124417ms
+    chart_window_test.go:49: 688017 chips,valuation,flow,margin 1 182.793625ms
+    chart_window_test.go:49: 000001 chips 0 48.248416ms
+    chart_window_test.go:49: 000001 chips 1 43.209541ms
+    chart_window_test.go:49: 000001 valuation 0 91.105334ms
+    chart_window_test.go:49: 000001 valuation 1 51.453792ms
+    chart_window_test.go:49: 000001 flow 0 201.943083ms
+    chart_window_test.go:49: 000001 flow 1 173.471875ms
+    chart_window_test.go:49: 000001 margin 0 53.562542ms
+    chart_window_test.go:49: 000001 margin 1 39.847209ms
+    chart_window_test.go:49: 000001 chips,valuation,flow,margin 0 266.791833ms
+    chart_window_test.go:49: 000001 chips,valuation,flow,margin 1 241.065875ms
+    chart_window_test.go:49: 920001 chips 0 46.237583ms
+    chart_window_test.go:49: 920001 chips 1 32.337667ms
+    chart_window_test.go:49: 920001 valuation 0 37.451833ms
+    chart_window_test.go:49: 920001 valuation 1 38.15225ms
+    chart_window_test.go:49: 920001 flow 0 190.14925ms
+    chart_window_test.go:49: 920001 flow 1 174.925209ms
+    chart_window_test.go:49: 920001 margin 0 24.939791ms
+    chart_window_test.go:49: 920001 margin 1 18.548375ms
+    chart_window_test.go:49: 920001 chips,valuation,flow,margin 0 215.077541ms
+    chart_window_test.go:49: 920001 chips,valuation,flow,margin 1 277.986417ms
+--- PASS: TestChartWindowHTTP (4.21s)
+PASS
+/private/tmp/qlq-r2-chart/window.sh: line 19: 51042 Terminated: 15          BREADTH_E2E=1 BREADTH_TEST_DSN="$QLQ_PREFIX/breadth_test?sslmode=disable" "$d/rpc.test" -test.v -test.run '^TestBreadthFixtureRPC$' > "$d/fixture-rpc.log" 2>&1
+已停止本轮 RPC 51042

@@ -1,0 +1,61 @@
+2026-12-29T21:01:28+08:00
+VM-0-11-ubuntu
+x86_64
+active
+active
+active
+/opt/quantlab/bin/market
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /opt/quantlab/bin/market
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /proc/1963334/exe
+/opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /proc/1894149/exe
+557060857c74fa7e284f15828c1876c34a5fadedaab8eddabce29d0dba0f1ac9  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/old.json
+677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json
+d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7  /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01/restored.txt
+NRestarts=0
+Id=quantlab@market.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 20:55:59 CST
+
+NRestarts=0
+Id=quantlab@gateway.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 20:05:41 CST
+NEXT                        LEFT          LAST                        PASSED       UNIT                           ACTIVATES
+Tue 2026-12-29 21:15:00 CST 13min left    Tue 2026-12-29 21:00:00 CST 1min 29s ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Wed 2026-12-30 01:15:00 CST 4h 13min left Tue 2026-12-29 01:15:00 CST 19h ago      quantlab-market-history.timer  quantlab-market-history.service
+Wed 2026-12-30 20:33:22 CST 23h left      Tue 2026-12-29 20:33:01 CST 28min ago    quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 16min ago    quantlab-market-backfill.timer quantlab-market-backfill.service
+
+4 timers listed.
+quantlab-chart-daily.service failed failed
+quantlab-chart-history.service failed failed
+quantlab-chart-repair.service failed failed
+quantlab-market-backfill.service activating auto-restart
+quantlab-market-history.service failed failed
+     Avail
+8743837696
+8743837696
+/var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01
+745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb  index.html
+0
+1125
+80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446  -
+quantlab-market-backfill.service
+{"status":"ok"}
+metrics 200 fields_ok True ms 166
+metrics 200 fields_ok True ms 594
+metrics 200 fields_ok True ms 1312
+2026-12-29T21:01:36+08:00
+745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb  -
+{"status":"ok"}
+Local source, report and artifact verification
+QuantLab commit 9d50e16c079cb68c9740c16cfba04108dd706d8f test/build 3 4 artifact c1bd087ff3759dcb1dffb60ab14f3adc1ff9fe353c30d1df8bce37b627bb2d98
+QuantLab-FE commit f7c4a245d678dac4980af7924fdfae338febda6d test/build 7 8 artifact f97d4aa66ce7c9e9b23bcdf475bcef597061efdabbc6a9351b68da8bb4cc6678
+26df5830943e157515273c53eb8720218c46ed79c9ebb73453c824948f9da91f  test-report.md
+3e67d9dafa39d2d83bfc829344975261315f87cc9828cb4589360ae92b16e1b2  gates.json
+e3c5def8710b166e347c02fa8acabc5a4e29983ba1f3810368c49ef63676e755  review.md
+99aa649b2cc2f55f69c83723280e8ef3e18b4c21b94b0614adb618e047ae1f61  release.md
+66e14024b205f641a484fd907aa1d06810a051d468b81f8911a6b22bf63bd13a  isolation.json
+21:01:38

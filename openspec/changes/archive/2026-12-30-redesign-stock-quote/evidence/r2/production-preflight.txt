@@ -1,0 +1,52 @@
+2026-12-29T21:25:27+08:00
+VM-0-11-ubuntu
+x86_64
+active
+active
+active
+/opt/quantlab/bin/market
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /opt/quantlab/bin/market
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /proc/1963334/exe
+/opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /opt/quantlab/bin/gateway
+352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858  /proc/1894149/exe
+557060857c74fa7e284f15828c1876c34a5fadedaab8eddabce29d0dba0f1ac9  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/old.json
+677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225  /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json
+d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7  /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01/restored.txt
+NRestarts=0
+Id=quantlab@market.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 20:55:59 CST
+
+NRestarts=0
+Id=quantlab@gateway.service
+ActiveState=active
+ActiveEnterTimestamp=Tue 2026-12-29 20:05:41 CST
+NEXT                        LEFT          LAST                        PASSED    UNIT                           ACTIVATES
+Tue 2026-12-29 21:30:00 CST 4min 30s left Tue 2026-12-29 21:15:00 CST 10min ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Wed 2026-12-30 01:15:00 CST 3h 49min left Tue 2026-12-29 01:15:00 CST 20h ago   quantlab-market-history.timer  quantlab-market-history.service
+Wed 2026-12-30 20:33:22 CST 23h left      Tue 2026-12-29 20:33:01 CST 52min ago quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 40min ago quantlab-market-backfill.timer quantlab-market-backfill.service
+
+4 timers listed.
+quantlab-chart-daily.service failed failed
+quantlab-chart-history.service failed failed
+quantlab-chart-repair.service failed failed
+quantlab-market-backfill.service activating auto-restart
+quantlab-market-history.service failed failed
+     Avail
+8721063936
+8721063936
+/var/www/quantlab/releases/web-training-fc4f1ea-01
+a53b7cc18acdb628663c90fd16d2198f675db32499adfceb92c904fe9ebcbf63  index.html
+0
+1197
+8cbb9c7d3e4cae07315501432a4daae37dd0b65f901aa6ded1eb16b361966257  -
+quantlab-market-backfill.service
+{"status":"ok"}
+metrics 200 fields_ok True ms 132
+metrics 200 fields_ok True ms 325
+metrics 200 fields_ok True ms 140
+2026-12-29T21:25:34+08:00
+a53b7cc18acdb628663c90fd16d2198f675db32499adfceb92c904fe9ebcbf63  -
+{"status":"ok"}

@@ -1,0 +1,202 @@
+# p4sampleResult exit=0
+2026-12-29T22:26:08+08:00
+recent|suspend_d|2026-09-29|2026-12-29|0|61|0
+recent|daily|2026-09-29|2026-12-29|61|61|0
+recent|adj_factor|2026-09-29|2026-12-25|59|59|59
+open|61
+revision/full|adj_factor|1233|1229
+revision/full|daily|1232|1232
+2026-12-29T22:26:08+08:00
+
+# p4missingResult exit=0
+2026-12-29T22:26:29+08:00
+missing factors|2026-12-29
+missing factors|2026-12-28
+missing factors|2022-12-15
+adj_factor|2026-12-21|2026-12-22 15:15:12.568565+00|2|f
+adj_factor|2026-12-22|2026-12-22 15:15:14.364292+00|1|f
+adj_factor|2026-12-23|2026-12-23 15:15:24.799331+00|1|f
+adj_factor|2026-12-24|2026-12-24 13:50:29.084579+00|1|f
+adj_factor|2026-12-25|2026-12-26 15:15:15.933503+00|2|f
+daily|2026-12-21|2026-12-21 12:45:17.287601+00|1|f
+daily|2026-12-22|2026-12-22 12:45:19.342156+00|1|f
+daily|2026-12-23|2026-12-23 12:45:24.225545+00|1|f
+daily|2026-12-24|2026-12-24 12:45:31.04464+00|1|f
+daily|2026-12-25|2026-12-25 12:45:22.809396+00|1|f
+daily|2026-12-28|2026-12-28 12:45:28.519084+00|1|f
+daily|2026-12-29|2026-12-29 12:45:24.411271+00|1|f
+adj_factor|2026-12-23|2026-12-25 15:15:21.915578+00
+adj_factor|2026-12-24|2026-12-26 15:15:14.91206+00
+adj_factor|2026-12-25|2026-12-27 15:15:15.07157+00
+
+# p4dataready exit=3
+2026-12-29T22:25:33+08:00
+calendar_missing/total_open/last31_missing|0|1232|0
+ERROR:  canceling statement due to statement timeout
+
+# r4samplesres exit=3
+2026-12-29T22:29:00+08:00
+ERROR:  canceling statement due to statement timeout
+
+# r4ipores exit=3
+2026-12-29T22:29:15+08:00
+ERROR:  canceling statement due to statement timeout
+
+# p4qshortres exit=3
+2026-12-29T22:29:55+08:00
+ERROR:  canceling statement due to statement timeout
+
+# p4ex exit=0
+2026-12-29T22:30:27+08:00
+HashAggregate
+  Group Key: revisions.dataset
+  CTE revisions
+    ->  Nested Loop Left Join
+          Filter: ((r.revision_scope = 'full'::text) OR ((jsonb_agg(o.payload)) IS NOT NULL))
+          ->  Bitmap Heap Scan on daily_revision r
+                Recheck Cond: ((source = 'daoshare'::text) AND (dataset = ANY ('{daily,adj_factor,suspend_d}'::text[])) AND (trade_date >= '2026-05-22'::date) AND (trade_date <= '2026-12-27'::date) AND (visible_at < '2026-12-27 16:00:00+00'::timestamp with time zone))
+                ->  Bitmap Index Scan on idx_daily_revision_selection
+                      Index Cond: ((source = 'daoshare'::text) AND (dataset = ANY ('{daily,adj_factor,suspend_d}'::text[])) AND (trade_date >= '2026-05-22'::date) AND (trade_date <= '2026-12-27'::date) AND (visible_at < '2026-12-27 16:00:00+00'::timestamp with time zone))
+          ->  Aggregate
+                ->  Index Scan using idx_daily_revision_row_object on daily_revision_row o
+                      Index Cond: ((revision_id = r.id) AND (object_code = '600693.SH'::text))
+  ->  Unique
+        ->  Sort
+              Sort Key: revisions.trade_date, revisions.dataset, revisions.visible_at DESC, revisions.id DESC
+              ->  CTE Scan on revisions
+open|149
+2026-12-29T22:30:27+08:00
+
+# p4annualres exit=0
+2026-12-29T22:30:37+08:00
+recent|suspend_d|2026-09-01|2026-12-25|0|78|0
+recent|daily|2026-09-01|2026-12-25|78|78|0
+recent|adj_factor|2026-09-01|2026-12-25|78|78|78
+Time: 9.297 ms
+open|78
+Time: 1.189 ms
+recent|suspend_d|2026-05-06|2026-08-31|0|83|0
+recent|daily|2026-05-06|2026-08-31|83|83|0
+recent|adj_factor|2026-05-06|2026-08-31|83|83|83
+Time: 3.349 ms
+open|83
+Time: 0.496 ms
+recent|suspend_d|2025-12-22|2026-04-30|0|85|0
+recent|daily|2025-12-22|2026-04-30|85|85|0
+recent|adj_factor|2025-12-22|2026-04-30|85|85|85
+Time: 4.439 ms
+open|85
+Time: 0.357 ms
+Time: 0.174 ms
+2026-12-29T22:30:37+08:00
+
+# p4fiveyearsres exit=3
+2026-12-29T22:30:51+08:00
+recent|suspend_d|2025-07-01|2025-12-31|0|126|0
+recent|daily|2025-07-01|2025-12-31|126|126|0
+recent|adj_factor|2025-07-01|2025-12-31|126|126|126
+Time: 1767.335 ms (00:01.767)
+open|126
+Time: 0.674 ms
+recent|suspend_d|2025-01-02|2025-06-30|0|117|0
+recent|daily|2025-01-02|2025-06-30|117|117|0
+recent|adj_factor|2025-01-02|2025-06-30|117|117|117
+Time: 2547.823 ms (00:02.548)
+open|117
+Time: 0.555 ms
+recent|suspend_d|2024-07-01|2024-12-31|0|125|0
+recent|daily|2024-07-01|2024-12-31|125|125|0
+recent|adj_factor|2024-07-01|2024-12-31|125|125|125
+Time: 3099.183 ms (00:03.099)
+open|125
+Time: 0.420 ms
+recent|suspend_d|2024-01-02|2024-06-28|0|117|0
+recent|daily|2024-01-02|2024-06-28|117|117|0
+recent|adj_factor|2024-01-02|2024-06-28|117|117|117
+Time: 3606.044 ms (00:03.606)
+open|117
+Time: 0.457 ms
+recent|suspend_d|2023-07-03|2023-12-29|0|124|0
+recent|daily|2023-07-03|2023-12-29|124|124|0
+recent|adj_factor|2023-07-03|2023-12-29|124|124|124
+Time: 3061.061 ms (00:03.061)
+open|124
+Time: 0.399 ms
+recent|suspend_d|2023-01-03|2023-06-30|0|118|0
+recent|daily|2023-01-03|2023-06-30|118|118|0
+recent|adj_factor|2023-01-03|2023-06-30|118|118|118
+Time: 3837.651 ms (00:03.838)
+open|118
+Time: 0.388 ms
+ERROR:  canceling statement due to statement timeout
+Time: 4004.629 ms (00:04.005)
+
+# p4earlyres exit=0
+2026-12-29T22:31:26+08:00
+recent|suspend_d|2022-09-01|2022-12-30|0|81|0
+recent|daily|2022-09-01|2022-12-30|81|81|0
+Time: 1832.759 ms (00:01.833)
+open|81
+Time: 0.836 ms
+recent|suspend_d|2022-05-05|2022-08-31|0|84|0
+recent|daily|2022-05-05|2022-08-31|84|84|0
+Time: 860.499 ms
+open|84
+Time: 0.308 ms
+recent|suspend_d|2022-01-04|2022-04-29|0|77|0
+recent|daily|2022-01-04|2022-04-29|77|77|0
+Time: 2070.379 ms (00:02.070)
+open|77
+Time: 0.316 ms
+recent|daily|2021-12-01|2021-12-31|23|23|0
+recent|suspend_d|2021-12-01|2021-12-31|0|23|0
+Time: 776.900 ms
+open|23
+Time: 0.375 ms
+Time: 0.150 ms
+2026-12-29T22:31:32+08:00
+
+# p4sample25res exit=0
+2026-12-29T22:31:19+08:00
+recent|suspend_d|2026-09-01|2026-12-25|0|78|0
+recent|daily|2026-09-01|2026-12-25|78|78|0
+recent|adj_factor|2026-09-01|2026-12-25|78|78|78
+Time: 1841.291 ms (00:01.841)
+open|78
+Time: 0.678 ms
+recent|suspend_d|2026-05-06|2026-08-31|0|83|0
+recent|daily|2026-05-06|2026-08-31|83|83|0
+recent|adj_factor|2026-05-06|2026-08-31|83|83|83
+Time: 2665.611 ms (00:02.666)
+open|83
+Time: 0.383 ms
+recent|suspend_d|2026-01-05|2026-04-30|0|77|0
+recent|daily|2026-01-05|2026-04-30|77|77|0
+recent|adj_factor|2026-01-05|2026-04-30|77|77|77
+Time: 1924.524 ms (00:01.925)
+open|77
+Time: 0.521 ms
+recent|suspend_d|2025-11-07|2025-12-31|0|39|0
+recent|daily|2025-11-07|2025-12-31|39|39|0
+recent|adj_factor|2025-11-07|2025-12-31|39|39|39
+Time: 879.724 ms
+open|39
+Time: 0.356 ms
+Time: 0.151 ms
+2026-12-29T22:31:26+08:00
+
+# p4totalsres exit=0
+2026-12-29T22:31:49+08:00
+recent|suspend_d|2021-12-01|2026-12-25|0|1230|0
+recent|daily|2021-12-01|2026-12-25|1230|1230|0
+Time: 29.600 ms
+open|1230
+Time: 0.943 ms
+recent|suspend_d|2025-11-07|2026-12-25|0|277|0
+recent|daily|2025-11-07|2026-12-25|277|277|0
+recent|adj_factor|2025-11-07|2026-12-25|277|277|277
+Time: 11.278 ms
+open|277
+Time: 0.506 ms
+Time: 0.159 ms
+2026-12-29T22:31:49+08:00

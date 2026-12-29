@@ -1,0 +1,176 @@
+package handler
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"os/exec"
+	"strings"
+	"sync/atomic"
+	"testing"
+
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
+	"github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	ingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+	"github.com/agoXQ/QuantLab/app/market/interfaces"
+	"github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+)
+
+type mockAdapter func(*http.Request) (*http.Response, error)
+
+func (m mockAdapter) RoundTrip(r *http.Request) (*http.Response, error) { return m(r) }
+
+func TestRealQuoteHTTP(t *testing.T) {
+	t.Setenv("DAOSHARE_API_KEY", "synthetic-contract")
+	ctx := context.Background()
+	dsn, err := url.Parse(os.Getenv("QLQ_ADMIN_DSN"))
+	if err != nil || dsn.Host != "127.0.0.1:61454" || dsn.Path != "/postgres" {
+		t.Fatal("requires local isolated fixture")
+	}
+	admin, err := sql.Open("postgres", dsn.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer admin.Close()
+	var exists bool
+	err = admin.QueryRow("SELECT EXISTS(SELECT 1 FROM pg_database WHERE datname='quote_contract_1229')").Scan(&exists)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !exists {
+		if _, err := admin.Exec("CREATE DATABASE quote_contract_1229"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	dsn.Path = "/quote_contract_1229"
+	db, err := sql.Open("postgres", dsn.String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := postgres.EnsureSchema(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	if err := ingest.EnsureDashboardSchema(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	_, err = db.Exec(`
+ INSERT INTO market_ingest.security_reference(source,dataset,ts_code,list_date,list_status) VALUES
+ ('daoshare','stock_basic','600693.SH','2018-01-01','L'),('daoshare','stock_basic','600694.SH','2024-03-11','L'),
+ ('daoshare','stock_basic','600695.SH','2024-03-11','L'),('daoshare','stock_basic','600696.SH','2024-03-09','L'),
+ ('daoshare','stock_basic','600697.SH','2017-01-01','L') ON CONFLICT DO NOTHING;
+ INSERT INTO market_ingest.session(source,trade_date,is_open)
+ SELECT 'daoshare',d,extract(isodow FROM d)<=5 AND d!='2024-03-06'::date FROM generate_series('2018-01-01'::date,'2024-03-31'::date,'1 day') d
+ ON CONFLICT DO NOTHING;
+ WITH src AS (SELECT s.trade_date,ds FROM market_ingest.session s CROSS JOIN unnest(array['daily','adj_factor','suspend_d']) ds
+ WHERE s.is_open AND s.trade_date<='2024-03-11' AND (ds!='suspend_d' OR s.trade_date='2024-03-05') AND NOT EXISTS
+ (SELECT 1 FROM market_ingest.daily_revision r WHERE r.source='daoshare' AND r.dataset=ds AND r.trade_date=s.trade_date)),
+ pub AS (INSERT INTO market_ingest.daily_revision(source,dataset,trade_date,field_version,visible_at,row_count,fingerprint)
+ SELECT 'daoshare',ds,trade_date,1,trade_date::timestamptz,CASE WHEN ds='daily' AND trade_date='2024-03-05' THEN 0 WHEN ds='daily' AND trade_date='2024-03-11' THEN 2 ELSE 1 END,'fixture' FROM src
+ RETURNING id,dataset,trade_date)
+ INSERT INTO market_ingest.daily_revision_row(revision_id,ordinal,object_code,payload)
+ SELECT id,1,'600693.SH',jsonb_build_object('ts_code','600693.SH','trade_date',to_char(trade_date,'YYYYMMDD')) ||
+ CASE WHEN dataset='suspend_d' THEN '{"suspend_type":"S","suspend_timing":""}'::jsonb
+ WHEN dataset='adj_factor' THEN jsonb_build_object('adj_factor',CASE WHEN trade_date>='2024-03-08' THEN 2 ELSE 1 END)
+ WHEN trade_date>='2024-03-08' THEN '{"open":5,"high":7,"low":4,"close":6,"amount":null,"vol":2}'::jsonb
+ ELSE '{"open":9,"high":12,"low":8,"close":10,"amount":5,"vol":3}'::jsonb END
+ FROM pub WHERE NOT(dataset='daily' AND trade_date='2024-03-05')
+ UNION ALL
+ SELECT id,2,'600694.SH','{"ts_code":"600694.SH","open":10,"high":12,"low":9,"close":10}'::jsonb
+ FROM pub WHERE dataset='daily' AND trade_date='2024-03-11';
+ INSERT INTO market_ingest.daily_price (source,dataset,trade_date,ts_code,pre_close)
+ VALUES ('daoshare','daily','2024-03-11','600693.SH',5) ON CONFLICT DO NOTHING;
+ INSERT INTO market_ingest.request_budget(source,budget_date,calls) VALUES ('daoshare-chart',(now() AT TIME ZONE 'Asia/Shanghai')::date,1)
+ ON CONFLICT(source,budget_date) DO UPDATE SET calls=1;
+ ANALYZE market_ingest.daily_revision; ANALYZE market_ingest.daily_revision_row;`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	var calls atomic.Int32
+	http.DefaultTransport = mockAdapter(func(req *http.Request) (*http.Response, error) {
+		if req.URL.Host != "teajoin.com" {
+			return nil, fmt.Errorf("external request blocked")
+		}
+		calls.Add(1)
+		var in struct {
+			API    string         `json:"api_name"`
+			Params map[string]any `json:"params"`
+		}
+		if e := json.NewDecoder(req.Body).Decode(&in); e != nil {
+			return nil, e
+		}
+		code := 200
+		body := `{"code":0,"data":{"items":[]}}`
+		if in.API == "stk_mins" {
+			switch strings.Fields(in.Params["start_date"].(string))[0] {
+			case "2024-03-11":
+				body = `{"code":0,"data":{"fields":["ts_code","trade_time","close","vol","amount"],"items":[["600693.SH","2024-03-11 09:31:00",12,10,120],["600693.SH","2024-03-11 13:01:00",11,2,22]]}}`
+			case "2024-03-08":
+				body = `{"code":0,"data":{"fields":["ts_code","trade_time","close","vol","amount"],"items":[["600693.SH","2024-03-08 09:31:00",10,100,1000]]}}`
+			case "2024-03-07":
+				body = `{"code":40301,"msg":"UPSTREAM_PRIVATE"}`
+			case "2024-03-06":
+				code = 429
+				body = "UPSTREAM_PRIVATE"
+			case "2024-03-04":
+				return nil, context.DeadlineExceeded
+			case "2024-03-01":
+				code = 502
+				body = "UPSTREAM_PRIVATE"
+			case "2024-02-29":
+				_, e := db.Exec("UPDATE market_ingest.request_budget SET calls=200 WHERE source='daoshare-chart'")
+				if e != nil {
+					return nil, e
+				}
+			}
+		} else if in.API != "trade_cal" {
+			return nil, fmt.Errorf("unexpected API")
+		}
+		return &http.Response{StatusCode: code, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})
+	lis, e := net.Listen("tcp", "127.0.0.1:0")
+	if e != nil {
+		t.Fatal(e)
+	}
+	g := grpc.NewServer()
+	quotecontract.Register(g, db)
+	go g.Serve(lis)
+	defer g.Stop()
+	conn, e := grpc.NewClient(lis.Addr().String(), grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer conn.Close()
+	router := gin.New()
+	router.Use(func(c *gin.Context) {
+		c.Set("request_id", c.GetHeader("X-Request-Id"))
+		c.Next()
+		fmt.Println(c.Request.URL, c.Writer.Status())
+	})
+	NewHandler(&svc.ServiceContext{MarketDashboard: pb.NewMarketDashboardServiceClient(conn)}).registerMarketDashboards(router.Group("/api/v1/markets"))
+	h := httptest.NewServer(router)
+	defer h.Close()
+	cmd := exec.Command("node", os.Getenv("QLQ_NODE_PROBE"), h.URL)
+	cmd.Env = []string{"PATH=" + os.Getenv("PATH"), "NO_PROXY=127.0.0.1"}
+	out, e := cmd.CombinedOutput()
+	fmt.Printf("Node frontend:\n%s\n", string(out))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if calls.Load() != 8 {
+		t.Fatalf("provider fixture calls=%d want 8", calls.Load())
+	}
+	fmt.Println("Provider fixture calls", calls.Load())
+}

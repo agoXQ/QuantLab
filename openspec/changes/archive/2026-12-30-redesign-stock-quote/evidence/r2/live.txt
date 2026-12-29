@@ -1,0 +1,6 @@
+=== RUN   TestRealQuoteHTTP
+    quotecontract_test.go:38: requires local isolated fixture
+--- FAIL: TestRealQuoteHTTP (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.044s
+FAIL

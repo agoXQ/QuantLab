@@ -1,0 +1,95 @@
+=== RUN   TestRealQuoteHTTP
+/api/v1/markets/quotes/600693/series?period=day&adjustment=pre&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=day&adjustment=pre&to=2024-03-11&limit=60&before=2023-12-15&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=day&adjustment=post&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=day&adjustment=post&to=2024-03-11&limit=60&before=2023-12-15&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=none&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=none&to=2024-03-11&limit=60&before=2023-01-23&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=pre&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=pre&to=2024-03-11&limit=60&before=2023-01-23&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=pre&to=2024-03-11&limit=60&before=2023-01-23&version=0&effective_to=2024-03-11&anchor_date=2024-03-11 409
+/api/v1/markets/quotes/600693/series?period=week&adjustment=post&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=week&adjustment=post&to=2024-03-11&limit=60&before=2023-01-23&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=none&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=none&to=2024-03-11&limit=60&before=2019-04-01&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=pre&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=pre&to=2024-03-11&limit=60&before=2019-04-01&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=post&to=2024-03-11&limit=60 200
+/api/v1/markets/quotes/600693/series?period=month&adjustment=post&to=2024-03-11&limit=60&before=2019-04-01&version=3231&effective_to=2024-03-11&anchor_date=2024-03-11 200
+/api/v1/markets/quotes/600696/series?period=week&adjustment=pre&to=2024-03-10&limit=60 200
+/api/v1/markets/quotes/600694/series?period=week&adjustment=pre&to=2024-03-11&limit=60 422
+/api/v1/markets/quotes/600695/series?period=week&adjustment=pre&to=2024-03-11&limit=60 422
+/api/v1/markets/quotes/600697/intraday-sessions?to=2017-01-16 503
+/api/v1/markets/quotes/600693/intraday-sessions?to=2024-03-11 200
+/api/v1/markets/quotes/600693/intraday?date=2024-03-08 200
+/api/v1/markets/quotes/600693/intraday?date=2024-03-11 200
+/api/v1/markets/quotes/600693/intraday?date=2024-03-11 200
+/api/v1/markets/quotes/600693/intraday?date=2024-03-07 403
+/api/v1/markets/quotes/600693/intraday?date=2024-03-06 429
+/api/v1/markets/quotes/600693/intraday?date=2024-03-04 504
+/api/v1/markets/quotes/600693/intraday?date=2024-03-01 503
+/api/v1/markets/quotes/600693/intraday?date=2017-12-31 404
+/api/v1/markets/quotes/600693/intraday?date=2024-02-29 200
+/api/v1/markets/quotes/600693/intraday?date=2024-02-28 429
+Node frontend:
+day pre snapshot 3231 bars 60 after 120 first 2023-09-22 last 2024-03-11 closed
+day post snapshot 3231 bars 60 after 120 first 2023-09-22 last 2024-03-11 closed
+week none snapshot 3231 bars 60 after 120 first 2021-11-29 last 2024-03-11 open
+old page {"http":409,"code":20007,"reason":"SERIES_CHANGED","message":"行情版本或复权基准已变化，请刷新"}
+week pre snapshot 3231 bars 60 after 120 first 2021-11-29 last 2024-03-11 open
+week post snapshot 3231 bars 60 after 120 first 2021-11-29 last 2024-03-11 open
+month none snapshot 3231 bars 60 after 75 first 2018-01-01 last 2024-03-11 open
+month pre snapshot 3231 bars 60 after 75 first 2018-01-01 last 2024-03-11 open
+month post snapshot 3231 bars 60 after 75 first 2018-01-01 last 2024-03-11 open
+bad factor {"http":422,"code":10001,"reason":"FACTOR_UNAVAILABLE","message":"复权因子不可用（2024-03-11）"}
+missing daily {"http":422,"code":10001,"reason":"SERIES_GAP","message":"行情覆盖不完整（2024-03-11）"}
+missing calendar {"http":503,"code":50006,"reason":"CALENDAR_UNAVAILABLE","message":"交易日历暂不可用"}
+calendar {"as_of":"2024-03-11","code":"600693.SH","days":[{"date":"2024-03-04","suspended":false},{"date":"2024-03-05","suspended":true},{"date":"2024-03-07","suspended":false},{"date":"2024-03-08","suspended":false},{"date":"2024-03-11","suspended":false}],"server_time":"2026-12-29T20:32:16+08:00"}
+minute 2024-03-08 {"code":"600693.SH","date":"2024-03-08","items":[{"amount":1000,"price":10,"time":"09:31","volume":100}],"pre_close":null} 10
+minute 2024-03-11 {"code":"600693.SH","date":"2024-03-11","items":[{"amount":120,"price":12,"time":"09:31","volume":10},{"amount":22,"price":11,"time":"13:01","volume":2}],"pre_close":5} 12
+minute 2024-03-11 {"code":"600693.SH","date":"2024-03-11","items":[{"amount":120,"price":12,"time":"09:31","volume":10},{"amount":22,"price":11,"time":"13:01","volume":2}],"pre_close":5} 12
+2024-03-07 {"http":403,"code":30002,"message":"历史行情权限不可用"}
+FE reason { status: '权限不足', stop: true }
+2024-03-06 {"http":429,"code":20004,"reason":"CHART_RATE_LIMITED","message":"行情查询较多，请稍后重试"}
+FE reason { status: '临时限流', stop: true, retry: true }
+2024-03-04 {"http":504,"code":50005,"message":"行情查询超时，请稍后重试"}
+FE reason { status: '请求超时', retry: true }
+2024-03-01 {"http":503,"code":50006,"message":"分时行情暂时不可用"}
+FE reason { status: '加载失败', retry: true }
+2017-12-31 {"http":404,"code":40001,"message":"未找到该股票在所选日期的资料"}
+FE reason { status: '无资料' }
+2024-02-28 {"http":429,"code":20004,"reason":"CHART_BUDGET_EXHAUSTED","message":"今日行情查询额度已用完"}
+FE reason { status: '额度耗尽', stop: true }
+FE QUOTE CONTRACT PASS
+
+Provider fixture calls 8
+--- PASS: TestRealQuoteHTTP (5.65s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	7.111s
+/var/folders/j4/gsyt271x5n104_slczdpc4fc0000gn/T/sidebar-live-5dng_16e
+✔ live securities through gateway, market and postgres (13922.610625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18495.403625
+=== RUN   TestSidebarLive
+RPC locate:{anchor_code:"600000"  page_size:1} SQL 2 458.80325ms
+RPC locate:{anchor_code:"600000"  page_size:11} SQL 2 139.86125ms
+RPC locate:{anchor_code:"600000"  page_size:9} SQL 2 31.753834ms
+RPC pagination:{page:317  page_size:9} SQL 2 220.537208ms
+RPC pagination:{page:586  page_size:9} SQL 2 43.427541ms
+RPC keyword:"银行"  locate:{anchor_code:"600000"  page_size:9} SQL 2 398.897834ms
+RPC keyword:"银行"  pagination:{page:2  page_size:9} SQL 2 16.472125ms
+RPC keyword:"银行"  pagination:{page:3  page_size:9} SQL 2 13.324458ms
+RPC keyword:"银行"  locate:{anchor_code:"600019"  step:-1  page_size:9} SQL 2 10.521584ms
+RPC keyword:"银行"  locate:{anchor_code:"600018"  step:-1  page_size:9} SQL 2 19.993292ms
+RPC keyword:"银行"  locate:{anchor_code:"600017"  step:1  page_size:9} SQL 2 10.462209ms
+RPC cursor:{}  limit:15 SQL 1 6.108375ms
+--- PASS: TestSidebarLive (45.27s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	46.519s
+

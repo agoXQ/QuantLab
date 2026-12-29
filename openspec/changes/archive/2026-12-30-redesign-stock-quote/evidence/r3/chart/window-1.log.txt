@@ -1,0 +1,33 @@
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:49: 688017 chips 0 45.080042ms
+    chart_window_test.go:49: 688017 chips 1 14.0905ms
+    chart_window_test.go:49: 688017 valuation 0 13.460209ms
+    chart_window_test.go:49: 688017 valuation 1 10.209792ms
+    chart_window_test.go:49: 688017 flow 0 274.286541ms
+    chart_window_test.go:49: 688017 flow 1 237.836833ms
+    chart_window_test.go:49: 688017 margin 0 22.904833ms
+    chart_window_test.go:49: 688017 margin 1 13.190833ms
+    chart_window_test.go:49: 688017 chips,valuation,flow,margin 0 82.940208ms
+    chart_window_test.go:49: 688017 chips,valuation,flow,margin 1 66.782541ms
+    chart_window_test.go:49: 000001 chips 0 9.408458ms
+    chart_window_test.go:49: 000001 chips 1 7.508458ms
+    chart_window_test.go:49: 000001 valuation 0 7.692625ms
+    chart_window_test.go:49: 000001 valuation 1 7.586125ms
+    chart_window_test.go:49: 000001 flow 0 67.815459ms
+    chart_window_test.go:49: 000001 flow 1 62.684791ms
+    chart_window_test.go:49: 000001 margin 0 9.201083ms
+    chart_window_test.go:49: 000001 margin 1 9.859167ms
+    chart_window_test.go:49: 000001 chips,valuation,flow,margin 0 71.903958ms
+    chart_window_test.go:49: 000001 chips,valuation,flow,margin 1 71.938ms
+    chart_window_test.go:49: 920001 chips 0 15.759ms
+    chart_window_test.go:49: 920001 chips 1 11.146291ms
+    chart_window_test.go:49: 920001 valuation 0 9.079375ms
+    chart_window_test.go:49: 920001 valuation 1 8.722209ms
+    chart_window_test.go:49: 920001 flow 0 67.240083ms
+    chart_window_test.go:49: 920001 flow 1 66.300666ms
+    chart_window_test.go:49: 920001 margin 0 11.387625ms
+    chart_window_test.go:49: 920001 margin 1 10.090625ms
+    chart_window_test.go:49: 920001 chips,valuation,flow,margin 0 74.972375ms
+    chart_window_test.go:49: 920001 chips,valuation,flow,margin 1 66.461208ms
+--- PASS: TestChartWindowHTTP (1.47s)
+PASS

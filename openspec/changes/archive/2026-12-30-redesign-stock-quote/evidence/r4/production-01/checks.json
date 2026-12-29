@@ -1,0 +1,276 @@
+{
+  "prepare-release": {
+    "QuantLab": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "12414d5e50bf96b7ae67985ddb5f233bdda0f003dec8221acaafd02341a43bf3",
+        "coding": "c0f81635c3675a7cda8e1f90372c2c314e947469df4dce95384094d1d0221bef",
+        "prepare-release": "b8d40ad0998e49630daf94f9ad69e9e480d0b52b42c1a33e93fd044d86a2da3e"
+      }
+    },
+    "QuantLab-FE": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "12414d5e50bf96b7ae67985ddb5f233bdda0f003dec8221acaafd02341a43bf3",
+        "coding": "c0f81635c3675a7cda8e1f90372c2c314e947469df4dce95384094d1d0221bef",
+        "prepare-release": "759afcffc72cda7f0ee78e4d108410ec96f4d563c0f9072f910e002f3fbb634c"
+      }
+    }
+  },
+  "production": {
+    "QuantLab": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "12414d5e50bf96b7ae67985ddb5f233bdda0f003dec8221acaafd02341a43bf3",
+        "coding": "c0f81635c3675a7cda8e1f90372c2c314e947469df4dce95384094d1d0221bef",
+        "prepare-release": "b8d40ad0998e49630daf94f9ad69e9e480d0b52b42c1a33e93fd044d86a2da3e",
+        "production": "44c2147c0a013fefa68ffb96ff85db45f87ba700262a5867b455473c59bfe004"
+      }
+    },
+    "QuantLab-FE": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "12414d5e50bf96b7ae67985ddb5f233bdda0f003dec8221acaafd02341a43bf3",
+        "coding": "c0f81635c3675a7cda8e1f90372c2c314e947469df4dce95384094d1d0221bef",
+        "prepare-release": "759afcffc72cda7f0ee78e4d108410ec96f4d563c0f9072f910e002f3fbb634c",
+        "production": "b70776336048ee1c16acc4d9a468e4e1a53fb2909af90dfc56617832274035b9"
+      }
+    }
+  }
+}

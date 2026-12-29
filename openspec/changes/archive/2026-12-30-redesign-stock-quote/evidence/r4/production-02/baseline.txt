@@ -1,0 +1,69 @@
+# bep402beforefetch exit=0
+f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+
+# bep402beforescript exit=0
+old=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 dev=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1 candidate=41287977803a758fad1d9b28837e0d93ef4be2c6 reviewed=f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1
+
+# fep402beforefetch exit=0
+558b8443d1810e6655c8e32cad8d31e96229b074
+558b8443d1810e6655c8e32cad8d31e96229b074
+
+# fep402beforescript exit=0
+old=558b8443d1810e6655c8e32cad8d31e96229b074 dev=558b8443d1810e6655c8e32cad8d31e96229b074 candidate=bef2999a20b5646ee35e5cf50785052e6db23e89 reviewed=558b8443d1810e6655c8e32cad8d31e96229b074
+
+# probe402 exit=0
+2026-12-29T22:50:15+08:00
+2026-12-29T22:50:15+08:00 preflight, read-only
+2026-12-29T22:50:17+08:00 verified old service, gateway, web, health, RPC 2031527 1894149
+2026-12-29T22:50:17+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-29T22:50:17+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|1
+CheckResearchCoverage: historical sample ready, 1 session
+2026-12-29T22:50:18+08:00 history sample True 60 2026-12-29
+2026-12-29T22:50:18+08:00 baseline invocation market 0
+2026-12-29T22:50:18+08:00 active log errors in last 5min market 0
+2026-12-29T22:50:18+08:00 baseline invocation gateway 0
+2026-12-29T22:50:18+08:00 active log errors in last 5min gateway 0
+2026-12-29T22:50:18+08:00 lock and pending 
+2026-12-29T22:50:18+08:00 prior 5xx on metrics 0
+2026-12-29T22:50:19+08:00 dashboard/metrics 200 0.695s
+2026-12-29T22:50:21+08:00 dashboard/metrics 200 0.947s
+2026-12-29T22:50:24+08:00 dashboard/metrics 200 0.671s
+2026-12-29T22:50:27+08:00 dashboard/metrics 200 0.705s
+2026-12-29T22:50:27+08:00 dashboard/metrics verified 4
+NEXT                        LEFT          LAST                        PASSED       UNIT                               ACTIVATES
+Tue 2026-12-29 23:00:00 CST 9min left     Tue 2026-12-29 22:45:00 CST 5min ago     quantlab-market-breadth.timer      quantlab-market-breadth.service
+Tue 2026-12-29 23:01:42 CST 11min left    Mon 2026-12-28 23:00:18 CST 23h ago      quantlab-external-factors.timer    quantlab-external@factors.service
+Tue 2026-12-29 23:15:00 CST 24min left    Mon 2026-12-28 23:15:01 CST 23h ago      quantlab-chart-daily.timer         quantlab-chart-daily.service
+Wed 2026-12-30 00:10:00 CST 1h 19min left Tue 2026-12-29 00:10:01 CST 22h ago      quantlab-chart-history.timer       quantlab-chart-history.service
+Wed 2026-12-30 01:15:00 CST 2h 24min left Tue 2026-12-29 01:15:00 CST 21h ago      quantlab-market-history.timer      quantlab-market-history.service
+2026-12-29T22:50:27+08:00
+
+# r402db exit=0
+2026-12-29T22:50:22+08:00
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 2026-12-20 22:29:02.341610835 +0800 600 1311679
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump: OK
+market_ingest 20
+     Avail
+8599236608
+8599236608
+2026-12-29T22:50:45+08:00
+
+# totals402res exit=0
+2026-12-29T22:51:31+08:00
+recent|suspend_d|2021-12-01|2026-12-25|0|1230|0
+recent|daily|2021-12-01|2026-12-25|1230|1230|0
+Time: 2738.276 ms (00:02.738)
+open|1230
+Time: 0.874 ms
+recent|suspend_d|2025-11-07|2026-12-25|0|277|0
+recent|daily|2025-11-07|2026-12-25|277|277|0
+recent|adj_factor|2025-11-07|2026-12-25|277|277|277
+Time: 1019.622 ms (00:01.020)
+open|277
+Time: 1.419 ms
+daily|2026-12-29
+adj_factor|2026-12-25
+Time: 1.991 ms
+Time: 0.169 ms
+2026-12-29T22:51:34+08:00

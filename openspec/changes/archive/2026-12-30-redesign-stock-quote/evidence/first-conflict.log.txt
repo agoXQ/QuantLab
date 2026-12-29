@@ -1,0 +1,11 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForRequest: Timeout 4000ms exceeded while waiting for event "request"
+    at /private/tmp/qlq-redesign-fe-0a673dd69a-test-01/scripts/chart-status.browser.mjs:81:23 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0

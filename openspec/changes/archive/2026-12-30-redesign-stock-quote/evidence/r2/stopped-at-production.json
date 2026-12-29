@@ -1,0 +1,44 @@
+{
+  "decision": "ok，授权上述版本发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚",
+  "observed": "2026-12-29T21:25:27+08:00",
+  "executed": false,
+  "scope": "stock-quote-9d50e16-f7c4a24-01",
+  "repos": {
+    "QuantLab": {
+      "scope": "1fe459cb123b5ecf8d921080ab31fbd6ac1c6de0476e7fc7e9726070f5df0397",
+      "commit": "9d50e16c079cb68c9740c16cfba04108dd706d8f",
+      "fetch": [
+        "9103ef29cbb51d0c8e44284610381a4f00a84fad",
+        "9103ef29cbb51d0c8e44284610381a4f00a84fad"
+      ],
+      "baseline": "old=9103ef29cbb51d0c8e44284610381a4f00a84fad dev=9103ef29cbb51d0c8e44284610381a4f00a84fad candidate=9d50e16c079cb68c9740c16cfba04108dd706d8f reviewed=9103ef29cbb51d0c8e44284610381a4f00a84fad\nintegrate latest dev and repeat verification",
+      "exit": 3,
+      "observedBase": "9103ef29cbb51d0c8e44284610381a4f00a84fad",
+      "prepare": {
+        "allowed": false,
+        "missing": [
+          "unknown or changed baseline: verify dependencies, replace and retest"
+        ]
+      },
+      "productionCheck": "未执行"
+    },
+    "QuantLab-FE": {
+      "scope": "efcf12d2118f5ba0b2b09b9762ac425bbe27a88a95422da798208be7e912d72d",
+      "commit": "f7c4a245d678dac4980af7924fdfae338febda6d",
+      "fetch": [
+        "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+        "fc4f1eaf40161d151210ff0f26e128734a96cbf8"
+      ],
+      "baseline": "old=fc4f1eaf40161d151210ff0f26e128734a96cbf8 dev=fc4f1eaf40161d151210ff0f26e128734a96cbf8 candidate=f7c4a245d678dac4980af7924fdfae338febda6d reviewed=fc4f1eaf40161d151210ff0f26e128734a96cbf8\nintegrate latest dev and repeat verification",
+      "exit": 3,
+      "observedBase": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+      "prepare": {
+        "allowed": false,
+        "missing": [
+          "unknown or changed baseline: verify dependencies, replace and retest"
+        ]
+      },
+      "productionCheck": "未执行"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+# diag402result exit=0
+2026-12-29T22:54:32+08:00
+configured numeric backtest Postgres MaxOpenConns 4
+configured numeric backtest Postgres MaxIdleConns 1
+configured numeric backtest MarketData MaxOpenConns 4
+configured numeric backtest MarketData MaxIdleConns 1
+configured numeric backtest StrategySync Timeout 2000
+quantlab@backtest MainPID=4014528 NRestarts=0 MemoryCurrent=939442176 CPUQuotaPerSecUSec=infinity MemoryMax=1073741824 ActiveState=active 
+dashboard references 16
+2026-12-29T22:23:48+0800 backtest GetDashboardMetrics ['712.7ms'] ['slowcall']
+2026-12-29T22:23:52+0800 backtest GetDashboardMetrics ['1083.1ms'] ['slowcall']
+2026-12-29T22:23:56+0800 backtest GetDashboardMetrics ['1278.0ms'] ['slowcall']
+2026-12-29T22:32:45+0800 backtest GetDashboardMetrics ['2005.5ms'] ['slowcall']
+2026-12-29T22:33:04+0800 backtest GetDashboardMetrics ['532.6ms'] ['slowcall']
+2026-12-29T22:34:03+0800 backtest GetDashboardMetrics ['2126.7ms'] ['slowcall']
+2026-12-29T22:34:49+0800 backtest GetDashboardMetrics ['2006.7ms'] ['slowcall']
+2026-12-29T22:35:03+0800 backtest GetDashboardMetrics ['729.1ms'] ['slowcall']
+2026-12-29T22:35:23+0800 backtest GetDashboardMetrics ['513.3ms'] ['slowcall']
+2026-12-29T22:35:56+0800 backtest GetDashboardMetrics ['1588.7ms'] ['slowcall']
+2026-12-29T22:36:03+0800 backtest GetDashboardMetrics ['692.7ms'] ['slowcall']
+2026-12-29T22:36:11+0800 backtest GetDashboardMetrics ['1631.0ms'] ['slowcall']
+2026-12-29T22:36:35+0800 backtest GetDashboardMetrics ['680.5ms'] ['slowcall']
+2026-12-29T22:50:27+0800 backtest GetDashboardMetrics ['513.7ms'] ['slowcall']
+2026-12-29T22:53:39+0800 backtest GetDashboardMetrics ['2498.1ms'] ['slowcall']
+2026-12-29T22:53:52+0800 backtest GetDashboardMetrics ['1106.4ms'] ['slowcall']
+configured numeric gateway User Timeout 2000
+configured numeric gateway Backtest Timeout 10000
+configured numeric gateway Market Timeout 5000
+quantlab@gateway MainPID=1894149 NRestarts=0 MemoryCurrent=29609984 CPUQuotaPerSecUSec=infinity MemoryMax=268435456 ActiveState=active 
+dashboard references 45
+2026-12-29T22:32:45+0800 gateway HTTP 504 ['3.200437477s'] []
+2026-12-29T22:34:03+0800 gateway HTTP 504 ['2.559962735s'] []
+2026-12-29T22:34:49+0800 gateway HTTP 504 ['4.520655793s'] []
+2026-12-29T22:53:39+0800 gateway HTTP 504 ['2.982064094s'] []
+backtest_job|552|161
+active|running|1
+idle|Client|1
+idle in transaction|Client|2
+0
+Aggregate  (cost=173.24..173.25 rows=1 width=16) (actual rows=1 loops=1)
+  Buffers: shared hit=134
+  ->  Sort  (cost=163.79..165.14 rows=540 width=16) (actual rows=357 loops=1)
+        Sort Key: strategy_id
+        Sort Method: quicksort  Memory: 38kB
+        Buffers: shared hit=134
+        ->  Seq Scan on backtest_job  (cost=0.00..139.28 rows=540 width=16) (actual rows=357 loops=1)
+              Filter: ((started_at >= '2026-11-29 14:53:37+00'::timestamp with time zone) AND (started_at < '2026-12-29 16:00:00+00'::timestamp with time zone))
+              Rows Removed by Filter: 8
+              Buffers: shared hit=131
+Planning:
+  Buffers: shared hit=142
+Planning Time: 0.702 ms
+Execution Time: 0.823 ms
+ 22:54:33 up 44 days, 23:54,  0 users,  load average: 1.70, 1.43, 1.40
+2026-12-29T22:54:33+08:00
+
+# mem402res exit=0
+2026-12-29T22:54:54+08:00
+2026-12-29T22:54:54+08:00 backtest memory.current 937332736
+2026-12-29T22:54:54+08:00 backtest memory.swap.current 1606057984
+2026-12-29T22:54:54+08:00 backtest memory.max 1073741824
+2026-12-29T22:54:54+08:00 backtest memory.events low 0 high 5052642 max 0 oom 0 oom_kill 0
+2026-12-29T22:54:54+08:00 backtest memory.pressure some avg10=14.47 avg60=14.93 avg300=14.69 total=7388778311 full avg10=14.47 avg60=14.93 avg300=14.68 total=7386578471
+2026-12-29T22:54:54+08:00 backtest io.pressure some avg10=26.59 avg60=26.06 avg300=26.01 total=10075463717 full avg10=26.59 avg60=26.04 avg300=26.00 total=10071822327
+2026-12-29T22:54:54+08:00 backtest pgmajfault,anon,file 76920511 855433216 13012992
+2026-12-29T22:54:54+08:00 host swap in/out pswpin 521905471 pswpout 479660715
+2026-12-29T22:55:04+08:00 backtest memory.current 939286528
+2026-12-29T22:55:04+08:00 backtest memory.swap.current 1681600512
+2026-12-29T22:55:04+08:00 backtest memory.max 1073741824
+2026-12-29T22:55:04+08:00 backtest memory.events low 0 high 5053604 max 0 oom 0 oom_kill 0
+2026-12-29T22:55:04+08:00 backtest memory.pressure some avg10=16.15 avg60=15.30 avg300=14.78 total=7390562598 full avg10=16.00 avg60=15.27 avg300=14.77 total=7388362214
+2026-12-29T22:55:04+08:00 backtest io.pressure some avg10=27.97 avg60=26.58 avg300=26.13 total=10078538511 full avg10=27.97 avg60=26.57 avg300=26.12 total=10074896259
+2026-12-29T22:55:04+08:00 backtest pgmajfault,anon,file 76937562 850862080 17559552
+2026-12-29T22:55:04+08:00 host swap in/out pswpin 521931461 pswpout 479683633
+2026-12-29T22:55:04+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|2
+2026-12-29T22:55:04+08:00

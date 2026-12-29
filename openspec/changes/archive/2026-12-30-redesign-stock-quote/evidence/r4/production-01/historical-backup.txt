@@ -1,0 +1,27 @@
+# p4dump exit=continued
+2026-12-29T22:22:19+08:00
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 2026-12-20 22:29:02.341610835 +0800 3823262635 600 fc02:1311679
+
+# dumpdone exit=0
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump: OK
+market_ingest table data entries 20
+2026-12-29T22:24:30+08:00
+
+# p4ids exit=0
+2026-12-29T22:35:04+08:00
+85-chart-month.conf 644
+chart.conf 644
+ops-view.conf 600
+mcp.conf 644
+forward.conf 644
+grafana.conf 600
+quota-admin.conf 644
+/run/quantlab-install.lock 600 26:1528
+/run/quantlab-release.lock 644 26:1527
+/opt/quantlab/config/market.yaml 600 64514:143170
+/opt/quantlab/config/gateway.yaml 600 64514:141768
+/etc/systemd/system/quantlab@.service 644 64514:131652
+     Avail
+8602374144
+8602374144
+2026-12-29T22:35:04+08:00

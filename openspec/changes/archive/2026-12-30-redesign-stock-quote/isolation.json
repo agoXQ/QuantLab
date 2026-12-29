@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "change": "redesign-stock-quote",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "redesign-stock-quote",
+          "generation": 1,
+          "base": "6fc66de95d705173606399f49cf39a1001117cee",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab",
+          "branch": "codex/redesign-stock-quote-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "redesign-stock-quote",
+          "generation": 2,
+          "base": "aa036e76fca6d45c96132a775e932aebd0a2df6d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r2/QuantLab",
+          "branch": "codex/redesign-stock-quote-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第一代验收后实测资金排行与监控已上线，按项目发布指引换到最新 dev 重放本任务并独立复验"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "redesign-stock-quote",
+          "generation": 3,
+          "base": "9103ef29cbb51d0c8e44284610381a4f00a84fad",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r3/QuantLab",
+          "branch": "codex/redesign-stock-quote-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第二代授权后训练页已上线，两仓基线变更，按发布指引换代合入已上线内容并重新复验，旧验收与授权不沿用。"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "redesign-stock-quote",
+          "generation": 4,
+          "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r4/QuantLab",
+          "branch": "codex/redesign-stock-quote-4",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第三代确认时行情中心日期修正已经上线，原批次停止。按项目发布流程换到已上线的最新 dev 并逐条迁移个股改动，重新验证和核实审批。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "22eb83b48411aaec0063a0fb164ec4375630e595",
+          "tree": "391effaa1150cf9101c20dcc5507ed0ca81d7931",
+          "digest": "86ca31ba8c151354ad116199f67222bd20b38487b7c4515286b867dceebe6253",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-be-22eb83b484-test-01",
+          "run": 1
+        },
+        {
+          "commit": "22eb83b48411aaec0063a0fb164ec4375630e595",
+          "tree": "391effaa1150cf9101c20dcc5507ed0ca81d7931",
+          "digest": "86ca31ba8c151354ad116199f67222bd20b38487b7c4515286b867dceebe6253",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-be-22eb83b484-build-01",
+          "run": 2
+        },
+        {
+          "commit": "9d50e16c079cb68c9740c16cfba04108dd706d8f",
+          "tree": "eccfe2566180cd97b2f71312783803d4bae3b7f2",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 2,
+          "path": "/private/tmp/qlq-redesign-be-9d50e16c07-test-01",
+          "run": 3
+        },
+        {
+          "commit": "9d50e16c079cb68c9740c16cfba04108dd706d8f",
+          "tree": "eccfe2566180cd97b2f71312783803d4bae3b7f2",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 2,
+          "path": "/private/tmp/qlq-redesign-be-9d50e16c07-build-01",
+          "run": 4
+        },
+        {
+          "commit": "cc63a9fc446f4af03e186c57512642f207a8da0e",
+          "tree": "1e02dfdaaae484d23e153a6297b78e81c2be96ec",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 3,
+          "path": "/private/tmp/qlq-redesign-be-cc63a9fc44-test-01",
+          "run": 5
+        },
+        {
+          "commit": "cc63a9fc446f4af03e186c57512642f207a8da0e",
+          "tree": "1e02dfdaaae484d23e153a6297b78e81c2be96ec",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 3,
+          "path": "/private/tmp/qlq-redesign-be-cc63a9fc44-build-01",
+          "run": 6
+        },
+        {
+          "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+          "tree": "66bc3231418785e43e1495d3adf54478065d40da",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 4,
+          "path": "/private/tmp/qlq-redesign-be-4128797780-test-01",
+          "run": 7
+        },
+        {
+          "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+          "tree": "66bc3231418785e43e1495d3adf54478065d40da",
+          "digest": "b67f5cc917a49dc9137d00fb2cb9dc68c28f06525abdba56ade097a0eb6b7400",
+          "generation": 4,
+          "path": "/private/tmp/qlq-redesign-be-4128797780-build-01",
+          "run": 8
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "export SIDEBAR_TEST_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\"\nexport QUOTE_SERIES_TEST_DSN=\"$QLQ_PREFIX/quote_perf?sslmode=disable\"\nexport MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/quote_market_ingest?sslmode=disable\"\nexport GIN_MODE=release GOPROXY=off GOMAXPROCS=4 DAOSHARE_API_KEY=''\ngo version\nshasum -a 256 go.mod go.sum\ngo test -count=1 -v ./app/market/infrastructure/postgres ./app/market/infrastructure/postgres/market_ingest ./app/market/internal/server ./app/market/infrastructure/adjustment ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler -run '^Test(Sidebar|Intraday|ParseMinutes|StockSeries|StockPublication|StockBars|FixedAnchor|ForwardAdjustment|PostAdjustment|HTTP_GetBarsApplyAdjustment|Service_GetBarsAppliesAdjustment|ParseAdjustment|RawBars|RejectNonFinite|ResearchCalendarAndAdjustedReturns|ChartRevision|FormulaCaller|AccountFormulaRoutes|SaveSignalsChecks)'\ngo test -count=1 -v ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler\nMARKET_DATES_TEST_DSN=\"$QLQ_PREFIX/ql_market_dates_test?sslmode=disable\" go test -count=1 -v ./app/market/infrastructure/postgres/market_ingest -run '^TestDashboardTradingDates$'\ngo vet ./app/market/... ./app/gateway/...\nFORWARD_TEST_DSN=\"$QLQ_PREFIX/quote_forward_http?sslmode=disable\" go test ./app/gateway/interfaces/handler -count=1 -run '^TestForwardHTTP$' -v\nMARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankings(Validation|RPC)$' -v\nexport QLQ_ADMIN_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\" VITE_MARKET_BREADTH=true\nnode /private/tmp/qlq-r4-live/build.cjs\nQLQ_NODE_PROBE=/private/tmp/qlq-r4-live/probe.cjs GIN_MODE=release go test -overlay=/private/tmp/qlq-r4-live/overlay.json ./app/gateway/interfaces/handler -count=1 -v -run '^TestRealQuoteHTTP$'\nexport PLAYWRIGHT_MODULE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01/node_modules/playwright/index.mjs\npython3 openspec/changes/archive/2026-12-15-paginate-stock-sidebar/integration/run.py \"/private/tmp/qlq-redesign-be-4128797780-test-01\" \"/private/tmp/qlq-redesign-fe-bef2999a20-test-01\"\nFUND_RANKINGS_FE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01 MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankingsBrowserRPC$' -v",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\ngo version\nshasum -a 256 go.mod go.sum\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\nfile dist/market dist/gateway\ntar --no-mac-metadata -czf dist/quote-services-linux-amd64.tar.gz -C dist market gateway\nshasum -a 256 dist/market dist/gateway dist/quote-services-linux-amd64.tar.gz",
+          "dependencyLock": "go.mod sha256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "dist/quote-services-linux-amd64.tar.gz",
+          "artifact": "32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874",
+          "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-01",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/r4/production-01/precheck.txt SHA-256 bd334556aac1ce5c0b7d357371ca4f3950a6cf485e435657a955fa79ecf10fd5 (2026-12-29 22:34:03 +08 preflight dashboard/metrics 504, exit 1, no deployment writes)",
+          "recovery": "无需回切。22:34:26 和 22:37:20 +08 复核原 Market 2031527、Gateway 1894149 与 market-dates-2afd82e-558b844-03 站点，未创建本批备份、程序或链接。见 evidence/r4/production-01/observations.txt。"
+        },
+        {
+          "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "export SIDEBAR_TEST_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\"\nexport QUOTE_SERIES_TEST_DSN=\"$QLQ_PREFIX/quote_perf?sslmode=disable\"\nexport MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/quote_market_ingest?sslmode=disable\"\nexport GIN_MODE=release GOPROXY=off GOMAXPROCS=4 DAOSHARE_API_KEY=''\ngo version\nshasum -a 256 go.mod go.sum\ngo test -count=1 -v ./app/market/infrastructure/postgres ./app/market/infrastructure/postgres/market_ingest ./app/market/internal/server ./app/market/infrastructure/adjustment ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler -run '^Test(Sidebar|Intraday|ParseMinutes|StockSeries|StockPublication|StockBars|FixedAnchor|ForwardAdjustment|PostAdjustment|HTTP_GetBarsApplyAdjustment|Service_GetBarsAppliesAdjustment|ParseAdjustment|RawBars|RejectNonFinite|ResearchCalendarAndAdjustedReturns|ChartRevision|FormulaCaller|AccountFormulaRoutes|SaveSignalsChecks)'\ngo test -count=1 -v ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler\nMARKET_DATES_TEST_DSN=\"$QLQ_PREFIX/ql_market_dates_test?sslmode=disable\" go test -count=1 -v ./app/market/infrastructure/postgres/market_ingest -run '^TestDashboardTradingDates$'\ngo vet ./app/market/... ./app/gateway/...\nFORWARD_TEST_DSN=\"$QLQ_PREFIX/quote_forward_http?sslmode=disable\" go test ./app/gateway/interfaces/handler -count=1 -run '^TestForwardHTTP$' -v\nMARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankings(Validation|RPC)$' -v\nexport QLQ_ADMIN_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\" VITE_MARKET_BREADTH=true\nnode /private/tmp/qlq-r4-live/build.cjs\nQLQ_NODE_PROBE=/private/tmp/qlq-r4-live/probe.cjs GIN_MODE=release go test -overlay=/private/tmp/qlq-r4-live/overlay.json ./app/gateway/interfaces/handler -count=1 -v -run '^TestRealQuoteHTTP$'\nexport PLAYWRIGHT_MODULE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01/node_modules/playwright/index.mjs\npython3 openspec/changes/archive/2026-12-15-paginate-stock-sidebar/integration/run.py \"/private/tmp/qlq-redesign-be-4128797780-test-01\" \"/private/tmp/qlq-redesign-fe-bef2999a20-test-01\"\nFUND_RANKINGS_FE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01 MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankingsBrowserRPC$' -v",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\ngo version\nshasum -a 256 go.mod go.sum\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\nfile dist/market dist/gateway\ntar --no-mac-metadata -czf dist/quote-services-linux-amd64.tar.gz -C dist market gateway\nshasum -a 256 dist/market dist/gateway dist/quote-services-linux-amd64.tar.gz",
+          "dependencyLock": "go.mod sha256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "dist/quote-services-linux-amd64.tar.gz",
+          "artifact": "32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874",
+          "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-02",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "/opt/quantlab/backups/stock-quote-4128797-bef2999-02/stopped.txt SHA-256 83946f8d3b6eb87db7f4c230c131f46654184883915e9b2e73e01ee4b265e7c3 (2026-12-29 22:53:39 +08 dashboard/metrics HTTP 504 before activation, exit 1). evidence/r4/production-02/deploy.txt SHA-256 67035e876002f51e48baaa4f18688c480ad6e158336e6f6f2921ee75c7e577b0",
+          "recovery": "第 02 批已备份和暂存，未激活任何组件，无需回滚。22:53:50、22:54:03 复核旧版 Market 2031527、Gateway 1894149、market-dates-2afd82e-558b844-03 站点，22:54:59 公网入口仍为旧版。见 evidence/r4/production-02/verification.txt。"
+        },
+        {
+          "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "export SIDEBAR_TEST_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\"\nexport QUOTE_SERIES_TEST_DSN=\"$QLQ_PREFIX/quote_perf?sslmode=disable\"\nexport MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/quote_market_ingest?sslmode=disable\"\nexport GIN_MODE=release GOPROXY=off GOMAXPROCS=4 DAOSHARE_API_KEY=''\ngo version\nshasum -a 256 go.mod go.sum\ngo test -count=1 -v ./app/market/infrastructure/postgres ./app/market/infrastructure/postgres/market_ingest ./app/market/internal/server ./app/market/infrastructure/adjustment ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler -run '^Test(Sidebar|Intraday|ParseMinutes|StockSeries|StockPublication|StockBars|FixedAnchor|ForwardAdjustment|PostAdjustment|HTTP_GetBarsApplyAdjustment|Service_GetBarsAppliesAdjustment|ParseAdjustment|RawBars|RejectNonFinite|ResearchCalendarAndAdjustedReturns|ChartRevision|FormulaCaller|AccountFormulaRoutes|SaveSignalsChecks)'\ngo test -count=1 -v ./app/market/infrastructure/provider/tushare ./app/market/tests ./app/gateway/interfaces/handler\nMARKET_DATES_TEST_DSN=\"$QLQ_PREFIX/ql_market_dates_test?sslmode=disable\" go test -count=1 -v ./app/market/infrastructure/postgres/market_ingest -run '^TestDashboardTradingDates$'\ngo vet ./app/market/... ./app/gateway/...\nFORWARD_TEST_DSN=\"$QLQ_PREFIX/quote_forward_http?sslmode=disable\" go test ./app/gateway/interfaces/handler -count=1 -run '^TestForwardHTTP$' -v\nMARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankings(Validation|RPC)$' -v\nexport QLQ_ADMIN_DSN=\"$QLQ_PREFIX/postgres?sslmode=disable\" VITE_MARKET_BREADTH=true\nnode /private/tmp/qlq-r4-live/build.cjs\nQLQ_NODE_PROBE=/private/tmp/qlq-r4-live/probe.cjs GIN_MODE=release go test -overlay=/private/tmp/qlq-r4-live/overlay.json ./app/gateway/interfaces/handler -count=1 -v -run '^TestRealQuoteHTTP$'\nexport PLAYWRIGHT_MODULE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01/node_modules/playwright/index.mjs\npython3 openspec/changes/archive/2026-12-15-paginate-stock-sidebar/integration/run.py \"/private/tmp/qlq-redesign-be-4128797780-test-01\" \"/private/tmp/qlq-redesign-fe-bef2999a20-test-01\"\nFUND_RANKINGS_FE=/private/tmp/qlq-redesign-fe-bef2999a20-test-01 MARKET_INGEST_TEST_DSN=\"$QLQ_PREFIX/ql_funds_test?sslmode=disable\" go test ./app/market/internal/server -count=1 -run '^TestFundRankingsBrowserRPC$' -v",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\ngo version\nshasum -a 256 go.mod go.sum\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\nfile dist/market dist/gateway\ntar --no-mac-metadata -czf dist/quote-services-linux-amd64.tar.gz -C dist market gateway\nshasum -a 256 dist/market dist/gateway dist/quote-services-linux-amd64.tar.gz",
+          "dependencyLock": "go.mod sha256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum sha256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "dist/quote-services-linux-amd64.tar.gz",
+          "artifact": "32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874",
+          "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-03",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/stock-quote-4128797-bef2999-03/deployed.json SHA-256 5861966367ced62af2af355ed841315564905082c70959179fe450b5f33cbf20 (2026-12-30 01:33:10 +08, evidence/r4/production-03/receipt.json, deploy.txt, verified.txt)"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-stock-quote",
+          "generation": 1,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229/QuantLab-FE",
+          "branch": "codex/redesign-stock-quote-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-stock-quote",
+          "generation": 2,
+          "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r2/QuantLab-FE",
+          "branch": "codex/redesign-stock-quote-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第一代验收后实测资金排行与监控已上线，按项目发布指引换到最新 dev 重放本任务并独立复验"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-stock-quote",
+          "generation": 3,
+          "base": "fc4f1eaf40161d151210ff0f26e128734a96cbf8",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r3/QuantLab-FE",
+          "branch": "codex/redesign-stock-quote-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第二代授权后训练页已上线，两仓基线变更，按发布指引换代合入已上线内容并重新复验，旧验收与授权不沿用。"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "redesign-stock-quote",
+          "generation": 4,
+          "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+          "path": "/Users/agoxq/.codex/worktrees/ql-quote-1229-r4/QuantLab-FE",
+          "branch": "codex/redesign-stock-quote-4",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote",
+          "reason": "第三代确认时行情中心日期修正已经上线，原批次停止。按项目发布流程换到已上线的最新 dev 并逐条迁移个股改动，重新验证和核实审批。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "0a673dd69a6cae6da247a677ec178f66e772854e",
+          "tree": "d55ebf00c93dd497cd4a8d8e53be3f29bfb608b3",
+          "digest": "7cff782203adbffbe84f574f047bd206a35489ba0fb9eee918998818fc564edd",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-0a673dd69a-test-01",
+          "run": 1
+        },
+        {
+          "commit": "0a673dd69a6cae6da247a677ec178f66e772854e",
+          "tree": "d55ebf00c93dd497cd4a8d8e53be3f29bfb608b3",
+          "digest": "7cff782203adbffbe84f574f047bd206a35489ba0fb9eee918998818fc564edd",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-0a673dd69a-build-01",
+          "run": 2
+        },
+        {
+          "commit": "e47a011524f1b6b79892c96697f133461d41b599",
+          "tree": "e720842f9dbc9ab1f67586588c43af8307acbbda",
+          "digest": "42bb81ae6f2328b09fbc292522bcf96c81eba75981a9e925d06728b9a63bb9d6",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-e47a011524-test-01",
+          "run": 3
+        },
+        {
+          "commit": "e47a011524f1b6b79892c96697f133461d41b599",
+          "tree": "e720842f9dbc9ab1f67586588c43af8307acbbda",
+          "digest": "42bb81ae6f2328b09fbc292522bcf96c81eba75981a9e925d06728b9a63bb9d6",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-e47a011524-build-01",
+          "run": 4
+        },
+        {
+          "commit": "4888121bdc5f539d472102101728e7c23f80a133",
+          "tree": "d84c719e457968ec3c7c54fce3215520f559744e",
+          "digest": "23a4d42b8043358e515ad2858b5a2a22da97b4539cdcb33db78afa5c2afa83f0",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-4888121bdc-test-01",
+          "run": 5
+        },
+        {
+          "commit": "4888121bdc5f539d472102101728e7c23f80a133",
+          "tree": "d84c719e457968ec3c7c54fce3215520f559744e",
+          "digest": "23a4d42b8043358e515ad2858b5a2a22da97b4539cdcb33db78afa5c2afa83f0",
+          "generation": 1,
+          "path": "/private/tmp/qlq-redesign-fe-4888121bdc-build-01",
+          "run": 6
+        },
+        {
+          "commit": "f7c4a245d678dac4980af7924fdfae338febda6d",
+          "tree": "02866ea753115d9b21258795ce5eaf1fd75c4dbf",
+          "digest": "82c72cd4a58c608094f6eaa574c7a28343be0dabd8235519e6faac63a34e77c3",
+          "generation": 2,
+          "path": "/private/tmp/qlq-redesign-fe-f7c4a245d6-test-01",
+          "run": 7
+        },
+        {
+          "commit": "f7c4a245d678dac4980af7924fdfae338febda6d",
+          "tree": "02866ea753115d9b21258795ce5eaf1fd75c4dbf",
+          "digest": "82c72cd4a58c608094f6eaa574c7a28343be0dabd8235519e6faac63a34e77c3",
+          "generation": 2,
+          "path": "/private/tmp/qlq-redesign-fe-f7c4a245d6-build-01",
+          "run": 8
+        },
+        {
+          "commit": "178f07f96ea647edf7193d0dc87fe8195ea7504b",
+          "tree": "3a7fedac6efbcdd5bc9389bf66b82432c1406aa6",
+          "digest": "b1ab0700c97981cb9db1a3a5584942297e9bfc2e89d4f0423f7174e86c434c31",
+          "generation": 3,
+          "path": "/private/tmp/qlq-redesign-fe-178f07f96e-test-01",
+          "run": 9
+        },
+        {
+          "commit": "178f07f96ea647edf7193d0dc87fe8195ea7504b",
+          "tree": "3a7fedac6efbcdd5bc9389bf66b82432c1406aa6",
+          "digest": "b1ab0700c97981cb9db1a3a5584942297e9bfc2e89d4f0423f7174e86c434c31",
+          "generation": 3,
+          "path": "/private/tmp/qlq-redesign-fe-178f07f96e-build-01",
+          "run": 10
+        },
+        {
+          "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "tree": "7b7834dd858975b0d6253d895f46e0b3a86d1e87",
+          "digest": "b1ab0700c97981cb9db1a3a5584942297e9bfc2e89d4f0423f7174e86c434c31",
+          "generation": 4,
+          "path": "/private/tmp/qlq-redesign-fe-bef2999a20-test-01",
+          "run": 11
+        },
+        {
+          "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "tree": "7b7834dd858975b0d6253d895f46e0b3a86d1e87",
+          "digest": "b1ab0700c97981cb9db1a3a5584942297e9bfc2e89d4f0423f7174e86c434c31",
+          "generation": 4,
+          "path": "/private/tmp/qlq-redesign-fe-bef2999a20-build-01",
+          "run": 12
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nmkdir -p /private/tmp/qlq-shots-bef2999\nexport SHOTS=/private/tmp/qlq-shots-bef2999\nnode --test scripts/stock-*.test.mjs scripts/chart.test.mjs scripts/screen-navigation.test.mjs scripts/pattern.test.mjs\nnode scripts/quote-workspace.browser.mjs\nnode scripts/chart-status.browser.mjs\nnode scripts/stock-data.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-ac37.mjs \"$PWD\"\nnode_modules/.bin/eslint scripts/quote-workspace.browser.mjs scripts/stock-data.browser.mjs scripts/stock-location-fixture.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-navigation.browser.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs src/components/StockMainEditor.tsx src/components/StockQuoteHeader.tsx src/components/quotePlot.ts src/hooks/stockMinutes.ts src/hooks/stockSeries.ts src/hooks/useStockIntraday.ts src/hooks/useStockQuote.ts src/indicators/stockMainPreferences.ts src/pages/useSidebar.ts scripts/screen-return.browser.mjs scripts/stock-sidebar.browser.mjs src/api/market.ts src/api/marketDashboard.ts src/components/ChartWorkspace.tsx src/components/PatternScreen.tsx src/components/StockIntradayDialog.tsx src/components/StockPrediction.tsx src/components/StockQuotePanel.tsx src/components/TrainingKLineChart.tsx src/components/useChartContext.ts src/features/research/screening/navigation.ts src/indicators/stockIndicators.ts src/pages/StockBoard.tsx src/utils/stocks.ts scripts/chart-status.browser.mjs\nnode scripts/stock-sidebar.browser.mjs\nnode scripts/stock-navigation.browser.mjs\nnode scripts/screen-return.browser.mjs\nnode scripts/quote-layout.browser.mjs\nnode scripts/chart.browser.mjs\nexport VITE_MARKET_BREADTH=true\nnpm run lint\nexport VITE_MARKET_BREADTH=true\nenv -u VITE_MARKET_BREADTH node --test --test-reporter=spec scripts/market-overview-date.browser.mjs\nnode scripts/fund-rankings.browser.mjs\nnode scripts/market-overview-date.browser.mjs\nnode scripts/breadth.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/quote-readouts.mjs \"$PWD\" /private/tmp/qlq-redesign-fe-bef2999a20-build-01 /private/tmp/qlq-shots-bef2999\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs\nsh /private/tmp/qlq-r4-training/browser.sh\nexport VITE_MARKET_BREADTH=true\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-default.json --legacy\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-perf.json\ncd /private/tmp/qlq-redesign-fe-bef2999a20-build-01\nexport VITE_MARKET_BREADTH=true\nWEB_DIST=\"$PWD/dist\" node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/web-dates.mjs\nOLD_WEB_DIST=/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-558b844-6-build/dist node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/old-tab-dates.mjs",
+          "buildCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nnpm run build\ntar --no-mac-metadata -czf quote-web.tar.gz -C dist .\nshasum -a 256 quote-web.tar.gz",
+          "dependencyLock": "package-lock.json sha256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quote-web.tar.gz",
+          "artifact": "2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9",
+          "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-01",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/r4/production-01/precheck.txt SHA-256 bd334556aac1ce5c0b7d357371ca4f3950a6cf485e435657a955fa79ecf10fd5 (2026-12-29 22:34:03 +08 preflight dashboard/metrics 504, exit 1, no deployment writes)",
+          "recovery": "无需回切。22:34:26 和 22:37:20 +08 复核原 Market 2031527、Gateway 1894149 与 market-dates-2afd82e-558b844-03 站点，未创建本批备份、程序或链接。见 evidence/r4/production-01/observations.txt。"
+        },
+        {
+          "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nmkdir -p /private/tmp/qlq-shots-bef2999\nexport SHOTS=/private/tmp/qlq-shots-bef2999\nnode --test scripts/stock-*.test.mjs scripts/chart.test.mjs scripts/screen-navigation.test.mjs scripts/pattern.test.mjs\nnode scripts/quote-workspace.browser.mjs\nnode scripts/chart-status.browser.mjs\nnode scripts/stock-data.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-ac37.mjs \"$PWD\"\nnode_modules/.bin/eslint scripts/quote-workspace.browser.mjs scripts/stock-data.browser.mjs scripts/stock-location-fixture.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-navigation.browser.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs src/components/StockMainEditor.tsx src/components/StockQuoteHeader.tsx src/components/quotePlot.ts src/hooks/stockMinutes.ts src/hooks/stockSeries.ts src/hooks/useStockIntraday.ts src/hooks/useStockQuote.ts src/indicators/stockMainPreferences.ts src/pages/useSidebar.ts scripts/screen-return.browser.mjs scripts/stock-sidebar.browser.mjs src/api/market.ts src/api/marketDashboard.ts src/components/ChartWorkspace.tsx src/components/PatternScreen.tsx src/components/StockIntradayDialog.tsx src/components/StockPrediction.tsx src/components/StockQuotePanel.tsx src/components/TrainingKLineChart.tsx src/components/useChartContext.ts src/features/research/screening/navigation.ts src/indicators/stockIndicators.ts src/pages/StockBoard.tsx src/utils/stocks.ts scripts/chart-status.browser.mjs\nnode scripts/stock-sidebar.browser.mjs\nnode scripts/stock-navigation.browser.mjs\nnode scripts/screen-return.browser.mjs\nnode scripts/quote-layout.browser.mjs\nnode scripts/chart.browser.mjs\nexport VITE_MARKET_BREADTH=true\nnpm run lint\nexport VITE_MARKET_BREADTH=true\nenv -u VITE_MARKET_BREADTH node --test --test-reporter=spec scripts/market-overview-date.browser.mjs\nnode scripts/fund-rankings.browser.mjs\nnode scripts/market-overview-date.browser.mjs\nnode scripts/breadth.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/quote-readouts.mjs \"$PWD\" /private/tmp/qlq-redesign-fe-bef2999a20-build-01 /private/tmp/qlq-shots-bef2999\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs\nsh /private/tmp/qlq-r4-training/browser.sh\nexport VITE_MARKET_BREADTH=true\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-default.json --legacy\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-perf.json\ncd /private/tmp/qlq-redesign-fe-bef2999a20-build-01\nexport VITE_MARKET_BREADTH=true\nWEB_DIST=\"$PWD/dist\" node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/web-dates.mjs\nOLD_WEB_DIST=/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-558b844-6-build/dist node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/old-tab-dates.mjs",
+          "buildCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nnpm run build\ntar --no-mac-metadata -czf quote-web.tar.gz -C dist .\nshasum -a 256 quote-web.tar.gz",
+          "dependencyLock": "package-lock.json sha256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quote-web.tar.gz",
+          "artifact": "2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9",
+          "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-02",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "/opt/quantlab/backups/stock-quote-4128797-bef2999-02/stopped.txt SHA-256 83946f8d3b6eb87db7f4c230c131f46654184883915e9b2e73e01ee4b265e7c3 (2026-12-29 22:53:39 +08 dashboard/metrics HTTP 504 before activation, exit 1). evidence/r4/production-02/deploy.txt SHA-256 67035e876002f51e48baaa4f18688c480ad6e158336e6f6f2921ee75c7e577b0",
+          "recovery": "第 02 批已备份和暂存，未激活任何组件，无需回滚。22:53:50、22:54:03 复核旧版 Market 2031527、Gateway 1894149、market-dates-2afd82e-558b844-03 站点，22:54:59 公网入口仍为旧版。见 evidence/r4/production-02/verification.txt。"
+        },
+        {
+          "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nmkdir -p /private/tmp/qlq-shots-bef2999\nexport SHOTS=/private/tmp/qlq-shots-bef2999\nnode --test scripts/stock-*.test.mjs scripts/chart.test.mjs scripts/screen-navigation.test.mjs scripts/pattern.test.mjs\nnode scripts/quote-workspace.browser.mjs\nnode scripts/chart-status.browser.mjs\nnode scripts/stock-data.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-ac37.mjs \"$PWD\"\nnode_modules/.bin/eslint scripts/quote-workspace.browser.mjs scripts/stock-data.browser.mjs scripts/stock-location-fixture.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-navigation.browser.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs src/components/StockMainEditor.tsx src/components/StockQuoteHeader.tsx src/components/quotePlot.ts src/hooks/stockMinutes.ts src/hooks/stockSeries.ts src/hooks/useStockIntraday.ts src/hooks/useStockQuote.ts src/indicators/stockMainPreferences.ts src/pages/useSidebar.ts scripts/screen-return.browser.mjs scripts/stock-sidebar.browser.mjs src/api/market.ts src/api/marketDashboard.ts src/components/ChartWorkspace.tsx src/components/PatternScreen.tsx src/components/StockIntradayDialog.tsx src/components/StockPrediction.tsx src/components/StockQuotePanel.tsx src/components/TrainingKLineChart.tsx src/components/useChartContext.ts src/features/research/screening/navigation.ts src/indicators/stockIndicators.ts src/pages/StockBoard.tsx src/utils/stocks.ts scripts/chart-status.browser.mjs\nnode scripts/stock-sidebar.browser.mjs\nnode scripts/stock-navigation.browser.mjs\nnode scripts/screen-return.browser.mjs\nnode scripts/quote-layout.browser.mjs\nnode scripts/chart.browser.mjs\nexport VITE_MARKET_BREADTH=true\nnpm run lint\nexport VITE_MARKET_BREADTH=true\nenv -u VITE_MARKET_BREADTH node --test --test-reporter=spec scripts/market-overview-date.browser.mjs\nnode scripts/fund-rankings.browser.mjs\nnode scripts/market-overview-date.browser.mjs\nnode scripts/breadth.browser.mjs\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/quote-readouts.mjs \"$PWD\" /private/tmp/qlq-redesign-fe-bef2999a20-build-01 /private/tmp/qlq-shots-bef2999\nexport VITE_MARKET_BREADTH=true\nnode --test scripts/mobile-pane.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/chart.test.mjs\nsh /private/tmp/qlq-r4-training/browser.sh\nexport VITE_MARKET_BREADTH=true\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-default.json --legacy\nnode /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/qlq-browser-perf.mjs \"$PWD\" /private/tmp/qlq-r4-perf-perf.json\ncd /private/tmp/qlq-redesign-fe-bef2999a20-build-01\nexport VITE_MARKET_BREADTH=true\nWEB_DIST=\"$PWD/dist\" node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/web-dates.mjs\nOLD_WEB_DIST=/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-558b844-6-build/dist node --input-type=module < /Users/agoxq/Documents/Project/QuantLab/openspec/changes/redesign-stock-quote/integration/old-tab-dates.mjs",
+          "buildCommand": "export VITE_MARKET_BREADTH=true COPYFILE_DISABLE=1\nnode -v\nnpm -v\nshasum -a 256 package-lock.json\nnpm ci --offline --no-audit --no-fund\nnpm run build\ntar --no-mac-metadata -czf quote-web.tar.gz -C dist .\nshasum -a 256 quote-web.tar.gz",
+          "dependencyLock": "package-lock.json sha256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quote-web.tar.gz",
+          "artifact": "2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9",
+          "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+          "environment": "production https://quantlab.wang",
+          "guard": "mutex",
+          "attempt": "stock-quote-4128797-bef2999-03",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/stock-quote-4128797-bef2999-03/deployed.json SHA-256 5861966367ced62af2af355ed841315564905082c70959179fe450b5f33cbf20 (2026-12-30 01:33:10 +08, evidence/r4/production-03/receipt.json, deploy.txt, verified.txt)"
+        }
+      ]
+    }
+  }
+}

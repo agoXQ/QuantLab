@@ -1,0 +1,8 @@
+go version go1.25.0 darwin/arm64
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+dist/market:  ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=0880e1e7501be1436ca3712abc7c87df728521d0, stripped
+dist/gateway: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=82d357c32b4e7a78e1122357d8e4a23c05938ff3, stripped
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  dist/market
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  dist/gateway
+32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874  dist/quote-services-linux-amd64.tar.gz

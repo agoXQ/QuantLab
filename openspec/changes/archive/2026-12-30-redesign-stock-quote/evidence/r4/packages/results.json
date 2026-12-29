@@ -1,0 +1,113 @@
+{
+  "compatibility": {
+    "asset_collisions": 0,
+    "changed_in_place": [
+      "index.html"
+    ],
+    "new_index": "b0064f1cf351d0b1fb350b4bb699c75f370e46c11ea18ed1c5621bd2a5f236fe",
+    "new_paths": 72,
+    "old_files": 1257,
+    "old_index": "d283f7d729405d63863a141e80245f3c6efedb7a58f9d2c378644076c0ce7b94",
+    "previous": "c655814c37c1289c4b25e4ab65c58fad512741d7ce84e21f4ff9a6f7e7a56a57",
+    "previous_assets": 1236,
+    "retained_assets": 1215
+  },
+  "manifests": {
+    "merged": {
+      "files": 1329,
+      "sha256": "6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73"
+    },
+    "services": {
+      "files": 2,
+      "sha256": "f0ee8ea7ea131ac218cad4add146013231e5c07129eb9deb31fd734d70c60bbe"
+    },
+    "web": {
+      "files": 114,
+      "sha256": "f2920db00d45af16a08f6510e8940c43d3f42f685d2d9f8069274d25c6e84ce4"
+    }
+  },
+  "packages": {
+    "QuantLab": {
+      "all_files_match_dist": true,
+      "build_run": 8,
+      "bytes": 40595380,
+      "commit": "41287977803a758fad1d9b28837e0d93ef4be2c6",
+      "file_count": 2,
+      "generation": 4,
+      "modes": [
+        "0o755"
+      ],
+      "path": "dist/quote-services-linux-amd64.tar.gz",
+      "regular_files_only": true,
+      "sha256": "32b53c75f6ac8304db896ae10eab1c9e278db82c8f8ab29b40f113087502f874",
+      "test_run": 7,
+      "tree": "66bc3231418785e43e1495d3adf54478065d40da"
+    },
+    "QuantLab-FE": {
+      "all_files_match_dist": true,
+      "build_run": 12,
+      "bytes": 1378496,
+      "commit": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+      "file_count": 114,
+      "generation": 4,
+      "modes": [
+        "0o644"
+      ],
+      "path": "quote-web.tar.gz",
+      "regular_files_only": true,
+      "sha256": "2c322d9e0321da2c683f33098ef7163abe2ecfe836977aadacbdbe1ae7ad90d9",
+      "test_run": 11,
+      "tree": "7b7834dd858975b0d6253d895f46e0b3a86d1e87"
+    }
+  },
+  "scope": "offline static generation 4 validation, no live site or deployment",
+  "services": {
+    "gateway": {
+      "bytes": 62243000,
+      "cgo": false,
+      "file": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=82d357c32b4e7a78e1122357d8e4a23c05938ff3, stripped",
+      "go": "go1.25.0",
+      "sha256": "368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225",
+      "target": "linux/amd64"
+    },
+    "market": {
+      "bytes": 69755064,
+      "cgo": false,
+      "file": "ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=0880e1e7501be1436ca3712abc7c87df728521d0, stripped",
+      "go": "go1.25.0",
+      "sha256": "a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d",
+      "target": "linux/amd64"
+    }
+  },
+  "status": "pass",
+  "web": {
+    "breadth": "assets/BreadthTrend-AhnuUokO.js",
+    "bundled_zip_files_verified": 12,
+    "dashboard_api": "assets/marketDashboard-DKiwHfF9.js",
+    "dev_api_and_private_key_marker_matches": 0,
+    "html_resources": [
+      "QuantLab_logo.jpg",
+      "assets/index-BCxMwH4h.js",
+      "assets/antd-CWkVS8rw.js",
+      "assets/codemirror-1p6nXMq6.js",
+      "assets/index-CdDqX4ip.css"
+    ],
+    "javascript_modules_parsed": 77,
+    "market_center": "assets/MarketCenter-fJQ5LJQb.js",
+    "quote_board": "assets/StockBoard-CyzDvUez.js",
+    "resolved_edges": 478,
+    "same_origin_base": "/api/v1",
+    "stylesheets": 16,
+    "types": {
+      ".css": 16,
+      ".html": 1,
+      ".jpg": 1,
+      ".js": 77,
+      ".json": 3,
+      ".svg": 2,
+      ".zip": 12,
+      "SHA256SUMS": 2
+    },
+    "unreferenced_chunks": []
+  }
+}

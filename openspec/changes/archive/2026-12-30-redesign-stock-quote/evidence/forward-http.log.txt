@@ -1,0 +1,17 @@
+=== RUN   TestForwardHTTP
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=381.75µs result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=16.542µs result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=11.296292ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=8.74325ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=85.708µs result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=11.625µs result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=6.685625ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=18.070417ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=12.638708ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=17.992875ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=7.108334ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=9.653834ms result=ok
+2026/12/29 20:19:31 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=416ns result=ok
+--- PASS: TestForwardHTTP (1.53s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.714s

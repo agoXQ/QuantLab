@@ -1,0 +1,46 @@
+# r402after exit=0
+2026-12-29T22:53:49+08:00
+2026-12-29T22:53:50+08:00 verified old service, gateway, web, health, RPC 2031527 1894149
+2026-12-29T22:53:50+08:00 current /var/www/quantlab/releases/market-dates-2afd82e-558b844-03 c655814c37c1289c4b25e4ab65c58fad512741d7ce84e21f4ff9a6f7e7a56a57
+2026-12-29T22:53:50+08:00 /opt/quantlab/backups/stock-quote-4128797-bef2999-02 True
+2026-12-29T22:53:50+08:00 /var/www/quantlab/releases/stock-quote-4128797-bef2999-02 True
+2026-12-29T22:53:50+08:00 /var/www/quantlab/.current-stock-quote-4128797-bef2999-02 False
+2026-12-29T22:53:50+08:00 /opt/quantlab/bin/.stock-quote-4128797-bef2999-02-market True
+2026-12-29T22:53:50+08:00 /opt/quantlab/bin/.stock-quote-4128797-bef2999-02-gateway True
+2026-12-29T22:53:50+08:00 stopped.txt 83946f8d3b6eb87db7f4c230c131f46654184883915e9b2e73e01ee4b265e7c3 2026-12-29T22:53:39.964171+08:00 stock-quote-4128797-bef2999-02 stopped
+
+2026-12-29T22:53:50+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-29T22:53:50+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|1
+2026-12-29T22:53:50+08:00 health ok
+2026-12-29T22:53:50+08:00 gateway and market error journal since launch 0 0
+2026-12-29T22:53:52+08:00 dashboard/metrics 200 1.693s
+2026-12-29T22:53:54+08:00 dashboard/metrics 200 0.632s
+2026-12-29T22:53:57+08:00 dashboard/metrics 200 0.669s
+     Avail
+8218193920
+8218193920
+2026-12-29T22:53:59+08:00
+
+# p402state exit=0
+2026-12-29T22:54:02+08:00
+2026-12-29T22:54:03+08:00 backup verified /opt/quantlab/backups/stock-quote-4128797-bef2999-02 64514 1310811 0o700
+2026-12-29T22:54:03+08:00 staged only /opt/quantlab/bin/.stock-quote-4128797-bef2999-02-market 64514 140036 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d
+2026-12-29T22:54:03+08:00 staged only /opt/quantlab/bin/.stock-quote-4128797-bef2999-02-gateway 64514 143152 368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225
+2026-12-29T22:54:03+08:00 web staged only /var/www/quantlab/releases/stock-quote-4128797-bef2999-02 64514 2507553 1329 6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73
+2026-12-29T22:54:03+08:00 no current temporary link True
+2026-12-29T22:54:03+08:00 market 2031527 e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e Tue 2026-12-29 21:45:48 CST
+2026-12-29T22:54:04+08:00 gateway 1894149 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858 Tue 2026-12-29 20:05:41 CST
+2026-12-29T22:54:04+08:00 stop marker 83946f8d3b6eb87db7f4c230c131f46654184883915e9b2e73e01ee4b265e7c3 2026-12-29T22:53:39.964171+08:00 stock-quote-4128797-bef2999-02 stopped
+2026-12-29T22:54:04+08:00 deployed or restored markers [('deployed.json', False), ('restored.txt', False), ('verified.txt', False)]
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:39+0800 gateway ['504', '/dashboard/metrics', 'metrics'] ['2.982064094s']
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:33+0800 backtest ['slowcall'] ['2014.5ms']
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:34+0800 backtest ['slowcall'] ['805.8ms']
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:36+0800 backtest ['slowcall'] ['2004.9ms']
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:39+0800 backtest ['GetDashboardMetrics', 'slowcall', 'metrics'] ['2498.1ms']
+2026-12-29T22:54:04+08:00 correlation 2026-12-29T22:53:39+0800 backtest ['slowcall'] ['2805.9ms']
+2026-12-29T22:54:04+08:00
+
+# https402 exit=0
+Tue Dec 29 22:54:59 CST 2026
+d283f7d729405d63863a141e80245f3c6efedb7a58f9d2c378644076c0ce7b94  -
+ok
