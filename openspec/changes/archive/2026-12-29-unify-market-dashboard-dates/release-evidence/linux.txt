@@ -1,0 +1,18 @@
+go version go1.25.0 darwin/arm64
+dist/market: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=01c47163e117bd96d5b4332e14ab71d115007110, with debug_info, not stripped
+7ad5b4151e3f4dfcfeb840ab5bd90732f7d2283d302eb32c18424ae9037cc050  market-linux-amd64.tar.gz
+d8f311d7bddcf4a6007c5ae49a93b81074cc25a485dbeef6e316c7ade7c37bf6  dist/market
+market
+d8f311d7bddcf4a6007c5ae49a93b81074cc25a485dbeef6e316c7ade7c37bf6  -
+dist/market: go1.25.0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+/private/tmp/add-pattern-screening-QuantLab-0b6b70a-build-6/dist/market: go1.25.0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+3d477297be6ecdb7a5001107eac88d96bc1ac459d3c854113991b4e5b1e02f8f  /private/tmp/add-pattern-screening-QuantLab-0b6b70a-build-6/dist/market

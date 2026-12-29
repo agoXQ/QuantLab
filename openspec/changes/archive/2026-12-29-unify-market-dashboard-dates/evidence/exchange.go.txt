@@ -1,0 +1,30 @@
+package main
+import(
+ "database/sql"
+ "context"
+ "encoding/json"
+ "os"
+ "time"
+ mi "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+ _ "github.com/lib/pq"
+)
+func must(e error){if e!=nil {panic(e)}}
+func main(){
+ ctx,cancel:=context.WithTimeout(context.Background(),25*time.Second);defer cancel()
+ db,err:=sql.Open("postgres",os.Getenv("MARKET_DATES_TEST_DSN"));must(err);defer db.Close()
+ d:=mi.Dashboard{DB:db}
+ var name string;must(db.QueryRow("select current_database()").Scan(&name));if name!="ql_market_dates_test"{panic("wrong db")}
+ out:=map[string]json.RawMessage{}
+ _,err=db.Exec("insert into market_ingest.money_flow(source,scope,trade_date,code,net_amount) values ('daoshare','moneyflow_mkt_dc','2026-12-21','market',280000000)");must(err)
+ _,err=db.Exec("insert into market_ingest.session values ('daoshare','2026-12-21',true)");must(err)
+ out["overview"],err=d.Overview(ctx,"");must(err)
+ out["funds"],err=d.Funds(ctx,"");must(err)
+ out["sectors"],err=d.Sectors(ctx,"");must(err)
+ out["sectors/BK1.DC"],err=d.Sector(ctx,"","BK1.DC");must(err)
+ out["turnover"],err=d.Turnover(ctx,"",1);must(err)
+ out["quotes"],err=d.Quotes(ctx,"",[]string{"510001"});must(err)
+ out["etfs"],err=d.ETFs(ctx,"","");must(err)
+ out["etfs/510001.SH/history"],err=d.History(ctx,"510001.SH","","",60,true);must(err)
+ out["sectors28"],err=d.Sectors(ctx,"2026-12-28");must(err)
+ must(json.NewEncoder(os.Stdout).Encode(out))
+}

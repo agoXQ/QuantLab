@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "change": "unify-market-dashboard-dates",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "unify-market-dashboard-dates",
+          "generation": 1,
+          "base": "6fc66de95d705173606399f49cf39a1001117cee",
+          "path": "/Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab",
+          "branch": "codex/unify-market-dashboard-dates-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-market-dashboard-dates"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "unify-market-dashboard-dates",
+          "generation": 2,
+          "base": "9b496c389adbfc652bd3bed47db53b5ca7a160d4",
+          "path": "/Users/agoxq/.codex/worktrees/ql-dates-prep-1229/QuantLab",
+          "branch": "codex/unify-market-dashboard-dates-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-market-dashboard-dates",
+          "reason": "确认更新后端基线并复测，继续准备上线"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "unify-market-dashboard-dates",
+          "generation": 3,
+          "base": "aa036e76fca6d45c96132a775e932aebd0a2df6d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-dates-funds-1229/QuantLab",
+          "branch": "codex/unify-market-dashboard-dates-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-market-dashboard-dates",
+          "reason": "确认更新前后端基线，保留已上线的分页功能，重新复测打包，继续准备上线。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "8c7ac1aeb763eba97e35b36744eeabbd32b5de4b",
+          "tree": "4f876280a3458c9f738b4d7305a828c1774fa367",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 1,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-8c7ac1a-1-test",
+          "run": 1
+        },
+        {
+          "commit": "8c7ac1aeb763eba97e35b36744eeabbd32b5de4b",
+          "tree": "4f876280a3458c9f738b4d7305a828c1774fa367",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 1,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-8c7ac1a-2-build",
+          "run": 2
+        },
+        {
+          "commit": "7abda71574665ad2d179a42c4634ee5b498acfea",
+          "tree": "fb067ef02be365ff7448fbfbaba61a5921523039",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-7abda71-3-test",
+          "run": 3
+        },
+        {
+          "commit": "7abda71574665ad2d179a42c4634ee5b498acfea",
+          "tree": "fb067ef02be365ff7448fbfbaba61a5921523039",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-7abda71-4-build",
+          "run": 4
+        },
+        {
+          "commit": "7abda71574665ad2d179a42c4634ee5b498acfea",
+          "tree": "fb067ef02be365ff7448fbfbaba61a5921523039",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-7abda71-5-test",
+          "run": 5
+        },
+        {
+          "commit": "7abda71574665ad2d179a42c4634ee5b498acfea",
+          "tree": "fb067ef02be365ff7448fbfbaba61a5921523039",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-7abda71-6-test",
+          "run": 6
+        },
+        {
+          "commit": "7abda71574665ad2d179a42c4634ee5b498acfea",
+          "tree": "fb067ef02be365ff7448fbfbaba61a5921523039",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-7abda71-7-test",
+          "run": 7
+        },
+        {
+          "commit": "87a5adf867df9a69de8ee1304f9a97d569e6d08a",
+          "tree": "a187db1b428b674e4cc575a21d0e08edd28e9579",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 3,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-87a5adf-8-test",
+          "run": 8
+        },
+        {
+          "commit": "87a5adf867df9a69de8ee1304f9a97d569e6d08a",
+          "tree": "a187db1b428b674e4cc575a21d0e08edd28e9579",
+          "digest": "29b56642c341b83f6df293438de7b6b54f42bcf96f99bf9f204c6b587cc68726",
+          "generation": 3,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-87a5adf-9-build",
+          "run": 9
+        }
+      ],
+      "attempts": [
+        {
+          "environment": "production",
+          "commit": "87a5adf867df9a69de8ee1304f9a97d569e6d08a",
+          "base": "aa036e76fca6d45c96132a775e932aebd0a2df6d",
+          "testRun": 8,
+          "buildRun": 9,
+          "testCommand": "/bin/bash local-pg.sh \"$BACKEND_TEST\" && /bin/bash integration.sh \"$BACKEND_TEST\" \"$FRONTEND_TEST\"",
+          "buildCommand": "mkdir -p dist && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/market ./app/market && COPYFILE_DISABLE=1 tar -czf market-linux-amd64.tar.gz -C dist market && file dist/market && shasum -a 256 market-linux-amd64.tar.gz dist/market",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "market-linux-amd64.tar.gz",
+          "artifact": "87f88af954aaa3499905a95af41b43b1b5c938b444230af045a12d3ee739ba56",
+          "attempt": "market-dates-87a5adf-dce7d94-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "fail",
+          "receipt": "release-evidence/production-01/deploy.log SHA-256 234f55a9567c65c7915e11b089aa2829c645d0dd189fa8055a0ab997e5da16e7 (20:55:56 +08 dashboard/metrics HTTP 504, exit 1)",
+          "recovery": "2026-12-29 20:56:43 +08 restored both services to previous deployment. /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01/restored.txt SHA-256 d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7, release-evidence/production-01/recovery-2.log"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "unify-market-dashboard-dates",
+          "generation": 1,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE",
+          "branch": "codex/unify-market-dashboard-dates-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-market-dashboard-dates"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "unify-market-dashboard-dates",
+          "generation": 2,
+          "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "path": "/Users/agoxq/.codex/worktrees/ql-dates-funds-1229/QuantLab-FE",
+          "branch": "codex/unify-market-dashboard-dates-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-market-dashboard-dates",
+          "reason": "确认更新前后端基线，保留已上线的分页功能，重新复测打包，继续准备上线。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "0a6b3445eca86abdda095b40e28c0bb430159b60",
+          "tree": "354d07ae8eb5ae6ab4abc66b520b549213e882b4",
+          "digest": "6215d442a561a834bb85b60a86369661207131d3e2249f64ff2a5ba402cb19f6",
+          "generation": 1,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-0a6b344-1-test",
+          "run": 1
+        },
+        {
+          "commit": "0a6b3445eca86abdda095b40e28c0bb430159b60",
+          "tree": "354d07ae8eb5ae6ab4abc66b520b549213e882b4",
+          "digest": "6215d442a561a834bb85b60a86369661207131d3e2249f64ff2a5ba402cb19f6",
+          "generation": 1,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-0a6b344-2-build",
+          "run": 2
+        },
+        {
+          "commit": "dce7d94811c9b1ad756be97338772928a5109968",
+          "tree": "0dd14658e11392c18b441b74dd3dcea5cde834fa",
+          "digest": "d8a03726b4b7d9f7c834869ce3781bce98f041e02653aaf173a33b38d299187c",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-dce7d94-3-test",
+          "run": 3
+        },
+        {
+          "commit": "dce7d94811c9b1ad756be97338772928a5109968",
+          "tree": "0dd14658e11392c18b441b74dd3dcea5cde834fa",
+          "digest": "d8a03726b4b7d9f7c834869ce3781bce98f041e02653aaf173a33b38d299187c",
+          "generation": 2,
+          "path": "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-FE-unify-market-dashboard-dates-dce7d94-4-build",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "environment": "production",
+          "commit": "dce7d94811c9b1ad756be97338772928a5109968",
+          "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && npm run lint && ./node_modules/.bin/tsc --noEmit && node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/fund-rankings.browser.mjs",
+          "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && VITE_MARKET_BREADTH=true VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist . && shasum -a 256 web.tar.gz",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "web.tar.gz",
+          "artifact": "356e896345c4d74f8e3f41dddefdc4d4d9ccbb2079f9c40444141b6ce674a054",
+          "attempt": "market-dates-87a5adf-dce7d94-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "fail",
+          "receipt": "release-evidence/production-01/deploy.log SHA-256 234f55a9567c65c7915e11b089aa2829c645d0dd189fa8055a0ab997e5da16e7 (20:55:56 +08 dashboard/metrics HTTP 504, exit 1)",
+          "recovery": "2026-12-29 20:56:43 +08 restored both services to previous deployment. /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01/restored.txt SHA-256 d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7, release-evidence/production-01/recovery-2.log"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+dev previous=9103ef29cbb51d0c8e44284610381a4f00a84fad observed=9103ef29cbb51d0c8e44284610381a4f00a84fad
+ .../postgres/market_ingest/dashboard.go            |  29 ++++-
+ .../postgres/market_ingest/dashboard_dates_test.go | 121 +++++++++++++++++++++
+ 2 files changed, 147 insertions(+), 3 deletions(-)
+2afd82eaa6036f9424719b443d1a7c524446c9b0 Select the latest available sector and ETF trading dates independently
+21b6a3c2c9d596f591078af1975633988f6b4ccec0f8d57770a2cea4fab5048c  -
+dev previous=fc4f1eaf40161d151210ff0f26e128734a96cbf8 observed=fc4f1eaf40161d151210ff0f26e128734a96cbf8
+ scripts/market-overview-date.browser.mjs | 171 +++++++++++++++++++++++++++++++
+ src/pages/MarketCenter.tsx               |  96 ++++++++---------
+ src/pages/MarketFunds.tsx                |  11 +-
+ 3 files changed, 226 insertions(+), 52 deletions(-)
+558b8443d1810e6655c8e32cad8d31e96229b074 Display each market dashboard’s own trading day without pinning the latest query
+85705067b25dcc6bb18b90b8dfb8ea67a71a0d35fd31de28eb9b713e830d93b7  -

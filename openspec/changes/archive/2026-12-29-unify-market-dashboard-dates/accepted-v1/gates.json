@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "change": "unify-market-dashboard-dates",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认这 8 个看板和日期规则，继续技术设计",
+      "scope": "ae40dbe29e8dafcb1e3927aa3c30136ba40d4b2b1296b84c78f799cb378a9a58"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认方案、两项任务及基线，继续编码与测试",
+      "scope": "144eefa059297471ff87585d51e2f43fb6bd01159c3ae367500e10276c847fc5"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "这 8 个看板的日期修改验收通过，继续准备上线吧。",
+      "scope": "49b9db7cc538a8289e4c14e7aa96347e122ca76753c885e3702c29b146815ec5"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "这 8 个看板的日期修改验收通过，继续准备上线吧。",
+      "scope": "fbb53947408343df9c95d6e084d949176ddddb0d9a5f36216340fbb6cb24f37f"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1"
+    }
+  },
+  "checks": {
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "postgresql-dashboard": "pass",
+    "market-ingest-regression": "pass",
+    "go-vet": "pass",
+    "frontend-lint": "pass",
+    "frontend-typecheck": "pass",
+    "date-browser": "pass",
+    "breadth-regression": "pass",
+    "candidate-builds": "pass",
+    "snapshot-contract": "pass",
+    "preview-layout": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "environment": "local-test",
+      "commit": "8c7ac1aeb763eba97e35b36744eeabbd32b5de4b",
+      "base": "6fc66de95d705173606399f49cf39a1001117cee",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -v -count=1 ./app/market/infrastructure/postgres/market_ingest && go vet ./app/market/infrastructure/postgres/market_ingest && test -z \"$(gofmt -l ./app/market/infrastructure/postgres/market_ingest/dashboard.go ./app/market/infrastructure/postgres/market_ingest/dashboard_dates_test.go)\"",
+      "buildCommand": "go build -trimpath -o market-local ./app/market && shasum -a 256 market-local",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "market-local",
+      "artifact": "55fa4b695c6e4f0142337d3be8d58a407c2eb862333c42f4a53416b5bbbd645a"
+    },
+    "QuantLab-FE": {
+      "environment": "local-test",
+      "commit": "0a6b3445eca86abdda095b40e28c0bb430159b60",
+      "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && npm run lint && ./node_modules/.bin/tsc --noEmit && node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/breadth.browser.mjs",
+      "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && VITE_MARKET_BREADTH=true VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist . && shasum -a 256 web.tar.gz",
+      "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "web.tar.gz",
+      "artifact": "bd2ad7bc7d8e2213b23446cb6a89462b758d07256501609c7c4ab80d58bf7bee"
+    }
+  }
+}

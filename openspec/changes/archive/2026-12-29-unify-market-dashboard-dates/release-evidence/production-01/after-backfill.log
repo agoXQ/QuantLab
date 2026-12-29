@@ -1,0 +1,52 @@
+2026-12-29T20:51:04+08:00
+quantlab-market-backfill.service loaded activating auto-restart QuantLab DaoShare incremental market ingestion
+Restart=on-failure
+RestartUSec=15min
+MainPID=0
+ControlPID=0
+Result=exit-code
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 20:45:00 CST
+ExecMainExitTimestamp=Tue 2026-12-29 20:50:34 CST
+ExecMainExitTimestampMonotonic=3880240573548
+Id=quantlab-market-backfill.service
+ActiveState=activating
+SubState=auto-restart
+
+Restart=on-failure
+RestartUSec=2min
+MainPID=0
+ControlPID=0
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=n/a
+ExecMainExitTimestamp=n/a
+ExecMainExitTimestampMonotonic=0
+Id=quantlab-chart-refresh.service
+ActiveState=inactive
+SubState=dead
+NEXT                        LEFT          LAST                        PASSED       UNIT                           A
+Tue 2026-12-29 21:00:00 CST 8min left     Tue 2026-12-29 20:45:00 CST 6min ago     quantlab-market-breadth.timer  q
+Tue 2026-12-29 23:15:00 CST 2h 23min left Mon 2026-12-28 23:15:01 CST 21h ago      quantlab-chart-daily.timer     q
+Wed 2026-12-30 00:10:00 CST 3h 18min left Tue 2026-12-29 00:10:01 CST 20h ago      quantlab-chart-history.timer   q
+Wed 2026-12-30 01:15:00 CST 4h 23min left Tue 2026-12-29 01:15:00 CST 19h ago      quantlab-market-history.timer  q
+Wed 2026-12-30 15:00:00 CST 18h left      Tue 2026-12-29 15:00:01 CST 5h 51min ago quantlab-chart-repair.timer    q
+Wed 2026-12-30 20:33:22 CST 23h left      Tue 2026-12-29 20:33:01 CST 18min ago    quantlab-market-sync.timer     q
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 6min ago     quantlab-market-backfill.timer q
+
+7 timers listed.
+overview 2026-12-29 selected=2026-12-28
+turnover 2026-12-29 selected=2026-12-28
+quotes 2026-12-29 selected=2026-12-28
+sectors+detail 2026-12-29 selected=2026-12-28
+etfs+history 2026-12-29 selected=2026-12-28
+funds 2026-12-29 selected=2026-12-28
+rank 2026-12-29 concept/inflow total=318 last=32
+rank 2026-12-29 concept/outflow total=258 last=26
+rank 2026-12-29 industry/inflow total=171 last=18
+rank 2026-12-29 industry/outflow total=324 last=33
+rank 2026-12-29 region/inflow total=14 last=2
+rank 2026-12-29 region/outflow total=17 last=2
+rank 2026-12-29 stock/inflow total=2289 last=229
+rank 2026-12-29 stock/outflow total=3207 last=321
+PASS boards=8 funds-date=2026-12-29 populated=8 rank13=8 natural_empty=0 invalid=400/10001 requests=47 seconds=4.10

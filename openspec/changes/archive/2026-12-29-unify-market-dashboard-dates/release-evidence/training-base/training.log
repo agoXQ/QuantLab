@@ -1,0 +1,159 @@
+✔ 1.1 ordered unique panes, old preference and explicit zero (0.823167ms)
+✔ 1.2 classic sample (1.333083ms)
+✔ 2.1 frozen breakout, relative volume and efficiency (0.314833ms)
+✔ 2.2 volatility rank, spread and drawdown (1.155208ms)
+✔ 3.2 context invalidation and missing points (0.165042ms)
+✔ 3.4 market breadth and relative (0.057375ms)
+✔ 3.5 flow and percentiles (0.091584ms)
+✔ 3.6 sector flow and sentiment (0.035958ms)
+✔ 4.2 chips, winner, margin (0.0485ms)
+✔ 4.3 sparse events (0.100875ms)
+✔ 4.4 catalogue coverage (0.07025ms)
+✔ unchanged recursive values after prepending history (0.858542ms)
+✔ single pane 160 / 36 (0.412458ms)
+✔ single pane 216.5 / 64.2 (0.047875ms)
+✔ single pane 709 / 32 (0.0425ms)
+✔ volume axis keeps small counts and abbreviates large values (0.059416ms)
+✔ double pane fit at 446px with 26, 27 and 28px headers (0.211042ms)
+✔ double pane fit at 448px with 26, 27 and 28px headers (0.061792ms)
+✔ double pane fit at 452px with 26, 27 and 28px headers (0.920375ms)
+✔ fractional pixels never overstate available height or understate a wrapped header (0.528792ms)
+✔ resizing distributes extra space to the price and indicator panes (0.087667ms)
+✔ a short chart scrolls outside only if even one complete pane would be clipped (0.08275ms)
+✔ waits for usable measurements and leaves zero or one indicator to the existing layout (0.050791ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.349375ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.631042ms)
+✔ both numeric and string terminal statuses finish training (0.265833ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (1.294ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.178625ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.196834ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.223375ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.977
+Empty pane and 13-bar prepend PASS
+Cross-chart zoom and drag PASS
+wrapped {"height":384,"main":191,"axis":28,"panes":[{"height":114,"header":27,"top":309.1875,"net":82},{"height":163,"header":76,"top":424.1875,"net":82}]}
+training context timeout, retry, dual scales, denied, empty and stale response PASS
+Sub-chart scroll and retained selection PASS 656
+Sub-chart scroll and retained selection PASS 360
+[ 656, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'atr' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 360, 740, [ 'volume', 'atr' ], 1 ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 360, 740, [ 'volume', 'macd' ], 2, true ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 390, 844, [ 'volume', 'atr' ], 1 ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 390, 844, [ 'volume', 'macd' ], 2, true ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 697, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 697, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 977, 665, [ 'volume', 'atr' ], 1 ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 977, 665, [ 'volume', 'macd' ], 2, true ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 1366, 768, [ 'volume', 'atr' ], 1 ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+[ 1366, 768, [ 'volume', 'macd' ], 2, true ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+1366 AC-09 main PASS
+1366 AC-09 pin, move, restore PASS
+1366 orders and stage reset PASS
+390 AC-09 main PASS
+390 AC-09 pin, move, restore PASS
+390 touch PASS
+390 orders and stage reset PASS
+840/841 menu PASS
+Layout 360 {
+  graph: 461.359375,
+  head: 36,
+  label: 612.578125,
+  hands: 629.828125,
+  summary: 695.359375,
+  actions: 650.359375,
+  side: 183.640625,
+  overflow: 0
+}
+360 { rows: [ 303, 1, 128, 28 ], header: 28 }
+360 close PASS
+Layout 390 {
+  graph: 565.359375,
+  head: 36,
+  label: 716.578125,
+  hands: 733.828125,
+  summary: 799.359375,
+  actions: 754.359375,
+  side: 183.640625,
+  overflow: 0
+}
+390 { rows: [ 407, 1, 128, 28 ], header: 28 }
+390 close PASS
+Layout 656 {
+  graph: 452,
+  head: 38,
+  label: 567.546875,
+  hands: 568.203125,
+  summary: 639,
+  actions: 594,
+  side: 143,
+  overflow: 0
+}
+656 PASS
+Layout 360 {
+  graph: 461.359375,
+  head: 36,
+  label: 612.578125,
+  hands: 629.828125,
+  summary: 695.359375,
+  actions: 650.359375,
+  side: 183.640625,
+  overflow: 0
+}
+360 { rows: [ 303, 1, 128, 28 ], header: 28 }
+360 PASS
+Layout 977 {
+  graph: 512.109375,
+  head: 46,
+  label: 362,
+  hands: 383.1875,
+  summary: 585.84375,
+  actions: 470.875,
+  side: 619,
+  overflow: 0
+}
+977 PASS
+Layout 697 {
+  graph: 452,
+  head: 38,
+  label: 567.546875,
+  hands: 568.203125,
+  summary: 639,
+  actions: 594,
+  side: 143,
+  overflow: 0
+}
+697 PASS
+Layout 390 {
+  graph: 565.359375,
+  head: 36,
+  label: 716.578125,
+  hands: 733.828125,
+  summary: 799.359375,
+  actions: 754.359375,
+  side: 183.640625,
+  overflow: 0
+}
+390 { rows: [ 407, 1, 128, 28 ], header: 28 }
+390 PASS
+Layout 1366 {
+  graph: 615.109375,
+  head: 46,
+  label: 394.1875,
+  hands: 415.375,
+  summary: 663.09375,
+  actions: 522.375,
+  side: 722,
+  overflow: 0
+}
+1366 PASS
+Training browsers passed

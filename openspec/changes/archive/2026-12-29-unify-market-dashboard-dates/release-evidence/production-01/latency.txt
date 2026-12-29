@@ -1,0 +1,27 @@
+2026-12-29T20:57:53+08:00
+1.35 1.59 1.66 3/808 1966167
+MemAvailable:    1374740 kB
+SwapFree:        2543508 kB
+gateway
+2026-12-29T20:55:56 /api/v1/dashboard/metrics 504 2.309711322s
+2026-12-29T20:57:03 /api/v1/dashboard/metrics 504 2.445229317s
+2026-12-29T20:57:21 /api/v1/dashboard/metrics 504 3.426545258s
+2026-12-29T20:57:26 /api/v1/dashboard/metrics 200 3.931161213s
+2026-12-29T20:57:27 /api/v1/dashboard/metrics 200 211.843601ms
+2026-12-29T20:57:28 /api/v1/dashboard/metrics 200 230.369213ms
+2026-12-29T20:57:29 /api/v1/dashboard/metrics 200 215.286969ms
+backtest
+2026-12-29T20:55:56 slowcall GetDashboardMetrics 2005.7ms
+2026-12-29T20:57:03 slowcall GetDashboardMetrics 2014.7ms
+2026-12-29T20:57:21 slowcall GetDashboardMetrics 2157.0ms
+2026-12-29T20:57:26 slowcall GetDashboardMetrics 1993.7ms
+user
+restored 200 29
+switch 200 15
+restored 504 2
+switch 504 3
+prior 200 19
+prior 504 2
+active
+active
+active

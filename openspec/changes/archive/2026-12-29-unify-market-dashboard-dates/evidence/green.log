@@ -1,0 +1,25 @@
+✔ latest close follows the overview without pinning a date at 656px (2553.294958ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2063.230708ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1063.112042ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (2982.224208ms)
+✔ other market views ignore the cached close at 656px (1524.815709ms)
+✔ latest close follows the overview without pinning a date at 1280px (2054.44475ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (2081.507334ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1082.07825ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3002.415292ms)
+✔ other market views ignore the cached close at 1280px (1534.880792ms)
+✔ unselected dashboards show their own close at 360px (6392.854875ms)
+✔ unselected dashboards show their own close at 656px (6340.704125ms)
+✔ unselected dashboards show their own close at 1280px (6385.314625ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (3965.593084ms)
+✔ a late fund response cannot leak into another view or a manual selection (1190.9855ms)
+✔ missing dates stay empty and retries populate the active view (3892.816667ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (548.96275ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48919.163334

@@ -1,0 +1,95 @@
+Tue Dec 29 20:21:08 CST 2026
+v26.9.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 29s
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+✔ latest close follows the overview without pinning a date at 656px (16725.659292ms)
+✔ manual selection, deep link and both ways back to latest at 656px (3999.973083ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1475.198041ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (2846.064417ms)
+✔ other market views ignore the cached close at 656px (2822.812833ms)
+✔ latest close follows the overview without pinning a date at 1280px (4788.926292ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (3305.369042ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (2423.03075ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (4224.785667ms)
+✔ other market views ignore the cached close at 1280px (2836.5605ms)
+✔ unselected dashboards show their own close at 360px (22588.226667ms)
+✔ unselected dashboards show their own close at 656px (14562.739459ms)
+✔ unselected dashboards show their own close at 1280px (10567.632958ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (11587.088ms)
+✔ a late fund response cannot leak into another view or a manual selection (2961.45625ms)
+✔ missing dates stay empty and retries populate the active view (5221.407041ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (1686.409125ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (2549.950792ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121880.799833
+✔ latest close follows the overview without pinning a date at 656px (8258.311459ms)
+✔ manual selection, deep link and both ways back to latest at 656px (5556.358334ms)
+✔ an outstanding latest request cannot replace a selection at 656px (2196.711375ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3301.87575ms)
+✔ other market views ignore the cached close at 656px (3192.949667ms)
+✔ latest close follows the overview without pinning a date at 1280px (2985.178208ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (3065.893959ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (2350.908917ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3259.454875ms)
+✔ other market views ignore the cached close at 1280px (2137.079458ms)
+✔ unselected dashboards show their own close at 360px (8928.363417ms)
+✔ unselected dashboards show their own close at 656px (9703.264041ms)
+✔ unselected dashboards show their own close at 1280px (8098.380667ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (4977.708333ms)
+✔ a late fund response cannot leak into another view or a manual selection (1449.778958ms)
+✔ missing dates stay empty and retries populate the active view (3906.5665ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (1201.969125ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (1657.112625ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80399.601583
+✔ scope, exclusions and mobile (8531.337834ms)
+✔ independent trend lines (1429.497958ms)
+✔ details and return (2963.873875ms)
+✔ delayed data and snapshot conflict (3418.387666ms)
+✔ roster date 360 (3063.161209ms)
+✔ roster date 1280 (2939.481959ms)
+✔ previous close stays dated in the panel and details (1692.020583ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28535.1395
+✔ independent full rankings and layout at 1280px (10782.414542ms)
+✔ independent full rankings and layout at 656px (3260.223958ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (2488.119875ms)
+✔ category boundaries and separate page indices (3980.169958ms)
+✔ only the failed direction retries its target page (3832.004417ms)
+✔ category and date switches discard late pages and keep the selected category (3239.807167ms)
+✔ missing trade date does not send ranking requests (1293.184ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (2391.363583ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1808.375875ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (1226.507583ms)
+✔ later pages open details on the actual date and keep return links (4135.784625ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39491.773583

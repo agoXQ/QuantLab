@@ -1,0 +1,52 @@
+2026-12-29T20:34:15+08:00
+quantlab-chart-daily.service failed failed
+quantlab-chart-history.service failed failed
+quantlab-chart-repair.service failed failed
+quantlab-market-backfill.service failed failed
+quantlab-market-breadth.service failed failed
+quantlab-market-history.service failed failed
+quantlab-market-sync.service inactive dead
+quantlab-chart-daily.timer active waiting
+quantlab-chart-history.timer active waiting
+quantlab-chart-repair.timer active waiting
+quantlab-market-backfill.timer active waiting
+quantlab-market-breadth.timer active waiting
+quantlab-market-history.timer active waiting
+quantlab-market-sync.timer active waiting
+MainPID=1894018
+Result=success
+User=quantlab
+Group=quantlab
+ActiveState=active
+SubState=running
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+drwxr-xr-x 35 root     root     4096 Dec 29 20:04 /opt/quantlab/backups
+drwxr-xr-x  3 root     root     4096 Dec 29 20:05 /opt/quantlab/bin
+drwx------  2 quantlab quantlab 4096 Dec 26 00:01 /opt/quantlab/config
+-rw-------  1 root     root        0 Dec 25 23:18 /run/quantlab-install.lock
+-rw-r--r--  1 root     root        0 Dec 25 23:18 /run/quantlab-release.lock
+lrwxrwxrwx  1 root     root       56 Dec 29 20:05 /var/www/quantlab/current -> /var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01
+drwxr-xr-x 21 root     root     4096 Dec 29 20:05 /var/www/quantlab/releases
+/opt/quantlab/config/market.yaml
+/opt/quantlab/pattern-bb71b33-535e575-01.upload/market.yaml
+units
+gateway
+current
+unit
+old.json
+config-digests.json
+deployed.json
+previous-web/QuantLab_logo.jpg
+previous-web/favicon.svg
+previous-web/index.html
+previous-web/icons.svg
+old-web.sha256
+market
+timers
+127.0.0.1:8082
+active
+active
+{"status":"ok"}Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   58G  8.8G  87% /
+/dev/vda2        69G   58G  8.8G  87% /

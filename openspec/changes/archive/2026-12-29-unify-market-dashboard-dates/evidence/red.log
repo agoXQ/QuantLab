@@ -1,0 +1,198 @@
+✔ latest close follows the overview without pinning a date at 656px (2594.062125ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2067.332708ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1075.454834ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3019.256458ms)
+✔ other market views ignore the cached close at 656px (1477.293916ms)
+✔ latest close follows the overview without pinning a date at 1280px (1942.104584ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (2097.3585ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1105.806834ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (2966.701458ms)
+✔ other market views ignore the cached close at 1280px (1485.726958ms)
+✖ unselected dashboards show their own close at 360px (6399.161958ms)
+✖ unselected dashboards show their own close at 656px (6447.569292ms)
+✖ unselected dashboards show their own close at 1280px (6456.283666ms)
+✖ trend selection and clear, refresh, explicit date and reset preserve the right modes (1148.165125ms)
+✖ a late fund response cannot leak into another view or a manual selection (1259.006875ms)
+✖ missing dates stay empty and retries populate the active view (4135.76125ms)
+✖ an account snapshot supplies the date even with no watchlist symbols (539.805167ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 10
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47005.20375
+
+✖ failing tests:
+
+test at scripts/market-overview-date.browser.mjs:185:3
+✖ unselected dashboards show their own close at 360px (6399.161958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   'etfs/510300.SH/history': '',
+  +   'sectors/BK1.DC': '',
+  +   etfs: '',
+  +   funds: '',
+  +   quotes: '',
+  +   sectors: '',
+  +   turnover: ''
+  -   'etfs/510300.SH/history': '2026-12-21',
+  -   'sectors/BK1.DC': '2026-12-23',
+  -   etfs: '2026-12-22',
+  -   funds: '2026-12-25',
+  -   quotes: '2026-12-18',
+  -   sectors: '2026-12-29',
+  -   turnover: '2026-12-24'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:202:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { funds: '', turnover: '', sectors: '', 'sectors/BK1.DC': '', etfs: '', 'etfs/510300.SH/history': '', quotes: '' },
+    expected: { funds: '2026-12-25', turnover: '2026-12-24', sectors: '2026-12-29', 'sectors/BK1.DC': '2026-12-23', etfs: '2026-12-22', 'etfs/510300.SH/history': '2026-12-21', quotes: '2026-12-18' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:185:3
+✖ unselected dashboards show their own close at 656px (6447.569292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   'etfs/510300.SH/history': '',
+  +   'sectors/BK1.DC': '',
+  +   etfs: '',
+  +   funds: '',
+  +   quotes: '',
+  +   sectors: '',
+  +   turnover: ''
+  -   'etfs/510300.SH/history': '2026-12-21',
+  -   'sectors/BK1.DC': '2026-12-23',
+  -   etfs: '2026-12-22',
+  -   funds: '2026-12-25',
+  -   quotes: '2026-12-18',
+  -   sectors: '2026-12-29',
+  -   turnover: '2026-12-24'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:202:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { funds: '', turnover: '', sectors: '', 'sectors/BK1.DC': '', etfs: '', 'etfs/510300.SH/history': '', quotes: '' },
+    expected: { funds: '2026-12-25', turnover: '2026-12-24', sectors: '2026-12-29', 'sectors/BK1.DC': '2026-12-23', etfs: '2026-12-22', 'etfs/510300.SH/history': '2026-12-21', quotes: '2026-12-18' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:185:3
+✖ unselected dashboards show their own close at 1280px (6456.283666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   'etfs/510300.SH/history': '',
+  +   'sectors/BK1.DC': '',
+  +   etfs: '',
+  +   funds: '',
+  +   quotes: '',
+  +   sectors: '',
+  +   turnover: ''
+  -   'etfs/510300.SH/history': '2026-12-21',
+  -   'sectors/BK1.DC': '2026-12-23',
+  -   etfs: '2026-12-22',
+  -   funds: '2026-12-25',
+  -   quotes: '2026-12-18',
+  -   sectors: '2026-12-29',
+  -   turnover: '2026-12-24'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:202:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { funds: '', turnover: '', sectors: '', 'sectors/BK1.DC': '', etfs: '', 'etfs/510300.SH/history': '', quotes: '' },
+    expected: { funds: '2026-12-25', turnover: '2026-12-24', sectors: '2026-12-29', 'sectors/BK1.DC': '2026-12-23', etfs: '2026-12-22', 'etfs/510300.SH/history': '2026-12-21', quotes: '2026-12-18' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:207:1
+✖ trend selection and clear, refresh, explicit date and reset preserve the right modes (1148.165125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2026-12-25'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:217:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2026-12-25',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:237:1
+✖ a late fund response cannot leak into another view or a manual selection (1259.006875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2026-12-29'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:256:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2026-12-29',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:260:1
+✖ missing dates stay empty and retries populate the active view (4135.76125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2026-12-25'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:277:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2026-12-25',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/market-overview-date.browser.mjs:280:1
+✖ an account snapshot supplies the date even with no watchlist symbols (539.805167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== '2026-12-22'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab-FE/scripts/market-overview-date.browser.mjs:290:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: '2026-12-22',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

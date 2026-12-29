@@ -1,0 +1,75 @@
+2026-12-29 11:37:55 UTC
+/Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab
+da1ed5a10bd4d6cfc6812373f39f95588df039d4601549970a92b31dfb828258  ./app/market/infrastructure/postgres/market_ingest/dashboard.go
+056fb75fdf9ec7ac5d46eef044e51aa2c22504e363bfc2893ca9e4e0eab71b7c  ./app/market/infrastructure/postgres/market_ingest/dashboard_dates_test.go
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+go test -v -count=1 ./app/market/infrastructure/postgres/market_ingest
+=== RUN   TestChartRevision
+--- PASS: TestChartRevision (0.16s)
+=== RUN   TestCombinedChartWindow
+    chart_test.go:197: 250-day p95 50.7375ms
+--- PASS: TestCombinedChartWindow (2.99s)
+=== RUN   TestChartMemberDates
+--- PASS: TestChartMemberDates (0.00s)
+=== RUN   TestChartProjection
+--- PASS: TestChartProjection (0.00s)
+=== RUN   TestMarketFlowBound
+--- PASS: TestMarketFlowBound (0.00s)
+=== RUN   TestChartMarketRules
+--- PASS: TestChartMarketRules (0.00s)
+=== RUN   TestChartFlowMemberWindow
+--- PASS: TestChartFlowMemberWindow (0.00s)
+=== RUN   TestDashboardTradingDates
+=== RUN   TestDashboardTradingDates/empty_sectors
+=== RUN   TestDashboardTradingDates/empty_sector
+=== RUN   TestDashboardTradingDates/empty_ETFs
+=== RUN   TestDashboardTradingDates/latest_sector_list
+=== RUN   TestDashboardTradingDates/latest_by_code
+=== RUN   TestDashboardTradingDates/unknown_code
+=== RUN   TestDashboardTradingDates/latest_eligible_ETFs
+=== RUN   TestDashboardTradingDates/filter_after_date
+=== RUN   TestDashboardTradingDates/explicit_sector_day
+=== RUN   TestDashboardTradingDates/explicit_ETF_day
+=== RUN   TestDashboardTradingDates/empty_requested_sector_list
+=== RUN   TestDashboardTradingDates/empty_requested_sector
+=== RUN   TestDashboardTradingDates/empty_requested_ETFs
+--- PASS: TestDashboardTradingDates (0.07s)
+    --- PASS: TestDashboardTradingDates/empty_sectors (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_ETFs (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_sector_list (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_by_code (0.00s)
+    --- PASS: TestDashboardTradingDates/unknown_code (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_eligible_ETFs (0.00s)
+    --- PASS: TestDashboardTradingDates/filter_after_date (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_sector_day (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_ETF_day (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector_list (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_ETFs (0.00s)
+=== RUN   TestParseMinutesUsesFieldNamesAndSorts
+--- PASS: TestParseMinutesUsesFieldNamesAndSorts (0.00s)
+=== RUN   TestMonthPublishing
+--- PASS: TestMonthPublishing (0.12s)
+=== RUN   TestMonthUnproven
+--- PASS: TestMonthUnproven (0.04s)
+=== RUN   TestMonthRead
+--- PASS: TestMonthRead (0.08s)
+=== RUN   TestMonthInterruption
+--- PASS: TestMonthInterruption (0.06s)
+=== RUN   TestResearchCalendarAndAdjustedReturns
+--- PASS: TestResearchCalendarAndAdjustedReturns (0.08s)
+=== RUN   TestHistoricalDayReplacementIsAtomic
+--- PASS: TestHistoricalDayReplacementIsAtomic (0.03s)
+=== RUN   TestExpandedDailyFieldsReplaceOldCheckpoints
+--- PASS: TestExpandedDailyFieldsReplaceOldCheckpoints (0.02s)
+=== RUN   TestDailyPublicationKeepsCommittedRevisions
+--- PASS: TestDailyPublicationKeepsCommittedRevisions (0.03s)
+=== RUN   TestDailyPublicationVisibilityCoverageAndRollback
+--- PASS: TestDailyPublicationVisibilityCoverageAndRollback (0.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	3.995s
+go vet ./app/market/infrastructure/postgres/market_ingest
+Verify gofmt dashboard.go dashboard_dates_test.go
+All checks passed
+Temporary Postgres stopped

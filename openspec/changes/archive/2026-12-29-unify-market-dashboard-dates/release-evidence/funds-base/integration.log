@@ -1,0 +1,28 @@
+Test export /Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/runs/QuantLab-unify-market-dashboard-dates-87a5adf-8-test
+Temporary instance /private/tmp/ql-dates-FQyxOW
+20:27  up 90 days, 22:21, 2 users, load averages: 33.29 29.92 27.61
+2026-12-29 20:27:13 CST
+waiting for server to start.... done
+server started
+PostgreSQL 16.16 on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.5), 64-bit
+=== RUN   TestFundRankingsBrowserRPC
+=== RUN   TestFundRankingsBrowser
+✔ database through gateway and gRPC (4875.192167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6227.127125
+--- PASS: TestFundRankingsBrowser (6.41s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	7.567s
+--- PASS: TestFundRankingsBrowserRPC (31.26s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	32.405s
+waiting for server to shut down...... done
+server stopped
+Isolated test instance stopped
+20:28  up 90 days, 22:22, 2 users, load averages: 27.15 29.09 27.49

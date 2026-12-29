@@ -1,0 +1,12 @@
+Tue Dec 29 20:21:30 CST 2026
+go version go1.25.0 darwin/arm64
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+dist/market: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=8157e7bb2625776bab5c5215c1d67fc094430466, with debug_info, not stripped
+87f88af954aaa3499905a95af41b43b1b5c938b444230af045a12d3ee739ba56  market-linux-amd64.tar.gz
+e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e  dist/market
+e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e  -
+dist/market: go1.25.0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

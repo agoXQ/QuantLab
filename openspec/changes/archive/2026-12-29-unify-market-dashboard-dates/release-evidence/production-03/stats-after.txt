@@ -1,0 +1,52 @@
+2026-12-29T21:47:40+08:00
+Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on
+/dev/disk3s5   482746452 430970308  12107868    98% 5618458 121078680    4%   /System/Volumes/Data
+2026-12-29T21:47:41+08:00
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda2      73859022848 62116937728 8611766272  88% /
+/dev/vda2      73859022848 62116937728 8611766272  88% /
+quantlab@backtest.service loaded active running
+quantlab@billing.service loaded active running
+quantlab@community.service loaded active running
+quantlab@formula.service loaded active running
+quantlab@gateway.service loaded active running
+quantlab@market.service loaded active running
+quantlab@notification.service loaded active running
+quantlab@portfolio.service loaded active running
+quantlab@ranking.service loaded active running
+quantlab@strategy.service loaded active running
+quantlab@training.service loaded active running
+quantlab@user.service loaded active running
+MainPID=4014528
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-28 16:53:46 CST
+ActiveState=active
+SubState=running
+Tue 2026-12-29 21:47:50 CST 9s left       Tue 2026-12-29 21:47:35 CST 5s ago       quantlab-backtests.timer              quantlab-
+Tue 2026-12-29 21:48:00 CST 18s left      Tue 2026-12-29 21:46:00 CST 1min 41s ago quantlab-alert-freshness.timer        quantlab-
+Tue 2026-12-29 21:50:00 CST 2min 18s left Tue 2026-12-29 21:45:00 CST 2min 41s ago quantlab-observability-snapshot.timer quantlab-
+Tue 2026-12-29 22:00:00 CST 12min left    Tue 2026-12-29 21:45:00 CST 2min 41s ago quantlab-market-breadth.timer         quantlab-
+Tue 2026-12-29 23:01:42 CST 1h 14min left Mon 2026-12-28 23:00:18 CST 22h ago      quantlab-external-factors.timer       quantlab-
+Tue 2026-12-29 23:15:00 CST 1h 27min left Mon 2026-12-28 23:15:01 CST 22h ago      quantlab-chart-daily.timer            quantlab-
+Wed 2026-12-30 00:10:00 CST 2h 22min left Tue 2026-12-29 00:10:01 CST 21h ago      quantlab-chart-history.timer          quantlab-
+Wed 2026-12-30 01:15:00 CST 3h 27min left Tue 2026-12-29 01:15:00 CST 20h ago      quantlab-market-history.timer         quantlab-
+Wed 2026-12-30 15:00:00 CST 17h left      Tue 2026-12-29 15:00:01 CST 6h ago       quantlab-chart-repair.timer           quantlab-
+Wed 2026-12-30 20:33:22 CST 22h left      Tue 2026-12-29 20:33:01 CST 1h 14min ago quantlab-market-sync.timer            quantlab-
+Wed 2026-12-30 20:45:00 CST 22h left      Tue 2026-12-29 20:45:00 CST 1h 2min ago  quantlab-market-backfill.timer        quantlab-
+Wed 2026-12-30 21:40:47 CST 23h left      Tue 2026-12-29 21:41:19 CST 6min ago     quantlab-verified.timer               quantlab-
+Sun 2027-01-03 20:00:33 CST 4 days left   Sun 2026-12-27 20:01:56 CST 2 days ago   quantlab-external-securities.timer    quantlab-
+Result=exit-code
+NRestarts=2
+ExecMainStartTimestamp=Tue 2026-12-29 21:30:56 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:38:07 CST
+Id=quantlab-market-backfill.service
+ActiveState=activating
+
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 21:45:00 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:45:00 CST
+Id=quantlab-market-breadth.service
+ActiveState=inactive
+absent /opt/quantlab/bin/.market-dates-2afd82e-558b844-03
+absent /var/www/quantlab/.current-market-dates-2afd82e-558b844-03

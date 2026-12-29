@@ -1,0 +1,10 @@
+1:  8c7ac1a ! 1:  7abda71 Select the latest available sector and ETF trading dates independently
+    @@ Metadata
+      ## Commit message ##
+         Select the latest available sector and ETF trading dates independently
+     
+    +    (cherry picked from commit 8c7ac1aeb763eba97e35b36744eeabbd32b5de4b)
+    +
+      ## app/market/infrastructure/postgres/market_ingest/dashboard.go ##
+     @@ app/market/infrastructure/postgres/market_ingest/dashboard.go: const sectorLabel = `
+        AND f.trade_date=p.trade_date AND f.code=p.ts_code`

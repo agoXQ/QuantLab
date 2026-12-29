@@ -1,0 +1,16 @@
+## codex/unify-market-dashboard-dates-3
+87a5adf867df9a69de8ee1304f9a97d569e6d08a
+  78 openspec
+ .../postgres/market_ingest/dashboard.go            |  29 ++++-
+ .../postgres/market_ingest/dashboard_dates_test.go | 121 +++++++++++++++++++++
+ 2 files changed, 147 insertions(+), 3 deletions(-)
+Backend script syntax OK
+## codex/unify-market-dashboard-dates-2
+dce7d94811c9b1ad756be97338772928a5109968
+ scripts/market-overview-date.browser.mjs | 171 +++++++++++++++++++++++++++++++
+ src/pages/MarketCenter.tsx               |  96 ++++++++---------
+ src/pages/MarketFunds.tsx                |  11 +-
+ 3 files changed, 226 insertions(+), 52 deletions(-)
+Web script syntax OK
+None None None {'mode': 'override', 'sources': ['.devflow/skills/deploy/SKILL.md'], 'reason': ['project']}
+None None None {'mode': 'override', 'sources': ['.devflow/skills/deploy/SKILL.md'], 'reason': ['project']}

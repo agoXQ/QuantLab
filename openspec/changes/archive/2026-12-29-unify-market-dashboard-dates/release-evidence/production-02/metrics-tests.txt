@@ -1,0 +1,10 @@
+normal PASS 3 requests
+504 at end PASS 6 requests
+504 at start PASS 4 requests
+one probe with 504 PASS 4 requests
+second 504 fails PASS 4 requests
+other 5xx PASS 1 requests
+invalid count PASS 1 requests
+business error PASS 2 requests
+bad retry PASS 3 requests
+transport failure PASS 1 requests

@@ -1,0 +1,56 @@
+2026-12-29T21:41:29+08:00
+quantlab-market-backfill.service loaded activating auto-restart QuantLab DaoShare incremental market ingestion
+Restart=on-failure
+RestartUSec=15min
+MainPID=0
+ControlPID=0
+Result=exit-code
+NRestarts=2
+ExecMainStartTimestamp=Tue 2026-12-29 21:30:56 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:38:07 CST
+ExecMainExitTimestampMonotonic=3883093650424
+Id=quantlab-market-backfill.service
+ActiveState=activating
+SubState=auto-restart
+
+Restart=no
+RestartUSec=100ms
+MainPID=0
+ControlPID=0
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 21:30:01 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:30:02 CST
+ExecMainExitTimestampMonotonic=3882608561137
+Id=quantlab-market-breadth.service
+ActiveState=inactive
+SubState=dead
+NEXT                        LEFT          LAST                        PASSED      UNIT                           AC
+Tue 2026-12-29 21:45:00 CST 3min 30s left Tue 2026-12-29 21:30:01 CST 11min ago   quantlab-market-breadth.timer  qu
+Tue 2026-12-29 23:15:00 CST 1h 33min left Mon 2026-12-28 23:15:01 CST 22h ago     quantlab-chart-daily.timer     qu
+Wed 2026-12-30 00:10:00 CST 2h 28min left Tue 2026-12-29 00:10:01 CST 21h ago     quantlab-chart-history.timer   qu
+Wed 2026-12-30 01:15:00 CST 3h 33min left Tue 2026-12-29 01:15:00 CST 20h ago     quantlab-market-history.timer  qu
+Wed 2026-12-30 15:00:00 CST 17h left      Tue 2026-12-29 15:00:01 CST 6h ago      quantlab-chart-repair.timer    qu
+Wed 2026-12-30 20:33:22 CST 22h left      Tue 2026-12-29 20:33:01 CST 1h 8min ago quantlab-market-sync.timer     qu
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 56min ago   quantlab-market-backfill.timer qu
+
+7 timers listed.
+2026-12-29T21:41:29+08:00
+quantlab-market-backfill.service loaded activating auto-restart QuantLab DaoShare incremental market ingestion
+21:32:21 dataset=daily complete=5 pending=0 failed=0
+21:32:23 dataset=index_daily complete=5 pending=0 failed=0
+21:33:12 dataset=daily_basic complete=5 pending=0 failed=0
+21:33:27 dataset=fund_daily complete=5 pending=0 failed=0
+21:33:34 dataset=etf_share_size complete=4 pending=1 failed=0
+21:33:38 dataset=dc_daily complete=5 pending=0 failed=0
+21:33:46 dataset=dc_index complete=5 pending=0 failed=0
+21:37:01 dataset=dc_member complete=5 pending=0 failed=0
+21:37:04 dataset=stock_basic reference_rows=5932
+21:37:06 dataset=etf_basic reference_rows=3980
+21:37:07 dataset=moneyflow_mkt_dc complete=5 pending=0 failed=0
+21:37:11 dataset=moneyflow_ind_dc complete=5 pending=0 failed=0
+21:37:41 dataset=moneyflow_dc complete=5 pending=0 failed=0
+21:37:52 dataset=bak_daily complete=4 pending=1 failed=0
+21:38:02 dataset=stk_limit complete=5 pending=0 failed=0
+21:38:04 dataset=stock_st complete=5 pending=0 failed=0
+21:38:07 dataset=suspend_d complete=5 pending=0 failed=0

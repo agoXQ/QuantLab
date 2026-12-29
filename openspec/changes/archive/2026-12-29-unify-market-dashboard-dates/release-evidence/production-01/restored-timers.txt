@@ -1,0 +1,40 @@
+2026-12-29T21:00:18+08:00
+quantlab-market-backfill.service loaded activating auto-restart QuantLab DaoShare incremental market ingestion
+Restart=on-failure
+RestartUSec=15min
+MainPID=0
+ControlPID=0
+Result=exit-code
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 20:45:00 CST
+ExecMainExitTimestamp=Tue 2026-12-29 20:50:34 CST
+ExecMainExitTimestampMonotonic=3880240573548
+Id=quantlab-market-backfill.service
+ActiveState=activating
+SubState=auto-restart
+
+Restart=no
+RestartUSec=100ms
+MainPID=0
+ControlPID=0
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 21:00:00 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:00:00 CST
+ExecMainExitTimestampMonotonic=3880806755146
+Id=quantlab-market-breadth.service
+ActiveState=inactive
+SubState=dead
+NEXT                        LEFT          LAST                        PASSED    UNIT                           ACTI
+Tue 2026-12-29 21:15:00 CST 14min left    Tue 2026-12-29 21:00:00 CST 18s ago   quantlab-market-breadth.timer  quan
+Tue 2026-12-29 23:15:00 CST 2h 14min left Mon 2026-12-28 23:15:01 CST 21h ago   quantlab-chart-daily.timer     quan
+Wed 2026-12-30 00:10:00 CST 3h 9min left  Tue 2026-12-29 00:10:01 CST 20h ago   quantlab-chart-history.timer   quan
+Wed 2026-12-30 01:15:00 CST 4h 14min left Tue 2026-12-29 01:15:00 CST 19h ago   quantlab-market-history.timer  quan
+Wed 2026-12-30 15:00:00 CST 17h left      Tue 2026-12-29 15:00:01 CST 6h ago    quantlab-chart-repair.timer    quan
+Wed 2026-12-30 20:33:22 CST 23h left      Tue 2026-12-29 20:33:01 CST 27min ago quantlab-market-sync.timer     quan
+Wed 2026-12-30 20:45:00 CST 23h left      Tue 2026-12-29 20:45:00 CST 15min ago quantlab-market-backfill.timer quan
+
+7 timers listed.
+healthz 200 ok 
+api/v1/markets/overview 200 0 2026-12-29
+api/v1/dashboard/metrics 200 0 

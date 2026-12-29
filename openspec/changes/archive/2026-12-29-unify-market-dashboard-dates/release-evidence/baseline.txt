@@ -1,0 +1,20 @@
+2026-12-29T19:49:23+08:00
+quantlab@market
+3d477297be6ecdb7a5001107eac88d96bc1ac459d3c854113991b4e5b1e02f8f  /proc/3325641/exe
+3d477297be6ecdb7a5001107eac88d96bc1ac459d3c854113991b4e5b1e02f8f  /opt/quantlab/bin/market
+quantlab@gateway
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /proc/3807076/exe
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /opt/quantlab/bin/gateway
+quantlab@backtest
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+quantlab-mcp
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+71b5900bb8d8d269a2763aa83fd4da3092dc05155a3e30aaac73c1c06eceed6b  deploy/production/compose.db-monitor.yaml
+64bf7a2a6acce43d5796b0271a6a372b7f5c9174dab8bd4aac6a7375a6985686  logging/compose.db-monitor.yaml
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be  backups/web-market-date-7e7b1b1-01/deployed.json
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:8082      0.0.0.0:*          
+{"status":"ok"}

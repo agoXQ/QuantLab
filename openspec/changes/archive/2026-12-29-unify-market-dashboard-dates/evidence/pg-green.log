@@ -1,0 +1,37 @@
+2026-12-29 11:37:51 UTC
+/Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab
+da1ed5a10bd4d6cfc6812373f39f95588df039d4601549970a92b31dfb828258  ./app/market/infrastructure/postgres/market_ingest/dashboard.go
+056fb75fdf9ec7ac5d46eef044e51aa2c22504e363bfc2893ca9e4e0eab71b7c  ./app/market/infrastructure/postgres/market_ingest/dashboard_dates_test.go
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+go test -v -count=1 -run '^TestDashboardTradingDates$' ./app/market/infrastructure/postgres/market_ingest
+=== RUN   TestDashboardTradingDates
+=== RUN   TestDashboardTradingDates/empty_sectors
+=== RUN   TestDashboardTradingDates/empty_sector
+=== RUN   TestDashboardTradingDates/empty_ETFs
+=== RUN   TestDashboardTradingDates/latest_sector_list
+=== RUN   TestDashboardTradingDates/latest_by_code
+=== RUN   TestDashboardTradingDates/unknown_code
+=== RUN   TestDashboardTradingDates/latest_eligible_ETFs
+=== RUN   TestDashboardTradingDates/filter_after_date
+=== RUN   TestDashboardTradingDates/explicit_sector_day
+=== RUN   TestDashboardTradingDates/explicit_ETF_day
+=== RUN   TestDashboardTradingDates/empty_requested_sector_list
+=== RUN   TestDashboardTradingDates/empty_requested_sector
+=== RUN   TestDashboardTradingDates/empty_requested_ETFs
+--- PASS: TestDashboardTradingDates (0.26s)
+    --- PASS: TestDashboardTradingDates/empty_sectors (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_ETFs (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_sector_list (0.01s)
+    --- PASS: TestDashboardTradingDates/latest_by_code (0.02s)
+    --- PASS: TestDashboardTradingDates/unknown_code (0.00s)
+    --- PASS: TestDashboardTradingDates/latest_eligible_ETFs (0.01s)
+    --- PASS: TestDashboardTradingDates/filter_after_date (0.01s)
+    --- PASS: TestDashboardTradingDates/explicit_sector_day (0.01s)
+    --- PASS: TestDashboardTradingDates/explicit_ETF_day (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector_list (0.01s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector (0.01s)
+    --- PASS: TestDashboardTradingDates/empty_requested_ETFs (0.08s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	0.711s
+Temporary Postgres stopped

@@ -1,0 +1,57 @@
+2026-12-29T20:57:17+08:00 market gateway 1963334 1894149
+2026-12-29T20:57:17+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|1
+2026-12-29T20:57:17+08:00 health b'{"status":"ok"}' 2026-12-29
+2026-12-29T20:57:17+08:00 verified rollback backup
+2026-12-29T20:56:43.918262+08:00 market-dates-87a5adf-dce7d94-01 restored
+ d6037b1920f97754c941e25063f73f3a046f445cb425eb6f72294cb4f354e6c7
+CheckResearchCoverage: historical sample ready, 1 session
+MainPID=4014528
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-28 16:53:46 CST
+ActiveState=active
+metrics HTTP 504 time 3.427537
+metrics HTTP 200 time 3.932160
+metrics HTTP 200 time 0.212747
+metrics HTTP 200 time 0.231892
+metrics HTTP 200 time 0.216057
+2026-12-29T20:57:30+08:00
+     27 /api/v1/dashboard/metrics
+      8 /backtest.BacktestService/GetDashboardMetrics
+      1 015813ms
+      1 036827ms
+      1 050904ms
+      1 056726ms
+      1 078021ms
+      1 089759ms
+      3 0ms
+      1 1.112053233s
+      1 1.141509804s
+      1 1.195034487s
+      1 1.414682543s
+      1 103407ms
+      1 108511ms
+      1 146323ms
+      1 14641ms
+      1 153854ms
+      1 170601ms
+      1 182818ms
+      1 188397ms
+      1 188798ms
+      1 195833ms
+      1 1ms
+      1 2.309711322s
+      1 2.371982234s
+      1 2.445229317s
+      1 2.892368991s
+      1 233626ms
+      1 236944ms
+      1 238906ms
+      1 239825ms
+      1 259921ms
+      3 2ms
+      1 304301ms
+      1 34788ms
+      1 351463ms
+      1 363945ms
+0
+745ccd50ea3baf2be134e235009f092f73b57d16c1a841f4d0598161c09bf4bb  -

@@ -1,0 +1,96 @@
+2026-12-29T20:56:22+08:00
+/var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01
+6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516  /opt/quantlab/bin/market
+MainPID=1963334
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 20:55:59 CST
+Id=quantlab@market.service
+ActiveState=active
+SubState=running
+
+MainPID=4014528
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-28 16:53:46 CST
+Id=quantlab@backtest.service
+ActiveState=active
+SubState=running
+
+MainPID=1894149
+NRestarts=0
+ExecMainStartTimestamp=Tue 2026-12-29 20:05:41 CST
+Id=quantlab@gateway.service
+ActiveState=active
+SubState=running
+http://127.0.0.1:8000/healthz 200 0.000590
+http://127.0.0.1/api/v1/dashboard/metrics 200 0.276748
+http://127.0.0.1/api/v1/markets/overview 503 0.000746
+200
+2026-12-29T20:54:24
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:54:29
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:55:56
+/api/v1/dashboard/metrics
+504
+2026-12-29T20:56:00
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:02
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:04
+/api/v1/dashboard/metrics
+200
+543
+2026-12-29T20:56:06
+/api/v1/dashboard/metrics
+200
+514
+2026-12-29T20:56:08
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:12
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:15
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:17
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:19
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:20
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:22
+/api/v1/dashboard/metrics
+200
+2026-12-29T20:56:23
+/api/v1/dashboard/metrics
+200
+[29/Dec/2026:20:54:05 200 local
+[29/Dec/2026:20:54:07 200 local
+[29/Dec/2026:20:54:11 200 local
+[29/Dec/2026:20:54:12 200 local
+[29/Dec/2026:20:54:16 200 local
+[29/Dec/2026:20:54:18 200 local
+[29/Dec/2026:20:54:21 200 local
+[29/Dec/2026:20:54:24 200 local
+[29/Dec/2026:20:54:29 200 local
+[29/Dec/2026:20:55:56 504 local
+[29/Dec/2026:20:56:00 200 local
+[29/Dec/2026:20:56:02 200 local
+[29/Dec/2026:20:56:04 200 local
+[29/Dec/2026:20:56:06 200 local
+[29/Dec/2026:20:56:08 200 local
+[29/Dec/2026:20:56:12 200 local
+[29/Dec/2026:20:56:15 200 local
+[29/Dec/2026:20:56:17 200 local
+[29/Dec/2026:20:56:19 200 local
+[29/Dec/2026:20:56:20 200 local
+[29/Dec/2026:20:56:22 200 local
+[29/Dec/2026:20:56:23 200 local

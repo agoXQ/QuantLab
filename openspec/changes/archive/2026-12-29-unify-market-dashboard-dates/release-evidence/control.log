@@ -1,0 +1,20 @@
+Test export /Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/control-9b496c3
+20:03  up 90 days, 21:58, 2 users, load averages: 34.59 30.58 22.15
+2026-12-29 20:03:32 CST
+waiting for server to start.... done
+server started
+PostgreSQL 16.16 on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.5), 64-bit
+20:03  up 90 days, 21:58, 2 users, load averages: 34.46 30.62 22.22
+dbf66797984fa01aa2228cdecd670668829d6512d14208d6513eb3f642941782  ./app/market/infrastructure/postgres/market_ingest/chart.go
+c4846a7fafb02227bacd8fc5d327e60b2156dcd122bd0d53135a8ef12b8e75bf  ./app/market/infrastructure/postgres/market_ingest/chart_test.go
+=== RUN   TestCombinedChartWindow
+    chart_test.go:197: 250-day p95 1.640602875s
+    chart_test.go:199: query budget exceeded
+--- FAIL: TestCombinedChartWindow (60.10s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	60.922s
+FAIL
+waiting for server to shut down...... done
+server stopped
+Isolated test instance stopped
+20:04  up 90 days, 21:59, 2 users, load averages: 37.05 32.14 23.44

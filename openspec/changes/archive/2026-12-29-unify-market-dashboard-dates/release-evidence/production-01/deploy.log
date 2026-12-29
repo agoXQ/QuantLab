@@ -1,0 +1,91 @@
+2026-12-29T20:52:49+08:00 QuantLab old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=87a5adf867df9a69de8ee1304f9a97d569e6d08a reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d
+2026-12-29T20:52:50+08:00 QuantLab prepare-release PASS 4d1d083cbd3696ec3d94ed1196988ebdec255f76c7827ab27e5d54b2c88e03fa
+2026-12-29T20:52:51+08:00 QuantLab production PASS 41be8472effc548ef00cb918c0babef304df8a42a5453f7a25176781a6094559
+2026-12-29T20:52:52+08:00 QuantLab-FE old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=dce7d94811c9b1ad756be97338772928a5109968 reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6
+2026-12-29T20:52:53+08:00 QuantLab-FE prepare-release PASS 7de2fe1d458d385266c2a0aef0f2b016b8ee1796f4c67106f2b583fbbb7d6700
+2026-12-29T20:52:53+08:00 QuantLab-FE production PASS f0dad59211914e785c0f49f24b1210b2fc8c3437a4793454f0e2bfd15b228ffa
+2026-12-29T20:52:57+08:00 OLD_READY
+2026-12-29T20:52:58+08:00 locked market-dates-87a5adf-dce7d94-01
+2026-12-29T20:53:00+08:00 verified old service, gateway, web, health, RPC, metrics 1894018 1894149
+2026-12-29T20:53:01+08:00 backtest jobs,dispatch,active workers,db transactions 3|2|1|2
+2026-12-29T20:53:03+08:00 await GATES
+2026-12-29T20:53:05+08:00 QuantLab old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=87a5adf867df9a69de8ee1304f9a97d569e6d08a reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d
+2026-12-29T20:53:06+08:00 QuantLab prepare-release PASS 4d1d083cbd3696ec3d94ed1196988ebdec255f76c7827ab27e5d54b2c88e03fa
+2026-12-29T20:53:07+08:00 QuantLab production PASS 41be8472effc548ef00cb918c0babef304df8a42a5453f7a25176781a6094559
+2026-12-29T20:53:08+08:00 QuantLab-FE old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=dce7d94811c9b1ad756be97338772928a5109968 reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6
+2026-12-29T20:53:08+08:00 QuantLab-FE prepare-release PASS 7de2fe1d458d385266c2a0aef0f2b016b8ee1796f4c67106f2b583fbbb7d6700
+2026-12-29T20:53:09+08:00 QuantLab-FE production PASS f0dad59211914e785c0f49f24b1210b2fc8c3437a4793454f0e2bfd15b228ffa
+2026-12-29T20:53:10+08:00 verified old service, gateway, web, health, RPC, metrics 1894018 1894149
+2026-12-29T20:53:14+08:00 verified backup /opt/quantlab/backups/market-dates-87a5adf-dce7d94-01 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516
+2026-12-29T20:53:14+08:00 await STREAM
+2026-12-29T20:53:28+08:00 matched package 42464764 87f88af954aaa3499905a95af41b43b1b5c938b444230af045a12d3ee739ba56
+2026-12-29T20:53:29+08:00 matched package 1362027 356e896345c4d74f8e3f41dddefdc4d4d9ccbb2079f9c40444141b6ce674a054
+2026-12-29T20:53:29+08:00 staged /var/www/quantlab/releases/market-dates-87a5adf-dce7d94-01 e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e a5f015ddd02f844b29cd3229b5f1df49f39d8e98d781d3eae44762e655474c4b 1072 88469e2a7415ae20ea18148008f4fb19b3570fa34a0764e17733fc68c10bd1b7
+2026-12-29T20:53:29+08:00 await ACTIVATE
+2026-12-29T20:53:32+08:00 QuantLab old=aa036e76fca6d45c96132a775e932aebd0a2df6d dev=aa036e76fca6d45c96132a775e932aebd0a2df6d candidate=87a5adf867df9a69de8ee1304f9a97d569e6d08a reviewed=aa036e76fca6d45c96132a775e932aebd0a2df6d
+2026-12-29T20:53:33+08:00 QuantLab prepare-release PASS 4d1d083cbd3696ec3d94ed1196988ebdec255f76c7827ab27e5d54b2c88e03fa
+2026-12-29T20:53:34+08:00 QuantLab production PASS 41be8472effc548ef00cb918c0babef304df8a42a5453f7a25176781a6094559
+2026-12-29T20:53:35+08:00 QuantLab-FE old=887c01c172367b43256f29e4f1cdbd106b032ba6 dev=887c01c172367b43256f29e4f1cdbd106b032ba6 candidate=dce7d94811c9b1ad756be97338772928a5109968 reviewed=887c01c172367b43256f29e4f1cdbd106b032ba6
+2026-12-29T20:53:36+08:00 QuantLab-FE prepare-release PASS 7de2fe1d458d385266c2a0aef0f2b016b8ee1796f4c67106f2b583fbbb7d6700
+2026-12-29T20:53:37+08:00 QuantLab-FE production PASS f0dad59211914e785c0f49f24b1210b2fc8c3437a4793454f0e2bfd15b228ffa
+2026-12-29T20:53:40+08:00 verified old service, gateway, web, health, RPC, metrics 1894018 1894149
+CheckResearchCoverage: historical sample ready, 1 session
+2026-12-29T20:53:41+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|4
+CheckResearchCoverage: historical sample ready, 1 session
+2026-12-29T20:54:24+08:00 market ready 1960227 e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e restart to checks in 40.58s
+2026-12-29T20:54:24+08:00 market journal errors 0 automatic restarts 0
+2026-12-29T20:54:24+08:00 backtest jobs,dispatch,active workers,db transactions 3|1|2|3
+overview 2026-12-29 selected=2026-12-28
+turnover 2026-12-29 selected=2026-12-28
+quotes 2026-12-29 selected=2026-12-28
+sectors+detail 2026-12-29 selected=2026-12-28
+etfs+history 2026-12-29 selected=2026-12-28
+funds 2026-12-29 selected=2026-12-28
+rank 2026-12-29 concept/inflow total=318 last=32
+rank 2026-12-29 concept/outflow total=258 last=26
+rank 2026-12-29 industry/inflow total=171 last=18
+rank 2026-12-29 industry/outflow total=324 last=33
+rank 2026-12-29 region/inflow total=14 last=2
+rank 2026-12-29 region/outflow total=17 last=2
+rank 2026-12-29 stock/inflow total=2289 last=229
+rank 2026-12-29 stock/outflow total=3207 last=321
+PASS boards=8 funds-date=2026-12-29 populated=8 rank13=8 natural_empty=0 invalid=400/10001 requests=47 seconds=3.67
+2026-12-29T20:54:28+08:00 web active /var/www/quantlab/releases/market-dates-87a5adf-dce7d94-01
+2026-12-29T20:54:29+08:00 await VERIFIED
+2026-12-29T20:55:46+08:00 browser 1366px and 360px and pre-switch tab PASS
+2026-12-29T20:55:53+08:00 verify-web.sh Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+2026-12-29T20:55:53+08:00 public HTTPS health and entry hashes checked
+2026-12-29T20:55:56+08:00 STOP RuntimeError HTTP /api/v1/dashboard/metrics 22
+CheckResearchCoverage: historical sample ready, 1 session
+2026-12-29T20:56:42+08:00 market ready 1963334 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 restart to checks in 44.87s
+2026-12-29T20:56:42+08:00 market journal errors 0 automatic restarts 0
+overview 2026-12-29 selected=2026-12-28
+turnover 2026-12-29 selected=2026-12-28
+quotes 2026-12-29 selected=2026-12-28
+sectors+detail 2026-12-29 selected=2026-12-28
+etfs+history 2026-12-29 selected=2026-12-28
+funds 2026-12-29 selected=2026-12-28
+rank 2026-12-29 concept/inflow total=318 last=32
+rank 2026-12-29 concept/outflow total=258 last=26
+rank 2026-12-29 industry/inflow total=171 last=18
+rank 2026-12-29 industry/outflow total=324 last=33
+rank 2026-12-29 region/inflow total=14 last=2
+rank 2026-12-29 region/outflow total=17 last=2
+rank 2026-12-29 stock/inflow total=2289 last=229
+rank 2026-12-29 stock/outflow total=3207 last=321
+PASS boards=8 funds-date=2026-12-29 populated=8 rank13=8 natural_empty=0 invalid=400/10001 requests=47 seconds=0.93
+2026-12-29T20:56:43+08:00 ROLLED BACK 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/production/deploy.py", line 126, in <module>
+    if __name__=='__main__':launch()
+  File "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/production/deploy.py", line 113, in launch
+    require(remote.wait(timeout=20)==0 and passed,'deployment did not confirm success')
+  File "/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/production/deploy.py", line 22, in require
+    if not ok:raise RuntimeError(m)
+RuntimeError: deployment did not confirm success

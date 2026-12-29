@@ -1,0 +1,35 @@
+=== RUN   TestChartContract
+--- PASS: TestChartContract (0.00s)
+=== RUN   TestFundRankingsValidation
+--- PASS: TestFundRankingsValidation (0.00s)
+=== RUN   TestFundRankingsRPC
+=== RUN   TestFundRankingsRPC/industry/inflow
+=== RUN   TestFundRankingsRPC/industry/outflow
+=== RUN   TestFundRankingsRPC/concept/inflow
+=== RUN   TestFundRankingsRPC/concept/outflow
+=== RUN   TestFundRankingsRPC/region/inflow
+=== RUN   TestFundRankingsRPC/region/outflow
+=== RUN   TestFundRankingsRPC/stock/inflow
+=== RUN   TestFundRankingsRPC/stock/outflow
+--- PASS: TestFundRankingsRPC (0.04s)
+    --- PASS: TestFundRankingsRPC/industry/inflow (0.00s)
+    --- PASS: TestFundRankingsRPC/industry/outflow (0.00s)
+    --- PASS: TestFundRankingsRPC/concept/inflow (0.00s)
+    --- PASS: TestFundRankingsRPC/concept/outflow (0.00s)
+    --- PASS: TestFundRankingsRPC/region/inflow (0.00s)
+    --- PASS: TestFundRankingsRPC/region/outflow (0.00s)
+    --- PASS: TestFundRankingsRPC/stock/inflow (0.00s)
+    --- PASS: TestFundRankingsRPC/stock/outflow (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	0.834s
+=== RUN   TestFundRankingsInvalidPage
+--- PASS: TestFundRankingsInvalidPage (0.00s)
+=== RUN   TestFundRankingsRouting
+--- PASS: TestFundRankingsRouting (0.00s)
+=== RUN   TestFundRankingsErrors
+--- PASS: TestFundRankingsErrors (0.00s)
+=== RUN   TestFundRankingsExistingRoutes
+--- PASS: TestFundRankingsExistingRoutes (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	0.746s
+Funds rankings checked (6 tests, 8 RPC subtests), chart contract and go vet passed

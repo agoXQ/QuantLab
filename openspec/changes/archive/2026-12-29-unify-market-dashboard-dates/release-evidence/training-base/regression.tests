@@ -1,0 +1,353 @@
+go test -count=1 -p 1 -v -timeout 120s -overlay=/Users/agoxq/Documents/Codex/2026-12-29/new-chat-2/work/dates/v4/regression.overlay.json -run ^TestMarketCoverageHandlerRegression$ ./app/market/internal/server
+=== RUN   TestMarketCoverageHandlerRegression
+--- PASS: TestMarketCoverageHandlerRegression (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	0.668s
+go test -count=1 -p 1 -v -timeout 180s -run ^Test(Coverage|DailyWindow|RawDaily|ClipOpening|PackedCursor|ColdPacking|CompactExact|WarmSQLParity|WarmLimitMemory) ./app/market/infrastructure/postgres
+=== RUN   TestColdPacking
+--- PASS: TestColdPacking (0.00s)
+=== RUN   TestPackedCursor
+--- PASS: TestPackedCursor (0.00s)
+=== RUN   TestCoveragePackedSlices
+--- PASS: TestCoveragePackedSlices (0.11s)
+=== RUN   TestCoveragePackedGuard
+--- PASS: TestCoveragePackedGuard (0.05s)
+=== RUN   TestCoveragePackedRevision
+--- PASS: TestCoveragePackedRevision (0.03s)
+=== RUN   TestCoverageSizes
+--- PASS: TestCoverageSizes (0.00s)
+=== RUN   TestCoveragePackedPlan
+--- PASS: TestCoveragePackedPlan (0.03s)
+=== RUN   TestCoveragePartialFailure
+=== RUN   TestCoveragePartialFailure/sink
+=== RUN   TestCoveragePartialFailure/cancel
+--- PASS: TestCoveragePartialFailure (0.03s)
+    --- PASS: TestCoveragePartialFailure/sink (0.01s)
+    --- PASS: TestCoveragePartialFailure/cancel (0.01s)
+=== RUN   TestCoverageCursorFailure
+=== RUN   TestCoverageCursorFailure/next
+=== RUN   TestCoverageCursorFailure/close
+--- PASS: TestCoverageCursorFailure (0.01s)
+    --- PASS: TestCoverageCursorFailure/next (0.01s)
+    --- PASS: TestCoverageCursorFailure/close (0.01s)
+=== RUN   TestCoveragePackedSettings
+=== RUN   TestCoveragePackedSettings/on
+=== RUN   TestCoveragePackedSettings/off
+--- PASS: TestCoveragePackedSettings (0.05s)
+    --- PASS: TestCoveragePackedSettings/on (0.03s)
+    --- PASS: TestCoveragePackedSettings/off (0.03s)
+=== RUN   TestCoverageOneReducer
+--- PASS: TestCoverageOneReducer (0.02s)
+=== RUN   TestCoverageRawEquivalent
+--- PASS: TestCoverageRawEquivalent (0.12s)
+=== RUN   TestCoverageRawCancel
+--- PASS: TestCoverageRawCancel (0.01s)
+=== RUN   TestCoverageRawSlots
+--- PASS: TestCoverageRawSlots (0.00s)
+=== RUN   TestCoverageCodeSets
+--- PASS: TestCoverageCodeSets (0.01s)
+=== RUN   TestCoverageScanScale
+    coverage_scan_test.go:83: requires explicit opt-in
+--- SKIP: TestCoverageScanScale (0.00s)
+=== RUN   TestCoverageCompatibility
+--- PASS: TestCoverageCompatibility (0.01s)
+=== RUN   TestCoverageSource
+=== RUN   TestCoverageSource/codes=3/long=false
+=== RUN   TestCoverageSource/codes=999/long=false
+=== RUN   TestCoverageSource/codes=999/long=true
+=== RUN   TestCoverageSource/codes=1000/long=false
+--- PASS: TestCoverageSource (5.02s)
+    --- PASS: TestCoverageSource/codes=3/long=false (0.00s)
+    --- PASS: TestCoverageSource/codes=999/long=false (0.00s)
+    --- PASS: TestCoverageSource/codes=999/long=true (5.01s)
+    --- PASS: TestCoverageSource/codes=1000/long=false (0.01s)
+=== RUN   TestCoverageRawReservation
+--- PASS: TestCoverageRawReservation (0.01s)
+=== RUN   TestCoverageRawBudget
+--- PASS: TestCoverageRawBudget (0.00s)
+=== RUN   TestCoverageRawBudgetFallback
+--- PASS: TestCoverageRawBudgetFallback (0.03s)
+=== RUN   TestDailyWindowQuery
+=== RUN   TestDailyWindowQuery/leap-day-limit
+=== RUN   TestDailyWindowQuery/under-limit
+=== RUN   TestDailyWindowQuery/over-limit
+=== RUN   TestDailyWindowQuery/implicit-limit
+=== RUN   TestDailyWindowQuery/non-day
+=== RUN   TestDailyWindowQuery/implicit-period
+=== RUN   TestDailyWindowQuery/all-versions
+=== RUN   TestDailyWindowQuery/open-start
+=== RUN   TestDailyWindowQuery/open-end
+=== RUN   TestDailyWindowQuery/non-midnight
+=== RUN   TestDailyWindowQuery/ambiguous-zone
+=== RUN   TestDailyWindowQuery/missing
+=== RUN   TestDailyWindowQuery/view
+=== RUN   TestDailyWindowQuery/partial-index
+=== RUN   TestDailyWindowQuery/expression-index
+=== RUN   TestDailyWindowQuery/deferrable
+=== RUN   TestDailyWindowQuery/duplicates
+=== RUN   TestDailyWindowQuery/stronger-key
+=== RUN   TestDailyWindowQuery/inherited
+=== RUN   TestDailyWindowQuery/timestamp
+--- PASS: TestDailyWindowQuery (0.02s)
+    --- PASS: TestDailyWindowQuery/leap-day-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/under-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/over-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/implicit-limit (0.00s)
+    --- PASS: TestDailyWindowQuery/non-day (0.00s)
+    --- PASS: TestDailyWindowQuery/implicit-period (0.00s)
+    --- PASS: TestDailyWindowQuery/all-versions (0.00s)
+    --- PASS: TestDailyWindowQuery/open-start (0.00s)
+    --- PASS: TestDailyWindowQuery/open-end (0.00s)
+    --- PASS: TestDailyWindowQuery/non-midnight (0.00s)
+    --- PASS: TestDailyWindowQuery/ambiguous-zone (0.00s)
+    --- PASS: TestDailyWindowQuery/missing (0.00s)
+    --- PASS: TestDailyWindowQuery/view (0.00s)
+    --- PASS: TestDailyWindowQuery/partial-index (0.00s)
+    --- PASS: TestDailyWindowQuery/expression-index (0.00s)
+    --- PASS: TestDailyWindowQuery/deferrable (0.00s)
+    --- PASS: TestDailyWindowQuery/duplicates (0.00s)
+    --- PASS: TestDailyWindowQuery/stronger-key (0.00s)
+    --- PASS: TestDailyWindowQuery/inherited (0.00s)
+    --- PASS: TestDailyWindowQuery/timestamp (0.00s)
+=== RUN   TestDailyWindowPlan
+    daily_window_test.go:173: ranked=false observed=false table scans=1 WindowAgg loops=0 rows=0
+    daily_window_test.go:173: ranked=false observed=true table scans=1 WindowAgg loops=0 rows=0
+    daily_window_test.go:173: ranked=true observed=false table scans=1 WindowAgg loops=1 rows=60
+    daily_window_test.go:173: ranked=true observed=true table scans=1 WindowAgg loops=1 rows=60
+--- PASS: TestDailyWindowPlan (0.01s)
+=== RUN   TestDailyWindowBounds
+--- PASS: TestDailyWindowBounds (0.00s)
+=== RUN   TestDailyWindowErrors
+--- PASS: TestDailyWindowErrors (0.01s)
+=== RUN   TestClipOpeningPreservesTupleOrder
+--- PASS: TestClipOpeningPreservesTupleOrder (0.00s)
+=== RUN   TestRawDailyProofAndPlan
+--- PASS: TestRawDailyProofAndPlan (0.02s)
+=== RUN   TestRawDailyOmittedColumns
+--- PASS: TestRawDailyOmittedColumns (0.01s)
+=== RUN   TestRawDailyStreamErrors
+--- PASS: TestRawDailyStreamErrors (0.01s)
+=== RUN   TestWarmLimitMemory
+    warm_limits_test.go:60: live heap delta 10960696 elapsed 194.203333ms
+--- PASS: TestWarmLimitMemory (0.19s)
+=== RUN   TestCompactExact
+--- PASS: TestCompactExact (0.00s)
+=== RUN   TestWarmSQLParity
+--- PASS: TestWarmSQLParity (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	6.299s
+go test -count=1 -p 1 -v -timeout 180s ./app/backtest/infrastructure/frozen ./pkg/replaymetrics
+=== RUN   TestClippedOpeningEvidence
+=== RUN   TestClippedOpeningEvidence/29
+=== RUN   TestClippedOpeningEvidence/30
+=== RUN   TestClippedOpeningEvidence/31
+=== RUN   TestClippedOpeningEvidence/32
+=== RUN   TestClippedOpeningEvidence/60
+=== RUN   TestClippedOpeningEvidence/62
+--- PASS: TestClippedOpeningEvidence (0.05s)
+    --- PASS: TestClippedOpeningEvidence/29 (0.01s)
+    --- PASS: TestClippedOpeningEvidence/30 (0.01s)
+    --- PASS: TestClippedOpeningEvidence/31 (0.01s)
+    --- PASS: TestClippedOpeningEvidence/32 (0.01s)
+    --- PASS: TestClippedOpeningEvidence/60 (0.00s)
+    --- PASS: TestClippedOpeningEvidence/62 (0.00s)
+=== RUN   TestPreparedOpening
+=== RUN   TestPreparedOpening/1
+=== RUN   TestPreparedOpening/1000
+--- PASS: TestPreparedOpening (0.02s)
+    --- PASS: TestPreparedOpening/1 (0.00s)
+    --- PASS: TestPreparedOpening/1000 (0.01s)
+=== RUN   TestDaySpoolChecksAndCleanup
+--- PASS: TestDaySpoolChecksAndCleanup (0.00s)
+=== RUN   TestPreparedSourceReplay
+--- PASS: TestPreparedSourceReplay (0.04s)
+=== RUN   TestPreparedGroupPublication
+--- PASS: TestPreparedGroupPublication (0.04s)
+=== RUN   TestPreparedRejectsChangedSelection
+=== RUN   TestPreparedRejectsChangedSelection/sample
+=== RUN   TestPreparedRejectsChangedSelection/proof
+--- PASS: TestPreparedRejectsChangedSelection (0.03s)
+    --- PASS: TestPreparedRejectsChangedSelection/sample (0.00s)
+    --- PASS: TestPreparedRejectsChangedSelection/proof (0.00s)
+=== RUN   TestPreparedRejectsDamagedOutput
+--- PASS: TestPreparedRejectsDamagedOutput (0.03s)
+=== RUN   TestPreparedSupplementAndCancellation
+--- PASS: TestPreparedSupplementAndCancellation (0.04s)
+=== RUN   TestOverlappingMarketReads
+--- PASS: TestOverlappingMarketReads (0.07s)
+=== RUN   TestDecodeMovement
+--- PASS: TestDecodeMovement (0.00s)
+=== RUN   TestFrozenReplayWindowCapability
+--- PASS: TestFrozenReplayWindowCapability (0.00s)
+=== RUN   TestDecodeStats
+--- PASS: TestDecodeStats (0.00s)
+=== RUN   TestSegmentAdmission
+=== RUN   TestSegmentAdmission/empty
+=== RUN   TestSegmentAdmission/one
+=== RUN   TestSegmentAdmission/two
+=== RUN   TestSegmentAdmission/three
+=== RUN   TestSegmentAdmission/four
+=== RUN   TestSegmentAdmission/warmup
+=== RUN   TestSegmentAdmission/short
+=== RUN   TestSegmentAdmission/exact
+=== RUN   TestSegmentAdmission/busy
+=== RUN   TestSegmentAdmission/notOwner
+=== RUN   TestSegmentAdmission/duplicate
+=== RUN   TestSegmentAdmission/pool
+=== RUN   TestSegmentAdmission/disabled
+=== RUN   TestSegmentAdmission/slow
+=== RUN   TestSegmentAdmission/reordered
+=== RUN   TestSegmentAdmission/subset
+--- PASS: TestSegmentAdmission (0.01s)
+    --- PASS: TestSegmentAdmission/empty (0.00s)
+    --- PASS: TestSegmentAdmission/one (0.00s)
+    --- PASS: TestSegmentAdmission/two (0.00s)
+    --- PASS: TestSegmentAdmission/three (0.00s)
+    --- PASS: TestSegmentAdmission/four (0.00s)
+    --- PASS: TestSegmentAdmission/warmup (0.00s)
+    --- PASS: TestSegmentAdmission/short (0.00s)
+    --- PASS: TestSegmentAdmission/exact (0.00s)
+    --- PASS: TestSegmentAdmission/busy (0.00s)
+    --- PASS: TestSegmentAdmission/notOwner (0.00s)
+    --- PASS: TestSegmentAdmission/duplicate (0.00s)
+    --- PASS: TestSegmentAdmission/pool (0.00s)
+    --- PASS: TestSegmentAdmission/disabled (0.00s)
+    --- PASS: TestSegmentAdmission/slow (0.00s)
+    --- PASS: TestSegmentAdmission/reordered (0.00s)
+    --- PASS: TestSegmentAdmission/subset (0.00s)
+=== RUN   TestSegmentCharge
+--- PASS: TestSegmentCharge (0.00s)
+=== RUN   TestSegmentMerge
+--- PASS: TestSegmentMerge (0.00s)
+=== RUN   TestSegmentSparseAndScratch
+--- PASS: TestSegmentSparseAndScratch (0.00s)
+=== RUN   TestSegmentCarryAndFallback
+=== RUN   TestSegmentCarryAndFallback/crossPage
+=== RUN   TestSegmentCarryAndFallback/split
+=== RUN   TestSegmentCarryAndFallback/mixed
+=== RUN   TestSegmentCarryAndFallback/reverse
+=== RUN   TestSegmentCarryAndFallback/disabled
+=== RUN   TestSegmentCarryAndFallback/changed
+--- PASS: TestSegmentCarryAndFallback (0.01s)
+    --- PASS: TestSegmentCarryAndFallback/crossPage (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/split (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/mixed (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/reverse (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/disabled (0.00s)
+    --- PASS: TestSegmentCarryAndFallback/changed (0.00s)
+=== RUN   TestSegmentDirectFallback
+=== RUN   TestSegmentDirectFallback/split
+=== RUN   TestSegmentDirectFallback/mixed
+=== RUN   TestSegmentDirectFallback/reverse
+--- PASS: TestSegmentDirectFallback (0.00s)
+    --- PASS: TestSegmentDirectFallback/split (0.00s)
+    --- PASS: TestSegmentDirectFallback/mixed (0.00s)
+    --- PASS: TestSegmentDirectFallback/reverse (0.00s)
+=== RUN   TestSegmentFailures
+=== RUN   TestSegmentFailures/missing
+=== RUN   TestSegmentFailures/digest
+=== RUN   TestSegmentFailures/checksum
+=== RUN   TestSegmentFailures/cancelBeforeEOF
+=== RUN   TestSegmentFailures/cancelDuringDrain
+--- PASS: TestSegmentFailures (0.00s)
+    --- PASS: TestSegmentFailures/missing (0.00s)
+    --- PASS: TestSegmentFailures/digest (0.00s)
+    --- PASS: TestSegmentFailures/checksum (0.00s)
+    --- PASS: TestSegmentFailures/cancelBeforeEOF (0.00s)
+    --- PASS: TestSegmentFailures/cancelDuringDrain (0.00s)
+=== RUN   TestSegmentStreamClose
+--- PASS: TestSegmentStreamClose (0.00s)
+=== RUN   TestSegmentConcurrentBudget
+--- PASS: TestSegmentConcurrentBudget (0.00s)
+=== RUN   TestSegmentMixedSpare
+--- PASS: TestSegmentMixedSpare (0.01s)
+=== RUN   TestSegmentDecodeCounters
+--- PASS: TestSegmentDecodeCounters (0.00s)
+=== RUN   TestStagedFileLifetime
+--- PASS: TestStagedFileLifetime (0.04s)
+=== RUN   TestFrozenMarket
+--- PASS: TestFrozenMarket (0.05s)
+=== RUN   TestPublishChecksConflictingWriter
+=== RUN   TestPublishChecksConflictingWriter/commit
+=== RUN   TestPublishChecksConflictingWriter/rollback
+=== RUN   TestPublishChecksConflictingWriter/corrupt
+--- PASS: TestPublishChecksConflictingWriter (0.02s)
+    --- PASS: TestPublishChecksConflictingWriter/commit (0.01s)
+    --- PASS: TestPublishChecksConflictingWriter/rollback (0.00s)
+    --- PASS: TestPublishChecksConflictingWriter/corrupt (0.00s)
+=== RUN   TestWindowInvalidDigestAndInterruptedRead
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/busy
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/closed
+=== RUN   TestWindowInvalidDigestAndInterruptedRead/malformed
+--- PASS: TestWindowInvalidDigestAndInterruptedRead (0.02s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/busy (0.01s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/closed (0.01s)
+    --- PASS: TestWindowInvalidDigestAndInterruptedRead/malformed (0.01s)
+=== RUN   TestWindowCancelBeforeEOF
+--- PASS: TestWindowCancelBeforeEOF (0.01s)
+=== RUN   TestWindowConcurrentReadersAndLongWarmup
+--- PASS: TestWindowConcurrentReadersAndLongWarmup (0.04s)
+=== RUN   TestWindowAccounting
+--- PASS: TestWindowAccounting (0.01s)
+=== RUN   TestPublishChecksActualDigest
+--- PASS: TestPublishChecksActualDigest (0.00s)
+=== RUN   TestVerifyDigestAndFallback
+--- PASS: TestVerifyDigestAndFallback (0.01s)
+=== RUN   TestReaderWindowOwnership
+--- PASS: TestReaderWindowOwnership (0.00s)
+=== RUN   TestWindowReusesOnlyAdjacentSuffix
+--- PASS: TestWindowReusesOnlyAdjacentSuffix (0.00s)
+=== RUN   TestRecheckCachedWindowFaults
+--- PASS: TestRecheckCachedWindowFaults (0.01s)
+=== RUN   TestBoundedGobScratch
+--- PASS: TestBoundedGobScratch (0.00s)
+=== RUN   TestCacheBudgetConcurrent
+--- PASS: TestCacheBudgetConcurrent (0.00s)
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/zero
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/over
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/jump
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/reverse
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/subset
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/duplicate
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/cancel
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/disabled
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/differentVersion
+=== RUN   TestWindowFallsBackWhenTailCannotBeReused/close
+--- PASS: TestWindowFallsBackWhenTailCannotBeReused (0.05s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/zero (0.01s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/over (0.01s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/jump (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/reverse (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/subset (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/duplicate (0.01s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/cancel (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/disabled (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/differentVersion (0.00s)
+    --- PASS: TestWindowFallsBackWhenTailCannotBeReused/close (0.00s)
+=== RUN   TestWindowDeniesOversizedTailBeforeAllocating
+--- PASS: TestWindowDeniesOversizedTailBeforeAllocating (0.01s)
+=== RUN   TestSpareIncludedUntilEndWindow
+--- PASS: TestSpareIncludedUntilEndWindow (0.00s)
+=== RUN   TestWindowBoundToVerifiedUniverse
+--- PASS: TestWindowBoundToVerifiedUniverse (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	1.224s
+=== RUN   TestObservation
+--- PASS: TestObservation (0.00s)
+=== RUN   TestReadPartition
+=== RUN   TestReadPartition/ok
+=== RUN   TestReadPartition/dup
+=== RUN   TestReadPartition/bad_tail
+=== RUN   TestReadPartition/empty
+=== RUN   TestReadPartition/failed
+--- PASS: TestReadPartition (0.00s)
+    --- PASS: TestReadPartition/ok (0.00s)
+    --- PASS: TestReadPartition/dup (0.00s)
+    --- PASS: TestReadPartition/bad_tail (0.00s)
+    --- PASS: TestReadPartition/empty (0.00s)
+    --- PASS: TestReadPartition/failed (0.00s)
+=== RUN   TestWindowSinkIsLocalAndSynchronous
+--- PASS: TestWindowSinkIsLocalAndSynchronous (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/pkg/replaymetrics	0.388s

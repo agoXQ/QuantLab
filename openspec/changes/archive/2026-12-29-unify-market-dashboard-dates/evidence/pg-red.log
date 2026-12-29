@@ -1,0 +1,46 @@
+2026-12-29 11:37:30 UTC
+/Users/agoxq/.codex/worktrees/ql-dates-1229/QuantLab
+9153626440280016b58204964ccf57ac79795c28c367f103ed63929fec076c5d  ./app/market/infrastructure/postgres/market_ingest/dashboard.go
+056fb75fdf9ec7ac5d46eef044e51aa2c22504e363bfc2893ca9e4e0eab71b7c  ./app/market/infrastructure/postgres/market_ingest/dashboard_dates_test.go
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+go test -v -count=1 -run '^TestDashboardTradingDates$' ./app/market/infrastructure/postgres/market_ingest
+=== RUN   TestDashboardTradingDates
+=== RUN   TestDashboardTradingDates/empty_sectors
+=== RUN   TestDashboardTradingDates/empty_sector
+=== RUN   TestDashboardTradingDates/empty_ETFs
+=== RUN   TestDashboardTradingDates/latest_sector_list
+    dashboard_dates_test.go:64: date = "2026-12-28", want "2026-12-29"
+    dashboard_dates_test.go:78: got [], want only {Code:BK2.DC Close:29}
+=== RUN   TestDashboardTradingDates/latest_by_code
+    dashboard_dates_test.go:64: date = "2026-12-28", want "2026-12-24"
+    dashboard_dates_test.go:78: got [], want only {Code:BK1.DC Close:24}
+=== RUN   TestDashboardTradingDates/unknown_code
+    dashboard_dates_test.go:64: date = "2026-12-28", want null
+=== RUN   TestDashboardTradingDates/latest_eligible_ETFs
+    dashboard_dates_test.go:64: date = "2026-12-28", want "2026-12-25"
+    dashboard_dates_test.go:78: got [], want only {Code:510002.SH Close:25}
+=== RUN   TestDashboardTradingDates/filter_after_date
+    dashboard_dates_test.go:64: date = "2026-12-28", want "2026-12-25"
+=== RUN   TestDashboardTradingDates/explicit_sector_day
+=== RUN   TestDashboardTradingDates/explicit_ETF_day
+=== RUN   TestDashboardTradingDates/empty_requested_sector_list
+=== RUN   TestDashboardTradingDates/empty_requested_sector
+=== RUN   TestDashboardTradingDates/empty_requested_ETFs
+--- FAIL: TestDashboardTradingDates (0.12s)
+    --- PASS: TestDashboardTradingDates/empty_sectors (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_ETFs (0.00s)
+    --- FAIL: TestDashboardTradingDates/latest_sector_list (0.00s)
+    --- FAIL: TestDashboardTradingDates/latest_by_code (0.00s)
+    --- FAIL: TestDashboardTradingDates/unknown_code (0.00s)
+    --- FAIL: TestDashboardTradingDates/latest_eligible_ETFs (0.00s)
+    --- FAIL: TestDashboardTradingDates/filter_after_date (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_sector_day (0.00s)
+    --- PASS: TestDashboardTradingDates/explicit_ETF_day (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector_list (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_sector (0.00s)
+    --- PASS: TestDashboardTradingDates/empty_requested_ETFs (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	0.574s
+FAIL
+Temporary Postgres stopped

@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "change": "unify-market-dashboard-dates",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认这 8 个看板和日期规则，继续技术设计",
+      "scope": "ae40dbe29e8dafcb1e3927aa3c30136ba40d4b2b1296b84c78f799cb378a9a58"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认方案、两项任务及基线，继续编码与测试",
+      "scope": "144eefa059297471ff87585d51e2f43fb6bd01159c3ae367500e10276c847fc5"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "这 8 个看板的日期修改验收通过，继续准备上线吧。",
+      "scope": "49b9db7cc538a8289e4c14e7aa96347e122ca76753c885e3702c29b146815ec5"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "这 8 个看板的日期修改验收通过，继续准备上线吧。",
+      "scope": "fbb53947408343df9c95d6e084d949176ddddb0d9a5f36216340fbb6cb24f37f"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "reference": "确认新版验收通过，完成发布准备，暂不上线",
+      "status": "approved",
+      "scope": "4d1d083cbd3696ec3d94ed1196988ebdec255f76c7827ab27e5d54b2c88e03fa"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "reference": "确认新版验收通过，完成发布准备，暂不上线",
+      "status": "approved",
+      "scope": "7de2fe1d458d385266c2a0aef0f2b016b8ee1796f4c67106f2b583fbbb7d6700"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "授权",
+      "scope": "41be8472effc548ef00cb918c0babef304df8a42a5453f7a25176781a6094559"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "授权",
+      "scope": "f0dad59211914e785c0f49f24b1210b2fc8c3437a4793454f0e2bfd15b228ffa"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "授权第 02 次上线，按上述条件执行",
+      "scope": "1f443265f85f9f7eaa3e295a7df7158d65b376dbd9af3b095fe26ea9d06e5ec7"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "授权第 02 次上线，按上述条件执行",
+      "scope": "661a30e3ea574794709329ff3806542b5ab94ec8ebcc087403a67bf58fec0bfc"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1"
+    }
+  },
+  "checks": {
+    "AC-2.1": "pass",
+    "AC-2.2": "pass",
+    "AC-2.3": "pass",
+    "postgresql-dashboard": "pass",
+    "market-ingest-regression": "pass",
+    "go-vet": "pass",
+    "frontend-lint": "pass",
+    "frontend-typecheck": "pass",
+    "date-browser": "pass",
+    "breadth-regression": "pass",
+    "candidate-builds": "pass",
+    "snapshot-contract": "pass",
+    "preview-layout": "pass",
+    "market-window-performance": "pass",
+    "market-coverage-handler": "pass",
+    "backtest-read-path": "pass",
+    "fund-rankings-rpc": "pass",
+    "fund-rankings-browser": "pass",
+    "fund-rankings-db-through-gateway": "pass",
+    "web-cutover-rollback": "pass",
+    "linux-amd64-artifact": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "environment": "production",
+      "commit": "87a5adf867df9a69de8ee1304f9a97d569e6d08a",
+      "base": "aa036e76fca6d45c96132a775e932aebd0a2df6d",
+      "testRun": 8,
+      "buildRun": 9,
+      "testCommand": "/bin/bash local-pg.sh \"$BACKEND_TEST\" && /bin/bash integration.sh \"$BACKEND_TEST\" \"$FRONTEND_TEST\"",
+      "buildCommand": "mkdir -p dist && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o dist/market ./app/market && COPYFILE_DISABLE=1 tar -czf market-linux-amd64.tar.gz -C dist market && file dist/market && shasum -a 256 market-linux-amd64.tar.gz dist/market",
+      "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+      "result": "pass",
+      "file": "market-linux-amd64.tar.gz",
+      "artifact": "87f88af954aaa3499905a95af41b43b1b5c938b444230af045a12d3ee739ba56",
+      "attempt": "market-dates-87a5adf-dce7d94-02",
+      "guard": "mutex"
+    },
+    "QuantLab-FE": {
+      "environment": "production",
+      "commit": "dce7d94811c9b1ad756be97338772928a5109968",
+      "base": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && npm run lint && ./node_modules/.bin/tsc --noEmit && node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=true node --test --test-reporter=spec scripts/fund-rankings.browser.mjs",
+      "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && VITE_MARKET_BREADTH=true VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist . && shasum -a 256 web.tar.gz",
+      "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "web.tar.gz",
+      "artifact": "356e896345c4d74f8e3f41dddefdc4d4d9ccbb2079f9c40444141b6ce674a054",
+      "attempt": "market-dates-87a5adf-dce7d94-02",
+      "guard": "mutex"
+    }
+  }
+}

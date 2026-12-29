@@ -1,0 +1,73 @@
+
+added 290 packages in 13s
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+✔ latest close follows the overview without pinning a date at 656px (3847.033916ms)
+✔ manual selection, deep link and both ways back to latest at 656px (1963.706917ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1130.816416ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3214.243292ms)
+✔ other market views ignore the cached close at 656px (1458.39825ms)
+✔ latest close follows the overview without pinning a date at 1280px (2149.359875ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1719.987708ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1198.008333ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3025.24125ms)
+✔ other market views ignore the cached close at 1280px (1590.285042ms)
+✔ unselected dashboards show their own close at 360px (7396.057ms)
+✔ unselected dashboards show their own close at 656px (6767.359084ms)
+✔ unselected dashboards show their own close at 1280px (6991.386208ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (4114.955584ms)
+✔ a late fund response cannot leak into another view or a manual selection (929.026042ms)
+✔ missing dates stay empty and retries populate the active view (3420.286291ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (773.107208ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (1301.069ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53883.752667
+✔ latest close follows the overview without pinning a date at 656px (2256.71375ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2397.652792ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1156.344667ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (2805.260458ms)
+✔ other market views ignore the cached close at 656px (1763.354209ms)
+✔ latest close follows the overview without pinning a date at 1280px (1722.237375ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1820.278292ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1175.085ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3309.635875ms)
+✔ other market views ignore the cached close at 1280px (1951.706167ms)
+✔ unselected dashboards show their own close at 360px (6975.950916ms)
+✔ unselected dashboards show their own close at 656px (6953.952125ms)
+✔ unselected dashboards show their own close at 1280px (7367.5735ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (3781.975959ms)
+✔ a late fund response cannot leak into another view or a manual selection (936.417333ms)
+✔ missing dates stay empty and retries populate the active view (3613.897708ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (755.223791ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (1344.152292ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52563.732417
+✔ scope, exclusions and mobile (1971.838167ms)
+✔ independent trend lines (1279.82575ms)
+✔ details and return (1749.966917ms)
+✔ delayed data and snapshot conflict (2089.221792ms)
+✔ roster date 360 (2254.320583ms)
+✔ roster date 1280 (2320.831458ms)
+✔ previous close stays dated in the panel and details (1400.581834ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13583.360625
