@@ -43,3 +43,31 @@ func (d Dashboard) Funds(ctx context.Context, date string) (json.RawMessage, err
   'groups',(SELECT jsonb_agg(to_jsonb(g) ORDER BY scope,category) FROM groups g))
  FROM selected s LEFT JOIN market_ingest.batch b ON b.source='daoshare' AND b.dataset='moneyflow_mkt_dc' AND b.trade_date=s.day`, date)
 }
+
+// FundRankings uses the same category and sign partitions as Funds. Count the
+// entire partition even when a refresh has moved the requested page past its end.
+func (d Dashboard) FundRankings(ctx context.Context, date, category string, inflow bool, page int32) (json.RawMessage, error) {
+	const pageSize = 10
+	scope := "moneyflow_ind_dc"
+	if category == "" {
+		scope = "moneyflow_dc"
+	}
+	return d.query(ctx, `
+ WITH matching AS (
+  SELECT code, coalesce(nullif(name,''),code) AS name, pct_change AS pct_chg,
+         net_amount, net_amount_rate
+  FROM market_ingest.money_flow
+  WHERE source='daoshare' AND scope=$2 AND trade_date=$1::date AND coalesce(category,'')=$3
+    AND net_amount<>0 AND (net_amount>0)=$4
+ ), ranked_page AS (
+  SELECT * FROM matching ORDER BY abs(net_amount) DESC, code LIMIT $5 OFFSET $6
+ )
+ SELECT jsonb_build_object(
+  'date',$1::date,'page',$7::integer,'page_size',$5::integer,'total',counts.total,
+  'status',coalesce(b.status,'missing'),'updated_at',b.last_success_at,
+  'items',coalesce((SELECT jsonb_agg(to_jsonb(p) ORDER BY abs(p.net_amount) DESC,p.code)
+                    FROM ranked_page p),'[]'))
+ FROM (SELECT count(*) AS total FROM matching) counts
+ LEFT JOIN market_ingest.batch b ON b.source='daoshare' AND b.dataset=$2 AND b.trade_date=$1::date`,
+		date, scope, category, inflow, pageSize, (int64(page)-1)*pageSize, page)
+}

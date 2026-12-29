@@ -66,6 +66,30 @@ func (s *DashboardServer) Funds(ctx context.Context, in *pb.DashboardDateRequest
 	return payload(s.repo.Funds(ctx, in.GetDate()))
 }
 
+var fundCategories = map[string]string{
+	"industry": "行业", "concept": "概念", "region": "地域", "stock": "",
+}
+
+func (s *DashboardServer) FundRankings(ctx context.Context, in *pb.DashboardFundRankingsRequest) (*structpb.Struct, error) {
+	if in.GetDate() == "" || strings.HasPrefix(in.GetDate(), "0000-") {
+		return nil, status.Error(codes.InvalidArgument, "invalid trading date")
+	}
+	category, ok := fundCategories[in.Category]
+	if !ok || (in.Direction != "inflow" && in.Direction != "outflow") || in.Page < 1 {
+		return nil, status.Error(codes.InvalidArgument, "invalid fund ranking parameters")
+	}
+	if err := s.check(in.Date); err != nil {
+		return nil, err
+	}
+	result, err := payload(s.repo.FundRankings(ctx, in.Date, category, in.Direction == "inflow", in.Page))
+	if err != nil {
+		return nil, err
+	}
+	result.Fields["category"] = structpb.NewStringValue(in.Category)
+	result.Fields["direction"] = structpb.NewStringValue(in.Direction)
+	return result, nil
+}
+
 func (s *DashboardServer) Overview(ctx context.Context, in *pb.DashboardDateRequest) (*structpb.Struct, error) {
 	if err := s.check(in.GetDate()); err != nil {
 		return nil, err

@@ -20,6 +20,7 @@ service MarketDashboardService {
   rpc History(DashboardSymbolRequest) returns (google.protobuf.Struct);
   rpc StockPredictionPoll(StockPredictionPollRequest) returns (google.protobuf.Struct);
   rpc GetForecast(DashboardForecastRequest) returns (google.protobuf.Struct);
+  rpc FundRankings(DashboardFundRankingsRequest) returns (google.protobuf.Struct);
 }
 
 message DashboardDateRequest { string date = 1; }
@@ -70,4 +71,11 @@ message ChartContextRequest {
   string source = 5;
   string version = 6;
   string before = 7;
+}
+
+message DashboardFundRankingsRequest {
+  string date = 1;
+  string category = 2;
+  string direction = 3;
+  int32 page = 4;
 }

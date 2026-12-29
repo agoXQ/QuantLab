@@ -34,6 +34,16 @@ func (h *Handler) registerMarketDashboards(m *gin.RouterGroup) {
 	m.GET("/funds", dashboard(func(c *gin.Context, client pb.MarketDashboardServiceClient) (*structpb.Struct, error) {
 		return client.Funds(c.Request.Context(), &pb.DashboardDateRequest{Date: c.Query("date")})
 	}))
+	m.GET("/funds/rankings", dashboard(func(c *gin.Context, client pb.MarketDashboardServiceClient) (*structpb.Struct, error) {
+		page, err := strconv.ParseInt(c.DefaultQuery("page", "1"), 10, 32)
+		if err != nil || page < 1 {
+			return nil, status.Error(codes.InvalidArgument, "invalid ranking page")
+		}
+		return client.FundRankings(c.Request.Context(), &pb.DashboardFundRankingsRequest{
+			Date: c.Query("date"), Category: c.Query("category"),
+			Direction: c.Query("direction"), Page: int32(page),
+		})
+	}))
 	m.GET("/overview", dashboard(func(c *gin.Context, client pb.MarketDashboardServiceClient) (*structpb.Struct, error) {
 		return client.Overview(c.Request.Context(), &pb.DashboardDateRequest{Date: c.Query("date")})
 	}))
