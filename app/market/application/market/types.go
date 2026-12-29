@@ -17,6 +17,7 @@ type SecurityPage struct{ Page, Size int32 }
 
 // ListSecuritiesQuery describes the application input for listing securities.
 type ListSecuritiesQuery struct {
+	Locate     *security.Locate
 	Pagination *SecurityPage
 	Keyword    string
 	Market     valueobject.Market
@@ -30,6 +31,8 @@ type ListSecuritiesQuery struct {
 
 // SecurityList is the paginated result of ListSecurities.
 type SecurityList struct {
+	Page       int32
+	Location   *security.Location
 	Total      int32
 	Items      []*security.Security
 	NextCursor string

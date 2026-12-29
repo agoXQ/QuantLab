@@ -11,6 +11,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -173,6 +174,10 @@ func (c *Client) Call(ctx context.Context, apiName string, params map[string]any
 	}
 	resp, err := c.http.Do(req)
 	if err != nil {
+		// Keep the timeout classification without exposing request URLs or credentials.
+		if errors.Is(err, context.DeadlineExceeded) {
+			return nil, fmt.Errorf("call tushare %s: %w: %w", apiName, domainErr.ErrProviderUnavailable, context.DeadlineExceeded)
+		}
 		return nil, fmt.Errorf("call tushare %s: %w", apiName, domainErr.ErrProviderUnavailable)
 	}
 	defer resp.Body.Close()

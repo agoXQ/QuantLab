@@ -227,6 +227,41 @@ func securityRows(ctx context.Context, db securityReader, conditions []string, a
 	return out, nil
 }
 
+// Locate ranks and reads the page in the same snapshot, even during an import.
+func (r *SecurityRepository) Locate(ctx context.Context, q security.ListQuery, l security.Locate) (*security.LocatedPage, error) {
+	if !l.Valid() {
+		return nil, domainErr.ErrInvalidPage
+	}
+	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+
+	conditions, args := securityFilters(q, 0)
+	rank := fmt.Sprintf(`
+ SELECT count(*), COALESCE(max(pos) FILTER (WHERE stock_code = $%d), 0)
+ FROM (SELECT stock_code,row_number() OVER (ORDER BY id) AS pos
+       FROM security WHERE %s) ranked`, len(args)+1, strings.Join(conditions, " AND "))
+	var total, anchor int32
+	if err = tx.QueryRowContext(ctx, rank, append(args, l.AnchorCode)...).Scan(&total, &anchor); err != nil {
+		return nil, fmt.Errorf("locate security: %w", err)
+	}
+	page := l.Resolve(anchor, total)
+	offset := (page.Page - 1) * l.Size
+	page.Items, err = securityRows(ctx, tx, conditions, args, int(l.Size), int64(offset))
+	if err != nil {
+		return nil, err
+	}
+	if len(page.Items) != int(min(total-offset, l.Size)) {
+		return nil, fmt.Errorf("inconsistent security page length")
+	}
+	if anchor > offset && anchor <= offset+int32(len(page.Items)) && page.Items[anchor-offset-1].StockCode != l.AnchorCode {
+		return nil, fmt.Errorf("inconsistent security anchor")
+	}
+	return page, tx.Commit()
+}
+
 // ListPage reads the count and rows from one snapshot, even during an import.
 func (r *SecurityRepository) ListPage(ctx context.Context, q security.ListQuery, page, size int32) ([]*security.Security, int32, error) {
 	tx, err := r.db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})

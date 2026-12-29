@@ -19,6 +19,8 @@ service MarketDashboardService {
   rpc Intraday(DashboardSymbolRequest) returns (google.protobuf.Struct);
   rpc History(DashboardSymbolRequest) returns (google.protobuf.Struct);
   rpc StockPredictionPoll(StockPredictionPollRequest) returns (google.protobuf.Struct);
+  rpc StockSeries(StockSeriesRequest) returns (google.protobuf.Struct);
+  rpc IntradaySessions(IntradaySessionsRequest) returns (google.protobuf.Struct);
   rpc GetForecast(DashboardForecastRequest) returns (google.protobuf.Struct);
   rpc FundRankings(DashboardFundRankingsRequest) returns (google.protobuf.Struct);
 }
@@ -78,4 +80,21 @@ message DashboardFundRankingsRequest {
   string category = 2;
   string direction = 3;
   int32 page = 4;
+}
+
+message StockSeriesRequest {
+  string code = 1;
+  string period = 2;
+  string adjustment = 3;
+  string to = 4;
+  optional int32 limit = 5;
+  string before = 6;
+  string version = 7;
+  string effective_to = 8;
+  string anchor_date = 9;
+}
+
+message IntradaySessionsRequest {
+  string code = 1;
+  string to = 2;
 }

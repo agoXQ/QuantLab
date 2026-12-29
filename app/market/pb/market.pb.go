@@ -672,6 +672,7 @@ type ListSecuritiesRequest struct {
 	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
 	Keyword       string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
 	Pagination    *v1.PageRequest        `protobuf:"bytes,4,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Locate        *SecurityLocate        `protobuf:"bytes,5,opt,name=locate,proto3" json:"locate,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -734,11 +735,19 @@ func (x *ListSecuritiesRequest) GetPagination() *v1.PageRequest {
 	return nil
 }
 
+func (x *ListSecuritiesRequest) GetLocate() *SecurityLocate {
+	if x != nil {
+		return x.Locate
+	}
+	return nil
+}
+
 type ListSecuritiesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Securities    []*Security            `protobuf:"bytes,1,rep,name=securities,proto3" json:"securities,omitempty"`
 	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
 	Pagination    *v1.PageResponse       `protobuf:"bytes,3,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Location      *SecurityLocation      `protobuf:"bytes,4,opt,name=location,proto3" json:"location,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -790,6 +799,13 @@ func (x *ListSecuritiesResponse) GetCursor() *v1.Cursor {
 func (x *ListSecuritiesResponse) GetPagination() *v1.PageResponse {
 	if x != nil {
 		return x.Pagination
+	}
+	return nil
+}
+
+func (x *ListSecuritiesResponse) GetLocation() *SecurityLocation {
+	if x != nil {
+		return x.Location
 	}
 	return nil
 }
@@ -1674,6 +1690,126 @@ func (x *CoverageResult) GetSuggestion() string {
 	return ""
 }
 
+type SecurityLocate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AnchorCode    string                 `protobuf:"bytes,1,opt,name=anchor_code,json=anchorCode,proto3" json:"anchor_code,omitempty"`
+	Step          int32                  `protobuf:"varint,2,opt,name=step,proto3" json:"step,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SecurityLocate) Reset() {
+	*x = SecurityLocate{}
+	mi := &file_api_market_v1_market_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SecurityLocate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SecurityLocate) ProtoMessage() {}
+
+func (x *SecurityLocate) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_market_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SecurityLocate.ProtoReflect.Descriptor instead.
+func (*SecurityLocate) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_market_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *SecurityLocate) GetAnchorCode() string {
+	if x != nil {
+		return x.AnchorCode
+	}
+	return ""
+}
+
+func (x *SecurityLocate) GetStep() int32 {
+	if x != nil {
+		return x.Step
+	}
+	return 0
+}
+
+func (x *SecurityLocate) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SecurityLocation struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Status         string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	AnchorPosition int32                  `protobuf:"varint,2,opt,name=anchor_position,json=anchorPosition,proto3" json:"anchor_position,omitempty"`
+	Position       int32                  `protobuf:"varint,3,opt,name=position,proto3" json:"position,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SecurityLocation) Reset() {
+	*x = SecurityLocation{}
+	mi := &file_api_market_v1_market_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SecurityLocation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SecurityLocation) ProtoMessage() {}
+
+func (x *SecurityLocation) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_market_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SecurityLocation.ProtoReflect.Descriptor instead.
+func (*SecurityLocation) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_market_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *SecurityLocation) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *SecurityLocation) GetAnchorPosition() int32 {
+	if x != nil {
+		return x.AnchorPosition
+	}
+	return 0
+}
+
+func (x *SecurityLocation) GetPosition() int32 {
+	if x != nil {
+		return x.Position
+	}
+	return 0
+}
+
 var File_api_market_v1_market_proto protoreflect.FileDescriptor
 
 const file_api_market_v1_market_proto_rawDesc = "" +
@@ -1751,14 +1887,15 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\"C\n" +
 	"\x13GetSecurityResponse\x12,\n" +
-	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"\xa4\x01\n" +
+	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"\xd4\x01\n" +
 	"\x15ListSecuritiesRequest\x12&\n" +
 	"\x06cursor\x18\x01 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x18\n" +
 	"\akeyword\x18\x03 \x01(\tR\akeyword\x123\n" +
 	"\n" +
 	"pagination\x18\x04 \x01(\v2\x13.common.PageRequestR\n" +
-	"pagination\"\xa8\x01\n" +
+	"pagination\x12.\n" +
+	"\x06locate\x18\x05 \x01(\v2\x16.market.SecurityLocateR\x06locate\"\xde\x01\n" +
 	"\x16ListSecuritiesResponse\x120\n" +
 	"\n" +
 	"securities\x18\x01 \x03(\v2\x10.market.SecurityR\n" +
@@ -1766,7 +1903,8 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\x124\n" +
 	"\n" +
 	"pagination\x18\x03 \x01(\v2\x14.common.PageResponseR\n" +
-	"pagination\"\xdf\x01\n" +
+	"pagination\x124\n" +
+	"\blocation\x18\x04 \x01(\v2\x18.market.SecurityLocationR\blocation\"\xdf\x01\n" +
 	"\x0eGetBarsRequest\x12\x1d\n" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\x12\x1d\n" +
@@ -1843,7 +1981,16 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"suggestion\x18\n" +
 	" \x01(\tR\n" +
-	"suggestion2\x94\x05\n" +
+	"suggestion\"b\n" +
+	"\x0eSecurityLocate\x12\x1f\n" +
+	"\vanchor_code\x18\x01 \x01(\tR\n" +
+	"anchorCode\x12\x12\n" +
+	"\x04step\x18\x02 \x01(\x05R\x04step\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\x05R\bpageSize\"o\n" +
+	"\x10SecurityLocation\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12'\n" +
+	"\x0fanchor_position\x18\x02 \x01(\x05R\x0eanchorPosition\x12\x1a\n" +
+	"\bposition\x18\x03 \x01(\x05R\bposition2\x94\x05\n" +
 	"\x11MarketDataService\x12H\n" +
 	"\x15CheckResearchCoverage\x12\x17.market.CoverageRequest\x1a\x16.market.CoverageResult\x12F\n" +
 	"\vGetSecurity\x12\x1a.market.GetSecurityRequest\x1a\x1b.market.GetSecurityResponse\x12O\n" +
@@ -1868,7 +2015,7 @@ func file_api_market_v1_market_proto_rawDescGZIP() []byte {
 	return file_api_market_v1_market_proto_rawDescData
 }
 
-var file_api_market_v1_market_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_api_market_v1_market_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_api_market_v1_market_proto_goTypes = []any{
 	(*Security)(nil),               // 0: market.Security
 	(*MarketBar)(nil),              // 1: market.MarketBar
@@ -1895,52 +2042,56 @@ var file_api_market_v1_market_proto_goTypes = []any{
 	(*GetVersionsResponse)(nil),    // 22: market.GetVersionsResponse
 	(*CoverageRequest)(nil),        // 23: market.CoverageRequest
 	(*CoverageResult)(nil),         // 24: market.CoverageResult
-	(*v1.Cursor)(nil),              // 25: common.Cursor
-	(*v1.PageRequest)(nil),         // 26: common.PageRequest
-	(*v1.PageResponse)(nil),        // 27: common.PageResponse
+	(*SecurityLocate)(nil),         // 25: market.SecurityLocate
+	(*SecurityLocation)(nil),       // 26: market.SecurityLocation
+	(*v1.Cursor)(nil),              // 27: common.Cursor
+	(*v1.PageRequest)(nil),         // 28: common.PageRequest
+	(*v1.PageResponse)(nil),        // 29: common.PageResponse
 }
 var file_api_market_v1_market_proto_depIdxs = []int32{
 	0,  // 0: market.GetSecurityResponse.security:type_name -> market.Security
-	25, // 1: market.ListSecuritiesRequest.cursor:type_name -> common.Cursor
-	26, // 2: market.ListSecuritiesRequest.pagination:type_name -> common.PageRequest
-	0,  // 3: market.ListSecuritiesResponse.securities:type_name -> market.Security
-	25, // 4: market.ListSecuritiesResponse.cursor:type_name -> common.Cursor
-	27, // 5: market.ListSecuritiesResponse.pagination:type_name -> common.PageResponse
-	25, // 6: market.GetBarsRequest.cursor:type_name -> common.Cursor
-	1,  // 7: market.GetBarsResponse.bars:type_name -> market.MarketBar
-	25, // 8: market.GetBarsResponse.cursor:type_name -> common.Cursor
-	25, // 9: market.GetFinancialsRequest.cursor:type_name -> common.Cursor
-	2,  // 10: market.GetFinancialsResponse.statements:type_name -> market.FinancialStatement
-	25, // 11: market.GetFinancialsResponse.cursor:type_name -> common.Cursor
-	25, // 12: market.GetFactorsRequest.cursor:type_name -> common.Cursor
-	3,  // 13: market.GetFactorsResponse.factors:type_name -> market.FactorData
-	25, // 14: market.GetFactorsResponse.cursor:type_name -> common.Cursor
-	4,  // 15: market.GetIndexResponse.bars:type_name -> market.IndexBar
-	5,  // 16: market.GetCalendarResponse.days:type_name -> market.TradingCalendar
-	6,  // 17: market.GetVersionsResponse.versions:type_name -> market.DataVersion
-	23, // 18: market.MarketDataService.CheckResearchCoverage:input_type -> market.CoverageRequest
-	7,  // 19: market.MarketDataService.GetSecurity:input_type -> market.GetSecurityRequest
-	9,  // 20: market.MarketDataService.ListSecurities:input_type -> market.ListSecuritiesRequest
-	11, // 21: market.MarketDataService.GetBars:input_type -> market.GetBarsRequest
-	13, // 22: market.MarketDataService.GetFinancials:input_type -> market.GetFinancialsRequest
-	15, // 23: market.MarketDataService.GetFactors:input_type -> market.GetFactorsRequest
-	17, // 24: market.MarketDataService.GetIndex:input_type -> market.GetIndexRequest
-	19, // 25: market.MarketDataService.GetCalendar:input_type -> market.GetCalendarRequest
-	21, // 26: market.MarketDataService.GetVersions:input_type -> market.GetVersionsRequest
-	24, // 27: market.MarketDataService.CheckResearchCoverage:output_type -> market.CoverageResult
-	8,  // 28: market.MarketDataService.GetSecurity:output_type -> market.GetSecurityResponse
-	10, // 29: market.MarketDataService.ListSecurities:output_type -> market.ListSecuritiesResponse
-	12, // 30: market.MarketDataService.GetBars:output_type -> market.GetBarsResponse
-	14, // 31: market.MarketDataService.GetFinancials:output_type -> market.GetFinancialsResponse
-	16, // 32: market.MarketDataService.GetFactors:output_type -> market.GetFactorsResponse
-	18, // 33: market.MarketDataService.GetIndex:output_type -> market.GetIndexResponse
-	20, // 34: market.MarketDataService.GetCalendar:output_type -> market.GetCalendarResponse
-	22, // 35: market.MarketDataService.GetVersions:output_type -> market.GetVersionsResponse
-	27, // [27:36] is the sub-list for method output_type
-	18, // [18:27] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	27, // 1: market.ListSecuritiesRequest.cursor:type_name -> common.Cursor
+	28, // 2: market.ListSecuritiesRequest.pagination:type_name -> common.PageRequest
+	25, // 3: market.ListSecuritiesRequest.locate:type_name -> market.SecurityLocate
+	0,  // 4: market.ListSecuritiesResponse.securities:type_name -> market.Security
+	27, // 5: market.ListSecuritiesResponse.cursor:type_name -> common.Cursor
+	29, // 6: market.ListSecuritiesResponse.pagination:type_name -> common.PageResponse
+	26, // 7: market.ListSecuritiesResponse.location:type_name -> market.SecurityLocation
+	27, // 8: market.GetBarsRequest.cursor:type_name -> common.Cursor
+	1,  // 9: market.GetBarsResponse.bars:type_name -> market.MarketBar
+	27, // 10: market.GetBarsResponse.cursor:type_name -> common.Cursor
+	27, // 11: market.GetFinancialsRequest.cursor:type_name -> common.Cursor
+	2,  // 12: market.GetFinancialsResponse.statements:type_name -> market.FinancialStatement
+	27, // 13: market.GetFinancialsResponse.cursor:type_name -> common.Cursor
+	27, // 14: market.GetFactorsRequest.cursor:type_name -> common.Cursor
+	3,  // 15: market.GetFactorsResponse.factors:type_name -> market.FactorData
+	27, // 16: market.GetFactorsResponse.cursor:type_name -> common.Cursor
+	4,  // 17: market.GetIndexResponse.bars:type_name -> market.IndexBar
+	5,  // 18: market.GetCalendarResponse.days:type_name -> market.TradingCalendar
+	6,  // 19: market.GetVersionsResponse.versions:type_name -> market.DataVersion
+	23, // 20: market.MarketDataService.CheckResearchCoverage:input_type -> market.CoverageRequest
+	7,  // 21: market.MarketDataService.GetSecurity:input_type -> market.GetSecurityRequest
+	9,  // 22: market.MarketDataService.ListSecurities:input_type -> market.ListSecuritiesRequest
+	11, // 23: market.MarketDataService.GetBars:input_type -> market.GetBarsRequest
+	13, // 24: market.MarketDataService.GetFinancials:input_type -> market.GetFinancialsRequest
+	15, // 25: market.MarketDataService.GetFactors:input_type -> market.GetFactorsRequest
+	17, // 26: market.MarketDataService.GetIndex:input_type -> market.GetIndexRequest
+	19, // 27: market.MarketDataService.GetCalendar:input_type -> market.GetCalendarRequest
+	21, // 28: market.MarketDataService.GetVersions:input_type -> market.GetVersionsRequest
+	24, // 29: market.MarketDataService.CheckResearchCoverage:output_type -> market.CoverageResult
+	8,  // 30: market.MarketDataService.GetSecurity:output_type -> market.GetSecurityResponse
+	10, // 31: market.MarketDataService.ListSecurities:output_type -> market.ListSecuritiesResponse
+	12, // 32: market.MarketDataService.GetBars:output_type -> market.GetBarsResponse
+	14, // 33: market.MarketDataService.GetFinancials:output_type -> market.GetFinancialsResponse
+	16, // 34: market.MarketDataService.GetFactors:output_type -> market.GetFactorsResponse
+	18, // 35: market.MarketDataService.GetIndex:output_type -> market.GetIndexResponse
+	20, // 36: market.MarketDataService.GetCalendar:output_type -> market.GetCalendarResponse
+	22, // 37: market.MarketDataService.GetVersions:output_type -> market.GetVersionsResponse
+	29, // [29:38] is the sub-list for method output_type
+	20, // [20:29] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_api_market_v1_market_proto_init() }
@@ -1954,7 +2105,7 @@ func file_api_market_v1_market_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_market_v1_market_proto_rawDesc), len(file_api_market_v1_market_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

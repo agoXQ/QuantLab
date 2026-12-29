@@ -28,12 +28,20 @@ func NewListSecuritiesLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Li
 
 func (l *ListSecuritiesLogic) ListSecurities(in *pb.ListSecuritiesRequest) (*pb.ListSecuritiesResponse, error) {
 	q := mappers.ListQueryFromPB(in)
-	if q.Pagination != nil && in.Cursor != nil {
+	if (q.Pagination != nil || q.Locate != nil) && in.GetCursor() != nil {
 		return nil, domainErr.ErrInvalidPage
 	}
 	res, err := l.svcCtx.MarketService.ListSecurities(l.ctx, q)
 	if err != nil {
 		return nil, err
+	}
+	if l := q.Locate; l != nil {
+		loc := res.Location
+		return &pb.ListSecuritiesResponse{
+			Securities: mappers.SecuritiesToPB(res.Items),
+			Pagination: &common.PageResponse{Page: res.Page, PageSize: l.Size, Total: res.Total},
+			Location:   &pb.SecurityLocation{Status: loc.Status, AnchorPosition: loc.AnchorPosition, Position: loc.Position},
+		}, nil
 	}
 	if p := q.Pagination; p != nil {
 		return &pb.ListSecuritiesResponse{

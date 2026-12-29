@@ -89,11 +89,13 @@ message ListSecuritiesRequest {
   int32 limit = 2;
   string keyword = 3;
   common.PageRequest pagination = 4;
+  SecurityLocate locate = 5;
 }
 message ListSecuritiesResponse {
   repeated Security securities = 1;
   common.Cursor cursor = 2;
   common.PageResponse pagination = 3;
+  SecurityLocation location = 4;
 }
 
 message GetBarsRequest {
@@ -175,4 +177,16 @@ message CoverageResult {
  string reason=8;
  string fingerprint=9;
  string suggestion=10;
+}
+
+message SecurityLocate {
+  string anchor_code = 1;
+  int32 step = 2;
+  int32 page_size = 3;
+}
+
+message SecurityLocation {
+  string status = 1;
+  int32 anchor_position = 2;
+  int32 position = 3;
 }

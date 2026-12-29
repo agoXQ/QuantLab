@@ -94,6 +94,18 @@ func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*S
 		Status:    q.Status,
 		Cursor:    q.Cursor,
 	}
+	if q.Locate != nil {
+		l := *q.Locate
+		l.AnchorCode = strings.ToUpper(strings.TrimSpace(l.AnchorCode))
+		if !l.Valid() || q.Pagination != nil || q.Cursor != "" || q.Limit != 0 {
+			return nil, domainErr.ErrInvalidPage
+		}
+		result, err := s.deps.Securities.Locate(ctx, filter, l)
+		if err != nil {
+			return nil, err
+		}
+		return &SecurityList{Items: result.Items, Page: result.Page, Total: result.Total, Location: &result.Location}, nil
+	}
 	if p := q.Pagination; p != nil {
 		if p.Page < 1 || p.Size < 1 || p.Size > 500 || q.Cursor != "" || q.Limit != 0 {
 			return nil, domainErr.ErrInvalidPage

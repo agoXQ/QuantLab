@@ -41,6 +41,25 @@ func (r *fakeSecurityRepo) GetByCode(_ context.Context, code string) (*security.
 	return &cp, nil
 }
 
+func (r *fakeSecurityRepo) Locate(ctx context.Context, q security.ListQuery, l security.Locate) (*security.LocatedPage, error) {
+	items, _, err := r.List(ctx, q)
+	if err != nil {
+		return nil, err
+	}
+	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
+	var anchor int32
+	for i, item := range items {
+		if item.StockCode == l.AnchorCode {
+			anchor = int32(i + 1)
+			break
+		}
+	}
+	page := l.Resolve(anchor, int32(len(items)))
+	start := int((page.Page - 1) * l.Size)
+	page.Items = items[start:min(len(items), start+int(l.Size))]
+	return page, nil
+}
+
 func (r *fakeSecurityRepo) ListPage(ctx context.Context, q security.ListQuery, page, size int32) ([]*security.Security, int32, error) {
 	items, _, err := r.List(ctx, q)
 	total := int32(len(items))

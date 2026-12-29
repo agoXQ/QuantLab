@@ -8,10 +8,10 @@ package adjustment
 import (
 	"context"
 	"fmt"
-	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
 	"math"
 
 	domainAdj "github.com/agoXQ/QuantLab/app/market/domain/adjustment"
+	domainErr "github.com/agoXQ/QuantLab/app/market/domain/errors"
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 )
@@ -39,52 +39,37 @@ func (a *FactorAdjuster) Apply(ctx context.Context, bars []*marketbar.MarketBar,
 		return bars, nil
 	}
 
-	for _, b := range bars {
-		if b == nil || b.AdjFactor <= 0 || math.IsNaN(b.AdjFactor) || math.IsInf(b.AdjFactor, 0) {
-			return nil, fmt.Errorf("%w: missing adjustment factors; request unadjusted prices", domainErr.ErrInvalidAdjustment)
-		}
+	if bars[len(bars)-1] == nil {
+		return nil, domainErr.ErrInvalidAdjustment
+	}
+	return ApplyWithAnchor(bars, mode, bars[len(bars)-1].AdjFactor)
+}
+
+// ApplyWithAnchor keeps earlier pages on the effective date's price scale.
+func ApplyWithAnchor(bars []*marketbar.MarketBar, mode valueobject.Adjustment, anchor float64) ([]*marketbar.MarketBar, error) {
+	if mode == valueobject.AdjustmentNone {
+		return bars, nil
+	}
+	if !mode.IsValid() || (mode == valueobject.AdjustmentPre && !validFactor(anchor)) {
+		return nil, domainErr.ErrInvalidAdjustment
 	}
 	out := make([]*marketbar.MarketBar, len(bars))
-	switch mode {
-	case valueobject.AdjustmentPre:
-		latest := bars[len(bars)-1].AdjFactor
-		if latest == 0 {
-			latest = 1
+	for i, b := range bars {
+		if b == nil || !validFactor(b.AdjFactor) {
+			return nil, fmt.Errorf("%w: missing adjustment factors; request unadjusted prices", domainErr.ErrInvalidAdjustment)
 		}
-		for i, b := range bars {
-			adjusted := *b
-			ratio := safeRatio(b.AdjFactor, latest)
-			adjusted.Open = b.Open * ratio
-			adjusted.High = b.High * ratio
-			adjusted.Low = b.Low * ratio
-			adjusted.Close = b.Close * ratio
-			out[i] = &adjusted
+		factor := b.AdjFactor
+		if mode == valueobject.AdjustmentPre {
+			factor /= anchor
 		}
-	case valueobject.AdjustmentPost:
-		for i, b := range bars {
-			adjusted := *b
-			factor := b.AdjFactor
-			if factor == 0 {
-				factor = 1
-			}
-			adjusted.Open = b.Open * factor
-			adjusted.High = b.High * factor
-			adjusted.Low = b.Low * factor
-			adjusted.Close = b.Close * factor
-			out[i] = &adjusted
-		}
-	default:
-		return bars, nil
+		adjusted := *b
+		adjusted.Open *= factor
+		adjusted.High *= factor
+		adjusted.Low *= factor
+		adjusted.Close *= factor
+		out[i] = &adjusted
 	}
 	return out, nil
 }
 
-func safeRatio(num, den float64) float64 {
-	if num == 0 {
-		num = 1
-	}
-	if den == 0 {
-		return 1
-	}
-	return num / den
-}
+func validFactor(n float64) bool { return n > 0 && !math.IsInf(n, 0) }

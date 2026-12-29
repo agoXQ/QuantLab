@@ -53,8 +53,47 @@ type Repository interface {
 	GetByCode(ctx context.Context, stockCode string) (*Security, error)
 	List(ctx context.Context, query ListQuery) ([]*Security, string, error)
 	ListPage(ctx context.Context, query ListQuery, page, size int32) ([]*Security, int32, error)
+	Locate(ctx context.Context, query ListQuery, request Locate) (*LocatedPage, error)
 	Upsert(ctx context.Context, sec *Security) error
 	BulkUpsert(ctx context.Context, list []*Security) error
+}
+
+// Locate moves at most one position in the filtered, ID-ordered directory.
+type Locate struct {
+	AnchorCode string
+	Step, Size int32
+}
+
+func (l Locate) Valid() bool {
+	return l.AnchorCode != "" && l.Step >= -1 && l.Step <= 1 && l.Size >= 1 && l.Size <= 500
+}
+
+type Location struct {
+	Status                   string
+	AnchorPosition, Position int32
+}
+
+type LocatedPage struct {
+	Items       []*Security
+	Total, Page int32
+	Location    Location
+}
+
+// Resolve uses one-based ranks. No match returns the first page for reselection.
+func (l Locate) Resolve(anchor, total int32) *LocatedPage {
+	result := &LocatedPage{Page: 1, Total: total, Location: Location{Status: "missing"}}
+	if anchor > 0 {
+		pos := anchor
+		status := "found"
+		if (anchor == 1 && l.Step < 0) || (anchor == total && l.Step > 0) {
+			status = "boundary"
+		} else {
+			pos += l.Step
+		}
+		result.Location = Location{Status: status, AnchorPosition: anchor, Position: pos}
+		result.Page = (pos-1)/l.Size + 1
+	}
+	return result
 }
 
 // ListQuery contains optional filters for listing securities.

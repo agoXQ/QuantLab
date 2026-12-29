@@ -1,8 +1,10 @@
 package handler
 
 import (
+	"net/url"
 	"sort"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/codes"
@@ -45,7 +47,14 @@ func (h *Handler) marketGetSecurity(c *gin.Context) {
 func (h *Handler) marketListSecurities(c *gin.Context) {
 	params := c.Request.URL.Query()
 	req := &marketpb.ListSecuritiesRequest{Keyword: c.Query("keyword")}
-	if params.Has("page") || params.Has("page_size") {
+	if params.Has("anchor_code") || params.Has("step") {
+		locate, err := parseSecurityLocate(params)
+		if err != nil {
+			grpcErr(c, err)
+			return
+		}
+		req.Locate = locate
+	} else if params.Has("page") || params.Has("page_size") {
 		page, errPage := strconv.ParseUint(params.Get("page"), 10, 31)
 		size, errSize := strconv.ParseUint(params.Get("page_size"), 10, 31)
 		if len(params["page"]) != 1 || len(params["page_size"]) != 1 || params.Has("cursor") || params.Has("limit") ||
@@ -63,9 +72,13 @@ func (h *Handler) marketListSecurities(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	if p := req.Pagination; p != nil {
+	if req.Locate != nil || req.Pagination != nil {
 		meta := out.GetPagination()
-		if meta == nil || meta.Page != p.Page || meta.PageSize != p.PageSize || meta.Total < 0 {
+		if req.Locate != nil && !validSecurityLocation(req.Locate, out) {
+			grpcErr(c, status.Error(codes.Unavailable, "securities location unavailable"))
+			return
+		}
+		if p := req.Pagination; p != nil && (meta == nil || meta.Page != p.Page || meta.PageSize != p.PageSize || meta.Total < 0) {
 			grpcErr(c, status.Error(codes.Unavailable, "securities pagination unavailable"))
 			return
 		}
@@ -73,10 +86,71 @@ func (h *Handler) marketListSecurities(c *gin.Context) {
 		if items == nil {
 			items = []*marketpb.Security{}
 		}
-		response.OK(c, gin.H{"items": items, "total": meta.Total, "page": meta.Page, "page_size": meta.PageSize})
+		data := gin.H{"items": items, "total": meta.Total, "page": meta.Page, "page_size": meta.PageSize}
+		if req.Locate != nil {
+			l := out.Location
+			data["location"] = gin.H{"status": l.Status, "anchor_position": l.AnchorPosition, "position": l.Position}
+		}
+		response.OK(c, data)
 		return
 	}
 	response.OKWithMeta(c, gin.H{"items": out.Securities}, out.Cursor)
+}
+
+func parseSecurityLocate(params url.Values) (*marketpb.SecurityLocate, error) {
+	anchor := strings.ToUpper(strings.TrimSpace(params.Get("anchor_code")))
+	size, err := strconv.ParseUint(params.Get("page_size"), 10, 31)
+	if err != nil || size < 1 || size > 500 || anchor == "" || len(params["anchor_code"]) != 1 || len(params["page_size"]) != 1 ||
+		len(params["keyword"]) > 1 || len(params["step"]) > 1 || params.Has("page") || params.Has("cursor") || params.Has("limit") {
+		return nil, status.Error(codes.InvalidArgument, "invalid securities location")
+	}
+	var step int64
+	if params.Has("step") {
+		step, err = strconv.ParseInt(params.Get("step"), 10, 32)
+		if err != nil || step < -1 || step > 1 {
+			return nil, status.Error(codes.InvalidArgument, "invalid securities step")
+		}
+	}
+	return &marketpb.SecurityLocate{AnchorCode: anchor, Step: int32(step), PageSize: int32(size)}, nil
+}
+
+// Never expose a legacy cursor response or an inconsistent target as a location.
+func validSecurityLocation(l *marketpb.SecurityLocate, out *marketpb.ListSecuritiesResponse) bool {
+	p, loc := out.GetPagination(), out.GetLocation()
+	if p == nil || loc == nil || out.Cursor != nil || p.Total < 0 || p.PageSize != l.PageSize {
+		return false
+	}
+	anchor, pos := loc.AnchorPosition, loc.Position
+	if loc.Status == "missing" {
+		if anchor != 0 || pos != 0 || p.Page != 1 {
+			return false
+		}
+	} else {
+		if anchor < 1 || anchor > p.Total || pos < 1 || pos > p.Total || p.Page != (pos-1)/p.PageSize+1 {
+			return false
+		}
+		boundary := anchor == 1 && l.Step < 0 || anchor == p.Total && l.Step > 0
+		if boundary {
+			if loc.Status != "boundary" || pos != anchor {
+				return false
+			}
+		} else if loc.Status != "found" || pos != anchor+l.Step {
+			return false
+		}
+	}
+	start := (p.Page - 1) * p.PageSize
+	if len(out.Securities) != int(min(p.Total-start, p.PageSize)) {
+		return false
+	}
+	seen := make(map[string]bool, len(out.Securities))
+	for i, row := range out.Securities {
+		code := row.GetStockCode()
+		if strings.TrimSpace(code) == "" || seen[code] || (code == l.AnchorCode) != (start+int32(i)+1 == anchor) {
+			return false
+		}
+		seen[code] = true
+	}
+	return true
 }
 
 func (h *Handler) marketListIndustries(c *gin.Context) {
