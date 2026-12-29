@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "change": "show-market-overview-date",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "show-market-overview-date",
+          "generation": 1,
+          "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-market-date-1229/QuantLab-FE",
+          "branch": "codex/show-market-overview-date-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/show-market-overview-date"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9df4c45785ca6df3a95a67eb20df8c378fadfa0c",
+          "tree": "128c6f6f9e2c6cd89bb7cc37973712a12aed794d",
+          "digest": "00579e9ac66002ca6d45f8d67a16294d1d377204a70ad83518ca0d5f546ff813",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-show-market-overview-date-9df4c45-1-test",
+          "run": 1
+        },
+        {
+          "commit": "9df4c45785ca6df3a95a67eb20df8c378fadfa0c",
+          "tree": "128c6f6f9e2c6cd89bb7cc37973712a12aed794d",
+          "digest": "00579e9ac66002ca6d45f8d67a16294d1d377204a70ad83518ca0d5f546ff813",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-show-market-overview-date-9df4c45-2-build",
+          "run": 2
+        },
+        {
+          "commit": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "tree": "36498aba5282b6ebc3602f57ed42c6d93348d8d8",
+          "digest": "9e1bbafe88f80170cecfe097b4a800cf9b26bf33794de257041b4d31e15ced76",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-show-market-overview-date-7e7b1b1-3-test",
+          "run": 3
+        },
+        {
+          "commit": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "tree": "36498aba5282b6ebc3602f57ed42c6d93348d8d8",
+          "digest": "9e1bbafe88f80170cecfe097b4a800cf9b26bf33794de257041b4d31e15ced76",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-FE-show-market-overview-date-7e7b1b1-4-build",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && npm run lint && node_modules/.bin/tsc --noEmit && node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs",
+          "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist . && shasum -a 256 web.tar.gz",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "environment": "production",
+          "attempt": "web-market-date-7e7b1b1-01",
+          "guard": "mutex",
+          "file": "web.tar.gz",
+          "artifact": "5ef157e17649243dbf1f359f614f5e25c1bebe6f1f431810c4b731caea8b485a",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/web-market-date-7e7b1b1-01/deployed.json SHA-256 6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be (release-evidence/production.txt)"
+        }
+      ]
+    }
+  }
+}

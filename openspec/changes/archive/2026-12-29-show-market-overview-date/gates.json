@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "change": "show-market-overview-date",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户确认 PRD v1（AC-1.1 至 AC-1.3）原文“确认，按当前行情的实际交易日展示，继续。”",
+      "scope": "08008fd1ad3e4250dcaf3c950af337498ccfe4ae966097a8dd7c763f6ded40bf"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "TD v1、任务 1.1 与前端基线 ba9bc15。用户原文“确认方案、任务及前端基线，继续编码和测试”",
+      "scope": "15173d574565ded002e1b96af345f57195e7926c1cfec13a87bd666c11dab1b6"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "QuantLab-FE 7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a 用户「确认验收前端版本 7e7b1b1，继续发布准备，正式上线前再跟我确认。」",
+      "scope": "7a7c5779d339e85660c7928c0f32c54ba00155167463a78089582cdf7ca81f38"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "QuantLab-FE 7e7b1b1，quantlab.wang，用户「确认，将前端 7e7b1b1 正式发布到 quantlab.wang，验证失败时授权回滚至 ba9bc15。」",
+      "scope": "f9bd1f82aa9d18dc89376d0bef0f6f711d60f1d6f175bbd0711fe33be81a07ce"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 节含夹具修正，双宽度空值失败，修复后日期两种配置各 10/10、宽度 7/7 和静态检查通过"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "lint": "pass",
+    "typescript": "pass",
+    "breadth": "pass",
+    "build": "pass",
+    "preview": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+      "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && npm run lint && node_modules/.bin/tsc --noEmit && node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs",
+      "buildCommand": "npm ci --offline --ignore-scripts --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist . && shasum -a 256 web.tar.gz",
+      "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "environment": "production",
+      "attempt": "web-market-date-7e7b1b1-01",
+      "guard": "mutex",
+      "file": "web.tar.gz",
+      "artifact": "5ef157e17649243dbf1f359f614f5e25c1bebe6f1f431810c4b731caea8b485a",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "/opt/quantlab/backups/web-market-date-7e7b1b1-01/deployed.json SHA-256 6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be (release-evidence/production.txt)"
+    }
+  }
+}

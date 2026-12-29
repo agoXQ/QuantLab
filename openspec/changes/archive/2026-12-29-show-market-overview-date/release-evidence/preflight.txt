@@ -1,0 +1,87 @@
+old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=498467d7edb52282bb6ed084ab928792ad576554 reviewed=498467d7edb52282bb6ed084ab928792ad576554
+
+old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a reviewed=0db737b347b1c0406b416780186a6b2e79389b20
+
+time 2026-12-29T19:16:06+08:00
+dns matches known host False
+site / 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+site /markets 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+site /trainings 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+site /strategies 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+site /backtests 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+pinned /markets 200 text/html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+site /assets/MarketCenter-DJlhqlNV.js 200 application/javascript 926374e05a653b57d4a64e90108ace7ab4094a80dba10f995692277603f55cf6
+site /assets/MarketCenter-DxKMDCZF.css 200 text/css 813cd6f413db487a3dd8987a247c5fec5c7ebbde5e042e2fb9cb918ae8168803
+site /assets/index-CdDqX4ip.css 200 text/css 59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20
+site /assets/index-RENbpsnW.js 200 application/javascript 2c182a7a705a9ccdf4615a121a80a78a9e3dfb7260258cda753779faa79d57b2
+site /healthz 200 application/json; charset=utf-8
+health shape b'{"status":"ok"}'
+site /api/v1/markets/overview 200 application/json; charset=utf-8
+overview 0 2026-12-28 ready
+
+2026-12-29T19:16:27+08:00
+VM-0-11-ubuntu
+active
+current /var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01
+/var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01 64514:2490522 755
+/var/www/quantlab/releases 64514:667443 755
+/var/www/quantlab/current 64514:667628 777
+     Avail Mounted on
+9928228864 /
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55  -
+
+2026-12-29T19:17:23+08:00
+origin lookup: quantlab.wang matches verified SSH host; local DNS returned 198.18.0.20. Direct pinned HTTPS and normal HTTPS matched the host-local index.
+{
+  "refs": [
+    "QuantLab_logo.jpg",
+    "assets/index-CxA_VioZ.js",
+    "assets/antd-n4C9Dp_p.js",
+    "assets/codemirror-CYOZE7mQ.js",
+    "assets/index-CdDqX4ip.css"
+  ],
+  "old": 113,
+  "unpacked": 4128889,
+  "index": "574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c",
+  "getAPI": "/api/v1",
+  "size": 1360530,
+  "candidate": 113,
+  "current": 1004,
+  "common": 53,
+  "conflicts": [
+    "index.html"
+  ],
+  "retained": 951,
+  "combined": 1064
+}
+{
+  "browser": "149.0.7827.55",
+  "oldTab": "pass",
+  "newTab": "pass",
+  "refresh": "pass",
+  "rollbackReload": "pass",
+  "js": [
+    [
+      "new",
+      "old",
+      "/assets/MarketCenter-DJlhqlNV.js"
+    ],
+    [
+      "new",
+      "new",
+      "/assets/MarketCenter-pE0Vln0U.js"
+    ],
+    [
+      "new",
+      "new",
+      "/assets/MarketCenter-pE0Vln0U.js"
+    ],
+    [
+      "old",
+      "old",
+      "/assets/MarketCenter-DJlhqlNV.js"
+    ]
+  ],
+  "errors": []
+}

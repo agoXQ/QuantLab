@@ -1,0 +1,92 @@
+GATE prepare-release 7a7c5779d339e85660c7928c0f32c54ba00155167463a78089582cdf7ca81f38
+GATE production f9bd1f82aa9d18dc89376d0bef0f6f711d60f1d6f175bbd0711fe33be81a07ce
+OLD_READY
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED 2026-12-29T11:23:26+00:00 /var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01 66c9c400641af2d7af9ac1e9887202575912aab76af2205c886e57e62b9dea82 9925722112
+QuantLab old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=498467d7edb52282bb6ed084ab928792ad576554 reviewed=498467d7edb52282bb6ed084ab928792ad576554
+QuantLab-FE old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a reviewed=0db737b347b1c0406b416780186a6b2e79389b20
+Change 'show-market-overview-date' is valid
+GATE prepare-release 7a7c5779d339e85660c7928c0f32c54ba00155167463a78089582cdf7ca81f38
+GATE production f9bd1f82aa9d18dc89376d0bef0f6f711d60f1d6f175bbd0711fe33be81a07ce
+PACKAGE_VERIFIED 5ef157e17649243dbf1f359f614f5e25c1bebe6f1f431810c4b731caea8b485a 2026-12-29T11:23:35+00:00
+BACKUP_OK /opt/quantlab/backups/web-market-date-7e7b1b1-01 [64514, 1311917, '0o700'] 2026-12-29T11:23:35+00:00
+STAGED /var/www/quantlab/releases/web-market-date-7e7b1b1-01 [64514, 2501675, '0o755'] 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62 951 2026-12-29T11:23:35+00:00
+GATE prepare-release 7a7c5779d339e85660c7928c0f32c54ba00155167463a78089582cdf7ca81f38
+GATE production f9bd1f82aa9d18dc89376d0bef0f6f711d60f1d6f175bbd0711fe33be81a07ce
+SWITCHED 2026-12-29T11:23:38+00:00 /var/www/quantlab/releases/web-market-date-7e7b1b1-01 574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c
+retained old tab and lazy chunk pass
+old tab refresh to new 2026-12-28
+656 default 2026-12-28 refresh, select, clear, reset and layout pass
+1280 default 2026-12-28 refresh, select, clear, reset and layout pass
+BROWSER_OK
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+HTTPS / 200 text/html
+HTTPS /markets 200 text/html
+HTTPS /strategies 200 text/html
+HTTPS /backtests 200 text/html
+HTTPS /trainings 200 text/html
+HTTPS /healthz 200 application/json; charset=utf-8
+CURRENT_CLOSE 2026-12-28
+HTTPS /api/v1/markets/overview 200 application/json; charset=utf-8
+HTTPS /assets/MarketCenter-DxKMDCZF.css 200 text/css
+HTTPS /assets/MarketCenter-pE0Vln0U.js 200 application/javascript
+HTTPS /assets/index-CdDqX4ip.css 200 text/css
+HTTPS /assets/index-CxA_VioZ.js 200 application/javascript
+HTTPS /assets/MarketCenter-DJlhqlNV.js 200 application/javascript
+DEPLOYED 2026-12-29T11:23:58+00:00 /opt/quantlab/backups/web-market-date-7e7b1b1-01/deployed.json 6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be
+OK production committed
+
+Post-release verification
+deployed.json: OK
+0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62  merged.sha256
+66c9c400641af2d7af9ac1e9887202575912aab76af2205c886e57e62b9dea82  old.sha256
+6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be  deployed.json
+{
+  "artifact": "5ef157e17649243dbf1f359f614f5e25c1bebe6f1f431810c4b731caea8b485a",
+  "attempt": "web-market-date-7e7b1b1-01",
+  "checks": "production routes, gateway, resources, guest, old tab, latest, manual, clear, reset at 656 and 1280",
+  "commit": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+  "current": "/var/www/quantlab/releases/web-market-date-7e7b1b1-01",
+  "index": "574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c",
+  "merged": "0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62",
+  "old_link": "/var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01",
+  "old_manifest": "66c9c400641af2d7af9ac1e9887202575912aab76af2205c886e57e62b9dea82",
+  "previous": "/var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01",
+  "previous_ID": [
+    64514,
+    2490522,
+    "0o755"
+  ],
+  "release_id": [
+    64514,
+    2501675,
+    "0o755"
+  ],
+  "result": "success",
+  "rollback": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+  "site": "https://quantlab.wang",
+  "start": "2026-12-29T11:23:35+00:00",
+  "verified": "2026-12-29T11:23:58+00:00"
+}
+Current and rollback copy verified
+     Avail Mounted on
+9876987904 /
+2026-12-29T19:24:18+08:00
+
+Cleanup verification, no disposable copies
+2026-12-29T19:26:12+08:00
+     Avail Mounted on
+9876590592 /
+574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c  /var/www/quantlab/current/index.html
+6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be  /opt/quantlab/backups/web-market-date-7e7b1b1-01/deployed.json
+{"status":"ok"}
+     Avail Mounted on
+9876590592 /
+2026-12-29T19:26:13+08:00
