@@ -142,7 +142,9 @@ func VersionsToPB(list []*dataversion.DataVersion) []*pb.DataVersion {
 // ListQueryFromPB converts a ListSecuritiesRequest into the application query.
 func ListQueryFromPB(req *pb.ListSecuritiesRequest) appMarket.ListSecuritiesQuery {
 	q := appMarket.ListSecuritiesQuery{
-		Limit: int(req.GetLimit()), Keyword: req.GetKeyword(),
+		Limit:    int(req.GetLimit()),
+		Keyword:  req.GetKeyword(),
+		Exchange: req.GetExchange(),
 	}
 	if c := req.GetCursor(); c != nil {
 		q.Cursor = c.GetNextCursor()

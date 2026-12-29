@@ -90,12 +90,16 @@ message ListSecuritiesRequest {
   string keyword = 3;
   common.PageRequest pagination = 4;
   SecurityLocate locate = 5;
+  // Page and locate only. Omit for the full directory.
+  optional string exchange = 6;
 }
 message ListSecuritiesResponse {
   repeated Security securities = 1;
   common.Cursor cursor = 2;
   common.PageResponse pagination = 3;
   SecurityLocation location = 4;
+  // Present on successful filtered reads, including empty pages.
+  string applied_exchange = 5;
 }
 
 message GetBarsRequest {

@@ -667,12 +667,14 @@ func (x *GetSecurityResponse) GetSecurity() *Security {
 }
 
 type ListSecuritiesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Cursor        *v1.Cursor             `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	Limit         int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
-	Keyword       string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
-	Pagination    *v1.PageRequest        `protobuf:"bytes,4,opt,name=pagination,proto3" json:"pagination,omitempty"`
-	Locate        *SecurityLocate        `protobuf:"bytes,5,opt,name=locate,proto3" json:"locate,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Cursor     *v1.Cursor             `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit      int32                  `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	Keyword    string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	Pagination *v1.PageRequest        `protobuf:"bytes,4,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Locate     *SecurityLocate        `protobuf:"bytes,5,opt,name=locate,proto3" json:"locate,omitempty"`
+	// Page and locate only. Omit for the full directory.
+	Exchange      *string `protobuf:"bytes,6,opt,name=exchange,proto3,oneof" json:"exchange,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -742,14 +744,23 @@ func (x *ListSecuritiesRequest) GetLocate() *SecurityLocate {
 	return nil
 }
 
+func (x *ListSecuritiesRequest) GetExchange() string {
+	if x != nil && x.Exchange != nil {
+		return *x.Exchange
+	}
+	return ""
+}
+
 type ListSecuritiesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Securities    []*Security            `protobuf:"bytes,1,rep,name=securities,proto3" json:"securities,omitempty"`
-	Cursor        *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	Pagination    *v1.PageResponse       `protobuf:"bytes,3,opt,name=pagination,proto3" json:"pagination,omitempty"`
-	Location      *SecurityLocation      `protobuf:"bytes,4,opt,name=location,proto3" json:"location,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Securities []*Security            `protobuf:"bytes,1,rep,name=securities,proto3" json:"securities,omitempty"`
+	Cursor     *v1.Cursor             `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Pagination *v1.PageResponse       `protobuf:"bytes,3,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Location   *SecurityLocation      `protobuf:"bytes,4,opt,name=location,proto3" json:"location,omitempty"`
+	// Present on successful filtered reads, including empty pages.
+	AppliedExchange string `protobuf:"bytes,5,opt,name=applied_exchange,json=appliedExchange,proto3" json:"applied_exchange,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ListSecuritiesResponse) Reset() {
@@ -808,6 +819,13 @@ func (x *ListSecuritiesResponse) GetLocation() *SecurityLocation {
 		return x.Location
 	}
 	return nil
+}
+
+func (x *ListSecuritiesResponse) GetAppliedExchange() string {
+	if x != nil {
+		return x.AppliedExchange
+	}
+	return ""
 }
 
 type GetBarsRequest struct {
@@ -1887,7 +1905,7 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\"C\n" +
 	"\x13GetSecurityResponse\x12,\n" +
-	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"\xd4\x01\n" +
+	"\bsecurity\x18\x01 \x01(\v2\x10.market.SecurityR\bsecurity\"\x82\x02\n" +
 	"\x15ListSecuritiesRequest\x12&\n" +
 	"\x06cursor\x18\x01 \x01(\v2\x0e.common.CursorR\x06cursor\x12\x14\n" +
 	"\x05limit\x18\x02 \x01(\x05R\x05limit\x12\x18\n" +
@@ -1895,7 +1913,9 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"pagination\x18\x04 \x01(\v2\x13.common.PageRequestR\n" +
 	"pagination\x12.\n" +
-	"\x06locate\x18\x05 \x01(\v2\x16.market.SecurityLocateR\x06locate\"\xde\x01\n" +
+	"\x06locate\x18\x05 \x01(\v2\x16.market.SecurityLocateR\x06locate\x12\x1f\n" +
+	"\bexchange\x18\x06 \x01(\tH\x00R\bexchange\x88\x01\x01B\v\n" +
+	"\t_exchange\"\x89\x02\n" +
 	"\x16ListSecuritiesResponse\x120\n" +
 	"\n" +
 	"securities\x18\x01 \x03(\v2\x10.market.SecurityR\n" +
@@ -1904,7 +1924,8 @@ const file_api_market_v1_market_proto_rawDesc = "" +
 	"\n" +
 	"pagination\x18\x03 \x01(\v2\x14.common.PageResponseR\n" +
 	"pagination\x124\n" +
-	"\blocation\x18\x04 \x01(\v2\x18.market.SecurityLocationR\blocation\"\xdf\x01\n" +
+	"\blocation\x18\x04 \x01(\v2\x18.market.SecurityLocationR\blocation\x12)\n" +
+	"\x10applied_exchange\x18\x05 \x01(\tR\x0fappliedExchange\"\xdf\x01\n" +
 	"\x0eGetBarsRequest\x12\x1d\n" +
 	"\n" +
 	"stock_code\x18\x01 \x01(\tR\tstockCode\x12\x1d\n" +
@@ -2099,6 +2120,7 @@ func file_api_market_v1_market_proto_init() {
 	if File_api_market_v1_market_proto != nil {
 		return
 	}
+	file_api_market_v1_market_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -67,12 +67,26 @@ func (h *Handler) marketListSecurities(c *gin.Context) {
 		req.Cursor = &commonpb.Cursor{NextCursor: queryCursor(c)}
 		req.Limit = queryLimit(c)
 	}
+	// Legacy cursor requests have always ignored exchange.
+	paged := req.Pagination != nil || req.Locate != nil
+	if paged && params.Has("exchange") {
+		exchange := params.Get("exchange")
+		if len(params["exchange"]) != 1 || (exchange != "SSE" && exchange != "SZSE" && exchange != "BSE") {
+			grpcErr(c, status.Error(codes.InvalidArgument, "invalid securities exchange"))
+			return
+		}
+		req.Exchange = &exchange
+	}
 	out, err := h.svc.Market.ListSecurities(c.Request.Context(), req)
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	if req.Locate != nil || req.Pagination != nil {
+	if paged {
+		if !validSecurityExchange(req.GetExchange(), out) {
+			grpcErr(c, status.Error(codes.Unavailable, "securities exchange filter unavailable"))
+			return
+		}
 		meta := out.GetPagination()
 		if req.Locate != nil && !validSecurityLocation(req.Locate, out) {
 			grpcErr(c, status.Error(codes.Unavailable, "securities location unavailable"))
@@ -87,6 +101,9 @@ func (h *Handler) marketListSecurities(c *gin.Context) {
 			items = []*marketpb.Security{}
 		}
 		data := gin.H{"items": items, "total": meta.Total, "page": meta.Page, "page_size": meta.PageSize}
+		if out.AppliedExchange != "" {
+			data["applied_exchange"] = out.AppliedExchange
+		}
 		if req.Locate != nil {
 			l := out.Location
 			data["location"] = gin.H{"status": l.Status, "anchor_position": l.AnchorPosition, "position": l.Position}
@@ -95,6 +112,22 @@ func (h *Handler) marketListSecurities(c *gin.Context) {
 		return
 	}
 	response.OKWithMeta(c, gin.H{"items": out.Securities}, out.Cursor)
+}
+
+// Rows alone cannot prove the filter was applied: an old Market may
+// return an empty page or a page whose stocks all happen to match.
+func validSecurityExchange(exchange string, out *marketpb.ListSecuritiesResponse) bool {
+	if out.GetAppliedExchange() != exchange {
+		return false
+	}
+	if exchange != "" {
+		for _, row := range out.GetSecurities() {
+			if row.GetExchange() != exchange {
+				return false
+			}
+		}
+	}
+	return true
 }
 
 func parseSecurityLocate(params url.Values) (*marketpb.SecurityLocate, error) {

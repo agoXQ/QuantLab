@@ -109,3 +109,7 @@ func TestSidebarLocateGateway(t *testing.T) {
 		}
 	}
 }
+
+func TestSidebarLocateGatewayExchange(t *testing.T) {
+	testGatewayExchange(t, "anchor_code=002493&page_size=2&step=0", &pb.SecurityLocation{Status: "found", AnchorPosition: 1, Position: 1})
+}

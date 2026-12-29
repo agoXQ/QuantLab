@@ -104,7 +104,10 @@ func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*S
 		if err != nil {
 			return nil, err
 		}
-		return &SecurityList{Items: result.Items, Page: result.Page, Total: result.Total, Location: &result.Location}, nil
+		return &SecurityList{
+			Items: result.Items, Page: result.Page, Total: result.Total,
+			Location: &result.Location, AppliedExchange: filter.Exchange,
+		}, nil
 	}
 	if p := q.Pagination; p != nil {
 		if p.Page < 1 || p.Size < 1 || p.Size > 500 || q.Cursor != "" || q.Limit != 0 {
@@ -114,7 +117,7 @@ func (s *service) ListSecurities(ctx context.Context, q ListSecuritiesQuery) (*S
 		if err != nil {
 			return nil, err
 		}
-		return &SecurityList{Items: items, Total: total}, nil
+		return &SecurityList{Items: items, Total: total, AppliedExchange: filter.Exchange}, nil
 	}
 	filter.Limit = normalizeLimit(q.Limit, 50, 500)
 	items, next, err := s.deps.Securities.List(ctx, filter)

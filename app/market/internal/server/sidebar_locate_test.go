@@ -42,3 +42,23 @@ func TestSidebarLocateRPC(t *testing.T) {
 		}
 	}
 }
+
+func (exchangeRepo) Locate(ctx context.Context, q security.ListQuery, l security.Locate) (*security.LocatedPage, error) {
+	if q.Exchange == "SZSE" {
+		return l.Resolve(0, 2), nil
+	}
+	return l.Resolve(1, 3), nil
+}
+
+func TestSidebarLocateRPCExchange(t *testing.T) {
+	server := NewMarketDataServiceServer(&svc.ServiceContext{MarketService: market.NewService(market.Dependencies{Securities: exchangeRepo{}})})
+	var req pb.ListSecuritiesRequest
+	const raw = `{"exchange":"SZSE","locate":{"anchor_code":"600232","step":1,"page_size":1}}`
+	if err := protojson.Unmarshal([]byte(raw), &req); err != nil {
+		t.Fatal(err)
+	}
+	out, err := server.ListSecurities(t.Context(), &req)
+	if err != nil || out.GetAppliedExchange() != "SZSE" || out.GetLocation().GetStatus() != "missing" || out.GetPagination().GetTotal() != 2 {
+		t.Fatalf("SSE anchor outside SZSE should be missing, got %v (%v)", out, err)
+	}
+}

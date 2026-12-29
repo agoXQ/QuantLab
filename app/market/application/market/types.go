@@ -31,12 +31,13 @@ type ListSecuritiesQuery struct {
 
 // SecurityList is the paginated result of ListSecurities.
 type SecurityList struct {
-	Page       int32
-	Location   *security.Location
-	Total      int32
-	Items      []*security.Security
-	NextCursor string
-	HasMore    bool
+	AppliedExchange string
+	Page            int32
+	Location        *security.Location
+	Total           int32
+	Items           []*security.Security
+	NextCursor      string
+	HasMore         bool
 }
 
 // GetBarsQuery describes the input for fetching K-line bars.

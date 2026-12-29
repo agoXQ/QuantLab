@@ -57,3 +57,50 @@ func TestSidebarPage(t *testing.T) {
 		t.Fatal("ignored cancellation")
 	}
 }
+
+func exchangeDirectory(t *testing.T) *SecurityRepository {
+	t.Helper()
+	db := sidebarDB(t)
+	fixture, err := os.ReadFile("../../testdata/sidebar.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.ExecContext(t.Context(), string(fixture)); err != nil {
+		t.Fatal(err)
+	}
+	return NewSecurityRepository(db)
+}
+
+func TestSidebarPageExchange(t *testing.T) {
+	r := exchangeDirectory(t)
+	for _, tc := range []struct {
+		exchange, keyword string
+		page, total       int32
+		first, last       string
+		count             int
+	}{
+		{"", "", 1, 62, "600232", "600701", 9},
+		{"", "60046", 1, 3, "600466", "600468", 3},
+		{"SSE", "", 1, 19, "600232", "600708", 9},
+		{"BSE", "", 1, 19, "920001", "920108", 9},
+		{"SZSE", "", 1, 21, "002493", "002006", 9},
+		{"SZSE", "002", 1, 20, "002493", "002007", 9},
+		{"SZSE", "002", 2, 20, "002008", "002016", 9},
+		{"SZSE", "002", 3, 20, "002017", "002018", 2},
+		{"SZSE", "aB%_", 1, 18, "002001", "002009", 9},
+		{"SZSE", "60046", 1, 0, "", "", 0},
+		{"SSE", "60046", 1, 0, "", "", 0},
+		{"BSE", "60046", 1, 0, "", "", 0},
+	} {
+		rows, n, err := r.ListPage(t.Context(), security.ListQuery{Exchange: tc.exchange, Keyword: tc.keyword}, tc.page, 9)
+		if err != nil || n != tc.total || len(rows) != tc.count {
+			t.Fatalf("%+v: got %d rows total=%d err=%v", tc, len(rows), n, err)
+		}
+		for i, row := range rows {
+			if (tc.exchange != "" && row.Exchange != tc.exchange) ||
+				(i == 0 && row.StockCode != tc.first) || (i == len(rows)-1 && row.StockCode != tc.last) {
+				t.Fatalf("%+v: row %d = %+v", tc, i, row)
+			}
+		}
+	}
+}

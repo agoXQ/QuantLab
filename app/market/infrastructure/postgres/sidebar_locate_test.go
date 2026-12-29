@@ -184,3 +184,34 @@ func TestSidebarLocateDeepPages(t *testing.T) {
 		t.Logf("page %d keyword=%q rows=%d n=%d median/p95 old=%s/%s locate=%s/%s", tc.page, tc.k, tc.n, len(newTimes), oldTimes[9], oldTimes[p95], newTimes[9], newTimes[p95])
 	}
 }
+
+func TestSidebarLocateExchange(t *testing.T) {
+	r := exchangeDirectory(t)
+	for _, tc := range []struct {
+		keyword, code                 string
+		step                          int32
+		status                        string
+		total, page, anchor, position int32
+		first                         string
+	}{
+		{"002", "002007", 1, "found", 20, 2, 9, 10, "002008"},
+		{"002", "002008", -1, "found", 20, 1, 10, 9, "002493"},
+		{"002", "002493", -1, "boundary", 20, 1, 1, 1, "002493"},
+		{"002", "002018", 1, "boundary", 20, 3, 20, 20, "002017"},
+		{"002", "000620", 0, "missing", 20, 1, 0, 0, "002493"},
+		{"", "600232", 1, "missing", 21, 1, 0, 0, "002493"},
+		{"", "600466", 0, "missing", 21, 1, 0, 0, "002493"},
+		{"60046", "600466", 0, "missing", 0, 1, 0, 0, ""},
+	} {
+		page, err := r.Locate(t.Context(), security.ListQuery{Exchange: "SZSE", Keyword: tc.keyword}, security.Locate{AnchorCode: tc.code, Step: tc.step, Size: 9})
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := security.Location{Status: tc.status, AnchorPosition: tc.anchor, Position: tc.position}
+		count := int(min(9, tc.total-(tc.page-1)*9))
+		if page.Total != tc.total || page.Page != tc.page || page.Location != want ||
+			len(page.Items) != count || (count > 0 && page.Items[0].StockCode != tc.first) {
+			t.Fatalf("%+v: got %+v", tc, page)
+		}
+	}
+}

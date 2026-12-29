@@ -65,3 +65,90 @@ func TestSidebarPageGateway(t *testing.T) {
 		t.Fatal(w.Body.String(), err)
 	}
 }
+
+func TestSidebarPageGatewayExchange(t *testing.T) {
+	testGatewayExchange(t, "page=1&page_size=2", nil)
+	m := &locateClient{out: &pb.ListSecuritiesResponse{Cursor: &common.Cursor{HasMore: true, NextCursor: "next"}}}
+	h := NewHandler(&svc.ServiceContext{Market: m})
+	for _, extra := range []string{"exchange=XX", "exchange=", "exchange=SSE&exchange=BSE", "exchange=SZSE"} {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest("GET", "/?limit=15&"+extra, nil)
+		h.marketListSecurities(c)
+		var body struct{ Meta *common.Cursor }
+		if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || w.Code != 200 || body.Meta.GetNextCursor() != "next" ||
+			m.in == nil || m.in.Exchange != nil || m.in.Limit != 15 || m.in.Cursor == nil {
+			t.Fatalf("legacy cursor %s: %s, RPC %v", extra, w.Body.String(), m.in)
+		}
+	}
+}
+
+func testGatewayExchange(t *testing.T, params string, location *pb.SecurityLocation) {
+	t.Helper()
+	m := &locateClient{out: &pb.ListSecuritiesResponse{
+		Pagination: &common.PageResponse{Page: 1, PageSize: 2, Total: 2},
+		Securities: []*pb.Security{
+			{StockCode: "002493", Exchange: "SZSE"},
+			{StockCode: "002654", Exchange: "SZSE"},
+		},
+		Location:        location,
+		AppliedExchange: "SZSE",
+	}}
+	h := NewHandler(&svc.ServiceContext{Market: m})
+	get := func(extra string, wantStatus, wantCode int) {
+		t.Helper()
+		m.in = nil
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest("GET", "/?"+params+"&keyword=002"+extra, nil)
+		h.marketListSecurities(c)
+		var body struct {
+			Code int
+			Data struct {
+				Applied *string `json:"applied_exchange"`
+				Items   []*pb.Security
+			}
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil || w.Code != wantStatus || body.Code != wantCode {
+			t.Errorf("%s: want %d/%d, got %d %s", extra, wantStatus, wantCode, w.Code, w.Body.String())
+		}
+		if wantStatus == 400 {
+			if m.in != nil {
+				t.Errorf("forwarded invalid %s: %v", extra, m.in)
+			}
+			return
+		}
+		filtered := extra != ""
+		if m.in == nil || m.in.Keyword != "002" || (filtered && m.in.GetExchange() != "SZSE") || (!filtered && m.in.Exchange != nil) {
+			t.Errorf("%s: wrong RPC filter %v", extra, m.in)
+		}
+		if wantStatus == 200 {
+			applied := body.Data.Applied
+			if body.Data.Items == nil || (applied != nil) != filtered || (filtered && *applied != "SZSE") {
+				t.Errorf("%s: wrong data %s", extra, w.Body.String())
+			}
+		}
+	}
+	const sz = "&exchange=SZSE"
+	get(sz, 200, 0)
+	get("", 503, 50006) // unsolicited filter
+	m.out.AppliedExchange = ""
+	get("", 200, 0)
+	get(sz, 503, 50006) // old Market, even if every row happens to match
+	m.out.AppliedExchange = "BSE"
+	get(sz, 503, 50006)
+	m.out.AppliedExchange = "SZSE"
+	m.out.Securities[1].Exchange = "SSE" // reject the whole page if only a later row is wrong
+	get(sz, 503, 50006)
+	m.out.Pagination.Total = 0
+	m.out.Securities = nil
+	if location != nil {
+		m.out.Location = &pb.SecurityLocation{Status: "missing"}
+	}
+	get(sz, 200, 0)
+	m.out.AppliedExchange = ""
+	get(sz, 503, 50006)
+	for _, value := range []string{"", "szse", "XX", "%20SZSE", "SZSE&exchange=SZSE"} {
+		get("&exchange="+value, 400, 10001)
+	}
+}
