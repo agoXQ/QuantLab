@@ -1,0 +1,14 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForURL: Timeout 8000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "**/markets?date=2026-12-24" until "load"
+============================================================
+    at /Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-4-build/[eval1]:51:16 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0

@@ -1,0 +1,70 @@
+v26.9.0
+11.19.1
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 16s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+✔ independent full rankings and layout at 1280px (4162.309208ms)
+✔ independent full rankings and layout at 656px (1440.4735ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (1194.244084ms)
+✔ category boundaries and separate page indices (1403.570709ms)
+✔ only the failed direction retries its target page (2705.9975ms)
+✔ category and date switches discard late pages and keep the selected category (2164.237958ms)
+✔ missing trade date does not send ranking requests (721.346459ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1325.253166ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1512.789208ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (1271.759667ms)
+✔ later pages open details on the actual date and keep return links (2654.394291ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21648.932291
+✔ scope, exclusions and mobile (1995.618375ms)
+✖ independent trend lines (773.58ms)
+✔ details and return (1809.775292ms)
+✔ delayed data and snapshot conflict (2264.065041ms)
+✔ roster date 360 (1995.049875ms)
+✔ roster date 1280 (2357.938208ms)
+✔ previous close stays dated in the panel and details (1253.084125ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13120.571334
+
+✖ failing tests:
+
+test at scripts/breadth.browser.mjs:94:1
+✖ independent trend lines (773.58ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-5-test/scripts/breadth.browser.mjs:96:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

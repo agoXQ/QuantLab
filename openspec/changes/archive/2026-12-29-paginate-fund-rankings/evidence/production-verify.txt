@@ -1,0 +1,21 @@
+2026-12-29T20:07:53+08:00 market 1894018 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 active
+2026-12-29T20:07:54+08:00 gateway 1894149 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858 active
+2026-12-29T20:07:54+08:00 /var/www/quantlab/releases/web-market-date-7e7b1b1-01 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:07:54+08:00 /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/previous-web 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:07:54+08:00 /var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01 1125 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446
+2026-12-29T20:07:55+08:00 health, metrics, legacy RPC and HTTPS OK fund-ranks-d7f5592-887c01c-01
+2026-12-29T20:07:55+08:00 reconfirmed 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 bytes free 9449697280
+2026-12-29T20:07:55+08:00 temp (64514, 1319247, 448, 0, 0) [('gateway', (64514, 1319249, 493, 0, 0), 1, '352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858'), ('market', (64514, 1319248, 493, 0, 0), 1, '6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516')]
+2026-12-29T20:07:55+08:00 units [('quantlab-chart-daily.service', 'failed'), ('quantlab-chart-history.service', 'failed'), ('quantlab-chart-repair.service', 'failed'), ('quantlab-market-backfill.service', 'failed'), ('quantlab-market-breadth.service', 'failed'), ('quantlab-market-history.service', 'failed'), ('quantlab-market-sync.service', 'inactive')]
+
+Post verification dev check
+QuantLab
+before=6fc66de95d705173606399f49cf39a1001117cee
+6fc66de95d705173606399f49cf39a1001117cee
+history-ok
+candidate-includes-dev
+QuantLab-FE
+before=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+history-ok
+candidate-includes-dev

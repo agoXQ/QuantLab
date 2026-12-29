@@ -1,0 +1,136 @@
+[
+  {
+    "version": 1,
+    "stages": {
+      "prd": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-prd/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "td": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-td/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "coding": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-coding/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "test": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-test/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "deploy": {
+        "mode": "override",
+        "sources": [
+          ".devflow/skills/deploy/SKILL.md"
+        ],
+        "reason": [
+          "project"
+        ]
+      }
+    },
+    "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+    "release": "v1.0.0",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    },
+    "schema": "openspec/schemas/devflow",
+    "guide": "FLOW.md",
+    "reviewTemplate": "review-template.md",
+    "allowed": true,
+    "missing": [],
+    "scopes": {
+      "td": "19fa76a4ef6779e59bd2093cac5861b1617fcb3c36871fb35e75942eb3439cb8",
+      "coding": "42072afedc3c99fe8f2b4526ecc08962b999f4cd17490c20e7b769162601d864",
+      "prepare-release": "2dcb22e50f287febbe1eb01cfb52083ac45473eb2c1203843bfe0629bf84e4ce"
+    }
+  },
+  {
+    "version": 1,
+    "stages": {
+      "prd": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-prd/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "td": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-td/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "coding": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-coding/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "test": {
+        "mode": "inherit",
+        "sources": [
+          ".agents/skills/devflow-test/SKILL.md"
+        ],
+        "reason": [
+          "default"
+        ]
+      },
+      "deploy": {
+        "mode": "override",
+        "sources": [
+          ".devflow/skills/deploy/SKILL.md"
+        ],
+        "reason": [
+          "project"
+        ]
+      }
+    },
+    "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+    "release": "v1.0.0",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    },
+    "schema": "openspec/schemas/devflow",
+    "guide": "FLOW.md",
+    "reviewTemplate": "review-template.md",
+    "allowed": true,
+    "missing": [],
+    "scopes": {
+      "td": "19fa76a4ef6779e59bd2093cac5861b1617fcb3c36871fb35e75942eb3439cb8",
+      "coding": "42072afedc3c99fe8f2b4526ecc08962b999f4cd17490c20e7b769162601d864",
+      "prepare-release": "f5238181cb6a539bf0c4f196fb2623eca5e73df41f54098ddc113ebd0f8294b8"
+    }
+  }
+]

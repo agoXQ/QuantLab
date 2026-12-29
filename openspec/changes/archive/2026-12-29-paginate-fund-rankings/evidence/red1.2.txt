@@ -1,0 +1,14 @@
+=== RUN   TestFundRankingsValidation
+    fund_rankings_test.go:38: {date: category:concept direction:inflow page:1}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+    fund_rankings_test.go:38: {date:2026-02-29 category:concept direction:inflow page:1}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+    fund_rankings_test.go:38: {date:2026-12-28 category:unknown direction:inflow page:1}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+    fund_rankings_test.go:38: {date:2026-12-28 category:stock direction:other page:1}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+    fund_rankings_test.go:38: {date:2026-12-28 category:region direction:inflow page:0}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+    fund_rankings_test.go:38: {date:2026-12-28 category:industry direction:outflow page:-1}: got rpc error: code = Unimplemented desc = method FundRankings not implemented, want InvalidArgument
+--- FAIL: TestFundRankingsValidation (0.00s)
+=== RUN   TestFundRankingsRPC
+    fund_rankings_test.go:117: rpc error: code = Unimplemented desc = method FundRankings not implemented
+--- FAIL: TestFundRankingsRPC (0.08s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/internal/server	2.331s
+FAIL

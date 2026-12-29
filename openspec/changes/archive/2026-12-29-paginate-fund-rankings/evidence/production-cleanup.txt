@@ -1,0 +1,39 @@
+2026-12-29T20:09:06+08:00 cleanup locks acquired
+2026-12-29T20:09:06+08:00 market 1894018 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 active
+2026-12-29T20:09:06+08:00 gateway 1894149 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858 active
+2026-12-29T20:09:06+08:00 /var/www/quantlab/releases/web-market-date-7e7b1b1-01 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:09:07+08:00 /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/previous-web 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:09:07+08:00 /var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01 1125 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446
+2026-12-29T20:09:08+08:00 health, metrics, legacy RPC and HTTPS OK fund-ranks-d7f5592-887c01c-01
+2026-12-29T20:09:08+08:00 reconfirmed 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 bytes free 9449377792
+2026-12-29T20:09:09+08:00 12 application services and MCP active, no temporary links, mounts or references
+2026-12-29T20:09:09+08:00 before VM-0-11-ubuntu /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/candidate (64514, 1319247, 448, 0, 0) free 9449373696
+2026-12-29T20:09:09+08:00 removing temporary extraction market (64514, 1319248, 493, 0, 0) 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516
+2026-12-29T20:09:10+08:00 removing temporary extraction gateway (64514, 1319249, 493, 0, 0) 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858
+2026-12-29T20:09:10+08:00 market 1894018 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 active
+2026-12-29T20:09:10+08:00 gateway 1894149 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858 active
+2026-12-29T20:09:10+08:00 /var/www/quantlab/releases/web-market-date-7e7b1b1-01 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:09:10+08:00 /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/previous-web 1064 0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62
+2026-12-29T20:09:10+08:00 /var/www/quantlab/releases/fund-ranks-d7f5592-887c01c-01 1125 80513719b1bd4bbb001bcb81db2eff00bf3b16b2e3ccbb88fd3f0669eea64446
+2026-12-29T20:09:12+08:00 health, metrics, legacy RPC and HTTPS OK fund-ranks-d7f5592-887c01c-01
+2026-12-29T20:09:12+08:00 reconfirmed 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 bytes free 9636999168
+2026-12-29T20:09:12+08:00 cleanup verified /opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/candidate absent, rollback preserved
+2026-12-29T20:09:12+08:00 released both locks
+
+2026-12-29T20:09:48.929452+08:00 MacBook-Air.local /private/tmp/ql-fund-rankings-1229 16777234 35199672 locked
+deployment.json 1c635ebbabbdb2fb2360ecc9be59219f5e62642c33a42de0f8e0b17c1136925c
+control.py 9be281ad22f8df2212035a01c3b234d684b81b2b43e0f57e052f3b992dd4daed
+host-transaction.py 934e931a0ddfc331e367efa9fc95b068c7c478f9120da17a40873041c794d38f
+verified /private/tmp/ql-fund-rankings-1229/package.DSPbj2 35817551
+verified /private/tmp/ql-fund-rankings-1229/package.sTYU4h 35574293
+verified /private/tmp/ql-fund-rankings-1229/hold-tab-01 35932218
+verified /private/tmp/ql-fund-rankings-1229/hold-tab-02 35944686
+verified /private/tmp/ql-fund-rankings-1229/hold-tab-03 35944752
+no external references, free before 13813919744
+removed /private/tmp/ql-fund-rankings-1229/package.DSPbj2
+removed /private/tmp/ql-fund-rankings-1229/package.sTYU4h
+removed /private/tmp/ql-fund-rankings-1229/hold-tab-01
+removed /private/tmp/ql-fund-rankings-1229/hold-tab-02
+removed /private/tmp/ql-fund-rankings-1229/hold-tab-03
+removed controller copies, copied production log and 2 expired local test DB credentials
+free after 13822775296

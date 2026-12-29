@@ -1,0 +1,51 @@
+2026-12-29 CST
+rootfetch exit=0
+before=6fc66de95d705173606399f49cf39a1001117cee
+6fc66de95d705173606399f49cf39a1001117cee
+history-ok
+candidate-includes-dev
+
+femainfetch exit=0
+before=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+history-ok
+candidate-includes-dev
+
+beFinal exit=0
+old=6fc66de95d705173606399f49cf39a1001117cee dev=6fc66de95d705173606399f49cf39a1001117cee candidate=d7f55928af4c3ed70d684aaea8fdfe00de1f5730 reviewed=6fc66de95d705173606399f49cf39a1001117cee
+
+feFinal exit=0
+old=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a dev=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a candidate=887c01c172367b43256f29e4f1cdbd106b032ba6 reviewed=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+
+Production read-only recheck exit=0
+2026-12-29T19:51:46+08:00
+VM-0-11-ubuntu
+x86_64
+quantlab-mcp.service loaded active running
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+active
+active
+active
+3d477297be6ecdb7a5001107eac88d96bc1ac459d3c854113991b4e5b1e02f8f  /proc/3325641/exe
+3d477297be6ecdb7a5001107eac88d96bc1ac459d3c854113991b4e5b1e02f8f  /opt/quantlab/bin/market
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /proc/3807076/exe
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /opt/quantlab/bin/gateway
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+71b5900bb8d8d269a2763aa83fd4da3092dc05155a3e30aaac73c1c06eceed6b  /opt/quantlab/deploy/production/compose.db-monitor.yaml
+64bf7a2a6acce43d5796b0271a6a372b7f5c9174dab8bd4aac6a7375a6985686  /opt/quantlab/logging/compose.db-monitor.yaml
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+6b9da2de952bea2a8cc44131737fd11987e653a29252659643581765a93072be  /opt/quantlab/backups/web-market-date-7e7b1b1-01/deployed.json
+/var/www/quantlab/releases/web-market-date-7e7b1b1-01
+574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c  index.html
+1064
+0
+0b4ca943cb47f27682d53cbadd7d664eb14e21342f018a5c17a521c9c6642e62  -
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda2      73859022848 60850262016 9878441984  87% /
+/dev/vda2      73859022848 60850262016 9878441984  87% /
+https health ok
+health ok
+574fec6f122b435bcbbfa8783aef33965ea66d72023115e50c8f3d99ea404b6c  -
+funds 0 2026-12-28 complete 4

@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "change": "paginate-fund-rankings",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认，四个分类的净流入榜和净流出榜都按这个方案改，继续。",
+      "scope": "19fa76a4ef6779e59bd2093cac5861b1617fcb3c36871fb35e75942eb3439cb8"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认方案、任务及前后端开发基线，继续编码和测试。",
+      "scope": "430816df9ba3d355e643ef86939c72a5eecc94b0ab492d21bec9f563c165e9a0"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认改用 7e7b1b1 作为前端基线，迁入资金榜并复测",
+      "scope": "42072afedc3c99fe8f2b4526ecc08962b999f4cd17490c20e7b769162601d864"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认验收后端 a9c7ec0 和前端 8dbd7db，继续准备发布。",
+      "scope": "2dcb22e50f287febbe1eb01cfb52083ac45473eb2c1203843bfe0629bf84e4ce"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认验收后端 a9c7ec0 和前端 8dbd7db，继续准备发布。",
+      "scope": "f5238181cb6a539bf0c4f196fb2623eca5e73df41f54098ddc113ebd0f8294b8"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认更新后端基线，保留已上线功能并复测两仓",
+      "scope": "f5b589abc72182c184cea25cb825be82e979b2090ae2de720a8da6e03a611b70"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认验收 d7f5592 和 887c01c，完成发布准备",
+      "scope": "1fb657bdd779d62cb5a5c45057280544e52ad218b37ef2f6e8bd50349c7c93e9"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认验收 d7f5592 和 887c01c，完成发布准备",
+      "scope": "6f3576596da10e445ad42d8dfe20a5b7db89d6fecfc84bcd9f13d2d3a5381646"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认授权后端 d7f5592 和前端 887c01c 发布到生产环境，复核基线和回切备份后按方案上线，出现异常按方案回滚。",
+      "scope": "380170ccb7e87d34849e2adc453d90fa099b4aed256c86d649184372c94ec83f"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "确认授权后端 d7f5592 和前端 887c01c 发布到生产环境，复核基线和回切备份后按方案上线，出现异常按方案回滚。",
+      "scope": "3b9931d57af1f2ca8324f16795acfb5ac7c5f94992e518dd18d129fcb68012a0"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "fund-rpc-gateway": "pass",
+    "market-ingest": "pass",
+    "go-vet": "pass",
+    "stock-first-last": "pass",
+    "tsc-eslint": "pass",
+    "browser-funds": "pass",
+    "browser-breadth": "pass",
+    "browser-overview-date": "pass",
+    "browser-rpc-postgres": "pass",
+    "packaged-cross-date": "pass",
+    "backend-build": "pass",
+    "frontend-build": "pass",
+    "market-window-regression": "pass",
+    "ops-regression": "pass",
+    "packaged-market-breadth": "pass",
+    "old-tab-rollback": "pass",
+    "asset-manifest": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "d7f55928af4c3ed70d684aaea8fdfe00de1f5730",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "GIN_MODE=release go test -count=1 -v -run '^TestFundRankings(Validation|RPC|InvalidPage|Routing|Errors|ExistingRoutes)$' ./app/market/internal/server ./app/gateway/interfaces/handler\ngo test -count=1 ./app/market/internal/server ./app/gateway/...\ngo test -count=1 -v ./app/market/infrastructure/postgres/market_ingest\ngo vet ./app/market/internal/server ./app/market/infrastructure/postgres/market_ingest ./app/market/pb ./app/gateway/interfaces/handler\nFUND_RANKINGS_FE=/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-887c01c-7-test go test -count=1 -v -run '^TestFundRankingsBrowserRPC$' ./app/market/internal/server\ngo test -count=1 ./app/ops/...\ngo test -count=1 -v -run '^(TestCoveragePackedSlices|TestCoveragePackedGuard|TestCoveragePackedRevision|TestCoverageSizes|TestCoveragePackedPlan|TestCoveragePartialFailure|TestCoverageCursorFailure|TestCoveragePackedSettings|TestCoverageOneReducer|TestCoverageRawEquivalent|TestCoverageRawCancel|TestCoverageRawSlots|TestCoverageSource|TestCoverageRawReservation|TestCoverageRawBudget|TestCoverageRawBudgetFallback|TestDailyWindowQuery|TestDailyWindowPlan|TestDailyWindowBounds|TestDailyWindowErrors|TestClipOpeningPreservesTupleOrder|TestRawDailyProofAndPlan|TestRawDailyOmittedColumns|TestRawDailyStreamErrors|TestWarmLimitMemory|TestCompactExact|TestWarmSQLParity)$' ./app/market/infrastructure/postgres",
+      "buildCommand": "go version && shasum -a 256 go.mod go.sum go.work go.work.sum && mkdir -p out && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o out/market ./app/market && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o out/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf fund-services.tar.gz -C out market gateway && file out/market out/gateway && shasum -a 256 fund-services.tar.gz out/market out/gateway",
+      "dependencyLock": "SHA-256 go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+      "result": "pass",
+      "file": "fund-services.tar.gz",
+      "artifact": "f20132529e86181decacf410e1f41531a5cbc72cbccdf4bfcf3e100a38a32c26",
+      "base": "9b496c389adbfc652bd3bed47db53b5ca7a160d4",
+      "environment": "production",
+      "guard": "mutex",
+      "attempt": "fund-ranks-d7f5592-887c01c-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "/opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json SHA-256 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 (evidence/production.txt, evidence/production-browser.txt, evidence/production-verify.txt)"
+    },
+    "QuantLab-FE": {
+      "commit": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+      "testRun": 7,
+      "buildRun": 8,
+      "testCommand": "node --version && npm --version && shasum -a 256 package-lock.json && npm ci --offline --no-audit --no-fund && ./node_modules/.bin/tsc --noEmit && npm run lint && node --test scripts/fund-rankings.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs",
+      "buildCommand": "shasum -a 256 package-lock.json && npm ci --offline --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf fund-web.tar.gz -C dist . && shasum -a 256 fund-web.tar.gz",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "fund-web.tar.gz",
+      "artifact": "a3f6eba1438c0c888dc690618e73bf1b6b9b23a4c8d93c76b251e2ab98fd3303",
+      "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+      "environment": "production",
+      "guard": "mutex",
+      "attempt": "fund-ranks-d7f5592-887c01c-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "/opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json SHA-256 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 (evidence/production.txt, evidence/production-browser.txt, evidence/production-verify.txt)"
+    }
+  }
+}

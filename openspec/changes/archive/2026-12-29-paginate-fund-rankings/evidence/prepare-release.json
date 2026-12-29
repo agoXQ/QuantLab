@@ -1,0 +1,144 @@
+{
+  "QuantLab": {
+    "command": "python3 scripts/devflow.py check --change paginate-fund-rankings --change-root /Users/agoxq/Documents/Project/QuantLab --root . --json --action prepare-release --observed-base 9b496c389adbfc652bd3bed47db53b5ca7a160d4",
+    "exitCode": 0,
+    "result": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "19fa76a4ef6779e59bd2093cac5861b1617fcb3c36871fb35e75942eb3439cb8",
+        "coding": "f5b589abc72182c184cea25cb825be82e979b2090ae2de720a8da6e03a611b70",
+        "prepare-release": "1fb657bdd779d62cb5a5c45057280544e52ad218b37ef2f6e8bd50349c7c93e9"
+      }
+    }
+  },
+  "QuantLab-FE": {
+    "command": "python3 scripts/devflow.py check --change paginate-fund-rankings --change-root /Users/agoxq/Documents/Project/QuantLab --root . --json --action prepare-release --observed-base 7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+    "exitCode": 0,
+    "result": {
+      "version": 1,
+      "stages": {
+        "prd": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-prd/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "td": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-td/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "coding": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-coding/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "test": {
+          "mode": "inherit",
+          "sources": [
+            ".agents/skills/devflow-test/SKILL.md"
+          ],
+          "reason": [
+            "default"
+          ]
+        },
+        "deploy": {
+          "mode": "override",
+          "sources": [
+            ".devflow/skills/deploy/SKILL.md"
+          ],
+          "reason": [
+            "project"
+          ]
+        }
+      },
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "effective": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "release": "v1.0.0",
+        "profile": "retained-v1"
+      },
+      "schema": "openspec/schemas/devflow",
+      "guide": "FLOW.md",
+      "reviewTemplate": "review-template.md",
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "19fa76a4ef6779e59bd2093cac5861b1617fcb3c36871fb35e75942eb3439cb8",
+        "coding": "f5b589abc72182c184cea25cb825be82e979b2090ae2de720a8da6e03a611b70",
+        "prepare-release": "6f3576596da10e445ad42d8dfe20a5b7db89d6fecfc84bcd9f13d2d3a5381646"
+      }
+    }
+  }
+}

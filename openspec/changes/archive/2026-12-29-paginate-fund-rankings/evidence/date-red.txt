@@ -1,0 +1,36 @@
+
+added 290 packages in 2s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✖ independent full rankings and layout at 656px (1792.847875ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2504.057625
+
+✖ failing tests:
+
+test at scripts/fund-rankings.browser.mjs:96:3
+✖ independent full rankings and layout at 656px (1792.847875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '前 12' !== '共 23 条'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-funds-date-1229/QuantLab-FE/scripts/fund-rankings.browser.mjs:100:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '前 12',
+    expected: '共 23 条',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "change": "paginate-fund-rankings",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "paginate-fund-rankings",
+          "generation": 1,
+          "base": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+          "path": "/Users/agoxq/.codex/worktrees/ql-funds-1229/QuantLab",
+          "branch": "codex/paginate-fund-rankings-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-fund-rankings"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "paginate-fund-rankings",
+          "generation": 2,
+          "base": "9b496c389adbfc652bd3bed47db53b5ca7a160d4",
+          "path": "/Users/agoxq/.codex/worktrees/ql-funds-prod-1229/QuantLab",
+          "branch": "codex/paginate-fund-rankings-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-fund-rankings",
+          "reason": "确认更新后端基线，保留已上线功能并复测两仓"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a9c7ec0f783a5c6ac0acb7210a06bff1e0fda05e",
+          "tree": "a8d62c413e78948335973c5374562c6c84d8fd6e",
+          "digest": "e398fdbc4d82e79996b7091c2019888c96093f312bc4d6ec77145236968c666f",
+          "generation": 1,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-a9c7ec0-1-test",
+          "run": 1
+        },
+        {
+          "commit": "a9c7ec0f783a5c6ac0acb7210a06bff1e0fda05e",
+          "tree": "a8d62c413e78948335973c5374562c6c84d8fd6e",
+          "digest": "e398fdbc4d82e79996b7091c2019888c96093f312bc4d6ec77145236968c666f",
+          "generation": 1,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-a9c7ec0-2-build",
+          "run": 2
+        },
+        {
+          "commit": "d7f55928af4c3ed70d684aaea8fdfe00de1f5730",
+          "tree": "e91c931dee075d3812235201b02a4e5e95a8b039",
+          "digest": "e398fdbc4d82e79996b7091c2019888c96093f312bc4d6ec77145236968c666f",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-d7f5592-3-test",
+          "run": 3
+        },
+        {
+          "commit": "d7f55928af4c3ed70d684aaea8fdfe00de1f5730",
+          "tree": "e91c931dee075d3812235201b02a4e5e95a8b039",
+          "digest": "e398fdbc4d82e79996b7091c2019888c96093f312bc4d6ec77145236968c666f",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-d7f5592-4-build",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "d7f55928af4c3ed70d684aaea8fdfe00de1f5730",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "GIN_MODE=release go test -count=1 -v -run '^TestFundRankings(Validation|RPC|InvalidPage|Routing|Errors|ExistingRoutes)$' ./app/market/internal/server ./app/gateway/interfaces/handler\ngo test -count=1 ./app/market/internal/server ./app/gateway/...\ngo test -count=1 -v ./app/market/infrastructure/postgres/market_ingest\ngo vet ./app/market/internal/server ./app/market/infrastructure/postgres/market_ingest ./app/market/pb ./app/gateway/interfaces/handler\nFUND_RANKINGS_FE=/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-887c01c-7-test go test -count=1 -v -run '^TestFundRankingsBrowserRPC$' ./app/market/internal/server\ngo test -count=1 ./app/ops/...\ngo test -count=1 -v -run '^(TestCoveragePackedSlices|TestCoveragePackedGuard|TestCoveragePackedRevision|TestCoverageSizes|TestCoveragePackedPlan|TestCoveragePartialFailure|TestCoverageCursorFailure|TestCoveragePackedSettings|TestCoverageOneReducer|TestCoverageRawEquivalent|TestCoverageRawCancel|TestCoverageRawSlots|TestCoverageSource|TestCoverageRawReservation|TestCoverageRawBudget|TestCoverageRawBudgetFallback|TestDailyWindowQuery|TestDailyWindowPlan|TestDailyWindowBounds|TestDailyWindowErrors|TestClipOpeningPreservesTupleOrder|TestRawDailyProofAndPlan|TestRawDailyOmittedColumns|TestRawDailyStreamErrors|TestWarmLimitMemory|TestCompactExact|TestWarmSQLParity)$' ./app/market/infrastructure/postgres",
+          "buildCommand": "go version && shasum -a 256 go.mod go.sum go.work go.work.sum && mkdir -p out && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o out/market ./app/market && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o out/gateway ./app/gateway && COPYFILE_DISABLE=1 tar -czf fund-services.tar.gz -C out market gateway && file out/market out/gateway && shasum -a 256 fund-services.tar.gz out/market out/gateway",
+          "dependencyLock": "SHA-256 go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "file": "fund-services.tar.gz",
+          "artifact": "f20132529e86181decacf410e1f41531a5cbc72cbccdf4bfcf3e100a38a32c26",
+          "base": "9b496c389adbfc652bd3bed47db53b5ca7a160d4",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "fund-ranks-d7f5592-887c01c-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json SHA-256 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 (evidence/production.txt, evidence/production-browser.txt, evidence/production-verify.txt)"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "paginate-fund-rankings",
+          "generation": 1,
+          "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-funds-1229/QuantLab-FE",
+          "branch": "codex/paginate-fund-rankings-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-fund-rankings"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "paginate-fund-rankings",
+          "generation": 2,
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "path": "/Users/agoxq/.codex/worktrees/ql-funds-date-1229/QuantLab-FE",
+          "branch": "codex/paginate-fund-rankings-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/paginate-fund-rankings",
+          "reason": "确认改用 7e7b1b1 作为前端基线，迁入资金榜并复测"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "cc7a123bb5c0f3e9d5462618d149182d012ce25b",
+          "tree": "e02d7479c2edafc47e0f5a06e5b071184f037efe",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 1,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-cc7a123-1-test",
+          "run": 1
+        },
+        {
+          "commit": "cc7a123bb5c0f3e9d5462618d149182d012ce25b",
+          "tree": "e02d7479c2edafc47e0f5a06e5b071184f037efe",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 1,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-cc7a123-2-build",
+          "run": 2
+        },
+        {
+          "commit": "8dbd7db79e39ff2c4f3a21f9bd9d73b55c4e9cd9",
+          "tree": "721fa7707ed8cca4e70526d7190d082574fd2460",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-3-test",
+          "run": 3
+        },
+        {
+          "commit": "8dbd7db79e39ff2c4f3a21f9bd9d73b55c4e9cd9",
+          "tree": "721fa7707ed8cca4e70526d7190d082574fd2460",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-4-build",
+          "run": 4
+        },
+        {
+          "commit": "8dbd7db79e39ff2c4f3a21f9bd9d73b55c4e9cd9",
+          "tree": "721fa7707ed8cca4e70526d7190d082574fd2460",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-5-test",
+          "run": 5
+        },
+        {
+          "commit": "8dbd7db79e39ff2c4f3a21f9bd9d73b55c4e9cd9",
+          "tree": "721fa7707ed8cca4e70526d7190d082574fd2460",
+          "digest": "b4494c19a6f5c5ddb425e867311ac822b66de334b286d8fd65132963a246589d",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-6-build",
+          "run": 6
+        },
+        {
+          "commit": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "tree": "5361b3d834d73977309e03e073214b04381b8d70",
+          "digest": "c95a578410ae52420321f315458b11157d62f8de9d2446ca1a54eae13710c30c",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-887c01c-7-test",
+          "run": 7
+        },
+        {
+          "commit": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "tree": "5361b3d834d73977309e03e073214b04381b8d70",
+          "digest": "c95a578410ae52420321f315458b11157d62f8de9d2446ca1a54eae13710c30c",
+          "generation": 2,
+          "path": "/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-887c01c-8-build",
+          "run": 8
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "887c01c172367b43256f29e4f1cdbd106b032ba6",
+          "testRun": 7,
+          "buildRun": 8,
+          "testCommand": "node --version && npm --version && shasum -a 256 package-lock.json && npm ci --offline --no-audit --no-fund && ./node_modules/.bin/tsc --noEmit && npm run lint && node --test scripts/fund-rankings.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test scripts/market-overview-date.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/market-overview-date.browser.mjs",
+          "buildCommand": "shasum -a 256 package-lock.json && npm ci --offline --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build && COPYFILE_DISABLE=1 tar -czf fund-web.tar.gz -C dist . && shasum -a 256 fund-web.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "fund-web.tar.gz",
+          "artifact": "a3f6eba1438c0c888dc690618e73bf1b6b9b23a4c8d93c76b251e2ab98fd3303",
+          "base": "7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "fund-ranks-d7f5592-887c01c-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "/opt/quantlab/backups/fund-ranks-d7f5592-887c01c-01/deployed.json SHA-256 677985786689aa9db665f31df32ca7a443fc54243297b65887377b99fbfa0225 (evidence/production.txt, evidence/production-browser.txt, evidence/production-verify.txt)"
+        }
+      ]
+    }
+  }
+}

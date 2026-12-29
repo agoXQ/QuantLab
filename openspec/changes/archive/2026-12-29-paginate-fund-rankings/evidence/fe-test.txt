@@ -1,0 +1,45 @@
+v26.9.0
+11.19.1
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 3s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+✔ independent full rankings and layout at 1280px (2010.738083ms)
+✔ independent full rankings and layout at 656px (1392.475667ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (967.841833ms)
+✔ category boundaries and separate page indices (1517.657042ms)
+✔ only the failed direction retries its target page (2192.684209ms)
+✔ category and date switches discard late pages and keep the selected category (1693.402125ms)
+✔ missing trade date does not send ranking requests (1004.248625ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1397.732833ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1240.4055ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (979.18825ms)
+✔ later pages open details on the actual date and keep return links (1826.559334ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16754.868541
+✔ scope, exclusions and mobile (851.473792ms)
+✔ independent trend lines (1034.434ms)
+✔ details and return (1525.400875ms)
+✔ delayed data and snapshot conflict (1950.136958ms)
+✔ roster date 360 (2145.893625ms)
+✔ roster date 1280 (2067.124917ms)
+✔ previous close stays dated in the panel and details (1088.232375ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10876.048667

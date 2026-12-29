@@ -1,0 +1,34 @@
+✔ independent full rankings and layout at 1280px (1546.077958ms)
+✔ independent full rankings and layout at 656px (1347.271791ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (835.502ms)
+✔ category boundaries and separate page indices (1420.977542ms)
+✔ only the failed direction retries its target page (2566.232584ms)
+✔ category and date switches discard late pages and keep the selected category (2099.855416ms)
+✔ missing trade date does not send ranking requests (986.979958ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1358.200041ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1117.104292ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (972.974875ms)
+✔ later pages open details on the actual date and keep return links (1798.869375ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16289.082834
+✔ scope, exclusions and mobile (907.169875ms)
+✔ independent trend lines (1046.503709ms)
+✔ details and return (1603.22025ms)
+✔ delayed data and snapshot conflict (1970.109666ms)
+✔ roster date 360 (2087.927958ms)
+✔ roster date 1280 (2054.039292ms)
+✔ previous close stays dated in the panel and details (1099.418542ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10998.034375

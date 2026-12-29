@@ -1,0 +1,18 @@
+=== RUN   TestFundRankingsBrowserRPC
+=== RUN   TestFundRankingsBrowser
+Port 5173 is in use, trying another one...
+✔ database through gateway and gRPC (1148.077167ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1386.479375
+--- PASS: TestFundRankingsBrowser (1.45s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.942s
+--- PASS: TestFundRankingsBrowserRPC (5.11s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	5.634s

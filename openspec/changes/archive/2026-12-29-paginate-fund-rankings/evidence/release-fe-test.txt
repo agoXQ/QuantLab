@@ -1,0 +1,85 @@
+v26.9.0
+11.19.1
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+
+added 290 packages in 12s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+✔ independent full rankings and layout at 1280px (5858.910417ms)
+✔ independent full rankings and layout at 656px (1941.210459ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (1644.317333ms)
+✔ category boundaries and separate page indices (1562.305833ms)
+✔ only the failed direction retries its target page (2833.797583ms)
+✔ category and date switches discard late pages and keep the selected category (2059.03575ms)
+✔ missing trade date does not send ranking requests (855.466459ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1374.441875ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1260.451292ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (969.997042ms)
+✔ later pages open details on the actual date and keep return links (2190.391917ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24629.095417
+✔ scope, exclusions and mobile (2284.91025ms)
+✔ independent trend lines (1529.733083ms)
+✔ details and return (2324.168792ms)
+✔ delayed data and snapshot conflict (2128.401292ms)
+✔ roster date 360 (2101.308041ms)
+✔ roster date 1280 (2333.7345ms)
+✔ previous close stays dated in the panel and details (1228.669459ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15086.584417
+✔ latest close follows the overview without pinning a date at 656px (2703.034167ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2370.280875ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1270.041375ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (2602.205583ms)
+✔ other market views ignore the cached close at 656px (1236.143666ms)
+✔ latest close follows the overview without pinning a date at 1280px (1598.504417ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1808.701792ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1204.37525ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (2681.768958ms)
+✔ other market views ignore the cached close at 1280px (1809.163083ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20152.818416
+✔ latest close follows the overview without pinning a date at 656px (2502.862458ms)
+✔ manual selection, deep link and both ways back to latest at 656px (2688.139167ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1192.628125ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3339.894917ms)
+✔ other market views ignore the cached close at 656px (1351.384959ms)
+✔ latest close follows the overview without pinning a date at 1280px (1752.041083ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (1911.515292ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1212.745167ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (3175.050875ms)
+✔ other market views ignore the cached close at 1280px (1972.903125ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21730.177417

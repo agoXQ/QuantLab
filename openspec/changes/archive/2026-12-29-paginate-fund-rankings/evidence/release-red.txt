@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 12000ms exceeded.
+Call log:
+[2m  - waiting for locator('.market-panel').filter({ has: getByRole('heading', { name: '市场宽度', exact: true }) }).getByText('本地宽度样本已加载') to be visible[22m
+
+    at checkOverview (/Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-4-build/[eval1]:57:42)
+    at /Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-8dbd7db-4-build/[eval1]:72:11 {
+  log: [
+    "  - waiting for locator('.market-panel').filter({ has: getByRole('heading', { name: '市场宽度', exact: true }) }).getByText('本地宽度样本已加载') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0

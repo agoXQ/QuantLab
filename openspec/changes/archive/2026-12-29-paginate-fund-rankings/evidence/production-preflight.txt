@@ -1,0 +1,73 @@
+QuantLab
+before=6fc66de95d705173606399f49cf39a1001117cee
+6fc66de95d705173606399f49cf39a1001117cee
+history-ok
+candidate-includes-dev
+QuantLab-FE
+before=7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+7e7b1b113ba36906cdb9e75a4e802af7a99b6e4a
+history-ok
+candidate-includes-dev
+
+2026-12-29T20:00:32+08:00
+quantlab@backtest.service loaded active running
+quantlab@billing.service loaded active running
+quantlab@community.service loaded active running
+quantlab@formula.service loaded active running
+quantlab@gateway.service loaded active running
+quantlab@market.service loaded active running
+quantlab@notification.service loaded active running
+quantlab@portfolio.service loaded active running
+quantlab@ranking.service loaded active running
+quantlab@strategy.service loaded active running
+quantlab@training.service loaded active running
+quantlab@user.service loaded active running
+quantlab-mcp.service active running
+quantlab@backtest.service active running
+quantlab@billing.service active running
+quantlab@community.service active running
+quantlab@formula.service active running
+quantlab@gateway.service active running
+quantlab@market.service active running
+quantlab@notification.service active running
+quantlab@portfolio.service active running
+quantlab@ranking.service active running
+quantlab@strategy.service active running
+quantlab@training.service active running
+quantlab@user.service active running
+0
+0
+2026-12-28 daoshare [('moneyflow_dc', '', 'complete', 12, 12, ['category', 'inflow', 'outflow', 'scope', 'status', 'updated_at']), ('moneyflow_ind_dc', '地域', 'complete', 9, 12, ['category', 'inflow', 'outflow', 'scope', 'status', 'updated_at']), ('moneyflow_ind_dc', '概念', 'complete', 12, 12, ['category', 'inflow', 'outflow', 'scope', 'status', 'updated_at']), ('moneyflow_ind_dc', '行业', 'complete', 12, 12, ['category', 'inflow', 'outflow', 'scope', 'status', 'updated_at'])]
+sample-keys ['code', 'name', 'net_amount', 'net_amount_rate', 'pct_chg']
+2026-12-28 ready
+Python 3.10.12
+644 root root 627 /etc/systemd/system/quantlab@.service
+755 root root 98796710 /opt/quantlab/bin/market
+755 root root 88551928 /opt/quantlab/bin/gateway
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda2      73859022848 60852240384 9876463616  87% /
+/dev/vda2      73859022848 60852240384 9876463616  87% /
+
+Browser preflight 01 (old site, before deploy)
+{"at":"2026-12-29T12:02:07.612Z","result":"fail","step":"preflight-old-overview","abort":true,"reason":"timeout"}
+
+Browser preflight 02 (diagnostic script, before deploy)
+file:///Users/agoxq/.codex/devflow-runs/paginate-fund-rankings/QuantLab-FE-887c01c-8-build/[eval1]:224
+    (err.name === 'TimeoutError' ? 'timeout' : 'client-error', location: err.stack?.split('\n')[1]?.slice(-95)) });
+                                                                       ^
+
+SyntaxError: Unexpected token ':'
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.createModuleWrap (node:internal/modules/esm/loader:212:12)
+    at ModuleLoader.eval (node:internal/modules/esm/loader:250:23)
+    at node:internal/process/execution:81:24
+    at asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:11)
+    at Object.runEntryPointWithESMLoader (node:internal/modules/run_main:123:19)
+    at evalModuleEntryPoint (node:internal/process/execution:80:47)
+    at node:internal/main/eval_stdin:34:5
+    at ReadStream.<anonymous> (node:internal/process/execution:239:5)
+    at ReadStream.emit (node:events:514:20)
+
+Node.js v26.9.0
+
+Browser preflight 03 see production-browser.txt

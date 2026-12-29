@@ -1,0 +1,19 @@
+=== RUN   TestFundRankingsBrowserRPC
+=== RUN   TestFundRankingsBrowser
+✔ database through gateway and gRPC (3558.783083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4588.26575
+--- PASS: TestFundRankingsBrowser (4.72s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	5.687s
+--- PASS: TestFundRankingsBrowserRPC (19.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	19.879s
+ok  	github.com/agoXQ/QuantLab/app/ops	0.389s
+?   	github.com/agoXQ/QuantLab/app/ops/cmd	[no test files]
