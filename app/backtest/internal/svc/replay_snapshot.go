@@ -304,7 +304,14 @@ func loadExecutionSnapshot(ctx context.Context, db snapshotReader, j *job.Backte
 			factors := map[string]float64{}
 			if strings.HasPrefix(key, "index:") {
 				if frontier == 0 {
-					return deny("REFERENCE_UNVERIFIED")
+					if legacy {
+						return deny("REFERENCE_UNVERIFIED")
+					}
+					// No published version exists to check individual quotes.
+					// Preserve the preflight contract and identify the requested interval.
+					detail := key + " · " + start + " 至 " + end + " 缺可核验的指数行情版本，请补齐后重试"
+					r.Issues = append(r.Issues, research.Issue{Function: "INDEX_CLOSE", Reason: "REFERENCE_UNVERIFIED", Detail: detail})
+					return deny("DEPENDENCY_UNVERIFIED")
 				}
 				quotes, err = loadIndex(ctx, db, frontier, strings.TrimPrefix(key, "index:"), start, end, warmup, exclusions, j.Config.ResearchIndex, legacy)
 				if err == nil && !legacy && len(exclusions) > 0 {

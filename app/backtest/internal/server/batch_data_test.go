@@ -164,6 +164,10 @@ func TestSharedBatchFaults(t *testing.T) {
 	if e := s.prepareBatch(ctx, 7, q.Items, out); e != nil {
 		t.Fatal(e)
 	}
+	missing := bySlot[3].GetResult()
+	if missing.GetPreviewId() != "" || !strings.Contains(missing.GetSummaryJson(), "000300") || !strings.Contains(missing.GetSummaryJson(), "2024-04-01") || !strings.Contains(missing.GetSummaryJson(), "指数") {
+		t.Errorf("missing index evidence must identify the index and requested date without issuing a preview: %s", missing.GetSummaryJson())
+	}
 	if len(bySlot) != 5 || bySlot[2].GetResult().GetReason() != "NOT_FOUND" || bySlot[3].GetResult().GetReason() != "DEPENDENCY_UNVERIFIED" || bySlot[4].GetErrorCode() == 0 || c.Snapshot()["source_scans"] != 1 {
 		for k, v := range bySlot {
 			t.Log(k, v.GetResult().GetReason(), v.GetErrorCode())
