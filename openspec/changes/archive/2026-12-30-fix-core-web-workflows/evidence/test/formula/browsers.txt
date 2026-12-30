@@ -1,0 +1,84 @@
+testRun=1 QuantLab-FE 9df763bdd741e179789706ef8e3b8dadd821f581
+2026-12-30T10:28:10Z
+v26.9.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+export QUANTLAB_BROWSER_URL=http://127.0.0.1:5293
+node --test --test-concurrency=1 scripts/screen-diagnostic.test.mjs scripts/screen-session.test.mjs scripts/screen-navigation.test.mjs scripts/research.test.mjs
+node --test --test-concurrency=1 scripts/screen-feedback.browser.mjs scripts/screen-date.browser.mjs scripts/screen-return.browser.mjs
+node scripts/research.browser.mjs 1.2 1.3 1.4 1.5 1.6 3.7 mobile inflight
+node scripts/research-acceptance.browser.mjs poolLimit emptyRun foreign zeroAndDate slowStorage
+✔ 1.1 ordered pool, active conditions only (1.646542ms)
+✔ 4.1 drafts win and activity precedes completion (0.163375ms)
+✔ MA diagnostic keeps lexer byte offsets, editor offsets and visible columns distinct (0.614333ms)
+✔ untrusted or missing positions do not produce line numbers or an editor highlight (0.240459ms)
+✔ only the current user, source and latest run or history entry can restore (0.419458ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (0.579917ms)
+✔ 3.2 only effective conditions are compared (0.248208ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 386.100833
+✔ screening calendar and execution date 1440 (5094.886125ms)
+✔ screening calendar and execution date 390 (5063.827042ms)
+✔ 3.1 MA period shows the server guidance at the original line and column (922.574792ms)
+✔ 3.1 timeout and 503 keep input and offer retry without a false diagnosis (973.318542ms)
+✔ 3.2 save never replaces a failed run, corrections stay read-only until success (2281.138666ms)
+✔ 3.2 returning to original conditions and quote history cannot restore write access (2418.082917ms)
+✔ 3.2 ignore late success before B runs (774.48075ms)
+✔ 3.2 ignore late failure after B succeeds (881.356042ms)
+✔ 3.2 ignore late date rejection after B succeeds (833.40425ms)
+✔ 3.2 ignore late success after B succeeds (832.931042ms)
+✔ 3.2 owned source is trackable only after a fresh run of the original formula (1012.829125ms)
+✔ 3.2 the first request cannot clear the next request’s lock (803.487292ms)
+✔ screen navigation sidebar (2094.095083ms)
+✔ screen navigation adjacent (1998.618584ms)
+✔ screen navigation return (1811.134125ms)
+✔ screen navigation back (1837.96375ms)
+✔ screen navigation new batch (2450.459375ms)
+✔ screen navigation mobile (3096.064667ms)
+✔ screen navigation pagination (1590.622166ms)
+✔ screen navigation draft (1908.135666ms)
+✔ screen navigation failure (1883.196916ms)
+✔ screen navigation late (1856.652791ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43243.38025
+✔ 1.2 (897.557208ms)
+✔ 1.3 (1097.708208ms)
+✔ 1.4 (819.996625ms)
+✔ 1.5 (621.393ms)
+✔ 1.6 (940.84ms)
+✔ 3.7 (841.462542ms)
+✔ mobile (796.961584ms)
+✔ inflight (885.057541ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6928.183792
+✔ poolLimit (1048.186625ms)
+✔ emptyRun (709.261041ms)
+✔ foreign (737.967041ms)
+✔ zeroAndDate (897.582625ms)
+✔ slowStorage (8550.742125ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11968.42
+exit_code=0

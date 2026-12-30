@@ -1,0 +1,56 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["mine","0",3,18.4],["square","0",100,24.3],["square","100",1,5.8]],"elapsedMs":33.3}
+        AC01 query [scope,cursor,rows,ms] {"requests":2,"pages":[["mine","0",0,4.6],["square","0",1,8]],"elapsedMs":8.2}
+        AC07 0/1 members, duplicate excluded, weights 0+100 49+50 51+50 rejected; writes=0
+        AC08 400 on lost access, name/weights/versions/drawdown retained; reselected C, saved V1
+        AC06 edit A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        AC06 copy A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        ✖ strategy-ac-01-04-06-07-08 (3552.8265ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 0
+        ℹ fail 1
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 3576.29775
+        
+        ✖ failing tests:
+        
+        test at scripts/research-fixture.browser.mjs:13:3
+        ✖ strategy-ac-01-04-06-07-08 (3552.8265ms)
+          AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+          + actual - expected
+          
+            [
+              [
+                '/api/v1/portfolios/versions',
+                400
+              ],
+          +   [
+          +     '/api/v1/strategies/2/versions',
+          +     403
+          +   ],
+          +   [
+          +     '/api/v1/strategies/2',
+          +     403
+          +   ]
+            ]
+          
+              at file://<evidence>/gateway-extra.mjs:137:10
+              at async TestContext.<anonymous> (file:///private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1/scripts/research-fixture.browser.mjs:88:7)
+              at async Test.run (node:internal/test_runner/test:1409:7)
+              at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+            generatedMessage: true,
+            code: 'ERR_ASSERTION',
+            actual: [Array],
+            expected: [Array],
+            operator: 'deepStrictEqual',
+            diff: 'simple'
+          }
+        
+    strategy_ac_test.go:112: exit status 1
+--- FAIL: TestStrategyAcceptance (3.82s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	4.829s
+FAIL

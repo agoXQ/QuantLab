@@ -1,0 +1,21 @@
+?   	github.com/agoXQ/QuantLab/app/portfolio	[no test files]
+?   	github.com/agoXQ/QuantLab/app/portfolio/internal/config	[no test files]
+=== RUN   TestDeletionReferenceLock
+2026/12/30 18:27:59 portfolio storage: pq: canceling statement due to user request (57014)
+--- PASS: TestDeletionReferenceLock (0.37s)
+=== RUN   TestDeletionAcrossStores
+--- PASS: TestDeletionAcrossStores (0.11s)
+=== RUN   TestPlanRules
+--- PASS: TestPlanRules (0.00s)
+=== RUN   TestPlanStorage
+--- PASS: TestPlanStorage (0.04s)
+=== RUN   TestVersionSchema
+--- PASS: TestVersionSchema (0.00s)
+=== RUN   TestVersionAPI
+--- PASS: TestVersionAPI (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/portfolio/internal/logic	1.202s
+?   	github.com/agoXQ/QuantLab/app/portfolio/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/portfolio/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/portfolio/pb	[no test files]
+?   	github.com/agoXQ/QuantLab/app/portfolio/portfolioservice	[no test files]

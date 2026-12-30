@@ -1,0 +1,239 @@
+package handler
+
+import (
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	common "github.com/agoXQ/QuantLab/api/common/v1"
+	"github.com/lib/pq"
+)
+
+// This external test only uses the exported candidate's existing fixture, in a dedicated container.
+func isolatedCommunity(t *testing.T) (http.Handler, [3]string, *sql.DB) {
+	t.Helper()
+	r, token := reactionFixture(t)
+	db, err := sql.Open("postgres", os.Getenv("COMMUNITY_TEST_DSN"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { db.Close() })
+	var name string
+	if err := db.QueryRow("SELECT min(schema_name) FROM information_schema.schemata WHERE schema_name like 'g5_%' HAVING count(*)=1").Scan(&name); err != nil {
+		t.Fatal(err)
+	}
+	u := os.Getenv("COMMUNITY_TEST_DSN") + "&search_path=" + name + ",public"
+	conn, err := sql.Open("postgres", u)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { conn.Close() })
+	return r, token, conn
+}
+
+func TestExternalCommunityPerf(t *testing.T) {
+	router, users, db := isolatedCommunity(t)
+	if _, err := db.Exec("UPDATE community_content SET visibility=$1 WHERE id=99", common.Visibility_PUBLIC); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("INSERT INTO community_content(id,content_type,title,author_id,status,visibility) VALUES (100,'post','post 100',7,$1,$2)", common.Status_PUBLISHED, common.Visibility_PUBLIC); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("ANALYZE community_content"); err != nil {
+		t.Fatal(err)
+	}
+	stats := func() int64 {
+		var n int64
+		if err := db.QueryRow("select coalesce(sum(calls),0) from pg_stat_statements where query like 'SELECT c.id, c.like_count, c.favorite_count,%'").Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	call := func(method, path string, viewer int) (int, []byte, float64) {
+		req := httptest.NewRequest(method, "/api/v1/community/"+path, nil)
+		req.Header.Set("Authorization", "Bearer "+users[viewer])
+		recorder := httptest.NewRecorder()
+		start := time.Now()
+		router.ServeHTTP(recorder, req)
+		ms := float64(time.Since(start).Microseconds()) / 1000
+		return recorder.Code, recorder.Body.Bytes(), ms
+	}
+	for _, size := range []int{1, 100} {
+		ids := make([]string, size)
+		for i := range ids {
+			ids[i] = strconv.Itoa(i + 1)
+		}
+		path := "reactions?ids=" + strings.Join(ids, ",")
+		status, _, _ := call("GET", path, 1)
+		if status != 200 {
+			t.Fatal("warmup", status)
+		}
+		var samples []float64
+		before := stats()
+		for i := 0; i < 9; i++ {
+			status, payload, ms := call("GET", path, 1)
+			samples = append(samples, ms)
+			var result struct {
+				Data struct{ Items []struct{ Available bool } }
+			}
+			if status != 200 || json.Unmarshal(payload, &result) != nil || len(result.Data.Items) != size {
+				t.Fatal("bad batch", status)
+			}
+			for _, item := range result.Data.Items {
+				if !item.Available {
+					t.Fatal("inaccessible fixture post")
+				}
+			}
+		}
+		n := stats() - before
+		t.Logf("size=%d HTTP=9 SQL=%d handler_ms=%v", size, n, samples)
+		if n != 9 {
+			t.Fatalf("wanted one statement/batch; observed %d", n)
+		}
+		sort.Float64s(samples)
+		t.Logf("median handler_ms=%.3f", samples[len(samples)/2])
+		src, err := os.ReadFile("../../../community/infrastructure/repository/postgres/repository.go")
+		if err != nil {
+			t.Fatal(err)
+		}
+		start := strings.Index(string(src), "SELECT c.id, c.like_count, c.favorite_count,")
+		if start < 0 {
+			t.Fatal("missing States statement")
+		}
+		query, _, ok := strings.Cut(string(src[start:]), "`")
+		if !ok {
+			t.Fatal("missing statement terminator")
+		}
+		rows, err := db.Query("EXPLAIN (ANALYZE,BUFFERS,COSTS OFF) "+query, 1, pq.Array(ids), common.Status_PUBLISHED, common.Visibility_PUBLIC)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for rows.Next() {
+			var line string
+			if err := rows.Scan(&line); err != nil {
+				t.Fatal(err)
+			}
+			t.Log(line)
+		}
+		if err := rows.Err(); err != nil {
+			t.Fatal(err)
+		}
+		rows.Close()
+	}
+	// One held row lock, two viewers with repeated intents, then compare persisted relations.
+	for trial := 0; trial < 3; trial++ {
+		tx, err := db.Begin()
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tx.Rollback()
+		if _, err = tx.Exec("SELECT id FROM community_content WHERE id=1 FOR UPDATE"); err != nil {
+			t.Fatal(err)
+		}
+		done := make(chan float64, 6)
+		for i := 0; i < 6; i++ {
+			go func() {
+				status, _, ms := call("POST", "contents/1/likes", 1+i%2)
+				if status != 200 {
+					t.Errorf("write returned %d", status)
+				}
+				done <- ms
+			}()
+		}
+		deadline := time.Now().Add(2 * time.Second)
+		var waiters int
+		for time.Now().Before(deadline) {
+			if err = db.QueryRow("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND query LIKE '%FOR UPDATE%' AND wait_event_type='Lock'").Scan(&waiters); err != nil {
+				t.Fatal(err)
+			}
+			if waiters == 6 {
+				break
+			}
+			time.Sleep(time.Millisecond * 4)
+		}
+		if waiters != 6 {
+			t.Fatal("expected 6 waiting writers", waiters)
+		}
+		status, _, readms := call("GET", "reactions?ids=1", 2)
+		if status != 200 {
+			t.Fatal(status)
+		}
+		time.Sleep(80 * time.Millisecond)
+		if err = tx.Commit(); err != nil {
+			t.Fatal(err)
+		}
+		var latency []float64
+		for i := 0; i < 6; i++ {
+			latency = append(latency, <-done)
+		}
+		sort.Float64s(latency)
+		var a, b, c, d int
+		err = db.QueryRow("SELECT like_count,favorite_count,(SELECT count(*) FROM community_content_like WHERE content_id=1),(SELECT count(*) FROM community_content_favorite WHERE content_id=1) FROM community_content WHERE id=1").Scan(&a, &b, &c, &d)
+		if err != nil || a != 2 || b != 1 || c != 2 || d != 1 {
+			t.Fatal("inconsistent", a, b, c, d, err)
+		}
+		t.Logf("trial=%d waiters=%d held_after_read_ms=80 read_ms=%.3f write_ms=%v median=%.3f counts=[%d,%d] rows=[%d,%d]", trial+1, waiters, readms, latency, (latency[2]+latency[3])/2, a, b, c, d)
+		for u := 1; u <= 2; u++ {
+			for i := 0; i < 2; i++ {
+				status, _, _ := call("DELETE", "contents/1/likes", u)
+				if status != 204 {
+					t.Fatal("delete", status)
+				}
+			}
+		}
+	}
+}
+
+func TestExternalCommunityBrowser(t *testing.T) {
+	router, users, db := isolatedCommunity(t)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// After the public detail is rendered but just before the write, make post 98 private.
+		if r.Method == "POST" && r.URL.Path == "/api/v1/community/contents/98/likes" {
+			if _, err := db.Exec("UPDATE community_content SET visibility=$1 WHERE id=98", common.Visibility_PRIVATE); err != nil {
+				t.Error(err)
+			}
+		}
+		router.ServeHTTP(w, r)
+	}))
+	defer server.Close()
+	evidence := os.Getenv("EVIDENCE")
+	script := "viewer.mjs"
+	if os.Getenv("COMMUNITY_EXERCISE") == "1" {
+		script = "exercise.mjs"
+	}
+	cmd := exec.CommandContext(t.Context(), "node", filepath.Join(evidence, script))
+	cmd.Dir = os.Getenv("COMMUNITY_TEST_FE")
+	cmd.Env = append(os.Environ(), "COMMUNITY_TEST_DSN=", "COMMUNITY_GATEWAY="+server.URL, "ACCOUNT_A="+users[1], "ACCOUNT_B="+users[2])
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if err := cmd.Run(); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := db.Query("SELECT id,like_count,favorite_count,(SELECT count(*) FROM community_content_like l WHERE l.content_id=c.id),(SELECT count(*) FROM community_content_favorite f WHERE f.content_id=c.id) FROM community_content c WHERE id in (1,98) ORDER BY id")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id, a, b, c, d int
+		if err := rows.Scan(&id, &a, &b, &c, &d); err != nil {
+			t.Fatal(err)
+		}
+		t.Logf("post=%d committed_counts=[%d,%d] actual=[%d,%d]", id, a, b, c, d)
+		if a != 0 || c != 0 || d != b || b != map[int]int{1: 1, 98: 0}[id] {
+			t.Fatal(fmt.Sprint("unexpected committed writes ", id))
+		}
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+}

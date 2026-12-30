@@ -1,0 +1,45 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["square","0",100,19],["mine","0",3,24.3],["square","100",1,7.7]],"elapsedMs":32.2}
+        ✖ strategy-ac-01-04-06-07-08 (10873.520333ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 0
+        ℹ fail 1
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 11312.689666
+        
+        ✖ failing tests:
+        
+        test at scripts/research-fixture.browser.mjs:13:3
+        ✖ strategy-ac-01-04-06-07-08 (10873.520333ms)
+          locator.click: Timeout 10000ms exceeded.
+          Call log:
+            - waiting for locator('.ant-select-item-option:visible').filter({ hasText: '私有A' })
+              - locator resolved to <div title="私有A · 1" aria-disabled="false" class="ant-select-item ant-select-item-option">…</div>
+            - attempting click action
+              - waiting for element to be visible, enabled and stable
+              - element is visible, enabled and stable
+              - scrolling into view if needed
+              - done scrolling
+              - element is outside of the viewport
+            - retrying click action
+              - waiting for element to be visible, enabled and stable
+              - element is not stable
+            - retrying click action
+              - waiting 20ms
+              - waiting for element to be visible, enabled and stable
+            - element was detached from the DOM, retrying
+          
+              at <evidence>/gateway-extra.mjs:63:23
+              at async TestContext.<anonymous> (/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1/scripts/research-fixture.browser.mjs:88:7) {
+            log: [ "  - waiting for locator('.ant-select-item-option:visible').filter({ hasText: '私有A' })", '    - locator resolved to <div title="私有A · 1" aria-disabled="false" class="ant-select-item ant-select-item-option">…</div>', '  - attempting click action', '    - waiting for element to be visible, enabled and stable', '    - element is visible, enabled and stable', '    - scrolling into view if needed', '    - done scrolling', '    - element is outside of the viewport', '  - retrying click action', '    - waiting for element to be visible, enabled and stable', '    - element is not stable', '  - retrying click action', '    - waiting 20ms', '    - waiting for element to be visible, enabled and stable', '  - element was detached from the DOM, retrying' ],
+            name: 'TimeoutError'
+          }
+        
+    strategy_ac_test.go:112: exit status 1
+--- FAIL: TestStrategyAcceptance (11.59s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	12.225s
+FAIL

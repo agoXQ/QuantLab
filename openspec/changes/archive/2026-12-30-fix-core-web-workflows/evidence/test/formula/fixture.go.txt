@@ -1,0 +1,83 @@
+// Supplemental local fixture. Reads synthetic HTTP requests from stdin, no network listeners.
+package main
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"fmt"
+	f "github.com/agoXQ/QuantLab/app/formula/application/formula"
+	"github.com/agoXQ/QuantLab/app/formula/domain/series"
+	data "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
+	ev "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
+	fn "github.com/agoXQ/QuantLab/app/formula/infrastructure/function"
+	ind "github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer"
+	mem "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/memory"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/parser"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/planner"
+	"github.com/agoXQ/QuantLab/app/formula/infrastructure/validator"
+	vars "github.com/agoXQ/QuantLab/app/formula/infrastructure/variable"
+	api "github.com/agoXQ/QuantLab/app/formula/interfaces/http"
+	"github.com/agoXQ/QuantLab/app/market/domain/security"
+	"github.com/agoXQ/QuantLab/app/market/domain/valueobject"
+	"github.com/gin-gonic/gin"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"time"
+)
+
+type quotes struct{ *data.InMemory }
+
+func (q *quotes) GetSecurity(_ context.Context, code string) (*security.Security, error) {
+	if code != "600001" && code != "600002" {
+		return nil, fmt.Errorf("outside fixture")
+	}
+	return &security.Security{StockCode: code, StockName: "合成" + code, Exchange: "SSE", Status: valueobject.StatusListed, AssetType: valueobject.AssetTypeStock}, nil
+}
+func (q *quotes) ListSecurities(ctx context.Context, _ security.ListQuery) ([]*security.Security, string, error) {
+	a, _ := q.GetSecurity(ctx, "600001")
+	b, _ := q.GetSecurity(ctx, "600002")
+	return []*security.Security{a, b}, "", nil
+}
+func (*quotes) LatestDataVersion(context.Context) (string, error) { return "test1", nil }
+func (*quotes) ScreenTradingDate(_ context.Context, day string, _ bool) (string, error) {
+	return day, nil
+}
+
+func main() {
+	gin.SetMode(gin.TestMode)
+	funcs, variables := fn.NewRegistry(), vars.NewRegistry()
+	compiler := f.WithDailyFieldsCapabilities(f.NewService(lexer.NewLexer(), parser.NewParser(funcs, variables), validator.NewValidator(funcs, variables), optimizer.NewOptimizer(), planner.NewPlanner(), funcs))
+	eval := f.NewEvaluatorService(compiler, ev.New(ind.NewLibrary(), variables))
+	q := &quotes{data.NewInMemory()}
+	for code, direction := range map[string]float64{"600001": 1, "600002": -1} {
+		bars := []series.Bar{}
+		for i := 1; i <= 24; i++ {
+			c := 50 + direction*float64(i)
+			bars = append(bars, series.Bar{Timestamp: time.Date(2025, 1, i, 0, 0, 0, 0, time.UTC), Open: c, High: c, Low: c, Close: c, Volume: 1, Amount: c})
+		}
+		q.SetBars(code, bars)
+	}
+	h := api.NewHandlerWithScreen(compiler, eval, f.NewScreenService(eval, q, q), f.NewLibraryService(mem.NewRepository(), nil), q)
+	r := gin.New()
+	h.RegisterRoutes(r.Group("/api/v1/formulas"))
+	sc := bufio.NewScanner(os.Stdin)
+	enc := json.NewEncoder(os.Stdout)
+	for sc.Scan() {
+		var in struct{ Method, URL, Body string }
+		if err := json.Unmarshal(sc.Bytes(), &in); err != nil {
+			panic(err)
+		}
+		req := httptest.NewRequest(in.Method, in.URL, strings.NewReader(in.Body))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("X-User-Id", "71")
+		rr := httptest.NewRecorder()
+		r.ServeHTTP(rr, req)
+		if err := enc.Encode(map[string]any{"status": rr.Code, "json": json.RawMessage(rr.Body.Bytes())}); err != nil {
+			panic(err)
+		}
+	}
+}

@@ -1,0 +1,16 @@
+testRun=1 QuantLab d6fe46c78845f964f252b2305978d3b06daacee7
+2026-12-30T10:28:47Z
+go version go1.25.0 darwin/arm64
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+go run <testRun1> <<'REQUEST'
+{"Method":"POST","URL":"/api/v1/formulas/screen","Body":"{\"formula\":\"CLOSE > MA(CLOSE,20)\",\"formula_profile\":\"tdx_daily_v1\",\"as_of_date\":\"2025-01-24\"}"}
+{"Method":"POST","URL":"/api/v1/formulas/screen","Body":"{\"formula\":\"CLOSE > MA(CLOSE,)\",\"formula_profile\":\"tdx_daily_v1\",\"as_of_date\":\"2025-01-24\"}"}
+{"Method":"POST","URL":"/api/v1/formulas/screen","Body":"{\"formula\":\"CLOSE < MA(CLOSE,20)\",\"formula_profile\":\"tdx_daily_v1\",\"as_of_date\":\"2025-01-24\"}"}
+{"Method":"POST","URL":"/api/v1/formulas/screen","Body":"{\"formula\":\"CLOSE > 1000\",\"formula_profile\":\"tdx_daily_v1\",\"as_of_date\":\"2025-01-24\"}"}
+REQUEST
+{"json":{"formula_profile":"tdx_daily_v1","formula_hash":"4da0ffd31e2fa74ee809e23c78bb06186af5e5174750bd99b2cd63a4ee761e67","plan_type":"FILTER","data_version":"test1","universe_size":2,"items":[{"stock_code":"600001","stock_name":"合成600001","exchange":"SSE","industry":"","selected":true}]},"status":200}
+{"json":{"error":"执行公式选股失败: evaluator_service: invalid formula [1004]: [1000] MA 缺少第二个参数，请填写周期，例如 MA(CLOSE,20) (pos:17)","reason":""},"status":400}
+{"json":{"formula_profile":"tdx_daily_v1","formula_hash":"8fbd04ed362412e14d879c73df1b481656e5a6f46e8a9dc3cb33d782662aab65","plan_type":"FILTER","data_version":"test1","universe_size":2,"items":[{"stock_code":"600002","stock_name":"合成600002","exchange":"SSE","industry":"","selected":true}]},"status":200}
+{"json":{"formula_profile":"tdx_daily_v1","formula_hash":"4136f49b80a84c5db04bd98766f76da1282d82a4e7ba9963dcc9eacea895cffe","plan_type":"FILTER","data_version":"test1","universe_size":2,"items":[]},"status":200}
+exit_code=0

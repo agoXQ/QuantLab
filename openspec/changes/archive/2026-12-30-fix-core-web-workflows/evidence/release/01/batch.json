@@ -1,0 +1,40 @@
+{
+  "batch": "core-web-d6fe46c-926455a-01",
+  "old": {
+    "market": "a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d",
+    "gateway": "368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225",
+    "community": "f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138",
+    "formula": "4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313",
+    "portfolio": "ac9bc64e2f3b79e15dd47fbd360ff08c9e8a29fd2b293de8807ef7ffa3efc661",
+    "strategy": "b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854"
+  },
+  "target": {
+    "formula": "331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec",
+    "community": "c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2",
+    "gateway": "29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7"
+  },
+  "image": "sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5",
+  "site": "17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac",
+  "web": {
+    "old": "6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73",
+    "merged": "f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f",
+    "reverse": "078653d67cc5554922cb08956135b877d9fc5050b2595d39f4f8d2d0806cf73e",
+    "current": "e1cbb6b242d95c8ed3e2ecee17b2c68cedfb4997b59d9fb5d7bf5b59ae956331"
+  },
+  "archives": [
+    {
+      "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+      "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+      "file": "dist-linux-amd64.tgz",
+      "artifact": "6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf",
+      "size": 57679772
+    },
+    {
+      "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+      "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+      "file": "dist-web.tgz",
+      "artifact": "d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea",
+      "size": 1381624
+    }
+  ]
+}

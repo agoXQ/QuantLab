@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "change": "fix-core-web-workflows",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 PRD 进入 TD 阶段，整理技术方案和开发任务清单给我确认一下。",
+      "scope": "a5b19e3b21b1987e22f40e2b69821a7c83aaebae797acf32d9c26d4da602f284"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 TD v2 方案和开发任务清单进入 Coding 阶段。",
+      "scope": "e61acd755618081d3a0975ab258e1db180e58c421a119cb62759c00ae0d01580"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，进入发布准备阶段，整理发布方案和回滚方案给我确认一下。",
+      "scope": "05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，进入发布准备阶段，整理发布方案和回滚方案给我确认一下。",
+      "scope": "a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份发布和回滚方案，授权后端 d6fe46c7、前端 926455ab 在非交易时段发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚，完成后整理发布报告给我确认一下。",
+      "scope": "0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份发布和回滚方案，授权后端 d6fe46c7、前端 926455ab 在非交易时段发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚，完成后整理发布报告给我确认一下。",
+      "scope": "4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "status": "approved",
+      "date": "2026-12-30",
+      "reference": "授权第 02 批按上述范围重试",
+      "scope": "057bf6c39e740ba5ff8abce6607b57ffb53fb020f8e98417998763116c457aab"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-30",
+      "reference": "授权第 02 批按上述范围重试",
+      "scope": "48273a01fbd12fa89bc702003c76e610c405fea802778b332ef1b76ba1cbfdfc"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.2"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.2"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.1"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.2 及复修，首次失败与复验见 evidence/test/etf-red.log 和 etf-green.log"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 5.1"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 5.2"
+    },
+    "5.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 5.3"
+    }
+  },
+  "checks": {
+    "AC-09": "pass",
+    "AC-10": "pass",
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-3.5": "pass",
+    "AC-3.2": "pass",
+    "AC-4.1": "pass",
+    "AC-4.2": "pass",
+    "AC-4.3": "pass",
+    "AC-5.1": "pass",
+    "AC-5.2": "pass",
+    "AC-5.3": "pass",
+    "frontend-static": "pass",
+    "frontend-unit": "pass",
+    "backend-vet": "pass",
+    "portfolio-integration": "pass",
+    "community-integration": "pass",
+    "formula-integration": "pass",
+    "frontend-build": "pass",
+    "backend-build": "pass",
+    "artifact-integrity": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "go test -count=1 ./app/portfolio/... ; go test -tags integration -count=1 ./app/gateway/interfaces/handler -run '^TestPortfolioWorkflow$' ; go test -count=1 -v ./app/community/... ./app/gateway/interfaces/handler -run 'Community|Reaction' ; go test -p 2 -count=1 -v ./app/formula/tests ./app/formula/interfaces/http ./app/formula/application/formula -run 'Test(MissingMAPeriod|Screen|HTTP_Validate|Parser_)' ; go vet -tags integration ./app/gateway/interfaces/handler ./app/portfolio/... ./app/community/... ./app/formula/infrastructure/parser ./app/formula/tests",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOPROXY=off\nset -e\ngo version\ngo env GOOS GOARCH CGO_ENABLED\nmkdir -p dist\nfor service in community formula gateway; do go build -p 3 -trimpath -ldflags='-s -w' -o dist/$service ./app/$service; done\nCOPYFILE_DISABLE=1 tar -czf dist-linux-amd64.tgz dist",
+      "dependencyLock": "SHA-256 go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+      "result": "pass",
+      "file": "dist-linux-amd64.tgz",
+      "artifact": "6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf",
+      "environment": "production",
+      "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+      "guard": "mutex",
+      "attempt": "core-web-d6fe46c-926455a-02",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "evidence/release/deployed.json",
+      "recovery": "第 02 批按原包上线，维护结束，未触发程序回切。"
+    },
+    "QuantLab-FE": {
+      "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+      "testRun": 3,
+      "buildRun": 4,
+      "testCommand": "npm run lint && node_modules/.bin/tsc --noEmit -p tsconfig.json && VITE_FORWARD_ENABLED=true node_modules/.bin/vite build && node --test scripts/*.test.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5296 node scripts/strategy-entry.browser.mjs ; node --test --test-concurrency=1 scripts/screen-feedback.browser.mjs scripts/screen-date.browser.mjs scripts/screen-return.browser.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node scripts/loading.browser.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation-2.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-3.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/frames.mjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf dist-web.tgz dist",
+      "dependencyLock": "SHA-256 package-lock.json 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "dist-web.tgz",
+      "artifact": "d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea",
+      "environment": "production",
+      "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+      "guard": "mutex",
+      "attempt": "core-web-d6fe46c-926455a-02",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "evidence/release/deployed.json",
+      "recovery": "第 02 批按原包上线，维护结束，未触发程序回切。"
+    }
+  }
+}

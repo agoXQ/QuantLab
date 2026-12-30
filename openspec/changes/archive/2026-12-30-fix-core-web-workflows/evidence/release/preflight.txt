@@ -1,0 +1,224 @@
+fix-core-web-workflows · 2026-12-30 Asia/Shanghai · 发布准备，非执行回执
+
+[基线]
+QuantLab
+before=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+history-continuous
+candidate-includes-dev
+old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+
+QuantLab-FE
+before=bef2999a20b5646ee35e5cf50785052e6db23e89
+dev=bef2999a20b5646ee35e5cf50785052e6db23e89
+history-continuous
+candidate-includes-dev
+old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+
+两仓工作树 generation 1，无改动。主仓和各自的工作树共享 origin/dev。
+两仓 check-baseline.sh exit 0。git merge-base --is-ancestor 各自 dev 到候选通过。
+上次联合交付 41287977803a758fad1d9b28837e0d93ef4be2c6 → b8af50d192fc98d56ace75e11f5aaf3951988ad0
+git diff --exit-code 41287977 b8af50d1 -- . ':!openspec' = 0，唯一提交为归档。
+上次交付前端 bef2999a20b5646ee35e5cf50785052e6db23e89。旧版回执和文件清单来源
+QuantLab@b8af50d1 openspec/changes/archive/2026-12-30-redesign-stock-quote/evidence/r4/production-03/receipt.json
+QuantLab@b8af50d1 openspec/changes/archive/2026-12-30-redesign-stock-quote/evidence/r4/packages/merged.sha256
+2026-12-30T01:33:10.043200+08:00 stock-quote-4128797-bef2999-03
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  gateway
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  market
+6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73  merged.sha256
+社区摘要来源 QuantLab@b8af50d1 openspec/changes/archive/2026-12-14-improve-research-workflow/evidence/release.sha256，候选 c307351a 的同摘要，仅作为内容比对依据。
+公式摘要来源 QuantLab@b8af50d1 openspec/changes/archive/2026-12-19-fix-formula-screen-trading-date/release.md，32b2676a。
+c307351a、32b2676a、41287977 均为后端候选的祖先。旧服务至本次社区 migrations.go 和 internal/svc、公式 internal/svc、library/postgres 和 compilelog 未变。
+两仓 prepare-release 首次带实测基线取摘要仅缺 prepare-release。录入验收后 exit 0，缺项为空。
+QuantLab 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+QuantLab-FE a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+
+[只读现网快照，旧版]
+时间、主机、架构、current 目标、首页、进程与磁盘摘要。服务行依次为名称、PID、NRestarts、状态和激活时间。
+2026-12-30T18:42:17+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/stock-quote-4128797-bef2999-03
+b0064f1cf351d0b1fb350b4bb699c75f370e46c11ea18ed1c5621bd2a5f236fe  /var/www/quantlab/current/index.html
+market 2321875 0 active Wed 2026-12-30 01:31:24 CST
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+gateway 2322087 0 active Wed 2026-12-30 01:31:26 CST
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /proc/2322087/exe
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /opt/quantlab/bin/gateway
+community 1772808 0 active Sat 2026-12-12 01:24:59 CST
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /proc/1772808/exe
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /opt/quantlab/bin/community
+formula 929922 0 active Sat 2026-12-19 18:40:51 CST
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /proc/929922/exe
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /opt/quantlab/bin/formula
+portfolio 3305116 0 active Fri 2026-12-25 23:45:51 CST
+ac9bc64e2f3b79e15dd47fbd360ff08c9e8a29fd2b293de8807ef7ffa3efc661  /proc/3305116/exe
+ac9bc64e2f3b79e15dd47fbd360ff08c9e8a29fd2b293de8807ef7ffa3efc661  /opt/quantlab/bin/portfolio
+strategy 3305151 0 active Fri 2026-12-25 23:45:53 CST
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /proc/3305151/exe
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /opt/quantlab/bin/strategy
+Mounted on       Avail
+/          32833888256
+/          32833888256
+available_kib 1767876
+{"status":"ok"}
+200 0.029354s
+Wed 2026-12-30 18:42:31 CST 7s left       Wed 2026-12-30 18:42:16 CST 7s ago       quantlab-backtests.timer              quantlab-backtests.service
+Wed 2026-12-30 18:44:00 CST 1min 35s left Wed 2026-12-30 18:42:00 CST 23s ago      quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Wed 2026-12-30 18:45:00 CST 2min 35s left Wed 2026-12-30 18:30:01 CST 12min ago    quantlab-market-breadth.timer         quantlab-market-breadth.service
+Wed 2026-12-30 18:45:00 CST 2min 35s left Wed 2026-12-30 18:40:01 CST 2min 22s ago quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Wed 2026-12-30 20:33:22 CST 1h 50min left Tue 2026-12-29 20:33:01 CST 22h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 2h 2min left  Tue 2026-12-29 20:45:00 CST 21h ago      quantlab-market-backfill.timer        quantlab-market-backfill.service
+Wed 2026-12-30 21:41:05 CST 2h 58min left Tue 2026-12-29 21:41:19 CST 21h ago      quantlab-verified.timer               quantlab-verified.service
+Wed 2026-12-30 23:00:30 CST 4h 18min left Tue 2026-12-29 23:01:42 CST 19h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Wed 2026-12-30 23:15:00 CST 4h 32min left Tue 2026-12-29 23:15:00 CST 19h ago      quantlab-chart-daily.timer            quantlab-chart-daily.service
+Thu 2026-12-31 00:10:00 CST 5h 27min left Wed 2026-12-30 00:10:01 CST 18h ago      quantlab-chart-history.timer          quantlab-chart-history.service
+Thu 2026-12-31 01:15:00 CST 6h left       Wed 2026-12-30 01:15:01 CST 17h ago      quantlab-market-history.timer         quantlab-market-history.service
+Thu 2026-12-31 15:00:00 CST 20h left      Wed 2026-12-30 15:00:01 CST 3h 42min ago quantlab-chart-repair.timer           quantlab-chart-repair.service
+
+[旧站清单与数据库聚合]
+前两行数字分别为站点内符号链接数与普通文件数。SHA-256 为相对路径按字节序排列的 sha256sum 清单摘要。
+configured_pg 只表示 DSN 行是否匹配业务库名，Formula 的行情连接另计。生产 PostgreSQL 查询使用 BEGIN READ ONLY、短锁超时和语句超时，仅记录聚合值和约束结构。
+2026-12-30T18:44:27+08:00
+0
+1329
+6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73  -
+community configured_pg 1
+migration true
+formula configured_pg 1
+migration true
+configured_pg 0
+metrics code 0 today_backtests present True
+127.0.0.1:8000
+127.0.0.1:8081
+127.0.0.1:8096
+127.0.0.1:8098
+127.0.0.1:9091
+community_db_bytes|8166423
+posts,like_diff,fav_diff,id_or_count_out_of_range|15|0|0|0
+constraints|community_content_favorite|f|t|FOREIGN KEY (content_id) REFERENCES community_content(id)
+constraints|community_content_favorite|p|t|PRIMARY KEY (content_id, user_id)
+constraints|community_content_like|f|t|FOREIGN KEY (content_id) REFERENCES community_content(id)
+constraints|community_content_like|p|t|PRIMARY KEY (content_id, user_id)
+formula_db_bytes|8322071|log present|t
+2026-12-30T18:44:28+08:00
+
+[公开入口 https://quantlab.wang/、/healthz、/api/v1/dashboard/metrics]
+2026-12-30T18:44:49+0800
+b0064f1cf351d0b1fb350b4bb699c75f370e46c11ea18ed1c5621bd2a5f236fe  -
+{"status":"ok"}
+dashboard code 0 today_backtests present True
+
+[上次回执、单元和公式库]
+单元依次为 community、formula、gateway。12 为活跃服务数，13 为计时器列表行数。锁只观察了 install 和 release，未尝试占用。
+2026-12-30T18:45:53+08:00
+5861966367ced62af2af355ed841315564905082c70959179fe450b5f33cbf20  /opt/quantlab/backups/stock-quote-4128797-bef2999-03/deployed.json
+MainPID=1772808
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+MainPID=929922
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+MainPID=2322087
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+12
+13
+no-release-lock-listed
+planned paths unused
+unrevisioned|0
+enabled_revision_trigger|1
+supported_default|t
+2026-12-30T18:45:54+08:00
+
+[本地复核]
+按 git ls-tree 和 blob 逐项检查导出，同包核对 tar 普通文件与 dist、入口资源及冲突。web 为新包，merged 为新包加旧 assets，reverse 为旧包加新 assets。后两项仅在本地由清单推演。
+commit d6fe46c78845f964f252b2305978d3b06daacee7
+dir /private/tmp/ql-acceptance-1230/QuantLab-fix-core-web-workflows-d6fe46c788-test1 committed_files 6035 differences []
+dir /private/tmp/ql-acceptance-1230/QuantLab-fix-core-web-workflows-d6fe46c788-build2 committed_files 6035 differences []
+artifact dist-linux-amd64.tgz 57679772 6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf
+archive files identical to dist 3
+{'formula': '331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec', 'community': 'c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2', 'gateway': '29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7'}
+commit 926455abf8874c4606466f4b774c7cb6608ce57d
+dir /private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-test3 committed_files 424 differences []
+dir /private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-build4 committed_files 424 differences ['tsconfig.tsbuildinfo']
+artifact dist-web.tgz 1381624 d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea
+archive files identical to dist 116
+refs ['assets/index-COBdYcYk.js', 'assets/antd-DQB0YuUS.js', 'assets/codemirror-D4ETpFPT.js', 'assets/index-CdDqX4ip.css'] asset_conflicts [] nonasset changed ['index.html']
+web 116 e1cbb6b242d95c8ed3e2ecee17b2c68cedfb4997b59d9fb5d7bf5b59ae956331
+merged 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+reverse 1401 078653d67cc5554922cb08956135b877d9fc5050b2595d39f4f8d2d0806cf73e
+
+[补充回归，独立于已验收的 42 项]
+Linux amd64、CGO 关闭。go list -deps 源目录与对应旧版至开发基线的非测试 Go 差异取交集。初次访问 Go 缓存受阻，允许读取后成功。目录差异不等于全部进入运行路径。
+community base c307351a changed_go_source_in_linked_dirs 0 []
+formula base 32b2676 changed_go_source_in_linked_dirs 40 ['app/formula/domain/evaluator', 'app/formula/domain/series', 'app/formula/infrastructure/evaluator', 'app/formula/infrastructure/indicators', 'app/market/domain/marketbar', 'app/market/domain/security', 'app/market/infrastructure/adjustment', 'app/market/infrastructure/postgres', 'app/market/infrastructure/postgres/market_ingest', 'app/market/infrastructure/provider/tushare', 'app/market/pb', 'pkg/replaymetrics']
+gateway base 41287977 changed_go_source_in_linked_dirs 0 []
+
+后端测试导出 1，exit 0
+set -e
+go version
+GOPROXY=off go test -p 2 -count=1 ./app/formula/domain/... ./app/formula/infrastructure/evaluator/... ./app/formula/infrastructure/indicators/... ./app/formula/infrastructure/parser/... ./app/formula/tests
+go version go1.25.0 darwin/arm64
+?   	github.com/agoXQ/QuantLab/app/formula/domain/ast	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/cache	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/compilelog	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/compiler	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/evaluator	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/function	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/indicators	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/lexer	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/library	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/optimizer	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/parser	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/domain/series	0.421s
+?   	github.com/agoXQ/QuantLab/app/formula/domain/trading	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/validator	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/variable	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator	0.457s
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators	0.794s
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/parser	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/tests	0.944s
+
+前端测试导出 3，exit 0
+set -e
+node -v
+npm -v
+npm run test:formula
+v26.9.0
+11.19.1
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (0.390542ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.085083ms)
+✔ formula editors expose the one supported execution profile without a selector (1.079625ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186.5575
+
+后端测试导出 1，行情读取依赖短测。初次最小环境缺原 GOPATH，恢复后又遇本地缓存访问受限，均为环境问题，未计为通过。恢复缓存访问后原命令 exit 0。以 go test JSON 带 Test 字段的事件计数，包含子测试，跳过项未验收，未提供数据库 DSN。
+env -i HOME="$HOME" PATH="$PATH" TMPDIR="$TMPDIR" GOPATH="/Users/agoxq/Documents/GoPath" GOPROXY=off go test -json -short -p 2 -count=1 ./app/formula/infrastructure/dataport ./app/market/domain/marketbar ./app/market/domain/security ./app/market/infrastructure/adjustment ./app/market/infrastructure/postgres ./app/market/infrastructure/postgres/market_ingest ./pkg/replaymetrics
+github.com/agoXQ/QuantLab/app/market/domain/marketbar skip
+github.com/agoXQ/QuantLab/app/market/domain/security skip
+github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport pass
+github.com/agoXQ/QuantLab/app/market/infrastructure/adjustment pass
+github.com/agoXQ/QuantLab/app/market/infrastructure/postgres pass
+github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest pass
+github.com/agoXQ/QuantLab/pkg/replaymetrics pass
+Counter({'skip': 56, 'pass': 38})

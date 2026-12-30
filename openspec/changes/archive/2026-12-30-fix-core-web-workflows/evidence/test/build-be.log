@@ -1,0 +1,11 @@
+go version go1.25.0 darwin/arm64
+linux
+amd64
+0
+dist/community: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=6df7492ad1a552d7e76bfca09b4d5fe39e5a87cd, stripped
+dist/formula:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=d6671189f2c272a951d0fc8a19a30beee661b538, stripped
+dist/gateway:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=15153ff00919102ca268fb7c8015f9ae66b0bb1a, stripped
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  dist/community
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  dist/formula
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  dist/gateway
+7b30857980c4596f1b53f691d8686f1e05cea282ec69ff8f9f7c5a6fb7d16f88  quantlab-services.tgz

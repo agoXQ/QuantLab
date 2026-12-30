@@ -1,0 +1,33 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["square","0",100,20.9],["mine","0",3,26.8],["square","100",1,7.2]],"elapsedMs":31.1}
+        AC01 query [scope,cursor,rows,ms] {"requests":2,"pages":[["mine","0",0,4.8],["square","0",1,7.7]],"elapsedMs":8}
+        AC07 0/1 members, duplicate excluded, weights 0+100 49+50 51+50 rejected; writes=0
+        ✖ strategy-ac-01-04-06-07-08 (12361.707417ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 0
+        ℹ fail 1
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 12718.591667
+        
+        ✖ failing tests:
+        
+        test at scripts/research-fixture.browser.mjs:13:3
+        ✖ strategy-ac-01-04-06-07-08 (12361.707417ms)
+          locator.click: Timeout 10000ms exceeded.
+          Call log:
+            - waiting for getByRole('button', { name: '移除', exact: true }).last()
+          
+              at <evidence>/gateway-extra.mjs:106:26
+              at async TestContext.<anonymous> (/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1/scripts/research-fixture.browser.mjs:88:7) {
+            log: [ "  - waiting for getByRole('button', { name: '移除', exact: true }).last()" ],
+            name: 'TimeoutError'
+          }
+        
+    strategy_ac_test.go:112: exit status 1
+--- FAIL: TestStrategyAcceptance (13.07s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	14.393s
+FAIL

@@ -1,0 +1,64 @@
+{"entryRequests":1,"api":0,"entryMs":242.3,"afterEntryMs":849.5,"totalMs":1098}
+✔ 24 guest cold /welcome (1200.341709ms)
+overview api 1 after 市场全景 资金流向 板块轮动 成交额榜 自选监控 ETF 雷达 所有股票 行情中心 / 收盘行情 市场全景 交易日 收盘快照 暂无已同步交易日 该交易日暂无市场快照
+✔ 28 / 31 delayed dashboard overview (1024.060458ms)
+funds api 1 after 金流向 交易日 大盘主力资金 暂无已同步交易日 该交易日暂无大盘资金数据 近 20 个交易日主力净额 选择交易日查看详情 这段时间暂无已同步的主力净额 行业 概念 地域 个股 当日资金数据尚未同步
+✔ 28 / 31 delayed dashboard funds (1000.314375ms)
+sectors api 1 after 日 板块热力图 暂无已同步交易日 全部分类 该交易日暂无可绘制的成交额数据 板块涨跌排行 板块 分类 涨跌幅 上涨 / 下跌 成交额 板块 分类 涨跌幅 上涨 / 下跌 成交额 暂无符合条件的板块
+✔ 28 / 31 delayed dashboard sectors (1030.840542ms)
+✖ 28 / 31 delayed dashboard etfs (467.556ms)
+turnover api 1 after  自选监控 ETF 雷达 所有股票 行情中心 / 收盘行情 成交额榜 交易日 个股成交额排行 返回市场全景 暂无已同步交易日 排名 股票 成交额 涨跌幅 收盘（元） 换手率 该交易日暂无成交额排行
+✔ 28 / 31 delayed dashboard turnover (1015.53325ms)
+✖ 28 / 31 delayed dashboard securities (8101.2735ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14177.466459
+
+✖ failing tests:
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-2.mjs:41:3
+✖ 28 / 31 delayed dashboard etfs (467.556ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /暂无已同步交易日|暂无可用交易日|暂无符合|暂无市场快照|该交易日暂无|无匹配|暂无数据/. Input:
+  
+  '市场全景\n' +
+    '资金流向\n' +
+    '板块轮动\n' +
+    '成交额榜\n' +
+    '自选监控\n' +
+    'ETF 雷达\n' +
+    '所有股票\n' +
+    '行情中心 / 收盘行情\n' +
+    'ETF 雷达\n' +
+    '交易日\n' +
+    'ETF 产品对比\n' +
+    '暂无已同步交易日\n' +
+    '所有跟踪指数\n' +
+    '\n' +
+    '正在加载行情数据…'
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-2.mjs:66:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '市场全景\n资金流向\n板块轮动\n成交额榜\n自选监控\nETF 雷达\n所有股票\n行情中心 / 收盘行情\nETF 雷达\n交易日\n...',
+    expected: /暂无已同步交易日|暂无可用交易日|暂无符合|暂无市场快照|该交易日暂无|无匹配|暂无数据/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-2.mjs:41:3
+✖ 28 / 31 delayed dashboard securities (8101.2735ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.public-main').locator('.stock-sidebar .ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-2.mjs:62:18) {
+    log: [ "  - waiting for locator('.public-main').locator('.stock-sidebar .ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }

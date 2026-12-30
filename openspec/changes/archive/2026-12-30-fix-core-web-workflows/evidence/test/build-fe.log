@@ -1,0 +1,126 @@
+
+added 290 packages in 3s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 build
+> tsc -b && vite build && node scripts/forward.browser.mjs --dist
+
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 5652 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.95 kB │ gzip:   0.56 kB
+dist/assets/Settings-CMKImr_N.css                          0.69 kB │ gzip:   0.40 kB
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css            0.77 kB │ gzip:   0.33 kB
+dist/assets/Guide-C0lJj3gf.css                             1.20 kB │ gzip:   0.57 kB
+dist/assets/Monitor-Bb6ls2aE.css                           1.48 kB │ gzip:   0.69 kB
+dist/assets/TrainingKLineChart-BYnWR-pE.css                1.57 kB │ gzip:   0.62 kB
+dist/assets/ChartWorkspace-Ujjozx_G.css                    1.62 kB │ gzip:   0.74 kB
+dist/assets/Forward-BQbrsSUq.css                           2.54 kB │ gzip:   0.98 kB
+dist/assets/research-BRZMT_nO.css                          2.99 kB │ gzip:   1.06 kB
+dist/assets/hub-Ct8MU2Kd.css                               3.64 kB │ gzip:   1.24 kB
+dist/assets/Admin-zoRhUiCE.css                             4.00 kB │ gzip:   1.41 kB
+dist/assets/accessLabels-DSEzS2lW.css                      4.30 kB │ gzip:   1.36 kB
+dist/assets/Trainings-Cp0_mFKB.css                         8.42 kB │ gzip:   2.57 kB
+dist/assets/workbench-U5qGTqtT.css                        11.37 kB │ gzip:   3.14 kB
+dist/assets/MarketCenter-B589YIGC.css                     11.68 kB │ gzip:   2.94 kB
+dist/assets/index-CdDqX4ip.css                            17.59 kB │ gzip:   4.05 kB
+dist/assets/StockBoard-DNKqF9we.css                       17.83 kB │ gzip:   4.24 kB
+dist/assets/maExample-Cm4nDvKQ.js                          0.08 kB │ gzip:   0.10 kB
+dist/assets/RouteButton-Cjre2zHU.js                        0.25 kB │ gzip:   0.21 kB
+dist/assets/ranking-A-ol_nXq.js                            0.28 kB │ gzip:   0.16 kB
+dist/assets/profile-Cn5BjgIJ.js                            0.29 kB │ gzip:   0.25 kB
+dist/assets/MetricValue-DNh3HON6.js                        0.38 kB │ gzip:   0.31 kB
+dist/assets/MobileSection-jMm1A06w.js                      0.45 kB │ gzip:   0.29 kB
+dist/assets/NotFound-BoXjyW_E.js                           0.49 kB │ gzip:   0.36 kB
+dist/assets/ResearchActions-BU7SV2ep.js                    0.51 kB │ gzip:   0.36 kB
+dist/assets/MetricCard-D0GzOkqp.js                         0.52 kB │ gzip:   0.35 kB
+dist/assets/researchHub-6foHEMrz.js                        0.55 kB │ gzip:   0.32 kB
+dist/assets/research-RlaP3BdA.js                           0.60 kB │ gzip:   0.32 kB
+dist/assets/FormulaDataNotices-CHZJ5QX9.js                 0.63 kB │ gzip:   0.47 kB
+dist/assets/AccessPage-DsG5ZAY4.js                         0.72 kB │ gzip:   0.41 kB
+dist/assets/ResponsiveStatistic-CQWFMoo2.js                0.78 kB │ gzip:   0.47 kB
+dist/assets/portfolio-RNznPIZ7.js                          0.82 kB │ gzip:   0.34 kB
+dist/assets/strategy-EPo4qK4F.js                           1.04 kB │ gzip:   0.37 kB
+dist/assets/stocks-l_JTcSGl.js                             1.09 kB │ gzip:   0.65 kB
+dist/assets/useInfiniteQuery-CbkyUxMB.js                   1.12 kB │ gzip:   0.48 kB
+dist/assets/WorkbenchCurve-LDxLGzey.js                     1.19 kB │ gzip:   0.81 kB
+dist/assets/Welcome-CRtZukea.js                            1.20 kB │ gzip:   0.73 kB
+dist/assets/backtest-ygparOb6.js                           1.20 kB │ gzip:   0.57 kB
+dist/assets/VersionReview-BjzDzjRm.js                      1.20 kB │ gzip:   0.79 kB
+dist/assets/LoadState-BxymoMD2.js                          1.21 kB │ gzip:   0.66 kB
+dist/assets/ruleTypes-c8_52OZQ.js                          1.33 kB │ gzip:   0.58 kB
+dist/assets/accessLabels-BKS0rNdB.js                       1.38 kB │ gzip:   0.81 kB
+dist/assets/EquityChart-CYj8sNcv.js                        1.41 kB │ gzip:   0.78 kB
+dist/assets/marketDashboard-BbcJB5S_.js                    1.53 kB │ gzip:   0.74 kB
+dist/assets/LessonCards-BSmgajdl.js                        1.53 kB │ gzip:   0.98 kB
+dist/assets/formula-DfBOg1_3.js                            1.69 kB │ gzip:   0.81 kB
+dist/assets/market-DmCXx56O.js                             1.78 kB │ gzip:   0.84 kB
+dist/assets/useMutation-C-rFnVYF.js                        2.24 kB │ gzip:   0.93 kB
+dist/assets/Grafana-uhSaDvPw.js                            2.34 kB │ gzip:   1.43 kB
+dist/assets/watchlist-CqZX5FLN.js                          2.74 kB │ gzip:   1.38 kB
+dist/assets/community-VZg5cBGo.js                          2.84 kB │ gzip:   1.14 kB
+dist/assets/BreadthTrend-D36MXukn.js                       2.94 kB │ gzip:   1.72 kB
+dist/assets/QuotaAdmin-C6MqzhXc.js                         3.18 kB │ gzip:   1.67 kB
+dist/assets/formula-BmzOWGWw.js                            3.37 kB │ gzip:   1.50 kB
+dist/assets/replayMigration-oBZIh3Kj.js                    3.39 kB │ gzip:   1.85 kB
+dist/assets/Admin-gzP4uTgY.js                              3.41 kB │ gzip:   1.68 kB
+dist/assets/Authorize-DThP02Ye.js                          3.63 kB │ gzip:   1.98 kB
+dist/assets/Profile-CwRs-jBY.js                            3.64 kB │ gzip:   1.84 kB
+dist/assets/Confirm-D7aUdszf.js                            4.38 kB │ gzip:   2.22 kB
+dist/assets/TrainingIndicatorChart-CtNH1LUw.js             4.57 kB │ gzip:   2.25 kB
+dist/assets/BacktestCreate-DsC9qK4c.js                     5.33 kB │ gzip:   2.67 kB
+dist/assets/Rankings-BoR4MfyM.js                           5.53 kB │ gzip:   2.15 kB
+dist/assets/Logs-C2H7zvI8.js                               5.75 kB │ gzip:   2.53 kB
+dist/assets/CommunityDetail-bJTCa2eR.js                    6.07 kB │ gzip:   2.65 kB
+dist/assets/DslReferencePanel-DHsCHTAq.js                  6.29 kB │ gzip:   2.92 kB
+dist/assets/Community-CxC9VNZQ.js                          6.43 kB │ gzip:   2.78 kB
+dist/assets/CommunityReactions-DuwUg5Hn.js                 6.47 kB │ gzip:   2.98 kB
+dist/assets/PortfolioDetail-vWvVzaqN.js                    6.87 kB │ gzip:   3.18 kB
+dist/assets/Learn-BPoTmeeJ.js                              6.97 kB │ gzip:   3.08 kB
+dist/assets/Guide-BBm0oiQa.js                              6.98 kB │ gzip:   3.46 kB
+dist/assets/PortfolioEditor-C_0YeO0H.js                    7.68 kB │ gzip:   3.59 kB
+dist/assets/FormulaSandbox-NY3VF-7t.js                     8.00 kB │ gzip:   3.41 kB
+dist/assets/TrainingRecordDetail-lsz6zL7C.js               8.48 kB │ gzip:   3.23 kB
+dist/assets/CommunityPublishModal-Csydea98.js              9.79 kB │ gzip:   3.96 kB
+dist/assets/FormulaWorkshop-Bfv4H8tN.js                   10.19 kB │ gzip:   4.39 kB
+dist/assets/Dashboard-X4RjoKm-.js                         10.26 kB │ gzip:   4.24 kB
+dist/assets/FormulaEditor-Blz4wGZD.js                     12.37 kB │ gzip:   4.85 kB
+dist/assets/Settings-CdtM5d_t.js                          12.80 kB │ gzip:   5.29 kB
+dist/assets/Monitor-BVj53x8P.js                           15.12 kB │ gzip:   5.53 kB
+dist/assets/Forward-C4VwuOoc.js                           16.14 kB │ gzip:   6.46 kB
+dist/assets/ChartWorkspace-BaCzKs7O.js                    16.21 kB │ gzip:   7.30 kB
+dist/assets/StrategyDetail-CFMzllBV.js                    16.73 kB │ gzip:   6.18 kB
+dist/assets/StrategyList-BnV_5wN4.js                      16.89 kB │ gzip:   7.22 kB
+dist/assets/BacktestDetail-CnFRXc4Q.js                    17.71 kB │ gzip:   6.10 kB
+dist/assets/workbench-bLLpuViJ.js                         24.75 kB │ gzip:   9.85 kB
+dist/assets/FormulaScreener-Wr5RUCkT.js                   30.41 kB │ gzip:  12.23 kB
+dist/assets/TrainingKLineChart-D2HBJ9XB.js                32.22 kB │ gzip:  12.21 kB
+dist/assets/MarketCenter-Bfuo2f5y.js                      34.66 kB │ gzip:  11.24 kB
+dist/assets/StrategyEditor-9PrgldUY.js                    38.73 kB │ gzip:  15.31 kB
+dist/assets/Trainings-Distl6IY.js                         45.93 kB │ gzip:  15.22 kB
+dist/assets/StockBoard-BxnJa8Vq.js                        60.15 kB │ gzip:  22.58 kB
+dist/assets/lightweight-charts.production-Cyin9Ist.js    181.67 kB │ gzip:  58.54 kB
+dist/assets/index-ZD4qI-tO.js                            212.49 kB │ gzip:  73.91 kB
+dist/assets/codemirror-D4ETpFPT.js                       407.93 kB │ gzip: 132.97 kB
+dist/assets/echarts-o7EJltfS.js                        1,135.01 kB │ gzip: 380.52 kB
+dist/assets/antd-DQB0YuUS.js                           1,394.17 kB │ gzip: 427.80 kB
+✓ built in 4.44s
+✔ 锁定版本 (1271.14075ms)
+✔ 账户明细 (1211.668916ms)
+✔ 历史入口 (2818.663458ms)
+✔ 公开赛 (3000.153709ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8330.232417

@@ -1,0 +1,99 @@
+testRun=1 QuantLab d6fe46c78845f964f252b2305978d3b06daacee7
+2026-12-30T10:27:48Z
+go version go1.25.0 darwin/arm64
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+go test -p 2 -count=1 -v ./app/formula/tests ./app/formula/interfaces/http ./app/formula/application/formula -run "Test(MissingMAPeriod|Screen|HTTP_Validate|Parser_)"
+=== RUN   TestHTTP_Validate_Valid
+--- PASS: TestHTTP_Validate_Valid (0.00s)
+=== RUN   TestHTTP_Validate_Invalid
+--- PASS: TestHTTP_Validate_Invalid (0.00s)
+=== RUN   TestHTTP_Validate_EmptyBody
+--- PASS: TestHTTP_Validate_EmptyBody (0.00s)
+=== RUN   TestMissingMAPeriodParser
+--- PASS: TestMissingMAPeriodParser (0.00s)
+=== RUN   TestMissingMAPeriodValidateAndScreen
+--- PASS: TestMissingMAPeriodValidateAndScreen (0.00s)
+=== RUN   TestParser_SimpleIdentifier
+--- PASS: TestParser_SimpleIdentifier (0.00s)
+=== RUN   TestParser_NumberLiteral
+--- PASS: TestParser_NumberLiteral (0.00s)
+=== RUN   TestParser_FloatLiteral
+--- PASS: TestParser_FloatLiteral (0.00s)
+=== RUN   TestParser_Comparison
+--- PASS: TestParser_Comparison (0.00s)
+=== RUN   TestParser_AndExpression
+--- PASS: TestParser_AndExpression (0.00s)
+=== RUN   TestParser_FunctionCall
+--- PASS: TestParser_FunctionCall (0.00s)
+=== RUN   TestParser_NestedFunctionCall
+--- PASS: TestParser_NestedFunctionCall (0.00s)
+=== RUN   TestParser_ParenthesizedExpression
+--- PASS: TestParser_ParenthesizedExpression (0.00s)
+=== RUN   TestParser_OperatorPrecedence
+--- PASS: TestParser_OperatorPrecedence (0.00s)
+=== RUN   TestParser_ArithmeticPrecedence
+--- PASS: TestParser_ArithmeticPrecedence (0.00s)
+=== RUN   TestParser_UnaryMinus
+--- PASS: TestParser_UnaryMinus (0.00s)
+=== RUN   TestParser_NotExpression
+--- PASS: TestParser_NotExpression (0.00s)
+=== RUN   TestParser_StringLiteral
+--- PASS: TestParser_StringLiteral (0.00s)
+=== RUN   TestParser_UnknownFunctionError
+--- PASS: TestParser_UnknownFunctionError (0.00s)
+=== RUN   TestParser_MissingParenError
+--- PASS: TestParser_MissingParenError (0.00s)
+=== RUN   TestParser_EmptyParens
+--- PASS: TestParser_EmptyParens (0.00s)
+=== RUN   TestParser_ExtraTokens
+--- PASS: TestParser_ExtraTokens (0.00s)
+=== RUN   TestParser_StringLiteralInExpression
+--- PASS: TestParser_StringLiteralInExpression (0.00s)
+=== RUN   TestScreenReferenceHTTP
+--- PASS: TestScreenReferenceHTTP (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/formula/tests	1.356s
+=== RUN   TestScreenTradingDate
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+--- PASS: TestScreenTradingDate (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/formula/interfaces/http	0.548s
+=== RUN   TestScreen_DefaultUniverseFilterUsesAllExchangesListedStocks
+--- PASS: TestScreen_DefaultUniverseFilterUsesAllExchangesListedStocks (0.00s)
+=== RUN   TestScreen_LoadsAllUniversePagesBeforeApplyingResultLimit
+--- PASS: TestScreen_LoadsAllUniversePagesBeforeApplyingResultLimit (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/formula/application/formula	0.869s
+exit_code=0

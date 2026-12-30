@@ -1,0 +1,14 @@
+=== RUN   TestPortfolioWorkflow
+    portfolio_workflow_integration_test.go:114: ✔ portfolio-gateway (1130.2645ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 1
+        ℹ fail 0
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 1160.740875
+        
+--- PASS: TestPortfolioWorkflow (1.68s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.750s

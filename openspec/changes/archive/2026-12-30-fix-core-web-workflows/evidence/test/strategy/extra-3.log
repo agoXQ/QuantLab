@@ -1,0 +1,48 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["mine","0",3,14.2],["square","0",100,22.4],["square","100",1,6.4]],"elapsedMs":31.6}
+        AC01 query [scope,cursor,rows,ms] {"requests":2,"pages":[["mine","0",0,5.3],["square","0",1,7.6]],"elapsedMs":7.9}
+        AC07 0/1 members, duplicate excluded, weights 0+100 49+50 51+50 rejected; writes=0
+        AC08 400 on lost access, name/weights/versions/drawdown retained; reselected C, saved V1
+        ✖ strategy-ac-01-04-06-07-08 (13800.033667ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 0
+        ℹ fail 1
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 14249.168958
+        
+        ✖ failing tests:
+        
+        test at scripts/research-fixture.browser.mjs:13:3
+        ✖ strategy-ac-01-04-06-07-08 (13800.033667ms)
+          locator.click: Timeout 10000ms exceeded.
+          Call log:
+            - waiting for locator('.ant-select-item-option:visible').filter({ hasText: '公开B' })
+              - locator resolved to <div title="公开B · 1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>
+            - attempting click action
+              - waiting for element to be visible, enabled and stable
+              - element is visible, enabled and stable
+              - scrolling into view if needed
+              - done scrolling
+              - element is outside of the viewport
+            - retrying click action
+              - waiting for element to be visible, enabled and stable
+              - element is not stable
+            - retrying click action
+              - waiting 20ms
+              - waiting for element to be visible, enabled and stable
+            - element was detached from the DOM, retrying
+          
+              at <evidence>/gateway-extra.mjs:126:25
+              at async TestContext.<anonymous> (/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1/scripts/research-fixture.browser.mjs:88:7) {
+            log: [ "  - waiting for locator('.ant-select-item-option:visible').filter({ hasText: '公开B' })", '    - locator resolved to <div title="公开B · 1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>', '  - attempting click action', '    - waiting for element to be visible, enabled and stable', '    - element is visible, enabled and stable', '    - scrolling into view if needed', '    - done scrolling', '    - element is outside of the viewport', '  - retrying click action', '    - waiting for element to be visible, enabled and stable', '    - element is not stable', '  - retrying click action', '    - waiting 20ms', '    - waiting for element to be visible, enabled and stable', '  - element was detached from the DOM, retrying' ],
+            name: 'TimeoutError'
+          }
+        
+    strategy_ac_test.go:112: exit status 1
+--- FAIL: TestStrategyAcceptance (14.56s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	15.136s
+FAIL

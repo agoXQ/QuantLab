@@ -1,0 +1,22 @@
+{"entryRequests":1,"api":0,"entryMs":245.5,"afterEntryMs":838.6,"totalMs":1091.2}
+✔ 24 guest cold /welcome (1205.184792ms)
+overview api 1 after 市场全景 资金流向 板块轮动 成交额榜 自选监控 ETF 雷达 所有股票 行情中心 / 收盘行情 市场全景 交易日 收盘快照 暂无已同步交易日 该交易日暂无市场快照
+✔ 28 / 31 delayed dashboard overview (566.447791ms)
+funds api 1 after 金流向 交易日 大盘主力资金 暂无已同步交易日 该交易日暂无大盘资金数据 近 20 个交易日主力净额 选择交易日查看详情 这段时间暂无已同步的主力净额 行业 概念 地域 个股 当日资金数据尚未同步
+✔ 28 / 31 delayed dashboard funds (536.541875ms)
+sectors api 1 after 日 板块热力图 暂无已同步交易日 全部分类 该交易日暂无可绘制的成交额数据 板块涨跌排行 板块 分类 涨跌幅 上涨 / 下跌 成交额 板块 分类 涨跌幅 上涨 / 下跌 成交额 暂无符合条件的板块
+✔ 28 / 31 delayed dashboard sectors (1044.929ms)
+etfs api 1 after F 产品对比 暂无已同步交易日 所有跟踪指数 ETF 跟踪指数 收盘（元） 涨跌幅 成交额 总份额 份额变化 ETF 跟踪指数 收盘（元） 涨跌幅 成交额 总份额 份额变化 暂无符合条件的 ETF
+✔ 28 / 31 delayed dashboard etfs (566.824084ms)
+turnover api 1 after  自选监控 ETF 雷达 所有股票 行情中心 / 收盘行情 成交额榜 交易日 个股成交额排行 返回市场全景 暂无已同步交易日 排名 股票 成交额 涨跌幅 收盘（元） 换手率 该交易日暂无成交额排行
+✔ 28 / 31 delayed dashboard turnover (550.408416ms)
+securities api 1 after 所有股票 返回市场全景查找 A 股、整理自选，查看历史日线。 股票列表 全部股票 自选 0 没有找到匹配的股票
+✔ 28 / 31 delayed dashboard securities (1016.312792ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5513.1365

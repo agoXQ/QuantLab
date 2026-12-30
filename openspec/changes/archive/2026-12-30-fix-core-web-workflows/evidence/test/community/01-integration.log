@@ -1,0 +1,47 @@
+?   	github.com/agoXQ/QuantLab/app/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/application/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/communityservice	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/comment	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/content	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/reaction	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/memory	[no test files]
+testing: warning: no tests to run
+PASS
+ok  	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/postgres	0.396s [no tests to run]
+?   	github.com/agoXQ/QuantLab/app/community/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/logic	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/pb	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/testfixture	[no test files]
+=== RUN   TestReactionAtomicPostgres
+--- PASS: TestReactionAtomicPostgres (0.22s)
+=== RUN   TestReactionsPostgresCommittedSnapshot
+--- PASS: TestReactionsPostgresCommittedSnapshot (0.03s)
+=== RUN   TestCommunityReactionsMemory
+--- PASS: TestCommunityReactionsMemory (0.00s)
+=== RUN   TestCommunityService_FeedUsesLatestFirstCursor
+--- PASS: TestCommunityService_FeedUsesLatestFirstCursor (0.00s)
+=== RUN   TestCommunityService_HidesNonPublicDetailsAndComments
+--- PASS: TestCommunityService_HidesNonPublicDetailsAndComments (0.00s)
+=== RUN   TestCommunityService_ReactionsAreIdempotent
+--- PASS: TestCommunityService_ReactionsAreIdempotent (0.00s)
+=== RUN   TestCommunityService_CommentsAndDeleteOwnership
+--- PASS: TestCommunityService_CommentsAndDeleteOwnership (0.00s)
+=== RUN   TestCommunityService_ProfileAndUserContents
+--- PASS: TestCommunityService_ProfileAndUserContents (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/community/tests	0.889s
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestCommunityReactionsHTTP
+--- PASS: TestCommunityReactionsHTTP (0.05s)
+=== RUN   TestCommunityReactionsBrowser
+favorite 1→2→1 and reload
+two viewers, next page, double click, keyboard, likes 0→1→0, draft and position
+reject, lost request, lost response, failed read-back, missing item, safe retry
+account switched during token refresh, inaccessible post, anonymous login targets
+--- PASS: TestCommunityReactionsBrowser (9.14s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	9.931s

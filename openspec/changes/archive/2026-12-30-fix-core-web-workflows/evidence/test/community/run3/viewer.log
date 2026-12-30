@@ -1,0 +1,13 @@
+=== RUN   TestExternalCommunityBrowser
+Chromium 149.0.7827.55
+PASS width 1366 destination /community/1 attempts [["POST","contents/1/likes"]]
+timing_ms [[1254,"GET feed 200"],[2402,"GET feed 200"],[3101,"GET contents/1 200"],[3168,"GET contents/1/comments 200"],[3182,"private response held"],[3264,"login pending, disabled"],[3266,"GET reactions 200"],[3384,"GET contents/1 200"],[3428,"private response held"],[3451,"GET contents/1/comments 200"],[3469,"viewer changed, disabled without previous selection"],[3469,"GET reactions 200"],[3530,"POST contents/1/likes 401"],[3559,"GET contents/1 200"],[3590,"GET contents/1/comments 200"]]
+PASS width 851 destination /community/1?from=acceptance#comments attempts [["POST","contents/1/likes"]]
+timing_ms [[4363,"GET contents/1 200"],[4416,"GET contents/1/comments 200"],[5475,"GET contents/1 200"],[5515,"GET contents/1/comments 200"],[6268,"GET contents/1 200"],[6277,"GET contents/1/comments 200"],[6319,"private response held"],[6385,"login pending, disabled"],[6387,"GET reactions 200"],[6444,"GET contents/1 200"],[6497,"private response held"],[6498,"GET contents/1/comments 200"],[6534,"viewer changed, disabled without previous selection"],[6535,"GET reactions 200"],[6584,"POST contents/1/likes 401"],[6602,"GET contents/1 200"],[6629,"GET contents/1/comments 200"]]
+PASS width 390 destination /community/1 attempts [["POST","contents/1/likes"],["POST","contents/98/likes"]]
+timing_ms [[7430,"GET feed 200"],[8542,"GET feed 200"],[9578,"GET contents/1 200"],[9609,"GET contents/1/comments 200"],[9610,"private response held"],[9678,"login pending, disabled"],[9678,"GET reactions 200"],[9715,"GET contents/1 200"],[9750,"private response held"],[9750,"GET contents/1/comments 200"],[9780,"viewer changed, disabled without previous selection"],[9780,"GET reactions 200"],[9843,"POST contents/1/likes 401"],[9869,"GET contents/1 200"],[9888,"GET contents/1/comments 200"],[10133,"GET contents/1 200"],[10134,"GET reactions 200"],[10162,"GET contents/1/comments 200"],[10611,"GET feed 200"],[10745,"GET reactions 200"],[11197,"GET contents/98 200"],[11235,"GET contents/98/comments 200"],[11236,"GET reactions 200"],[11776,"POST contents/98/likes 404"],[11779,"GET contents/98 404"],[11975,"GET reactions 200"],[11975,"GET feed 200"],[12016,"GET reactions 200"]]
+    zz_external_community_test.go:231: post=1 committed_counts=[0,1] actual=[0,1]
+    zz_external_community_test.go:231: post=98 committed_counts=[0,0] actual=[0,0]
+--- PASS: TestExternalCommunityBrowser (12.30s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	13.043s

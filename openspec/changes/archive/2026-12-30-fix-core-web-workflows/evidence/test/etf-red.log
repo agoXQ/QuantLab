@@ -1,0 +1,29 @@
+✖ etf-date (583.5725ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 603.60275
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ etf-date (583.5725ms)
+  AssertionError [ERR_ASSERTION]: a pending ETF query has no confirmed trading date
+  
+  1 !== 0
+  
+      at file:///Users/agoxq/.codex/worktrees/ql-core-web-1230/QuantLab-FE/scripts/loading.browser.mjs:143:12
+      at async TestContext.<anonymous> (file:///Users/agoxq/.codex/worktrees/ql-core-web-1230/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

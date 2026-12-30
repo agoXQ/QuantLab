@@ -1,0 +1,12 @@
+=== RUN   TestExternalCommunityBrowser
+PASS 37–41 width 1366
+sequence ["GET reactions 200","POST contents/1/favorites hold","GET reactions 200","GET reactions 200","DELETE contents/1/favorites ","GET reactions 200","GET reactions 200","GET reactions 200","GET reactions 200","POST contents/1/favorites ","GET reactions 200","POST contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/favorites reject","DELETE contents/1/favorites drop-request","GET reactions 200","DELETE contents/1/favorites drop-response","re-read dropped","GET reactions 200"]
+PASS 37–41 width 851
+sequence ["GET reactions 200","POST contents/1/favorites hold","GET reactions 200","GET reactions 200","DELETE contents/1/favorites ","GET reactions 200","GET reactions 200","GET reactions 200","GET reactions 200","POST contents/1/favorites ","GET reactions 200","POST contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/favorites reject","DELETE contents/1/favorites drop-request","GET reactions 200","DELETE contents/1/favorites drop-response","re-read dropped","GET reactions 200"]
+PASS 37–41 width 390
+sequence ["GET reactions 200","POST contents/1/favorites hold","GET reactions 200","GET reactions 200","DELETE contents/1/favorites ","GET reactions 200","GET reactions 200","GET reactions 200","GET reactions 200","POST contents/1/favorites ","GET reactions 200","POST contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/likes ","GET reactions 200","GET reactions 200","DELETE contents/1/favorites reject","DELETE contents/1/favorites drop-request","GET reactions 200","DELETE contents/1/favorites drop-response","re-read dropped","GET reactions 200"]
+    zz_external_community_test.go:231: post=1 committed_counts=[0,1] actual=[0,1]
+    zz_external_community_test.go:231: post=98 committed_counts=[0,0] actual=[0,0]
+--- PASS: TestExternalCommunityBrowser (15.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	15.737s

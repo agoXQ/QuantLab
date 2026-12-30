@@ -1,0 +1,26 @@
+360 [["chunk",64],["data",368],["ready",584]]
+✔ 25 / 28 frame sampling 360 (1429.532459ms)
+390 [["chunk",70],["data",374],["ready",590]]
+✔ 25 / 28 frame sampling 390 (1332.523ms)
+768 [["chunk",69],["data",374],["ready",604]]
+✔ 25 / 28 frame sampling 768 (1348.167667ms)
+851 [["chunk",55],["data",360],["ready",575]]
+✔ 25 / 28 frame sampling 851 (1300.410084ms)
+1366 [["chunk",15],["data",332],["ready",545]]
+✔ 25 / 28 frame sampling 1366 (1285.732042ms)
+1440 [["chunk",11],["data",323],["ready",539]]
+✔ 25 / 28 frame sampling 1440 (1282.330916ms)
+same index after retry [
+  '?index_code=000300.SH',
+  '?index_code=000300.SH',
+  '?index_code=000300.SH'
+]
+✔ 28 / 31 ETF pending, unavailable, then recovery with date (2338.303583ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10336.315667

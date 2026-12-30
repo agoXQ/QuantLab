@@ -1,0 +1,68 @@
+testRun=3 QuantLab-FE 926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T10:34:01Z
+v26.9.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+export QUANTLAB_BROWSER_URL=http://127.0.0.1:5296
+node --test --test-concurrency=1 scripts/screen-feedback.browser.mjs scripts/screen-date.browser.mjs scripts/screen-return.browser.mjs
+node scripts/research.browser.mjs 1.2 1.3 1.4 1.5 1.6 3.7 mobile inflight
+node scripts/research-acceptance.browser.mjs poolLimit emptyRun foreign zeroAndDate slowStorage
+✔ screening calendar and execution date 1440 (4764.675208ms)
+✔ screening calendar and execution date 390 (5100.526708ms)
+✔ 3.1 MA period shows the server guidance at the original line and column (1511.622791ms)
+✔ 3.1 timeout and 503 keep input and offer retry without a false diagnosis (1235.386709ms)
+✔ 3.2 save never replaces a failed run, corrections stay read-only until success (3014.344334ms)
+✔ 3.2 returning to original conditions and quote history cannot restore write access (2753.984833ms)
+✔ 3.2 ignore late success before B runs (1130.670458ms)
+✔ 3.2 ignore late failure after B succeeds (1209.184917ms)
+✔ 3.2 ignore late date rejection after B succeeds (1122.990209ms)
+✔ 3.2 ignore late success after B succeeds (1092.130583ms)
+✔ 3.2 owned source is trackable only after a fresh run of the original formula (1414.194708ms)
+✔ 3.2 the first request cannot clear the next request’s lock (1072.75275ms)
+✔ screen navigation sidebar (2139.724209ms)
+✔ screen navigation adjacent (2231.738958ms)
+✔ screen navigation return (1666.837ms)
+✔ screen navigation back (2065.175ms)
+✔ screen navigation new batch (2188.199334ms)
+✔ screen navigation mobile (2818.699167ms)
+✔ screen navigation pagination (2138.89675ms)
+✔ screen navigation draft (1797.601875ms)
+✔ screen navigation failure (2123.287375ms)
+✔ screen navigation late (2488.368875ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48341.240167
+✔ 1.2 (1077.285125ms)
+✔ 1.3 (1158.741542ms)
+✔ 1.4 (863.258ms)
+✔ 1.5 (637.198584ms)
+✔ 1.6 (935.422167ms)
+✔ 3.7 (959.417625ms)
+✔ mobile (780.607875ms)
+✔ inflight (987.460042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7422.733708
+✔ poolLimit (1472.547417ms)
+✔ emptyRun (801.00925ms)
+✔ foreign (788.658334ms)
+✔ zeroAndDate (1070.00175ms)
+✔ slowStorage (8706.017917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12869.40475
+exit_code=0

@@ -1,0 +1,39 @@
+Rehearsal 1, exit 1
+2026-12-30T19:00:27+08:00 isolated restore container bfacc998f5875d4dc87c19b1a9bcd6c6868fa72f718422a8bce3c3b22aa3119b network=none
+2026-12-30T19:00:28+08:00 restore community
+2026-12-30T19:00:28+08:00 isolation check failed RuntimeError command docker exec rc 1 ['could not execute query'] [('isolated', 100), ('inside', 85), ('run', 34)]
+2026-12-30T19:00:28+08:00 disposable DB stopped, tmpfs discarded
+Traceback (most recent call last):
+  File "<stdin>", line 164, in <module>
+  File "<stdin>", line 100, in isolated
+  File "<stdin>", line 85, in inside
+  File "<stdin>", line 34, in run
+RuntimeError: command docker exec rc 1 ['could not execute query']
+
+Rehearsal 2, exit 1
+2026-12-30T19:00:38+08:00 isolated restore container e65da773f52f7cc34c6be27a70635d0acd0ebf94c2b3e2046faecdd7943ceea7 network=none
+2026-12-30T19:00:39+08:00 restore community
+restore reason   ql_monitor requires shared_preload_libraries
+2026-12-30T19:00:39+08:00 isolation check failed RuntimeError command docker exec rc 1 ['could not execute query'] [('isolated', 104), ('inside', 89), ('run', 38)]
+2026-12-30T19:00:40+08:00 disposable DB stopped, tmpfs discarded
+Traceback (most recent call last):
+  File "<stdin>", line 168, in <module>
+  File "<stdin>", line 104, in isolated
+  File "<stdin>", line 89, in inside
+  File "<stdin>", line 38, in run
+RuntimeError: command docker exec rc 1 ['could not execute query']
+
+Rehearsal 3, exit 0
+2026-12-30T19:00:47+08:00 isolated restore container 4c0f2eaaf1b3b00141c2be7cc4971671b26d25e2ecdd2641e85dc58330d4cd0e network=none
+2026-12-30T19:00:49+08:00 restore community
+2026-12-30T19:00:49+08:00 restore formula
+2026-12-30T19:00:49+08:00 DB isolated posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:00:49+08:00 created /opt/quantlab/.stage-core-web-d6fe46c-926455a-01/qa-rehearsal-3660704 dev,inode (64514, 146033)
+2026-12-30T19:00:49+08:00 PASS isolated gateway init
+2026-12-30T19:00:50+08:00 isolated original package ready community
+2026-12-30T19:00:51+08:00 isolated original package ready formula
+2026-12-30T19:00:52+08:00 isolated original package ready gateway
+2026-12-30T19:00:53+08:00 PASS isolated reactions anonymous dual-user add remove idempotency database restored cleanup
+2026-12-30T19:00:53+08:00 DB isolated posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:00:53+08:00 disposable DB stopped, tmpfs discarded
+2026-12-30T19:00:53+08:00 isolated rehearsal complete, no production activity

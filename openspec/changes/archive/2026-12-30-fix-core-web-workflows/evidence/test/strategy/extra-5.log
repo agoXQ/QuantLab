@@ -1,0 +1,21 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["mine","0",3,15.9],["square","0",100,23.7],["square","100",1,12.9]],"elapsedMs":39.4}
+        AC01 query [scope,cursor,rows,ms] {"requests":2,"pages":[["mine","0",0,5.2],["square","0",1,9.3]],"elapsedMs":9.4}
+        AC07 0/1 members, duplicate excluded, weights 0+100 49+50 51+50 rejected; writes=0
+        AC08 400 on lost access, name/weights/versions/drawdown retained; reselected C, saved V1
+        AC06 edit A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        AC06 copy A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        ✔ strategy-ac-01-06-07-08 (3676.176083ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 1
+        ℹ fail 0
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 3697.914458
+        
+    strategy_ac_test.go:119: DB owner=71 private drafts=1 versions=1 published=0
+--- PASS: TestStrategyAcceptance (3.96s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	4.517s

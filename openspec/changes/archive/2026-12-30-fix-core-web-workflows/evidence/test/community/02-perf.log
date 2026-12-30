@@ -1,0 +1,8 @@
+=== RUN   TestExternalCommunityPerf
+    zz_external_community_test.go:99: size=1 HTTP=9 SQL=9 handler_ms=[3.397 1.083 1.253 0.988 1.193 1.371 1.067 1.045 0.987]
+    zz_external_community_test.go:104: median handler_ms=1.083
+    zz_external_community_test.go:111: pq: got 4 parameters but the statement requires 6
+--- FAIL: TestExternalCommunityPerf (0.08s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	0.899s
+FAIL

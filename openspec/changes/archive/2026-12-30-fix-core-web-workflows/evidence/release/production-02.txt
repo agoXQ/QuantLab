@@ -1,0 +1,195 @@
+2026-12-30T19:02:14+08:00 remote.py a68cf8fda69ca443f5b93b8b2a8c46c82794024a592b1f79ca06db1c92a8e433
+2026-12-30T19:02:14+08:00 check_formula.py bc516441516b5bf5667cffc50a713cae17ae5b8dc29e2818a79fe3d197c43839
+2026-12-30T19:02:14+08:00 isolated_reactions.py a766273f5264d66b4939d78710fc8a3ccbf6647466bc2bee21fc10c3ab6d7385
+2026-12-30T19:02:14+08:00 browser.mjs aa7f689559ece1ac8bae4a9211f8994fb6f6e4d2541ce2e24ec08e735a4dff94
+2026-12-30T19:02:15+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T19:02:16+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T19:02:17+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T19:02:17+08:00 QuantLab production 057bf6c39e740ba5ff8abce6607b57ffb53fb020f8e98417998763116c457aab
+2026-12-30T19:02:19+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T19:02:19+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T19:02:19+08:00 QuantLab-FE production 48273a01fbd12fa89bc702003c76e610c405fea802778b332ef1b76ba1cbfdfc
+2026-12-30T19:02:20+08:00 public health, HTML and dashboard OK old
+2026-12-30T19:02:23+08:00 before /welcome /assets/index-BCxMwH4h.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 10
+2026-12-30T19:02:23+08:00 READY
+2026-12-30T19:02:24+08:00 exclusive locks held core-web-d6fe46c-926455a-02
+2026-12-30T19:02:26+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:02:26+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T19:02:26+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T19:02:26+08:00 checkpoint LOCKED
+2026-12-30T19:02:28+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T19:02:29+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T19:02:30+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T19:02:30+08:00 QuantLab production 057bf6c39e740ba5ff8abce6607b57ffb53fb020f8e98417998763116c457aab
+2026-12-30T19:02:32+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T19:02:32+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T19:02:32+08:00 QuantLab-FE production 48273a01fbd12fa89bc702003c76e610c405fea802778b332ef1b76ba1cbfdfc
+2026-12-30T19:02:34+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:02:34+08:00 healthy dashboard 200 ms [5, 3, 3]
+2026-12-30T19:02:34+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T19:02:34+08:00 formula baseline {"requested_as_of_date": "2026-12-18", "formula": "MA(CLOSE,20) > 0", "formula_profile": "tdx_daily_v1", "formula_hash": "f4aa632bcaab5d4a44fce05975ce1fe67197132ca68a1e3da10ce4ad19117ba7", "data_version": "tushare-daily-raw-v1", "daily_snapshot_id": null, "universe_size": 2, "stock_codes": ["600036", "600519"]}
+2026-12-30T19:02:34+08:00 created /opt/quantlab/backups/core-web-d6fe46c-926455a-02 dev,inode (64514, 1310897)
+2026-12-30T19:02:34+08:00 created /opt/quantlab/.stage-core-web-d6fe46c-926455a-02 dev,inode (64514, 146037)
+2026-12-30T19:02:34+08:00 verified backups of units, config, binaries, old link and site
+2026-12-30T19:02:34+08:00 checkpoint PACKAGES
+2026-12-30T19:02:54+08:00 verified dist-linux-amd64.tgz 6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf
+2026-12-30T19:02:54+08:00 verified dist-web.tgz d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea
+2026-12-30T19:02:55+08:00 created /var/www/quantlab/releases/core-web-d6fe46c-926455a-02 dev,inode (64514, 2510277)
+2026-12-30T19:02:55+08:00 validated /var/www/quantlab/releases/core-web-d6fe46c-926455a-02 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+2026-12-30T19:02:55+08:00 created /var/www/quantlab/releases/core-web-d6fe46c-926455a-02-rollback dev,inode (64514, 2514496)
+2026-12-30T19:02:55+08:00 validated /var/www/quantlab/releases/core-web-d6fe46c-926455a-02-rollback 078653d67cc5554922cb08956135b877d9fc5050b2595d39f4f8d2d0806cf73e
+2026-12-30T19:02:57+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:02:57+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T19:02:57+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T19:02:57+08:00 checkpoint BEFORE_GATE
+2026-12-30T19:02:58+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T19:03:00+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T19:03:00+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T19:03:01+08:00 QuantLab production 057bf6c39e740ba5ff8abce6607b57ffb53fb020f8e98417998763116c457aab
+2026-12-30T19:03:02+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T19:03:02+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T19:03:03+08:00 QuantLab-FE production 48273a01fbd12fa89bc702003c76e610c405fea802778b332ef1b76ba1cbfdfc
+2026-12-30T19:03:04+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:04+08:00 healthy dashboard 200 ms [4, 5, 5]
+2026-12-30T19:03:04+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T19:03:23+08:00 maintenance 18c0a3824a4e01aca48205ac92f04d94e35fc412a44edcf2d364182f68c60675 old workers drained
+2026-12-30T19:03:23+08:00 checkpoint MAINTENANCE
+2026-12-30T19:03:23+08:00 public maintenance 503
+2026-12-30T19:03:24+08:00 write drain checked
+2026-12-30T19:03:24+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:24+08:00 dump community 14032 68d1b88c8c330b4773c90e9617a3c2252521161354b7bbdd7a054b3238e8e227
+2026-12-30T19:03:24+08:00 dump formula 32670 3ffb43eaa1a0973b6d5aac2246fa42f9e2ad0a13e7512498246713e838606c81
+2026-12-30T19:03:25+08:00 isolated restore container 49d3657d760d9203ec3113ff9963ff78314a24d15e64d48bba85c2583a48d086 network=none
+2026-12-30T19:03:27+08:00 restore community
+2026-12-30T19:03:27+08:00 restore formula
+2026-12-30T19:03:28+08:00 DB isolated posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:28+08:00 created /opt/quantlab/.stage-core-web-d6fe46c-926455a-02/qa dev,inode (64514, 146045)
+2026-12-30T19:03:28+08:00 PASS isolated gateway init
+2026-12-30T19:03:28+08:00 isolated original package ready community
+2026-12-30T19:03:29+08:00 isolated original package ready formula
+2026-12-30T19:03:30+08:00 isolated original package ready gateway
+2026-12-30T19:03:31+08:00 PASS isolated reactions anonymous dual-user add remove idempotency database restored cleanup
+2026-12-30T19:03:31+08:00 DB isolated posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:31+08:00 disposable DB stopped, tmpfs discarded
+2026-12-30T19:03:31+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:31+08:00 checkpoint BEFORE_SWITCH
+2026-12-30T19:03:33+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T19:03:34+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T19:03:35+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T19:03:35+08:00 QuantLab production 057bf6c39e740ba5ff8abce6607b57ffb53fb020f8e98417998763116c457aab
+2026-12-30T19:03:36+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T19:03:37+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T19:03:37+08:00 QuantLab-FE production 48273a01fbd12fa89bc702003c76e610c405fea802778b332ef1b76ba1cbfdfc
+2026-12-30T19:03:40+08:00 write drain checked
+2026-12-30T19:03:43+08:00 community active 3668212 c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2 2.27 s
+2026-12-30T19:03:43+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:45+08:00 formula active 3668364 331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec 1.54 s
+2026-12-30T19:03:45+08:00 direct formula [1000] MA 缺少第二个参数，请填写周期，例如 MA(CLOSE,20) (pos:17)
+2026-12-30T19:03:45+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:46+08:00 healthy dashboard 200 ms [12]
+2026-12-30T19:03:46+08:00 gateway active 3668439 29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7 0.54 s
+2026-12-30T19:03:46+08:00 gateway formula [1000] MA 缺少第二个参数，请填写周期，例如 MA(CLOSE,20) (pos:17)
+2026-12-30T19:03:46+08:00 healthy dashboard 200 ms [4, 3, 4]
+2026-12-30T19:03:46+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:46+08:00 current /var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+2026-12-30T19:03:46+08:00 healthy dashboard 200 ms [5, 5, 4]
+2026-12-30T19:03:46+08:00 restored vhost 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac old workers drained
+2026-12-30T19:03:47+08:00 healthy dashboard 200 ms [5, 4, 3]
+2026-12-30T19:03:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:03:47+08:00 checkpoint PUBLIC
+2026-12-30T19:03:47+08:00 public health, HTML and dashboard OK new
+2026-12-30T19:04:34+08:00 old tab /strategies /assets/index-BCxMwH4h.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 24
+verified old lazy chunk /assets/StrategyList-D_Omydlf.js application/javascript
+direct /strategies?tab=square&kind=strategy /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+refresh /strategies?tab=square&kind=strategy /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+direct /strategies?tab=square&kind=portfolio /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+refresh /strategies?tab=square&kind=portfolio /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+direct /community /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 25
+refresh /community /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 25
+direct /markets/etfs /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 31
+refresh /markets/etfs /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 31
+guest login redirect /portfolios/new /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 31
+guest login redirect /strategies/new /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 31
+PASS anonymous browser checks
+
+2026-12-30T19:04:38+08:00 Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+2026-12-30T19:04:38+08:00 release verified; monitoring for 15 minutes
+2026-12-30T19:04:47+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T19:04:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:04:48+08:00 gateway selected recent error lines 0
+2026-12-30T19:04:48+08:00 observation minute 1 late dispatch 0
+2026-12-30T19:05:47+08:00 healthy dashboard 200 ms [4, 4, 4]
+2026-12-30T19:05:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:05:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:05:47+08:00 observation minute 2 late dispatch 0
+2026-12-30T19:06:47+08:00 healthy dashboard 200 ms [5, 5, 5]
+2026-12-30T19:06:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:06:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:06:48+08:00 observation minute 3 late dispatch 0
+2026-12-30T19:07:47+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T19:07:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:07:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:07:48+08:00 observation minute 4 late dispatch 0
+2026-12-30T19:08:47+08:00 healthy dashboard 200 ms [5, 4, 3]
+2026-12-30T19:08:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:08:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:08:47+08:00 observation minute 5 late dispatch 0
+2026-12-30T19:08:47+08:00 checkpoint MONITOR
+2026-12-30T19:08:47+08:00 public health, HTML and dashboard OK new
+2026-12-30T19:09:47+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T19:09:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:09:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:09:48+08:00 observation minute 6 late dispatch 0
+2026-12-30T19:10:47+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T19:10:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:10:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:10:48+08:00 observation minute 7 late dispatch 0
+2026-12-30T19:11:47+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T19:11:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:11:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:11:47+08:00 observation minute 8 late dispatch 0
+2026-12-30T19:12:47+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T19:12:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:12:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:12:47+08:00 observation minute 9 late dispatch 0
+2026-12-30T19:13:47+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T19:13:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:13:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:13:48+08:00 observation minute 10 late dispatch 0
+2026-12-30T19:13:47+08:00 checkpoint MONITOR
+2026-12-30T19:13:48+08:00 public health, HTML and dashboard OK new
+2026-12-30T19:14:47+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T19:14:48+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:14:48+08:00 gateway selected recent error lines 0
+2026-12-30T19:14:48+08:00 observation minute 11 late dispatch 0
+2026-12-30T19:15:47+08:00 healthy dashboard 200 ms [4, 4, 4]
+2026-12-30T19:15:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:15:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:15:47+08:00 observation minute 12 late dispatch 0
+2026-12-30T19:16:47+08:00 healthy dashboard 200 ms [5, 5, 4]
+2026-12-30T19:16:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:16:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:16:48+08:00 observation minute 13 late dispatch 0
+2026-12-30T19:17:47+08:00 healthy dashboard 200 ms [5, 5, 4]
+2026-12-30T19:17:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:17:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:17:47+08:00 observation minute 14 late dispatch 0
+2026-12-30T19:18:47+08:00 healthy dashboard 200 ms [5, 3, 4]
+2026-12-30T19:18:47+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:18:47+08:00 gateway selected recent error lines 0
+2026-12-30T19:18:47+08:00 observation minute 15 late dispatch 0
+2026-12-30T19:18:47+08:00 checkpoint MONITOR
+2026-12-30T19:18:48+08:00 public health, HTML and dashboard OK new
+2026-12-30T19:18:48+08:00 DEPLOYED fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+2026-12-30T19:18:48+08:00 temporary directory cleaned /opt/quantlab/.stage-core-web-d6fe46c-926455a-02 free bytes before/after 31704887296 31957196800
+2026-12-30T19:18:49+08:00 healthy dashboard 200 ms [5, 4, 5]
+2026-12-30T19:18:49+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T19:18:49+08:00 END /var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+
+Controller exit 0.

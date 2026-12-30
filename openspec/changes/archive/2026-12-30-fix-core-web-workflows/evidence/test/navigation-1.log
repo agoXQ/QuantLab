@@ -1,0 +1,78 @@
+Chromium 149.0.7827.55
+{"width":360,"height":800,"chunks":1,"assets":1,"chunkMs":215.1,"apiMs":214.3,"renderObservedMs":82.2,"totalMs":661.9,"method":"tap"}
+✔ 25 / 28 switch to strategy list 360 (1264.618083ms)
+✖ 25 / 28 switch to strategy list 390 (10547.648167ms)
+✖ 25 / 28 switch to strategy list 768 (10994.853333ms)
+✖ 25 / 28 switch to strategy list 851 (11009.319708ms)
+✖ 25 / 28 switch to strategy list 1366 (10976.779875ms)
+✖ 25 / 28 switch to strategy list 1440 (10489.441834ms)
+{"kind":"empty","requests":2,"apiMs":216.1,"renderObservedMs":114.7,"totalMs":344.7}
+✔ 29 / 30 return timing empty (1718.571ms)
+{"kind":"cached","requests":2,"apiMs":213.3,"renderObservedMs":99,"totalMs":326.2}
+✔ 29 / 30 return timing cached (1686.726584ms)
+✔ 32 original mine fails after switching to square (634.164917ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59361.628416
+
+✖ failing tests:
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:35:3
+✖ 25 / 28 switch to strategy list 390 (10547.648167ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:70:48) {
+    log: [ "  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:35:3
+✖ 25 / 28 switch to strategy list 768 (10994.853333ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:70:48) {
+    log: [ "  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:35:3
+✖ 25 / 28 switch to strategy list 851 (11009.319708ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:70:48) {
+    log: [ "  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:35:3
+✖ 25 / 28 switch to strategy list 1366 (10976.779875ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:70:48) {
+    log: [ "  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:35:3
+✖ 25 / 28 switch to strategy list 1440 (10489.441834ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation.mjs:70:48) {
+    log: [ "  - waiting for locator('.app-content').getByText('正在加载列表…').first() to be visible" ],
+    name: 'TimeoutError'
+  }

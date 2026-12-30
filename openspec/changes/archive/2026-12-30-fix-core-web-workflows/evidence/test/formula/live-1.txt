@@ -1,0 +1,35 @@
+testRun=1 QuantLab-FE 9df763bdd741e179789706ef8e3b8dadd821f581
+2026-12-30T10:30:03Z
+v26.9.0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+export QUANTLAB_BROWSER_URL=http://127.0.0.1:5293
+export BE=../QuantLab-fix-core-web-workflows-d6fe46c788-test1
+export FIXTURE=../formula-test1-http.go
+node ~/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/formula/live-check.mjs
+screen CLOSE > MA(CLOSE,20) 2025-01-24 500 [ '600001', '600002' ] 200 [ '600001' ]
+20 formula read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE > MA(CLOSE,) 2025-01-24 500 [ '600001', '600002' ] 400 执行公式选股失败: evaluator_service: invalid formula [1004]: [1000] MA 缺少第二个参数，请填写周期，例如 MA(CLOSE,20) (pos:17)
+16,21 failed rerun read-only; original date, count, formula verified; no selection, add or convert
+save 201 CLOSE > MA(CLOSE,)
+19 unchanged save: failure and retry preserved, runs 2
+save 201 CLOSE < MA(CLOSE,20)
+18 corrected and saved read-only; original date, count, formula verified; no selection, add or convert
+18,19 memory library re-read: both expressions confirmed, no extra screen request
+screen CLOSE < MA(CLOSE,20) 2025-01-24 500 [ '600001', '600002' ] 200 [ '600002' ]
+20 date read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE < MA(CLOSE,20) 2025-01-23 500 [ '600001', '600002' ] 200 [ '600002' ]
+20 pool read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE < MA(CLOSE,20) 2025-01-23 500 [ '600002' ] 200 [ '600002' ]
+20 limit read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE < MA(CLOSE,20) 2025-01-23 10 [ '600002' ] 200 [ '600002' ]
+21 busy read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE < MA(CLOSE,20) 2025-01-23 10 [ '600002' ] 200 [ '600002' ]
+22 late response read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE > 1000 2025-01-23 10 [ '600002' ] 200 []
+23 zero hits replaced old rows
+screen CLOSE > MA(CLOSE,20) 2025-01-24 500 all 200 [ '600001' ]
+20,21 source 12 read-only; original date, count, formula verified; no selection, add or convert
+screen CLOSE < MA(CLOSE,20) 2025-01-24 500 all 200 [ '600002' ]
+20,21 source 13 read-only; original date, count, formula verified; no selection, add or convert
+PASS: independent candidate browser + formula-handler chain 10 screen requests 2 saves 0 other writes
+exit_code=0

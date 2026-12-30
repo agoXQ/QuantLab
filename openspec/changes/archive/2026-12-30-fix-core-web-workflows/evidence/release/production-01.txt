@@ -1,0 +1,76 @@
+2026-12-30T18:58:10+08:00 remote.py 3c3c5f04e33d169890b26655c1b76cdd642aa35456b49d2de5fe7984edac60ab
+2026-12-30T18:58:10+08:00 check_formula.py bc516441516b5bf5667cffc50a713cae17ae5b8dc29e2818a79fe3d197c43839
+2026-12-30T18:58:10+08:00 isolated_reactions.py 9b6f7254e38469e12e6abb38599b08b9474202e1fc52242d1d710c1847c18b44
+2026-12-30T18:58:10+08:00 browser.mjs aa7f689559ece1ac8bae4a9211f8994fb6f6e4d2541ce2e24ec08e735a4dff94
+2026-12-30T18:58:12+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T18:58:14+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T18:58:14+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T18:58:15+08:00 QuantLab production 0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906
+2026-12-30T18:58:16+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T18:58:16+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T18:58:17+08:00 QuantLab-FE production 4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51
+2026-12-30T18:58:17+08:00 public health, HTML and dashboard OK old
+2026-12-30T18:58:22+08:00 before /welcome /assets/index-BCxMwH4h.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 10
+2026-12-30T18:58:22+08:00 READY
+2026-12-30T18:58:22+08:00 exclusive locks held core-web-d6fe46c-926455a-01
+2026-12-30T18:58:24+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:58:24+08:00 healthy dashboard 200 ms [4, 12, 5]
+2026-12-30T18:58:24+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:58:24+08:00 checkpoint LOCKED
+2026-12-30T18:58:25+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T18:58:27+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T18:58:27+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T18:58:28+08:00 QuantLab production 0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906
+2026-12-30T18:58:29+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T18:58:29+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T18:58:30+08:00 QuantLab-FE production 4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51
+2026-12-30T18:58:31+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:58:31+08:00 healthy dashboard 200 ms [5, 4, 4]
+2026-12-30T18:58:31+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:58:31+08:00 formula baseline {"requested_as_of_date": "2026-12-18", "formula": "MA(CLOSE,20) > 0", "formula_profile": "tdx_daily_v1", "formula_hash": "f4aa632bcaab5d4a44fce05975ce1fe67197132ca68a1e3da10ce4ad19117ba7", "data_version": "tushare-daily-raw-v1", "daily_snapshot_id": null, "universe_size": 2, "stock_codes": ["600036", "600519"]}
+2026-12-30T18:58:31+08:00 created /opt/quantlab/backups/core-web-d6fe46c-926455a-01 dev,inode (64514, 1311154)
+2026-12-30T18:58:31+08:00 created /opt/quantlab/.stage-core-web-d6fe46c-926455a-01 dev,inode (64514, 142983)
+2026-12-30T18:58:32+08:00 verified backups of units, config, binaries, old link and site
+2026-12-30T18:58:31+08:00 checkpoint PACKAGES
+2026-12-30T18:58:52+08:00 verified dist-linux-amd64.tgz 6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf
+2026-12-30T18:58:52+08:00 verified dist-web.tgz d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea
+2026-12-30T18:58:52+08:00 created /var/www/quantlab/releases/core-web-d6fe46c-926455a-01 dev,inode (64514, 2510276)
+2026-12-30T18:58:53+08:00 validated /var/www/quantlab/releases/core-web-d6fe46c-926455a-01 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+2026-12-30T18:58:53+08:00 created /var/www/quantlab/releases/core-web-d6fe46c-926455a-01-rollback dev,inode (64514, 2511684)
+2026-12-30T18:58:53+08:00 validated /var/www/quantlab/releases/core-web-d6fe46c-926455a-01-rollback 078653d67cc5554922cb08956135b877d9fc5050b2595d39f4f8d2d0806cf73e
+2026-12-30T18:58:55+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:58:55+08:00 healthy dashboard 200 ms [6, 4, 4]
+2026-12-30T18:58:55+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:58:55+08:00 checkpoint BEFORE_GATE
+2026-12-30T18:58:56+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T18:58:57+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T18:58:58+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T18:58:58+08:00 QuantLab production 0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906
+2026-12-30T18:59:00+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T18:59:00+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T18:59:00+08:00 QuantLab-FE production 4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51
+2026-12-30T18:59:02+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:59:02+08:00 healthy dashboard 200 ms [4, 3, 3]
+2026-12-30T18:59:02+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:59:21+08:00 maintenance 18c0a3824a4e01aca48205ac92f04d94e35fc412a44edcf2d364182f68c60675 old workers drained
+2026-12-30T18:59:21+08:00 checkpoint MAINTENANCE
+2026-12-30T18:59:21+08:00 public maintenance 503
+2026-12-30T18:59:22+08:00 write drain checked
+2026-12-30T18:59:22+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:59:23+08:00 dump community 14032 96b06fda2446d83848737372e814428844dacb11c0debfe45cc0ec1d5073288e
+2026-12-30T18:59:24+08:00 dump formula 32670 d191bcf1c4c5ebc9828a9e7c0b5cf50e65425bb8ce5d1a515dd31389e30d0351
+2026-12-30T18:59:25+08:00 isolated restore container f9197fde529ff8079e2953570114f034ee64bb4ef7327bd0080dd63abe1521d2 network=none
+2026-12-30T18:59:28+08:00 STOP RuntimeError isolation remains [('<module>', 597), ('execute', 510), ('isolated', 397), ('check', 100)]
+2026-12-30T18:59:28+08:00 restored vhost 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac old workers drained
+2026-12-30T18:59:28+08:00 original release retained
+FAIL expected SWITCHED on stdin []
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/release/run_release.py", line 122, in <module>
+    try:operate()
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/release/run_release.py", line 95, in operate
+    check(proc.wait()==0 and success,'remote execution incomplete')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/release/run_release.py", line 5, in check
+    if not ok:raise RuntimeError(why)
+RuntimeError: remote execution incomplete
+
+Controller exit 1. The browser stopped before SWITCHED. No services or Web version switched.

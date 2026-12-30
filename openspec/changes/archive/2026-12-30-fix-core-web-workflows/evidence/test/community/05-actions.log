@@ -1,0 +1,24 @@
+=== RUN   TestExternalCommunityBrowser
+sequence ["GET reactions 200","POST contents/1/favorites hold","GET reactions 200","GET reactions 200","DELETE contents/1/favorites ","GET reactions 200"]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 9000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '返回社区', exact: true }).first()[22m
+
+    at click (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/community/exercise.mjs:13:42)
+    at /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/community/exercise.mjs:64:10 {
+  log: [
+    "  - waiting for getByRole('button', { name: '返回社区', exact: true }).first()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0
+    zz_external_community_test.go:219: exit status 1
+--- FAIL: TestExternalCommunityBrowser (11.16s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	11.904s
+FAIL

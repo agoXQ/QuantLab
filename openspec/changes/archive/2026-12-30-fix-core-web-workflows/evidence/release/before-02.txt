@@ -1,0 +1,75 @@
+2026-12-30T19:01:24+0800
+old=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T19:01:22+0800
+old=bef2999a20b5646ee35e5cf50785052e6db23e89
+bef2999a20b5646ee35e5cf50785052e6db23e89
+old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T19:01:27+08:00
+0
+1329
+6ce8e9da2b491f81b4ca470b344557971f4a18fbe9d7eed8ce3c42bc20e70c73  -
+community configured_pg 1
+migration true
+formula configured_pg 1
+migration true
+configured_pg 0
+metrics code 0 today_backtests present True
+127.0.0.1:8000
+127.0.0.1:8081
+127.0.0.1:8096
+127.0.0.1:8098
+127.0.0.1:9091
+community_db_bytes|8166423
+posts,like_diff,fav_diff,id_or_count_out_of_range|15|0|0|0
+constraints|community_content_favorite|f|t|FOREIGN KEY (content_id) REFERENCES community_content(id)
+constraints|community_content_favorite|p|t|PRIMARY KEY (content_id, user_id)
+constraints|community_content_like|f|t|FOREIGN KEY (content_id) REFERENCES community_content(id)
+constraints|community_content_like|p|t|PRIMARY KEY (content_id, user_id)
+formula_db_bytes|8322071|log present|t
+2026-12-30T19:01:28+08:00
+2026-12-30T19:01:28+08:00
+5861966367ced62af2af355ed841315564905082c70959179fe450b5f33cbf20  /opt/quantlab/backups/stock-quote-4128797-bef2999-03/deployed.json
+MainPID=1772808
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+MainPID=929922
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+MainPID=2322087
+NRestarts=0
+User=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+12
+13
+no-release-lock-listed
+planned paths unused
+unrevisioned|0
+enabled_revision_trigger|1
+supported_default|t
+2026-12-30T19:01:28+08:00
+jobs_in_progress|0
+pending_dispatch|0
+long_transactions|0
+2026-12-30T19:01:28+08:00
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /proc/2322087/exe
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /opt/quantlab/bin/gateway
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /proc/1772808/exe
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /opt/quantlab/bin/community
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /proc/929922/exe
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /opt/quantlab/bin/formula
+/var/www/quantlab/releases/stock-quote-4128797-bef2999-03
+Wed 2026-12-30 20:33:22 CST 1h 31min left Tue 2026-12-29 20:33:01 CST 22h ago   quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 1h 43min left Tue 2026-12-29 20:45:00 CST 22h ago   quantlab-market-backfill.timer quantlab-market-backfill.service
+Wed 2026-12-30 20:45:00 CST 1h 43min left Wed 2026-12-30 18:45:01 CST 16min ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 6h left       Wed 2026-12-30 01:15:01 CST 17h ago   quantlab-market-history.timer  quantlab-market-history.service
+2026-12-30T19:01:31+08:00

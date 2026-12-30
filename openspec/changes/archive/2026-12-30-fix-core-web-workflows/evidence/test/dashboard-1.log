@@ -1,0 +1,84 @@
+{"entryRequests":1,"api":0,"entryMs":242,"afterEntryMs":837.6,"totalMs":1085.7}
+✔ 24 guest cold /welcome (1190.882958ms)
+✖ 28 / 31 delayed dashboard overview (8132.696333ms)
+✖ 28 / 31 delayed dashboard funds (8130.346792ms)
+✖ 28 / 31 delayed dashboard sectors (8137.984166ms)
+✖ 28 / 31 delayed dashboard etfs (8103.883917ms)
+✖ 28 / 31 delayed dashboard turnover (8103.159208ms)
+✖ 28 / 31 delayed dashboard securities (8124.735833ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50266.946916
+
+✖ failing tests:
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard overview (8132.696333ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard funds (8130.346792ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard sectors (8137.984166ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard etfs (8103.883917ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard turnover (8103.159208ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../../../../Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:41:3
+✖ 28 / 31 delayed dashboard securities (8124.735833ms)
+  locator.waitFor: Timeout 8000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.app-content').locator('.stock-sidebar .ant-skeleton').first() to be visible[22m
+  
+      at TestContext.<anonymous> (/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard.mjs:62:18) {
+    log: [ "  - waiting for locator('.app-content').locator('.stock-sidebar .ant-skeleton').first() to be visible" ],
+    name: 'TimeoutError'
+  }

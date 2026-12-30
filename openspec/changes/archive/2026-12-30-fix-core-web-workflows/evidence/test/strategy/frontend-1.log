@@ -1,0 +1,34 @@
+✔ AC01/02 paused, empty, wrong kind and existing input (868.494042ms)
+✔ AC03/04 clear query, failed source, reselect C, preserve A v1 and 37% (1308.752625ms)
+✔ AC09/10/12/13 blank, apply, edit, clear, whitespace and invalid (1286.339125ms)
+✔ AC14 edit saved version pending and loaded, preserve manual input (630.193042ms)
+✔ AC14 from screener, retain expression and profile (1779.183167ms)
+✖ AC15 ranking-only seed, save explicit sample and original ranking (2017.916833ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7910.438709
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ AC15 ranking-only seed, save explicit sample and original ranking (2017.916833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '请输入选股公式' !== ''
+  
+      at file://<evidence>/frontend-extra.mjs:164:10
+      at async TestContext.<anonymous> (file:///private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '请输入选股公式',
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

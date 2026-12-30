@@ -1,0 +1,23 @@
+=== RUN   TestStrategyAcceptance
+    strategy_ac_test.go:111: AC01 initial [scope,cursor,rows,ms] {"requests":3,"pages":[["square","0",100,75.9],["mine","0",3,90.6],["square","100",1,11.2]],"elapsedMs":98.3}
+        AC01 query [scope,cursor,rows,ms] {"requests":2,"pages":[["mine","0",0,29],["square","0",1,32.7]],"elapsedMs":33}
+        AC07 0/1 members, duplicate excluded, weights 0+100 49+50 51+50 rejected; writes=0
+        AC08 400 on lost access, name/weights/versions/drawdown retained; reselected C, saved V1
+        AC06 edit A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        AC06 copy A v1 50%, C v2 50%, monthly, drawdown 10%, add B ok
+        ✔ strategy-ac-01-06-07-08 (6053.73925ms)
+        ℹ Error: Test hook "before" at scripts/research-fixture.browser.mjs:4:1 generated asynchronous activity after the test ended. This activity created the error "Error: apiResponse.json: Response has been disposed" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 1
+        ℹ fail 0
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 6096.091709
+        
+    strategy_ac_test.go:112: exit status 1
+--- FAIL: TestStrategyAcceptance (6.91s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	8.190s
+FAIL

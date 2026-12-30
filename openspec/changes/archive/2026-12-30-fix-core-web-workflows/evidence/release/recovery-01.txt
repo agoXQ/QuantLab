@@ -1,0 +1,38 @@
+2026-12-30T18:59:41+08:00
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+/var/www/quantlab/releases/stock-quote-4128797-bef2999-03
+b0064f1cf351d0b1fb350b4bb699c75f370e46c11ea18ed1c5621bd2a5f236fe  /var/www/quantlab/current/index.html
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /proc/1772808/exe
+f7e4181d9cd3524b84cc812ff304f864b5b3e53f5a0e23f8bf575a80a1401138  /opt/quantlab/bin/community
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /proc/929922/exe
+4dbbb56eb89eb622b1757a8b3b97df31d19a39c17b622373702fb60ad3b5b313  /opt/quantlab/bin/formula
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /proc/2322087/exe
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /opt/quantlab/bin/gateway
+matching-containers=0
+     13  OK
+. 700 dev=64514 inode=1311154
+/opt/quantlab/.stage-core-web-d6fe46c-926455a-01 700 dev=64514 inode=142983
+2026-12-30T18:59:21+08:00 maintenance 18c0a3824a4e01aca48205ac92f04d94e35fc412a44edcf2d364182f68c60675 old workers drained
+2026-12-30T18:59:22+08:00 write drain checked
+2026-12-30T18:59:22+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:59:23+08:00 dump community 14032 96b06fda2446d83848737372e814428844dacb11c0debfe45cc0ec1d5073288e
+2026-12-30T18:59:24+08:00 dump formula 32670 d191bcf1c4c5ebc9828a9e7c0b5cf50e65425bb8ce5d1a515dd31389e30d0351
+2026-12-30T18:59:25+08:00 isolated restore container f9197fde529ff8079e2953570114f034ee64bb4ef7327bd0080dd63abe1521d2 network=none
+2026-12-30T18:59:28+08:00 STOP RuntimeError isolation remains [('<module>', 597), ('execute', 510), ('isolated', 397), ('check', 100)]
+2026-12-30T18:59:28+08:00 restored vhost 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac old workers drained
+2026-12-30T18:59:28+08:00 original release retained
+{"status":"ok"}2026-12-30T18:59:44+08:00
+
+2026-12-30T18:59:45+0800
+b0064f1cf351d0b1fb350b4bb699c75f370e46c11ea18ed1c5621bd2a5f236fe  -
+{"status":"ok"}
+dashboard code 0 today_backtests present True
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.

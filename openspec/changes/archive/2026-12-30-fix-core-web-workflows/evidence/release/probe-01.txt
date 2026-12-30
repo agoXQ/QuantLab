@@ -1,0 +1,29 @@
+2026-12-30T18:57:39+08:00 remote.py 3c3c5f04e33d169890b26655c1b76cdd642aa35456b49d2de5fe7984edac60ab
+2026-12-30T18:57:39+08:00 check_formula.py bc516441516b5bf5667cffc50a713cae17ae5b8dc29e2818a79fe3d197c43839
+2026-12-30T18:57:39+08:00 isolated_reactions.py 9b6f7254e38469e12e6abb38599b08b9474202e1fc52242d1d710c1847c18b44
+2026-12-30T18:57:39+08:00 browser.mjs aa7f689559ece1ac8bae4a9211f8994fb6f6e4d2541ce2e24ec08e735a4dff94
+2026-12-30T18:57:40+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T18:57:42+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T18:57:42+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T18:57:43+08:00 QuantLab production 0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906
+2026-12-30T18:57:44+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T18:57:45+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T18:57:45+08:00 QuantLab-FE production 4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51
+2026-12-30T18:57:45+08:00 public health, HTML and dashboard OK old
+2026-12-30T18:57:46+08:00 exclusive locks held core-web-d6fe46c-926455a-01
+2026-12-30T18:57:48+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:57:48+08:00 healthy dashboard 200 ms [4, 3, 5]
+2026-12-30T18:57:48+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:57:48+08:00 checkpoint LOCKED
+2026-12-30T18:57:49+08:00 Change 'fix-core-web-workflows' is valid
+2026-12-30T18:57:51+08:00 old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=d6fe46c78845f964f252b2305978d3b06daacee7 reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+2026-12-30T18:57:51+08:00 QuantLab prepare-release 05e67fe7366f12ad80cc1eab9601bf33102ca7bd862e1817fac14753bfb56fa9
+2026-12-30T18:57:52+08:00 QuantLab production 0db61d7aea46a312ad8f12b25f3779929bec61959864d2bc1d3629c2ca344906
+2026-12-30T18:57:53+08:00 old=bef2999a20b5646ee35e5cf50785052e6db23e89 dev=bef2999a20b5646ee35e5cf50785052e6db23e89 candidate=926455abf8874c4606466f4b774c7cb6608ce57d reviewed=bef2999a20b5646ee35e5cf50785052e6db23e89
+2026-12-30T18:57:54+08:00 QuantLab-FE prepare-release a28d3e609a4f61439609e641da41626e4e2e48f811ff457257df32c793dc228d
+2026-12-30T18:57:54+08:00 QuantLab-FE production 4fe845b5e0c6ff3cde347c9dad9baad1bca5513c3964016ec778b1e323808a51
+2026-12-30T18:57:55+08:00 DB live posts 15 mismatches=0 orphan=0 unrevisioned=0 FK,PK,trigger,index OK
+2026-12-30T18:57:55+08:00 healthy dashboard 200 ms [4, 4, 4]
+2026-12-30T18:57:55+08:00 observed /var/www/quantlab/releases/stock-quote-4128797-bef2999-03 b8af50d192fc98d56ace75e11f5aaf3951988ad0 bef2999a20b5646ee35e5cf50785052e6db23e89 {'market': 2321875, 'gateway': 2322087, 'community': 1772808, 'formula': 929922, 'portfolio': 3305116, 'strategy': 3305151} no jobs/locks
+2026-12-30T18:57:55+08:00 formula baseline {"requested_as_of_date": "2026-12-18", "formula": "MA(CLOSE,20) > 0", "formula_profile": "tdx_daily_v1", "formula_hash": "f4aa632bcaab5d4a44fce05975ce1fe67197132ca68a1e3da10ce4ad19117ba7", "data_version": "tushare-daily-raw-v1", "daily_snapshot_id": null, "universe_size": 2, "stock_codes": ["600036", "600519"]}
+2026-12-30T18:57:55+08:00 precheck complete, no switch

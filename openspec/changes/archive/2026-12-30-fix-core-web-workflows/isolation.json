@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "change": "fix-core-web-workflows",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "fix-core-web-workflows",
+          "generation": 1,
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "path": "/Users/agoxq/.codex/worktrees/ql-core-web-1230/QuantLab",
+          "branch": "codex/fix-core-web-workflows-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+          "tree": "f9f90ad9b6014f946e71c8e0f4175b57e4acbbfd",
+          "digest": "a4ef8f88dda5c17c1c2a1322f7fb7938eefca67eb30574ddcf3f90fa710b63af",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-fix-core-web-workflows-d6fe46c788-test1",
+          "run": 1
+        },
+        {
+          "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+          "tree": "f9f90ad9b6014f946e71c8e0f4175b57e4acbbfd",
+          "digest": "a4ef8f88dda5c17c1c2a1322f7fb7938eefca67eb30574ddcf3f90fa710b63af",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-fix-core-web-workflows-d6fe46c788-build2",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 ./app/portfolio/... ; go test -tags integration -count=1 ./app/gateway/interfaces/handler -run '^TestPortfolioWorkflow$' ; go test -count=1 -v ./app/community/... ./app/gateway/interfaces/handler -run 'Community|Reaction' ; go test -p 2 -count=1 -v ./app/formula/tests ./app/formula/interfaces/http ./app/formula/application/formula -run 'Test(MissingMAPeriod|Screen|HTTP_Validate|Parser_)' ; go vet -tags integration ./app/gateway/interfaces/handler ./app/portfolio/... ./app/community/... ./app/formula/infrastructure/parser ./app/formula/tests",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOPROXY=off\nset -e\ngo version\ngo env GOOS GOARCH CGO_ENABLED\nmkdir -p dist\nfor service in community formula gateway; do go build -p 3 -trimpath -ldflags='-s -w' -o dist/$service ./app/$service; done\nCOPYFILE_DISABLE=1 tar -czf dist-linux-amd64.tgz dist",
+          "dependencyLock": "SHA-256 go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "file": "dist-linux-amd64.tgz",
+          "artifact": "6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf",
+          "environment": "production",
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "guard": "mutex",
+          "attempt": "core-web-d6fe46c-926455a-01",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-01.txt",
+          "recovery": "2026-12-30 18:59:28 +08:00 主站配置恢复原摘要，程序及 Web 仍为 stock-quote-4128797-bef2999-03 发布前组合，18:59:41–18:59:45 验证运行进程、磁盘、旧站链接、健康和访客路径。见 evidence/release/recovery-01.txt。"
+        },
+        {
+          "commit": "d6fe46c78845f964f252b2305978d3b06daacee7",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "go test -count=1 ./app/portfolio/... ; go test -tags integration -count=1 ./app/gateway/interfaces/handler -run '^TestPortfolioWorkflow$' ; go test -count=1 -v ./app/community/... ./app/gateway/interfaces/handler -run 'Community|Reaction' ; go test -p 2 -count=1 -v ./app/formula/tests ./app/formula/interfaces/http ./app/formula/application/formula -run 'Test(MissingMAPeriod|Screen|HTTP_Validate|Parser_)' ; go vet -tags integration ./app/gateway/interfaces/handler ./app/portfolio/... ./app/community/... ./app/formula/infrastructure/parser ./app/formula/tests",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOPROXY=off\nset -e\ngo version\ngo env GOOS GOARCH CGO_ENABLED\nmkdir -p dist\nfor service in community formula gateway; do go build -p 3 -trimpath -ldflags='-s -w' -o dist/$service ./app/$service; done\nCOPYFILE_DISABLE=1 tar -czf dist-linux-amd64.tgz dist",
+          "dependencyLock": "SHA-256 go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110, go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44, go.work 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb, go.work.sum 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+          "result": "pass",
+          "file": "dist-linux-amd64.tgz",
+          "artifact": "6499a3f5bc095646579ed5e1a14c81bf2db48af4e4f13b73587f990513dd6ecf",
+          "environment": "production",
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "guard": "mutex",
+          "attempt": "core-web-d6fe46c-926455a-02",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "evidence/release/deployed.json",
+          "recovery": "第 02 批按原包上线，维护结束，未触发程序回切。"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "fix-core-web-workflows",
+          "generation": 1,
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "path": "/Users/agoxq/.codex/worktrees/ql-core-web-1230/QuantLab-FE",
+          "branch": "codex/fix-core-web-workflows-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9df763bdd741e179789706ef8e3b8dadd821f581",
+          "tree": "e7d42b92c817f095cf6cbda4d81ca27c739be37b",
+          "digest": "d0168275fb6a1c85f9f77db6c6a87d1a58164869bcb965bed2c47d4c6f6a938e",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-test1",
+          "run": 1
+        },
+        {
+          "commit": "9df763bdd741e179789706ef8e3b8dadd821f581",
+          "tree": "e7d42b92c817f095cf6cbda4d81ca27c739be37b",
+          "digest": "d0168275fb6a1c85f9f77db6c6a87d1a58164869bcb965bed2c47d4c6f6a938e",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-9df763bdd7-build2",
+          "run": 2
+        },
+        {
+          "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "tree": "9c7995d00fdc57e46b7678184e6ef7fc5b356123",
+          "digest": "8b0b56255b676f842845dbaa315fb8a98b0735903dd1c3cc75f1e86de55f3096",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-test3",
+          "run": 3
+        },
+        {
+          "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "tree": "9c7995d00fdc57e46b7678184e6ef7fc5b356123",
+          "digest": "8b0b56255b676f842845dbaa315fb8a98b0735903dd1c3cc75f1e86de55f3096",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-build4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "npm run lint && node_modules/.bin/tsc --noEmit -p tsconfig.json && VITE_FORWARD_ENABLED=true node_modules/.bin/vite build && node --test scripts/*.test.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5296 node scripts/strategy-entry.browser.mjs ; node --test --test-concurrency=1 scripts/screen-feedback.browser.mjs scripts/screen-date.browser.mjs scripts/screen-return.browser.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node scripts/loading.browser.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation-2.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-3.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/frames.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf dist-web.tgz dist",
+          "dependencyLock": "SHA-256 package-lock.json 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "dist-web.tgz",
+          "artifact": "d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea",
+          "environment": "production",
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "guard": "mutex",
+          "attempt": "core-web-d6fe46c-926455a-01",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-01.txt",
+          "recovery": "2026-12-30 18:59:28 +08:00 主站配置恢复原摘要，程序及 Web 仍为 stock-quote-4128797-bef2999-03 发布前组合，18:59:41–18:59:45 验证运行进程、磁盘、旧站链接、健康和访客路径。见 evidence/release/recovery-01.txt。"
+        },
+        {
+          "commit": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "npm run lint && node_modules/.bin/tsc --noEmit -p tsconfig.json && VITE_FORWARD_ENABLED=true node_modules/.bin/vite build && node --test scripts/*.test.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5296 node scripts/strategy-entry.browser.mjs ; node --test --test-concurrency=1 scripts/screen-feedback.browser.mjs scripts/screen-date.browser.mjs scripts/screen-return.browser.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node scripts/loading.browser.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/navigation-2.mjs ; QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/dashboard-3.mjs ; SHOTS=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/loading3 QUANTLAB_BROWSER_URL=http://127.0.0.1:5297 node /Users/agoxq/Documents/Project/QuantLab/openspec/changes/fix-core-web-workflows/evidence/test/frames.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build && COPYFILE_DISABLE=1 tar -czf dist-web.tgz dist",
+          "dependencyLock": "SHA-256 package-lock.json 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "dist-web.tgz",
+          "artifact": "d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea",
+          "environment": "production",
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "guard": "mutex",
+          "attempt": "core-web-d6fe46c-926455a-02",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "evidence/release/deployed.json",
+          "recovery": "第 02 批按原包上线，维护结束，未触发程序回切。"
+        }
+      ]
+    }
+  }
+}
