@@ -68,6 +68,8 @@ type SecurityNameQuery struct {
 
 // SecurityNames resolves each point against the visible revisions of the
 // announcement partitions. A newer replacement can remove a previous event.
+// A visible catalogue can attest a listed name only on its snapshot day.
+// The listing interval below independently excludes pre-IPO and delisted names.
 func SecurityNames(ctx context.Context, db ObservationReader, source string, snapshot int64, queries []SecurityNameQuery) (map[int]string, error) {
 	codes := make([]string, len(queries))
 	dates := make([]string, len(queries))
@@ -114,7 +116,7 @@ func SecurityNames(ctx context.Context, db ObservationReader, source string, sna
 		  GROUP BY q.n,q.ts_code
 		), names AS (
 		  SELECT q.n, CASE WHEN snap.conflict OR event.conflict OR event.name<>snap.name THEN NULL
-		    ELSE COALESCE(snap.name,event.name,CASE WHEN base.listed=q.day AND cat.snapshot_day=q.day THEN base.name END) END AS name
+		    ELSE COALESCE(snap.name,event.name,CASE WHEN base.listed<=q.day AND cat.snapshot_day=q.day THEN base.name END) END AS name
 		  FROM qualified q
 		  LEFT JOIN LATERAL (
 		    SELECT min(o.payload->>'name') AS name,count(DISTINCT o.payload->>'name')>1 AS conflict

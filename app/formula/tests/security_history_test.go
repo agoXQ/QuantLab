@@ -241,17 +241,23 @@ func TestPostgres_TDXSecurityHistoryAndST(t *testing.T) {
 	if err != nil || len(days) != 3 || days[0].State != "gap" || days[1].State != "published" || days[2].State != "gap" {
 		t.Fatalf("announcement coverage not reported by calendar date: %+v (%v)", days, err)
 	}
-	observed := time.Now()
+	// A previous same-day test run may already have a visible catalogue.
+	catalogueCode := fmt.Sprintf("%06d.BJ", 833001+previousRuns)
+	var observed time.Time
 	if err := store.SaveReferences(ctx, "stock_basic", []map[string]any{
-		{"ts_code": "833001.BJ", "name": "目录证券", "exchange": "BSE", "list_date": d0.Format(time.DateOnly), "list_status": "L"},
+		{"ts_code": catalogueCode, "name": "目录证券", "exchange": "BSE", "list_date": d0.Format(time.DateOnly), "list_status": "L"},
 	}); err != nil {
 		t.Fatal(err)
 	}
-	req.Formula, req.Universe = "GETNAMEOFCODE(-1,'833001.BJ')", []string{"833001.BJ"}
+	if err := db.QueryRowContext(ctx, "SELECT visible_at FROM market_ingest.daily_revision WHERE dataset='stock_basic' ORDER BY id DESC LIMIT 1").Scan(&observed); err != nil {
+		t.Fatal(err)
+	}
+	observed = observed.In(time.FixedZone("Asia/Shanghai", 8*3600))
+	req.Formula, req.Universe = fmt.Sprintf("GETNAMEOFCODE(-1,'%s')", catalogueCode), []string{catalogueCode}
 	for _, tc := range []struct {
 		at      time.Time
 		visible bool
-	}{{d2, false}, {observed.Add(time.Minute), true}} {
+	}{{d2, false}, {observed.Add(-time.Microsecond), false}, {observed, true}, {observed.AddDate(0, 0, 1), false}} {
 		req.AsOfDate = tc.at
 		result, err := svc.Evaluate(ctx, req)
 		if err != nil || result == nil || (result.Result.StringValues == nil || len(result.Result.StringValues.Values) != 1) {
