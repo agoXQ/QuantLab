@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "revision": "web-feedback-246c9551-01@64514-2524947",
+    "mainProof": "evidence/production/merged.txt 及 postmerge.txt 远端 dev 已为整版 H",
+    "baseProof": "evidence/production/postmerge.txt 复查主站旧回执、修订、静态清单和入口"
+  }
+}

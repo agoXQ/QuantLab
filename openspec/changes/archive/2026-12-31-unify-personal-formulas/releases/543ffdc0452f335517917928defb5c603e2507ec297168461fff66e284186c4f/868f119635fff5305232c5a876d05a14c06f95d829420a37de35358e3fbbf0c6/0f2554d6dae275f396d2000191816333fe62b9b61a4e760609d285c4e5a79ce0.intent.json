@@ -1,0 +1,114 @@
+{
+  "operationId": "merge-personal-formulas-d7c0a1dd-02",
+  "op": "merge",
+  "targetId": "prod/quantlab.wang/web",
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+  "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+  "members": [
+    "unify-personal-formulas"
+  ],
+  "manifest": {
+    "version": 1,
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "tree": "9073cec5ceca254ac850f70a98b7940147c4ef54",
+    "diff": "96c77a5e8fde36a415384415a64cd6689d62b09a124697ab6f9b2cc12df0437d",
+    "sources": [
+      {
+        "change": "unify-personal-formulas",
+        "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+        "proof": "evidence/test/trial.log 个人库、训练和原版来源回归。唯一冲突 FormulaWorkshop.tsx 逐段复核，保留已上线的换号、权限、空态、分页和独立重试，增加按来源管理本地项。其余重叠页面用 git patch-id 核对线上改动保留。主干与生产复核见 freeze-observation.txt。",
+        "disposition": "included",
+        "source": {
+          "change": "unify-personal-formulas",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "commit": "6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f",
+          "diff": "3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5",
+          "review": "reviewed QuantLab-FE 1 6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f 3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5 核对从 926455a 起唯一提交和完整差异，8 个业务文件限于来源读写、工坊、选择器和社区回退，另有 2 个专项测试。独立 Git 差异与候选一致，未混入其他改动，工作树干净。",
+          "generation": 1
+        },
+        "diff": "96c77a5e8fde36a415384415a64cd6689d62b09a124697ab6f9b2cc12df0437d"
+      }
+    ],
+    "members": [
+      "unify-personal-formulas"
+    ],
+    "designs": {
+      "unify-personal-formulas": "0d16dc73639d04a5eec384857d26d9ada6e24952f2daca734f66de9e60ab6f87"
+    },
+    "dependencies": []
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-personal-formulas-d7c0a1dd-02",
+    "permission": "确认 d7c0a1dd 版本的发布和回滚方案，上线。 手工交付 prod/quantlab.wang/web，按已审方案仅快进 QuantLab-FE dev 的 246c9551 至 d7c0a1dd。GitHub 权限见 evidence/production/premerge.txt。"
+  },
+  "decisions": {
+    "unify-personal-formulas": {
+      "prepare-release": {
+        "action": "prepare-release",
+        "date": "2026-12-30",
+        "status": "approved",
+        "reference": "确认验收 d7c0a1dd 版本，进入发布准备阶段，整理一下发布和回滚方案给我确认，暂不上线。",
+        "repo": "QuantLab-FE",
+        "targetId": "prod/quantlab.wang/web",
+        "group": "c420104a85ac94a62907adf7314b08c8c41b7c5393f0e1a227a4f8130342f374",
+        "scope": "4a673eb60f241baf4f6452bd2ba90ae5e191757e48a45a498eda9e53d7061e33"
+      }
+    }
+  },
+  "scopes": {
+    "unify-personal-formulas": {
+      "prepare-release": "4a673eb60f241baf4f6452bd2ba90ae5e191757e48a45a498eda9e53d7061e33"
+    }
+  },
+  "groups": {
+    "prepare-release": "c420104a85ac94a62907adf7314b08c8c41b7c5393f0e1a227a4f8130342f374"
+  },
+  "accepted": {
+    "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+    "test": {
+      "run": "3974e6eccbb7417caa37f2e5b477a94e",
+      "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+      "targetId": "prod/quantlab.wang/web",
+      "purpose": "test",
+      "path": "/private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01",
+      "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+      "tree": "9073cec5ceca254ac850f70a98b7940147c4ef54"
+    },
+    "reports": {
+      "unify-personal-formulas": "90f718e4c69efa0c000822eabb3566b62b00251750a3d57389ff8f77bd5547a2"
+    },
+    "facts": {
+      "testRun": "3974e6eccbb7417caa37f2e5b477a94e",
+      "testCommand": "npm ci --offline --no-audit --no-fund && npm run lint && node_modules/.bin/tsc --noEmit && node_modules/.bin/vite build && node --test scripts/*.test.mjs\n浏览器核对见 evidence/test/commands.md",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "log": "evidence/test/commands.md 及分项日志。四项 AC 与相关行为通过。3 项基线脚本失败见 compare-246.log 和 compare-d7.log，未计通过。",
+      "report": "openspec/changes/unify-personal-formulas/test-report.md",
+      "checks": {
+        "unify-personal-formulas": {
+          "AC-1.1": "pass",
+          "AC-2.1": "pass",
+          "AC-3.1": "pass",
+          "AC-3.2": "pass"
+        }
+      }
+    }
+  },
+  "production": null,
+  "expectedBase": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+  "expectedRevision": "web-feedback-246c9551-01@64514-2524947",
+  "previous": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+  "artifact": null
+}

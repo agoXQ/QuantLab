@@ -1,0 +1,20 @@
+✖ evaluation: same-name old selections produce opposite outcomes at close 105 (7948.996084ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8314.705
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ evaluation: same-name old selections produce opposite outcomes at close 105 (7948.996084ms)
+  page.waitForResponse: Timeout 5500ms exceeded while waiting for event "response"
+      at /Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-personal-formulas/evidence/test/upgrade.mjs:237:20
+      at async TestContext.<anonymous> (/Users/agoxq/.devflow/worktrees/4c9897e643832b9363df0eaa/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7) {
+    log: [],
+    name: 'TimeoutError'
+  }

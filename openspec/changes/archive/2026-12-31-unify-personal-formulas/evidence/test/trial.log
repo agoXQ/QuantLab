@@ -1,0 +1,45 @@
+✔ empty personal and public libraries have separate guidance (1762.540375ms)
+✔ keyword, category, reset and late results stay in the active library (2188.067333ms)
+✔ local drafts and compatible examples remain separate (965.904667ms)
+✔ public examples failure is not an empty result and retries independently (2038.605875ms)
+✔ public functions failure is not an empty result and retries independently (764.714958ms)
+✔ delete last page, failed refresh, retry and restore nearest page (2112.720875ms)
+✔ deleting the only formula does not suggest clearing filters (1273.919917ms)
+✔ library outage retains matching drafts and retry keeps the criteria (1279.739875ms)
+✔ forbidden refetch hides cached data and local drafts (1196.307375ms)
+✔ expired session redirects without presenting an empty library (594.521625ms)
+✔ switch accounts during request never mixes drafts or rows (659.846667ms)
+✔ offline search waits and resumes with the new criteria (1390.891542ms)
+✔ 1.1 (1560.685917ms)
+✔ 1.2 (1562.6535ms)
+✔ 2.1 (1085.604ms)
+✔ 2.2 (1109.327375ms)
+✔ 2.3 (4762.249959ms)
+✔ 2.4 (2717.495875ms)
+✔ 3.1 (1930.309ms)
+✔ 3.2 (2039.858791ms)
+✔ 3.3 (1446.283958ms)
+✔ 3.4 (2741.714791ms)
+✔ 2.2 empty and denied (2561.786ms)
+✔ 2.3 stale selection and locked version (1639.030875ms)
+✔ 3.4 workshop failure and local write rejection (1564.657875ms)
+✔ 3.2 deleting last local item returns to the cloud page (2161.485959ms)
+✔ 2.3 training search includes later server pages (744.712708ms)
+✔ 2.2 cloud rejection keeps local results (1397.741459ms)
+✔ 3.1 no Web Locks and rejected deletion (1978.873125ms)
+✔ 3.4 cloud success keeps a concurrently changed draft (807.025459ms)
+✔ training-filter (2085.659ms)
+✔ training-failure (2700.425083ms)
+✔ training-late (1274.010292ms)
+✔ training-pagination (1320.818833ms)
+✔ training-refresh (4235.491125ms)
+✔ training-account (1430.827875ms)
+✔ training-expired (644.070833ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34035.431167

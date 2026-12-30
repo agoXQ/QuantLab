@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "change": "unify-personal-formulas",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "那就按你建议的方案统一一下公式管理，保留用户原来的本地公式，支持在我的公式里面直接删除，暂时不做用户隔离。",
+      "scope": "8e62c6243f8394ca502aa0d282b3ffa99c3c6b95d1168069384675927bca9431"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按这份技术方案和开发任务清单进入 Coding 阶段，注意保留用户原来本地保存的公式。",
+      "scope": "0d16dc73639d04a5eec384857d26d9ada6e24952f2daca734f66de9e60ab6f87"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认验收 d7c0a1dd 版本，进入发布准备阶段，整理一下发布和回滚方案给我确认，暂不上线。",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "c420104a85ac94a62907adf7314b08c8c41b7c5393f0e1a227a4f8130342f374",
+      "scope": "4a673eb60f241baf4f6452bd2ba90ae5e191757e48a45a498eda9e53d7061e33"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "确认 d7c0a1dd 版本的发布和回滚方案，上线。",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "ec7191c41f3f9f315d69a051810e8f0623766fd1b09181759e841c17e6fcf75c",
+      "scope": "d0943dc86539799645f68a4dc6f7ffe2600a1432f48a1d9a541cec457418aa0d"
+    },
+    {
+      "action": "production",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "确认授权 02 批次重新上线 d7c0a1dd 版本，出现异常按原方案回滚。",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "0fb06bc102a2b48f9e383b1fd031e1f26f7c8f230bb27230d44718c9a00836ef",
+      "scope": "1ee41717e726ee1d097a71e089654a4493f5e2005f33e909107550e6fbdf936d"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 1.1，scripts/personal-formulas.browser.mjs 1.1"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 1.2，scripts/personal-formulas.browser.mjs 1.2"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 2.1，scripts/personal-formulas.browser.mjs 2.1"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 2.2，scripts/personal-formulas.browser.mjs 2.2"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 2.3，scripts/personal-formulas.browser.mjs 2.3"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 2.4，scripts/personal-formulas.browser.mjs 2.4"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 3.1，scripts/personal-formulas.browser.mjs 3.1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 3.2，scripts/personal-formulas.browser.mjs 3.2"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 3.3，scripts/personal-formulas.browser.mjs 3.3"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 行为验证 3.4，scripts/personal-formulas.browser.mjs 3.4"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-2.1": "pass",
+    "AC-3.1": "pass",
+    "AC-3.2": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+          "operationId": "personal-formulas-d7c0a1dd-02",
+          "digest": "d8123234af31736db78c2677c9ce5f06f63c012fd25e06cc283ffc2236d9aa8c"
+        }
+      }
+    }
+  }
+}

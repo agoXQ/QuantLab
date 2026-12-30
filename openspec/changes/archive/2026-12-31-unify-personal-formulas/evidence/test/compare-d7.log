@@ -1,0 +1,73 @@
+✖ DSL reference, completion and diagnostics follow the active backend catalogue (10613.606083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11007.884834
+
+✖ failing tests:
+
+test at scripts/formula-dsl.browser.mjs:14:1
+✖ DSL reference, completion and diagnostics follow the active backend catalogue (10613.606083ms)
+  locator.waitFor: Timeout 10000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('heading', { name: '新建策略' }) to be visible[22m
+  
+      at TestContext.<anonymous> (/private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01/scripts/formula-dsl.browser.mjs:89:55) {
+    log: [ "  - waiting for getByRole('heading', { name: '新建策略' }) to be visible" ],
+    name: 'TimeoutError'
+  }
+dsl=1
+draft P95, max ms 624 630.9000000953674
+✖ performance (19883.021333ms)
+✖ contrast (2080.31375ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21984.351292
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ performance (19883.021333ms)
+  page.evaluate: Error: stale selection
+      at eval (eval at evaluate (:303:30), <anonymous>:16:52)
+      at async <anonymous>:329:30
+      at /private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01/scripts/research.browser.mjs:336:27
+      at async TestContext.<anonymous> (/private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01/scripts/research-fixture.browser.mjs:88:7) {
+    log: []
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ contrast (2080.31375ms)
+  AssertionError [ERR_ASSERTION]: /formulas/screener[12.027101732065054,1]
+      at file:///private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01/scripts/research.browser.mjs:510:12
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async TestContext.<anonymous> (file:///private/tmp/ql-formula-tests.9jXvAIln/QuantLab-FE-unify-personal-formulas-d7c0a1dd-test01/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+research=1
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+390 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+排序
+Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` prop?
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+PASS
+unified=0

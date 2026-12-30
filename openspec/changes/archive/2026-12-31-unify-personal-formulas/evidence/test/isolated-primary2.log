@@ -1,0 +1,105 @@
+10 local records, 5 cloud records, 4 unmodified seeds separate, raw storage before/after 2b55d4872a0751a0c980b9e1c4365426916c6cf1587d4ae99cf2d9706f396af8 2b55d4872a0751a0c980b9e1c4365426916c6cf1587d4ae99cf2d9706f396af8
+✔ upgrade: seven rule types, edited seed, missing profile and draft survive (2699.308875ms)
+choose /formulas/screener C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/screener C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/sandbox C>102 [ '旧买入 · 本机共享 · 买入规则 · C>102' ]
+choose /formulas/sandbox C<103 [ '旧卖出 · 本机共享 · 卖出规则 · C<103' ]
+choose /formulas/sandbox 0.14 [ '旧仓位 · 本机共享 · 仓位规则 · 0.14' ]
+choose /formulas/sandbox C>105 [ '旧调仓 · 本机共享 · 调仓规则 · C>105' ]
+choose /formulas/sandbox C<106 [ '旧风险 · 本机共享 · 风险规则 · C<106' ]
+choose /formulas/sandbox C+107 [ '旧排序 · 本机共享 · 排序规则 · C+107' ]
+choose /formulas/sandbox C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>108 [ '缺口径 · 本机共享 · 选股规则 · C>108' ]
+choose /formulas/sandbox C>109 [ '改写示例 · 本机共享 · 选股规则 · C>109' ]
+✔ upgrade: load exact shared and draft expressions in screener and sandbox (15638.329167ms)
+cloud SHA-256 before/after 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 writes [
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ]
+] requests [ 'C>101', 'C>201', 'C>111', 'C>201' ]
+✔ upgrade: remove both local namesakes and reuse cloud original (10675.433166ms)
+✔ upgrade: editor preview and replace preserve the old expression (1434.721542ms)
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+5 server rows + cloud detail before/after c9f830b0d2566eadeedd9ba8bef010b50ddda870d78b1364a7762619d755be61 c9f830b0d2566eadeedd9ba8bef010b50ddda870d78b1364a7762619d755be61 formula writes from browser []
+✔ library service: same ID, name and text deletion keeps cloud revision intact (5584.648625ms)
+POST /api/v1/formulas/evaluate 200
+engine C>101 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: '1d62c977a95a6e3469f90ba43a6d6bbdae1e2f877f91931f9c903ba3f43cfd0c',
+  plan_type: 'FILTER',
+  selection: [ '600001.SH' ]
+}
+POST /api/v1/formulas/evaluate 200
+engine C>111 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a41be5f29154df8910b63859ff9104ec31cfaa6f250def670d3c5fa20adab689',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>108 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a22bd5d8c7fdb65bb1f340a4304aa8d71d974f431ad7ec34eef3edf8f03bd4dc',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>109 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'f806b1998dbf2a005fcd451d0290b5b2cd376ed9edcdec6d4c20a7ddc4f4ec67',
+  plan_type: 'FILTER'
+}
+✔ evaluation: same-name old selections produce opposite outcomes at close 105 (7449.987958ms)
+✔ save as: reject invalid and duplicate writes; keep shared original on private retry (1447.8175ms)
+✔ corrupt and ambiguous legacy identifiers stay readable and cannot be deleted (2681.753917ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47668.733708
+✔ 1.1 (1406.18425ms)
+✔ 1.2 (2809.805166ms)
+✔ 2.1 (931.792ms)
+✔ 2.2 (1152.031042ms)
+✔ 2.3 (4351.596209ms)
+✔ 2.4 (3963.204125ms)
+✔ 3.1 (2250.267459ms)
+✔ 3.2 (2548.450333ms)
+✔ 3.3 (889.865917ms)
+✔ 3.4 (2128.448333ms)
+✔ 2.2 empty and denied (2759.4555ms)
+✔ 2.3 stale selection and locked version (2360.627167ms)
+✔ 3.4 workshop failure and local write rejection (1837.376959ms)
+✔ 3.2 deleting last local item returns to the cloud page (1968.739292ms)
+✔ 2.3 training search includes later server pages (551.96825ms)
+✔ 2.2 cloud rejection keeps local results (783.573917ms)
+✔ 3.1 no Web Locks and rejected deletion (2258.040542ms)
+✔ 3.4 cloud success keeps a concurrently changed draft (1142.035459ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36118.031958

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "revision": "web-feedback-246c9551-01@64514-2524947",
+    "mainProof": "evidence/test/synced.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/synced.txt 主站入口及源站静态文件与 web-feedback-246c9551-01 对应，核对 clarify-web-feedback 原始 web.sha256"
+  },
+  "source": {
+    "change": "unify-personal-formulas",
+    "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+    "commit": "6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f",
+    "diff": "3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5",
+    "review": "reviewed QuantLab-FE 1 6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f 3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5 核对从 926455a 起唯一提交和完整差异，8 个业务文件限于来源读写、工坊、选择器和社区回退，另有 2 个专项测试。独立 Git 差异与候选一致，未混入其他改动，工作树干净。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "9d5499374d9b7dbf4d105f957a019d7c1a1ea4b873a7fcbe9e734fa670f0c2d5"
+}

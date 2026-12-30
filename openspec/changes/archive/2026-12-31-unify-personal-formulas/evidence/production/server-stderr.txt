@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 381, in <module>
+  File "<string>", line 344, in main
+  File "<string>", line 250, in finalcheck
+  File "<string>", line 70, in idle
+AssertionError: {'free': False, 'busy': [], 'next': 'quantlab-market-history.timer', 'seconds': 3684, 'db': [0, 0, 0, 1, 0, 0], 'alerts': [], 'services': 'MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0'}

@@ -1,0 +1,15 @@
+old library [ 'C>11', 'C>20' ] storage intact
+existing tab after switch {
+  live: 'new',
+  version: 'old',
+  file: 'assets/FormulaScreener-cS2yrLoC.js'
+}
+new library [ 'C>10', 'C>11', 'C>20' ] storage intact
+existing tab after switch {
+  live: 'old',
+  version: 'new',
+  file: 'assets/FormulaScreener-CUlzkMC-.js'
+}
+old library [ 'C>11', 'C>20' ] storage intact
+new library [ 'C>10', 'C>11', 'C>20' ] storage intact
+PASS { docs: 4, changes: [], errors: [] }

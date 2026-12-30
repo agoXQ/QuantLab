@@ -1,0 +1,22 @@
+choose /formulas/screener C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/screener C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/sandbox C>102 [ '旧买入 · 本机共享 · 买入规则 · C>102' ]
+choose /formulas/sandbox C<103 [ '旧卖出 · 本机共享 · 卖出规则 · C<103' ]
+choose /formulas/sandbox 0.14 [ '旧仓位 · 本机共享 · 仓位规则 · 0.14' ]
+choose /formulas/sandbox C>105 [ '旧调仓 · 本机共享 · 调仓规则 · C>105' ]
+choose /formulas/sandbox C<106 [ '旧风险 · 本机共享 · 风险规则 · C<106' ]
+choose /formulas/sandbox C+107 [ '旧排序 · 本机共享 · 排序规则 · C+107' ]
+choose /formulas/sandbox C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>108 [ '缺口径 · 本机共享 · 选股规则 · C>108' ]
+choose /formulas/sandbox C>109 [ '改写示例 · 本机共享 · 选股规则 · C>109' ]
+✔ upgrade: load exact shared and draft expressions in screener and sandbox (15834.494458ms)
+✔ upgrade: editor preview and replace preserve the old expression (1524.600458ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17408.196

@@ -1,0 +1,34 @@
+POST /api/v1/formulas/evaluate 200
+engine C>101 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: '1d62c977a95a6e3469f90ba43a6d6bbdae1e2f877f91931f9c903ba3f43cfd0c',
+  plan_type: 'FILTER',
+  selection: [ '600001.SH' ]
+}
+POST /api/v1/formulas/evaluate 200
+engine C>111 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a41be5f29154df8910b63859ff9104ec31cfaa6f250def670d3c5fa20adab689',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>108 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a22bd5d8c7fdb65bb1f340a4304aa8d71d974f431ad7ec34eef3edf8f03bd4dc',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>109 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'f806b1998dbf2a005fcd451d0290b5b2cd376ed9edcdec6d4c20a7ddc4f4ec67',
+  plan_type: 'FILTER'
+}
+✔ evaluation: same-name old selections produce opposite outcomes at close 105 (7823.698ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7871.770167

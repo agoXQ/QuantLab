@@ -1,0 +1,32 @@
+10 local records, 5 cloud records, 4 unmodified seeds separate, raw storage before/after 800a9b0f117389ada46b8d0e290d7a11f22d696c084e17cdbc29506edda8cebd 800a9b0f117389ada46b8d0e290d7a11f22d696c084e17cdbc29506edda8cebd
+✔ upgrade: seven rule types, edited seed, missing profile and draft survive (2756.109083ms)
+✖ upgrade: load exact shared and draft expressions in screener and sandbox (10765.374792ms)
+cloud SHA-256 before/after 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 writes [
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ]
+] requests [ 'C>101', 'C>201', 'C>111', 'C>201' ]
+✔ upgrade: remove both local namesakes and reuse cloud original (9664.987875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23245.004042
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ upgrade: load exact shared and draft expressions in screener and sandbox (10765.374792ms)
+  locator.click: Timeout 5500ms exceeded.
+  Call log:
+  [2m  - waiting for locator('.ant-select-dropdown:visible:not(.ant-slide-up)').locator('.ant-select-item-option').filter({ hasText: 'C>111' })[22m
+  
+      at /Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-personal-formulas/evidence/test/upgrade.mjs:104:79
+      at async TestContext.<anonymous> (/Users/agoxq/.devflow/worktrees/4c9897e643832b9363df0eaa/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7) {
+    log: [ "  - waiting for locator('.ant-select-dropdown:visible:not(.ant-slide-up)').locator('.ant-select-item-option').filter({ hasText: 'C>111' })" ],
+    name: 'TimeoutError'
+  }

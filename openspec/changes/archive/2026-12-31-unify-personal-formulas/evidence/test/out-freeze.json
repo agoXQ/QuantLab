@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "allowed": true,
+  "state": "frozen",
+  "next": "export",
+  "missing": [],
+  "main": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+  "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+  "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+  "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+  "members": [
+    "unify-personal-formulas"
+  ],
+  "manifest": {
+    "version": 1,
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "tree": "9073cec5ceca254ac850f70a98b7940147c4ef54",
+    "diff": "96c77a5e8fde36a415384415a64cd6689d62b09a124697ab6f9b2cc12df0437d",
+    "sources": [
+      {
+        "change": "unify-personal-formulas",
+        "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+        "proof": "evidence/test/trial.log 个人库、训练和原版来源回归。唯一冲突 FormulaWorkshop.tsx 逐段复核，保留已上线的换号、权限、空态、分页和独立重试，增加按来源管理本地项。其余重叠页面用 git patch-id 核对线上改动保留。主干与生产复核见 freeze-observation.txt。",
+        "disposition": "included",
+        "source": {
+          "change": "unify-personal-formulas",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "commit": "6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f",
+          "diff": "3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5",
+          "review": "reviewed QuantLab-FE 1 6a05fdbb14df03fb0bf5e129f9d3648b10f75f8f 3df3e56d2d3339f609137fad86acf2616ebbe682174a87410340391e4d0925e5 核对从 926455a 起唯一提交和完整差异，8 个业务文件限于来源读写、工坊、选择器和社区回退，另有 2 个专项测试。独立 Git 差异与候选一致，未混入其他改动，工作树干净。",
+          "generation": 1
+        },
+        "diff": "96c77a5e8fde36a415384415a64cd6689d62b09a124697ab6f9b2cc12df0437d"
+      }
+    ],
+    "members": [
+      "unify-personal-formulas"
+    ],
+    "designs": {
+      "unify-personal-formulas": "0d16dc73639d04a5eec384857d26d9ada6e24952f2daca734f66de9e60ab6f87"
+    },
+    "dependencies": []
+  }
+}

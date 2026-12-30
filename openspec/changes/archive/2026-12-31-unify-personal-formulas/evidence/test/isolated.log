@@ -1,0 +1,164 @@
++zsh:7> node -v
+v26.9.0
++zsh:8> npm -v
+11.19.1
++zsh:9> shasum -a 256 package-lock.json
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
++zsh:10> npm ci --offline --no-fund --no-audit
+
+added 290 packages in 2s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:11> npm run lint
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
++zsh:12> node_modules/.bin/tsc --noEmit
++zsh:13> node --test scripts/chart.test.mjs scripts/comparison.test.mjs scripts/diagnostics.test.mjs scripts/formula-availability.test.mjs scripts/forward-config.test.mjs scripts/forward-history.test.mjs scripts/forward-web.test.mjs scripts/mcp.test.mjs scripts/mobile-pane.test.mjs scripts/pattern.test.mjs scripts/personal-formulas.test.mjs scripts/query-display.test.mjs scripts/report-metrics.test.mjs scripts/research.test.mjs scripts/scheduling.test.mjs scripts/screen-diagnostic.test.mjs scripts/screen-navigation.test.mjs scripts/screen-session.test.mjs scripts/settlement.test.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs scripts/stock-sidebar.test.mjs scripts/training-model.test.mjs scripts/training-quote.test.mjs scripts/unified.test.mjs scripts/workbench.test.mjs
+✔ 1.1 ordered unique panes, old preference and explicit zero (1.144708ms)
+✔ 1.2 classic sample (1.079458ms)
+✔ 2.1 frozen breakout, relative volume and efficiency (0.635625ms)
+✔ 2.2 volatility rank, spread and drawdown (1.985625ms)
+✔ 3.2 context invalidation and missing points (0.306ms)
+✔ 3.4 market breadth and relative (0.099292ms)
+✔ 3.5 flow and percentiles (0.185292ms)
+✔ 3.6 sector flow and sentiment (0.067917ms)
+✔ 4.2 chips, winner, margin (0.094667ms)
+✔ 4.3 sparse events (0.193292ms)
+✔ 4.4 catalogue coverage (0.130625ms)
+✔ unchanged recursive values after prepending history (1.952125ms)
+✔ compare only completed reports and show limitations (0.743917ms)
+✔ repreview can only prepare an instruction for the selected pair (0.662125ms)
+✔ Backtests uses shared failure and progress presentation (0.390917ms)
+✔ BacktestDetail uses shared failure and progress presentation (0.093ms)
+✔ post verification is not completed (0.144375ms)
+✔ cancellation has no failure guidance (0.039375ms)
+✔ includes changed input interval (0.064417ms)
+✔ formula failures require a correction before preview (0.040708ms)
+✔ diagnostics and settlement compose into one quota field (17.991541ms)
+✔ cached and locally saved retired expressions are not offered (0.414417ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.097792ms)
+✔ formula editors expose the one supported execution profile without a selector (0.334459ms)
+✔ production includes paper trading without shell configuration (37.244875ms)
+✔ production rejects "false" (7.895416ms)
+✔ production rejects "" (9.589583ms)
+✔ baseline (73.363833ms)
+✔ new account (49.964041ms)
+✔ missing day (60.839958ms)
+✔ changed history (62.285125ms)
+✔ account removed (62.206583ms)
+✖ verify built pages and fail closed on blank SPA fallback (28.214709ms)
+✔ control DTO preserves IDs and unknowns (29.825625ms)
+✔ single pane 160 / 36 (0.394625ms)
+✔ single pane 216.5 / 64.2 (0.04425ms)
+✔ single pane 709 / 32 (0.039208ms)
+✔ volume axis keeps small counts and abbreviates large values (0.056292ms)
+✔ double pane fit at 446px with 26, 27 and 28px headers (0.46525ms)
+✔ double pane fit at 448px with 26, 27 and 28px headers (0.135875ms)
+✔ double pane fit at 452px with 26, 27 and 28px headers (0.101708ms)
+✔ fractional pixels never overstate available height or understate a wrapped header (0.710417ms)
+✔ resizing distributes extra space to the price and indicator panes (0.140667ms)
+✔ a short chart scrolls outside only if even one complete pane would be clipped (0.16225ms)
+✔ waits for usable measurements and leaves zero or one indicator to the existing layout (0.095625ms)
+✔ frame and reverse drag (1.014125ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.112417ms)
+✔ clamp a captured drag outside either chart edge (0.081208ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.09825ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.124541ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.225459ms)
+✔ Daoshare identifies official adjustments without invented coverage (0.082167ms)
+✔ preview, watchlist and all use separate click-to-paint limits (0.127209ms)
+✔ 1.1 original examples, modified examples and equal entries stay distinct (11.092125ms)
+✔ 1.2 corrupt or inaccessible keys never cause initialization (0.479167ms)
+✔ 3.1 stale, ambiguous, cancelled or unsafe deletion cannot write (0.257208ms)
+✔ 3.2 only remove the requested ID, keep newer siblings and unknown fields (0.084958ms)
+✔ first request (0.326625ms)
+✔ refresh (0.041542ms)
+✔ retry (0.036042ms)
+✔ offline (0.028625ms)
+✔ failure (0.032375ms)
+✔ success (0.027083ms)
+✔ report distinguishes two annualizations and two win rates (0.693917ms)
+✔ 1.1 ordered pool, active conditions only (2.310708ms)
+✔ 4.1 drafts win and activity precedes completion (0.27575ms)
+✔ both pages show scheduling (0.400666ms)
+✔ delay is explicit and unknown estimate is not zero (0.130458ms)
+✔ MA diagnostic keeps lexer byte offsets, editor offsets and visible columns distinct (0.858042ms)
+✔ untrusted or missing positions do not produce line numbers or an editor highlight (0.350209ms)
+✔ only the current user, source and latest run or history entry can restore (0.57975ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (0.53ms)
+✔ 3.2 only effective conditions are compared (0.232667ms)
+✔ MCP settlement is not inferred from submission (0.337333ms)
+(node:16432) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (0.330875ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (0.624917ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (0.6715ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.171584ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (1.558042ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.246583ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (0.437458ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (1.168334ms)
+✔ 4.2 BOLL validates decimal text before converting (0.24725ms)
+✔ 4.2 corrupted values affect only one selection or group (0.328042ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (1.937958ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (0.178542ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (1.104ms)
+✔ preserve date and unique order across overlapping pages (0.189875ms)
+✔ complete row capacity respects exact boundaries (0.09575ms)
+✔ pages preserve the first visible stock and clamp short lists (0.378125ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.317916ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.329125ms)
+✔ both numeric and string terminal statuses finish training (0.188208ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (0.64675ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.099125ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.100375ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.097625ms)
+✔ 1.1 navigation and retained filters (0.76975ms)
+✔ 1.3 public boundary, last page and empty (0.090125ms)
+✔ 1.4 matching slot only and no mutation (0.105666ms)
+✔ 2.3 exact allocation (0.115875ms)
+✔ 2.5 version-specific cards (0.101125ms)
+✔ 3.1 late running event cannot replace finished job (0.060584ms)
+✔ 3.2 selection and comparability (0.065875ms)
+✔ 1.1 policy round trip (0.886083ms)
+✔ 1.1 reject invalid inputs (0.175083ms)
+✔ 2.1 no fabricated returns (0.0515ms)
+✔ 2.2 align dates, no filling gaps (0.101208ms)
+✔ templates isolate users, dates and fields (0.334916ms)
+ℹ tests 109
+ℹ suites 0
+ℹ pass 108
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 483.456166
+
+✖ failing tests:
+
+test at scripts/forward-web.test.mjs:16:1
+✖ verify built pages and fail closed on blank SPA fallback (28.214709ms)
+  Error: Command failed: bash deploy/verify-web.sh
+  curl: (22) The requested URL returned error: 404
+  
+      at genericNodeError (node:internal/errors:999:15)
+      at wrappedFn (node:internal/errors:544:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:514:20)
+      at maybeClose (node:internal/child_process:1125:16)
+      at Socket.<anonymous> (node:internal/child_process:497:11)
+      at Socket.emit (node:events:514:20)
+      at Pipe.<anonymous> (node:net:362:12) {
+    code: 22,
+    killed: false,
+    signal: null,
+    cmd: 'bash deploy/verify-web.sh',
+    stdout: 'Checking http://127.0.0.1:58891/\n',
+    stderr: 'curl: (22) The requested URL returned error: 404\n'
+  }

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+test "$1" = origin
+test "$2" = 'https://github.com/agoXQ/QuantLab-FE.git'
+read -r localref head ref base
+test "$ref" = refs/heads/dev
+test "$head" = 'd7c0a1dd87a2839f6e50d3b40f1e49118a73f267'
+test "$base" = '246c95518a66d9568f3b8a589d6cc3a20efabb9e'
+test "$(git rev-parse "$head^1")" = "$base"
+if read -r extra; then exit 1; fi
+printf 'Verified remote dev %s -> %s\n' "$base" "$head"

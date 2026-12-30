@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "revision": "web-feedback-246c9551-01@64514-2524947",
+    "mainProof": "evidence/production/merged.txt 及 postmerge.txt 远端 dev 已为整版 H",
+    "baseProof": "evidence/production/postmerge.txt 复查主站旧回执、修订、静态清单和入口"
+  },
+  "verification": {
+    "testRun": "3974e6eccbb7417caa37f2e5b477a94e",
+    "buildRun": "8f147d868944479c8e5442b40576497e",
+    "testCommand": "npm ci --offline --no-audit --no-fund && npm run lint && node_modules/.bin/tsc --noEmit && node_modules/.bin/vite build && node --test scripts/*.test.mjs\n浏览器核对见 evidence/test/commands.md",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar -czf quantlab-fe-d7c0a1dd.tar.gz -C dist .",
+    "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+    "result": "pass",
+    "log": "evidence/test/commands.md 及分项日志。四项 AC 与相关行为通过。3 项基线脚本失败见 compare-246.log 和 compare-d7.log，未计通过。",
+    "report": "openspec/changes/unify-personal-formulas/test-report.md",
+    "checks": {
+      "unify-personal-formulas": {
+        "AC-1.1": "pass",
+        "AC-2.1": "pass",
+        "AC-3.1": "pass",
+        "AC-3.2": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "personal-formulas-d7c0a1dd-01",
+    "attempt": "personal-formulas-d7c0a1dd-01",
+    "expectedBase": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "expectedRevision": "web-feedback-246c9551-01@64514-2524947",
+    "guard": "mutex",
+    "file": "quantlab-fe-d7c0a1dd.tar.gz",
+    "artifact": "0fd08e1bdf43fcd91348e26acc792eff6ffa51a67d3a49a60211e193a076a586",
+    "permission": "确认 d7c0a1dd 版本的发布和回滚方案，上线。 仅按主站前端 release.md v1 在 prod/quantlab.wang/web 手工执行本批次及失败回切。",
+    "backup": "保留 web-feedback-246c9551-01 及回执 4760ace11d23c745011a6b4a67b3aa8e6120750e7c778a3972cc098dd7d8b47b。锁内独立复制至 /opt/quantlab/backups/personal-formulas-d7c0a1dd-01/web，逐文件核验 1541 项清单 8cc0590083a7b8b382307ca6b36cee8bcc3221a6a6b06e1a67118b6d5165baef 与备份可读性后才允许切换。",
+    "rollback": "发布或必需冒烟失败且 current 仍指本批时，在三把锁内检查备份与 personal-formulas-d7c0a1dd-01-back 清单 777d7bf2fae6884c039a15943f2ad9240f3b12849a5e3d2f0fee5a2f9613e0e8 后原子回切，复验旧入口、路由、接口与新旧分包。结果未知先查原尝试，不重发。"
+  }
+}

@@ -1,0 +1,28 @@
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+5 server rows + cloud detail before/after 1a9eaee338ea55cbcef9db5500cdaccfb882d3368703d4d0c8b33a728cf003d1 1a9eaee338ea55cbcef9db5500cdaccfb882d3368703d4d0c8b33a728cf003d1 formula writes from browser []
+✔ library service: same ID, name and text deletion keeps cloud revision intact (6342.129333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6391.8995

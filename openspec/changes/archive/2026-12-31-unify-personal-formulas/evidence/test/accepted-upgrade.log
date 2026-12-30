@@ -1,0 +1,79 @@
+10 local records, 5 cloud records, 4 unmodified seeds separate, raw storage before/after 1e9a7d9913827ea6f444d88b246088ccabeb37f362d97b0df331e8365034b123 1e9a7d9913827ea6f444d88b246088ccabeb37f362d97b0df331e8365034b123
+✔ upgrade: seven rule types, edited seed, missing profile and draft survive (2787.7205ms)
+choose /formulas/screener C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/screener C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>101 [ '旧版同名 · 本机共享 · 选股规则 · C>101' ]
+choose /formulas/sandbox C>102 [ '旧买入 · 本机共享 · 买入规则 · C>102' ]
+choose /formulas/sandbox C<103 [ '旧卖出 · 本机共享 · 卖出规则 · C<103' ]
+choose /formulas/sandbox 0.14 [ '旧仓位 · 本机共享 · 仓位规则 · 0.14' ]
+choose /formulas/sandbox C>105 [ '旧调仓 · 本机共享 · 调仓规则 · C>105' ]
+choose /formulas/sandbox C<106 [ '旧风险 · 本机共享 · 风险规则 · C<106' ]
+choose /formulas/sandbox C+107 [ '旧排序 · 本机共享 · 排序规则 · C+107' ]
+choose /formulas/sandbox C>111 [ '旧版同名 · 本机暂存 · 选股规则 · C>111' ]
+choose /formulas/sandbox C>108 [ '缺口径 · 本机共享 · 选股规则 · C>108' ]
+choose /formulas/sandbox C>109 [ '改写示例 · 本机共享 · 选股规则 · C>109' ]
+✔ upgrade: load exact shared and draft expressions in screener and sandbox (16480.374417ms)
+cloud SHA-256 before/after 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 5f90754fee83a86e63ac02507d6a4a1f36825453c4710d9b260a2cfa904a9a71 writes [
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ],
+  [ 'POST', '/api/v1/trainings' ]
+] requests [ 'C>101', 'C>201', 'C>111', 'C>201' ]
+✔ upgrade: remove both local namesakes and reuse cloud original (10730.223ms)
+✔ upgrade: editor preview and replace preserve the old expression (1455.938417ms)
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+POST /api/v1/formulas/library 201
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library 200
+GET /api/v1/formulas/library/1 200
+5 server rows + cloud detail before/after b4ba34ec790357e5d2d7f5efae3df745367f72ff4d0e0a753fe80abea701bca6 b4ba34ec790357e5d2d7f5efae3df745367f72ff4d0e0a753fe80abea701bca6 formula writes from browser []
+✔ library service: same ID, name and text deletion keeps cloud revision intact (6464.907083ms)
+POST /api/v1/formulas/evaluate 200
+engine C>101 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: '1d62c977a95a6e3469f90ba43a6d6bbdae1e2f877f91931f9c903ba3f43cfd0c',
+  plan_type: 'FILTER',
+  selection: [ '600001.SH' ]
+}
+POST /api/v1/formulas/evaluate 200
+engine C>111 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a41be5f29154df8910b63859ff9104ec31cfaa6f250def670d3c5fa20adab689',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>108 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'a22bd5d8c7fdb65bb1f340a4304aa8d71d974f431ad7ec34eef3edf8f03bd4dc',
+  plan_type: 'FILTER'
+}
+POST /api/v1/formulas/evaluate 200
+engine C>109 200 {
+  formula_profile: 'tdx_daily_v1',
+  formula_hash: 'f806b1998dbf2a005fcd451d0290b5b2cd376ed9edcdec6d4c20a7ddc4f4ec67',
+  plan_type: 'FILTER'
+}
+✔ evaluation: same-name old selections produce opposite outcomes at close 105 (8049.354708ms)
+✔ save as: reject invalid and duplicate writes; keep shared original on private retry (1688.129666ms)
+✔ corrupt and ambiguous legacy identifiers stay readable and cannot be deleted (3674.091792ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51385.536042

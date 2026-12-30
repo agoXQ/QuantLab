@@ -1,0 +1,51 @@
+[
+  {
+    "invocation": "/Users/agoxq/Documents/Project/AiNativeDevFlow/bin/devflow release --root . --change unify-personal-formulas --change-root /Users/agoxq/Documents/Project/QuantLab --action status --input /Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-personal-formulas/evidence/test/status.json  --json",
+    "exit": 0,
+    "allowed": true,
+    "missing": [],
+    "state": "no-changes",
+    "next": "status",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "main": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "members": []
+  },
+  {
+    "invocation": "/Users/agoxq/Documents/Project/AiNativeDevFlow/bin/devflow check --root . --change unify-personal-formulas --change-root /Users/agoxq/Documents/Project/QuantLab --action prepare-release --release 868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6 --input /Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-personal-formulas/evidence/test/verification.json --observed-base 246c95518a66d9568f3b8a589d6cc3a20efabb9e --json",
+    "exit": 0,
+    "allowed": true,
+    "missing": [],
+    "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "groups": {
+      "prepare-release": "c420104a85ac94a62907adf7314b08c8c41b7c5393f0e1a227a4f8130342f374"
+    },
+    "memberScopes": {
+      "unify-personal-formulas": {
+        "prepare-release": "4a673eb60f241baf4f6452bd2ba90ae5e191757e48a45a498eda9e53d7061e33"
+      }
+    },
+    "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+    "members": [
+      "unify-personal-formulas"
+    ]
+  },
+  {
+    "invocation": "python3 /Users/agoxq/Documents/Project/QuantLab-FE/scripts/devflow.py check --root . --change unify-personal-formulas --change-root /Users/agoxq/Documents/Project/QuantLab --action prepare-release --release 868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6 --input /Users/agoxq/Documents/Project/QuantLab/openspec/changes/unify-personal-formulas/evidence/test/verification.json --observed-base 246c95518a66d9568f3b8a589d6cc3a20efabb9e --json",
+    "exit": 0,
+    "allowed": true,
+    "missing": [],
+    "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "groups": {
+      "prepare-release": "c420104a85ac94a62907adf7314b08c8c41b7c5393f0e1a227a4f8130342f374"
+    },
+    "memberScopes": {
+      "unify-personal-formulas": {
+        "prepare-release": "4a673eb60f241baf4f6452bd2ba90ae5e191757e48a45a498eda9e53d7061e33"
+      }
+    },
+    "releaseId": "868f119635fff5305232c5a876d05a14c06f95d829420a37de35358e3fbbf0c6",
+    "members": [
+      "unify-personal-formulas"
+    ]
+  }
+]
