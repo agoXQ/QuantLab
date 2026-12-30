@@ -1,0 +1,29 @@
+2026-12-30T11:22:50+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 59108110336 11620593664  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+f7733b5a-2374-44ec-acc0-22eb0181085f ext4   rw,relatime
+ 11:22:50 up 45 days, 12:22,  0 users,  load average: 0.12, 0.19, 0.18
+healthy 2026-12-28T06:07:57.337674164Z 0 1073741824 /srv/quantlab-data/pg-market /ql-market
+/var/lib/docker/volumes/quantlab-production_postgres-data/_data /var/lib/postgresql/data
+
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 11:15:00 CST
+ExecMainExitTimestamp=Wed 2026-12-30 11:15:00 CST
+ActiveState=inactive
+pg|16.16|f|0|0|0|0|0
+wal|805306368|1GB|off|replica|off
+data|57317080087|28798218240|11
+table|stock_daily_metric|17073|r|1262444544|1182793728|2445238272|base/16385/17073
+table|daily_price|17064|r|1252966400|1741651968|2994618368|base/16385/17064
+table|sector_member|17118|r|3687571456|7699521536|11387092992|base/16385/17118
+index|stock_daily_metric|idx_stock_daily_metric_symbol_date|17080|514514944|t|base/16385/17080
+index|stock_daily_metric|stock_daily_metric_pkey|17078|668278784|t|base/16385/17078
+index|daily_price|idx_daily_price_symbol_date|17072|799809536|t|base/16385/17072
+index|daily_price|daily_price_pkey|17070|941842432|t|base/16385/17070
+index|sector_member|idx_sector_member_chart_day_cover|18721|3771113472|t|base/16385/18721
+index|sector_member|sector_member_pkey|17123|3928408064|t|base/16385/17123
+locks|0|
+wal_stats|2026-11-15 00:37:06.906288+08|208363546379|17499712
+checkpoint|2026-11-15 00:37:06.906288+08|13000|175|221832202|48794
+2026-12-30T11:22:51+08:00

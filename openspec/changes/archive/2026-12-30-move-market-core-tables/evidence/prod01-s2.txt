@@ -1,0 +1,20 @@
+2026-12-30T12:48:00+08:00
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 12:45:00 CST
+ActiveState=inactive
+{"base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "position": 1, "sizes": {"17070": 941842432, "17072": 799809536, "17078": 668278784, "17080": 514514944, "17123": 3928408064, "18721": 3771113472, "17064": 1252966400, "17073": 1262444544, "17118": 3687571456}, "free": [18348564480, 35539611648], "jobs_active": false}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 52380139520 18348564480  75% /
+/dev/vdb       84358815744 44507459584 35539611648  56% /srv/quantlab-data
+ 12:48:02 up 45 days, 13:48,  0 users,  load average: 1.52, 1.61, 1.29
+2026-12-30T12:48:02+08:00
+{"state": "complete", "receipt": "/opt/quantlab/backups/market-core-core-1afd8656-20261230-01/s2.json", "sha": "b7ab00fff6a336dfb2547580843ec5d976fe7a93954a9b7c2ede58bb600e3627", "backup_sha": "b930e6df95222dc5355b1ed40bf76cc452ee704cef7e04a280888f0f3c803be2", "after": [21342900224, 32544980992]}
+2026-12-30T12:49:25+08:00
+b7ab00fff6a336dfb2547580843ec5d976fe7a93954a9b7c2ede58bb600e3627  /opt/quantlab/backups/market-core-core-1afd8656-20261230-01/s2.json
+receipt-detail {"action": "apply", "after": [21342900224, 32544980992], "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "attempt": "s2", "backup_sha": "b930e6df95222dc5355b1ed40bf76cc452ee704cef7e04a280888f0f3c803be2", "base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "before": [18348560384, 35539611648], "ended": 1798606165.0533962, "floor": [18348544000, 35539611648], "predecessor": "9adb363d5a74515ec3d3d0bbd8d3f4127fb5c4c54c9e03e309f46eb1a785819d", "prefix": 2, "run": "core-1afd8656-20261230-01", "sql": {"client": "qlcore_287b2907fede471dacb32e24078fe346", "elapsed_seconds": 76.797, "lowest": [18348261376, 32544980992], "session_exited": true, "wal_high": 1073741824}, "start_prefix": 1, "started": 1798606082.4723945, "state": "complete", "step": 2, "witness": "2|f|daily_price|10098084:26776923468934256593738|2020-02-04|2026-12-29|0|76525"}
+cleanup-summary None
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49385807872 21342896128  70% /
+/dev/vdb       84358815744 47502090240 32544980992  60% /srv/quantlab-data
+{"base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "position": 2, "sizes": {"17070": 941842432, "17072": 799809536, "17078": 668278784, "17080": 514514944, "17123": 3928408064, "18721": 3771113472, "17064": 1252966400, "17073": 1262444544, "17118": 3687571456}, "free": [21342887936, 32544980992], "jobs_active": false}
+2026-12-30T12:49:25+08:00

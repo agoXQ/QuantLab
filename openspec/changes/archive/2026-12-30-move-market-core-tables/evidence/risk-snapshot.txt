@@ -1,0 +1,48 @@
+2026-12-30T02:02:21+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 58843942912 11884761088  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+Filesystem      Inodes  IUsed   IFree IUse% Mounted on
+/dev/vda2      4587520 184602 4402918    5% /
+/dev/vdb       5242880   7976 5234904    1% /srv/quantlab-data
+ 02:02:21 up 45 days,  3:02,  0 users,  load average: 2.75, 1.07, 0.69
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1865         117         140        1735        1422
+Swap:           4095         765        3330
+  quantlab-market-breadth.service loaded activating start start QuantLab market breadth after required batches arrive
+Wed 2026-12-30 15:00:00 CST quantlab-chart-repair.timer
+Wed 2026-12-30 20:33:22 CST quantlab-market-sync.timer
+Wed 2026-12-30 20:45:00 CST quantlab-market-backfill.timer
+Wed 2026-12-30 23:15:00 CST quantlab-chart-daily.timer
+Thu 2026-12-31 00:10:00 CST quantlab-chart-history.timer
+Thu 2026-12-31 01:15:00 CST quantlab-market-history.timer
+n/a n/a Wed 2026-12-30 quantlab-market-breadth.timer
+healthy 2026-12-28T06:07:57.337674164Z 0 1073741824
+health|f|0|0|0|0
+wal|35|587202560|1GB|off|replica|off
+db_size|quantlab_market_data|57315023895|28798218240|11
+stats|market_ingest|daily_price|2994618368|base/16385/17064|p|r|65|422392|18989908|0|8892715|2026-12-27 01:32:09.536929+08
+stats|market_ingest|sector_member|11387092992|base/16385/17118|p|r|18|1735021|107956461|0|71227429|2026-12-28 21:36:14.057783+08
+stats|market_ingest|stock_daily_metric|2445238272|base/16385/17073|p|r|12|130896|14807560|0|7392718|2026-12-27 01:29:10.475484+08
+indexes|6|t|10623967232
+locks|2
+db sessions|idle|3|
+db sessions|idle in transaction|1|00:00:59.77751
+stored schedules|0
+2026-12-30T02:02:22+08:00
+
+2026-12-30T02:02:40+08:00
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 02:00:01 CST
+ExecMainExitTimestamp=n/a
+ActiveState=activating
+SubState=start
+daily_price|AccessShareLock|t|idle in transaction|Client|ClientRead|00:01:18|1
+sector_member|AccessShareLock|t|idle in transaction|Client|ClientRead|00:01:18|1
+WAL sizes|587202560|35
+cross dependencies|0
+restarts|2026-12-28 14:07:57.951184+08|0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 58844033024 11884670976  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+2026-12-30T02:02:41+08:00

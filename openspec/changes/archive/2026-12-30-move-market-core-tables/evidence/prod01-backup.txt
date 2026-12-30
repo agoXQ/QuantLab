@@ -1,0 +1,27 @@
+2026-12-30T12:23:50+08:00
+wait 12:30:07, no locks (377 s)
+2026-12-30T12:30:07+08:00
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 12:30:01 CST
+ActiveState=inactive
+{"base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "position": 0, "sizes": {"17070": 941842432, "17072": 799809536, "17078": 668278784, "17080": 514514944, "17123": 3928408064, "18721": 3771113472, "17064": 1252966400, "17073": 1262444544, "17118": 3687571456}, "free": [17315119104, 37984858112], "jobs_active": false}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53413584896 17315119104  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+ 12:30:08 up 45 days, 13:30,  0 users,  load average: 0.07, 0.20, 0.25
+2026-12-30T12:30:08+08:00
+{"state": "complete", "receipt": "/opt/quantlab/backups/market-core-core-1afd8656-20261230-01/backup.json", "sha": "5c156322b842712e5d9302bff69650e687efef27b9f760158bcb8aef1dc5a0b5", "backup_sha": "b930e6df95222dc5355b1ed40bf76cc452ee704cef7e04a280888f0f3c803be2", "after": [16174256128, 37984858112]}
+2026-12-30T12:36:33+08:00
+5c156322b842712e5d9302bff69650e687efef27b9f760158bcb8aef1dc5a0b5  /opt/quantlab/backups/market-core-core-1afd8656-20261230-01/backup.json
+receipt-detail {"action": "backup", "after": [16174256128, 37984858112], "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "attempt": "backup", "backup_sha": "b930e6df95222dc5355b1ed40bf76cc452ee704cef7e04a280888f0f3c803be2", "base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "before": [17315110912, 37984858112], "ended": 1798605393.7541697, "floor": [16174247936, 37984854016], "prefix": 0, "run": "core-1afd8656-20261230-01", "start_prefix": 0, "started": 1798605008.8291252, "state": "complete", "step": null}
+cleanup-summary None
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 54554451968 16174252032  78% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+{"base": "205b924065ff18cc8303ea2e277eadbe5668860176d3a77a588615dbf7f5007b", "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf", "position": 0, "sizes": {"17070": 941842432, "17072": 799809536, "17078": 668278784, "17080": 514514944, "17123": 3928408064, "18721": 3771113472, "17064": 1252966400, "17073": 1262444544, "17118": 3687571456}, "free": [16174247936, 37984858112], "jobs_active": false}
+64514 1310828 0:0 700 4096 /opt/quantlab/backups/market-core-core-1afd8656-20261230-01
+64514 1310753 0:0 600 2260 /opt/quantlab/backups/market-core-core-1afd8656-20261230-01/source/manifest.json
+64514 1310852 0:0 600 1131030427 /opt/quantlab/backups/market-core-core-1afd8656-20261230-01/source/core.dump
+64514 1310845 0:0 600 122939 /opt/quantlab/backups/market-core-core-1afd8656-20261230-01/source/schema.dump
+backup 2026-12-30T04:30:09.440126+00:00 {'daily_price': '10098084:26776923468934256593738', 'sector_member': '36729032:20965490578488336945525', 'stock_daily_metric': '7414842:-11320354621467023688566'} {'core.dump': {'bytes': 1131030427, 'sha256': '0851bef8a2c7fd2532d88683cf6189cc8d3eff8292fe5f48b113cb20c25e94ec'}, 'schema.dump': {'bytes': 122939, 'sha256': 'a5bfe4c4afc8235e484016bb1340830f44ad28d1f8a6f6a00f081d565e8cd71a'}}
+2026-12-30T12:36:34+08:00

@@ -1,0 +1,87 @@
+set -e
+python3 --version
+docker image inspect -f '{{.Id}}' postgres:16
+cd deploy/production/market-space/core
+python3 -B -m unittest discover -v
+python3 -B lab_backup.py -v
+python3 -B lab_moves.py
+python3 -B lab_runner.py
+python3 -B -c 'import pathlib; [compile(f.read_bytes(),str(f),"exec") for f in pathlib.Path(".").glob("*.py")]; print("syntax OK")'
+
+Python 3.9.6
+sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+test_archive_is_private_and_checked (test_backup.BackupTests) ... ok
+test_byte_cap_counts_previous_files_and_does_not_publish (test_backup.BackupTests) ... ok
+test_corrupt_decoded_copy (test_backup.BackupTests) ... ok
+test_different_snapshot_and_missing_index (test_backup.BackupTests) ... ok
+test_existing_file_is_never_overwritten (test_backup.BackupTests) ... ok
+test_reject_same_target_disk_before_export (test_backup.BackupTests) ... ok
+test_absent_replacement_drift_and_incomplete_checks_stop_all (test_cleanup.Cleanup) ... ok
+test_broken_protected_link_blocks_deletion (test_cleanup.Cleanup) ... ok
+test_distinct_purposes_unknown_or_referenced (test_cleanup.Cleanup) ... ok
+test_empty_list_protects_all_and_reports_zero (test_cleanup.Cleanup) ... ok
+test_extra_undeclared_state_rejected (test_cleanup.Cleanup) ... ok
+test_failed_after_one_retains_remaining_and_reports_removed (test_cleanup.Cleanup) ... ok
+test_new_hardlink_stops_before_any_previous_candidate (test_cleanup.Cleanup) ... ok
+test_no_verified_increment_no_deletion (test_cleanup.Cleanup) ... ok
+test_preview_then_apply_single_duplicate (test_cleanup.Cleanup) ... ok
+test_protected_links_targets_metadata_and_aliases (test_cleanup.Cleanup) ... ok
+test_replaced_between_check_and_removal_keeps_other_files (test_cleanup.Cleanup) ... ok
+test_replacement_never_becomes_a_deletion_target (test_cleanup.Cleanup) ... ok
+test_replacement_underlying_metadata_must_match (test_cleanup.Cleanup) ... ok
+test_substituted_recovery_link_cannot_pass_by_count (test_cleanup.Cleanup) ... ok
+test_unknown_reference_scan_is_not_approval (test_cleanup.Cleanup) ... ok
+test_cancel_is_ours_only (test_host.HostTests) ... ok
+test_receipt_order (test_host.HostTests) ... ok
+test_rollback_headroom (test_host.HostTests) ... ok
+test_window (test_host.HostTests) ... ok
+test_fixed_input (test_moves.Moves) ... ok
+test_increment (test_moves.Moves) ... ok
+test_prefix (test_moves.Moves) ... ok
+test_reverse (test_moves.Moves) ... ok
+test_unknown (test_moves.Moves) ... ok
+test_backup_identity (test_runner.Command) ... ok
+test_block_incomplete_predecessor (test_runner.Command) ... ok
+test_health_needs_actual_quote (test_runner.Command) ... ok
+test_monitored_cancel (test_runner.Command) ... ok
+test_only_verified_cleanup (test_runner.Command) ... ok
+test_prior_backend_alive (test_runner.Command) ... ok
+test_refuse_replayed_step (test_runner.Command) ... ok
+test_verify_actual_inventory (test_runner.Command) ... ok
+test_flock (test_safety.Budget) ... ok
+test_forward_reverse_and_unreclaimed_wal (test_safety.Budget) ... ok
+test_observation (test_safety.Budget) ... ok
+test_quiet_window (test_safety.Budget) ... ok
+test_authority (test_safety.Preflight) ... ok
+test_catalog (test_safety.Preflight) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.301s
+
+OK
+test_backup_roundtrip (__main__.PostgresBackupLab) ... 07e2cc7b2bf37c460205a620f48d96f6285f35b417b50bd8a246d3df6137ce35
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.250s
+
+OK
+test_atomic (__main__.Lab) ... ok
+test_busy (__main__.Lab) ... ok
+test_catalog_drift (__main__.Lab) ... ok
+test_connection_lost (__main__.Lab) ... ok
+test_guard (__main__.Lab) ... ok
+test_increment (__main__.Lab) ... ok
+test_reverse (__main__.Lab) ... ok
+test_steps (__main__.Lab) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.415s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 10.031s
+
+OK
+syntax OK

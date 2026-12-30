@@ -1,0 +1,66 @@
+2026-12-30T11:58:55+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53407281152 17321422848  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+f7733b5a-2374-44ec-acc0-22eb0181085f ext4
+ 11:58:55 up 45 days, 12:59,  0 users,  load average: 0.28, 0.32, 0.32
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1391         146          62        2181        1975
+Swap:           4095         962        3133
+healthy 2026-12-28T06:07:57.337674164Z 0
+/ql-market true
+/var/lib/postgresql/data true
+
+Wed 2026-12-30 12:00:00 CST 1min 4s left Wed 2026-12-30 11:45:01 CST 13min ago    quantlab-market-breadth.timer         quantlab-market-breadth.service
+Wed 2026-12-30 15:00:00 CST 3h 1min left Tue 2026-12-29 15:00:01 CST 20h ago      quantlab-chart-repair.timer           quantlab-chart-repair.service
+Wed 2026-12-30 20:33:22 CST 8h left      Tue 2026-12-29 20:33:01 CST 15h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+{"status":"ok"}
+pg|160016|f|0|0|0|0
+wal|805306368|1GB|off|replica|off
+space|25822|ql_market|/ql-market/space|t
+table|stock_daily_metric|17073|1262444544|1182793728|2445238272|base/16385/17073
+table|daily_price|17064|1252966400|1741651968|2994618368|base/16385/17064
+table|sector_member|17118|3687571456|7699521536|11387092992|base/16385/17118
+index|daily_price|daily_price_pkey|17070|941842432|t|t|base/16385/17070
+index|daily_price|idx_daily_price_symbol_date|17072|799809536|t|t|base/16385/17072
+index|sector_member|idx_sector_member_chart_day_cover|18721|3771113472|t|t|base/16385/18721
+index|sector_member|sector_member_pkey|17123|3928408064|t|t|base/16385/17123
+index|stock_daily_metric|idx_stock_daily_metric_symbol_date|17080|514514944|t|t|base/16385/17080
+index|stock_daily_metric|stock_daily_metric_pkey|17078|668278784|t|t|base/16385/17078
+locks|0|
+relations|daily_price|17068|f|p|d|f|0|0|0|1|12
+relations|sector_member|17121|f|p|d|f|0|0|0|1|5
+relations|stock_daily_metric|17076|f|p|d|f|0|0|0|1|0
+config|off|on|on|on|0|0
+sessions|idle|4|
+db|16385|quantlab_market_data|1663
+index-definition|17070|CREATE UNIQUE INDEX daily_price_pkey ON market_ingest.daily_price USING btree (source, dataset, trade_date, ts_code)
+index-definition|17072|CREATE INDEX idx_daily_price_symbol_date ON market_ingest.daily_price USING btree (source, dataset, ts_code, trade_date DESC)
+index-definition|17078|CREATE UNIQUE INDEX stock_daily_metric_pkey ON market_ingest.stock_daily_metric USING btree (source, trade_date, ts_code)
+index-definition|17080|CREATE INDEX idx_stock_daily_metric_symbol_date ON market_ingest.stock_daily_metric USING btree (source, ts_code, trade_date DESC)
+index-definition|17123|CREATE UNIQUE INDEX sector_member_pkey ON market_ingest.sector_member USING btree (source, trade_date, ts_code, con_code)
+index-definition|18721|CREATE INDEX idx_sector_member_chart_day_cover ON market_ingest.sector_member USING btree (con_code, trade_date, source, ts_code) WHERE (source = 'daoshare'::text)
+wal-writes|208366299022|2026-11-14 16:37:06.906288+00
+/ /dev/vda2
+/srv/quantlab-data /dev/vdb
+/usr/local/bin/pg_restore
+/usr/local/bin/pg_dump
+/var/lib/postgresql/data/pg_wal
+/ql-market/space
+Filesystem           1-blocks       Used Available Use% Mounted on
+/dev/vda2            73859022848 53407285248 17321418752  76% /etc/hostname
+/dev/vdb             84358815744 42062213120 37984858112  53% /ql-market
+Wed 2026-12-30 12:00:00 CST 1min 4s left Wed 2026-12-30 11:45:01 CST 13min ago    quantlab-market-breadth.timer         quantlab-market-breadth.service
+Wed 2026-12-30 15:00:00 CST 3h 1min left Tue 2026-12-29 15:00:01 CST 20h ago      quantlab-chart-repair.timer           quantlab-chart-repair.service
+Wed 2026-12-30 20:33:22 CST 8h left      Tue 2026-12-29 20:33:01 CST 15h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 8h left      Tue 2026-12-29 20:45:00 CST 15h ago      quantlab-market-backfill.timer        quantlab-market-backfill.service
+Wed 2026-12-30 21:41:05 CST 9h left      Tue 2026-12-29 21:41:19 CST 14h ago      quantlab-verified.timer               quantlab-verified.service
+Wed 2026-12-30 23:00:30 CST 11h left     Tue 2026-12-29 23:01:42 CST 12h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Wed 2026-12-30 23:15:00 CST 11h left     Tue 2026-12-29 23:15:00 CST 12h ago      quantlab-chart-daily.timer            quantlab-chart-daily.service
+Thu 2026-12-31 00:10:00 CST 12h left     Wed 2026-12-30 00:10:01 CST 11h ago      quantlab-chart-history.timer          quantlab-chart-history.service
+Thu 2026-12-31 01:15:00 CST 13h left     Wed 2026-12-30 01:15:01 CST 10h ago      quantlab-market-history.timer         quantlab-market-history.service
+Sun 2027-01-03 20:00:33 CST 4 days left  Sun 2026-12-27 20:01:56 CST 2 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+2026-12-20 3823262635 /srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+2026-12-15 2094150525 /opt/quantlab/backups/history-294b18a-01/market.dump
+2026-12-15 2009899665 /srv/quantlab-data/release-backups/panes-7c069fb-0de0924-01/market_data.dump
+2026-12-30T11:58:55+08:00

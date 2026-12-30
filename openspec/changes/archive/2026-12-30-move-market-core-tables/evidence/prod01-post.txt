@@ -1,0 +1,137 @@
+2026-12-30T13:33:58+08:00
+/var/www/quantlab/releases/stock-quote-4128797-bef2999-03
+quantlab@market.service
+/opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+quantlab@gateway.service
+/opt/quantlab/bin/gateway
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /proc/2322087/exe
+healthy 2026-12-28T06:07:57.337674164Z 0
+Wed 2026-12-30 23:15:00 CST
+
+Thu 2026-12-31 00:10:00 CST
+
+Wed 2026-12-30 15:00:00 CST
+
+Wed 2026-12-30 23:00:30 CST
+
+Sun 2027-01-03 20:00:33 CST
+
+Wed 2026-12-30 20:45:00 CST
+
+Wed 2026-12-30 13:45:00 CST
+
+Thu 2026-12-31 01:15:00 CST
+
+Wed 2026-12-30 20:33:22 CST
+
+Wed 2026-12-30 21:41:05 CST
+{"status":"ok"}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 38007914496 32720789504  54% /
+/dev/vdb       84358815744 58889232384 21157838848  74% /srv/quantlab-data
+64514 0:0:755 /opt/quantlab/backups
+64528 70:70:700 /srv/quantlab-data/pg-market/space
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 38007914496 32720789504  54% /
+/dev/vdb       84358815744 58889232384 21157838848  74% /srv/quantlab-data
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 13:30:01 CST
+ActiveState=inactive
+healthy /srv/quantlab-data/pg-market /ql-market true
+locks|0|
+dependency|daily_price|breadth_feed|daily_price|v
+dependency|sector_member|breadth_feed|sector_member|v
+table-access|daily_price|t|p|25822|r|f|f|f
+table-access|stock_daily_metric|t|p|25822|r|f|f|f
+table-access|sector_member|t|p|25822|r|f|f|f
+tablespace-create|t|t
+wal|1073741824
+2026-12-30T13:33:59+08:00
+1798608839
+1798609500
+/opt/quantlab/backups/market-core-core-1afd8656-20261230-01
+/opt/quantlab/core-1afd8656-20261230-01
+quantlab-mcp.service
+quantlab@backtest.service
+quantlab@billing.service
+quantlab@community.service
+quantlab@formula.service
+quantlab@gateway.service
+quantlab@market.service
+quantlab@notification.service
+quantlab@portfolio.service
+quantlab@ranking.service
+quantlab@strategy.service
+quantlab@training.service
+quantlab@user.service
+db|quantlab_market_data|16385|f|160016|0|0
+17064|daily_price|pg_tblspc/25822/PG_16_202307071/16385/310615|1252966400|t
+17070|daily_price_pkey|pg_tblspc/25822/PG_16_202307071/16385/310613|941842432|t
+17072|idx_daily_price_symbol_date|pg_tblspc/25822/PG_16_202307071/16385/310614|799809536|t
+17073|stock_daily_metric|pg_tblspc/25822/PG_16_202307071/16385/310599|1262444544|t
+17078|stock_daily_metric_pkey|pg_tblspc/25822/PG_16_202307071/16385/310597|668278784|t
+17080|idx_stock_daily_metric_symbol_date|pg_tblspc/25822/PG_16_202307071/16385/310598|514514944|t
+17118|sector_member|pg_tblspc/25822/PG_16_202307071/16385/310666|3687571456|t
+17123|sector_member_pkey|pg_tblspc/25822/PG_16_202307071/16385/310665|3928408064|t
+18721|idx_sector_member_chart_day_cover|pg_tblspc/25822/PG_16_202307071/16385/310650|3771113472|t
+tasks|0
+600693.SH 2026-12-29 quote_readable True
+Result=exit-code
+ExecMainStartTimestamp=Tue 2026-12-29 21:30:56 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:38:07 CST
+ExecMainStatus=1
+Id=quantlab-market-backfill.service
+ActiveState=failed
+
+Result=success
+ExecMainStartTimestamp=Tue 2026-12-29 20:33:01 CST
+ExecMainExitTimestamp=Tue 2026-12-29 20:33:54 CST
+ExecMainStatus=0
+Id=quantlab-market-sync.service
+ActiveState=inactive
+enabled
+enabled
+enabled
+aux|17068|pg_toast_17064|pg_tblspc/25822/PG_16_202307071/16385/310616|t
+aux|17069|pg_toast_17064_index|pg_tblspc/25822/PG_16_202307071/16385/310617|t
+aux|17076|pg_toast_17073|pg_tblspc/25822/PG_16_202307071/16385/310608|t
+aux|17077|pg_toast_17073_index|pg_tblspc/25822/PG_16_202307071/16385/310609|t
+aux|17121|pg_toast_17118|pg_tblspc/25822/PG_16_202307071/16385/310667|t
+aux|17122|pg_toast_17118_index|pg_tblspc/25822/PG_16_202307071/16385/310668|t
+batch|batch|source,dataset,trade_date,status,row_count,attempts,last_attempt_at,last_success_at,detail,field_version
+batch|daily_price|source,dataset,trade_date,ts_code,open,high,low,close,pre_close,pct_chg,vol,amount
+batch|sector_member|source,trade_date,ts_code,con_code,name
+batch|stock_daily_metric|source,trade_date,ts_code,turnover_rate,pe,pe_ttm,pb,ps,ps_ttm,dv_ratio,total_mv,circ_mv,volume_ratio,turnover_rate_f,total_share,float_share,free_share,dv_ttm
+coverage|daily_price|2026-12-29|5576|t
+coverage|sector_member|2026-12-29|111919|t
+coverage|stock_daily_metric|2026-12-29|5576|t
+2026-12-30T13:34:00+08:00
+
+2026-12-30T13:34:12+08:00
+batch|daoshare|adj_factor|2026-12-29|complete|5585|1|2026-12-30 01:46:42.096453+08
+batch|daoshare|bak_daily|2026-12-29|empty|0|3|
+batch|daoshare|daily|2026-12-29|complete|5576|3|2026-12-29 21:32:20.818449+08
+batch|daoshare|daily_basic|2026-12-29|complete|5576|3|2026-12-29 21:33:12.522217+08
+batch|daoshare|dc_daily|2026-12-29|complete|1102|3|2026-12-29 21:33:38.387488+08
+batch|daoshare|dc_index|2026-12-29|complete|1102|3|2026-12-29 21:33:46.738732+08
+batch|daoshare|dc_member|2026-12-29|complete|111919|3|2026-12-29 21:36:57.980409+08
+batch|daoshare|etf_share_size|2026-12-29|empty|0|3|
+batch|daoshare|fund_daily|2026-12-29|complete|2210|3|2026-12-29 21:33:27.080565+08
+batch|daoshare|index_daily|2026-12-29|complete|6|3|2026-12-29 21:32:23.803607+08
+batch|daoshare|moneyflow_dc|2026-12-29|complete|6044|3|2026-12-29 21:37:41.782968+08
+batch|daoshare|moneyflow_ind_dc|2026-12-29|complete|1102|3|2026-12-29 21:37:11.313821+08
+batch|daoshare|moneyflow_mkt_dc|2026-12-29|complete|1|3|2026-12-29 21:37:07.283718+08
+batch|daoshare|stk_limit|2026-12-29|complete|5662|3|2026-12-29 21:38:02.073445+08
+batch|daoshare|stock_basic|2026-12-29|complete|5932|3|2026-12-29 21:37:04.198416+08
+batch|daoshare|stock_st|2026-12-29|complete|196|3|2026-12-29 21:38:04.608889+08
+batch|daoshare|suspend_d|2026-12-29|complete|11|3|2026-12-29 21:38:07.109771+08
+diagnostic groups only Counter({'failed': 53, 'daily_basic': 3, 'dc_member': 3})
+NextElapseUSecRealtime=Wed 2026-12-30 20:45:00 CST
+LastTriggerUSec=Tue 2026-12-29 20:45:00 CST
+ActiveState=active
+SubState=waiting
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 38007951360 32720752640  54% /
+/dev/vdb       84358815744 58889232384 21157838848  74% /srv/quantlab-data
+2026-12-30T13:34:13+08:00

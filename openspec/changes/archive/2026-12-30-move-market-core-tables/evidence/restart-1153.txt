@@ -1,0 +1,42 @@
+2026-12-30T11:53:00+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53406220288 17322483712  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+f7733b5a-2374-44ec-acc0-22eb0181085f ext4
+ 11:53:00 up 45 days, 12:53,  0 users,  load average: 0.17, 0.45, 0.36
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1394         132          61        2192        1973
+Swap:           4095         973        3122
+healthy 2026-12-28T06:07:57.337674164Z 0
+/ql-market true
+/var/lib/postgresql/data true
+
+Wed 2026-12-30 12:00:00 CST 6min left     Wed 2026-12-30 11:45:01 CST 7min ago     quantlab-market-breadth.timer         quantlab-market-breadth.service
+Wed 2026-12-30 15:00:00 CST 3h 6min left  Tue 2026-12-29 15:00:01 CST 20h ago      quantlab-chart-repair.timer           quantlab-chart-repair.service
+Wed 2026-12-30 20:33:22 CST 8h left       Tue 2026-12-29 20:33:01 CST 15h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+{"status":"ok"}
+pg|160016|f|0|0|0|0
+wal|805306368|1GB|off|replica|off
+space|25822|ql_market|/ql-market/space|t
+table|stock_daily_metric|17073|1262444544|1182793728|2445238272|base/16385/17073
+table|daily_price|17064|1252966400|1741651968|2994618368|base/16385/17064
+table|sector_member|17118|3687571456|7699521536|11387092992|base/16385/17118
+index|daily_price|daily_price_pkey|17070|941842432|t|t|base/16385/17070
+index|daily_price|idx_daily_price_symbol_date|17072|799809536|t|t|base/16385/17072
+index|sector_member|idx_sector_member_chart_day_cover|18721|3771113472|t|t|base/16385/18721
+index|sector_member|sector_member_pkey|17123|3928408064|t|t|base/16385/17123
+index|stock_daily_metric|idx_stock_daily_metric_symbol_date|17080|514514944|t|t|base/16385/17080
+index|stock_daily_metric|stock_daily_metric_pkey|17078|668278784|t|t|base/16385/17078
+locks|0|
+backup-root /srv/quantlab-data/release-backups
+backup-root /opt/quantlab/backups
+dbbackup 213903076 2026-12-28T16:49:33 /opt/quantlab/backups/bt-3172430-20261228-01/quantlab_backtest.dump
+dbbackup 213904142 2026-12-28T16:52:54 /opt/quantlab/backups/bt-3172430-20261228-02/quantlab_backtest.dump
+dbbackup 2094150525 2026-12-15T01:34:49 /opt/quantlab/backups/history-294b18a-01/market.dump
+dbbackup 80969597 2026-12-24T23:51:20 /opt/quantlab/backups/breadth-5fca4fd-03/breadth.dump
+dbbackup 77011407 2026-12-24T21:47:15 /opt/quantlab/backups/breadth-5c42fd0-01/breadth.dump
+/opt/quantlab/backups {'files': 10820, 'bytes': 5683941376, 'links': 48, 'multilink': 4}
+dbbackup 3823262635 2026-12-20T22:29:02 /srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+dbbackup 2009899665 2026-12-15T00:36:51 /srv/quantlab-data/release-backups/panes-7c069fb-0de0924-01/market_data.dump
+/srv/quantlab-data/release-backups {'files': 48, 'bytes': 9147293696}
+2026-12-30T11:53:01+08:00

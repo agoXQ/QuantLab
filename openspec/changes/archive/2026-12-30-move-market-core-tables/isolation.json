@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "change": "move-market-core-tables",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "move-market-core-tables",
+          "generation": 1,
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "path": "/Users/agoxq/.codex/worktrees/ql-market-core-direct-1230/QuantLab",
+          "branch": "codex/move-market-core-tables-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/move-market-core-tables"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "1afd8656cb039a625219f03e05237a8f6fa3de7e",
+          "tree": "761fb4232ed7e0c0f7e43864bab06a17594f955c",
+          "digest": "0d4d6f78584527f93e25a5253160bbf58412bf565379cff1ec5e6c56e45eb9ec",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-move-market-core-tables-1afd8656-test-01",
+          "run": 1
+        },
+        {
+          "commit": "1afd8656cb039a625219f03e05237a8f6fa3de7e",
+          "tree": "761fb4232ed7e0c0f7e43864bab06a17594f955c",
+          "digest": "0d4d6f78584527f93e25a5253160bbf58412bf565379cff1ec5e6c56e45eb9ec",
+          "generation": 1,
+          "path": "/private/tmp/QuantLab-move-market-core-tables-1afd8656-build-02",
+          "run": 2
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "1afd8656cb039a625219f03e05237a8f6fa3de7e",
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "environment": "prod",
+          "testRun": 1,
+          "buildRun": 2,
+          "testCommand": "cd deploy/production/market-space/core && python3 -B -m unittest discover -v && python3 -B lab_backup.py -v && python3 -B lab_moves.py && python3 -B lab_runner.py",
+          "buildCommand": "python3 -B deploy/production/market-space/core/build.py dist/market-core.pyz",
+          "dependencyLock": "Python stdlib only. PG16 Docker sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+          "result": "pass",
+          "file": "dist/market-core.pyz",
+          "artifact": "0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf",
+          "attempt": "core-1afd8656-20261230-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "release.md，evidence/prod01-verify.txt，evidence/prod01-increment-first.txt，evidence/prod01-revision.txt，evidence/prod01-retention.txt（仅迁移和实际读写验收。清单无合格副本，未执行删除）"
+        }
+      ]
+    }
+  }
+}

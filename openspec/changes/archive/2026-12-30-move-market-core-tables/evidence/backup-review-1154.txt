@@ -1,0 +1,36 @@
+2026-12-30T11:54:24+08:00
+system physical file count and allocated bytes 10820 5683941376
+system candidate size collisions >=16MiB excluding hard links, without reading content 7
+data physical file count and allocated bytes 48 9147293696
+distinct exact system links to data 48 of 48 {'multi_link_entries': 4, 'referenced_once': 48}
+matching DB backup timer count 0
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53406478336 17322225664  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+2026-12-30T11:54:25+08:00
+
+仅按相同大小分组后校验系统盘单硬链接且至少 16 MiB 的备份普通文件。没有据此授权删除或重连任何路径。
+2026-12-30T11:54:44+08:00
+bytes in same-size groups 1180699638
+same_size 29221846 3 ['bt-3172430-20261228-01/mcp', 'bt-3172430-20261228-02/mcp', 'mcp-renew-2f06604-01/candidate']
+identical 29221846 984f41828b5c3068c06114558d3d36e49cfaa19ca5f5904d1b24537a94f02ad9 [('bt-3172430-20261228-01/mcp', 1310736, '-rwxr-xr-x', 0, 0), ('bt-3172430-20261228-02/mcp', 1317145, '-rwxr-xr-x', 0, 0), ('mcp-renew-2f06604-01/candidate', 1311898, '-rwxr-xr-x', 0, 0)]
+checked 3 distinct contents 1
+same_size 72695992 2 ['bt-3172430-20261228-01/backtest', 'bt-3172430-20261228-02/backtest']
+identical 72695992 db901f93ab3667cd1c2545d304443b9d68acc17b58f2b2448a1cab23140e7f01 [('bt-3172430-20261228-01/backtest', 1310734, '-rwxr-xr-x', 0, 0), ('bt-3172430-20261228-02/backtest', 1311899, '-rwxr-xr-x', 0, 0)]
+checked 2 distinct contents 1
+same_size 88551928 2 ['dbmon-e8a86ea-ba9bc15-01/new/out/gateway', 'fund-ranks-d7f5592-887c01c-01/gateway']
+identical 88551928 608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b [('dbmon-e8a86ea-ba9bc15-01/new/out/gateway', 1312797, '-rwxr-xr-x', 0, 0), ('fund-ranks-d7f5592-887c01c-01/gateway', 1318175, '-rwxr-xr-x', 0, 0)]
+checked 2 distinct contents 1
+same_size 88695236 2 ['stock-quote-4128797-bef2999-03/gateway', 'stock-quote-4128797-bef2999-02/gateway']
+identical 88695236 352ea11e40641f0d60c9b36f413580dad032e2ce5effd48769c8273b2fdf0858 [('stock-quote-4128797-bef2999-03/gateway', 1317157, '-rw-------', 0, 0), ('stock-quote-4128797-bef2999-02/gateway', 1322750, '-rw-------', 0, 0)]
+checked 2 distinct contents 1
+same_size 98727434 2 ['pattern-0b6b70a-0db737b-01/bin/market', 'pattern-bb71b33-535e575-01/bin/market']
+identical 98727434 ec09953645de536529ecdb8a07404fadb9258acdde6a2b15b4f736b135821cdc [('pattern-0b6b70a-0db737b-01/bin/market', 1312798, '-rwxr-xr-x', 0, 0), ('pattern-bb71b33-535e575-01/bin/market', 1311908, '-rwxr-xr-x', 0, 0)]
+checked 2 distinct contents 1
+same_size 98923226 2 ['market-dates-2afd82e-558b844-03/market', 'market-dates-87a5adf-dce7d94-01/market']
+identical 98923226 6ba7d3eeec1d8cb5e8e67038b690326084a44af62a87a5f8b3c56a0ecbee4516 [('market-dates-2afd82e-558b844-03/market', 1321532, '-rw-------', 0, 0), ('market-dates-87a5adf-dce7d94-01/market', 1319248, '-rw-------', 0, 0)]
+checked 2 distinct contents 1
+same_size 98923234 2 ['stock-quote-4128797-bef2999-03/market', 'stock-quote-4128797-bef2999-02/market']
+identical 98923234 e8d6f37b8afe4b6b10a1bb2ee5d254a82be74b5efe71dcf712b1e6f930304a2e [('stock-quote-4128797-bef2999-03/market', 1317156, '-rw-------', 0, 0), ('stock-quote-4128797-bef2999-02/market', 1322748, '-rw-------', 0, 0)]
+checked 2 distinct contents 1
+2026-12-30T11:54:50+08:00

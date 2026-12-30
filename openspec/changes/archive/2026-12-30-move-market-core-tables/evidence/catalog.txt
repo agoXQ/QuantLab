@@ -1,0 +1,49 @@
+2026-12-30T02:01:01+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 58637864960 12090839040  83% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+ 02:01:01 up 45 days,  3:01,  0 users,  load average: 0.78, 0.48, 0.49
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1621         155         139        1942        1667
+Swap:           4095         746        3349
+2 4 /var/lib/docker
+quantlab-production-postgresql-1 quantlab-postgres-monitor:e8a86ea
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 2026-12-28T06:07:57.337674164Z 0
+table|daily_price|17064|9991282|149815|r|p||1252589568|1252966400|2994618368|10001285|195645|base/16385/17064
+table|sector_member|17118|36534376|450015|r|p||3686522880|3687571456|11387092992|36646297|4314568|base/16385/17118
+table|stock_daily_metric|17073|7290552|148439|r|p||1262075904|1262444544|2445238272|7410047|235269|base/16385/17073
+cols|daily_price|source text NOT NULL, dataset text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL, open numeric, high numeric, low numeric, close numeric, pre_close numeric, pct_chg numeric, vol numeric, amount numeric
+cols|sector_member|source text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL, con_code text NOT NULL, name text
+cols|stock_daily_metric|source text NOT NULL, trade_date date NOT NULL, ts_code text NOT NULL, turnover_rate numeric, pe numeric, pe_ttm numeric, pb numeric, ps numeric, ps_ttm numeric, dv_ratio numeric, total_mv numeric, circ_mv numeric, volume_ratio numeric, turnover_rate_f numeric, total_share numeric, float_share numeric, free_share numeric, dv_ttm numeric
+index|daily_price|daily_price_pkey|17070|941842432|CREATE UNIQUE INDEX daily_price_pkey ON market_ingest.daily_price USING btree (source, dataset, trade_date, ts_code)|t|t|base/16385/17070
+index|daily_price|idx_daily_price_symbol_date|17072|799809536|CREATE INDEX idx_daily_price_symbol_date ON market_ingest.daily_price USING btree (source, dataset, ts_code, trade_date DESC)|t|t|base/16385/17072
+index|sector_member|idx_sector_member_chart_day_cover|18721|3771113472|CREATE INDEX idx_sector_member_chart_day_cover ON market_ingest.sector_member USING btree (con_code, trade_date, source, ts_code) WHERE (source = 'daoshare'::text)|t|t|base/16385/18721
+index|sector_member|sector_member_pkey|17123|3928408064|CREATE UNIQUE INDEX sector_member_pkey ON market_ingest.sector_member USING btree (source, trade_date, ts_code, con_code)|t|t|base/16385/17123
+index|stock_daily_metric|idx_stock_daily_metric_symbol_date|17080|514514944|CREATE INDEX idx_stock_daily_metric_symbol_date ON market_ingest.stock_daily_metric USING btree (source, ts_code, trade_date DESC)|t|t|base/16385/17080
+index|stock_daily_metric|stock_daily_metric_pkey|17078|668278784|CREATE UNIQUE INDEX stock_daily_metric_pkey ON market_ingest.stock_daily_metric USING btree (source, trade_date, ts_code)|t|t|base/16385/17078
+constraint|market_ingest.daily_price|c|CHECK ((dataset = ANY (ARRAY['daily'::text, 'index_daily'::text, 'fund_daily'::text])))
+constraint|market_ingest.daily_price|p|PRIMARY KEY (source, dataset, trade_date, ts_code)
+constraint|market_ingest.stock_daily_metric|p|PRIMARY KEY (source, trade_date, ts_code)
+constraint|market_ingest.sector_member|p|PRIMARY KEY (source, trade_date, ts_code, con_code)
+params|archive_mode|off|
+params|block_size|8192|
+params|checkpoint_timeout|300|s
+params|data_checksums|off|
+params|fsync|on|
+params|full_page_writes|on|
+params|jit|on|
+params|max_parallel_workers_per_gather|2|
+params|max_wal_size|1024|MB
+params|server_version|16.16|
+params|shared_buffers|16384|8kB
+params|synchronous_commit|on|
+params|wal_compression|off|
+params|wal_level|replica|
+stats|daily_price|amount=8,close=6,dataset=6,high=6,low=6,open=6,pct_chg=6,pre_close=6,source=9,trade_date=4,ts_code=10,vol=8
+stats|sector_member|con_code=10,name=12,source=9,trade_date=4,ts_code=10
+stats|stock_daily_metric|circ_mv=8,dv_ratio=5,dv_ttm=6,float_share=8,free_share=8,pb=6,pe=6,pe_ttm=7,ps=6,ps_ttm=6,source=9,total_mv=8,total_share=8,trade_date=4,ts_code=10,turnover_rate=6,turnover_rate_f=6,volume_ratio=5
+counts|daily|8097918
+counts|daily_basic|7414842
+counts|dc_member|36729032
+counts|fund_daily|1994334
+counts|index_daily|5832

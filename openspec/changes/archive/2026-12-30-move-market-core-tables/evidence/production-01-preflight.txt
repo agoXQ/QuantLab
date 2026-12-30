@@ -1,0 +1,83 @@
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=1afd8656cb039a625219f03e05237a8f6fa3de7e reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+
+2026-12-30T12:21:20+08:00
+/var/www/quantlab/releases/stock-quote-4128797-bef2999-03
+quantlab@market.service
+/opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+quantlab@gateway.service
+/opt/quantlab/bin/gateway
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /proc/2322087/exe
+healthy 2026-12-28T06:07:57.337674164Z 0
+Wed 2026-12-30 23:15:00 CST
+
+Thu 2026-12-31 00:10:00 CST
+
+Wed 2026-12-30 15:00:00 CST
+
+Wed 2026-12-30 23:00:30 CST
+
+Sun 2027-01-03 20:00:33 CST
+
+Wed 2026-12-30 20:45:00 CST
+
+Wed 2026-12-30 12:30:00 CST
+
+Thu 2026-12-31 01:15:00 CST
+
+Wed 2026-12-30 20:33:22 CST
+
+Wed 2026-12-30 21:41:05 CST
+{"status":"ok"}
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53411667968 17317036032  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+64514 0:0:755 /opt/quantlab/backups
+64528 70:70:700 /srv/quantlab-data/pg-market/space
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53411667968 17317036032  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 12:15:01 CST
+ActiveState=inactive
+healthy /srv/quantlab-data/pg-market /ql-market true
+locks|0|
+dependency|daily_price|breadth_feed|daily_price|v
+dependency|sector_member|breadth_feed|sector_member|v
+table-access|daily_price|t|p|0|r|f|f|f
+table-access|stock_daily_metric|t|p|0|r|f|f|f
+table-access|sector_member|t|p|0|r|f|f|f
+tablespace-create|t|t
+wal|805306368
+2026-12-30T12:21:21+08:00
+1798604481
+1798605000
+quantlab-mcp.service
+quantlab@backtest.service
+quantlab@billing.service
+quantlab@community.service
+quantlab@formula.service
+quantlab@gateway.service
+quantlab@market.service
+quantlab@notification.service
+quantlab@portfolio.service
+quantlab@ranking.service
+quantlab@strategy.service
+quantlab@training.service
+quantlab@user.service
+db|quantlab_market_data|16385|f|160016|0|0
+17064|daily_price|base/16385/17064|1252966400|t
+17070|daily_price_pkey|base/16385/17070|941842432|t
+17072|idx_daily_price_symbol_date|base/16385/17072|799809536|t
+17073|stock_daily_metric|base/16385/17073|1262444544|t
+17078|stock_daily_metric_pkey|base/16385/17078|668278784|t
+17080|idx_stock_daily_metric_symbol_date|base/16385/17080|514514944|t
+17118|sector_member|base/16385/17118|3687571456|t
+17123|sector_member_pkey|base/16385/17123|3928408064|t
+18721|idx_sector_member_chart_day_cover|base/16385/18721|3771113472|t
+tasks|0
+2026-12-30T12:21:21+08:00

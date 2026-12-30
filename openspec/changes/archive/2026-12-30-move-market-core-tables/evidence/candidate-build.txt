@@ -1,0 +1,34 @@
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+b8af50d192fc98d56ace75e11f5aaf3951988ad0
+old=b8af50d192fc98d56ace75e11f5aaf3951988ad0 dev=b8af50d192fc98d56ace75e11f5aaf3951988ad0 candidate=1afd8656cb039a625219f03e05237a8f6fa3de7e reviewed=b8af50d192fc98d56ace75e11f5aaf3951988ad0
+
+{"commit": "1afd8656cb039a625219f03e05237a8f6fa3de7e", "tree": "761fb4232ed7e0c0f7e43864bab06a17594f955c", "digest": "0d4d6f78584527f93e25a5253160bbf58412bf565379cff1ec5e6c56e45eb9ec", "generation": 1, "path": "/private/tmp/QuantLab-move-market-core-tables-1afd8656-test-01", "run": 1, "effective": {"commit": "aec43e9425fa97f872671ddb2550934c59af1e2c", "release": "v1.0.0", "profile": "retained-v1"}}
+{"commit": "1afd8656cb039a625219f03e05237a8f6fa3de7e", "tree": "761fb4232ed7e0c0f7e43864bab06a17594f955c", "digest": "0d4d6f78584527f93e25a5253160bbf58412bf565379cff1ec5e6c56e45eb9ec", "generation": 1, "path": "/private/tmp/QuantLab-move-market-core-tables-1afd8656-build-02", "run": 2, "effective": {"commit": "aec43e9425fa97f872671ddb2550934c59af1e2c", "release": "v1.0.0", "profile": "retained-v1"}}
+
+set -e
+python3 -B deploy/production/market-space/core/build.py dist/market-core.pyz
+python3 -I -B dist/market-core.pyz --help | head -8
+python3 -B - <<'PY'
+import zipfile,pathlib
+with zipfile.ZipFile("dist/market-core.pyz") as z:
+ assert set(z.namelist())=={"__main__.py","runner.py","host.py","safety.py","backup.py","moves.py","cleanup.py"}
+ for n in z.namelist():
+  if n!="__main__.py":
+   assert z.read(n)==(pathlib.Path("/private/tmp/QuantLab-move-market-core-tables-1afd8656-test-01/deploy/production/market-space/core")/n).read_bytes()
+ print('verified files',z.namelist())
+PY
+shasum -a 256 dist/market-core.pyz
+
+0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf
+usage: market-core.pyz [-h] [--run RUN] [--attempt ATTEMPT]
+                       [--artifact ARTIFACT] [--base BASE]
+                       [--backup-sha BACKUP_SHA] [--plan-sha PLAN_SHA]
+                       [--acceptance-sha ACCEPTANCE_SHA] [--step {1,2,3,4,5}]
+                       [--plan PLAN] [--acceptance ACCEPTANCE]
+                       [{inspect,backup,apply,verify,reverse,preview,cleanup}]
+
+Single-action CLI for the QuantLab core table move. Package with build.py.
+verified files ['__main__.py', 'runner.py', 'backup.py', 'cleanup.py', 'moves.py', 'safety.py', 'host.py']
+0f71848714b104486b2ca3e8867659d81e8ae14a3e53c3ab21595b704ad64caf  dist/market-core.pyz

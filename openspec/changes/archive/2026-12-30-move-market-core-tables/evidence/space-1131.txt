@@ -1,0 +1,45 @@
+2026-12-30T11:28:24+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 59109175296 11619528704  84% /
+/dev/vda2      73859022848 59109175296 11619528704  84% /
+/dev/vda2      73859022848 59109175296 11619528704  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+/srv/quantlab-data /dev/vdb ext4   rw,relatime
+ 11:28:24 up 45 days, 12:28,  0 users,  load average: 0.26, 0.22, 0.19
+
+[(('container', '/'), 1)]
+mtime > 0, 7, 14 days • allocated bytes • single link files
+/var/log/journal 6 [645947392, 293613568, 92278784] sub []
+/var/lib/snapd/cache 0 [0, 0, 0] sub []
+/var/cache/apt/archives 16 [774144, 774144, 774144] sub []
+/var/cache/apt 18 [146018304, 774144, 774144] sub [('pkgcache.bin', 72663024), ('srcpkgcache.bin', 72578937)]
+/var/lib/apt/lists 42 [344379392, 130859008, 109719552] sub []
+
+2026-12-30T11:30:49+08:00
+/quantlab-logging-node-exporter-1 / /host/root rw=false
+4f214f9089819f7867efea554dd748d3aed37211be8f336dbe6fd14010632333  market.dump
+28ad417c7974ce3562ebe95b066aa220a189268941907b19cee87f10d9564574  market_data.dump
+archive deletion-03f25c8-688a6b4-01.upload/services.tar.gz 1a3195afdac1dd0871bfadc8dbf5bdc70d34558b60096a1a57beb7ccae057bdb True
+copy deletion-03f25c8-688a6b4-01.upload/bin/backtest 64514 143162 72671232 1 True 894cdb5cd8e8efea25e859cfd50dbfe82762c66ba548e6acc1191c7acf1f0d1b bin/backtest
+copy deletion-03f25c8-688a6b4-01.upload/bin/gateway 64514 143167 62111744 1 True d9c01020b867c421c0c8b0560ddc685fe02b64e579f2e52a7574f16cab36fd06 bin/gateway
+copy deletion-03f25c8-688a6b4-01.upload/bin/portfolio 64514 143164 63881216 1 True ac9bc64e2f3b79e15dd47fbd360ff08c9e8a29fd2b293de8807ef7ffa3efc661 bin/portfolio
+copy deletion-03f25c8-688a6b4-01.upload/bin/strategy 64514 143168 69947392 1 True b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854 bin/strategy
+archive chart-51a8b11-5df1e93-01/chart-linux-amd64.tar.gz 0022bffbd2deb6138d50b9db8d7ea705a377d63ebaf55f300a90b1431e2ab111 True
+copy chart-51a8b11-5df1e93-01/stock-chart/market 64514 142985 98734080 1 True ec09953645de536529ecdb8a07404fadb9258acdde6a2b15b4f736b135821cdc stock-chart/market
+copy chart-51a8b11-5df1e93-01/stock-chart/market-backfill 64514 142987 10747904 1 True 28e4d684a58228da2aab0c223ed60b43ecf60528d97980380db0d25f128dc839 stock-chart/market-backfill
+copy chart-51a8b11-5df1e93-01/stock-chart/chart-refresh 64514 142983 8790016 1 True d79161322b019c44e01e57564d4c06dbfde4624c851412c9d1f335f328b3ce8f stock-chart/chart-refresh
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 59109715968 11618988032  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+2026-12-30T11:31:00+08:00
+
+2026-12-30T11:31:29+08:00
+system/data device 64514 64528
+summary 54 5710999552 {'pg_custom': 2009907200, 'ELF': 3296071680, 'gzip': 380526592, 'other': 24494080}
+live inode hits 0 []
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 59109765120 11618938880  84% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+2026-12-30T11:31:29+08:00
+2026-12-30T11:31:29+08:00

@@ -1,0 +1,19 @@
+2026-12-30T12:01:03+08:00
+64514 0:0:755 /opt/quantlab/backups
+64528 70:70:700 /srv/quantlab-data/pg-market/space
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 53407682560 17321021440  76% /
+/dev/vdb       84358815744 42062213120 37984858112  53% /srv/quantlab-data
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 12:00:01 CST
+ActiveState=inactive
+healthy /srv/quantlab-data/pg-market /ql-market true
+locks|0|
+dependency|daily_price|breadth_feed|daily_price|v
+dependency|sector_member|breadth_feed|sector_member|v
+table-access|daily_price|t|p|0|r|f|f|f
+table-access|stock_daily_metric|t|p|0|r|f|f|f
+table-access|sector_member|t|p|0|r|f|f|f
+tablespace-create|t|t
+wal|805306368
+2026-12-30T12:01:03+08:00

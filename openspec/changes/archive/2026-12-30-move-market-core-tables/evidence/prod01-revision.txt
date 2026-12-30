@@ -1,0 +1,37 @@
+2026-12-30T21:57:33+08:00
+/opt/quantlab/backups/market-core-core-1afd8656-20261230-01/source/manifest.json: OK
+snapshot COPY count and SHA verified 7414842 784554cfe16df6ed24bbdbd36f4e59d28d8284a4051fd4b48f8733e962366c7f
+current 12-22 through 12-29 rows 33451 days 6 changed days ['2026-12-29'] row count changes []
+recent missing/added keys {} {}
+changed rows by day and new xmin [(('2026-12-29', '871568'), 3)]
+changed fields [(('2026-12-29', 'dv_ratio'), 2), (('2026-12-29', 'dv_ttm'), 2), (('2026-12-29', 'total_mv'), 2), (('2026-12-29', 'total_share'), 2), (('2026-12-29', 'turnover_rate'), 1), (('2026-12-29', 'circ_mv'), 1), (('2026-12-29', 'float_share'), 1)] numerical or null [(('2026-12-29', 'dv_ratio'), 2), (('2026-12-29', 'dv_ttm'), 2), (('2026-12-29', 'total_mv'), 2), (('2026-12-29', 'total_share'), 2), (('2026-12-29', 'turnover_rate'), 1), (('2026-12-29', 'circ_mv'), 1), (('2026-12-29', 'float_share'), 1)]
+three-row aggregate delta 6420368751609886438 observed full prior-period delta 6420368751609886438 reconciled True
+batch_xmin|2026-12-22|complete|5575|542082|2026-12-28 21:30:18.203421+08
+batch_xmin|2026-12-23|complete|5575|709071|2026-12-29 21:32:34.207486+08
+batch_xmin|2026-12-24|complete|5573|871468|2026-12-30 21:26:42.11134+08
+batch_xmin|2026-12-25|complete|5577|871530|2026-12-30 21:26:48.619168+08
+batch_xmin|2026-12-28|complete|5575|871541|2026-12-30 21:26:53.682115+08
+batch_xmin|2026-12-29|complete|5576|871568|2026-12-30 21:26:59.699054+08
+batch_xmin|2026-12-30|complete|5577|871611|2026-12-30 21:27:05.995155+08
+daily new rows|daily|5577
+daily new rows|fund_daily|2213
+daily new rows|index_daily|6
+matched recovery metadata sets 1493 involving independent groups [('web-training-fc4f1ea-01', 1125), ('web-market-date-7e7b1b1-01', 641), ('grafana-90a856d-fb1c35c-01', 238), ('admin-8066671-8516a16-01', 10), ('deletion-03f25c8-688a6b4-01', 3), ('forward-f98e382-01', 3), ('studio-c479d5ea785b', 1), ('chart-51a8b11-5df1e93-01', 1), ('mcp-1802450-749021e-01', 1)]
+file types open groups [('.js', 2408), ('.css', 125), ('.zip', 84), ('', 65), ('.gz', 34), ('.json', 32), ('.sha256', 30), ('.jsonl', 25), ('.log', 17), ('.svg', 14), ('.tgz', 13), ('.csv', 12), ('.dump', 10), ('.yaml', 9), ('.html', 8)]
+matched recovery metadata sets 1493 involving independent groups [('web-training-fc4f1ea-01', 1125), ('web-market-date-7e7b1b1-01', 641), ('grafana-90a856d-fb1c35c-01', 238), ('admin-8066671-8516a16-01', 10), ('deletion-03f25c8-688a6b4-01', 3), ('forward-f98e382-01', 3), ('studio-c479d5ea785b', 1), ('chart-51a8b11-5df1e93-01', 1), ('mcp-1802450-749021e-01', 1)]
+file types open groups [('.js', 2408), ('.css', 125), ('.zip', 84), ('', 65), ('.gz', 34), ('.json', 32), ('.sha256', 30), ('.jsonl', 25), ('.log', 17), ('.svg', 14), ('.tgz', 13), ('.csv', 12), ('.dump', 10), ('.yaml', 9), ('.html', 8)]
+links_sha 11bd454bc7b64da57458d046daea7862776c71f066de018c541deaf736fe8cba manifest_identity_sha 6272dae23d384a010abf4fbb3c8567f67e54b63fdbb10e0c011eb38d2608d529
+64514 active deployment 1345
+64514 directory release and rollback 2849
+64514 link 48
+64514 requires review 2945
+64514 retained failed deployment 1344
+64514 retained rollback or evidence 7872
+64514 shared or special 3
+64514 this migration 17
+64528 link target 48
+review groups count 24 [('web-training-fc4f1ea-01', 1129), ('web-market-date-7e7b1b1-01', 1009), ('grafana-90a856d-fb1c35c-01', 370), ('admin-8066671-8516a16-01', 120), ('forward-c359d99-9b3528a-01', 119), ('chart-51a8b11-5df1e93-01', 53), ('chart-coverage-6e6054f-02', 30), ('deletion-03f25c8-688a6b4-01', 27), ('breadth-5c42fd0-01', 17), ('breadth-5fca4fd-03', 16), ('mcp-1802450-749021e-01', 10), ('forward-f98e382-01', 9), ('web-d3555ec-20261215-01', 6), ('quota-1b85da5-99e7a08-01', 5), ('adj-factor-repair-20261230-014638', 4), ('pages-ed08f03-81d0431-01', 4), ('adj-factor-history-20261230-015104', 3), ('forward-restore-6342eac-01', 3), ('screen-date-32b2676-3f12288-01', 3), ('settings-cb25427-3f8b9b6-01', 2), ('web-55b5bed-20261215-01', 2), ('web-a14b76a-20261215-01', 2), ('daily-d0a7f20-01', 1), ('studio-c479d5ea785b', 1)]
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 39047618560 31681085440  56% /
+/dev/vdb       84358815744 58999787520 21047283712  74% /srv/quantlab-data
+2026-12-30T21:57:50+08:00

@@ -1,0 +1,24 @@
+2026-12-30T01:55:47+08:00
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 58633293824 12095410176  83% /
+/dev/vdb       84358815744 36738084864 43308986368  46% /srv/quantlab-data
+f7733b5a-2374-44ec-acc0-22eb0181085f ext4
+guard enabled
+/var/lib/postgresql/data/pg_wal
+/ql-market/space
+27841236	base/16385
+28123376	pg_tblspc/25822/PG_16_202307071/16385
+360456	pg_wal
+pg_tblspc/25822/PG_16_202307071/16385
+size|57307061271|28798218240|0|0
+index|market_ingest|daily_price|daily_price_pkey|941842432|base/16385/17070|t|t
+index|market_ingest|daily_price|idx_daily_price_symbol_date|799809536|base/16385/17072|t|t
+index|market_ingest|sector_member|sector_member_pkey|3928408064|base/16385/17123|t|t
+index|market_ingest|sector_member|idx_sector_member_chart_day_cover|3771113472|base/16385/18721|t|t
+index|market_ingest|stock_daily_metric|stock_daily_metric_pkey|668278784|base/16385/17078|t|t
+index|market_ingest|stock_daily_metric|idx_stock_daily_metric_symbol_date|514514944|base/16385/17080|t|t
+overrides|0
+activity|client backend|4
+temp|24480|323647870128|
+backup|off|replica|0
+2026-12-30T01:55:47+08:00
