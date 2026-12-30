@@ -1,0 +1,2 @@
++zsh:9> cd be
++zsh:10> SIDEBAR_SERVE=1 go test '-count=1' -timeout 90m -v ./app/gateway/interfaces/handler -run '^TestSidebarDirectoryIntegration$'

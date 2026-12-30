@@ -1,0 +1,5 @@
+=== RUN   TestSidebarLive
+{"@timestamp":"2026-12-30T22:51:54.388+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.4Mi, TotalAlloc=7.2Mi, Sys=18.4Mi, NumGC=3","level":"stat"}
+--- PASS: TestSidebarLive (87.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	87.831s

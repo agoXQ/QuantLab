@@ -1,0 +1,53 @@
++zsh:9> cd be
++zsh:10> go version
+go version go1.25.0 darwin/arm64
++zsh:11> go test '-count=1' -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar'
+=== RUN   TestSidebarLocateRPC
+--- PASS: TestSidebarLocateRPC (0.00s)
+=== RUN   TestSidebarLocateRPCExchange
+--- PASS: TestSidebarLocateRPCExchange (0.00s)
+=== RUN   TestSidebarPageRPC
+--- PASS: TestSidebarPageRPC (0.00s)
+=== RUN   TestSidebarPageRPCExchange
+--- PASS: TestSidebarPageRPCExchange (0.00s)
+=== RUN   TestSidebarExchangeValidation
+--- PASS: TestSidebarExchangeValidation (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	0.660s
+=== RUN   TestSidebarLocate
+--- PASS: TestSidebarLocate (0.01s)
+=== RUN   TestSidebarLocateSnapshot
+--- PASS: TestSidebarLocateSnapshot (0.01s)
+=== RUN   TestSidebarLocateDeepPages
+    sidebar_locate_test.go:184: page 1 keyword="" rows=9 n=20 median/p95 old=342.667µs/605µs locate=864.333µs/1.169208ms
+    sidebar_locate_test.go:184: page 317 keyword="" rows=9 n=20 median/p95 old=485.208µs/626.125µs locate=965.916µs/1.068959ms
+    sidebar_locate_test.go:184: page 586 keyword="" rows=1 n=20 median/p95 old=560.208µs/645.042µs locate=1.017ms/1.099333ms
+    sidebar_locate_test.go:184: page 2 keyword="aB%_" rows=9 n=20 median/p95 old=728.709µs/849.041µs locate=822.375µs/879.708µs
+--- PASS: TestSidebarLocateDeepPages (0.13s)
+=== RUN   TestSidebarLocateExchange
+--- PASS: TestSidebarLocateExchange (0.01s)
+=== RUN   TestSidebarPage
+    sidebar_page_test.go:44: 1 5266 856.5µs
+    sidebar_page_test.go:44: 317 5266 667.708µs
+    sidebar_page_test.go:44: 586 5266 619.5µs
+    sidebar_page_test.go:44: 2147483647 5266 329.458µs
+    sidebar_page_test.go:44: 2 20 1.358834ms
+    sidebar_page_test.go:44: 3 20 1.62725ms
+    sidebar_page_test.go:44: 1 0 722.375µs
+--- PASS: TestSidebarPage (0.01s)
+=== RUN   TestSidebarPageExchange
+--- PASS: TestSidebarPageExchange (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	1.213s
+=== RUN   TestSidebarDirectoryIntegration
+--- PASS: TestSidebarDirectoryIntegration (0.01s)
+=== RUN   TestSidebarLocateGateway
+--- PASS: TestSidebarLocateGateway (0.00s)
+=== RUN   TestSidebarLocateGatewayExchange
+--- PASS: TestSidebarLocateGatewayExchange (0.00s)
+=== RUN   TestSidebarPageGateway
+--- PASS: TestSidebarPageGateway (0.00s)
+=== RUN   TestSidebarPageGatewayExchange
+--- PASS: TestSidebarPageGatewayExchange (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.662s

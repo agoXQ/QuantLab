@@ -1,0 +1,65 @@
++zsh:9> cd fe
++zsh:10> ./node_modules/.bin/tsc --noEmit --pretty false
++zsh:11> npm run test:formula
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (0.712666ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.134875ms)
+✔ formula editors expose the one supported execution profile without a selector (0.53075ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 303.236833
++zsh:12> node --test scripts/stock-exchange.test.mjs scripts/stock-location.test.mjs scripts/stock-main.test.mjs scripts/stock-minutes.test.mjs scripts/stock-preferences.test.mjs scripts/stock-series.test.mjs scripts/stock-sidebar.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs
+✔ first request (0.979292ms)
+✔ refresh (0.096791ms)
+✔ retry (0.067375ms)
+✔ offline (0.075875ms)
+✔ failure (0.067792ms)
+✔ success (0.055917ms)
+✔ only the current user, source and latest run or history entry can restore (0.618875ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (1.530875ms)
+✔ 3.2 only effective conditions are compared (0.922041ms)
+(node:99340) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 3.3 restricted page rejects old gateway, wrong exchange and mixed pages (2.358333ms)
+✔ 3.3 restricted location checks the scope even for missing or boundary results (1.671333ms)
+✔ 3.3 all exchanges, leading zeros and literal keywords survive page and location calls (0.363667ms)
+✔ 3.3 unrestricted callers omit exchange and reject a narrowed response (0.799042ms)
+(node:99341) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (1.05675ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (3.635458ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (2.287167ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.449708ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (11.624542ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.87175ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (2.496333ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (1.377042ms)
+✔ 4.2 BOLL validates decimal text before converting (0.244417ms)
+✔ 4.2 corrupted values affect only one selection or group (0.312417ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (4.735625ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (0.382542ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (0.654541ms)
+✔ preserve date and unique order across overlapping pages (0.112ms)
+✔ complete row capacity respects exact boundaries (0.059083ms)
+✔ pages preserve the first visible stock and clamp short lists (0.247167ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 271.776375
++zsh:13> npm run lint
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+

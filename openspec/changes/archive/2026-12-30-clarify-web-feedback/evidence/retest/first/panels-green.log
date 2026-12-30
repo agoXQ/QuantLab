@@ -1,0 +1,35 @@
+ src/components/ChartWorkspace.tsx  | 12 +++++++-----
+ src/components/stockQuotePanel.css |  1 +
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✔ 2.1 equal desktop panels and accessible chart panes (1724.40725ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2531.1835
+1366 768 1 0 10 0
+{"width":1366,"height":768,"panes":1,"metrics":{"error":0,"gap":8,"count":10,"partial":0,"first":0,"last":9,"capacity":10,"clipped":false},"beforeScroll":{"ms":882.5,"footer":{"top":755,"bottom":755,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":265.171875,"bottom":755,"height":489.828125},"notes":[],"scrollTop":0,"scrollHeight":681,"clientHeight":681,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"afterScroll":{"ms":885.1999998092651,"footer":{"top":755,"bottom":755,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":265.171875,"bottom":755,"height":489.828125},"notes":[],"scrollTop":0,"scrollHeight":681,"clientHeight":681,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"original":{"ms":886.5,"footer":{"top":755,"bottom":755,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":265.171875,"bottom":755,"height":489.828125},"notes":[],"scrollTop":0,"scrollHeight":681,"clientHeight":681,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"settled":{"ms":886.5,"footer":{"top":755,"bottom":755,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":265.171875,"bottom":755,"height":489.828125},"notes":[],"scrollTop":0,"scrollHeight":681,"clientHeight":681,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false}}
+1440 900 0 0 13 0
+{"width":1440,"height":900,"panes":0,"metrics":{"error":0,"gap":8,"count":13,"partial":0,"first":0,"last":12,"capacity":13,"clipped":false},"beforeScroll":{"ms":1101.5,"footer":{"top":887,"bottom":887,"height":0},"chart":{"top":77,"bottom":892,"height":815},"plot":{"top":265.171875,"bottom":887,"height":621.828125},"notes":[],"scrollTop":0,"scrollHeight":813,"clientHeight":813,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"afterScroll":{"ms":1106.6999998092651,"footer":{"top":887,"bottom":887,"height":0},"chart":{"top":77,"bottom":892,"height":815},"plot":{"top":265.171875,"bottom":887,"height":621.828125},"notes":[],"scrollTop":0,"scrollHeight":813,"clientHeight":813,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"original":{"ms":1109.0999999046326,"footer":{"top":887,"bottom":887,"height":0},"chart":{"top":77,"bottom":892,"height":815},"plot":{"top":265.171875,"bottom":887,"height":621.828125},"notes":[],"scrollTop":0,"scrollHeight":813,"clientHeight":813,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"settled":{"ms":1109.0999999046326,"footer":{"top":887,"bottom":887,"height":0},"chart":{"top":77,"bottom":892,"height":815},"plot":{"top":265.171875,"bottom":887,"height":621.828125},"notes":[],"scrollTop":0,"scrollHeight":813,"clientHeight":813,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false}}
+1920 1080 1 0 16 0
+{"width":1920,"height":1080,"panes":1,"metrics":{"error":0,"gap":8,"count":16,"partial":0,"first":0,"last":15,"capacity":16,"clipped":false},"beforeScroll":{"ms":1349.0999999046326,"footer":{"top":1067,"bottom":1067,"height":0},"chart":{"top":77,"bottom":1072,"height":995},"plot":{"top":265.171875,"bottom":1067,"height":801.828125},"notes":[],"scrollTop":0,"scrollHeight":993,"clientHeight":993,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"afterScroll":{"ms":1352.2999997138977,"footer":{"top":1067,"bottom":1067,"height":0},"chart":{"top":77,"bottom":1072,"height":995},"plot":{"top":265.171875,"bottom":1067,"height":801.828125},"notes":[],"scrollTop":0,"scrollHeight":993,"clientHeight":993,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"original":{"ms":1353.6999998092651,"footer":{"top":1067,"bottom":1067,"height":0},"chart":{"top":77,"bottom":1072,"height":995},"plot":{"top":265.171875,"bottom":1067,"height":801.828125},"notes":[],"scrollTop":0,"scrollHeight":993,"clientHeight":993,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false},"settled":{"ms":1353.6999998092651,"footer":{"top":1067,"bottom":1067,"height":0},"chart":{"top":77,"bottom":1072,"height":995},"plot":{"top":265.171875,"bottom":1067,"height":801.828125},"notes":[],"scrollTop":0,"scrollHeight":993,"clientHeight":993,"remaining":0,"footerOverflow":-5,"visible":true,"ma60missing":false}}
+1366 768 4 0 10 0
+{"width":1366,"height":768,"panes":4,"metrics":{"error":0,"gap":8,"count":10,"partial":0,"first":0,"last":9,"capacity":10,"clipped":false},"beforeScroll":{"ms":1580.3999996185303,"footer":{"top":1039.171875,"bottom":1039.171875,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":265.171875,"bottom":1039.171875,"height":774},"notes":[],"scrollTop":0,"scrollHeight":965,"clientHeight":681,"remaining":284,"footerOverflow":279.171875,"visible":false,"ma60missing":false},"afterScroll":{"ms":1583.7999997138977,"footer":{"top":755.171875,"bottom":755.171875,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":-18.828125,"bottom":755.171875,"height":774},"notes":[],"scrollTop":284,"scrollHeight":965,"clientHeight":681,"remaining":0,"footerOverflow":-4.828125,"visible":true,"ma60missing":false},"original":{"ms":1629.7999997138977,"footer":{"top":755.171875,"bottom":755.171875,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":-18.828125,"bottom":755.171875,"height":774},"notes":[{"className":"quote-pane-missing","text":"— 历史不足、无事件或当前数据不可用","top":359.171875,"bottom":373.171875,"height":14}],"scrollTop":284,"scrollHeight":965,"clientHeight":681,"remaining":0,"footerOverflow":-4.828125,"visible":true,"ma60missing":true},"settled":{"ms":2136.199999809265,"footer":{"top":755.171875,"bottom":755.171875,"height":0},"chart":{"top":77,"bottom":760,"height":683},"plot":{"top":-18.828125,"bottom":755.171875,"height":774},"notes":[{"className":"quote-pane-missing","text":"— 历史不足、无事件或当前数据不可用","top":359.171875,"bottom":373.171875,"height":14}],"scrollTop":284,"scrollHeight":965,"clientHeight":681,"remaining":0,"footerOverflow":-4.828125,"visible":true,"ma60missing":true}}
+✔ 2.1 equal desktop panels and accessible chart panes (2177.961084ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2202.823458
+
+exit=0

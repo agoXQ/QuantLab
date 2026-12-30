@@ -1,0 +1,28 @@
+v26.9.0
+✔ empty personal and public libraries have separate guidance (1387.856833ms)
+✔ keyword, category, reset and late results stay in the active library (2105.219792ms)
+✔ local drafts and compatible examples remain separate (1014.620208ms)
+✔ public examples failure is not an empty result and retries independently (2052.966208ms)
+✔ public functions failure is not an empty result and retries independently (777.3935ms)
+✔ delete last page, failed refresh, retry and restore nearest page (2172.326791ms)
+✔ deleting the only formula does not suggest clearing filters (1525.02425ms)
+✔ library outage retains matching drafts and retry keeps the criteria (1296.554167ms)
+✔ forbidden refetch hides cached data and local drafts (883.707708ms)
+✔ expired session redirects without presenting an empty library (592.060041ms)
+✔ switch accounts during request never mixes drafts or rows (662.765708ms)
+✔ offline search waits and resumes with the new criteria (1415.7325ms)
+✔ training-filter (2299.040959ms)
+✔ training-failure (2719.131458ms)
+✔ training-late (1292.301458ms)
+✔ training-pagination (1316.063834ms)
+✔ training-refresh (4254.682083ms)
+✔ training-account (1365.867958ms)
+✔ training-expired (647.835708ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30293.593458

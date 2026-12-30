@@ -1,0 +1,50 @@
+Port 5173 is in use, trying another one...
+✔ independent full rankings and layout at 1280px (1312.723625ms)
+✔ independent full rankings and layout at 656px (1315.051334ms)
+✔ the signed-in mobile navigation leaves both pagers reachable (818.501334ms)
+✔ category boundaries and separate page indices (1480.704958ms)
+✔ only the failed direction retries its target page (2602.875667ms)
+✔ category and date switches discard late pages and keep the selected category (1568.934834ms)
+✔ missing trade date does not send ranking requests (1050.057959ms)
+✔ distinguish unavailable batches from one-sided rankings and last good data (1370.268167ms)
+✔ shrinking totals refetch the new last page, ignoring its old cached total (1227.124917ms)
+✔ invalid arguments and mismatched responses never display zero or retry automatically (981.866625ms)
+✔ later pages open details on the actual date and keep return links (1952.298583ms)
+✔ latest close follows the overview without pinning a date at 656px (1888.21775ms)
+✔ manual selection, deep link and both ways back to latest at 656px (1985.210333ms)
+✔ an outstanding latest request cannot replace a selection at 656px (1080.282208ms)
+✔ missing and failed overviews leave the field empty until retry at 656px (3088.843459ms)
+✔ other market views ignore the cached close at 656px (1555.772042ms)
+✔ latest close follows the overview without pinning a date at 1280px (1906.835584ms)
+✔ manual selection, deep link and both ways back to latest at 1280px (2066.139083ms)
+✔ an outstanding latest request cannot replace a selection at 1280px (1043.365459ms)
+✔ missing and failed overviews leave the field empty until retry at 1280px (2951.354917ms)
+✔ other market views ignore the cached close at 1280px (1427.644958ms)
+✔ unselected dashboards show their own close at 360px (6321.803625ms)
+✔ unselected dashboards show their own close at 656px (6352.660791ms)
+✔ unselected dashboards show their own close at 1280px (6326.501625ms)
+✔ trend selection and clear, refresh, explicit date and reset preserve the right modes (3802.678209ms)
+✔ a late fund response cannot leak into another view or a manual selection (1222.536791ms)
+✔ missing dates stay empty and retries populate the active view (3836.255458ms)
+✔ an account snapshot supplies the date even with no watchlist symbols (549.881042ms)
+✔ a delayed previous dashboard cannot overwrite the turnover navigation shortcut (1608.575875ms)
+✔ screen navigation sidebar (1934.34175ms)
+✔ screen navigation adjacent (2006.479459ms)
+✔ screen navigation return (1804.788959ms)
+✔ screen navigation back (2131.073875ms)
+✔ screen navigation new batch (2044.859459ms)
+✔ screen navigation mobile (3094.293625ms)
+✔ screen navigation pagination (1919.584333ms)
+✔ screen navigation draft (1891.930708ms)
+✔ screen navigation failure (2239.486625ms)
+✔ screen navigation late (1871.68475ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49247.039958
+
+exit=0

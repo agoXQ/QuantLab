@@ -1,0 +1,59 @@
+set -eo pipefail
+umask 077
+mkdir joint-final
+cd joint-final
+mkdir evidence fe build be
+F=/Users/agoxq/Documents/Project/QuantLab-FE
+B=/Users/agoxq/Documents/Project/QuantLab
+git -C "$F" rev-parse 926455ab 246c95518a66d9568f3b8a589d6cc3a20efabb9e 2958332f
+git -C "$B" rev-parse 921a0dd1
+test "$(git -C "$F" merge-base 246c95518a66d9568f3b8a589d6cc3a20efabb9e 2958332f)" = "$(git -C "$F" rev-parse 926455ab)"
+git -C "$F" diff --name-only 926455ab..246c95518a66d9568f3b8a589d6cc3a20efabb9e | sort > feedback.lst
+git -C "$F" diff --name-only 926455ab..2958332f -- . ':(exclude)src/components/ChartWorkspace.tsx' ':(exclude)src/components/stockQuotePanel.css' | sort > stock.lst
+comm -12 stock.lst feedback.lst > intersect.lst
+wc -l *.lst
+test ! -s intersect.lst
+test "$(wc -l < stock.lst | tr -d ' ')" = "24"
+git -C "$F" diff --exit-code 246c9551 2958332f -- src/components/ChartWorkspace.tsx src/components/stockQuotePanel.css
+git -C "$F" diff --binary 926455ab..2958332f -- . ':(exclude)src/components/ChartWorkspace.tsx' ':(exclude)src/components/stockQuotePanel.css' > stock.patch
+shasum -a 256 stock.patch
+for d in fe build; do
+ git -C "$F" archive 246c95518a66d9568f3b8a589d6cc3a20efabb9e | tar -xf - -C "$d"
+ (cd "$d"; test ! -e .git; git apply --check ../stock.patch && git apply ../stock.patch)
+done
+diff -q -r fe build
+python3 - <<'PY'
+import subprocess,hashlib,pathlib
+def files(ref):
+ d={}
+ for line in subprocess.check_output(['git','-C','/Users/agoxq/Documents/Project/QuantLab-FE','-c','core.quotepath=false','ls-tree','-r',ref],text=True).splitlines():
+  a,k=line.split('\t',1)
+  d[k]=a.split()[-1]
+ return d
+base=files('926455ab')
+feed=files('246c95518a66d9568f3b8a589d6cc3a20efabb9e')
+stock=files('2958332f')
+combo={k:(stock.get(k) if stock.get(k)!=base.get(k) else feed.get(k)) for k in base.keys()|feed.keys()|stock.keys()}
+combo={k:v for k,v in combo.items() if v}
+for top in ['fe','build']:
+ paths=pathlib.Path(top)
+ result={}
+ for p in paths.rglob('*'):
+  if not p.is_file():continue
+  content=p.read_bytes()
+  result[p.relative_to(paths).as_posix()]=hashlib.sha1(b'blob '+str(len(content)).encode()+b'\x00'+content).hexdigest()
+ assert combo==result,list(result.keys()^combo.keys())[:10]
+ assert len(result)==441
+ for k in result: assert (paths/k).read_bytes()==(pathlib.Path('../joint/fe')/k).read_bytes(),k
+ print(top,len(result),'blob content matches + identical to previous 441-file composite')
+PY
+shasum -a 256 fe/package-lock.json build/package-lock.json
+cp ../fixtures/stock/*.mjs evidence/
+cp ../fixtures/stock/*.py evidence/
+git -C "$B" archive 921a0dd1 | tar -xf - -C be
+cp ../fixtures/stock/*.py be/
+shasum -a 256 be/go.mod be/go.sum be/go.work be/go.work.sum
+date
+go version
+node --version
+npm --version

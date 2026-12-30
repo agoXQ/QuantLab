@@ -1,0 +1,107 @@
+v26.9.0
+17/18 { deletes: 1, posts: 0, empty: '暂无公开公式或可用示例' }
+✔ 17 18 | genuine empty, whitespace, single deletion, opening create exactly once (2061.558458ms)
+19 { limit: '5', offset: '0', scope: 'mine', q: '查无' } => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+✔ 19 | 我的公式 keyword, category and combined filters from page two (2169.405667ms)
+19 { limit: '5', offset: '0', scope: 'public', q: '查无' } => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+✔ 19 | 公式广场 keyword, category and combined filters from page two (2231.083917ms)
+✖ 20 21 26 | remove only row on filtered third page, withhold corrected page and observe no empty flash (1700.769ms)
+20 25 26 {
+  samples: 1,
+  functions: 1,
+  urls: [
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '不存在',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '慢',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '广场',
+      rule_type: 'stock_select'
+    }
+  ],
+  stable: '科技广场 选股'
+}
+✔ 20 25 26 | public outage keeps matching examples, retry only that source, canceled response never wins (2108.301375ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12668.892417
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ 20 21 26 | remove only row on filtered third page, withhold corrected page and observe no empty flash (1700.769ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  '‹' !== '2 / 2'
+
+      at file:///private/tmp/ql-acceptance-feedback-1230/g3/extra-formula.mjs:141:10
+      at async TestContext.<anonymous> (file:///private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '‹',
+    expected: '2 / 2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

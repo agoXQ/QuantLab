@@ -1,0 +1,19 @@
+=== RUN   TestSidebarLive
+RPC locate:{anchor_code:"600000" page_size:1} SQL 2 2.398459ms
+RPC locate:{anchor_code:"600000" page_size:11} SQL 2 1.725625ms
+RPC pagination:{page:1 page_size:9} SQL 2 805.709µs
+RPC pagination:{page:317 page_size:9} SQL 2 1.41725ms
+RPC pagination:{page:586 page_size:9} SQL 2 996.084µs
+RPC keyword:"银行" locate:{anchor_code:"600000" page_size:9} SQL 2 1.620417ms
+RPC keyword:"银行" pagination:{page:2 page_size:9} SQL 2 1.675625ms
+RPC keyword:"银行" pagination:{page:3 page_size:9} SQL 2 1.825125ms
+RPC keyword:"银行" locate:{anchor_code:"600019" step:-1 page_size:9} SQL 2 1.444416ms
+RPC keyword:"银行" locate:{anchor_code:"600018" step:-1 page_size:9} SQL 2 1.569375ms
+RPC keyword:"银行" locate:{anchor_code:"600017" step:1 page_size:9} SQL 2 3.034542ms
+RPC cursor:{} limit:15 SQL 1 2.006167ms
+{"@timestamp":"2026-12-30T22:45:34.253+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.2Mi, TotalAlloc=5.7Mi, Sys=18.6Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-12-30T22:46:34.254+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.9Mi, Sys=18.6Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-12-30T22:47:34.255+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.1Mi, TotalAlloc=6.1Mi, Sys=18.6Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-12-30T22:48:34.256+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.3Mi, TotalAlloc=6.3Mi, Sys=18.6Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-12-30T22:49:34.257+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.0Mi, TotalAlloc=6.6Mi, Sys=18.6Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-12-30T22:50:34.258+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.3Mi, TotalAlloc=6.8Mi, Sys=18.6Mi, NumGC=5","level":"stat"}

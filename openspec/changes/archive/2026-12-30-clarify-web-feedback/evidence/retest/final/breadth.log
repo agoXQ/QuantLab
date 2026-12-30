@@ -1,0 +1,28 @@
++zsh:9> VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs
+✔ scope, exclusions and mobile (847.916208ms)
+✔ independent trend lines (1036.42275ms)
+✔ details and return (1673.69475ms)
+✔ delayed data and snapshot conflict (1982.74175ms)
+✔ roster date 360 (2040.079792ms)
+✔ roster date 1280 (2018.8785ms)
+✔ previous close stays dated in the panel and details (1070.076541ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10879.218959
++zsh:10> VITE_MARKET_BREADTH=false node --test '--test-name-pattern=disabled flag' scripts/breadth.browser.mjs
+✔ disabled flag keeps overview (1273.741291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1480.544666
+
+exit=0

@@ -1,0 +1,7 @@
+1475 independent files verified
+wrong digest refused
+[1423, 66] copies
+{'version': 'rollback', 'beforeRecovery': {'unavailable': 'FileNotFoundError'}}
+verified reversible targets and cleanup
+simulation success ['READY', 'BACKUP', 'STAGED', 'SWITCHED', 'CHECK', 'CHECK', 'CHECK', 'CHECK', 'SUCCESS']
+simulation rollback ['READY', 'BACKUP', 'STAGED', 'SWITCHED', 'CHECK', 'CHECK', 'CHECK', 'RECOVERED', 'CLOSED']

@@ -1,0 +1,20 @@
+$ QUANTLAB_BROWSER_URL=http://127.0.0.1:5318 node /private/tmp/ql-acceptance-feedback-1230/versions-b.mjs
+exit=0
+1 → v1 both histories; missing IDs → —; filter and option PASS
+"v1" → v1 both histories; missing IDs → —; filter and option PASS
+"V1" → v1 both histories; missing IDs → —; filter and option PASS
+"vv1" → v1 both histories; missing IDs → —; filter and option PASS
+"v12" → v12 both histories; missing IDs → —; filter and option PASS
+"" → 版本 #42 both histories; missing IDs → —; filter and option PASS
+"value-A" → value-A both histories; missing IDs → —; filter and option PASS
+✔ 37+39 details, both histories, current filter and picker (10480.033791ms)
+shortcut v2 #24, manual v1 #12 and saved order [{"strategy_id":7,"version_id":12,"weight_units":500000},{"strategy_id":8,"version_id":33,"weight_units":500000}]
+✔ 38 latest shortcut and chosen portfolio member ID (5848.881125ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16354.90725

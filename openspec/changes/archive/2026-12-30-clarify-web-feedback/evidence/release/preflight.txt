@@ -1,0 +1,117 @@
+clarify-web-feedback / prod / 2026-12-30 Asia/Shanghai
+Preparation only. No deployment, no lock acquisition, no production attempt.
+QuantLab (spec) + QuantLab-FE (delivery). retained-v1, gen 1.
+Commands, outputs and derived checks. No credentials or response bodies.
+
+[01] git baseline, before fetch
+Format: origin, HEAD, origin/dev, count of git status --short, branch, baseline script digest
+QuantLab
+https://github.com/agoXQ/QuantLab.git
+f7625244acda48eae66fda90fbbb3f288e9b77ef
+fef8283593d897fbf327042850d03415f945a758
+     301
+dev
+dc51fb8da3ea9d615154dc36780f0dd62e74f3eb1ca4c60a076fb926be24aaf8  .devflow/skills/deploy/scripts/check-baseline.sh
+QuantLab-FE (bound)
+https://github.com/agoXQ/QuantLab-FE.git
+a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+926455abf8874c4606466f4b774c7cb6608ce57d
+       0
+codex/clarify-web-feedback-1
+dc51fb8da3ea9d615154dc36780f0dd62e74f3eb1ca4c60a076fb926be24aaf8  .devflow/skills/deploy/scripts/check-baseline.sh
+
+QuantLab
+$ git fetch origin refs/heads/dev:refs/remotes/origin/dev && git rev-parse refs/remotes/origin/dev && git merge-base --is-ancestor fef8283593d897fbf327042850d03415f945a758 origin/dev
+fef8283593d897fbf327042850d03415f945a758
+exit=0
+QuantLab-FE
+$ git fetch origin refs/heads/dev:refs/remotes/origin/dev && git rev-parse refs/remotes/origin/dev && git merge-base --is-ancestor 926455abf8874c4606466f4b774c7cb6608ce57d origin/dev && git merge-base --is-ancestor origin/dev a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+926455abf8874c4606466f4b774c7cb6608ce57d
+exit=0
+QuantLab
+$ sh .devflow/skills/deploy/scripts/check-baseline.sh fef8283593d897fbf327042850d03415f945a758 fef8283593d897fbf327042850d03415f945a758
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=fef8283593d897fbf327042850d03415f945a758 reviewed=fef8283593d897fbf327042850d03415f945a758
+exit=0
+QuantLab-FE
+$ sh .devflow/skills/deploy/scripts/check-baseline.sh a5b3acb09cab7dcda47e3513799ea5b580cbedcf 926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=a5b3acb09cab7dcda47e3513799ea5b580cbedcf reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+exit=0
+QuantLab used remote dev only as a reference. No backend product is proposed.
+
+[02] run 2
+/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2/quantlab-fe-a5b3acb0.tar.gz
+sha256 8c848fd30e3ac63effdcf92a376a3083aeb3f398d88abfdbeab3d337d6609682
+bytes 1383806, extracted bytes 4192274, root ./
+All 118 regular files match dist and the adjacent web.sha256.
+VITE_FORWARD_ENABLED=true
+index references present ["/QuantLab_logo.jpg","/assets/index-DdkPJQfk.js","/assets/antd-DQB0YuUS.js","/assets/codemirror-D4ETpFPT.js","/assets/index-CdDqX4ip.css"]
+string checks, true = found, limited to listed markers
+{"/api/v1":true,"/forward/new":true,"/forward/arena":true,"http://localhost:":false,"http://127.0.0.1:":false,"-----BEGIN PRIVATE KEY-----":false,"-----BEGIN RSA PRIVATE KEY-----":false,"TUSHARE_TOKEN=":false}
+bash -n deploy/sync-web.sh && bash -n deploy/verify-web.sh    exit=0
+npm run test:formula    tests=3 pass=3 fail=0 skipped=0
+See ../../test-report.md and ../test/artifacts.txt for the two source exports.
+
+[03] read-only snapshots from host, SSH port 22, pinned host key
+origin VM-0-11-ubuntu 2026-12-30T20:49:45.884248+08:00 /var/www/quantlab/releases/core-web-d6fe46c-926455a-02 dev/inode 64514 2510277
+receipt fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+nginx-site 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac
+disk-free 32051539968 backup-free 32051539968
+held-release-locks []
+batch-paths-exist []
+file-count 1401 bytes 30658724 index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+manifest f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+origin VM-0-11-ubuntu 2026-12-30T20:53:56.415070+08:00 /var/www/quantlab/releases/core-web-d6fe46c-926455a-02 dev/inode 64514 2510277
+receipt fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+nginx-site 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac
+disk-free 32283000832 backup-free 32283000832
+held-release-locks []
+batch-paths-exist []
+file-count 1401 bytes 30658724 index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+manifest f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+end
+No writes. Lock/path samples are point-in-time observations only.
+batch-paths-exist checked releases/<attempt>, releases/<attempt>-back and backups/<attempt>.
+Last receipt: /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+SHA-256 matches archived receipt. FE commit 926455abf8874c4606466f4b774c7cb6608ce57d.
+Old dist-web.tgz SHA-256 d92aa2a14d4fcc24a1a69eef1c2f199527af5302db2145158f204ed9554af8ea
+116/116 files listed by previous web.sha256 match the original dist and live directory.
+Prior web.sha256 SHA-256 e1cbb6b242d95c8ed3e2ecee17b2c68cedfb4997b59d9fb5d7bf5b59ae956331
+
+[04] public HTTPS GET https://quantlab.wang
+path, HTTP, content-type, curl ssl_verify_result
+2026-12-30T20:50:08.515445+08:00
+/ 200 text/html 0
+index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+/healthz 200 application/json; charset=utf-8 0
+status=ok
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8 0
+code=0 today_backtests present
+/api/v1/forward/seasons 200 application/json; charset=utf-8 0
+code=0
+
+[05] manifest comparison
+Each line: lowercase sha256 + two spaces + relative POSIX path + LF. Sort by path. SHA-256 of UTF-8 lines.
+old=live snapshot, verified=run 2 tar, merged=predicted forward, reverse=predicted rollback.
+All files unique to a side are under assets/. Differing common entries: ["index.html"]
+asset conflicts []
+merged = verified plus 1348 old-only assets
+reverse = old plus 65 verified-only assets
+label files sha256(manifest) sha256(index.html)
+old 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+verified 118 63fd528fb4b83f63d5f6784a64e2f7c30b43b129e54d66c6267521b719ba1c4e a1a5e0f346f5bea1ede38f90dee7af2a1f91f9cad45754172be38d8c0e527a21
+merged 1466 6dddaea1f2029482fd674d170c4bb1698d86bcc5cf4cfe5183fe3f9c4b6bea58 a1a5e0f346f5bea1ede38f90dee7af2a1f91f9cad45754172be38d8c0e527a21
+reverse 1466 371d0e16991e38ea96e8ca5c81876c667dd95c747f7fb855be6496e5a2c881a9 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+
+[06] local Chromium, all requests intercepted, fixture API responses, no production connection
+From run 2 directory with tested dependencies and OLD_DIST pointing at the 116-file dist, run
+OLD_DIST=/private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-build4/dist node --input-type=module < /path/to/tabs.mjs
+PASS old -> next SPA lazy load StrategyList-DEG4tBmK.js refresh old -> next errors 0
+PASS next -> old SPA lazy load StrategyList-oAw88vid.js refresh next -> old errors 0
+exit=0
+Only tests lazy loading across the two dist versions. No real Nginx/link switch.
+
+[07] prepare-release
+$ python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py check --action prepare-release --observed-base 926455abf8874c4606466f4b774c7cb6608ce57d --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+exit=0 after recording user acceptance
+approval scope f022fe0cd08570d9b5cffe13584a85be6412ed5b614622b1b09181a182d60049
+No production approval. Stand down while align-stock-directory is pending.

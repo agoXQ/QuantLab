@@ -1,0 +1,317 @@
+QuantLab-FE final candidate a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+
+SHA-256 (diff) db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c
+
+a13736ab  训练及多图通过，随后旧跨页脚本在第二项点击超时
+$ export TRAINING_URL=http://127.0.0.1:5297 TEST_URL=http://127.0.0.1:5297; node scripts/training-workspace.browser.cjs --feedback && node scripts/training-workspace.browser.cjs && node scripts/training-workspace.browser.cjs --desktop && node scripts/training-quote.browser.cjs && node scripts/training-panes.browser.cjs && node scripts/unified.browser.mjs
+Exit 1
+656 feedback PASS
+390 feedback PASS
+1366 feedback PASS
+840/841 menu PASS
+Layout 360 {
+  graph: 461.359375,
+  head: 36,
+  label: 612.578125,
+  hands: 629.828125,
+  summary: 695.359375,
+  actions: 650.359375,
+  side: 183.640625,
+  overflow: 0
+}
+360 { rows: [ 303, 1, 128, 28 ], header: 28 }
+360 close PASS
+Layout 390 {
+  graph: 565.359375,
+  head: 36,
+  label: 716.578125,
+  hands: 733.828125,
+  summary: 799.359375,
+  actions: 754.359375,
+  side: 183.640625,
+  overflow: 0
+}
+390 { rows: [ 407, 1, 128, 28 ], header: 28 }
+390 close PASS
+Layout 656 {
+  graph: 452,
+  head: 38,
+  label: 567.546875,
+  hands: 568.203125,
+  summary: 639,
+  actions: 594,
+  side: 143,
+  overflow: 0
+}
+656 PASS
+Layout 360 {
+  graph: 461.359375,
+  head: 36,
+  label: 612.578125,
+  hands: 629.828125,
+  summary: 695.359375,
+  actions: 650.359375,
+  side: 183.640625,
+  overflow: 0
+}
+360 { rows: [ 303, 1, 128, 28 ], header: 28 }
+360 PASS
+Layout 977 {
+  graph: 512.109375,
+  head: 46,
+  label: 351.828125,
+  hands: 373.015625,
+  summary: 572.21875,
+  actions: 459.21875,
+  side: 619,
+  overflow: 0
+}
+977 PASS
+Layout 697 {
+  graph: 452,
+  head: 38,
+  label: 567.546875,
+  hands: 568.203125,
+  summary: 639,
+  actions: 594,
+  side: 143,
+  overflow: 0
+}
+697 PASS
+Layout 390 {
+  graph: 565.359375,
+  head: 36,
+  label: 716.578125,
+  hands: 733.828125,
+  summary: 799.359375,
+  actions: 754.359375,
+  side: 183.640625,
+  overflow: 0
+}
+390 { rows: [ 407, 1, 128, 28 ], header: 28 }
+390 PASS
+Layout 1366 {
+  graph: 615.109375,
+  head: 46,
+  label: 394.1875,
+  hands: 415.375,
+  summary: 663.09375,
+  actions: 522.375,
+  side: 722,
+  overflow: 0
+}
+1366 PASS
+840/841 menu PASS
+Layout 977 {
+  graph: 512.109375,
+  head: 46,
+  label: 351.828125,
+  hands: 373.015625,
+  summary: 572.21875,
+  actions: 459.21875,
+  side: 619,
+  overflow: 0
+}
+977 PASS
+1366 AC-09 main PASS
+1366 AC-09 pin, move, restore PASS
+1366 orders and stage reset PASS
+390 AC-09 main PASS
+390 AC-09 pin, move, restore PASS
+390 touch PASS
+390 orders and stage reset PASS
+Empty pane and 13-bar prepend PASS
+Cross-chart zoom and drag PASS
+wrapped {"height":384,"main":191,"axis":28,"panes":[{"height":114,"header":27,"top":309.1875,"net":82},{"height":163,"header":76,"top":424.1875,"net":82}]}
+training context timeout, retry, dual scales, denied, empty and stale response PASS
+Sub-chart scroll and retained selection PASS 656
+Sub-chart scroll and retained selection PASS 360
+[ 656, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'atr' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 360, 740, [ 'volume', 'atr' ], 1 ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 360, 740, [ 'volume', 'macd' ], 2, true ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 390, 844, [ 'volume', 'atr' ], 1 ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 390, 844, [ 'volume', 'macd' ], 2, true ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 697, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 697, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 977, 665, [ 'volume', 'atr' ], 1 ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 977, 665, [ 'volume', 'macd' ], 2, true ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 1366, 768, [ 'volume', 'atr' ], 1 ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+[ 1366, 768, [ 'volume', 'macd' ], 2, true ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+360 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+390 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+768 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+1366 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+1440 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+选股
+排序
+买入
+卖出
+仓位
+调仓
+风险
+Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` prop?
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.ant-select-item-option').filter({ hasText: '策略2 ·' }).first()
+    - locator resolved to <div title="策略2 · v1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - element is outside of the viewport
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+
+    at <worktree>/scripts/unified.browser.mjs:222:8 {
+  log: [
+    "  - waiting for locator('.ant-select-item-option').filter({ hasText: '策略2 ·' }).first()",
+    '    - locator resolved to <div title="策略2 · v1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - element is outside of the viewport',
+    '  - retrying click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is not stable',
+    '  - retrying click action',
+    '    - waiting 20ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '  - element was detached from the DOM, retrying'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0
+
+a13736ab  构建预览复现旧组合脚本超时
+$ TEST_URL=http://127.0.0.1:5295 node scripts/unified.browser.mjs
+Exit 1
+360 OK
+390 OK
+768 OK
+1366 OK
+1440 OK
+选股
+排序
+买入
+卖出
+仓位
+调仓
+风险
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.ant-select-item-option').filter({ hasText: '策略2 ·' }).first()
+    - locator resolved to <div title="策略2 · v1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - element is outside of the viewport
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+  - element was detached from the DOM, retrying
+
+    at <first-archive>/scripts/unified.browser.mjs:222:8 {
+  log: [
+    "  - waiting for locator('.ant-select-item-option').filter({ hasText: '策略2 ·' }).first()",
+    '    - locator resolved to <div title="策略2 · v1" aria-disabled="false" class="ant-select-item ant-select-item-option ant-select-item-option-active">…</div>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - element is outside of the viewport',
+    '  - retrying click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is not stable',
+    '  - retrying click action',
+    '    - waiting 20ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '  - element was detached from the DOM, retrying'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0
+
+a5b3acb0  修正后源码导航完整回归
+$ TEST_URL=http://127.0.0.1:5297 node scripts/unified.browser.mjs
+Exit 0
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+360 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+390 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+768 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+1366 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+1440 OK
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+选股
+排序
+买入
+卖出
+仓位
+调仓
+风险
+Warning: Instance created by `useForm` is not connected to any Form element. Forget to pass `form` prop?
+Warning: [antd: Space] `direction` is deprecated. Please use `orientation` instead.
+PASS
+
+a5b3acb0  修正后构建预览导航完整回归
+$ TEST_URL=http://127.0.0.1:5295 node scripts/unified.browser.mjs
+Exit 0
+360 OK
+390 OK
+768 OK
+1366 OK
+1440 OK
+选股
+排序
+买入
+卖出
+仓位
+调仓
+风险
+PASS

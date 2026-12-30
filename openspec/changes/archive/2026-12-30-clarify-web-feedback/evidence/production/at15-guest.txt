@@ -1,0 +1,15 @@
+{"base":"https://quantlab.wang","localMock":false,"baseline":false}
+{"path":"/rankings","reload":false,"n":5,"label":"收益评分","sample":["31.5","14.60%","rgb(139, 148, 158)"]}
+{"path":"/rankings","reload":true,"n":5,"label":"收益评分","sample":["31.5","14.60%","rgb(139, 148, 158)"]}
+{"path":"/strategies","reload":false,"publicStrategies":6}
+{"path":"/strategies","reload":true,"publicStrategies":6}
+{"path":"/unavailable-guest-check","reload":false,"after":"/unavailable-guest-check"}
+{"path":"/unavailable-guest-check","reload":true,"after":"/"}
+{"path":"/formulas","login":"/login?next=%2Fformulas"}
+{"path":"/trainings","login":"/login?next=%2Ftrainings"}
+{"path":"/backtests","login":"/login?next=%2Fbacktests"}
+{"path":"/portfolios","login":"/login?next=%2Fportfolios"}
+{"width":1366,"mode":"click","direct":true,"refresh":true,"from":"600058","to":"600000","back":"?q=6000"}
+{"width":390,"mode":"touch","direct":true,"refresh":true,"from":"600058","to":"600000","back":"?q=6000"}
+{"passed":true,"requests":38}
+{"failures":[]}

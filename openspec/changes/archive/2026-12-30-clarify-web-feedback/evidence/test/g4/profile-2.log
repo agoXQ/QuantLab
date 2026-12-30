@@ -1,0 +1,13 @@
+Wed Dec 30 12:43:49 UTC 2026 testRun=1 a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+QUANTLAB_BROWSER_URL=http://127.0.0.1:5317 node "/private/tmp/ql-acceptance-feedback-1230/g4/profile.mjs"
+isolated real component: same expression, tdx_daily_v1 -> quantlab_v1 hides summary, explicit rerun restores it
+✔ 35 panel forgets previous statistics after profile change (569.424042ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 585.395459
+exit=0

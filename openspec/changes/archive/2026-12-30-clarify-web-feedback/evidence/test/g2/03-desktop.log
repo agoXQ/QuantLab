@@ -1,0 +1,14 @@
+TRAINING_URL=http://127.0.0.1:5317 node -r /private/tmp/ql-acceptance-feedback-1230/g2/capture.cjs scripts/training-workspace.browser.cjs --desktop
+840/841 menu PASS
+Layout 977 {
+  graph: 512.109375,
+  head: 46,
+  label: 351.828125,
+  hands: 373.015625,
+  summary: 572.21875,
+  actions: 459.21875,
+  side: 619,
+  overflow: 0
+}
+977 PASS
+EXIT=0

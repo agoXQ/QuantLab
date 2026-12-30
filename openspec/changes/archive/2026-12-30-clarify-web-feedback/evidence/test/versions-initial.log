@@ -1,0 +1,33 @@
+$ QUANTLAB_BROWSER_URL=http://127.0.0.1:5318 node /private/tmp/ql-acceptance-feedback-1230/versions.mjs
+exit=1
+1 → v1 both histories; missing IDs → —; filter and option PASS
+"v1" → v1 both histories; missing IDs → —; filter and option PASS
+"V1" → v1 both histories; missing IDs → —; filter and option PASS
+"vv1" → v1 both histories; missing IDs → —; filter and option PASS
+"v12" → v12 both histories; missing IDs → —; filter and option PASS
+"" → 版本 #42 both histories; missing IDs → —; filter and option PASS
+"value-A" → value-A both histories; missing IDs → —; filter and option PASS
+✔ 37+39 details, both histories, current filter and picker (9785.197292ms)
+✖ 38 latest shortcut and chosen portfolio member ID (5603.805041ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15761.182875
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ 38 latest shortcut and chosen portfolio member ID (5603.805041ms)
+  locator.click: Timeout 5500ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '用此策略回测', exact: true })
+
+      at /private/tmp/ql-acceptance-feedback-1230/versions.mjs:37:23
+      at async TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/scripts/research-fixture.browser.mjs:88:7) {
+    log: [ "  - waiting for getByRole('button', { name: '用此策略回测', exact: true })" ],
+    name: 'TimeoutError'
+  }

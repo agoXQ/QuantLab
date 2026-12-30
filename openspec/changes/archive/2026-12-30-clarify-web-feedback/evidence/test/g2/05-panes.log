@@ -1,0 +1,22 @@
+TRAINING_URL=http://127.0.0.1:5317 node scripts/training-panes.browser.cjs
+Empty pane and 13-bar prepend PASS
+Cross-chart zoom and drag PASS
+wrapped {"height":384,"main":191,"axis":28,"panes":[{"height":114,"header":27,"top":309.1875,"net":82},{"height":163,"header":76,"top":424.1875,"net":82}]}
+training context timeout, retry, dual scales, denied, empty and stale response PASS
+Sub-chart scroll and retained selection PASS 656
+Sub-chart scroll and retained selection PASS 360
+[ 656, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'macd' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 656, 665, [ 'volume', 'atr' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 360, 740, [ 'volume', 'atr' ], 1 ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 360, 740, [ 'volume', 'macd' ], 2, true ] {"height":480,"main":209,"axis":28,"panes":[{"height":120,"header":27,"top":305,"net":88},{"height":121,"header":27,"top":426,"net":89}]}
+[ 390, 844, [ 'volume', 'atr' ], 1 ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 390, 844, [ 'volume', 'macd' ], 2, true ] {"height":584,"main":261,"axis":28,"panes":[{"height":146,"header":27,"top":357,"net":114},{"height":147,"header":27,"top":504,"net":115}]}
+[ 697, 665, [ 'volume', 'atr' ], 1 ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 697, 665, [ 'volume', 'macd' ], 2, true ] {"height":452,"main":193,"axis":28,"panes":[{"height":114,"header":27,"top":264,"net":82},{"height":115,"header":27,"top":379,"net":83}]}
+[ 977, 665, [ 'volume', 'atr' ], 1 ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 977, 665, [ 'volume', 'macd' ], 2, true ] {"height":512.109375,"main":225,"axis":28,"panes":[{"height":128,"header":27,"top":378.890625,"net":96},{"height":129,"header":27,"top":507.890625,"net":97}]}
+[ 1366, 768, [ 'volume', 'atr' ], 1 ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+[ 1366, 768, [ 'volume', 'macd' ], 2, true ] {"height":615.109375,"main":275,"axis":28,"panes":[{"height":154,"header":27,"top":428.890625,"net":122},{"height":155,"header":27,"top":583.890625,"net":123}]}
+EXIT=0

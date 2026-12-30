@@ -1,0 +1,108 @@
+v26.9.0
+17/18 { deletes: 1, posts: 0, empty: '暂无公开公式或可用示例' }
+✔ 17 18 | genuine empty, whitespace, single deletion, opening create exactly once (1902.024416ms)
+19 { limit: '5', offset: '0', scope: 'mine', q: '查无' } => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+✔ 19 | 我的公式 keyword, category and combined filters from page two (2299.805708ms)
+19 { limit: '5', offset: '0', scope: 'public', q: '查无' } => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+✔ 19 | 公式广场 keyword, category and combined filters from page two (2201.824083ms)
+21 {
+  deleted: 1,
+  tail: [
+    {
+      limit: '5',
+      offset: '10',
+      scope: 'mine',
+      q: '回切',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '5',
+      scope: 'mine',
+      q: '回切',
+      rule_type: 'stock_select'
+    }
+  ],
+  page: '2/2',
+  emptyFlashes: 0
+}
+✔ 21 | remove only row on filtered third page, withhold corrected page and observe no empty flash (1659.814541ms)
+20 25 26 {
+  samples: 1,
+  functions: 1,
+  urls: [
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '不存在',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '慢',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '广场',
+      rule_type: 'stock_select'
+    }
+  ],
+  stable: '科技广场 选股'
+}
+✔ 20 25 26 | public outage keeps matching examples, retry only that source, canceled response never wins (2063.643667ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12627.803292

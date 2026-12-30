@@ -1,0 +1,38 @@
+clarify-web-feedback / Test run 3 + Build run 4 / 2026-12-30 Asia/Shanghai
+python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit a5b3acb09cab7dcda47e3513799ea5b580cbedcf --path /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit a5b3acb09cab7dcda47e3513799ea5b580cbedcf --path /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+First sandbox export test3 INVALID_INPUT (paths/permissions), no run recorded. Retried through the same launcher with permission. Both independent exports verified.
+[
+  {
+    "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+    "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+    "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+    "generation": 1,
+    "path": "/private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3",
+    "run": 3
+  },
+  {
+    "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+    "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+    "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+    "generation": 1,
+    "path": "/private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4",
+    "run": 4
+  }
+]
+diff -qr (before installation) exit=0, lock, file count, node -v, npm -v
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+     434
+v26.9.0
+11.19.1
+
+Checks on host after build. First script invocation used git ls-tree with quoted paths, so a Unicode filename was not found. Repeated with NUL delimiters. No product files modified.
+python3 openspec/changes/clarify-web-feedback/evidence/retest/verify.py /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3 /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4 openspec/changes/align-stock-directory/evidence/release/reverse.sha256 openspec/changes/clarify-web-feedback/evidence/release/web.sha256 /private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2/quantlab-fe-a5b3acb0.tar.gz openspec/changes/archive/2026-12-30-fix-core-web-workflows/evidence/release/web.sha256 /private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-build4/dist /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4/quantlab-fe-a5b3acb0-r4.tar.gz
+QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3 source files 434 changed []
+QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4 source files 434 changed ['tsconfig.tsbuildinfo']
+direct refs ['/QuantLab_logo.jpg', '/assets/index-DdkPJQfk.js', '/assets/antd-DQB0YuUS.js', '/assets/codemirror-D4ETpFPT.js', '/assets/index-CdDqX4ip.css']
+new quantlab-fe-a5b3acb0-r4.tar.gz 1383810 e6c6b49b57aafc9bdc8aebed789756cd9d691b558530238506af277697cc71f0 baseline original web files 116
+extra assets old-only 1422 new-only 65 asset conflicts 0
+{"live": [1475, "2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf", "4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b"], "candidate": [118, "63fd528fb4b83f63d5f6784a64e2f7c30b43b129e54d66c6267521b719ba1c4e", "a1a5e0f346f5bea1ede38f90dee7af2a1f91f9cad45754172be38d8c0e527a21"], "published": [1540, "1926203188b847d2581e0217fb25d891edce2c3ff15f4c6ea56c854a61e507ae", "a1a5e0f346f5bea1ede38f90dee7af2a1f91f9cad45754172be38d8c0e527a21"], "rollback": [1540, "085a74e3b115595d26a9aa9cfcec4ec52bf564d5b31fd575b07c3c7e9838993e", "4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b"]}
+
+Published and rollback hashes are calculated layouts only. No upload or cutover.

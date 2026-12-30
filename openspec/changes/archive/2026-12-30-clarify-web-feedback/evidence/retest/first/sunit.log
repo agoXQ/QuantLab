@@ -1,0 +1,37 @@
+✔ first request (0.365958ms)
+✔ refresh (0.065708ms)
+✔ retry (0.041417ms)
+✔ offline (0.037667ms)
+✔ failure (0.039084ms)
+✔ success (0.032417ms)
+✔ only the current user, source and latest run or history entry can restore (1.038ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (1.990958ms)
+✔ 3.2 only effective conditions are compared (0.331833ms)
+(node:95141) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (0.669958ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (1.249458ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (1.187625ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.430667ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (6.430333ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.664916ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (1.000041ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (1.26525ms)
+✔ 4.2 BOLL validates decimal text before converting (0.263708ms)
+✔ 4.2 corrupted values affect only one selection or group (0.480042ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (4.010542ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (0.402041ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (1.203833ms)
+✔ preserve date and unique order across overlapping pages (0.212084ms)
+✔ complete row capacity respects exact boundaries (0.101208ms)
+✔ pages preserve the first visible stock and clamp short lists (0.438042ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.739708
+
+exit=0

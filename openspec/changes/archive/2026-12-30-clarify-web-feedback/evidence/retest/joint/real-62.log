@@ -1,0 +1,7 @@
+=== RUN   TestSidebarDirectoryIntegration
+    sidebar_fixture_test.go:66: SIDEBAR_ORIGIN=http://127.0.0.1:49696
+{"@timestamp":"2026-12-30T22:51:52.005+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.4Mi, TotalAlloc=10.5Mi, Sys=23.1Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-12-30T22:52:24.985+08:00","caller":"proc/shutdown.go:84","content":"Got signal 2, shutting down...","level":"info"}
+--- PASS: TestSidebarDirectoryIntegration (92.97s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	95.170s

@@ -1,0 +1,274 @@
+TRAINING_URL=http://127.0.0.1:5317 node /private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs
+09-10 observe from close {"writes":["advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":0,"errors":[]}
+✔ 09-10 observe from close (1503.081041ms)
+09-10 order from close {"writes":["orders","advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":0,"errors":[]}
+✔ 09-10 order from close (1500.245125ms)
+11 last goes to results {"writes":["advance","advance"],"history":[{"now":"第 30 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 30 天收盘","next":"本局结算","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 11 last goes to results (1502.076584ms)
+11 early goes to results {"writes":["complete"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 11 early goes to results (1528.900292ms)
+11 bankrupt goes to results {"writes":["advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 11 bankrupt goes to results (1491.142083ms)
+13-14 limit, duplicate click and cancellation {"writes":["orders","advance","cancel"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 13-14 limit, duplicate click and cancellation (1905.091083ms)
+14 rejected order stays in phase {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 14 rejected order stays in phase (1381.23275ms)
+15-16 recovery retry {"writes":["orders","advance","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":1,"errors":[]}
+✔ 15-16 recovery retry (1449.858833ms)
+15-16 recovery updated {"writes":["orders","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":2,"errors":[]}
+✔ 15-16 recovery updated (1435.232375ms)
+15-16 recovery unchanged {"writes":["orders","advance","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":2,"errors":[]}
+✔ 15-16 recovery unchanged (1582.550834ms)
+15-16 recovery unknown {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":2,"errors":[]}
+✔ 15-16 recovery unknown (1448.304ms)
+12 656 open atr {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 656 open atr (1499.578958ms)
+12 656 open macd {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 656 open macd (1484.17775ms)
+12 656 close atr {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 656 close atr (1524.741542ms)
+12 656 close macd {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 656 close macd (1489.018958ms)
+12 390 open atr {"controls":6,"info":8,"hidden":["10.00"],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 390 open atr (1535.965916ms)
+12 390 open macd {"controls":6,"info":8,"hidden":["10.00"],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 390 open macd (1495.216042ms)
+12 390 close atr {"controls":6,"info":8,"hidden":["10.40"],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 390 close atr (1514.751333ms)
+12 390 close macd {"controls":6,"info":8,"hidden":["10.40"],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 390 close macd (1518.600417ms)
+12 1366 open atr {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 1366 open atr (1550.54525ms)
+12 1366 open macd {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✖ 12 1366 open macd (1481.876792ms)
+12 1366 close atr {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 1366 close atr (1532.932292ms)
+12 1366 close macd {"controls":6,"info":8,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✖ 12 1366 close macd (1516.823375ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 11
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34895.406167
+
+✖ failing tests:
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 656 open atr (1499.578958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 656 open macd (1484.17775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 656 close atr (1524.741542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 656 close macd (1489.018958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 390 open atr (1535.965916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 390 open macd (1495.216042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 390 close atr (1514.751333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 390 close macd (1518.600417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 1366 open atr (1550.54525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 1366 open macd (1481.876792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 1366 close atr (1532.932292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows2.cjs:228:36
+✖ 12 1366 close macd (1516.823375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  8 !== 7
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows2.cjs:266:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+EXIT=1

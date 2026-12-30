@@ -1,0 +1,77 @@
+2026-12-30 Asia/Shanghai / clarify-web-feedback / QuantLab-FE / generation 1
+$ python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit 246c95518a66d9568f3b8a589d6cc3a20efabb9e --path /private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-test5 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+{"commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e", "tree": "b5e7a6843cd1602820e0b9478c0069aa5dded10e", "digest": "682d4444e9a24d8332ed99b48df687e71e7e2d82633ce8953d249044adaac08d", "generation": 1, "path": "/private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-test5", "run": 5, "effective": {"commit": "aec43e9425fa97f872671ddb2550934c59af1e2c", "profile": "retained-v1", "release": "v1.0.0"}}
+exit=0
+$ python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit 246c95518a66d9568f3b8a589d6cc3a20efabb9e --path /private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-build6 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+{"commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e", "tree": "b5e7a6843cd1602820e0b9478c0069aa5dded10e", "digest": "682d4444e9a24d8332ed99b48df687e71e7e2d82633ce8953d249044adaac08d", "generation": 1, "path": "/private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-build6", "run": 6, "effective": {"commit": "aec43e9425fa97f872671ddb2550934c59af1e2c", "profile": "retained-v1", "release": "v1.0.0"}}
+exit=0
+Before installation diff -qr exit=0, number of files, lock SHA-256, node and npm versions
+     434
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+v26.9.0
+11.19.1
+
+$ python3 openspec/changes/clarify-web-feedback/evidence/retest/final/verify.py /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE /private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-test5 /private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-build6 openspec/changes/align-stock-directory/evidence/release/reverse.sha256 openspec/changes/clarify-web-feedback/evidence/release/web.sha256 /private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4/quantlab-fe-a5b3acb0-r4.tar.gz openspec/changes/archive/2026-12-30-fix-core-web-workflows/evidence/release/web.sha256 /private/tmp/ql-acceptance-1230/QuantLab-FE-fix-core-web-workflows-926455abf8-build4/dist /private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-build6/quantlab-fe-246c9551.tar.gz
+QuantLab-FE-clarify-web-feedback-246c95518a-test5 source files 434 changed []
+QuantLab-FE-clarify-web-feedback-246c95518a-build6 source files 434 changed ['tsconfig.tsbuildinfo']
+diff vs test run 4 62 added 62 removed
+new sha256 4fd9063e538d1496aaa5669f3fb0a37075d387d605ad54192958e66f3b1b556a
+direct refs ['/QuantLab_logo.jpg', '/assets/index-BvnPNO_Q.js', '/assets/antd-DQB0YuUS.js', '/assets/codemirror-D4ETpFPT.js', '/assets/index-CdDqX4ip.css']
+new quantlab-fe-246c9551.tar.gz 1385134 4fd9063e538d1496aaa5669f3fb0a37075d387d605ad54192958e66f3b1b556a baseline original web files 116
+extra assets old-only 1423 new-only 66 asset conflicts 0
+{"live": [1475, "2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf", "4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b"], "candidate": [118, "a9dde01f093121be1db81ac503885ac1929e211ade0d69081e26d661b902123a", "4034da7bafacca61699d70760a10d8daaad85db3a0bc71949ed2b0149b406909"], "published": [1541, "8cc0590083a7b8b382307ca6b36cee8bcc3221a6a6b06e1a67118b6d5165baef", "4034da7bafacca61699d70760a10d8daaad85db3a0bc71949ed2b0149b406909"], "rollback": [1541, "6fc0aef1717dd6a3d00ecfe065431c5e7f2e293b1a2d1b2648e0d24352dd7070", "4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b"]}
+
+No changes to the server. Only 'live' refers to production. 'published' and 'rollback' are predictions.
+Live file list from align-stock-directory/evidence/release/reverse.sha256 matched fresh remote SHA-256. It contains all 116 files of the previously published web dist.
+Read-only refreshes. Proxy and address intentionally omitted. The old receipt is for core-web-d6fe46c-926455a-02. Path sample for web-feedback-246c9551-01 (new, -back and backup) does not include the staging path.
+be
+set -e
+git rev-parse origin/dev
+git fetch origin refs/heads/dev:refs/remotes/origin/dev
+git rev-parse refs/remotes/origin/dev
+git merge-base --is-ancestor 0add5fac1b8d53e079023f3e52d281ad8282930b origin/dev
+sh .devflow/skills/deploy/scripts/check-baseline.sh 0add5fac1b8d53e079023f3e52d281ad8282930b 0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=0add5fac1b8d53e079023f3e52d281ad8282930b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+exit=0
+f2
+set -e
+git rev-parse origin/dev
+git fetch origin refs/heads/dev:refs/remotes/origin/dev
+git rev-parse refs/remotes/origin/dev
+git merge-base --is-ancestor 926455abf8874c4606466f4b774c7cb6608ce57d origin/dev
+sh .devflow/skills/deploy/scripts/check-baseline.sh 246c95518a66d9568f3b8a589d6cc3a20efabb9e 926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=246c95518a66d9568f3b8a589d6cc3a20efabb9e reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+exit=0
+web
+2026-12-30T22:54:21.700890+08:00
+/ 200 text/html 0
+index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+/healthz 200 application/json; charset=utf-8 0
+status=ok
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8 0
+code=0 today_backtests present
+/api/v1/forward/seasons 200 application/json; charset=utf-8 0
+code=0 
+exit=0
+host
+origin VM-0-11-ubuntu 2026-12-30T22:54:22.083284+08:00 /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback dev/inode 64514 2520352
+receipt fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+nginx-site 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac
+disk-free 30155907072 backup-free 30155907072
+held-release-locks []
+batch-paths-exist []
+file-count 1475 bytes 33272392 index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+manifest 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+end
+exit=0
+Isolated services closed.
+SIDEBAR_LIVE=http://127.0.0.1:63829
+results [0, 0]
+waiting for server to shut down.... done
+server stopped
+
+Stopped Vite and Vite preview via terminal interrupt. 22:55:20 local ports 5317, 5318 and 63829 refused connections.

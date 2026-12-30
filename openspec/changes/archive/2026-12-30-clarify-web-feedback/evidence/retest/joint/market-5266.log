@@ -1,0 +1,17 @@
+=== RUN   TestSidebarLive
+{"@timestamp":"2026-12-30T22:51:51.259+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.1Mi, Sys=14.6Mi, NumGC=2","level":"stat"}
+RPC locate:{anchor_code:"600000"  page_size:1} SQL 2 3.277041ms
+RPC locate:{anchor_code:"600000"  page_size:11} SQL 2 1.450834ms
+RPC pagination:{page:1  page_size:9} SQL 2 870.458µs
+RPC pagination:{page:317  page_size:9} SQL 2 906.959µs
+RPC pagination:{page:586  page_size:9} SQL 2 861.292µs
+RPC keyword:"银行"  locate:{anchor_code:"600000"  page_size:9} SQL 2 2.08575ms
+RPC keyword:"银行"  pagination:{page:2  page_size:9} SQL 2 2.739375ms
+RPC keyword:"银行"  pagination:{page:3  page_size:9} SQL 2 3.993083ms
+RPC keyword:"银行"  locate:{anchor_code:"600019"  step:-1  page_size:9} SQL 2 6.757792ms
+RPC keyword:"银行"  locate:{anchor_code:"600018"  step:-1  page_size:9} SQL 2 2.055875ms
+RPC keyword:"银行"  locate:{anchor_code:"600017"  step:1  page_size:9} SQL 2 1.596833ms
+RPC cursor:{}  limit:15 SQL 1 519.084µs
+--- PASS: TestSidebarLive (90.12s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	91.699s

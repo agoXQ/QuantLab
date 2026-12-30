@@ -1,0 +1,174 @@
+{
+  "version": 1,
+  "change": "clarify-web-feedback",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 PRD v1 进入 TD 阶段，方案尽量简单、好维护，整理技术方案和开发任务清单给我确认一下。",
+      "scope": "ecdc8fa3d15a86eec4c133be44dcba88ddc3b66b93c12ee77e63fde7003bcc50"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 TD v1 方案和开发任务清单进入 Coding 阶段。",
+      "scope": "ee0a82940877f2b307f6f3369ae24492f6cd7b01bcaeccb41b86adebdfb8f398"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，进入发布准备阶段，整理发布方案和回滚方案给我确认一下。",
+      "scope": "f022fe0cd08570d9b5cffe13584a85be6412ed5b614622b1b09181a182d60049"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "仅纳入四副图修复，再重跑验收和回归",
+      "scope": "d331fccf5d21dc4230e43d8c939b4d246bec3f6221a5fa328a55777028c54fcf"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "仅纳入四副图修复，再重跑验收和回归",
+      "scope": "03658aa08e525bd0f49f065ae3fcffba429c5db3197c189cac840c120b289fa8"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，就按照这份发布与回滚方案 v2，授权前端 246c9551 在非交易时段发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚，完成后整理发布报告给我确认一下。",
+      "scope": "1698dc21c0abc60e8e8c051b9caf58e7f243fbec23ff2e9b1876591cecb61b91"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，就按照这份发布与回滚方案 v2，授权前端 246c9551 在非交易时段发布到生产环境，避开并行任务，核实基线和备份后上线，出现异常按方案回滚，完成后整理发布报告给我确认一下。",
+      "scope": "c7300566a5d77cb6ac5379962fee44734d22f42cde9641a747edeaa41cf5156d"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    },
+    "6.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 6.1 项"
+    },
+    "7.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 7.1 及 evidence/retest/first/panels-red.log、panels-green.log"
+    }
+  },
+  "checks": {
+    "AC-10.1": "pass",
+    "AC-10.2": "pass",
+    "AC-10.3": "pass",
+    "AC-8.1": "pass",
+    "AC-8.2": "pass",
+    "AC-4.4": "pass",
+    "AC-4.5": "pass",
+    "AC-4.6": "pass",
+    "AC-12.1": "pass",
+    "AC-12.2": "pass",
+    "AC-12.3": "pass",
+    "AC-12.4": "pass",
+    "AC-15.1": "pass",
+    "frontend-static": "pass",
+    "frontend-unit": "pass",
+    "frontend-build": "pass",
+    "frontend-browser": "pass",
+    "training-recovery-layout": "pass",
+    "list-identity-retry": "pass",
+    "research-display": "pass",
+    "version-reference": "pass",
+    "404-accessibility": "pass",
+    "artifact-integrity": "pass",
+    "AC-7.1": "pass",
+    "stock-regression": "pass",
+    "directory-compatibility": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "set -e\nnpm ci --offline --no-fund --no-audit\nnpm run lint\nnode_modules/.bin/tsc --noEmit --pretty false\nnode_modules/.bin/vite build\nnpm run test:formula\nnode --test scripts/*.test.mjs\nQUANTLAB_BROWSER_URL=http://127.0.0.1:5318 node --test --test-concurrency=1 scripts/{loading,formula-library-state,not-found,training-records,research-language,metric-display,strategy-entry,strategy-version,formula-profile,diagnostics,workbench}.browser.mjs\nSIDEBAR_LIVE=http://127.0.0.1:63829 node --test --test-concurrency=2 scripts/{stock-navigation,stock-sidebar,stock-data}.browser.mjs\nTEST_URL=http://127.0.0.1:5318 node scripts/unified.browser.mjs\n独立补测、服务与环境变量见 evidence/retest/final/commands.md 和 evidence/retest/joint/commands.md",
+      "buildCommand": "set -ex\nnpm ci --offline --no-fund --no-audit\nnpm run build\nCOPYFILE_DISABLE=1 tar -czf quantlab-fe-246c9551.tar.gz -C dist .\nshasum -a 256 quantlab-fe-246c9551.tar.gz",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "quantlab-fe-246c9551.tar.gz",
+      "artifact": "4fd9063e538d1496aaa5669f3fb0a37075d387d605ad54192958e66f3b1b556a",
+      "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+      "environment": "prod",
+      "guard": "mutex",
+      "attempt": "web-feedback-246c9551-01",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "evidence/production/deployed.json"
+    }
+  }
+}

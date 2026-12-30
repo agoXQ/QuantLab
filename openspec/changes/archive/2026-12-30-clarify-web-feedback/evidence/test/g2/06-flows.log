@@ -1,0 +1,88 @@
+TRAINING_URL=http://127.0.0.1:5317 node /private/tmp/ql-acceptance-feedback-1230/g2/flows.cjs
+09-10 observe from close {"writes":["advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":1,"errors":[]}
+✔ 09-10 observe from close (1624.935958ms)
+09-10 order from close {"writes":["orders","advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":1,"errors":[]}
+✔ 09-10 order from close (1508.818458ms)
+11 last goes to results {"writes":["advance","advance"],"history":[{"now":"第 30 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 30 天收盘","next":"本局结算","quote":"10.40"}],"checks":1,"errors":[]}
+✔ 11 last goes to results (1564.19225ms)
+11 early goes to results {"writes":["complete"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":1,"errors":[]}
+✔ 11 early goes to results (1511.365083ms)
+11 bankrupt goes to results {"writes":["advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":1,"errors":[]}
+✔ 11 bankrupt goes to results (1536.494375ms)
+13-14 limit, duplicate click and cancellation {"writes":["orders","advance","cancel"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":1,"errors":[]}
+✔ 13-14 limit, duplicate click and cancellation (1906.21025ms)
+14 rejected order stays in phase {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":1,"errors":[]}
+✔ 14 rejected order stays in phase (1386.950084ms)
+15-16 recovery retry {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":1,"errors":[]}
+✖ 15-16 recovery retry (1371.604167ms)
+15-16 recovery updated {"writes":["orders","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":3,"errors":[]}
+✖ 15-16 recovery updated (7507.083ms)
+15-16 recovery unchanged {"writes":["orders","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":3,"errors":[]}
+✖ 15-16 recovery unchanged (7424.926708ms)
+15-16 recovery unknown {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":3,"errors":[]}
+✖ 15-16 recovery unknown (7298.870458ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 7
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34968.43925
+
+✖ failing tests:
+
+test at ../g2/flows.cjs:186:61
+✖ 15-16 recovery retry (1371.604167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      'orders',
+  -   'advance'
+    ]
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows.cjs:200:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../g2/flows.cjs:186:61
+✖ 15-16 recovery updated (7507.083ms)
+  locator.waitFor: Timeout 6000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows.cjs:191:23) {
+    log: [ "  - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../g2/flows.cjs:186:61
+✖ 15-16 recovery unchanged (7424.926708ms)
+  locator.waitFor: Timeout 6000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows.cjs:191:23) {
+    log: [ "  - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at ../g2/flows.cjs:186:61
+✖ 15-16 recovery unknown (7298.870458ms)
+  locator.waitFor: Timeout 6000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible
+
+      at TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/g2/flows.cjs:191:23) {
+    log: [ "  - waiting for getByRole('button', { name: '刷新状态' }).first() to be visible" ],
+    name: 'TimeoutError'
+  }
+EXIT=1

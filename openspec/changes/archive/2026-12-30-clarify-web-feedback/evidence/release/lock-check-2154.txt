@@ -1,0 +1,12 @@
+clarify-web-feedback · 2026-12-30 · Asia/Shanghai
+本任务没有申请生产锁。核对时点见下方，只记录本次瞬时状态。
+执行端只读读取 /proc/locks，按各路径设备号与 inode 对照，再用 lslocks 按路径交叉核对。
+没有调用 flock、删除或重建锁文件，也没有停止进程。
+2026-12-30T21:54:29.192138+08:00 VM-0-11-ubuntu
+/run/quantlab-install.lock inode 00:1a:1528 kernel_locks [] lslocks []
+/run/quantlab-release.lock inode 00:1a:1527 kernel_locks [] lslocks []
+/run/lock/quantlab-formula-release.lock inode 00:1d:6 kernel_locks [] lslocks []
+
+规格主仓 isolation.json · QuantLab-FE attempts = []
+生产审批不存在，交付状态、冒烟结果和生产回执均未填写。
+第 1 代工作树保留，Git 工作树登记与生产发布互斥锁分开管理。

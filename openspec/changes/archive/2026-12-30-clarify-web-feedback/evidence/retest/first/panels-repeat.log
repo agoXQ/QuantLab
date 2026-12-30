@@ -1,0 +1,108 @@
+run 1
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✖ 2.1 equal desktop panels and accessible chart panes (1819.530292ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2171.608125
+
+✖ failing tests:
+
+test at scripts/stock-sidebar.browser.mjs:314:1
+✖ 2.1 equal desktop panels and accessible chart panes (1819.530292ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> (file:///private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3/scripts/stock-sidebar.browser.mjs:365:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+run_status=1
+run 2
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✖ 2.1 equal desktop panels and accessible chart panes (1772.374083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2178.370667
+
+✖ failing tests:
+
+test at scripts/stock-sidebar.browser.mjs:314:1
+✖ 2.1 equal desktop panels and accessible chart panes (1772.374083ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> (file:///private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3/scripts/stock-sidebar.browser.mjs:365:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+run_status=1
+run 3
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✖ 2.1 equal desktop panels and accessible chart panes (1755.430583ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2118.510166
+
+✖ failing tests:
+
+test at scripts/stock-sidebar.browser.mjs:314:1
+✖ 2.1 equal desktop panels and accessible chart panes (1755.430583ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> (file:///private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3/scripts/stock-sidebar.browser.mjs:365:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+run_status=1
+
+exit=0

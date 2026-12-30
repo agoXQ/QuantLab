@@ -1,0 +1,12 @@
+=== RUN   TestSidebarLive
+{"@timestamp":"2026-12-30T22:45:39.473+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.2Mi, TotalAlloc=6.8Mi, Sys=18.9Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-12-30T22:46:39.474+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.4Mi, TotalAlloc=7.1Mi, Sys=18.9Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-12-30T22:47:39.474+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.0Mi, TotalAlloc=7.3Mi, Sys=18.9Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-12-30T22:48:39.475+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.2Mi, TotalAlloc=7.5Mi, Sys=18.9Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-12-30T22:49:39.476+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.8Mi, TotalAlloc=7.7Mi, Sys=18.9Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-12-30T22:50:39.477+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.1Mi, TotalAlloc=8.0Mi, Sys=18.9Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-12-30T22:51:39.483+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.8Mi, TotalAlloc=8.2Mi, Sys=19.1Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-12-30T22:52:39.479+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.1Mi, TotalAlloc=8.4Mi, Sys=19.1Mi, NumGC=6","level":"stat"}
+--- PASS: TestSidebarLive (513.90s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	514.804s

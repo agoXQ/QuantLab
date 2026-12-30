@@ -1,0 +1,55 @@
+2026-12-30 UTC+08. Read-only baseline checks, no lock acquisition or deployment.
+QuantLab spec only. set -e
+git rev-parse origin/dev
+git fetch origin refs/heads/dev:refs/remotes/origin/dev
+git rev-parse refs/remotes/origin/dev
+git merge-base --is-ancestor 0add5fac1b8d53e079023f3e52d281ad8282930b origin/dev
+sh .devflow/skills/deploy/scripts/check-baseline.sh 0add5fac1b8d53e079023f3e52d281ad8282930b 0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=0add5fac1b8d53e079023f3e52d281ad8282930b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+
+QuantLab-FE bound. set -e
+git rev-parse origin/dev
+git fetch origin refs/heads/dev:refs/remotes/origin/dev
+git rev-parse refs/remotes/origin/dev
+git merge-base --is-ancestor 926455abf8874c4606466f4b774c7cb6608ce57d origin/dev
+sh .devflow/skills/deploy/scripts/check-baseline.sh a5b3acb09cab7dcda47e3513799ea5b580cbedcf 926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=a5b3acb09cab7dcda47e3513799ea5b580cbedcf reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+SSH pinned host. 'receipt' below refers to the archived core-web-d6fe46c-926455a-02 receipt on host, not a new deployment. Path checks apply to releases/web-feedback-a5b3acb0-02, its -back sibling and backups/web-feedback-a5b3acb0-02 only.
+origin VM-0-11-ubuntu 2026-12-30T22:41:37.325421+08:00 /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback dev/inode 64514 2520352
+receipt fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+nginx-site 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac
+disk-free 30158979072 backup-free 30158979072
+held-release-locks []
+batch-paths-exist []
+file-count 1475 bytes 33272392 index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+manifest 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+end
+
+HTTPS GET https://quantlab.wang
+path HTTP content-type ssl_verify_result
+2026-12-30T22:41:35.426122+08:00
+/ 200 text/html 0
+index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+/healthz 200 application/json; charset=utf-8 0
+status=ok
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8 0
+code=0 today_backtests present
+/api/v1/forward/seasons 200 application/json; charset=utf-8 0
+code=0 
+
+stock-directory-921a0dd1-2958332f-03 rollback proofs, file listing and prior receipt
+abf8d7c6ace329072ccbb2332cb8e00635e86be3c621280d08a738e633d5998f  openspec/changes/align-stock-directory/evidence/release/recovery-03.txt
+056a78b930d5a51a9e1d238a95d0182467021b4b12087a3559c1813890113f2a  openspec/changes/align-stock-directory/evidence/release/recovery-04.txt
+2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf  openspec/changes/align-stock-directory/evidence/release/reverse.sha256
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  openspec/changes/archive/2026-12-30-fix-core-web-workflows/evidence/release/deployed.json
+
+a5b3acb09cab7dcda47e3513799ea5b580cbedcf a13736ab948de1a85325b59dd108f2eaa9dbbf9a test: 等待组合下拉框展开并核对保存的策略与版本
+a13736ab948de1a85325b59dd108f2eaa9dbbf9a 926455abf8874c4606466f4b774c7cb6608ce57d fix: 统一指标和研究结果展示，明确训练阶段、列表状态与 404 导航
+ 37 files changed, 1446 insertions(+), 262 deletions(-)
+926455abf8874c4606466f4b774c7cb6608ce57d
+git diff --check and script syntax verified

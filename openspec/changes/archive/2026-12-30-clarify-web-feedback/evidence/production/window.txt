@@ -1,0 +1,73 @@
+{"event": "current", "at": "2026-12-30T23:15:21.437808+08:00", "window": {"free": false, "busy": ["quantlab-chart-daily.service"], "next": "quantlab-chart-daily.timer", "seconds": 0, "db": [0, 0, 0, 0, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1601, "assets404": 0, "server5xx": 2, "critical5xx": 2, "nginxErrors": 0}}
+TimeoutStartUSec=3h 30min
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 23:15:01 CST
+ExecMainExitTimestamp=n/a
+SubState=start
+undispatched old created: 0
+held []
+
+{"event": "current", "at": "2026-12-30T23:17:15.976836+08:00", "window": {"free": false, "busy": [], "next": "quantlab-chart-history.timer", "seconds": 3168, "db": [0, 0, 0, 1, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1594, "assets404": 0, "server5xx": 0, "critical5xx": 0, "nginxErrors": 0}}
+TimeoutStartUSec=3h 30min
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 23:15:01 CST
+ExecMainExitTimestamp=Wed 2026-12-30 23:15:32 CST
+SubState=failed
+undispatched old created: 0
+held []
+last chart time/status ExecMainStatus=1
+ActiveState=failed
+lock check 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+
+{"event": "current", "at": "2026-12-30T23:17:30.123140+08:00", "window": {"free": false, "busy": [], "next": "quantlab-chart-history.timer", "seconds": 3154, "db": [0, 0, 0, 1, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1593, "assets404": 0, "server5xx": 0, "critical5xx": 0, "nginxErrors": 0}}
+TimeoutStartUSec=3h 30min
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 23:15:01 CST
+ExecMainExitTimestamp=Wed 2026-12-30 23:15:32 CST
+SubState=failed
+undispatched old created: 0
+held []
+quantlab_market_data|active|-|-|36|
+2026/12/30 23:15:10 dataset=cyq_perf complete=3 pending=0 failed=0
+2026/12/30 23:15:16 [redacted] complete=2 pending=1 failed=0
+2026/12/30 23:15:18 [redacted] complete=3 pending=0 failed=0
+2026/12/30 23:15:20 dataset=top_list complete=3 pending=0 failed=0
+2026/12/30 23:15:25 dataset=adj_factor complete=3 pending=0 failed=0
+2026/12/30 23:15:27 dataset=sw_daily complete=3 pending=0 failed=0
+2026/12/30 23:15:32 margin_detail: 1 recent trading dates are still pending
+
+{"event": "current", "at": "2026-12-30T23:18:27.496076+08:00", "window": {"free": false, "busy": [], "next": "quantlab-chart-history.timer", "seconds": 3097, "db": [0, 0, 0, 1, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1451, "assets404": 0, "server5xx": 0, "critical5xx": 0, "nginxErrors": 0}}
+TimeoutStartUSec=3h 30min
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 23:15:01 CST
+ExecMainExitTimestamp=Wed 2026-12-30 23:15:32 CST
+SubState=failed
+undispatched old created: 0
+held []
+samples [[0, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 1, 0, 0]]
+services ['quantlab-mcp.service']
+services status ['quantlab@backtest.service', 'quantlab@formula.service', 'quantlab@market.service']
+
+{"event": "current", "at": "2026-12-30T23:18:49.535008+08:00", "window": {"free": true, "busy": [], "next": "quantlab-chart-history.timer", "seconds": 3071, "db": [0, 0, 0, 0, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1300, "assets404": 0, "server5xx": 0, "critical5xx": 0, "nginxErrors": 0}}
+TimeoutStartUSec=3h 30min
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 23:15:01 CST
+ExecMainExitTimestamp=Wed 2026-12-30 23:15:32 CST
+SubState=failed
+undispatched old created: 0
+held []
+sample [0, 0, 0, 0, 0, 0]
+sample [0, 0, 0, 0, 0, 0]
+sample [0, 0, 0, 0, 0, 0]
+['coverage', 'stage', 'pool', 'start', 'elapsed', 'result']
+['coverage', 'stage', 'scan', 'start', 'elapsed', 'result']
+['coverage', 'warm', 'start', 'elapsed', 'missing']
+['coverage', 'stage', 'pool', 'start', 'elapsed', 'result']
+['coverage', 'stage', 'scan', 'start', 'elapsed', 'result']
+['coverage', 'warm', 'start', 'elapsed', 'missing']
+['coverage', 'stage', 'pool', 'start', 'elapsed', 'result']
+['coverage', 'stage', 'scan', 'start', 'elapsed', 'result']
+['coverage', 'warm', 'start', 'elapsed', 'missing']
+['coverage', 'stage', 'refresh', 'elapsed', 'result', 'next']
+current load ['1.49', '0.88', '0.69']
+

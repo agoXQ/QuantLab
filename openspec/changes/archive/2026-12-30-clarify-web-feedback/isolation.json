@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "change": "clarify-web-feedback",
+  "repos": {
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "clarify-web-feedback",
+          "generation": 1,
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE",
+          "branch": "codex/clarify-web-feedback-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/clarify-web-feedback"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+          "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+          "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1",
+          "run": 1
+        },
+        {
+          "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+          "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+          "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+          "generation": 1,
+          "path": "/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2",
+          "run": 2
+        },
+        {
+          "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+          "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+          "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+          "generation": 1,
+          "path": "/private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test3",
+          "run": 3
+        },
+        {
+          "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+          "tree": "e4e2c90bc51f5960c05035cd91551bd8ed4dc0db",
+          "digest": "db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c",
+          "generation": 1,
+          "path": "/private/tmp/ql-fb-retest-nhCYZZtv/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build4",
+          "run": 4
+        },
+        {
+          "commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+          "tree": "b5e7a6843cd1602820e0b9478c0069aa5dded10e",
+          "digest": "682d4444e9a24d8332ed99b48df687e71e7e2d82633ce8953d249044adaac08d",
+          "generation": 1,
+          "path": "/private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-test5",
+          "run": 5
+        },
+        {
+          "commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+          "tree": "b5e7a6843cd1602820e0b9478c0069aa5dded10e",
+          "digest": "682d4444e9a24d8332ed99b48df687e71e7e2d82633ce8953d249044adaac08d",
+          "generation": 1,
+          "path": "/private/tmp/ql-fb-retest-nhCYZZtv/final/QuantLab-FE-clarify-web-feedback-246c95518a-build6",
+          "run": 6
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+          "testRun": 5,
+          "buildRun": 6,
+          "testCommand": "set -e\nnpm ci --offline --no-fund --no-audit\nnpm run lint\nnode_modules/.bin/tsc --noEmit --pretty false\nnode_modules/.bin/vite build\nnpm run test:formula\nnode --test scripts/*.test.mjs\nQUANTLAB_BROWSER_URL=http://127.0.0.1:5318 node --test --test-concurrency=1 scripts/{loading,formula-library-state,not-found,training-records,research-language,metric-display,strategy-entry,strategy-version,formula-profile,diagnostics,workbench}.browser.mjs\nSIDEBAR_LIVE=http://127.0.0.1:63829 node --test --test-concurrency=2 scripts/{stock-navigation,stock-sidebar,stock-data}.browser.mjs\nTEST_URL=http://127.0.0.1:5318 node scripts/unified.browser.mjs\n独立补测、服务与环境变量见 evidence/retest/final/commands.md 和 evidence/retest/joint/commands.md",
+          "buildCommand": "set -ex\nnpm ci --offline --no-fund --no-audit\nnpm run build\nCOPYFILE_DISABLE=1 tar -czf quantlab-fe-246c9551.tar.gz -C dist .\nshasum -a 256 quantlab-fe-246c9551.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quantlab-fe-246c9551.tar.gz",
+          "artifact": "4fd9063e538d1496aaa5669f3fb0a37075d387d605ad54192958e66f3b1b556a",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "prod",
+          "guard": "mutex",
+          "attempt": "web-feedback-246c9551-01",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "evidence/production/deployed.json"
+        }
+      ]
+    }
+  }
+}

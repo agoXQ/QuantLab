@@ -1,0 +1,67 @@
+Wed Dec 30 12:42:09 UTC 2026 testRun=1 a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+QUANTLAB_BROWSER_URL=http://127.0.0.1:5317 node "/private/tmp/ql-acceptance-feedback-1230/g4/branches.mjs"
+job CREATED 已创建 cancel false retry false
+job QUEUED 排队中 cancel true retry false 37%
+job RUNNING 运行中 cancel true retry false 37%
+job COMPLETED 已完成 cancel false retry false
+job SUCCESS 已完成 cancel false retry false
+job FAILED 失败 cancel false retry true
+job CANCELLED 已取消 cancel false retry true
+job FUTURE 未知状态 cancel false retry false
+job null — cancel false retry false
+✔ 28-30 job details and permissions (6868.41675ms)
+history [
+  '已创建', '排队中',
+  '运行中', '已完成',
+  '已完成', '失败',
+  '已取消', '未知状态',
+  '—'
+]
+strategy summary statuses and no-report fallback verified
+workspace 45 样本4 2025-01-01 → 2025-02-01 已完成 · 看报告
+workspace 46 样本5 2025-01-01 → 2025-02-01 失败 · 看原因
+✔ 28-30 history, workspace, strategy summary (2645.834583ms)
+trade has 73 shares, no inferred side
+quantity/filled/target 90 73 调仓（目标 100 股）
+order tag BUY PENDING [ '买入', '待成交' ]
+order tag SELL FILLED [ '卖出', '已成交' ]
+order tag SHADOW REJECTED [ '未知方向', '已拒绝' ]
+order tag null CANCELED [ '—', '已取消' ]
+order tag BUY CANCELLED [ '买入', '已取消' ]
+order tag SELL SUCCESS [ '卖出', '未知状态' ]
+order tag SHADOW null [ '未知方向', '—' ]
+reason "entry:1" -> 第 1 批建仓
+reason "entry: 1" -> 第 1 批建仓
+reason "add:2" -> 第 2 批加仓
+reason "trim:1" -> 第 1 批减仓
+reason "entry" -> 建仓
+reason "add" -> 加仓
+reason "trim" -> 减仓
+reason "exit" -> 清仓
+reason "liquidate" -> 强制清仓
+reason "rebalance target=100" -> 调仓（目标 100 股）
+reason "rotate_out" -> 换股移出
+reason "trim:2 target=100" -> 第 2 批减仓（目标 100 股）
+reason "below_lot" -> 不足一手
+reason "no_price" -> 无报价
+reason "no_budget" -> 无可用预算
+reason "budget_gap" -> 超出预算
+reason "已选：原因 1" -> 已选：原因 1
+reason "my_pick" -> my_pick
+reason "memo: 1" -> memo: 1
+reason "new_action:2 target=100" -> 其他原因
+reason null -> —
+reason "" -> —
+reason "entry:1 altered" -> entry:1 altered
+detail BUY SELL missing and unknown directions, 4 signals, 4 fills, 23 order reasons verified
+editor BUY SELL missing and unknown directions, 4 signals, 4 fills, 23 order reasons verified
+✔ 29-33 exact order fields, signals and fills in both views (2221.936292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11764.181167
+exit=0

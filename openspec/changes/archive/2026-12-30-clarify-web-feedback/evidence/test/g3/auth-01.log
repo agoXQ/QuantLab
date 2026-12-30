@@ -1,0 +1,21 @@
+v26.9.0
+27 /formulas logout { reads: 1, visible: 'login', privateRows: 0 }
+✔ 27 | /formulas logout while pending (753.926875ms)
+27 /formulas switch { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /formulas switch while pending (685.14975ms)
+27 /formulas 403 { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /formulas 403 while pending (699.470541ms)
+27 /trainings logout { reads: 1, visible: 'login', privateRows: 0 }
+✔ 27 | /trainings logout while pending (647.474083ms)
+27 /trainings switch { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /trainings switch while pending (770.534083ms)
+27 /trainings 403 { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /trainings 403 while pending (765.558584ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4509.635958

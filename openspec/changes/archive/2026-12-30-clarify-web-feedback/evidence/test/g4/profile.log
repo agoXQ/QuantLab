@@ -1,0 +1,26 @@
+Wed Dec 30 12:43:30 UTC 2026 testRun=1 a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+QUANTLAB_BROWSER_URL=http://127.0.0.1:5317 node "/private/tmp/ql-acceptance-feedback-1230/g4/profile.mjs"
+✖ 35 panel forgets previous statistics after profile change (5917.414333ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6258.064792
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ 35 panel forgets previous statistics after profile change (5917.414333ms)
+  locator.click: Timeout 5500ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '解释公式', exact: true })
+
+      at /private/tmp/ql-acceptance-feedback-1230/g4/profile.mjs:37:21
+      at async TestContext.<anonymous> (/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/scripts/research-fixture.browser.mjs:88:7) {
+    log: [ "  - waiting for getByRole('button', { name: '解释公式', exact: true })" ],
+    name: 'TimeoutError'
+  }
+exit=1

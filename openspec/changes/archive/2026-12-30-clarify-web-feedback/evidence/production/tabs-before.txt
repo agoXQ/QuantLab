@@ -1,0 +1,8 @@
+Preflight navigation cancelled image
+{"ok":true,"cmd":"open","result":{"which":"live","h":"4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b","dim":[1254,1254,32],"docs":1}}
+{"ok":false,"cmd":"jump","error":"Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   [\n+     '/QuantLab_logo.jpg',\n+     'net::ERR_ABORTED'\n+   ]\n+ ]\n- []\n","errors":[["/QuantLab_logo.jpg","net::ERR_ABORTED"]]}
+
+After explicit decode and SHA recheck
+{"ok":true,"cmd":"open","result":{"which":"live","h":"4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b","dim":[1254,1254,32],"docs":1}}
+{"ok":true,"cmd":"jump","result":{"which":"live","target":"live","key":"assets/StrategyList-DEG4tBmK.js","sha":"e78db10f96f201a69952889dcbd3e2d1d7abe61d8858c5d8ce55a5dcbc59e775","entry":"4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b","spaLogo":[1254,1254,32],"refreshedLogo":[1254,1254,32],"logoSha":"8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8","navAborts":[],"singleDocument":true,"heading":"策略研究"}}
+

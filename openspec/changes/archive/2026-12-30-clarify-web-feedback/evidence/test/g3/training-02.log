@@ -1,0 +1,60 @@
+v26.9.0
+22 24 [
+  { page: '1', page_size: '8' },
+  { page: '1', page_size: '8', symbol: 'ABC' }
+] POST /trainings 1
+✔ 22 24 | zero unfiltered, whitespace not submitted, create training opportunities (1664.028792ms)
+before explicit query { only_win: 'true' } []
+23 { only_win: 'true' } => page1, 9 records
+before explicit query { symbol: 'ABC' } []
+23 { symbol: 'ABC' } => page1, 9 records
+before explicit query { source_strategy_id: '7' } []
+23 { source_strategy_id: '7' } => page1, 9 records
+before explicit query { start_date: '2025-01-01', end_date: '2025-02-01' } [
+  {
+    page: '1',
+    page_size: '8',
+    start_date: '2025-01-01',
+    end_date: '2025-02-01'
+  }
+]
+✖ 23 24 | reset each filter from page 2 to 1, accurate total and outcome (2598.154084ms)
+25 26 [
+  { page: '1', page_size: '8' },
+  { page: '1', page_size: '8', symbol: 'SLOW' },
+  { page: '1', page_size: '8', symbol: 'FAST' },
+  { page: '1', page_size: '8', symbol: 'FAIL' },
+  { page: '1', page_size: '8', symbol: 'FAIL' },
+  { page: '1', page_size: '8', symbol: 'FAIL' }
+]
+✔ 25 26 | stale empty hidden, slow empty loses to new result, retry preserves submitted query (2981.823958ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7457.549125
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ 23 24 | reset each filter from page 2 to 1, accurate total and outcome (2598.154084ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  6 !== 5
+
+      at file:///private/tmp/ql-acceptance-feedback-1230/g3/extra-training-diagnostic.mjs:90:76
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async TestContext.<anonymous> (file:///private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

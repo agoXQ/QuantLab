@@ -1,0 +1,42 @@
+
+added 290 packages in 3s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✖ 2.1 equal desktop panels and accessible chart panes (2022.362291ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2705.853834
+
+✖ failing tests:
+
+test at scripts/stock-sidebar.browser.mjs:314:1
+✖ 2.1 equal desktop panels and accessible chart panes (2022.362291ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> (file:///private/tmp/ql-fb-retest-nhCYZZtv/baseline-926455ab/scripts/stock-sidebar.browser.mjs:365:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+exit=1

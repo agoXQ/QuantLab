@@ -1,0 +1,177 @@
++zsh:10> node --test '--test-concurrency=1' scripts/formula-library-state.browser.mjs scripts/training-records.browser.mjs
+✔ empty personal and public libraries have separate guidance (1655.629542ms)
+✔ keyword, category, reset and late results stay in the active library (2350.429541ms)
+✔ local drafts and compatible examples remain separate (1186.719791ms)
+✔ public examples failure is not an empty result and retries independently (2148.181708ms)
+✔ public functions failure is not an empty result and retries independently (774.76075ms)
+✔ delete last page, failed refresh, retry and restore nearest page (2202.743375ms)
+✔ deleting the only formula does not suggest clearing filters (1622.089875ms)
+✔ library outage retains matching drafts and retry keeps the criteria (1335.151875ms)
+✔ forbidden refetch hides cached data and local drafts (1214.978542ms)
+✔ expired session redirects without presenting an empty library (658.137541ms)
+✔ switch accounts during request never mixes drafts or rows (706.793416ms)
+✔ offline search waits and resumes with the new criteria (1423.73525ms)
+✔ training-filter (2228.812292ms)
+✔ training-failure (2797.32275ms)
+✔ training-late (1386.624541ms)
+✔ training-pagination (1360.101459ms)
+✔ training-refresh (4351.186458ms)
+✔ training-account (1434.825584ms)
+✔ training-expired (708.159291ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31996.052
++zsh:11> node --test '--test-concurrency=1' /private/tmp/ql-fb-retest-nhCYZZtv/final/fixtures/g3/extra-formula-final.mjs /private/tmp/ql-fb-retest-nhCYZZtv/final/fixtures/g3/extra-training-final.mjs /private/tmp/ql-fb-retest-nhCYZZtv/final/fixtures/g3/extra-auth.mjs /private/tmp/ql-fb-retest-nhCYZZtv/final/fixtures/g3/extra-sources.mjs
+27 /formulas logout { reads: 1, visible: 'login', privateRows: 0 }
+✔ 27 | /formulas logout while pending (760.82725ms)
+27 /formulas switch { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /formulas switch while pending (718.171208ms)
+27 /formulas 403 { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /formulas 403 while pending (765.776834ms)
+27 /trainings logout { reads: 1, visible: 'login', privateRows: 0 }
+✔ 27 | /trainings logout while pending (666.92ms)
+27 /trainings switch { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /trainings switch while pending (767.789667ms)
+27 /trainings 403 { reads: 2, visible: '乙', privateRows: 0 }
+✔ 27 | /trainings 403 while pending (834.324042ms)
+17/18 { deletes: 1, posts: 0, empty: '暂无公开公式或可用示例' }
+✔ 17 18 | genuine empty, whitespace, single deletion, opening create exactly once (1869.836667ms)
+19 { limit: '5', offset: '0', scope: 'mine', q: '查无' } => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'mine',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => mine 1/2, 6 total
+✔ 19 | 我的公式 keyword, category and combined filters from page two (2254.800125ms)
+19 { limit: '5', offset: '0', scope: 'public', q: '查无' } => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+19 {
+  limit: '5',
+  offset: '0',
+  scope: 'public',
+  q: '查无',
+  rule_type: 'buy_rule'
+} => public 1/2, 6 total
+✔ 19 | 公式广场 keyword, category and combined filters from page two (2253.7595ms)
+21 {
+  deleted: 1,
+  tail: [
+    {
+      limit: '5',
+      offset: '10',
+      scope: 'mine',
+      q: '回切',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '5',
+      scope: 'mine',
+      q: '回切',
+      rule_type: 'stock_select'
+    }
+  ],
+  page: '2/2',
+  emptyFlashes: 0
+}
+✔ 21 | remove only row on filtered third page, withhold corrected page and observe no empty flash (1664.751917ms)
+20 25 26 {
+  samples: 1,
+  functions: 1,
+  urls: [
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '科技',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '不存在',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '慢',
+      rule_type: 'stock_select'
+    },
+    {
+      limit: '5',
+      offset: '0',
+      scope: 'public',
+      q: '广场',
+      rule_type: 'stock_select'
+    }
+  ],
+  stable: '科技广场 选股'
+}
+✔ 20 25 26 | public outage keeps matching examples, retry only that source, canceled response never wins (2075.043459ms)
+20 26 examples { examples: 2, functions: 1, remote: 4 } => { examples: 3, functions: 1, remote: 4 }
+✔ 20 26 | cloud remains visible while examples fails, retry isolates source (2522.062208ms)
+20 26 functions { examples: 1, functions: 1, remote: 4 } => { examples: 1, functions: 2, remote: 4 }
+✔ 20 26 | cloud remains visible while functions fails, retry isolates source (1411.448667ms)
+27 /formulas 乙 has 1 authorized row, no old dialog
+✔ 27 | open formula editor cleared at account switch (1484.92925ms)
+27 /trainings 乙 has 1 authorized row, no old dialog
+✔ 27 | open training details cleared at account switch (1609.315958ms)
+22 24 [
+  { page: '1', page_size: '8' },
+  { page: '1', page_size: '8', symbol: 'ABC' }
+] POST /trainings 1
+✔ 22 24 | zero unfiltered, whitespace not submitted, create training opportunities (1696.872667ms)
+23 { only_win: 'true' } => page1, 9 records
+23 { symbol: 'ABC' } => page1, 9 records
+23 { source_strategy_id: '7' } => page1, 9 records
+23 { start_date: '2025-02-02', end_date: '2025-02-10' } => page1, 9 records
+✔ 23 24 | reset each filter from page 2 to 1, accurate total and outcome (3244.696542ms)
+25 26 [
+  { page: '1', page_size: '8' },
+  { page: '1', page_size: '8', symbol: 'SLOW' },
+  { page: '1', page_size: '8', symbol: 'FAST' },
+  { page: '1', page_size: '8', symbol: 'FAIL' },
+  { page: '1', page_size: '8', symbol: 'FAIL' },
+  { page: '1', page_size: '8', symbol: 'FAIL' }
+]
+✔ 25 26 | stale empty hidden, slow empty loses to new result, retry preserves submitted query (3141.293ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33100.596792
+
+exit=0

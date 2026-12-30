@@ -1,0 +1,256 @@
+
+added 290 packages in 2s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 5654 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.95 kB │ gzip:   0.56 kB
+dist/assets/Settings-CMKImr_N.css                          0.69 kB │ gzip:   0.40 kB
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css            0.77 kB │ gzip:   0.33 kB
+dist/assets/Guide-C0lJj3gf.css                             1.20 kB │ gzip:   0.57 kB
+dist/assets/Monitor-Bb6ls2aE.css                           1.48 kB │ gzip:   0.69 kB
+dist/assets/TrainingKLineChart-BYnWR-pE.css                1.57 kB │ gzip:   0.62 kB
+dist/assets/ChartWorkspace-Ujjozx_G.css                    1.62 kB │ gzip:   0.74 kB
+dist/assets/Forward-BQbrsSUq.css                           2.54 kB │ gzip:   0.98 kB
+dist/assets/research-BRZMT_nO.css                          2.99 kB │ gzip:   1.06 kB
+dist/assets/hub-Ct8MU2Kd.css                               3.64 kB │ gzip:   1.24 kB
+dist/assets/Admin-zoRhUiCE.css                             4.00 kB │ gzip:   1.41 kB
+dist/assets/accessLabels-DSEzS2lW.css                      4.30 kB │ gzip:   1.36 kB
+dist/assets/Trainings-Cp0_mFKB.css                         8.42 kB │ gzip:   2.57 kB
+dist/assets/workbench-U5qGTqtT.css                        11.37 kB │ gzip:   3.14 kB
+dist/assets/MarketCenter-B589YIGC.css                     11.68 kB │ gzip:   2.94 kB
+dist/assets/index-CdDqX4ip.css                            17.59 kB │ gzip:   4.05 kB
+dist/assets/StockBoard-DNKqF9we.css                       17.83 kB │ gzip:   4.24 kB
+dist/assets/maExample-Cm4nDvKQ.js                          0.08 kB │ gzip:   0.10 kB
+dist/assets/queryDisplay-C_qwhjIz.js                       0.19 kB │ gzip:   0.15 kB
+dist/assets/RouteButton-C4VA3zxS.js                        0.25 kB │ gzip:   0.21 kB
+dist/assets/ranking-Bkk-SjNS.js                            0.28 kB │ gzip:   0.16 kB
+dist/assets/profile-Cn5BjgIJ.js                            0.29 kB │ gzip:   0.25 kB
+dist/assets/MobileSection-jMm1A06w.js                      0.45 kB │ gzip:   0.29 kB
+dist/assets/ResearchActions-BU7SV2ep.js                    0.51 kB │ gzip:   0.36 kB
+dist/assets/MetricCard-D0GzOkqp.js                         0.52 kB │ gzip:   0.35 kB
+dist/assets/researchHub-CxqI48OW.js                        0.55 kB │ gzip:   0.32 kB
+dist/assets/research-CrGxbnX1.js                           0.60 kB │ gzip:   0.32 kB
+dist/assets/NotFound-BcJS0NfR.js                           0.63 kB │ gzip:   0.44 kB
+dist/assets/FormulaDataNotices-CHZJ5QX9.js                 0.63 kB │ gzip:   0.47 kB
+dist/assets/MetricValue-CIAr6PNH.js                        0.71 kB │ gzip:   0.47 kB
+dist/assets/AccessPage-CnB0yKsL.js                         0.72 kB │ gzip:   0.41 kB
+dist/assets/ResponsiveStatistic-CQWFMoo2.js                0.78 kB │ gzip:   0.47 kB
+dist/assets/portfolio-DUZrFQVG.js                          0.82 kB │ gzip:   0.34 kB
+dist/assets/strategy-CaidN6IU.js                           1.04 kB │ gzip:   0.37 kB
+dist/assets/LoadState-B62WvG5J.js                          1.07 kB │ gzip:   0.61 kB
+dist/assets/stocks-l_JTcSGl.js                             1.09 kB │ gzip:   0.65 kB
+dist/assets/useInfiniteQuery-CWQeQN54.js                   1.12 kB │ gzip:   0.47 kB
+dist/assets/WorkbenchCurve-C7hE2DLy.js                     1.19 kB │ gzip:   0.81 kB
+dist/assets/Welcome-CoN-hsek.js                            1.20 kB │ gzip:   0.73 kB
+dist/assets/backtest-CzHLLySV.js                           1.20 kB │ gzip:   0.56 kB
+dist/assets/VersionReview-B6tBXB1Q.js                      1.20 kB │ gzip:   0.79 kB
+dist/assets/ruleTypes-c8_52OZQ.js                          1.33 kB │ gzip:   0.58 kB
+dist/assets/accessLabels-CAeFpFCc.js                       1.38 kB │ gzip:   0.80 kB
+dist/assets/EquityChart-CYj8sNcv.js                        1.41 kB │ gzip:   0.78 kB
+dist/assets/marketDashboard-kPdvXtjh.js                    1.53 kB │ gzip:   0.74 kB
+dist/assets/LessonCards-krBOaDGC.js                        1.53 kB │ gzip:   0.98 kB
+dist/assets/formula-DRWvBlaL.js                            1.69 kB │ gzip:   0.81 kB
+dist/assets/market-Bsa06hJg.js                             1.78 kB │ gzip:   0.84 kB
+dist/assets/backtestLabels-4pDtVbdy.js                     2.14 kB │ gzip:   1.33 kB
+dist/assets/useMutation-DQXR_yk6.js                        2.24 kB │ gzip:   0.93 kB
+dist/assets/Grafana-D4Wv-Wxi.js                            2.34 kB │ gzip:   1.43 kB
+dist/assets/watchlist-CVWLFjer.js                          2.74 kB │ gzip:   1.37 kB
+dist/assets/community-CgazGisR.js                          2.84 kB │ gzip:   1.14 kB
+dist/assets/BreadthTrend-T_OL1rFq.js                       2.94 kB │ gzip:   1.72 kB
+dist/assets/QuotaAdmin-DnsnqNiT.js                         3.18 kB │ gzip:   1.67 kB
+dist/assets/formula-DifALpzy.js                            3.37 kB │ gzip:   1.50 kB
+dist/assets/replayMigration-oBZIh3Kj.js                    3.39 kB │ gzip:   1.85 kB
+dist/assets/Admin-DKidHfY5.js                              3.41 kB │ gzip:   1.67 kB
+dist/assets/Authorize-fXwnVywm.js                          3.63 kB │ gzip:   1.98 kB
+dist/assets/Profile-CCO9O6vF.js                            3.64 kB │ gzip:   1.84 kB
+dist/assets/Confirm-CR27UQat.js                            4.38 kB │ gzip:   2.22 kB
+dist/assets/TrainingIndicatorChart-DfArESOH.js             4.57 kB │ gzip:   2.25 kB
+dist/assets/BacktestCreate-Db1nreAb.js                     5.31 kB │ gzip:   2.65 kB
+dist/assets/Logs-B4yK6ZFP.js                               5.75 kB │ gzip:   2.53 kB
+dist/assets/Rankings-MsxTmmM5.js                           5.82 kB │ gzip:   2.25 kB
+dist/assets/CommunityDetail-Cu-Aj-0O.js                    6.07 kB │ gzip:   2.64 kB
+dist/assets/Community-C_AjDqqU.js                          6.43 kB │ gzip:   2.78 kB
+dist/assets/CommunityReactions-Dhxw9nYj.js                 6.48 kB │ gzip:   2.98 kB
+dist/assets/DslReferencePanel-CWA2ETjO.js                  6.78 kB │ gzip:   3.17 kB
+dist/assets/PortfolioDetail-DGSQf9WA.js                    6.87 kB │ gzip:   3.18 kB
+dist/assets/Learn-OeVVV9EE.js                              6.97 kB │ gzip:   3.08 kB
+dist/assets/Guide-C8VfNYjE.js                              6.98 kB │ gzip:   3.46 kB
+dist/assets/PortfolioEditor-CukqDeay.js                    7.72 kB │ gzip:   3.61 kB
+dist/assets/FormulaSandbox-Cqvqp2RT.js                     8.00 kB │ gzip:   3.41 kB
+dist/assets/TrainingRecordDetail-C26p2KCX.js               8.48 kB │ gzip:   3.23 kB
+dist/assets/CommunityPublishModal-CbGcDyWs.js              9.79 kB │ gzip:   3.95 kB
+dist/assets/Dashboard-BNQQFKfO.js                         10.15 kB │ gzip:   4.17 kB
+dist/assets/FormulaWorkshop-BWgTv7DT.js                   11.08 kB │ gzip:   4.82 kB
+dist/assets/FormulaEditor-CPL_SjdX.js                     12.37 kB │ gzip:   4.85 kB
+dist/assets/Settings-BqpXJDOt.js                          12.80 kB │ gzip:   5.29 kB
+dist/assets/Monitor-CnP18zdK.js                           15.12 kB │ gzip:   5.53 kB
+dist/assets/Forward-C_y1S-i0.js                           16.14 kB │ gzip:   6.46 kB
+dist/assets/ChartWorkspace-BZA2m8f1.js                    16.21 kB │ gzip:   7.30 kB
+dist/assets/StrategyDetail-ByNnxdWs.js                    16.61 kB │ gzip:   6.15 kB
+dist/assets/StrategyList-oAw88vid.js                      16.88 kB │ gzip:   7.21 kB
+dist/assets/BacktestDetail-CJJwl7z_.js                    17.75 kB │ gzip:   6.15 kB
+dist/assets/workbench-BUQIGmMd.js                         24.75 kB │ gzip:   9.85 kB
+dist/assets/FormulaScreener-LGcTxJ7l.js                   30.41 kB │ gzip:  12.22 kB
+dist/assets/TrainingKLineChart-D2HBJ9XB.js                32.22 kB │ gzip:  12.21 kB
+dist/assets/MarketCenter-DT92U83J.js                      34.76 kB │ gzip:  11.26 kB
+dist/assets/StrategyEditor-CCMRQIak.js                    38.07 kB │ gzip:  14.91 kB
+dist/assets/Trainings-BNQ9hS_U.js                         47.23 kB │ gzip:  15.76 kB
+dist/assets/StockBoard-DnirZxiX.js                        60.19 kB │ gzip:  22.60 kB
+dist/assets/lightweight-charts.production-Cyin9Ist.js    181.67 kB │ gzip:  58.54 kB
+dist/assets/index-DdkPJQfk.js                            212.72 kB │ gzip:  74.02 kB
+dist/assets/codemirror-D4ETpFPT.js                       407.93 kB │ gzip: 132.97 kB
+dist/assets/echarts-o7EJltfS.js                        1,135.01 kB │ gzip: 380.52 kB
+dist/assets/antd-DQB0YuUS.js                           1,394.17 kB │ gzip: 427.80 kB
+✓ built in 4.01s
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (0.394917ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.08175ms)
+✔ formula editors expose the one supported execution profile without a selector (0.302292ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.792792
+✔ task, order and direction vocabularies stay separate (1.264583ms)
+✔ unknown values retain their raw code and missing values carry no color (3.382458ms)
+✔ order reasons distinguish batches, targets and existing signal or budget decisions (0.180125ms)
+✔ incomplete or free text reasons stay intact, unknown protocol values are inspectable (0.322333ms)
+✔ 1.1 ordered unique panes, old preference and explicit zero (1.1655ms)
+✔ 1.2 classic sample (0.873166ms)
+✔ 2.1 frozen breakout, relative volume and efficiency (0.268583ms)
+✔ 2.2 volatility rank, spread and drawdown (1.135ms)
+✔ 3.2 context invalidation and missing points (0.315292ms)
+✔ 3.4 market breadth and relative (0.096125ms)
+✔ 3.5 flow and percentiles (0.190583ms)
+✔ 3.6 sector flow and sentiment (0.079ms)
+✔ 4.2 chips, winner, margin (0.099459ms)
+✔ 4.3 sparse events (0.192916ms)
+✔ 4.4 catalogue coverage (0.1375ms)
+✔ unchanged recursive values after prepending history (1.993ms)
+✔ compare only completed reports and show limitations (0.62825ms)
+✔ repreview can only prepare an instruction for the selected pair (0.497042ms)
+✔ Backtests uses shared failure and progress presentation (0.378541ms)
+✔ BacktestDetail uses shared failure and progress presentation (0.098834ms)
+✔ post verification is not completed (0.145583ms)
+✔ cancellation has no failure guidance (0.036583ms)
+✔ includes changed input interval (0.062375ms)
+✔ formula failures require a correction before preview (0.041792ms)
+✔ diagnostics and settlement compose into one quota field (21.746042ms)
+✔ cached and locally saved retired expressions are not offered (0.940791ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.176375ms)
+✔ formula editors expose the one supported execution profile without a selector (0.680291ms)
+✔ production includes paper trading without shell configuration (35.686833ms)
+✔ production rejects "false" (23.6505ms)
+✔ production rejects "" (15.206041ms)
+✔ baseline (71.631625ms)
+✔ new account (68.178875ms)
+✔ missing day (58.4355ms)
+✔ changed history (61.228917ms)
+✔ account removed (95.170833ms)
+✔ verify built pages and fail closed on blank SPA fallback (9076.427042ms)
+✔ control DTO preserves IDs and unknowns (32.321833ms)
+✔ drawdown is an unsigned percentage, without clipping (0.5955ms)
+✔ distinguish omitted scalar zero, rounded zero, and invalid values (0.115667ms)
+✔ single pane 160 / 36 (0.420084ms)
+✔ single pane 216.5 / 64.2 (0.050959ms)
+✔ single pane 709 / 32 (0.039125ms)
+✔ volume axis keeps small counts and abbreviates large values (0.056458ms)
+✔ double pane fit at 446px with 26, 27 and 28px headers (0.224708ms)
+✔ double pane fit at 448px with 26, 27 and 28px headers (0.068292ms)
+✔ double pane fit at 452px with 26, 27 and 28px headers (0.053916ms)
+✔ fractional pixels never overstate available height or understate a wrapped header (1.544666ms)
+✔ resizing distributes extra space to the price and indicator panes (0.0845ms)
+✔ a short chart scrolls outside only if even one complete pane would be clipped (0.093708ms)
+✔ waits for usable measurements and leaves zero or one indicator to the existing layout (0.05575ms)
+✔ frame and reverse drag (1.282458ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.145875ms)
+✔ clamp a captured drag outside either chart edge (0.092708ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.107791ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.140084ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.197958ms)
+✔ Daoshare identifies official adjustments without invented coverage (0.079958ms)
+✔ preview, watchlist and all use separate click-to-paint limits (0.127792ms)
+✔ first request (1.042792ms)
+✔ refresh (0.077041ms)
+✔ retry (0.03625ms)
+✔ offline (0.034167ms)
+✔ failure (0.037166ms)
+✔ success (0.026833ms)
+✔ report distinguishes two annualizations and two win rates (0.693292ms)
+✔ 1.1 ordered pool, active conditions only (2.501ms)
+✔ 4.1 drafts win and activity precedes completion (0.170667ms)
+✔ both pages show scheduling (0.739959ms)
+✔ delay is explicit and unknown estimate is not zero (0.237084ms)
+✔ MA diagnostic keeps lexer byte offsets, editor offsets and visible columns distinct (0.857292ms)
+✔ untrusted or missing positions do not produce line numbers or an editor highlight (0.3665ms)
+✔ only the current user, source and latest run or history entry can restore (0.330708ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (1.3035ms)
+✔ 3.2 only effective conditions are compared (0.990625ms)
+✔ MCP settlement is not inferred from submission (0.432ms)
+(node:94045) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (0.759ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (1.164958ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (0.6995ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.357708ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (2.186ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.498416ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (0.659875ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (0.774792ms)
+✔ 4.2 BOLL validates decimal text before converting (0.156ms)
+✔ 4.2 corrupted values affect only one selection or group (0.441667ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (1.936ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (0.187667ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (0.634375ms)
+✔ preserve date and unique order across overlapping pages (0.242416ms)
+✔ complete row capacity respects exact boundaries (0.10275ms)
+✔ pages preserve the first visible stock and clamp short lists (0.460792ms)
+✔ derive progress from the server stage, including last day and missing start (0.347208ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.077083ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.329958ms)
+✔ both numeric and string terminal statuses finish training (0.066583ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (0.627ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.102791ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.091916ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.095584ms)
+✔ strategy version labels keep IDs distinct and names intact (0.466ms)
+✔ 1.1 navigation and retained filters (1.13025ms)
+✔ 1.3 public boundary, last page and empty (0.227459ms)
+✔ 1.4 matching slot only and no mutation (0.125708ms)
+✔ 2.3 exact allocation (0.56625ms)
+✔ 2.5 version-specific cards (0.108708ms)
+✔ 3.1 late running event cannot replace finished job (0.066958ms)
+✔ 3.2 selection and comparability (0.0665ms)
+✔ 1.1 policy round trip (1.153667ms)
+✔ 1.1 reject invalid inputs (0.204084ms)
+✔ 2.1 no fabricated returns (0.073542ms)
+✔ 2.2 align dates, no filling gaps (0.114541ms)
+✔ templates isolate users, dates and fields (0.363916ms)
+ℹ tests 113
+ℹ suites 0
+ℹ pass 113
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9257.124792
+
+exit=0

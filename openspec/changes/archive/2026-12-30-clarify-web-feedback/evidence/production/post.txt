@@ -1,0 +1,24 @@
+published /var/www/quantlab/releases/web-feedback-246c9551-01 [64514, 2524947] 1541 8cc0590083a7b8b382307ca6b36cee8bcc3221a6a6b06e1a67118b6d5165baef
+rollback /var/www/quantlab/releases/web-feedback-246c9551-01-back [64514, 2525074] 1541 6fc0aef1717dd6a3d00ecfe065431c5e7f2e293b1a2d1b2648e0d24352dd7070
+live /opt/quantlab/backups/web-feedback-246c9551-01/web [64514, 1330961] 1475 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+live /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback [64514, 2520352] 1475 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+{"event": "POST", "at": "2026-12-30T23:36:45.764711+08:00", "digest": "4760ace11d23c745011a6b4a67b3aa8e6120750e7c778a3972cc098dd7d8b47b", "web": "/var/www/quantlab/releases/web-feedback-246c9551-01", "stageAbsent": true, "held": [], "origin": {"/": 5, "/healthz": 1, "/api/v1/dashboard/metrics": 4, "/api/v1/forward/seasons": 2, "/QuantLab_logo.jpg": 1, "/assets/StrategyList-DEG4tBmK.js": 0, "/assets/antd-DQB0YuUS.js": 3, "/assets/codemirror-D4ETpFPT.js": 1, "/assets/index-COBdYcYk.js": 1, "/assets/index-CdDqX4ip.css": 0, "/assets/StrategyList-CyY4MPCx.js": 0, "/assets/index-BvnPNO_Q.js": 1}, "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}
+
+2026-12-30T23:36:16.434759+08:00
+/ 200 text/html 0
+index 4034da7bafacca61699d70760a10d8daaad85db3a0bc71949ed2b0149b406909
+/healthz 200 application/json; charset=utf-8 0
+status=ok
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8 0
+code=0 today_backtests present
+/api/v1/forward/seasons 200 application/json; charset=utf-8 0
+code=0 
+
+0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=0add5fac1b8d53e079023f3e52d281ad8282930b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+
+926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=246c95518a66d9568f3b8a589d6cc3a20efabb9e reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+

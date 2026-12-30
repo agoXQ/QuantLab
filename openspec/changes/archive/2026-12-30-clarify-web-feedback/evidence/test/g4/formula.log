@@ -1,0 +1,25 @@
+Wed Dec 30 12:42:56 UTC 2026 testRun=1 a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+QUANTLAB_BROWSER_URL=http://127.0.0.1:5317 node "/private/tmp/ql-acceptance-feedback-1230/g4/formula.mjs"
+MA(CLOSE,5) > MA(CLOSE,20) FILTER => 使用 1 种函数（MA） 筛选 CLOSE
+MA(CLOSE,5) > REF(CLOSE,1) SIGNAL => 使用 2 种函数（MA、REF） 信号 CLOSE
+CLOSE > OPEN SORT => 使用 0 种函数 排序 CLOSE OPEN
+WEEK(CLOSE) VALUE => 使用 1 种函数（WEEK） 数值 CLOSE WEEK · W
+CLOSE X_UNCLASSIFIED => 使用 0 种函数 未知类别 CLOSE
+MA(CLOSE,) 缺少周期
+✔ 34–36 library (1592.658125ms)
+MA(CLOSE,5) > MA(CLOSE,20) FILTER => 使用 1 种函数（MA） 筛选 CLOSE
+MA(CLOSE,5) > REF(CLOSE,1) SIGNAL => 使用 2 种函数（MA、REF） 信号 CLOSE
+CLOSE > OPEN SORT => 使用 0 种函数 排序 CLOSE OPEN
+WEEK(CLOSE) VALUE => 使用 1 种函数（WEEK） 数值 CLOSE WEEK · W
+CLOSE X_UNCLASSIFIED => 使用 0 种函数 未知类别 CLOSE
+MA(CLOSE,) 缺少周期
+✔ 34–36 rule (1162.799042ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2781.7375
+exit=0

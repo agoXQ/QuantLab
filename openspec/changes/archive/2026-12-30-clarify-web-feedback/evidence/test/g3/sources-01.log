@@ -1,0 +1,17 @@
+v26.9.0
+20 26 examples { examples: 2, functions: 1, remote: 4 } => { examples: 3, functions: 1, remote: 4 }
+✔ 20 26 | cloud remains visible while examples fails, retry isolates source (2482.355792ms)
+20 26 functions { examples: 1, functions: 1, remote: 4 } => { examples: 1, functions: 2, remote: 4 }
+✔ 20 26 | cloud remains visible while functions fails, retry isolates source (1165.92ms)
+27 /formulas 乙 has 1 authorized row, no old dialog
+✔ 27 | open formula editor cleared at account switch (1297.557208ms)
+27 /trainings 乙 has 1 authorized row, no old dialog
+✔ 27 | open training details cleared at account switch (1452.864583ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6655.336209

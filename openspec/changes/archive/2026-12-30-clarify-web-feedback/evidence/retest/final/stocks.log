@@ -1,0 +1,52 @@
+✔ 2.4 original daily and all eight /series routes, same-stock failure retains last chart (1846.290917ms)
+✔ 4.1 / 4.2 draft cancellation, field rejection, persistence, reset and denied storage (4069.851125ms)
+✔ 3.3 / 3.4 360 px single and five share data, keep gaps, retry only timed-out day and resume pre-adjusted day (1589.133166ms)
+✔ 3.4 403, 429, missing calendar and timeout have independent recovery controls (1760.609708ms)
+✔ 2.4 pending raw day cannot displace later post-adjusted month and stock change drops the old chart (1244.280916ms)
+✔ 2.4 continuation carries fixed basis, conflict never merges, retry only reads the same earlier page (1381.542666ms)
+✔ 3.4 selected historical day, separate five-day upper bound, switch during a pending minute (1630.910458ms)
+Port 5173 is in use, trying another one...
+✔ 1.3 unopened drawer and first/last row at 9 (2290.446875ms)
+✔ 1.3 unopened drawer and first/last row at 12 (2261.24075ms)
+✔ 1.4 directory and back retain actual scope, query and date (1007.083375ms)
+✔ 1.5 single PageDown starts exactly one move (1112.719292ms)
+✔ 1.3 first, last, singleton and missing code (1818.164041ms)
+✔ 1.3 resize during a move re-centers target without a second step (1503.874959ms)
+✔ 1.4 private order and date guest (1115.965167ms)
+✔ 1.4 private order and date account (1397.351792ms)
+✔ 1.4 private order and date screen (1263.865292ms)
+✔ 1.4 sector and ranking keep their origin with full-market order (2108.391292ms)
+✔ 1.5 keyboard event guards, de-duplication, failure and retry (2159.297209ms)
+✔ 1.5 late B cannot replace C loading (1342.451125ms)
+✔ 1.5 late B cannot replace C success (1439.925334ms)
+✔ 1.5 late B cannot replace C empty (1368.767958ms)
+✔ 1.5 late B cannot replace C error (1318.862833ms)
+✔ 1.4 manual watchlist survives guest-to-member shell change without market fallback (1711.897667ms)
+✔ 1.1 directory pagination, search, guest and account isolation (1788.8305ms)
+✔ 1.2 selected row, filters, folding and chart resize (2078.626584ms)
+✔ 1.3 keep source, date, page and cache across switches (1481.197792ms)
+✔ 1.4 independent retries and late results (2202.246709ms)
+✔ 1.5 mobile touch, escape, keyboard and width (4009.194959ms)
+1366 768 1 0 10 0
+1440 900 0 0 13 0
+1920 1080 1 0 16 0
+1366 768 4 0 10 0
+✔ 2.1 equal desktop panels and accessible chart panes (1976.297916ms)
+full rows [ 10, 13, 16, 10 ]
+✔ 2.2 complete rows through resizing and paging (1961.958542ms)
+✔ 2.3 signed-in short list, errors, folding and compact fallback (2955.52825ms)
+✔ numeric pages jump directly, validate input, and ignore stale responses (1717.840917ms)
+✔ mobile pager stays in the drawer and keeps page after selection (2124.285125ms)
+✔ live securities through gateway, market and postgres (2441.605667ms)
+✔ watchlist pages are local and shrink to the last available page (1821.054375ms)
+✔ a smaller market refreshes a cached last page (1585.55125ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42761.977875
+
+exit=0

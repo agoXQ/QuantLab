@@ -1,0 +1,70 @@
+clarify-web-feedback 2026-12-30 Asia/Shanghai
+QuantLab-FE retained-v1 generation 1
+HEAD / reviewed = a5b3acb09cab7dcda47e3513799ea5b580cbedcf
+base = 926455abf8874c4606466f4b774c7cb6608ce57d
+tree = e4e2c90bc51f5960c05035cd91551bd8ed4dc0db
+diff SHA-256 = db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c
+$ python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit a5b3acb09cab7dcda47e3513799ea5b580cbedcf --path /private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+{"commit":"a5b3acb09cab7dcda47e3513799ea5b580cbedcf","tree":"e4e2c90bc51f5960c05035cd91551bd8ed4dc0db","digest":"db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c","generation":1,"path":"/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1","run":1,"effective":{"commit":"aec43e9425fa97f872671ddb2550934c59af1e2c","profile":"retained-v1","release":"v1.0.0"}}
+$ python3 /Users/agoxq/Documents/Project/QuantLab/scripts/devflow.py candidate --action export --commit a5b3acb09cab7dcda47e3513799ea5b580cbedcf --path /private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2 --root /Users/agoxq/.codex/worktrees/ql-feedback-1230/QuantLab-FE --change clarify-web-feedback --change-root /Users/agoxq/Documents/Project/QuantLab --json
+{"commit":"a5b3acb09cab7dcda47e3513799ea5b580cbedcf","tree":"e4e2c90bc51f5960c05035cd91551bd8ed4dc0db","digest":"db9e5f5bf4429b51d7cdc4f78939aae79d89286aafd053fb01a264c2dedd667c","generation":1,"path":"/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2","run":2,"effective":{"commit":"aec43e9425fa97f872671ddb2550934c59af1e2c","profile":"retained-v1","release":"v1.0.0"}}
+
+Before install (test run 1)
+$ diff -qr . /private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2 && test ! -e .git && shasum -a 256 package-lock.json
+exit=0
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+$ npm ci --offline --no-fund --no-audit
+exit=0, 290 packages, warnings for esbuild and fsevents install scripts as in build.log
+$ node_modules/.bin/vite --host 127.0.0.1 --port 5317 --strictPort
+http://127.0.0.1:5317/
+$ node_modules/.bin/vite preview --host 127.0.0.1 --port 5318 --strictPort
+http://127.0.0.1:5318/
+
+Git tree and package integrity
+$ python3 - <<'PY'
+from pathlib import Path
+from hashlib import sha1,sha256
+import subprocess
+rev='a5b3acb09cab7dcda47e3513799ea5b580cbedcf'
+listing=subprocess.check_output(['git','ls-tree','-rz',rev]).split(b'\0')[:-1]
+for prefix in ['/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1','/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2']:
+ root=Path(prefix)
+ assert not (root/'.git').exists()
+ changes=[]
+ for rec in listing:
+  hdr,name=rec.decode().split('\t',1)
+  mode,kind,oid=hdr.split()
+  q=root/name
+  assert q.is_file() and not q.is_symlink() and kind=='blob'
+  b=q.read_bytes()
+  if (sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()!=oid or ((mode=='100755')!=bool(q.stat().st_mode&0o111))):
+    changes.append(name)
+ print(prefix,len(listing),'tracked files; differences:',changes)
+ print('package-lock.json',sha256((root/'package-lock.json').read_bytes()).hexdigest())
+ assert not set(changes)-{'tsconfig.tsbuildinfo'}
+PY
+exit=0
+/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1 434 tracked files; differences: []
+package-lock.json 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c
+/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-build2 434 tracked files; differences: ['tsconfig.tsbuildinfo']
+package-lock.json 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c
+
+$ python3 - <<'PY'
+from pathlib import Path
+import hashlib,tarfile,json
+from os import stat
+p=Path('quantlab-fe-a5b3acb0.tar.gz')
+with tarfile.open(p) as t:
+  assert all(m.isfile() or m.isdir() for m in t.getmembers())
+  a={str(Path(m.name)):hashlib.sha256(t.extractfile(m).read()).hexdigest() for m in t if m.isfile()}
+  assert len(a)==sum(m.isfile() for m in t.getmembers())
+  for root in [Path("dist"),Path("/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/dist")]:
+    b={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for f in root.rglob('*') if f.is_file()}
+    assert a==b
+    print(root,len(b),'match')
+  print('bytes',p.stat().st_size,'sha256',hashlib.sha256(p.read_bytes()).hexdigest())
+PY
+exit=0
+dist 118 match
+/private/tmp/ql-acceptance-feedback-1230/QuantLab-FE-clarify-web-feedback-a5b3acb09c-test1/dist 118 match
+bytes 1383806 sha256 8c848fd30e3ac63effdcf92a376a3083aeb3f398d88abfdbeab3d337d6609682

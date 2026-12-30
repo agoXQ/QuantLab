@@ -1,0 +1,68 @@
+TRAINING_URL=http://127.0.0.1:5317 node /private/tmp/ql-acceptance-feedback-1230/g2/flows3.cjs
+09-10 observe from close {"writes":["advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":0,"errors":[]}
+✔ 09-10 observe from close (1538.599125ms)
+09-10 order from close {"writes":["orders","advance"],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"},{"now":"第 2 天开盘","next":"今日收盘","quote":"11.25"}],"checks":0,"errors":[]}
+✔ 09-10 order from close (1454.150334ms)
+11 last goes to results {"writes":["advance","advance"],"history":[{"now":"第 30 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 30 天收盘","next":"本局结算","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 11 last goes to results (1566.969083ms)
+11 early goes to results {"writes":["complete"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 11 early goes to results (1521.582084ms)
+11 bankrupt goes to results {"writes":["advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 11 bankrupt goes to results (1476.134959ms)
+13-14 limit, duplicate click and cancellation {"writes":["orders","advance","cancel"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 13-14 limit, duplicate click and cancellation (1940.278792ms)
+14 rejected order stays in phase {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 14 rejected order stays in phase (1335.182541ms)
+15-16 recovery retry {"writes":["orders","advance","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":1,"errors":[]}
+✔ 15-16 recovery retry (1431.685208ms)
+15-16 recovery updated {"writes":["orders","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":2,"errors":[]}
+✔ 15-16 recovery updated (1432.948417ms)
+15-16 recovery unchanged {"writes":["orders","advance","advance"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":2,"errors":[]}
+✔ 15-16 recovery unchanged (1503.610792ms)
+15-16 recovery unknown {"writes":["orders"],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"},{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":2,"errors":[]}
+✔ 15-16 recovery unknown (1412.718666ms)
+12 656 open atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 656 open atr (1531.569667ms)
+12 656 open macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 656 open macd (1501.544958ms)
+12 656 close atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 656 close atr (1530.023584ms)
+12 656 close macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":665,"body":0,"overflow":0,"canvas":452,"y":70,"bottom":522,"main":193,"axis":28,"panes":[{"net":82,"bottom":378},{"net":83,"bottom":494}]}
+12 656 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 656 close macd (1502.1535ms)
+12 390 open atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 390 open atr (1563.990541ms)
+12 390 open macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 390 open macd (1501.796542ms)
+12 390 close atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 390 close atr (1594.300417ms)
+12 390 close macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":844,"body":0,"overflow":0,"canvas":565.359375,"y":95,"bottom":660.359375,"main":249,"axis":28,"panes":[{"net":110,"bottom":487},{"net":111,"bottom":631}]}
+12 390 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 390 close macd (1507.80375ms)
+12 1366 open atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 open atr {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 1366 open atr (1618.531ms)
+12 1366 open macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 open macd {"writes":[],"history":[{"now":"第 1 天开盘","next":"今日收盘","quote":"10.00"}],"checks":0,"errors":[]}
+✔ 12 1366 open macd (1529.954ms)
+12 1366 close atr {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 close atr {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 1366 close atr (1575.034ms)
+12 1366 close macd {"controls":6,"info":7,"hidden":[],"limit":"200 股次日可卖 · 冻结 100 股","foot":752,"body":0,"overflow":0,"canvas":615.109375,"y":152.890625,"bottom":768,"main":275,"axis":28,"panes":[{"net":122,"bottom":582.890625},{"net":123,"bottom":738.890625}]}
+12 1366 close macd {"writes":[],"history":[{"now":"第 1 天收盘","next":"第 2 天开盘","quote":"10.40"}],"checks":0,"errors":[]}
+✔ 12 1366 close macd (1524.762084ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35130.168458
+EXIT=0

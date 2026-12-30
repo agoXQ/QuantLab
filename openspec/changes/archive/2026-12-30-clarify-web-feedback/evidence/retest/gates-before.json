@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "change": "clarify-web-feedback",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 PRD v1 进入 TD 阶段，方案尽量简单、好维护，整理技术方案和开发任务清单给我确认一下。",
+      "scope": "ecdc8fa3d15a86eec4c133be44dcba88ddc3b66b93c12ee77e63fde7003bcc50"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，就按照这份 TD v1 方案和开发任务清单进入 Coding 阶段。",
+      "scope": "ee0a82940877f2b307f6f3369ae24492f6cd7b01bcaeccb41b86adebdfb8f398"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认，本轮验收通过，进入发布准备阶段，整理发布方案和回滚方案给我确认一下。",
+      "scope": "f022fe0cd08570d9b5cffe13584a85be6412ed5b614622b1b09181a182d60049"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    },
+    "6.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 6.1 项"
+    }
+  },
+  "checks": {
+    "AC-10.1": "pass",
+    "AC-10.2": "pass",
+    "AC-10.3": "pass",
+    "AC-8.1": "pass",
+    "AC-8.2": "pass",
+    "AC-4.4": "pass",
+    "AC-4.5": "pass",
+    "AC-4.6": "pass",
+    "AC-12.1": "pass",
+    "AC-12.2": "pass",
+    "AC-12.3": "pass",
+    "AC-12.4": "pass",
+    "AC-15.1": "pass",
+    "frontend-static": "pass",
+    "frontend-unit": "pass",
+    "frontend-build": "pass",
+    "frontend-browser": "pass",
+    "training-recovery-layout": "pass",
+    "list-identity-retry": "pass",
+    "research-display": "pass",
+    "version-reference": "pass",
+    "404-accessibility": "pass",
+    "artifact-integrity": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "commit": "a5b3acb09cab7dcda47e3513799ea5b580cbedcf",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline --no-fund --no-audit && npm run lint && node_modules/.bin/tsc --noEmit && node_modules/.bin/vite build && node --test scripts/*.test.mjs && QUANTLAB_BROWSER_URL=http://127.0.0.1:5318 node --test --test-concurrency=1 scripts/{loading,formula-library-state,not-found,training-records,research-language,metric-display,strategy-entry,strategy-version,formula-profile,diagnostics,workbench}.browser.mjs && TEST_URL=http://127.0.0.1:5318 node scripts/unified.browser.mjs\n其余训练与独立分支用例、服务及环境变量见 evidence/test/commands.md",
+      "buildCommand": "shasum -a 256 package-lock.json && npm ci --offline --no-fund --no-audit && npm run build && COPYFILE_DISABLE=1 tar -czf quantlab-fe-a5b3acb0.tar.gz -C dist . && shasum -a 256 quantlab-fe-a5b3acb0.tar.gz",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "quantlab-fe-a5b3acb0.tar.gz",
+      "artifact": "8c848fd30e3ac63effdcf92a376a3083aeb3f398d88abfdbeab3d337d6609682",
+      "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+      "environment": "prod",
+      "guard": "mutex",
+      "attempt": "web-feedback-a5b3acb0-01"
+    }
+  }
+}

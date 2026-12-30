@@ -1,0 +1,27 @@
++zsh:9> cd be
++zsh:10> python3 directory-probe.py
+page=1&page_size=1&exchange=SZSE 200 0 SZSE 21 ['002493'] None
+page=1&page_size=1&exchange=SZSE&keyword=002 200 0 SZSE 20 ['002493'] None
+page=1&page_size=1 200 0 None 62 ['600232'] None
+page=1&page_size=10&keyword=60046 200 0 None 3 ['600466', '600467', '600468'] None
+page=1&page_size=10&keyword=60046&exchange=SSE 200 0 SSE 0 [] None
+page=1&page_size=10&keyword=60046&exchange=SZSE 200 0 SZSE 0 [] None
+page=1&page_size=10&keyword=60046&exchange=BSE 200 0 BSE 0 [] None
+page_size=9&exchange=SZSE&keyword=002&page=1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] None
+page_size=9&exchange=SZSE&keyword=002&page=2 200 0 SZSE 20 ['002008', '002009', '002010', '002011', '002012', '002013', '002014', '002015', '002016'] None
+page_size=9&exchange=SZSE&keyword=002&page=3 200 0 SZSE 20 ['002017', '002018'] None
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002493&step=-1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 1, 'position': 1, 'status': 'boundary'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002007&step=1 200 0 SZSE 20 ['002008', '002009', '002010', '002011', '002012', '002013', '002014', '002015', '002016'] {'anchor_position': 9, 'position': 10, 'status': 'found'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002008&step=-1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 10, 'position': 9, 'status': 'found'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002018&step=1 200 0 SZSE 20 ['002017', '002018'] {'anchor_position': 20, 'position': 20, 'status': 'boundary'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=600232 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 0, 'position': 0, 'status': 'missing'}
+page=1&page_size=10&exchange= 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange= 400 10001 None None [] None
+page=1&page_size=10&exchange=szse 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=szse 400 10001 None None [] None
+page=1&page_size=10&exchange=XX 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=XX 400 10001 None None [] None
+page=1&page_size=10&exchange=SSE&exchange=BSE 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=SSE&exchange=BSE 400 10001 None None [] None
+limit=15&exchange=XX 200 0 None None ['600232', '002493', '002654', '600466', '920001', '000620', '600467', '600468', '600701', '002001', '920101', '600702', '002002', '920102', '600703'] None
+24 stock directory HTTP assertions passed

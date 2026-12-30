@@ -1,0 +1,28 @@
+新候选兼容性试验 · 上海时间
+主仓严格校验、绑定前端 test 准入均通过，reviewed 246c95518a66d9568f3b8a589d6cc3a20efabb9e。
+目录补丁排除已有 src/components/ChartWorkspace.tsx 和 src/components/stockQuotePanel.css。
+git archive + git apply --check + git apply。两份临时源副本均与先前试合的全部 441 个源码及测试文件逐字节一致。
+926455abf8874c4606466f4b774c7cb6608ce57d
+246c95518a66d9568f3b8a589d6cc3a20efabb9e
+2958332f07acf0ffa26971f2553e660bfcb77f7b
+921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf
+      39 feedback.lst
+       0 intersect.lst
+      24 stock.lst
+      63 total
+8405d8e8145f8ecfdf769026f1b7093dd0d9c8f869f82e44619510c673e0e65d  stock.patch
+fe 441 blob content matches + identical to previous 441-file composite
+build 441 blob content matches + identical to previous 441-file composite
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  fe/package-lock.json
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  build/package-lock.json
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  be/go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  be/go.sum
+4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  be/go.work
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  be/go.work.sum
+Wed Dec 30 22:50:25 CST 2026
+go version go1.23.3 darwin/arm64
+v26.9.0
+11.19.1
+
+The outside-module default Go is 1.23.3. The backend test inside the module used Go 1.25.0 as recorded in sidebar.log.
+

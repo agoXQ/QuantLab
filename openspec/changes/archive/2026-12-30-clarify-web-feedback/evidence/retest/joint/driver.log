@@ -1,0 +1,46 @@
++zsh:9> cd fe
++zsh:10> mkdir -p shots
++zsh:11> export SIDEBAR_ORIGIN=http://127.0.0.1:49696 SIDEBAR_LIVE=http://127.0.0.1:49701
++zsh:19> run_suite core node --test '--test-concurrency=2' scripts/stock-directory.browser.mjs scripts/stock-navigation.browser.mjs scripts/stock-sidebar.browser.mjs scripts/stock-watchlist.browser.mjs scripts/stock-scope.browser.mjs
++run_suite:1> local key=core
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node --test '--test-concurrency=2' scripts/stock-directory.browser.mjs scripts/stock-navigation.browser.mjs scripts/stock-sidebar.browser.mjs scripts/stock-watchlist.browser.mjs scripts/stock-scope.browser.mjs
++run_suite:5> echo 'core exit=0'
+core exit=0
++zsh:20> unset SIDEBAR_ORIGIN SIDEBAR_LIVE
++zsh:21> run_suite visual node '--input-type=module'
++run_suite:1> local key=visual
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node '--input-type=module'
++run_suite:5> echo 'visual exit=0'
+visual exit=0
++zsh:22> run_suite acceptance node '--input-type=module'
++run_suite:1> local key=acceptance
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node '--input-type=module'
++run_suite:5> echo 'acceptance exit=0'
+acceptance exit=0
++zsh:23> run_suite other node --test '--test-concurrency=2' scripts/market-overview-date.browser.mjs scripts/screen-return.browser.mjs scripts/fund-rankings.browser.mjs scripts/stock-data.browser.mjs
++run_suite:1> local key=other
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node --test '--test-concurrency=2' scripts/market-overview-date.browser.mjs scripts/screen-return.browser.mjs scripts/fund-rankings.browser.mjs scripts/stock-data.browser.mjs
++run_suite:5> echo 'other exit=0'
+other exit=0
++zsh:24> VITE_MARKET_BREADTH=true +zsh:24> run_suite breadth node --test scripts/breadth.browser.mjs
++run_suite:1> local key=breadth
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node --test scripts/breadth.browser.mjs
++run_suite:5> echo 'breadth exit=0'
+breadth exit=0
++zsh:25> VITE_MARKET_BREADTH=false +zsh:25> run_suite flag node --test '--test-name-pattern=disabled flag' scripts/breadth.browser.mjs
++run_suite:1> local key=flag
++run_suite:2> shift
++run_suite:3> local rc=0
++run_suite:4> node --test '--test-name-pattern=disabled flag' scripts/breadth.browser.mjs
++run_suite:5> echo 'flag exit=0'
+flag exit=0

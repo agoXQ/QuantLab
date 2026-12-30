@@ -1,0 +1,82 @@
+0add5fac1b8d53e079023f3e52d281ad8282930b
+0add5fac1b8d53e079023f3e52d281ad8282930b
+old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=0add5fac1b8d53e079023f3e52d281ad8282930b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+
+926455abf8874c4606466f4b774c7cb6608ce57d
+926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=246c95518a66d9568f3b8a589d6cc3a20efabb9e reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+origin VM-0-11-ubuntu 2026-12-30T23:01:24.830263+08:00 /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback dev/inode 64514 2520352
+receipt fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d
+nginx-site 17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac
+disk-free 30154887168 backup-free 30154887168
+held-release-locks []
+batch-paths-exist []
+file-count 1475 bytes 33272392 index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+manifest 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+end
+
+2026-12-30T23:01:25.088551+08:00
+/ 200 text/html 0
+index 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+/healthz 200 application/json; charset=utf-8 0
+status=ok
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8 0
+code=0 today_backtests present
+/api/v1/forward/seasons 200 application/json; charset=utf-8 0
+code=0 
+
+SHA256 Fingerprint=8C:D5:B8:1A:32:60:0D:2E:1F:8A:3A:36:02:26:7D:4B:AB:90:9D:A8:C5:30:B4:74:2F:B5:1A:76:50:F6:7D:9E
+notBefore=Dec 11 04:00:00 2026 GMT
+notAfter=Mar 11 03:59:59 2027 GMT
+sha256 Fingerprint=8C:D5:B8:1A:32:60:0D:2E:1F:8A:3A:36:02:26:7D:4B:AB:90:9D:A8:C5:30:B4:74:2F:B5:1A:76:50:F6:7D:9E
+notBefore=Dec 11 04:00:00 2026 GMT
+notAfter=Mar 11 03:59:59 2027 GMT
+43.139.151.228  STREAM quantlab.wang
+
+{"event": "windows", "at": "2026-12-30T23:06:39.979079+08:00", "free": false, "busy": ["quantlab-external@factors.service"], "next": "quantlab-external-factors.timer", "seconds": 0, "db": [0, 0, 0, 1, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}
+{"event": "baseline", "at": "2026-12-30T23:06:40.083146+08:00", "requests": 1324, "assets404": 0, "server5xx": 3, "critical5xx": 3, "nginxErrors": 0}
+{"event": "initial", "at": "2026-12-30T23:06:40.328496+08:00", "host": "VM-0-11-ubuntu", "free": [30151667712, 30151667712], "previous": "/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback", "identity": [64514, 2520352], "link": [64514, 655859], "receipt": "fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d", "site": "17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac", "live": "2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf", "origin": {"/": 2, "/healthz": 2, "/api/v1/dashboard/metrics": 14, "/api/v1/forward/seasons": 3, "/QuantLab_logo.jpg": 1, "/assets/StrategyList-DEG4tBmK.js": 0, "/assets/antd-DQB0YuUS.js": 3, "/assets/codemirror-D4ETpFPT.js": 1, "/assets/index-COBdYcYk.js": 1, "/assets/index-CdDqX4ip.css": 0}}
+{"event": "checks", "at": "2026-12-30T23:06:40.545225+08:00", "references": false, "dirs": [[420, 0, 0], [493, 0, 0]]}
+
+{"event": "current", "at": "2026-12-30T23:09:39.885230+08:00", "window": {"free": false, "busy": [], "next": "quantlab-chart-daily.timer", "seconds": 321, "db": [0, 0, 0, 0, 0, 0], "alerts": [], "services": "MainPID=3868548\nNRestarts=0\n\nMainPID=10509\nNRestarts=0"}, "baseline": {"requests": 1479, "assets404": 0, "server5xx": 2, "critical5xx": 2, "nginxErrors": 0}}
+TimeoutStartUSec=2h
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 23:00:30 CST
+ExecMainExitTimestamp=Wed 2026-12-30 23:08:53 CST
+SubState=dead
+undispatched old created: 0
+
+Existing POST /api/v1/trainings 500 at 23:00, 23:01 before deployment. No production test writes.
+Initial pre-deployment probe ended during image decode. Re-checked SHA, displayed logo and network idle. Old tab dry run
+{"ok":true,"cmd":"open","result":{"which":"live","h":"4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b","dim":[1254,1254,32],"docs":1}}
+{"ok":true,"cmd":"jump","result":{"which":"live","target":"live","key":"assets/StrategyList-DEG4tBmK.js","sha":"e78db10f96f201a69952889dcbd3e2d1d7abe61d8858c5d8ce55a5dcbc59e775","entry":"4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b","singleDocument":true,"heading":"策略研究"}}
+
+Parallel dry run before lock: official 6000ms page.goto timeout /forward. Other probes cancelled. Serial checks with unchanged verify-web.sh
+23:09:18 gates dry run {'QuantLab': 'old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=0add5fac1b8d53e079023f3e52d281ad8282
+23:09:21 HTTPS live {'results': {'/': [57, 'text/html', '4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b'], '/healthz': [57, 'application/json', 'ok'], '
+23:09:26 browser serial {'case': 'routes', 'exit': 0}
+23:10:35 browser serial {'case': 'guest', 'exit': 0}
+23:10:40 browser serial {'case': 'real', 'exit': 0}
+
+Local dist / public API read-only preflight before lock
+{"base":"https://quantlab.wang","localMock":false,"baseline":false}
+{"path":"/rankings","reload":false,"n":5,"label":"收益评分","sample":["31.5","14.60%","rgb(139, 148, 158)"]}
+{"path":"/rankings","reload":true,"n":5,"label":"收益评分","sample":["31.5","14.60%","rgb(139, 148, 158)"]}
+{"path":"/strategies","reload":false,"publicStrategies":6}
+{"path":"/strategies","reload":true,"publicStrategies":6}
+{"path":"/unavailable-guest-check","reload":false,"after":"/unavailable-guest-check"}
+{"path":"/unavailable-guest-check","reload":true,"after":"/"}
+{"path":"/formulas","login":"/login?next=%2Fformulas"}
+{"path":"/trainings","login":"/login?next=%2Ftrainings"}
+{"path":"/backtests","login":"/login?next=%2Fbacktests"}
+{"path":"/portfolios","login":"/login?next=%2Fportfolios"}
+{"width":1366,"mode":"click","direct":true,"refresh":true,"from":"600058","to":"600000","back":"?q=6000"}
+{"width":390,"mode":"touch","direct":true,"refresh":true,"from":"600058","to":"600000","back":"?q=6000"}
+{"passed":true,"requests":38}
+{"failures":[]}
+{"before":{"chartBottom":760,"plotTop":-18.828125,"footerBottom":755.171875,"overflow":-4.828125,"scrollTop":284,"remaining":0,"ma60missing":false,"notes":[]}}
+{"instant":{"chartBottom":760,"plotTop":-18.828125,"footerBottom":755.171875,"overflow":-4.828125,"scrollTop":284,"remaining":0,"ma60missing":true,"notes":[{"cls":"quote-pane-missing","text":"— 历史不足、无事件或当前数据不可用"}]},"settled":{"chartBottom":760,"plotTop":-18.828125,"footerBottom":755.171875,"overflow":-4.828125,"scrollTop":284,"remaining":0,"ma60missing":true,"notes":[{"cls":"quote-pane-missing","text":"— 历史不足、无事件或当前数据不可用"}]},"immediateShift":0,"settledShift":0}
+{"result":"PASS","realHistory":true}
+{"api":[{"path":"/api/v1/markets/securities/688001","code":0},{"path":"/api/v1/markets/quotes/688001","code":0},{"path":"/api/v1/markets/securities","code":0},{"path":"/api/v1/markets/quotes/688001/history","code":0,"bars":80,"from":"2019-07-22","to":"2019-11-18"},{"path":"/api/v1/markets/securities","code":0}],"errors":[]}
+
