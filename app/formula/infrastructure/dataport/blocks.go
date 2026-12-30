@@ -3,6 +3,7 @@ package dataport
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"maps"
 	"math"
 	"strconv"
@@ -37,15 +38,24 @@ type indexDescription struct {
 
 var blockIndices = map[string]indexDescription{
 	"000300.SH": {"沪深300", 300}, "399001.SZ": {"深证成指", 500}, "399006.SZ": {"创业板指", 100},
-	"000688.SH": {"科创50", 50}, "899050.BJ": {"北证50", 50},
+	"000688.SH": {"科创50", 50}, "899050.BJ": {"北证50", 50}, "000905.SH": {"中证500", 500}, "000852.SH": {"中证1000", 1000},
 }
 
 func (p *RepositoryDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, q domain.BlockQuery) (map[time.Time]*domain.BlockDay, error) {
+	return p.loadBlockDays(ctx, asOf, q, false, false)
+}
+
+// LoadReplayBlockDays preserves the early index cutoff only for legacy snapshots.
+// Other feeds retain their own end-of-session visibility rules.
+func (p *RepositoryDataPort) LoadReplayBlockDays(ctx context.Context, asOf time.Time, q domain.BlockQuery, legacy bool) (map[time.Time]*domain.BlockDay, error) {
+	return p.loadBlockDays(ctx, asOf, q, true, legacy)
+}
+func (p *RepositoryDataPort) loadBlockDays(ctx context.Context, asOf time.Time, q domain.BlockQuery, replay, legacy bool) (map[time.Time]*domain.BlockDay, error) {
 	id := domain.DailySnapshot(ctx)
-	if id == "" || id == "0" || p.dailyFieldsDB == nil || len(q.Days) == 0 {
+	if id == "" || id == "0" || p.publishedDB() == nil || len(q.Days) == 0 {
 		return nil, nil
 	}
-	frontier, err := market.ResolveSnapshot(ctx, p.dailyFieldsDB, market.DailySource, id)
+	frontier, err := market.ResolveSnapshot(ctx, p.publishedDB(), market.DailySource, id)
 	if err != nil {
 		return nil, err
 	}
@@ -86,15 +96,44 @@ func (p *RepositoryDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, 
 		}
 	}
 	out := make(map[time.Time]*domain.BlockDay, len(q.Days))
+	var regular, indices []string
+	for _, ds := range q.Datasets {
+		if replay && (ds == "index_daily" || ds == "index_daily_major") {
+			indices = append(indices, ds)
+		} else {
+			regular = append(regular, ds)
+		}
+	}
+	if !legacy && len(indices) > 0 {
+		indices = append(indices, market.BaoClose, market.ShanghaiClose, market.CSI300Close)
+	}
 	const batchSize = 16
 	for start := 0; start < len(points); start += batchSize {
 		group := points[start:min(start+batchSize, len(points))]
-		observations, err := market.BlockObservations(ctx, p.dailyFieldsDB, frontier, group, q.Datasets, codes, q.AllMembers, labels)
-		if err != nil {
-			return nil, err
+		var observations []market.BlockObservation
+		if len(regular) > 0 {
+			observations, err = market.BlockObservations(ctx, p.publishedDB(), frontier, group, regular, codes, q.AllMembers, labels)
+			if err != nil {
+				return nil, err
+			}
+		}
+		if len(indices) > 0 {
+			atClose := append([]market.BlockPoint(nil), group...)
+			for i, point := range atClose {
+				date, err := time.Parse(time.DateOnly, point.Date)
+				if err != nil {
+					return nil, err
+				}
+				atClose[i].Cutoff = market.DecisionCutoff(date, &point.Cutoff, legacy)
+			}
+			quotes, err := market.BlockObservations(ctx, p.publishedDB(), frontier, atClose, indices, codes, false, nil)
+			if err != nil {
+				return nil, err
+			}
+			observations = append(observations, quotes...)
 		}
 		if q.Widths || q.Limits || q.Previous || containsDataset(q.Datasets, "daily") {
-			marketRows, err := market.MarketObservations(ctx, p.dailyFieldsDB, frontier, group, q.Limits, q.Previous, q.Widths)
+			marketRows, err := market.MarketObservations(ctx, p.publishedDB(), frontier, group, q.Limits, q.Previous, q.Widths)
 			if err != nil {
 				return nil, err
 			}
@@ -105,7 +144,7 @@ func (p *RepositoryDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, 
 			byDate[item.Date] = append(byDate[item.Date], item)
 		}
 		for date, items := range byDate {
-			data, err := makeBlockDay(items, aliases)
+			data, err := DecodeBlockDay(items, aliases)
 			if err != nil {
 				return nil, err
 			}
@@ -126,6 +165,10 @@ func containsDataset(xs []string, want string) bool {
 	return false
 }
 
+func (p *RepositoryDataPort) ReplayAliases(ctx context.Context, codes []string) (map[string]string, error) {
+	_, aliases, e := p.blockCodes(ctx, codes)
+	return aliases, e
+}
 func (p *RepositoryDataPort) blockCodes(ctx context.Context, codes []string) ([]string, map[string]string, error) {
 	var bare, qualified []string
 	aliases := make(map[string]string)
@@ -140,7 +183,7 @@ func (p *RepositoryDataPort) blockCodes(ctx context.Context, codes []string) ([]
 	if len(bare) == 0 {
 		return qualified, aliases, nil
 	}
-	rows, err := p.dailyFieldsDB.QueryContext(ctx, `
+	rows, err := p.publishedDB().QueryContext(ctx, `
 		SELECT stock_code,stock_code||'.'||CASE exchange WHEN 'SSE' THEN 'SH' WHEN 'SZSE' THEN 'SZ' WHEN 'BSE' THEN 'BJ' END
 		FROM security WHERE asset_type='STOCK' AND exchange IN ('SSE','SZSE','BSE') AND stock_code=ANY($1)`, pq.Array(bare))
 	if err != nil {
@@ -152,16 +195,21 @@ func (p *RepositoryDataPort) blockCodes(ctx context.Context, codes []string) ([]
 		if err := rows.Scan(&code, &full); err != nil {
 			return nil, nil, err
 		}
+		if aliases[code] != "" {
+			return nil, nil, fmt.Errorf("ambiguous exchange")
+		}
 		aliases[code] = full
 		qualified = append(qualified, full)
 	}
 	return qualified, aliases, rows.Err()
 }
 
-func makeBlockDay(observations []market.BlockObservation, aliases map[string]string) (*domain.BlockDay, error) {
+// DecodeBlockDay assembles a day from a single publication frontier.
+func DecodeBlockDay(observations []market.BlockObservation, aliases map[string]string) (*domain.BlockDay, error) {
 	out := &domain.BlockDay{Published: make(map[string]bool), Blocks: make(map[string]domain.BlockMembership),
 		Industries: make(map[string]domain.IndustryMembership), Quotes: make(map[string]map[string]float64),
 		Width: make(map[string]map[string]float64), Securities: make(map[string]bool), Aliases: aliases}
+	conflict := map[string]bool{}
 	memberSets := make(map[string]blockPayload)
 	catalogue := make(map[string]blockPayload)
 	conflictedIndustry := make(map[string]bool)
@@ -176,7 +224,7 @@ func makeBlockDay(observations []market.BlockObservation, aliases map[string]str
 			if isBlockAShare(item.Code) {
 				out.Securities[item.Code] = true
 			}
-		case "index_daily", "index_daily_major", "tdx_daily", "sw_daily", "market_total", "market_previous", "index_width":
+		case market.BaoClose, market.ShanghaiClose, market.CSI300Close, "index_daily", "index_daily_major", "tdx_daily", "sw_daily", "market_total", "market_previous", "index_width":
 			fields, err := numericBlockFields(item.Payload)
 			if err != nil {
 				return nil, err
@@ -196,7 +244,15 @@ func makeBlockDay(observations []market.BlockObservation, aliases map[string]str
 				if out.Quotes[item.Code] == nil {
 					out.Quotes[item.Code] = fields
 				} else {
+					if v, ok := fields["close"]; ok {
+						if prev, exists := out.Quotes[item.Code]["close"]; exists && prev != v {
+							conflict[item.Code] = true
+						}
+					}
 					maps.Copy(out.Quotes[item.Code], fields)
+					if conflict[item.Code] {
+						delete(out.Quotes[item.Code], "close")
+					}
 				}
 			}
 		default:
@@ -204,9 +260,9 @@ func makeBlockDay(observations []market.BlockObservation, aliases map[string]str
 				return nil, err
 			}
 			switch item.Dataset {
-			case "tdx_index", "industry_catalogue":
+			case "tdx_index", "dc_index", "industry_catalogue":
 				catalogue[item.Code] = data
-			case "tdx_member", "index_weight", "industry_count":
+			case "tdx_member", "dc_member", "index_weight", "industry_count":
 				memberSets[item.Code] = data
 			case "index_member_all":
 				member := domain.IndustryMembership{Codes: [3]string{data.Level1, data.Level2, data.Level3},
@@ -227,12 +283,20 @@ func makeBlockDay(observations []market.BlockObservation, aliases map[string]str
 			out.Blocks[code] = domain.BlockMembership{Name: info.Name, Kind: "sw", Count: members.Count, Complete: out.Published["index_member_all"]}
 			continue
 		}
+		memberSource := "tdx_member"
+		if strings.HasSuffix(code, ".DC") {
+			memberSource = "dc_member"
+		}
 		out.Blocks[code] = domain.BlockMembership{Name: info.Name, Kind: info.Kind, Count: members.Count,
-			Complete: out.Published["tdx_member"] && info.Expected != nil && *info.Expected == members.Count,
+			Complete: out.Published[memberSource] && info.Expected != nil && *info.Expected >= 0 && *info.Expected == members.Count,
 			Matching: memberMap(members.Matching)}
 	}
 	for code, info := range blockIndices {
-		members := memberSets[code]
+		members, exists := memberSets[code]
+		// Legacy five-index batches do not claim the optional CSI extension.
+		if !exists && (code == "000905.SH" || code == "000852.SH") {
+			continue
+		}
 		out.Blocks[code] = domain.BlockMembership{Name: info.name, Kind: "index", Count: members.Count,
 			Complete: out.Published["index_weight"] && members.Count == info.count, Matching: memberMap(members.Matching)}
 	}
@@ -301,14 +365,14 @@ func (p *RepositoryDataPort) LoadBlockBarDates(ctx context.Context, req domain.B
 	if len(boards) == 0 {
 		return result, nil
 	}
-	snapshot, err := market.ResolveSnapshot(ctx, p.dailyFieldsDB, market.DailySource, domain.DailySnapshot(ctx))
+	snapshot, err := market.ResolveSnapshot(ctx, p.publishedDB(), market.DailySource, domain.DailySnapshot(ctx))
 	if err != nil {
 		return nil, err
 	}
 	local, cutoff := dailyQueryTime(ctx, req.AsOfDate)
 	req.AsOfDate = local
 	scope := p.barsRange(req)
-	rows, err := p.dailyFieldsDB.QueryContext(ctx, `
+	rows, err := p.publishedDB().QueryContext(ctx, `
 		WITH revisions AS MATERIALIZED (
 		  SELECT DISTINCT ON (dataset,trade_date) dataset,trade_date,id,withdrawn
 		  FROM market_ingest.daily_revision

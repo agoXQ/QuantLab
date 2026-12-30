@@ -8,6 +8,7 @@ import (
 	"log"
 	"math"
 	"sort"
+	"sync"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
@@ -77,6 +78,9 @@ func (s *service) Submit(ctx context.Context, jobID int64) (*backtestjob.Backtes
 		// callers should clone the job instead.
 		return nil, bterr.ErrJobAlreadyTerminal
 	}
+	if err := recheckUnfrozen(ctx, job); err != nil {
+		return nil, err
+	}
 	if err := job.MarkQueued(s.deps.Clock()); err != nil {
 		return nil, err
 	}
@@ -111,6 +115,12 @@ func (s *service) Retry(ctx context.Context, jobID int64) (*backtestjob.Backtest
 	}
 	switch job.Status {
 	case valueobject.JobStatusFailed, valueobject.JobStatusCancelled:
+		if job.ErrorMessage == backtestjob.DelistedHolding {
+			return nil, backtestjob.ErrDelistedHolding
+		}
+		if err := recheckUnfrozen(ctx, job); err != nil {
+			return nil, err
+		}
 		if err := job.MarkQueued(s.deps.Clock()); err != nil {
 			return nil, err
 		}
@@ -220,33 +230,50 @@ func (s *service) executeJob(ctx context.Context, requested *backtestjob.Backtes
 
 	s.phase(ctx, job, "PRE_RUN_VERIFICATION")
 	outputCtx := run.ctx
-	if job.Generation > 0 {
-		store, ok := s.deps.Jobs.(interface {
-			BeginOutput(context.Context, *backtestjob.BacktestJob) (context.Context, func(), error)
-		})
-		if !ok {
+	var cleanup func()
+	store, transactional := s.deps.Jobs.(interface {
+		BeginOutput(context.Context, *backtestjob.BacktestJob) (context.Context, func(), error)
+	})
+	if job.Generation > 0 || (transactional && job.Config.SettlementVersion == domportfolio.CashVersion) {
+		if !transactional {
 			return nil, bterr.ErrInvalidStateTransition
 		}
-		var cleanup func()
 		outputCtx, cleanup, err = store.BeginOutput(run.ctx, job)
 		if err != nil {
 			return nil, s.finishRun(ctx, run, job, err)
 		}
+		cleanup = sync.OnceFunc(cleanup)
 		defer cleanup()
 		ctx = outputCtx
 	}
 	if job.Generation > 0 {
 		if s.deps.VerifyCoverage == nil {
-			return nil, s.finishRun(ctx, run, job, bterr.ErrInvalidConfig)
+			err = bterr.ErrInvalidConfig
+		} else {
+			err = s.deps.VerifyCoverage(outputCtx, job)
 		}
-		if err = s.deps.VerifyCoverage(outputCtx, job); err != nil {
-			return nil, s.finishRun(ctx, run, job, err)
+		if err != nil {
+			cleanup()
+			return nil, s.finishRun(run.ctx, run, job, err)
+		}
+	}
+	if job.ReplayMigration == nil {
+		if err := recheckUnfrozen(outputCtx, job); err != nil {
+			if cleanup != nil {
+				cleanup()
+			}
+			return nil, s.finishRun(run.ctx, run, job, err)
 		}
 	}
 	result, runErr := s.runJob(outputCtx, job)
 	if runErr == nil && job.Generation > 0 {
 		s.phase(ctx, job, "POST_RUN_VERIFICATION")
 		runErr = s.deps.VerifyCoverage(outputCtx, job)
+	}
+	if runErr != nil && cleanup != nil {
+		// Release the transaction connection before recording failure.
+		cleanup()
+		ctx = run.ctx
 	}
 	runErr = s.finishRun(ctx, run, job, runErr)
 	if errors.Is(runErr, errJobCancelled) {
@@ -534,6 +561,17 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		return nil, bterr.ErrMarketDataMissing
 	}
 
+	if job.Config.FilterMode != "" {
+		if job.Config.FilterMode != replaydata.RunStart || job.Config.FilterStart != calendar[0].Format(time.DateOnly) {
+			return nil, bterr.ErrInvalidConfig
+		}
+		run := replaydata.NewFilterRun(job.Config.FilterStart, job.Config.DependencyDigest)
+		run.Keep = job.Config.FilterBars
+		if run.Check(job.Config.FilterStart, job.Config.DependencyDigest) != nil {
+			return nil, bterr.ErrInvalidConfig
+		}
+		ctx = replaydata.WithFilters(ctx, run)
+	}
 	var decisions *decisionRun
 	if job.Config.DecisionPolicy != nil || job.Config.TradingPlan != nil {
 		if !job.Config.ValidPolicy() {
@@ -542,6 +580,16 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		decisions = newDecisionRun(job)
 	}
 	port := domportfolio.New(job.ID, job.InitialCapital)
+	var cashBook *domportfolio.CashBook
+	if job.Config.SettlementVersion != "" {
+		if job.Config.SettlementVersion != domportfolio.CashVersion {
+			return nil, bterr.ErrInvalidConfig
+		}
+		cashBook, err = domportfolio.NewCashBook(job.InitialCapital, job.Config.MaxPositionCount)
+		if err != nil {
+			return nil, bterr.ErrInvalidConfig
+		}
+	}
 	scope, err := sectionScopeFor(job)
 	if err != nil {
 		return nil, err
@@ -581,7 +629,7 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 			loadStart, loadEnd := calendar[windowStart], calendar[windowEnd-1]
 			if windowStart == 0 && !job.Range.Start.IsZero() {
 				loadStart = job.Range.Start
-				if job.Generation > 0 {
+				if job.Generation > 0 || frozenInput && job.Config.WarmupStart != "" {
 					warmup, err := valueobject.ParseDate(job.Config.WarmupStart)
 					if err != nil || warmup.After(loadStart) {
 						return nil, bterr.ErrInvalidConfig
@@ -657,8 +705,38 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				lastProgressWrite = s.deps.Clock()
 			}
 			matchedOrders := []domexplain.OrderEvent{}
+			canceledCount := 0
 			tradeEvents := []domexplain.TradeEvent{}
 
+			// Delisting is effective before the open, including days with no orders.
+			if sessions := job.Config.Sessions; sessions != nil && len(sessions.Delisting) > 0 {
+				date := day.Format(time.DateOnly)
+				last := sessions.Delisting
+				if job.Config.Sample == nil {
+					for code, pos := range port.Positions {
+						if end := last[code]; end != "" && date >= end && pos != nil && pos.Quantity > 0 {
+							s.phase(ctx, job, "MATCHING")
+							return nil, backtestjob.ErrDelistedHolding
+						}
+					}
+				} else {
+					for _, code := range retire(port, last, date) {
+						delete(closing.positions, code)
+						decisions.removeRetired(code)
+					}
+				}
+				active, canceled := cancelDelisted(port, cashBook, pendingOrders, last, date)
+				if len(canceled) > 0 {
+					if err := s.deps.Orders.BulkUpdateStatus(ctx, canceled); err != nil {
+						return nil, err
+					}
+					if s.deps.Explains != nil {
+						matchedOrders = ordersToExplain(canceled)
+					}
+					pendingOrders = active
+					canceledCount = len(canceled)
+				}
+			}
 			// Step 1: match orders queued the previous day at this day's open.
 			if len(pendingOrders) > 0 {
 				for code, pos := range port.Positions {
@@ -672,38 +750,49 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 					return nil, err
 				}
 				s.phase(ctx, job, "MATCHING")
-				fills, rejects := s.deps.Matching.Match(pendingOrders, barSnapshot, costs)
-				if decisions != nil {
-					var extra []*domorder.Order
-					fills, extra, err = decisions.settle(pendingOrders, fills, port.Cash)
+				var fills []*domtrade.Trade
+				if cashBook == nil {
+					fills, _ = s.deps.Matching.Match(pendingOrders, barSnapshot, costs)
+				} else {
+					var caps map[string]float64
+					if decisions != nil {
+						caps = decisions.caps
+					}
+					fills, err = cashBook.Settle(day, port, pendingOrders, barSnapshot, costs, caps)
 					if err != nil {
 						return nil, err
 					}
-					rejects = append(rejects, extra...)
+				}
+				if decisions != nil {
+					fills, _, err = decisions.settle(pendingOrders, fills, port.Cash)
+					if err != nil {
+						return nil, err
+					}
 				}
 				for _, t := range fills {
 					port.ApplyTrade(t)
 					closing.fill(t, i, day)
 				}
+				if cashBook != nil {
+					port.Cash = cashBook.Cash()
+				}
+				if canceledCount > 0 && cashBook != nil {
+					for _, o := range pendingOrders {
+						o.Settlement.Sequence += canceledCount
+					}
+				}
 				if err := s.deps.Orders.BulkUpdateStatus(ctx, pendingOrders); err != nil {
 					return nil, err
 				}
 				allTrades = append(allTrades, fills...)
-				if decisions == nil {
-					allOrders = append(allOrders, rejects...)
-				}
+				// Submitted orders are already in allOrders. Matching updates
+				// those same objects in place, including rejected orders.
 				if s.deps.Explains != nil {
-					matchedOrders = ordersToExplain(pendingOrders)
+					matchedOrders = append(matchedOrders, ordersToExplain(pendingOrders)...)
 					tradeEvents = tradesToExplain(fills)
 				}
 				clear(pendingOrders)
 				pendingOrders = pendingOrders[:0]
-			}
-			if s := job.Config.Sessions; s != nil && s.Retired != nil {
-				for _, code := range retire(port, s.Delisting, day.Format(time.DateOnly)) {
-					delete(closing.positions, code)
-					decisions.removeRetired(code)
-				}
 			}
 			// Step 2: mark to market using close prices.
 			closesAt(barIndex, bars, day, closePrices)
@@ -736,13 +825,13 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				}
 				reasons = result.reasons
 				orders, buySignals, sellSignals, rankingSignals, rebalanceReason = result.orders, result.buy, result.sell, result.ranking, result.reason
-			} else if evaluated {
+			} else if evaluated || job.Config.FilterMode == replaydata.RunStart {
 				runtimeCache := make(map[string]any)
 				buySignals, err = s.executeStrategy(dayCtx, job, job.Formula, day, bars, runtimeCache)
 				if err != nil {
 					return nil, err
 				}
-				if job.Config.RankingRule != "" && len(buySignals) > 0 {
+				if job.Config.RankingRule != "" && (len(buySignals) > 0 || job.Config.FilterMode == replaydata.RunStart) {
 					rankingSignals, err = s.executeStrategy(dayCtx, job, job.Config.RankingRule, day, bars, runtimeCache)
 					if err != nil {
 						return nil, err
@@ -753,14 +842,32 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 				if err != nil {
 					return nil, err
 				}
-				orders = s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
+				if evaluated {
+					orders = s.generateOrders(job, port, buySignals, sellSignals, closePrices, day)
+				} else {
+					buySignals, sellSignals, rankingSignals = nil, nil, nil
+				}
 			}
 			if evaluated {
 				if len(orders) > 0 {
+					if cashBook != nil && i == len(calendar)-1 {
+						for seq, o := range orders {
+							o.Settlement = domportfolio.CancelEvidence(port, o, cashBook, seq+1)
+							o.Status = valueobject.OrderStatusCanceled
+							o.Reason = "end_of_range"
+						}
+					}
+					if cashBook != nil {
+						for i, o := range orders {
+							o.Priority = i
+						}
+					}
 					if err := s.deps.Orders.BulkInsert(ctx, orders); err != nil {
 						return nil, err
 					}
-					pendingOrders = append(pendingOrders, orders...)
+					if i < len(calendar)-1 || cashBook == nil {
+						pendingOrders = append(pendingOrders, orders...)
+					}
 					allOrders = append(allOrders, orders...)
 					if s.deps.Explains != nil {
 						submittedOrders = ordersToExplain(orders)
@@ -872,6 +979,11 @@ func (s *service) runJob(ctx context.Context, job *backtestjob.BacktestJob) (*Ru
 		endDate:        job.Range.End,
 		now:            s.deps.Clock(),
 	}, snapshots, allTrades)
+	if s.deps.VerifyAccount != nil {
+		if err := s.deps.VerifyAccount(ctx, job); err != nil {
+			return nil, err
+		}
+	}
 	if err := s.deps.Reports.Save(ctx, rep); err != nil {
 		return nil, err
 	}
@@ -906,7 +1018,8 @@ func retainReplayHistory(bars map[string][]dommarket.Bar, lookback int) map[stri
 // EvaluatorService can ask the data port for the right amount of history.
 func shouldEvaluateStrategy(job *backtestjob.BacktestJob, dayIndex int, day time.Time, rebalanceTriggered func(time.Time) bool) bool {
 	if job.Config.ExecutionMode == valueobject.ExecutionModeRebalance {
-		return dayIndex == 0 || rebalanceTriggered(day)
+		// Advance the period tracker even when the first session is mandatory.
+		return rebalanceTriggered(day) || dayIndex == 0
 	}
 	return true
 }
@@ -926,9 +1039,15 @@ func (s *service) executeStrategy(
 		return nil, nil
 	}
 	evaluate := func(universe []string, cache map[string]any) ([]domexec.Signal, error) {
+		// One frozen selection with no ranking or sell rule has no second
+		// consumer. Keep per-stock memoization, omit cross-rule caches.
+		if job.Config.SnapshotID != "" && formula == job.Formula && job.Config.RankingRule == "" && job.Config.SellRule == "" && job.Config.DecisionPolicy == nil {
+			cache = nil
+		}
 		res, err := s.deps.Executor.Execute(ctx, domexec.Request{
-			Archived:            job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID,
+			Archived:            job.Config.SnapshotID != "" || (job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID),
 			OwnerID:             job.UserID,
+			RequireSessionBar:   job.Config.SettlementVersion == domportfolio.CashVersion,
 			IndicatorRevisionAt: indicatorCutoff(ctx, job.CreatedAt),
 			IndicatorRevision:   job.IndicatorRevision,
 			Formula:             formula,
@@ -1016,6 +1135,20 @@ func (s *service) shouldPollJob(dayIndex int, lastWrite time.Time) bool {
 func (s *service) pollJobState(ctx context.Context, job *backtestjob.BacktestJob, progress float64) error {
 	s.runMu.Lock()
 	defer s.runMu.Unlock()
+	if job.Generation > 0 || job.Config.SettlementVersion == domportfolio.CashVersion {
+		if poller, ok := s.deps.Jobs.(interface {
+			PollOutput(context.Context, *backtestjob.BacktestJob, float64) (bool, error)
+		}); ok {
+			cancelled, err := poller.PollOutput(ctx, job, min(.99, progress))
+			if err != nil {
+				return err
+			}
+			if cancelled {
+				return errJobCancelled
+			}
+			return nil
+		}
+	}
 	cur, err := s.deps.Jobs.Get(ctx, job.ID)
 	if err != nil {
 		return nil
@@ -1093,8 +1226,14 @@ func (s *service) generateRebalanceOrders(
 	// Buys: split available capital evenly across target stocks.
 	if len(buys) > 0 {
 		totalAsset := port.Cash
-		for _, pos := range port.Positions {
-			totalAsset += pos.MarketValue
+		if job.Config.SettlementVersion == domportfolio.CashVersion {
+			for _, code := range sortedPositionCodes(port) {
+				totalAsset += port.Positions[code].MarketValue
+			}
+		} else {
+			for _, pos := range port.Positions {
+				totalAsset += pos.MarketValue
+			}
 		}
 		perStock := totalAsset / float64(len(buys))
 		for _, sig := range buys {
@@ -1429,8 +1568,8 @@ func ordersToExplain(orders []*domorder.Order) []domexplain.OrderEvent {
 			Side:      string(ord.Side),
 			Quantity:  ord.Quantity,
 			Price:     price,
-			Status:    string(ord.Status),
-			Reason:    ord.Reason,
+			Status:    string(ord.Status), OrderID: ord.ID, FilledQty: ord.FilledQty,
+			Reason: ord.Reason,
 		})
 	}
 	return out

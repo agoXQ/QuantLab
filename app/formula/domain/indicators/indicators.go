@@ -38,6 +38,7 @@ type Arg struct {
 	// It is provided only for history-sensitive compatible calls.
 	HistoryStart func(sample int) bool
 	Filter       *FilterCursor
+	Smooth       *SmoothCursor
 }
 
 // ArgKind enumerates the supported argument shapes.
@@ -79,4 +80,11 @@ type FilterCursor struct {
 	Started, Permanent, Known         bool
 	Input                             series.Series
 	Output                            []float64
+}
+
+// SmoothCursor is local to one replay attempt, security and expression node.
+type SmoothCursor struct {
+	Mu     sync.Mutex
+	Input  series.Series
+	Output []float64
 }

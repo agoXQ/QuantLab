@@ -56,7 +56,7 @@ func (r *decisionRun) settle(orders []*order.Order, fills []*trade.Trade, cash f
 		delta := f.Quantity
 		if f.Side == vo.OrderSideBuy {
 			cost := f.NetAmount()
-			if !(cost > 0 && cost <= min(cash, r.caps[c])) {
+			if o.Settlement == nil && !(cost > 0 && cost <= min(cash, r.caps[c])) {
 				o.Status = vo.OrderStatusRejected
 				o.FilledAt = nil
 				o.FilledQty = 0
@@ -142,6 +142,15 @@ func (s *service) decide(ctx context.Context, r *decisionRun, j *backtestjob.Bac
 	}}
 	out := dailyDecision{reasons: map[string]string{}}
 	mode := ""
+	if cfg.FilterMode != "" {
+		for _, rule := range []string{j.Formula, cfg.BuyRule, cfg.RankingRule, cfg.PositionRule} {
+			if strings.Contains(strings.ToUpper(rule), "FILTER") {
+				if err := rules.eval(rule); err != nil {
+					return out, err
+				}
+			}
+		}
+	}
 	scheduled := r.scheduled(day)
 	if !risk.Liquidate && len(held) > 0 {
 		if err := rules.eval(cfg.RiskRule, cfg.SellRule, p.TrimRule); err != nil {
@@ -309,7 +318,11 @@ func (s *service) decide(ctx context.Context, r *decisionRun, j *backtestjob.Bac
 		}
 
 	}
-	slices.SortFunc(out.orders, func(a, b *order.Order) int { return strings.Compare(a.StockCode, b.StockCode) })
+	// The v1 planner already emitted held decisions in stable order,
+	// followed by the ranked replacement list. Do not discard that rank.
+	if cfg.SettlementVersion == "" {
+		slices.SortFunc(out.orders, func(a, b *order.Order) int { return strings.Compare(a.StockCode, b.StockCode) })
+	}
 	if mode == "" {
 		mode = "signal"
 	}
@@ -325,6 +338,9 @@ func lots(amount, price float64) int64 {
 }
 
 func affordable(amount, price float64, c backtestjob.Config) int64 {
+	if c.SettlementVersion == portfolio.CashVersion {
+		return portfolio.PlanBuy(amount, price, c.SlippageRate, c.CommissionRate, c.MinCommission)
+	}
 	fill := price * (1 + c.SlippageRate)
 	return lots(min(amount-c.MinCommission, amount/(1+c.CommissionRate)), fill)
 }

@@ -3,8 +3,12 @@ package handler
 import (
 	"context"
 	"encoding/json"
+	apperr "github.com/agoXQ/QuantLab/pkg/errors"
+	"github.com/agoXQ/QuantLab/pkg/forwardissue"
+	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"net/http"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
@@ -77,6 +81,15 @@ func (h *Handler) registerForward(r *gin.RouterGroup) {
 			}
 			res, e := call(ctx, req, opts...)
 			if e != nil {
+				for _, d := range status.Convert(e).Details() {
+					if info, ok := d.(*errdetails.ErrorInfo); ok && info.Domain == "forward" {
+						code, _ := strconv.Atoi(info.Reason)
+						if problem := forwardissue.Lookup(code, info.Metadata["slot"]); problem != nil {
+							response.Error(c, problem.HTTP, apperr.New(code, problem.Error()))
+							return
+						}
+					}
+				}
 				grpcErr(c, e)
 				return
 			}

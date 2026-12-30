@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"slices"
 
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
@@ -94,6 +95,7 @@ func (s *BacktestServiceServer) prepareItems(ctx context.Context, owner int64, i
 }
 
 type sharedInput struct {
+	shareable  bool
 	request    *mp.CoverageRequest
 	lookback   int
 	adjustment string
@@ -167,28 +169,40 @@ func (p *previewPlan) prepareSource(ctx context.Context, sc *svc.ServiceContext,
 		}
 	}
 	var reason string
-	p.report, reason, err = svc.PrepareSnapshot(ctx, view, j, sc.Config.MarketData.Adjustment)
+	p.report, reason, err = svc.PrepareSnapshot(ctx, view, j, sc.Config.MarketData.Adjustment, sc.IndicatorSource)
 	if err != nil {
 		return unavailable
 	}
+	if reason == "" && svc.VerifyAccount(ctx, view, j, true) != nil {
+		p.result = &pb.PreflightResult{Reason: "PREVIEW_CHANGED"}
+		return nil
+	}
 	if reason != "" {
-		raw, e := json.Marshal(p.report)
+		summary := map[string]any{}
+		if reason == "ACCOUNT_UNAVAILABLE" {
+			summary["account_warning"] = "请在本人账户中保存配置并确认授权。MY. 引用还需对应日期的历史记录。"
+		}
+		p.report.AddTo(summary)
+		summary["data_status"] = "restricted"
+		summary["backtest_ready"] = false
+		raw, e := json.Marshal(summary)
 		if e != nil {
 			return unavailable
 		}
 		p.result = &pb.PreflightResult{Reason: reason, SummaryJson: string(raw)}
 		return nil
 	}
+	ctx = replaydata.With(ctx, j.Config.ReplayData)
 	req := svc.Coverage(j)
 	var in *sharedInput
 	for _, x := range *inputs {
-		if x.lookback == j.Config.LookbackBars && x.adjustment == j.Config.Adjustment && proto.Equal(x.request, req) {
+		if j.Config.ReplayData == nil && x.shareable && x.lookback == j.Config.LookbackBars && x.adjustment == j.Config.Adjustment && proto.Equal(x.request, req) {
 			in = x
 			break
 		}
 	}
 	if in == nil {
-		in = &sharedInput{request: req, lookback: j.Config.LookbackBars, adjustment: j.Config.Adjustment}
+		in = &sharedInput{shareable: j.Config.ReplayData == nil, request: req, lookback: j.Config.LookbackBars, adjustment: j.Config.Adjustment}
 		*inputs = append(*inputs, in)
 		in.prepared, err = store.Prepare(ctx, sc.MarketDataDB, view, req, p.mode == "strict")
 		in.prepareErr = sharedSourceError(ctx, err)

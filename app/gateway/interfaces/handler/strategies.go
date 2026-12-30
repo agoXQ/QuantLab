@@ -67,6 +67,37 @@ func (h *Handler) strategyList(c *gin.Context) {
 	category := c.Query("category")
 	authorID := queryInt64(c, "author_id")
 	callerID := middleware.CallerID(c)
+	if c.Query("purpose") == "forward" {
+		owner, ok := requireLogin(c)
+		if !ok {
+			return
+		}
+		if c.Query("author_id") != "" && owner != authorID {
+			response.Error(c, 403, errors.ErrForbidden)
+			return
+		}
+		for k := range c.Request.URL.Query() {
+			switch k {
+			case "purpose", "author_id", "limit", "cursor":
+			default:
+				response.Error(c, 400, errors.ErrInvalidParam)
+				return
+			}
+		}
+		out, err := h.svc.Strategy.ListStrategies(middleware.Outgoing(c), &strategypb.ListStrategiesRequest{ForwardOnly: true, ExcludeArchived: true, AuthorId: owner, Limit: queryLimit(c), Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}})
+		if err != nil || !out.GetForwardFiltered() {
+			response.Error(c, 503, errors.New(46008, "策略列表暂不可用，请重试"))
+			return
+		}
+		items := make([]gin.H, 0, len(out.Strategies))
+		for _, s := range out.Strategies {
+			if s.GetAuthorId() == owner && s.Status != commonpb.Status_ARCHIVED {
+				items = append(items, gin.H{"id": s.Id, "author_id": owner, "title": s.Title, "status": s.Status})
+			}
+		}
+		response.OKWithMeta(c, gin.H{"items": items}, gin.H{"forward_filtered": true, "next_cursor": out.Cursor.GetNextCursor(), "has_more": out.Cursor.GetHasMore()})
+		return
+	}
 	if keyword != "" || tag != "" || category != "" || c.Query("sort") != "" {
 		tags := []string{}
 		if tag != "" {
@@ -359,18 +390,36 @@ func (h *Handler) strategyListVersions(c *gin.Context) {
 	if !ok {
 		return
 	}
+	picker := c.Query("purpose") == "forward"
+	if picker {
+		if _, ok := requireLogin(c); !ok {
+			return
+		}
+	}
 	strategy, err := h.svc.Strategy.GetStrategy(middleware.Outgoing(c), &strategypb.GetStrategyRequest{StrategyId: id})
 	if err != nil {
 		grpcErr(c, err)
+		return
+	}
+	if picker && (strategy.GetStrategy().GetAuthorId() != middleware.CallerID(c) || strategy.GetStrategy().GetStatus() == commonpb.Status_ARCHIVED) {
+		response.Error(c, 404, errors.New(46011, "策略已删除或不可用，请重新选择"))
 		return
 	}
 	if !canReadStrategy(c, strategy.GetStrategy()) {
 		response.Error(c, http.StatusForbidden, errors.ErrForbidden)
 		return
 	}
-	out, err := h.svc.Strategy.ListVersions(middleware.Outgoing(c), &strategypb.ListVersionsRequest{StrategyId: id})
+	out, err := h.svc.Strategy.ListVersions(middleware.Outgoing(c), &strategypb.ListVersionsRequest{StrategyId: id, ForwardOnly: picker})
 	if err != nil {
 		grpcErr(c, err)
+		return
+	}
+	if picker {
+		if !out.ForwardFiltered {
+			response.Error(c, 503, errors.New(46008, "版本服务暂不可用，请重试"))
+			return
+		}
+		response.OKWithMeta(c, gin.H{"items": strategyVersionsPayload(out.Versions, true), "title": strategy.Strategy.Title}, gin.H{"forward_filtered": true})
 		return
 	}
 	response.OK(c, gin.H{"items": strategyVersionsPayload(out.Versions, canViewStrategyFormula(c, strategy.GetStrategy()))})

@@ -154,3 +154,10 @@ func (p *countingDataPort) LoadFinancialsLatest(_ context.Context, req domainEva
 	}
 	return out, nil
 }
+
+func TestPhaseOneArchivedNoFallback(t *testing.T) {
+	p := replayDataPort{archived: true, fallback: &countingDataPort{}}
+	if _, err := p.LoadBars(t.Context(), domainEval.BarsRequest{Timeframe: "5m"}); err == nil {
+		t.Fatal("archived job accepted live timeframe")
+	}
+}

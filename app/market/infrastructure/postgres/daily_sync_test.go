@@ -103,3 +103,29 @@ func TestDailySyncPostgresAcceptance(t *testing.T) {
 	}
 	next.Close()
 }
+
+func TestDailySyncImmediateHandoff(t *testing.T) {
+	dsn := os.Getenv("MARKET_SYNC_TEST_DSN")
+	if dsn == "" {
+		t.Skip("dedicated test database required")
+	}
+	db, err := sql.Open("postgres", dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	for i := 0; i < 20; i++ {
+		s, err := NewDailySyncStore(ctx, db)
+		if err != nil {
+			t.Fatalf("handoff %d: %v", i, err)
+		}
+		if other, err := NewDailySyncStore(ctx, db); err == nil {
+			other.Close()
+			s.Close()
+			t.Fatal("concurrent sync admitted")
+		}
+		s.Close()
+	}
+}

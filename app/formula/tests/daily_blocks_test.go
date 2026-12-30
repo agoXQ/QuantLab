@@ -86,9 +86,12 @@ func TestPostgres_TDXBlockHistoryAndMarketNumbers(t *testing.T) {
 		prev.Add(-2*time.Hour), prev, future); err != nil {
 		t.Fatal(err)
 	}
+	// Independent same-day corrections must be chronologically ordered.
+	var offset time.Duration
 	save := func(dataset string, day time.Time, rows ...map[string]any) {
+		offset += time.Microsecond
 		t.Helper()
-		if err := store.SaveWithVisibility(ctx, dataset, day, day.Add(9*time.Hour), rows); err != nil {
+		if err := store.SaveWithVisibility(ctx, dataset, day, day.Add(9*time.Hour+offset), rows); err != nil {
 			t.Fatalf("%s %s: %v", dataset, day, err)
 		}
 	}

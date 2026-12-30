@@ -287,8 +287,13 @@ func (h *Handler) backtestOrders(c *gin.Context) {
 	if !h.ensureBacktestOwnerByID(c, caller, id) {
 		return
 	}
+	// Explicit cursor opts into pagination. Legacy clients read the full stream.
+	var limit int32
+	if c.Query("cursor") != "" {
+		limit = queryLimit(c)
+	}
 	out, err := h.svc.Backtest.GetOrders(middleware.Outgoing(c), &backtestpb.GetOrdersRequest{
-		JobId: id, Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: queryLimit(c),
+		JobId: id, Cursor: &commonpb.Cursor{NextCursor: queryCursor(c)}, Limit: limit,
 	})
 	if err != nil {
 		grpcErr(c, err)

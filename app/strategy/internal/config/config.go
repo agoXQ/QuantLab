@@ -9,6 +9,7 @@ import "github.com/zeromicro/go-zero/zrpc"
 // usable for local exploration / smoke tests without provisioning
 // Postgres or Kafka.
 type Config struct {
+	ForwardPort   int `json:",default=8092"`
 	PortfolioPort int `json:",default=8100"`
 	zrpc.RpcServerConf
 

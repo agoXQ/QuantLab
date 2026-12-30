@@ -86,7 +86,7 @@ func (r *StrategyRepository) List(_ context.Context, q domstrategy.ListQuery) ([
 	defer r.mu.RUnlock()
 	out := make([]*domstrategy.Strategy, 0, len(r.data))
 	for _, s := range r.data {
-		if (q.BeforeID > 0 && s.ID >= q.BeforeID) || !matches(s, q) {
+		if (q.ForwardOnly && (r.pending[s.ID] != "" || s.Status == valueobject.LifecycleStatusArchived)) || (q.BeforeID > 0 && s.ID >= q.BeforeID) || !matches(s, q) {
 			continue
 		}
 		cp := *s

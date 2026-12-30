@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"github.com/agoXQ/QuantLab/pkg/researchref"
+	"google.golang.org/genproto/googleapis/rpc/errdetails"
 	"strconv"
 
 	"google.golang.org/grpc/codes"
@@ -19,6 +21,19 @@ import (
 type ForwardServer struct {
 	pb.UnimplementedForwardServiceServer
 	Backend *forward.Service
+}
+
+func (s *ForwardServer) WaitForwardCreates(ctx context.Context, in *pb.ForwardBarrier) (*pb.ForwardResult, error) {
+	if !researchref.Local(ctx) {
+		return nil, status.Error(codes.PermissionDenied, "internal only")
+	}
+	if in.GetStrategyId() <= 0 {
+		return nil, status.Error(codes.InvalidArgument, "无效策略编号")
+	}
+	if err := s.Backend.WaitForwardCreates(ctx, in.StrategyId); err != nil {
+		return nil, status.Error(codes.Unavailable, "等待模拟盘创建完成后重试")
+	}
+	return &pb.ForwardResult{}, nil
 }
 
 func (s *ForwardServer) call(ctx context.Context, in *pb.ForwardRequest, op string) (*pb.ForwardResult, error) {
@@ -37,9 +52,27 @@ func (s *ForwardServer) call(ctx context.Context, in *pb.ForwardRequest, op stri
 		}
 	}
 	out, e := s.Backend.Call(ctx, owner, op, in.Key, p)
+	if e != nil && (op == "preview" || op == "create") {
+		problem := forward.ProblemFor(e)
+		if problem != nil {
+			kind := codes.InvalidArgument
+			switch problem.HTTP {
+			case 409:
+				kind = codes.AlreadyExists
+			case 503:
+				kind = codes.Unavailable
+			case 404:
+				kind = codes.NotFound
+			}
+			st, err := status.New(kind, problem.Error()).WithDetails(&errdetails.ErrorInfo{Domain: "forward", Reason: strconv.Itoa(problem.Code), Metadata: map[string]string{"slot": problem.Slot}})
+			if err == nil {
+				return nil, st.Err()
+			}
+		}
+	}
 	switch {
 	case errors.Is(e, forward.Invalid):
-		return nil, status.Error(codes.InvalidArgument, "请核对策略版本、日期与金额")
+		return nil, status.Error(codes.InvalidArgument, "请求参数无效，请检查当前操作的必填项")
 	case errors.Is(e, forward.Conflict):
 		return nil, status.Error(codes.AlreadyExists, "请重新预览或检查报名状态")
 	case errors.Is(e, sql.ErrNoRows):

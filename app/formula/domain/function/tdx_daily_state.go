@@ -71,3 +71,13 @@ func TDXStateRequiresHistory(name string) bool {
 	}
 	return false
 }
+
+// ReplayHistory identifies calls that need a verified prefix in daily backtests.
+func ReplayHistory(name string) bool {
+	switch name {
+	case "AMA", "ATR", "DMA", "EMA", "EXPMA", "EXPMEMA", "MACD", "MACD_DEA", "MACD_DIF", "MACD_HIST", "MEMA", "RSI", "SAR", "SARTURN", "SMA", "TMA",
+		"BARSLAST", "BARSLASTCOUNT", "BARSLASTS", "BARSSINCE", "FILTER", "LOWRANGE", "SUMBARS", "SUMBARSX", "TFILTER", "TOPRANGE", "TTFILTER", "VALUEWHEN":
+		return true
+	}
+	return false
+}

@@ -74,7 +74,7 @@ func mapExplanationSignals(signals []explain.Signal) []*pb.ExplanationSignal {
 func mapExplanationOrders(orders []explain.OrderEvent) []*pb.ExplanationOrder {
 	out := make([]*pb.ExplanationOrder, 0, len(orders))
 	for _, ord := range orders {
-		out = append(out, &pb.ExplanationOrder{
+		out = append(out, &pb.ExplanationOrder{OrderId: ord.OrderID, FilledQty: ord.FilledQty,
 			StockCode: ord.StockCode,
 			Side:      ord.Side,
 			Quantity:  ord.Quantity,

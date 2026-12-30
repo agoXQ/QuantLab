@@ -200,7 +200,7 @@ func TestCloseBoundaryAndRecheck(t *testing.T) {
 	p["digest"] = v["digest"]
 	at := s.Now().Add(time.Minute)
 	s.Now = func() time.Time { return at }
-	if _, e = s.Call(ctx, 7, "create", "old", p); e != Conflict {
+	if _, e = s.Call(ctx, 7, "create", "old", p); !errors.Is(e, Conflict) {
 		t.Fatal("crossed cutoff", e)
 	}
 	a := create(t, s, p)
@@ -296,7 +296,7 @@ func TestSeasonGuards(t *testing.T) {
 	}
 	delete(p, "account_id")
 	s.Now = func() time.Time { return time.Date(2026, 12, 21, 9, 30, 0, 0, zone) }
-	if _, e = s.Call(ctx, 7, "create", "3", p); e != Conflict {
+	if _, e = s.Call(ctx, 7, "create", "3", p); !errors.Is(e, Conflict) {
 		t.Fatal("late admission", e)
 	}
 	var n int
@@ -325,5 +325,33 @@ func TestFillPrecision(t *testing.T) {
 	if e := s.DB.QueryRow(`select (payload->>'price')::numeric=11.76175 and
  abs((checkpoint#>>'{Port,Cash}')::numeric+(payload->>'price')::numeric*(payload->>'qty')::int+(payload->>'fee')::numeric-capital)<0.00001 from forward_fills f join forward_accounts a on a.id=f.account_id`).Scan(&ok); e != nil || !ok {
 		t.Fatal("displayed fill does not reconcile", e)
+	}
+}
+
+func TestCalendarCorrectionBeforeProcessing(t *testing.T) {
+	s, p := fixture(t)
+	create(t, s, p)
+	market(s)
+	now := s.Now().Add(time.Minute)
+	s.Now = func() time.Time { return now }
+	s.PublishedDays = func(ctx context.Context, d time.Time) ([]time.Time, bool, error) {
+		days, err := s.Days(ctx, d.AddDate(0, 0, 1))
+		return days, true, err
+	}
+	if err := s.Step(ctx); err != nil {
+		t.Fatal(err)
+	}
+	var rev, n int
+	var due time.Time
+	if err := s.DB.QueryRow("select revision,due,(select count(*) from forward_events) from forward_accounts").Scan(&rev, &due, &n); err != nil || rev != 0 || n != 0 || date(due) != "2026-12-21" {
+		t.Fatal(err, rev, n, due)
+	}
+	s.PublishedDays = nil
+	now = due
+	if err := s.Step(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.DB.QueryRow("select count(*) from forward_events where day='2026-12-21'").Scan(&n); err != nil || n != 1 {
+		t.Fatal("rescheduled day", err, n)
 	}
 }

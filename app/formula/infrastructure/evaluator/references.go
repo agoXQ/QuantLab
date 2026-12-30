@@ -47,13 +47,25 @@ func withScreenReferences(ctx context.Context, deps any, keys []string, bars map
 	return replaydata.With(ctx, &replaydata.Snapshot{Version: version, References: quotes}), nil
 }
 
-func referenceDependencies(root ast.Node) ([]string, bool, error) {
+func referenceDependencies(root ast.Node, run bool) ([]string, bool, error) {
 	var keys []string
 	var err error
 	filter := false
 	walkAST(root, func(n ast.Node) {
-		if call, ok := n.(*ast.FunctionCall); ok && call.Name == "FILTER" {
-			filter = true
+		if call, ok := n.(*ast.FunctionCall); ok {
+			name := strings.ToUpper(call.Name)
+			if function.ReplayHistory(name) && !(name == "FILTER" && run) {
+				filter = true
+			}
+			i := len(call.Args) - 1
+			if name == "LAST" || name == "EXISTR" {
+				i--
+			}
+			if i >= 0 && (function.TDXZeroWindow(name) || name == "MULAR" || name == "LAST" || name == "EXISTR") {
+				if v, ok := call.Args[i].(*ast.NumberLiteral); ok && v.Value == 0 {
+					filter = true
+				}
+			}
 		}
 		if call, ok := n.(*ast.FunctionCall); ok && function.IsReference(call.Name) && err == nil {
 			var key string

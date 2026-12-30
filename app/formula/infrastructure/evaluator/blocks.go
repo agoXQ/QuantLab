@@ -198,6 +198,35 @@ func observedNumber(fields map[string]float64, key string) float64 {
 	return math.NaN()
 }
 
+// ReplayQuote resolves the requested symbol using the evaluator's own market mapping.
+func ReplayQuote(code string, call *ast.FunctionCall) (string, string) {
+	if call.Name == "INDEXA" {
+		return amountIndex(code), "amount"
+	}
+	if call.Name != "MAINZSHQ" || len(call.Args) != 2 || literalNumber(call.Args[1]) != 0 {
+		return "", ""
+	}
+	n := literalNumber(call.Args[0])
+	if n == 0 {
+		return mainIndex(code), "close"
+	}
+	if n < 0 || n >= len(mainIndexes) {
+		return "", ""
+	}
+	return mainIndexes[n], "close"
+}
+
+func amountIndex(code string) string {
+	switch index := mainIndex(code); index {
+	case "399001.SZ":
+		return "399107.SZ"
+	case "399006.SZ":
+		return "399102.SZ"
+	default:
+		return index
+	}
+}
+
 func blockSample(day *domain.BlockDay, code, name string, args blockArguments) (series.StringValue, float64) {
 	unknown := math.NaN()
 	if day == nil {
@@ -221,13 +250,7 @@ func blockSample(day *domain.BlockDay, code, name string, args blockArguments) (
 		}
 		return series.StringValue{}, observedNumber(day.Total, field)
 	case "INDEXA":
-		index := mainIndex(code)
-		switch index {
-		case "399001.SZ":
-			index = "399107.SZ"
-		case "399006.SZ":
-			index = "399102.SZ"
-		}
+		index := amountIndex(code)
 		return series.StringValue{}, observedNumber(day.Quotes[index], "amount") * 1000
 	case "INDEXADV", "ADVANCE", "DECLINE":
 		index := code
@@ -419,13 +442,32 @@ func systemBlock(label string) func(string) bool {
 	return nil
 }
 
+// BindSector resolves only an unambiguous source-specific identity at inception.
+func BindSector(day *domain.BlockDay, label string) string {
+	if day == nil || !day.Published["dc_index"] {
+		return ""
+	}
+	id := blockByName(day, label)
+	if !strings.HasSuffix(id, ".DC") {
+		return ""
+	}
+	return id
+}
+
 func blockByName(day *domain.BlockDay, label string) string {
+	id, bound := day.BoundLabels[label]
 	var kind string
 	switch {
 	case strings.HasPrefix(label, "GN."):
 		label, kind = label[3:], "概念板块"
 	case strings.HasPrefix(label, "HY."):
 		label, kind = label[3:], "行业板块"
+	}
+	if bound {
+		if b, ok := day.Blocks[id]; ok && kind != "" && b.Kind == kind {
+			return id
+		}
+		return ""
 	}
 	var found string
 	for id, block := range day.Blocks {

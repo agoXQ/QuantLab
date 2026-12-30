@@ -29,3 +29,10 @@ func (p *RepositoryDataPort) ResolveAccountCodes(ctx context.Context, codes []st
 	_, aliases, err := p.blockCodes(ctx, codes)
 	return aliases, err
 }
+
+func (p *RepositoryDataPort) FixedAccount(ctx context.Context, owner, revision int64, load bool) (*accountdata.Data, error) {
+	if p.dailyFieldsDB == nil {
+		return nil, accountdata.ErrAccess
+	}
+	return accountstore.Fixed(ctx, p.dailyFieldsDB, owner, revision, false, load)
+}

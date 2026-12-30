@@ -118,6 +118,7 @@ func (a Access) check(ctx context.Context, in object) *mcp.CallToolResult {
 	report.AddTo(out)
 	issue := func(stage string, code int32, message string) *mcp.CallToolResult {
 		out["backtest_ready"] = false
+		out["data_status"] = "restricted"
 		out["issues"] = []object{{"stage": stage, "code": code, "message": message, "position": nil}}
 		return result(out)
 	}
@@ -132,7 +133,14 @@ func (a Access) check(ctx context.Context, in object) *mcp.CallToolResult {
 		if purpose == "indicator" {
 			return issue("validate", 1004, "REFERENCE_REQUIRES_BACKTEST")
 		}
-		if report.Ready {
+		valid := report.Ready || len(report.Issues) > 0
+		for _, issue := range report.Issues {
+			if !issue.Deferred {
+				valid = false
+				break
+			}
+		}
+		if valid {
 			out["compiler"] = "embedded_daily"
 			out["validate"] = "passed"
 			out["compile"] = "passed"

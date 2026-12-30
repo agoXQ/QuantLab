@@ -41,6 +41,7 @@ const DailyMeanKey = "quantlab.backtest.daily_means"
 // Request bundles the inputs required to produce signals at one trade date.
 type Request struct {
 	Archived            bool
+	RequireSessionBar   bool // Frozen cash runs cannot promote a prior session to today's signal.
 	OwnerID             int64
 	IndicatorRevisionAt time.Time
 	IndicatorRevision   string

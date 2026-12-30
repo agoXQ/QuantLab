@@ -7,6 +7,7 @@ package strategy
 import (
 	"context"
 	"fmt"
+	"maps"
 	"sort"
 	"strings"
 	"sync"
@@ -45,14 +46,42 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 	dataPort := f.dataPort
 	cache := formulaRuntimeCache(req.RuntimeCache)
 	if req.Archived || len(req.Bars) > 0 {
+		fallback := f.dataPort
+		if req.Archived {
+			fallback = nil
+		}
+		var fixed *accountdata.Data
+		var account domainEval.AccountDataPort
+		if snap := replaydata.Get(ctx); snap != nil && snap.Extended != nil && snap.Extended.Grant > 0 {
+			if req.OwnerID != snap.Extended.Owner || req.AccountSnapshotID != fmt.Sprint(snap.Extended.Grant) {
+				return nil, accountdata.ErrAccess
+			}
+			account, _ = f.dataPort.(domainEval.AccountDataPort)
+			if account == nil {
+				return nil, accountdata.ErrAccess
+			}
+			x := snap.Extended
+			if x.AccountMode != "" {
+				if x.AccountMode != replaydata.FixedAccountMode {
+					return nil, accountdata.ErrAccess
+				}
+				var err error
+				fixed, err = f.loadFixed(ctx, x)
+				if err != nil {
+					return nil, err
+				}
+			}
+			cache = nil
+			req.RuntimeCache = nil
+		}
 		dataPort = replayDataPort{
-			archived: req.Archived, bars: req.Bars, fallback: f.dataPort, cache: cache,
 			runtime: req.RuntimeCache, scope: meanScope{
-				owner: req.OwnerID, profile: req.FormulaProfile, asOf: req.AsOfDate, version: req.DataVersion,
+				requireSessionBar: req.Archived && req.RequireSessionBar,
+				owner:             req.OwnerID, profile: req.FormulaProfile, asOf: req.AsOfDate, version: req.DataVersion,
 				daily: req.DailySnapshotID, account: req.AccountSnapshotID, revision: req.IndicatorRevision,
 				cutoff: req.IndicatorRevisionAt, archived: req.Archived, proof: replaydata.Get(ctx),
 			},
-		}
+			requireSessionBar: req.Archived && req.RequireSessionBar, fixed: fixed, account: account, snapshot: replaydata.Get(ctx), archived: req.Archived, bars: req.Bars, fallback: fallback, cache: cache}
 	} else if cache != nil {
 		dataPort = cachingDataPort{inner: f.dataPort, cache: cache}
 	}
@@ -78,17 +107,57 @@ func (f *FormulaExecutor) Execute(ctx context.Context, req domexec.Request) (*do
 	return mapResult(res.Result), nil
 }
 
+type fixedReader interface {
+	FixedAccount(context.Context, int64, int64, bool) (*accountdata.Data, error)
+}
+type fixedKey struct{ owner, revision int64 }
+
+// A cached payload never substitutes for an active grant.
+func (f *FormulaExecutor) loadFixed(ctx context.Context, x *replaydata.Extended) (*accountdata.Data, error) {
+	reader, ok := f.dataPort.(fixedReader)
+	if !ok {
+		return nil, accountdata.ErrAccess
+	}
+	cache, _ := replaydata.Attempt(ctx)
+	if cache == nil {
+		return nil, accountdata.ErrAccess
+	}
+	key := fixedKey{x.Owner, x.Grant}
+	once, existing := cache.LoadOrStore(key, sync.OnceValues(func() (*accountdata.Data, error) {
+		data, err := reader.FixedAccount(ctx, x.Owner, x.Grant, true)
+		if err != nil || data == nil {
+			return nil, accountdata.ErrAccess
+		}
+		return data, nil
+	}))
+	if existing {
+		if _, err := reader.FixedAccount(ctx, x.Owner, x.Grant, false); err != nil {
+			return nil, err
+		}
+	}
+	return once.(func() (*accountdata.Data, error))()
+}
+
+func (p replayDataPort) FixedAccountData() *accountdata.Data { return p.fixed }
+
 type replayDataPort struct {
-	runtime  map[string]any
-	scope    meanScope
-	archived bool
-	bars     map[string][]dommarket.Bar
-	fallback domainEval.DataPort
-	cache    *executionCache
+	runtime           map[string]any
+	scope             meanScope
+	requireSessionBar bool
+	fixed             *accountdata.Data
+	account           domainEval.AccountDataPort
+	snapshot          *replaydata.Snapshot
+	archived          bool
+	bars              map[string][]dommarket.Bar
+	fallback          domainEval.DataPort
+	cache             *executionCache
 }
 
 func (p replayDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest) (map[string][]series.Bar, error) {
 	if req.Timeframe != "" && req.Timeframe != "day" {
+		if p.archived {
+			return nil, fmt.Errorf("archived replay has no %s bars", req.Timeframe)
+		}
 		if p.fallback != nil {
 			return p.cachedFallback().LoadBars(ctx, req)
 		}
@@ -108,17 +177,97 @@ func (p replayDataPort) LoadBars(ctx context.Context, req domainEval.BarsRequest
 
 func (p replayDataPort) loadReplayBars(ctx context.Context, req domainEval.BarsRequest) map[string][]series.Bar {
 	out := make(map[string][]series.Bar, len(req.StockCodes))
-	converted := 0
-	for _, code := range req.StockCodes {
-		bars := visibleReplayBars(p.bars[code], req)
+	type window struct{ start, end int }
+	windows := make([]window, len(req.StockCodes))
+	total := 0
+	for i, code := range req.StockCodes {
+		bars := p.bars[code]
+		if replaydata.Filters(ctx) != nil {
+			end := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.After(req.AsOfDate) })
+			if end == 0 || bars[end-1].Halted || bars[end-1].TradeDate.Format(time.DateOnly) != req.AsOfDate.Format(time.DateOnly) {
+				out[code] = nil
+				continue
+			}
+		}
 		if len(bars) == 0 {
 			out[code] = nil
 			continue
 		}
-		out[code] = marketBarsToSeries(bars)
-		converted += len(bars)
+		end := sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.After(req.AsOfDate) })
+		// A past quote is history, not a value for an absent decision day.
+		// Keep the full universe and the legacy as-of path unchanged.
+		if end <= 0 || p.requireSessionBar && !bars[end-1].TradeDate.Equal(req.AsOfDate) {
+			out[code] = nil
+			continue
+		}
+		start := 0
+		if req.LookbackBars > 0 && end > req.LookbackBars+1 {
+			start = end - (req.LookbackBars + 1)
+			if replaydata.Filters(ctx) != nil {
+				// Halt valuations never displace a real sample from a finite window.
+				live := 0
+				start = end
+				for start > 0 && live < req.LookbackBars {
+					start--
+					if !bars[start].Halted {
+						live++
+					}
+				}
+			}
+		}
+		windows[i] = window{start, end}
+		total += end - start
 	}
-	replaymetrics.Add(ctx, "converted_bars", int64(converted))
+	// One request owns the buffer. Bound capacity so appending to one
+	// symbol cannot overwrite its neighbour or expose later observations.
+	buf := make([]series.Bar, total)
+	for i, code := range req.StockCodes {
+		start, end := windows[i].start, windows[i].end
+		if end == 0 {
+			continue
+		}
+		bars := p.bars[code]
+		n := end - start
+		dst := buf[:n:n]
+		buf = buf[n:]
+		marketBarsToSeries(dst, bars[start:end])
+		if replaydata.Filters(ctx) != nil {
+			live := dst[:0]
+			for i, b := range dst {
+				if !bars[start+i].Halted {
+					live = append(live, b)
+				}
+			}
+			dst = live
+		}
+		out[code] = dst
+		if p.snapshot != nil {
+			if prefix, ok := p.snapshot.Prefix[code]; ok && start == 0 {
+				prior := make([]series.Bar, 0, len(prefix.Bars)+end)
+				for _, x := range prefix.Bars {
+					d, _ := time.Parse(time.DateOnly, x.Day)
+					if d.Before(bars[0].TradeDate) {
+						prior = append(prior, series.Bar{Timestamp: d, Open: x.Open, High: x.High, Low: x.Low, Close: x.Close, Volume: x.Volume, Amount: x.Amount})
+					}
+				}
+				out[code] = append(prior, out[code]...)
+			}
+			daily := p.snapshot.Daily[code]
+			if len(daily) == 0 {
+				continue
+			}
+			for i := range out[code] {
+				b := &out[code][i]
+				if x := daily[b.Timestamp.Format(time.DateOnly)]; x != nil {
+					b.DailyFields = x.Values
+					b.Industry = x.Industry
+					b.PreClose = x.Values["pre_close"]
+					b.UpperLimit, b.LimitKnown = x.Values["upper"]
+				}
+			}
+		}
+	}
+	replaymetrics.Add(ctx, "converted_bars", int64(total))
 	return out
 }
 
@@ -144,6 +293,20 @@ func (p replayDataPort) LoadDailyFieldBars(ctx context.Context, req domainEval.B
 }
 
 func (p replayDataPort) LoadDailyFields(ctx context.Context, asOf time.Time, fields []string, bars map[string][]series.Bar) error {
+	if p.snapshot != nil && len(p.snapshot.Daily) > 0 {
+		for code, series := range bars {
+			daily := p.snapshot.Daily[code]
+			if len(daily) == 0 {
+				continue
+			}
+			for i, b := range series {
+				if x := daily[b.Timestamp.Format(time.DateOnly)]; x != nil {
+					series[i].DailyFields = x.Values
+				}
+			}
+		}
+		return nil
+	}
 	return cachingDataPort{inner: p.fallback}.LoadDailyFields(ctx, asOf, fields, bars)
 }
 
@@ -207,8 +370,7 @@ func (p cachingDataPort) LoadDailyFields(ctx context.Context, asOf time.Time, fi
 	return port.LoadDailyFields(ctx, asOf, fields, bars)
 }
 
-func marketBarsToSeries(bars []dommarket.Bar) []series.Bar {
-	out := make([]series.Bar, len(bars))
+func marketBarsToSeries(out []series.Bar, bars []dommarket.Bar) {
 	for i, bar := range bars {
 		out[i] = series.Bar{
 			Timestamp:  bar.TradeDate,
@@ -224,7 +386,6 @@ func marketBarsToSeries(bars []dommarket.Bar) []series.Bar {
 			Amount:     bar.Amount,
 		}
 	}
-	return out
 }
 
 const runtimeCacheKey = "quantlab.formula_executor.execution_cache"
@@ -391,6 +552,15 @@ func (p replayDataPort) HasHistoryStart(ctx context.Context, req domainEval.Bars
 }
 
 func (p replayDataPort) LoadSecurityNames(ctx context.Context, asOf time.Time, keys []domainEval.SecurityNameKey) (map[domainEval.SecurityNameKey]string, error) {
+	if p.snapshot != nil && p.snapshot.Extended != nil {
+		out := map[domainEval.SecurityNameKey]string{}
+		for _, k := range keys {
+			if v := p.snapshot.Extended.Names[k.Day.Format(time.DateOnly)][k.Code]; v != "" {
+				out[k] = v
+			}
+		}
+		return out, nil
+	}
 	return cachingDataPort{inner: p.fallback}.LoadSecurityNames(ctx, asOf, keys)
 }
 
@@ -403,6 +573,32 @@ func (p cachingDataPort) LoadSecurityNames(ctx context.Context, asOf time.Time, 
 }
 
 func (p replayDataPort) LoadBlockDays(ctx context.Context, asOf time.Time, query domainEval.BlockQuery) (map[time.Time]*domainEval.BlockDay, error) {
+	if p.snapshot != nil {
+		days := map[time.Time]*domainEval.BlockDay{}
+		for _, d := range query.Days {
+			day := d.Format(time.DateOnly)
+			b := &domainEval.BlockDay{Industries: map[string]domainEval.IndustryMembership{}, Total: p.snapshot.Market[day]}
+			if x := p.snapshot.Extended; x != nil && x.Blocks[day] != nil {
+				copyDay := *x.Blocks[day]
+				copyDay.Total = b.Total
+				copyDay.Industries = maps.Clone(copyDay.Industries)
+				if copyDay.Industries == nil {
+					copyDay.Industries = map[string]domainEval.IndustryMembership{}
+				}
+				b = &copyDay
+			}
+			if up, ok := b.Total["previous"]; ok {
+				b.PreviousUp = &up
+			}
+			for _, code := range query.Codes {
+				if x := p.snapshot.Daily[code][day]; x != nil {
+					b.Industries[code] = domainEval.IndustryMembership{Names: [3]string{x.Level1, "", x.Level3}}
+				}
+			}
+			days[d] = b
+		}
+		return days, nil
+	}
 	return cachingDataPort{inner: p.fallback}.LoadBlockDays(ctx, asOf, query)
 }
 
@@ -418,6 +614,19 @@ func (p replayDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsRe
 	out := p.loadReplayBars(ctx, req)
 	var external []string
 	for _, code := range req.StockCodes {
+		if p.snapshot != nil && p.snapshot.Cross[code] != nil {
+			src := p.snapshot.Cross[code]
+			end := sort.Search(len(src), func(i int) bool { return src[i].Day > req.AsOfDate.Format(time.DateOnly) })
+			out[code] = nil
+			for _, x := range src[:end] {
+				d, err := time.Parse(time.DateOnly, x.Day)
+				if err != nil {
+					return nil, err
+				}
+				out[code] = append(out[code], series.Bar{Timestamp: d, Open: x.Open, High: x.High, Low: x.Low, Close: x.Close, Volume: x.Volume, Amount: x.Amount})
+			}
+			continue
+		}
 		if _, replayed := p.bars[code]; !replayed {
 			external = append(external, code)
 		}
@@ -447,6 +656,15 @@ func (p cachingDataPort) LoadCrossBars(ctx context.Context, req domainEval.BarsR
 }
 
 func (p replayDataPort) LoadCrossFields(ctx context.Context, asOf time.Time, points []domainEval.CrossFieldPoint, fields []string) (map[domainEval.CrossFieldPoint]map[string]float64, error) {
+	if p.snapshot != nil && p.snapshot.Extended != nil {
+		out := map[domainEval.CrossFieldPoint]map[string]float64{}
+		for _, pt := range points {
+			if pt.Date <= asOf.Format(time.DateOnly) {
+				out[pt] = p.snapshot.Extended.CrossFields[pt.Date][pt.Code]
+			}
+		}
+		return out, nil
+	}
 	return cachingDataPort{inner: p.fallback}.LoadCrossFields(ctx, asOf, points, fields)
 }
 
@@ -458,6 +676,31 @@ func (p cachingDataPort) LoadCrossFields(ctx context.Context, asOf time.Time, po
 }
 
 func (p replayDataPort) LoadCompanyData(ctx context.Context, asOf time.Time, query domainEval.CompanyQuery) (*domainEval.CompanyData, error) {
+	if p.snapshot != nil && (query.Factors || p.snapshot.Extended != nil) {
+		data := &domainEval.CompanyData{Factors: map[domainEval.CompanyPoint]float64{}}
+		if x := p.snapshot.Extended; x != nil {
+			if x.Events != nil {
+				data.Calendar = x.Events.Calendar
+				data.Events = x.Events.Events
+				data.AnchorCutoff = x.Events.AnchorCutoff
+				data.EventStart = x.Events.EventStart
+				data.Aliases = x.Events.Aliases
+				data.Factors = map[domainEval.CompanyPoint]float64{}
+			}
+			data.Reports = map[domainEval.CompanyPoint]string{}
+			for _, pt := range query.Points {
+				if v := x.Reports[pt.Day.Format(time.DateOnly)][pt.Code]; v != "" {
+					data.Reports[pt] = v
+				}
+			}
+		}
+		for _, pt := range query.Points {
+			if x := p.snapshot.Daily[pt.Code][pt.Day.Format(time.DateOnly)]; x != nil {
+				data.Factors[pt] = x.Values["factor"]
+			}
+		}
+		return data, nil
+	}
 	return cachingDataPort{inner: p.fallback}.LoadCompanyData(ctx, asOf, query)
 }
 
@@ -469,6 +712,9 @@ func (p cachingDataPort) LoadCompanyData(ctx context.Context, asOf time.Time, qu
 }
 
 func (p replayDataPort) PriceAdjustmentMode() string {
+	if p.snapshot != nil && p.snapshot.Adjustment != "" {
+		return p.snapshot.Adjustment
+	}
 	return cachingDataPort{inner: p.fallback}.PriceAdjustmentMode()
 }
 
@@ -480,6 +726,13 @@ func (p cachingDataPort) PriceAdjustmentMode() string {
 }
 
 func (p replayDataPort) LoadAccountData(ctx context.Context, owner int64, revision *int64, cutoffs []time.Time) ([]*accountdata.Data, int64, error) {
+	if p.account != nil {
+		x := p.snapshot.Extended
+		if x.Owner != owner || revision == nil || x.Grant != *revision {
+			return nil, 0, accountdata.ErrAccess
+		}
+		return p.account.LoadAccountData(ctx, owner, revision, cutoffs)
+	}
 	return cachingDataPort{inner: p.fallback}.LoadAccountData(ctx, owner, revision, cutoffs)
 }
 
@@ -491,6 +744,9 @@ func (p cachingDataPort) LoadAccountData(ctx context.Context, owner int64, revis
 }
 
 func (p replayDataPort) ResolveAccountCodes(ctx context.Context, codes []string) (map[string]string, error) {
+	if p.account != nil {
+		return p.snapshot.Extended.Aliases, nil
+	}
 	return cachingDataPort{inner: p.fallback}.ResolveAccountCodes(ctx, codes)
 }
 

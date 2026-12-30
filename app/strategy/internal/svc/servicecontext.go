@@ -8,7 +8,9 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	fpb "github.com/agoXQ/QuantLab/app/backtest/pb"
 	"log"
+	"os"
 	"time"
 
 	refs "github.com/agoXQ/QuantLab/app/portfolio/pb"
@@ -30,6 +32,7 @@ import (
 
 // ServiceContext is the composition root for the Strategy Service.
 type ServiceContext struct {
+	ForwardConn   *grpc.ClientConn
 	ReferenceConn *grpc.ClientConn
 	Available     func(context.Context, int64) (bool, error)
 	Config        config.Config
@@ -50,8 +53,19 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	conn := researchref.Dial(c.PortfolioPort)
 	client := refs.NewPortfolioServiceClient(conn)
+	var barrier *grpc.ClientConn
+	if os.Getenv("FORWARD_ENABLED") == "true" {
+		barrier = researchref.Dial(c.ForwardPort)
+	}
 	svc := appStrategy.NewService(appStrategy.Dependencies{
 		Referenced: func(ctx context.Context, id int64) (bool, error) {
+			if barrier != nil {
+				c, cancel := context.WithTimeout(ctx, 10*time.Second)
+				defer cancel()
+				if _, err := fpb.NewForwardServiceClient(barrier).WaitForwardCreates(c, &fpb.ForwardBarrier{StrategyId: id}); err != nil {
+					return false, err
+				}
+			}
 			out, err := client.CheckStrategyReferences(ctx, &refs.CheckStrategyReferencesRequest{StrategyId: id})
 			return out.GetReferenced(), err
 		},
@@ -65,6 +79,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	startBacktestSync, cancelBacktestSync, doneBacktestSync, closerBacktestSync := buildBacktestSync(c, svc)
 
 	sc := &ServiceContext{
+		ForwardConn:        barrier,
 		ReferenceConn:      conn,
 		Available:          strategies.Available,
 		Config:             c,
@@ -85,6 +100,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 func (sc *ServiceContext) Close() {
 	if sc == nil {
 		return
+	}
+	if sc.ForwardConn != nil {
+		sc.ForwardConn.Close()
 	}
 	if sc.ReferenceConn != nil {
 		sc.ReferenceConn.Close()

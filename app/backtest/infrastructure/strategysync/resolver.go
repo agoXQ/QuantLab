@@ -3,6 +3,8 @@ package strategysync
 import (
 	"context"
 	"fmt"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"strings"
 
 	"github.com/zeromicro/go-zero/zrpc"
@@ -26,6 +28,19 @@ func NewGRPCResolver(cli zrpc.Client) *GRPCResolver {
 	return &GRPCResolver{client: stratpb.NewStrategyServiceClient(cli.Conn())}
 }
 
+func (r *GRPCResolver) ForwardAuthorize(ctx context.Context, sid, owner int64) (bool, error) {
+	id, _, err := r.ForwardOwner(ctx, sid)
+	if status.Code(err) == codes.NotFound || status.Code(err) == codes.PermissionDenied {
+		return false, nil
+	}
+	return id == owner, err
+}
+
+func (r *GRPCResolver) ForwardAvailable(ctx context.Context, id int64) (bool, error) {
+	res, err := r.client.GetReferenceState(ctx, &stratpb.GetReferenceStateRequest{StrategyId: id})
+	return res.GetAvailable(), err
+}
+
 // Resolve fetches the strategy + version pair and projects them into the
 // minimal snapshot Backtest needs to run a baseline.
 func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64) (*domsync.StrategySnapshot, error) {
@@ -36,6 +51,9 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 		return nil, fmt.Errorf("strategysync: resolve requires strategy/version ids: %d/%d", strategyID, versionID)
 	}
 	verResp, err := r.client.GetVersion(ctx, &stratpb.GetVersionRequest{VersionId: versionID})
+	if status.Code(err) == codes.NotFound {
+		return nil, domsync.ErrVersionMismatch
+	}
 	if err != nil {
 		return nil, fmt.Errorf("strategysync: get version %d: %w", versionID, err)
 	}
@@ -44,11 +62,11 @@ func (r *GRPCResolver) Resolve(ctx context.Context, strategyID, versionID int64)
 	}
 	v := verResp.Version
 	if v.StrategyId != strategyID || v.Id != versionID {
-		return nil, fmt.Errorf("strategy/version mismatch")
+		return nil, domsync.ErrVersionMismatch
 	}
 	formula := strings.TrimSpace(v.FormulaText)
 	if formula == "" {
-		return nil, fmt.Errorf("strategysync: version %d has empty formula", versionID)
+		return nil, domsync.ErrVersionMismatch
 	}
 
 	stResp, err := r.client.GetStrategy(ctx, &stratpb.GetStrategyRequest{StrategyId: strategyID})

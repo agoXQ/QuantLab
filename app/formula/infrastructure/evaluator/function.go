@@ -1,8 +1,10 @@
 package evaluator
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
+	"math"
 	"strings"
 	"time"
 
@@ -39,6 +41,9 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 		return e.evalTDXControl(c, call)
 	}
 	cacheKey := functionCacheKey(c, call)
+	if cacheKey == c.firstKey {
+		return c.useCachedFunction(c.firstCall), nil
+	}
 	if cached, ok := c.fnCache[cacheKey]; ok {
 		return c.useCachedFunction(cached), nil
 	}
@@ -46,7 +51,7 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 	sharedKey, canShare := sharedFunctionCacheKey(c, call)
 	if canShare {
 		if cached, ok := c.runtime.functionCache.load(sharedKey); ok {
-			c.fnCache[cacheKey] = cached
+			c.cacheFunction(cacheKey, cached)
 			return c.useCachedFunction(cached), nil
 		}
 	}
@@ -58,7 +63,7 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 				value: v, historyInsufficient: c.historyWarnings > historyBefore,
 				conversionFailed: c.conversionWarnings > conversionsBefore,
 			}
-			c.fnCache[cacheKey] = entry
+			c.cacheFunction(cacheKey, entry)
 			if canShare {
 				c.runtime.functionCache.store(sharedKey, entry)
 			}
@@ -156,6 +161,37 @@ func (e *evaluator) evalFunctionCall(c *stockContext, call *domainAST.FunctionCa
 		// An empty interval suppresses samples until the specified end is visible.
 		args[1] = domainInd.NumberArg(args[3].Number + 1)
 	}
+	switch name {
+	case "TDX_EMA", "EXPMA", "MEMA", "TMA", "DMA", "AMA":
+		if cache, rule := replaydata.Attempt(c.runtime.ctx); cache != nil && rule != "" && len(args) > 0 {
+			key := [5]string{"smooth", c.runtime.request.DataVersion, c.stockCode, rule, functionCacheKey(c, call)}
+			checkpoint, _ := cache.LoadOrStore(key, new(domainInd.SmoothCursor))
+			args[0].Smooth = checkpoint.(*domainInd.SmoothCursor)
+		}
+	}
+	if name == "TDX_FILTER" && len(args) == 2 && replaydata.Filters(c.runtime.ctx) != nil {
+		run := replaydata.Filters(c.runtime.ctx)
+		_, rule := replaydata.Attempt(c.runtime.ctx)
+		n := args[1].Number
+		if args[1].Kind != domainInd.ArgKindNumber || n < 0 || n >= float64(math.MaxInt) || math.Trunc(n) != n {
+			return value{}, fmt.Errorf("FILTER: N must be a nonnegative integer")
+		}
+		input := args[0].Series
+		if args[0].Kind == domainInd.ArgKindNumber {
+			input = series.Repeat(c.timestamps(), args[0].Number)
+		}
+		if input.Empty() {
+			return finish(seriesValue(input), nil)
+		}
+		key := fmt.Sprintf("%s:%x", c.stockCode, sha256.Sum256([]byte(rule+"\\x00"+cacheKey)))
+		req := c.runtime.request
+		values, err := run.Evaluate(key, req.AsOfDate.Format(time.DateOnly), int(n), input.Last(), input.Timestamps(), req.LookbackBars+1)
+		if err != nil {
+			return value{}, err
+		}
+		result, err := input.WithValues(values)
+		return finish(seriesValue(result), err)
+	}
 	if name == "TDX_FILTER" && len(args) > 0 {
 		if cache, rule := replaydata.Attempt(c.runtime.ctx); cache != nil && rule != "" {
 			key := [4]string{c.runtime.request.DataVersion, c.stockCode, rule, functionCacheKey(c, call)}
@@ -182,7 +218,7 @@ func functionCacheKey(c *stockContext, call *domainAST.FunctionCall) string {
 }
 
 func sharedFunctionCacheKey(c *stockContext, call *domainAST.FunctionCall) (string, bool) {
-	if c.runtime == nil || c.runtime.functionCache == nil || c.localsVersion != 0 {
+	if c.runtime == nil || replaydata.Filters(c.runtime.ctx) != nil || c.runtime.functionCache == nil || c.localsVersion != 0 {
 		return "", false
 	}
 	req := c.runtime.request

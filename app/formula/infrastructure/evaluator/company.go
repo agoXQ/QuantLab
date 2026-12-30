@@ -203,6 +203,9 @@ func findDividend(ctx context.Context, data *domain.CompanyData, code string, fi
 			break
 		}
 		event := revisions[pos].Entitlements[code]
+		if event.Unresolved {
+			break
+		}
 		if kind != 1 && event.Stock > 0 || kind != 0 && event.Cash > 0 {
 			if offset == 0 {
 				return date, event, true

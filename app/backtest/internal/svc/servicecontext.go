@@ -39,6 +39,7 @@ import (
 	infraStrategySync "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync"
 	infraWorker "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
+	marketpg "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 
 	"github.com/zeromicro/go-zero/core/discov"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -84,6 +85,7 @@ type ServiceContext struct {
 	// when the platform stack is wired; nil when running in-memory.
 	MarketDataDB     *sql.DB
 	formulaLibraryDB *sql.DB
+	IndicatorSource  formulaLibrary.IndicatorSource
 	// Queue / Workers carry the async pipeline. They are non-nil when
 	// QueueConfig.Enabled is true; the Close hook below drains them
 	// during graceful shutdown.
@@ -175,6 +177,20 @@ func NewServiceContext(c config.Config) *ServiceContext {
 
 	indicatorVersions, _ := indicatorSource.(formulaLibrary.IndicatorVersions)
 	svc := appBacktest.NewService(appBacktest.Dependencies{
+		VerifyAccount: func(ctx context.Context, j *backtestjob.BacktestJob) error {
+			return VerifyAccount(ctx, stack.db, j, false)
+		},
+		PinDelistings: func(ctx context.Context, j *backtestjob.BacktestJob) error {
+			if stack.db == nil {
+				return nil
+			}
+			sessions, e := marketpg.WithDelistings(ctx, stack.db, Coverage(j), nil)
+			if e == nil {
+				j.Config.Sessions = sessions
+			}
+			return e
+		},
+		CreateVerified:    verifiedCreator(stack.db, db, c.MarketData.Adjustment, indicatorSource),
 		VerifyCoverage:    VerifyCoverage(stack.db, c.MarketData.Adjustment, db),
 		OpenFrozen:        (store.Store{DB: db}).Open,
 		IndicatorVersions: indicatorVersions,
@@ -246,6 +262,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		DB:                 db,
 		MarketDataDB:       stack.db,
 		formulaLibraryDB:   libraryDB,
+		IndicatorSource:    indicatorSource,
 		Queue:              queueImpl,
 		Workers:            pool,
 		strategySyncCancel: syncCancel,

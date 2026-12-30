@@ -114,7 +114,7 @@ func (o *optimizer) optimizeFunctionCall(call *domainAST.FunctionCall) domainAST
 	return &domainAST.FunctionCall{Name: call.Name, Args: args}
 }
 
-func (o *optimizer) foldArithmetic(left, right *domainAST.NumberLiteral, op string) domainAST.Node {
+func (o *optimizer) foldArithmetic(left, right *domainAST.NumberLiteral, op string) *domainAST.NumberLiteral {
 	switch op {
 	case "+":
 		return &domainAST.NumberLiteral{Value: left.Value + right.Value}
@@ -128,7 +128,7 @@ func (o *optimizer) foldArithmetic(left, right *domainAST.NumberLiteral, op stri
 		}
 		return nil
 	case "%":
-		if right.Value != 0 {
+		if int64(right.Value) != 0 {
 			return &domainAST.NumberLiteral{Value: float64(int64(left.Value) % int64(right.Value))}
 		}
 		return nil
@@ -146,4 +146,19 @@ func (o *optimizer) foldBoolean(left, right *domainAST.BoolLiteral, op string) d
 	default:
 		return nil
 	}
+}
+
+// ConstantNumber evaluates only literal arithmetic, never a formula call,
+// variable or branch. Use the same arithmetic rules as the execution plan.
+func ConstantNumber(node domainAST.Node) *domainAST.NumberLiteral {
+	switch n := node.(type) {
+	case *domainAST.NumberLiteral:
+		return n
+	case *domainAST.BinaryExpression:
+		left, right := ConstantNumber(n.Left), ConstantNumber(n.Right)
+		if left != nil && right != nil {
+			return (&optimizer{}).foldArithmetic(left, right, n.Operator)
+		}
+	}
+	return nil
 }

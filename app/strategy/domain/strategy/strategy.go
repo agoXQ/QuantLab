@@ -257,4 +257,5 @@ type ListQuery struct {
 	// ExcludeArchived keeps profile totals aligned with the lifecycle
 	// counter semantics: archived strategies are no longer active.
 	ExcludeArchived bool
+	ForwardOnly     bool
 }

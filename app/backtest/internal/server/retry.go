@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"strconv"
 	"time"
 
@@ -14,7 +15,7 @@ import (
 
 // Reissue only a sealed input from a failed job. The new credential is
 // independently authorized and one-shot, even when the version is shared.
-func retryPreview(ctx context.Context, db *sql.DB, owner int64, q *pb.ResearchPreview, version string) (*pb.PreflightResult, error) {
+func retryPreview(ctx context.Context, db, market *sql.DB, owner int64, q *pb.ResearchPreview, version string) (*pb.PreflightResult, error) {
 	reject := func() (*pb.PreflightResult, error) {
 		return &pb.PreflightResult{Reason: "INPUT_SNAPSHOT_UNAVAILABLE"}, nil
 	}
@@ -30,7 +31,7 @@ func retryPreview(ctx context.Context, db *sql.DB, owner int64, q *pb.ResearchPr
  JOIN backtest_preflight p ON p.command_id=c.command_id AND p.owner_id=j.user_id
  JOIN replay_ref r ON r.subject_id=j.id::text AND r.kind='job'
  JOIN replay_manifest m ON m.snapshot_id=r.snapshot_id AND m.owner_id=j.user_id AND m.state='ready'
- WHERE j.id=$1 AND j.user_id=$2 AND j.status='FAILED' AND p.body IS NOT NULL
+ WHERE j.id=$1 AND j.user_id=$2 AND j.status='FAILED' AND j.error_message IS DISTINCT FROM 'DELISTED_HOLDING' AND p.body IS NOT NULL
  AND ($3::bigint=0 OR j.finished_at IS NULL OR j.finished_at>now()-$3::bigint*interval '1 second')
  FOR SHARE OF r,m,j,p`, q.RetryOfJobId, owner, store.RetrySeconds()).Scan(&old, &digest, &ciphertext, &key)
 	if err == sql.ErrNoRows {
@@ -57,6 +58,9 @@ func retryPreview(ctx context.Context, db *sql.DB, owner int64, q *pb.ResearchPr
 		return nil, unavailable
 	}
 	if !ok {
+		return reject()
+	}
+	if svc.VerifyAccount(ctx, market, j, false) != nil {
 		return reject()
 	}
 	j.Config.RetryOfJobID = q.RetryOfJobId

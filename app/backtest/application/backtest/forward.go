@@ -3,6 +3,7 @@ package backtest
 import (
 	"context"
 	"errors"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"math"
 	"time"
 
@@ -20,6 +21,7 @@ import (
 // ForwardState is the resumable boundary between two exchange events.
 // Keep the close-time position cycle and decision budget independent.
 type ForwardState struct {
+	Filters  *replaydata.FilterRun `json:",omitempty"`
 	Port     *portfolio.Portfolio
 	Pending  []*order.Order
 	Book     decision.Book
@@ -91,6 +93,23 @@ func (a *ForwardState) Close(ctx context.Context, j *backtestjob.BacktestJob, da
 	prices := map[string]float64{}
 	closesAt(idx, bars, day, prices)
 	a.Port.MarkToMarket(prices)
+	ctx = replaydata.With(ctx, j.Config.ReplayData)
+	if j.Config.FilterMode != "" || a.Filters != nil {
+		if j.Config.FilterMode != replaydata.RunStart {
+			return errors.New("unknown FILTER mode")
+		}
+		if a.Sessions == 0 && a.Last.IsZero() && a.Filters == nil && day.Format(time.DateOnly) >= j.Config.FilterStart {
+			a.Filters = replaydata.NewFilterRun(j.Config.FilterStart, j.Config.DependencyDigest)
+			a.Filters.Keep = j.Config.FilterBars
+		}
+		if err := a.Filters.Check(j.Config.FilterStart, j.Config.DependencyDigest); err != nil {
+			return err
+		}
+		if a.Filters.Keep != j.Config.FilterBars {
+			return errors.New("FILTER window mismatch")
+		}
+		ctx = replaydata.WithFilters(ctx, a.Filters)
+	}
 	b, r := a.closing(), a.resume(j)
 	b.peak = r.peak
 	view := b.mark(a.Port.Snapshot(day), a.Sessions, idx, bars)
@@ -98,7 +117,7 @@ func (a *ForwardState) Close(ctx context.Context, j *backtestjob.BacktestJob, da
 	if e != nil {
 		return e
 	}
-	if e = scope.bind(ctx, nil, view, j, day.Format(time.DateOnly)); e != nil {
+	if e = scope.bind(ctx, j.SectionSource, view, j, day.Format(time.DateOnly)); e != nil {
 		return e
 	}
 	s := service{deps: Dependencies{Executor: ex}}

@@ -226,6 +226,34 @@ func atr(args []domainInd.Arg) (series.Series, error) {
 	return seededSmoothing(tr, n, 1/float64(n)), nil
 }
 
+// Flat H+L+C windows have no defined CCI. Roundoff in either the sum
+// or its moving average can otherwise create a nonzero denominator.
+// Use a cheap rejection first, then confirm equality in source decimals.
+func flatTypical(high, low, close series.Series, start, end int) bool {
+	h, l, c := high.At(start), low.At(start), close.At(start)
+	s := h + l + c
+	if math.IsNaN(s) || math.IsInf(s, 0) {
+		return false
+	}
+	for j := start + 1; j <= end; j++ {
+		a, b, d := high.At(j), low.At(j), close.At(j)
+		if a == h && b == l && d == c {
+			continue
+		}
+		u := a + b + d
+		if math.IsNaN(u) || math.IsInf(u, 0) || math.Abs(u-s) > 1e-14*(math.Abs(h)+math.Abs(l)+math.Abs(c)+math.Abs(a)+math.Abs(b)+math.Abs(d)) {
+			return false
+		}
+		x, y := decimalValue(h), decimalValue(a)
+		x.Add(x, decimalValue(l)).Add(x, decimalValue(c))
+		y.Add(y, decimalValue(b)).Add(y, decimalValue(d))
+		if x.Cmp(y) != 0 {
+			return false
+		}
+	}
+	return true
+}
+
 // cci implements CCI(high, low, close, n): commodity channel index.
 func cci(args []domainInd.Arg) (series.Series, error) {
 	if err := requireArgs("CCI", len(args), 4); err != nil {
@@ -282,7 +310,7 @@ func cci(args []domainInd.Arg) (series.Series, error) {
 			continue
 		}
 		meanDev := dev / float64(n)
-		if meanDev == 0 {
+		if meanDev == 0 || flatTypical(high, low, close, i-n+1, i) {
 			out[i] = math.NaN()
 			continue
 		}

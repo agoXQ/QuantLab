@@ -45,8 +45,8 @@ func (l *GetTradesLogic) GetTrades(in *pb.GetTradesRequest) (*pb.GetTradesRespon
 			StockCode:  t.StockCode,
 			Quantity:   t.Quantity,
 			Price:      t.Price,
-			Commission: t.Commission,
-			TradeTime:  tradeTime,
+			Commission: t.Commission, StampDuty: t.StampDuty, Slippage: t.Slippage,
+			TradeTime: tradeTime,
 		})
 	}
 

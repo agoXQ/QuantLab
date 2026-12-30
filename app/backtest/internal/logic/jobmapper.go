@@ -43,7 +43,10 @@ func jobToProto(job *backtestjob.BacktestJob) *pb.BacktestJob {
 	if d.Code != "" {
 		msg = d.Code
 	}
-	return &pb.BacktestJob{
+	if d.Code == backtestjob.DelistedHolding {
+		msg = "持仓证券已退市，回测已停止。请调整股票池或回测区间后重新预检。"
+	}
+	return &pb.BacktestJob{FilterMode: job.Config.FilterMode, FilterStart: job.Config.FilterStart, SettlementVersion: job.Config.SettlementVersion, MaxPositionCount: int32(job.Config.MaxPositionCount),
 		Differences: PublicDifferences(d.Code, job.Config.Execution),
 		ErrorCode:   d.Code, Stage: d.Stage, Retryable: d.Retry, RequiresNewPreview: d.Preview, DiagnosticId: d.ID, QuotaStatus: d.Quota, StageElapsedMs: d.Elapsed,
 		ReplayMigration:   replay,

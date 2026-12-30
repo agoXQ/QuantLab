@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"math/big"
 	"strconv"
 	"strings"
 	"time"
@@ -28,8 +29,8 @@ func (p *RepositoryDataPort) LatestDailySnapshot(ctx context.Context) (string, e
 }
 
 const visibleDailyCalendar = `
-	SELECT DISTINCT ON (r.trade_date) r.trade_date, (o.payload->>'is_open')::boolean AS is_open
-	FROM market_ingest.daily_revision r JOIN market_ingest.daily_revision_row o ON o.revision_id=r.id
+	SELECT DISTINCT ON (r.trade_date) r.trade_date, NOT r.withdrawn AND r.revision_scope='full' AND (o.payload->>'is_open')::boolean AS is_open
+	FROM market_ingest.daily_revision r LEFT JOIN market_ingest.daily_revision_row o ON o.revision_id=r.id
 	WHERE r.source='daoshare' AND r.dataset='trade_cal' AND r.id<=$1
 	  AND r.visible_at<=$2 AND r.trade_date BETWEEN $3 AND $4
 	ORDER BY r.trade_date,r.visible_at DESC,r.id DESC`
@@ -37,7 +38,9 @@ const visibleDailyCalendar = `
 func dailyQueryTime(ctx context.Context, asOf time.Time) (tradeTime, cutoff time.Time) {
 	cutoff = marketingest.VisibilityCutoff(asOf)
 	if exact, ok := domainEval.DailyCutoff(ctx); ok {
-		cutoff = exact
+		if exact.Before(cutoff) || asOf.IsZero() {
+			cutoff = exact
+		}
 	}
 	shanghai := time.FixedZone("Asia/Shanghai", 8*3600)
 	return cutoff.In(shanghai), cutoff
@@ -53,7 +56,7 @@ func (p *RepositoryDataPort) loadPublishedBarDates(ctx context.Context, req doma
 	rng := p.barsRange(req)
 	rows, err := p.dailyFieldsDB.QueryContext(ctx, `
 	WITH calendar AS (`+visibleDailyCalendar+`), revisions AS MATERIALIZED (
-	  SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,r.withdrawn
+	  SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn
 	  FROM market_ingest.daily_revision r
 	  WHERE r.source='daoshare' AND r.dataset='daily' AND r.id<=$1
 	    AND r.visible_at<=$2 AND r.trade_date BETWEEN $3 AND $4
@@ -149,6 +152,23 @@ type snapshotDailyRows struct {
 }
 
 func (r snapshotDailyRows) value(code, date, name string) (float64, bool) {
+	if name == v.DailyTotalShares {
+		raw := r.rows[snapshotRowKey{code, date, "daily_basic"}]["total_share"]
+		// Keep source decimal precision until conversion to whole shares.
+		text := strings.Trim(string(raw), `"`)
+		if len(text) > 30 || text == "" || strings.Trim(text, "0123456789.") != "" {
+			return 0, false
+		}
+		count, ok := new(big.Rat).SetString(text)
+		if !ok || count.Sign() <= 0 {
+			return 0, false
+		}
+		count.Mul(count, big.NewRat(10000, 1))
+		if !count.IsInt() || count.Num().BitLen() > 53 {
+			return 0, false
+		}
+		return float64(count.Num().Int64()), true
+	}
 	if column, ok := snapshotColumns[name]; ok {
 		f, valid := r.number(code, date, column.dataset, column.key)
 		return f * column.scale, valid
@@ -314,4 +334,16 @@ func (p *RepositoryDataPort) loadPublishedFields(ctx context.Context, asOf time.
 		}
 	}
 	return nil
+}
+
+// ReplayDailyColumn shares unit conversion with the point-in-time reader.
+func ReplayDailyColumn(field string) (dataset, key string, scale float64, ok bool) {
+	switch field {
+	case v.DailyUpperLimit:
+		return "stk_limit", "up_limit", 1, true
+	case v.DailyLowerLimit:
+		return "stk_limit", "down_limit", 1, true
+	}
+	col, ok := snapshotColumns[field]
+	return col.dataset, col.key, col.scale, ok
 }

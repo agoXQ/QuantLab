@@ -8,6 +8,8 @@ package backtest
 import (
 	"context"
 	"fmt"
+	"github.com/agoXQ/QuantLab/app/formula/research"
+	"math"
 	"sort"
 	"strings"
 	"sync"
@@ -69,7 +71,11 @@ type Service interface {
 
 // Dependencies bundles the ports the service needs.
 type Dependencies struct {
+	// CreateVerified binds market evidence and persists the job atomically.
+	CreateVerified    func(context.Context, *backtestjob.BacktestJob) error
 	OpenFrozen        func(context.Context, *backtestjob.BacktestJob) (dommarket.Provider, error)
+	VerifyAccount     func(context.Context, *backtestjob.BacktestJob) error
+	PinDelistings     func(context.Context, *backtestjob.BacktestJob) error
 	VerifyCoverage    func(context.Context, *backtestjob.BacktestJob) error
 	IndicatorVersions interface {
 		LatestIndicatorRevision(context.Context) (string, error)
@@ -133,8 +139,26 @@ func (s *service) Create(ctx context.Context, req CreateBacktestRequest) (*Creat
 	if err != nil {
 		return nil, err
 	}
-	if err := s.deps.Jobs.Create(ctx, job); err != nil {
+	requireSnapshot, err := checkAdmission(ctx, job)
+	if err != nil {
 		return nil, err
+	}
+	if requireSnapshot {
+		if s.deps.CreateVerified == nil {
+			return nil, bterr.Newf(bterr.ErrInvalidFormula.Code, "DEPENDENCY_UNVERIFIED 策略所需行情暂不可用")
+		}
+		if err := s.deps.CreateVerified(ctx, job); err != nil {
+			return nil, err
+		}
+	} else {
+		if s.deps.PinDelistings != nil {
+			if err := s.deps.PinDelistings(ctx, job); err != nil {
+				return nil, err
+			}
+		}
+		if err := s.deps.Jobs.Create(ctx, job); err != nil {
+			return nil, err
+		}
 	}
 	s.publish(ctx, domevent.EventBacktestCreated, job.ID, domevent.BacktestCreatedPayload{
 		JobID:      job.ID,
@@ -303,10 +327,19 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		return nil, err
 	}
 	cfg := req.Config
+	if cfg.MaxPositionCount < 0 {
+		return nil, bterr.ErrInvalidJob
+	}
+	if math.IsInf(req.InitialCapital, 0) || math.IsNaN(req.InitialCapital) {
+		return nil, bterr.ErrInvalidInitialCapital
+	}
+	cfg.SettlementVersion = "cash_v1"
 	cfg.Sample = nil // Only the signed preflight can narrow a frozen pool.
 	cfg.Sessions = nil
 	cfg.Evidence = nil
 	cfg.ResearchIndex = false
+	cfg.FilterMode, cfg.FilterStart = "", ""
+	cfg.FilterBars = 0
 	cfg.ReplayData = nil // Only the signed server preflight may attach historical evidence.
 	cfg.Normalize()
 
@@ -364,4 +397,24 @@ func (s *service) Hide(ctx context.Context, id, owner int64) error {
 		return bterr.ErrInvalidJob
 	}
 	return s.deps.Jobs.Hide(ctx, id, owner)
+}
+
+// Direct and automatic creates do not pass through signed research preview.
+func checkAdmission(ctx context.Context, j *backtestjob.BacktestJob) (bool, error) {
+	c := j.Config
+	rules := research.Rules(j.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.RebalanceRule, c.PositionRule, c.RankingRule, c.TradingPlan)
+	r := research.AnalyzeThrough(ctx, j.FormulaProfile, rules, j.Range.End)
+	for _, issue := range r.Issues {
+		if issue.Deferred {
+			return false, bterr.Newf(bterr.ErrInvalidFormula.Code, "DEPENDENCY_UNVERIFIED %s %s %s", issue.Rule, issue.Function, issue.Detail)
+		}
+	}
+	return r.RunFilter || len(r.References) > 0, nil
+}
+func recheckUnfrozen(ctx context.Context, j *backtestjob.BacktestJob) error {
+	if j.Config.SnapshotFormat != 0 || j.Config.SnapshotID != "" {
+		return nil
+	}
+	_, err := checkAdmission(ctx, j)
+	return err
 }

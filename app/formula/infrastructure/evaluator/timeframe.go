@@ -2,6 +2,7 @@ package evaluator
 
 import (
 	"fmt"
+	"maps"
 	"math"
 	"strings"
 	"time"
@@ -47,9 +48,7 @@ func (e *evaluator) evalTimeframeCall(c *stockContext, call *domainAST.FunctionC
 
 	subBars := bars[c.stockCode]
 	sub := newStockContext(c.stockCode, subBars, c.financials, c.runtime)
-	for k, v := range c.locals {
-		sub.locals[k] = v
-	}
+	sub.locals = maps.Clone(c.locals)
 	sub.localsVersion = c.localsVersion
 	sub.cacheScope = fmt.Sprintf("tf:%s:%s", timeframe, cacheTime(timeframeAsOf(req.AsOfDate, timeframe)))
 	v, err := e.evalNode(sub, call.Args[1])

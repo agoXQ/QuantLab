@@ -39,7 +39,7 @@ func reuseKey(j *job.BacktestJob, formula string, day time.Time) (resultKey, boo
 	if j.Generation <= 0 || j.UserID <= 0 || j.ReplayMigration != nil || j.FormulaProfile != "tdx_daily_v1" || c.SnapshotFormat != 2 || !manifestKey.MatchString(c.SnapshotID) || !pureDaily.MatchString(formula) {
 		return resultKey{}, false
 	}
-	raw, e := json.Marshal([]any{"daily-v1/plan-2/pure-1", j.UserID, c.SnapshotID, j.IndicatorRevision, j.DataVersion, c.DependencyDigest, c.Adjustment, c.LookbackBars, c.WarmupStart, day, formula})
+	raw, e := json.Marshal([]any{"daily-v1/plan-2/pure-1", j.UserID, c.SettlementVersion, c.SnapshotID, j.IndicatorRevision, j.DataVersion, c.DependencyDigest, c.Adjustment, c.LookbackBars, c.WarmupStart, day, formula})
 	return sha256.Sum256(raw), e == nil
 }
 

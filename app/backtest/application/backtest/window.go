@@ -7,6 +7,7 @@ import (
 
 	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	md "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"github.com/agoXQ/QuantLab/pkg/replaymetrics"
 )
 
@@ -260,6 +261,15 @@ func copyWindowHistory(ctx context.Context, bars map[string][]md.Bar, lookback i
 		start := 0
 		if lookback > 0 && lookback < len(b)-1 {
 			start = len(b) - lookback - 1
+			if replaydata.Filters(ctx) != nil {
+				start = len(b)
+				for live := 0; start > 0 && live < lookback; {
+					start--
+					if !b[start].Halted {
+						live++
+					}
+				}
+			}
 		}
 		if private {
 			keep := make([]md.Bar, len(b)-start)

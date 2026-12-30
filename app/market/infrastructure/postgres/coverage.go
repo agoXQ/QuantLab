@@ -105,6 +105,11 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		}
 		defer tx.Rollback()
 	}
+	// The generic proof cache does not bind a stock_basic frontier.
+	pinned := replaydata.Get(ctx)
+	if pinned != nil && len(pinned.HistoryStart) > 0 {
+		cache = nil
+	}
 	var token cacheToken
 	if cache != nil && len(q.Codes) >= 1000 && q.DataVersion == "tushare-daily-raw-v1" {
 		var hit *CoverageDetails
@@ -128,7 +133,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		return nil, err
 	}
 	if enough && !calendarOK && out.Sessions > 0 {
-		calendarOK, err = verifySparseCalendar(ctx, tx, out.WarmupStart, q.End)
+		calendarOK, err = VerifySparseCalendar(ctx, tx, out.WarmupStart, q.End)
 		if err != nil {
 			return nil, err
 		}
@@ -137,6 +142,34 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart)
 		if err != nil {
 			return nil, err
+		}
+	}
+	if pinned != nil && len(pinned.HistoryStart) > 0 {
+		if out.SessionsProof == nil {
+			out.SessionsProof = &replaydata.Sessions{}
+		}
+		s := out.SessionsProof
+		for _, code := range q.Codes {
+			first, last := pinned.HistoryStart[code], pinned.HistoryEnd[code]
+			if first == "" || s.Listing[code] != "" && s.Listing[code] != first || s.Delisting[code] != "" && s.Delisting[code] != last {
+				out.Reason = "IDENTITY_CONFLICT"
+				return out, nil
+			}
+			if first > out.WarmupStart {
+				if s.Listing == nil {
+					s.Listing = map[string]string{}
+				}
+				s.Listing[code] = first
+			}
+			if last != "" && last <= q.End {
+				if s.Delisting == nil {
+					s.Delisting = map[string]string{}
+				}
+				s.Delisting[code] = last
+			}
+		}
+		if len(s.Listing) == 0 && len(s.Delisting) == 0 && len(s.Halts) == 0 && s.History == nil && s.Retired == nil && s.Opening == nil {
+			out.SessionsProof = nil
 		}
 	}
 	v := timeline(ctx)
@@ -205,6 +238,14 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	}
 	if withOpening && len(dates) > 0 && book == nil && !(deferLimits && (out.Missing > 0 || !calendarOK || !enough)) {
 		if err = opening(ctx, tx, q, out, sink); err != nil {
+			return nil, err
+		}
+	}
+	// Bind the same security boundaries used to count unlisted days,
+	// including the long-range scan. Leave legacy proof readers unchanged.
+	if view != nil && out.Unlisted > 0 {
+		out.SessionsProof, err = WithDelistings(ctx, tx, q, out.SessionsProof)
+		if err != nil {
 			return nil, err
 		}
 	}
@@ -615,7 +656,8 @@ func (f *coverageFold) finish() {
 // Some installations materialize only open days. Require one authoritative
 // boolean per calendar date and exact agreement on all open days. Never fill
 // a missing session, infer weekends, or manufacture a price bar.
-func verifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (bool, error) {
+// VerifySparseCalendar requires independent evidence for dates omitted from a sparse calendar.
+func VerifySparseCalendar(ctx context.Context, db *sql.Tx, start, end string) (bool, error) {
 	var ok bool
 	replaymetrics.Add(ctx, "supplement_queries", 1)
 	err := db.QueryRowContext(ctx, `SELECT to_regclass('market_ingest.daily_revision') IS NOT NULL
@@ -687,3 +729,32 @@ func historyPack(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start s
 
 const coverageByPack = coveragePool + `
  SELECT p.*,coalesce(b.data,'') FROM pool p LEFT JOIN replay_pack.bars b ON b.code=p.code ORDER BY p.code`
+
+// WithDelistings loads only confirmed in-range boundaries, never prices.
+func WithDelistings(ctx context.Context, db interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}, q *pb.CoverageRequest, s *replaydata.Sessions) (*replaydata.Sessions, error) {
+	rows, e := db.QueryContext(ctx, `SELECT stock_code,to_char(delisting_date,'YYYY-MM-DD') FROM security
+ WHERE stock_code=ANY($1) AND delisting_date BETWEEN $2::date AND $3::date`, pq.Array(q.Codes), q.Start, q.End)
+	if e != nil {
+		return nil, e
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var code, end string
+		if e = rows.Scan(&code, &end); e != nil {
+			return nil, e
+		}
+		if s == nil {
+			s = &replaydata.Sessions{}
+		}
+		if s.Delisting == nil {
+			s.Delisting = map[string]string{}
+		}
+		if prev := s.Delisting[code]; prev != "" && prev != end {
+			return nil, fmt.Errorf("conflicting delisting date for %s", code)
+		}
+		s.Delisting[code] = end
+	}
+	return s, rows.Err()
+}

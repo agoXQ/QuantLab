@@ -108,3 +108,23 @@ func TestPureMarketSplit(t *testing.T) {
 		}
 	}
 }
+
+type cacheProbe struct{ shared bool }
+
+func (p *cacheProbe) Execute(_ context.Context, q domexec.Request) (*domexec.Result, error) {
+	p.shared = q.RuntimeCache != nil
+	return &domexec.Result{}, nil
+}
+func TestSingleFrozenRuleDoesNotBuildSharedCache(t *testing.T) {
+	p := &cacheProbe{}
+	s := &service{deps: Dependencies{Executor: p}}
+	j := &job.BacktestJob{Universe: []string{"A"}, Formula: "C>MA(C,5)"}
+	j.Config.SnapshotID = "pinned"
+	for _, ranking := range []string{"", "C"} {
+		j.Config.RankingRule = ranking
+		_, err := s.executeStrategy(t.Context(), j, j.Formula, time.Now(), nil, map[string]any{})
+		if err != nil || p.shared != (ranking != "") {
+			t.Fatalf("ranking=%q shared=%v err=%v", ranking, p.shared, err)
+		}
+	}
+}

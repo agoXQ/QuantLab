@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/strategysync"
 	"go.opentelemetry.io/otel/trace"
 )
@@ -99,6 +100,7 @@ func (s *Service) calendar(ctx context.Context, start time.Time, preview bool) (
 }
 
 type analysisResult struct {
+	Plan       *backtestjob.ExecutionPlan
 	Adjustment string
 	Digest     string
 	Amount     bool
@@ -141,7 +143,7 @@ func (s *Service) replay(ctx context.Context, owner int64, key, digest string) (
 		return nil, e
 	}
 	if sum != digest {
-		return nil, Conflict
+		return nil, issue(46013)
 	}
 	var out M
 	if e = json.Unmarshal(raw, &out); e != nil {

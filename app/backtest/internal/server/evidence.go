@@ -121,6 +121,7 @@ func (x *evidence) summary() fields {
 	// Only return execution parameters. Expressions and trading-plan steps
 	// remain private even when comparing reports of different versions.
 	config := fields{"start": start, "end": end, "initial_capital": j.InitialCapital, "benchmark": j.Benchmark, "profile": j.FormulaProfile, "price_version": j.DataVersion, "pool_size": len(j.Universe), "pool_digest": fingerprint(j.Universe), "daily_snapshot": j.DailySnapshotID, "account_snapshot": j.AccountSnapshotID, "indicator_revision": j.IndicatorRevision}
+	discloseAccount(config, c.ReplayData)
 	if x.complete && x.engine == engine {
 		config["engine"] = x.engine
 		p := c.Evidence
@@ -138,7 +139,13 @@ func (x *evidence) summary() fields {
 		}
 		if p.IndexDigest != "" {
 			config["index_warning"] = svc.IndexWarning
+			if len(p.IndexRanges) > 0 {
+				config["index_reconstruction"] = p.IndexRanges
+			}
 			config["index_digest"] = p.IndexDigest
+		}
+		if r := c.ReplayData; r != nil && len(r.Disclosures) > 0 {
+			config["disclosure_reconstruction"] = disclosureSummary(r.Disclosures)
 		}
 		if s := c.Sample; s != nil {
 			config["data_quality_mode"] = "research"

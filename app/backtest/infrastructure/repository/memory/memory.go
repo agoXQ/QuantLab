@@ -6,6 +6,7 @@ package memory
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"sort"
 	"sync"
@@ -180,7 +181,7 @@ func (r *OrderRepository) BulkInsert(_ context.Context, orders []*order.Order) e
 		}
 		r.seq++
 		o.ID = r.seq
-		cp := *o
+		cp := copyOrder(o)
 		r.byJob[cp.JobID] = append(r.byJob[cp.JobID], &cp)
 	}
 	return nil
@@ -193,22 +194,35 @@ func (r *OrderRepository) BulkUpdateStatus(_ context.Context, orders []*order.Or
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	for _, updated := range orders {
-		if updated == nil || updated.ID <= 0 {
+	changes := map[*order.Order]*order.Order{}
+	for _, o := range orders {
+		if o == nil || o.ID <= 0 {
 			continue
 		}
-		items := r.byJob[updated.JobID]
-		for i, stored := range items {
-			if stored.ID != updated.ID {
-				continue
-			}
-			cp := *updated
-			items[i] = &cp
-			break
+		items := r.byJob[o.JobID]
+		i := sort.Search(len(items), func(i int) bool { return items[i].ID >= o.ID })
+		if i == len(items) || items[i].ID != o.ID || items[i].Status != "PENDING" || changes[items[i]] != nil {
+			return fmt.Errorf("stale order %d", o.ID)
 		}
-		r.byJob[updated.JobID] = items
+		changes[items[i]] = o
+	}
+	for dst, src := range changes {
+		*dst = copyOrder(src)
 	}
 	return nil
+}
+
+func copyOrder(o *order.Order) order.Order {
+	cp := *o
+	if o.Settlement != nil {
+		detail := *o.Settlement
+		cp.Settlement = &detail
+	}
+	if o.FilledAt != nil {
+		at := *o.FilledAt
+		cp.FilledAt = &at
+	}
+	return cp
 }
 
 // ListByJob returns all orders attached to a job, ordered by submission time.
@@ -218,7 +232,7 @@ func (r *OrderRepository) ListByJob(_ context.Context, jobID int64) ([]*order.Or
 	src := r.byJob[jobID]
 	out := make([]*order.Order, len(src))
 	for i, o := range src {
-		cp := *o
+		cp := copyOrder(o)
 		out[i] = &cp
 	}
 	sort.SliceStable(out, func(i, j int) bool {

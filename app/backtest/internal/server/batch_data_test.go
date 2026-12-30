@@ -37,7 +37,7 @@ func (batchStrategySource) Resolve(_ context.Context, sid, vid int64) (*strategy
 	return v, nil
 }
 func (batchStrategySource) LatestDataVersion(context.Context) (string, error) {
-	return "price-test", nil
+	return "tushare-daily-raw-v1", nil
 }
 
 func newBatchFixture(t *testing.T) (*BacktestServiceServer, *sql.DB, func(string, ...any), *pb.PreflightBatchRequest) {
@@ -50,9 +50,20 @@ func newBatchFixture(t *testing.T) (*BacktestServiceServer, *sql.DB, func(string
  CREATE TABLE trading_calendar(trade_date date,is_open bool);
  INSERT INTO trading_calendar SELECT d,true FROM generate_series(date '2023-01-01',date '2024-04-12',interval '1 day') d;
  CREATE TABLE market_bar(stock_code text,trade_date date,period text,open_price numeric,high_price numeric,low_price numeric,close_price numeric,volume bigint,amount numeric,adj_factor numeric,data_version text);
- INSERT INTO market_bar SELECT '000001',trade_date,'day',10,12,9,11,100,1000,1,'price-test' FROM trading_calendar`)
+ INSERT INTO market_bar SELECT '000001',trade_date,'day',10,12,9,11,100,1000,1,'tushare-daily-raw-v1' FROM trading_calendar`)
+	// Use the same revision-backed limits as a cash-v1 preview. The isolated
+	// test database must not contain an existing ingestion schema.
+	seed("CREATE SCHEMA market_ingest")
+	t.Cleanup(func() { seed("DROP SCHEMA market_ingest CASCADE") })
+	seed(`CREATE TABLE market_ingest.daily_revision(id bigint PRIMARY KEY,source text,dataset text,trade_date date,withdrawn boolean,visible_at timestamptz default now(),revision_scope text default 'full');
+ INSERT INTO market_ingest.daily_revision(id,source,dataset,trade_date,withdrawn)
+ SELECT row_number() over(order by trade_date),'daoshare','stk_limit',trade_date,false FROM trading_calendar;
+ CREATE VIEW market_ingest.daily_revision_row AS SELECT r.id revision_id,s.stock_code||'.SZ' object_code,
+ jsonb_build_object('ts_code',s.stock_code||'.SZ','trade_date',to_char(r.trade_date,'YYYYMMDD'),'up_limit',12,'down_limit',8) payload
+ FROM market_ingest.daily_revision r CROSS JOIN security s`)
 	source := batchStrategySource{}
 	sc := &svc.ServiceContext{DB: dst, MarketDataDB: src, Queue: queue.New(5), StrategyResolver: source, BacktestSvc: app.NewService(app.Dependencies{MarketVersions: source})}
+	sc.Config.MarketData.Adjustment = "none"
 	req := fivePreviews()
 	for _, item := range req.Items {
 		q := item.Preview
@@ -153,7 +164,7 @@ func TestSharedBatchFaults(t *testing.T) {
 	if e := s.prepareBatch(ctx, 7, q.Items, out); e != nil {
 		t.Fatal(e)
 	}
-	if len(bySlot) != 5 || bySlot[2].GetResult().GetReason() != "NOT_FOUND" || bySlot[3].GetResult().GetReason() != "REFERENCE_UNVERIFIED" || bySlot[4].GetErrorCode() == 0 || c.Snapshot()["source_scans"] != 1 {
+	if len(bySlot) != 5 || bySlot[2].GetResult().GetReason() != "NOT_FOUND" || bySlot[3].GetResult().GetReason() != "DEPENDENCY_UNVERIFIED" || bySlot[4].GetErrorCode() == 0 || c.Snapshot()["source_scans"] != 1 {
 		for k, v := range bySlot {
 			t.Log(k, v.GetResult().GetReason(), v.GetErrorCode())
 		}
@@ -172,7 +183,7 @@ func TestSharedBatchFaults(t *testing.T) {
 		t.Fatal(a, e)
 	}
 	// A forged digest must never release the actual preview.
-	cmd := &pb.ResearchCommand{Action: "backtest_run", CommandId: uuid.NewString(), PreviewId: r.PreviewId, GrantId: grant, ClientId: "c", Digest: "wrong", AcceptedMs: time.Now().UnixMilli()}
+	cmd := &pb.ResearchCommand{Action: "backtest_run", CommandId: uuid.NewString(), PreviewId: r.PreviewId, GrantId: grant, ClientId: "c", Digest: "wrong", AcceptedMs: acceptedAtDB(t, db)}
 	send := func() *pb.ResearchReceipt {
 		res, e := client.CreateFromPreview(privatecommand.Sign(ctx, 7, cmd), cmd)
 		if e != nil {
@@ -240,4 +251,14 @@ func TestSharedSourceTimeout(t *testing.T) {
 	if events[3].GetResult().GetPreviewId() == "" || counts.Snapshot()["source_scans"] != 1 || n != 1 {
 		t.Errorf("expected only independent scope to run, got %d refs, %v", n, counts.Snapshot())
 	}
+}
+
+// Acceptance is bounded by the database clock on both sides of the window.
+func acceptedAtDB(t *testing.T, db *sql.DB) int64 {
+	t.Helper()
+	var at time.Time
+	if err := db.QueryRow("SELECT clock_timestamp()").Scan(&at); err != nil {
+		t.Fatal(err)
+	}
+	return at.UnixMilli()
 }

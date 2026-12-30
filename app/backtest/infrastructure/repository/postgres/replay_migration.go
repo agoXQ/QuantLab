@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	"github.com/lib/pq"
 )
@@ -235,6 +236,12 @@ func (r *JobRepository) attachReplayMigrations(ctx context.Context, jobs []*back
 
 // ClaimRun makes duplicate deliveries harmless across service processes.
 func (r *JobRepository) ClaimRun(ctx context.Context, job *backtestjob.BacktestJob) (bool, error) {
+	// Reject an unsupported worker version before touching the queue. Match
+	// the persisted version atomically with the status transition below.
+	version := job.Config.SettlementVersion
+	if version != "" && version != portfolio.CashVersion {
+		return false, nil
+	}
 	tx, err := r.db.BeginTx(ctx, nil)
 	if err != nil {
 		return false, err
@@ -243,7 +250,8 @@ func (r *JobRepository) ClaimRun(ctx context.Context, job *backtestjob.BacktestJ
 	result, err := tx.ExecContext(ctx, `
 		UPDATE backtest_job SET status='RUNNING',started_at=$2,finished_at=NULL,error_message=NULL,progress=0
 		WHERE id=$1 AND status IN ('CREATED','QUEUED')
-	`, job.ID, job.StartedAt)
+ AND coalesce(config->>'settlement_version','')=$3
+ `, job.ID, job.StartedAt, version)
 	if err != nil {
 		return false, err
 	}
@@ -255,7 +263,25 @@ func (r *JobRepository) ClaimRun(ctx context.Context, job *backtestjob.BacktestJ
 	if err != nil && err != sql.ErrNoRows {
 		return false, err
 	}
-	if job.Config.DecisionPolicy != nil || (job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID) {
+	if job.Config.SettlementVersion != "" {
+		var partial bool
+		if e := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM backtest_trade WHERE job_id=$1
+ UNION ALL SELECT 1 FROM backtest_order WHERE job_id=$1
+ UNION ALL SELECT 1 FROM backtest_portfolio_snapshot WHERE job_id=$1
+ UNION ALL SELECT 1 FROM backtest_report WHERE job_id=$1
+ UNION ALL SELECT 1 FROM backtest_explain_log WHERE job_id=$1)`, job.ID).Scan(&partial); e != nil {
+			return false, e
+		}
+		if partial {
+			if _, e := tx.ExecContext(ctx, "UPDATE backtest_job SET status='FAILED',error_message='INCOMPLETE_OUTPUT',finished_at=clock_timestamp() WHERE id=$1", job.ID); e != nil {
+				return false, e
+			}
+			if e := tx.Commit(); e != nil {
+				return false, e
+			}
+			return false, errors.New("incomplete prior settlement output")
+		}
+	} else if job.Config.DecisionPolicy != nil || (job.ReplayMigration != nil && job.ReplayMigration.TargetJobID == job.ID) {
 		for _, table := range []string{"backtest_trade", "backtest_order", "backtest_portfolio_snapshot", "backtest_report", "backtest_explain_log"} {
 			if _, err := tx.ExecContext(ctx, `DELETE FROM `+table+` WHERE job_id=$1`, job.ID); err != nil {
 				return false, err

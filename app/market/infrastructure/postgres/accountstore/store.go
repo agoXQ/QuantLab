@@ -86,10 +86,15 @@ func (s Store) Latest(ctx context.Context, owner int64) (int64, error) {
 // Read resolves all cutoffs under one database read snapshot. A fixed revision
 // must belong to the caller and the caller's current authorization epoch.
 func (s Store) Read(ctx context.Context, owner int64, revision *int64, cutoffs []time.Time) ([]*accountdata.Data, int64, error) {
+	return ReadAt(ctx, s.DB, owner, revision, cutoffs)
+}
+func ReadAt(ctx context.Context, db interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}, owner int64, revision *int64, cutoffs []time.Time) ([]*accountdata.Data, int64, error) {
 	if owner <= 0 {
 		return nil, 0, accountdata.ErrAccess
 	}
-	rows, err := s.DB.QueryContext(ctx, `
+	rows, err := db.QueryContext(ctx, `
 		WITH grant_state AS (
 		    SELECT COALESCE(a.enabled,TRUE) AND ($2::bigint IS NULL OR $2=0 OR EXISTS (
 		        SELECT 1 FROM market_account_formula_snapshot p
@@ -139,4 +144,32 @@ func (s Store) Read(ctx context.Context, owner int64, revision *int64, cutoffs [
 		out = append(out, decoded[id.Int64])
 	}
 	return out, frontier, rows.Err()
+}
+
+// Fixed reads exactly the authorized revision, independent of the historical
+// signal date. Check-only calls never transfer the private configuration.
+func Fixed(ctx context.Context, db interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}, owner, revision int64, latest, load bool) (*accountdata.Data, error) {
+	if owner <= 0 || revision <= 0 {
+		return nil, accountdata.ErrAccess
+	}
+	var raw []byte
+	err := db.QueryRowContext(ctx, `SELECT CASE WHEN $4 THEN s.payload END
+ FROM market_account_formula_snapshot s JOIN market_account_formula_access a
+ ON a.owner_id=s.owner_id AND a.epoch=s.epoch AND a.enabled
+ WHERE s.owner_id=$1 AND s.revision=$2 AND s.visible_at<=statement_timestamp()
+ AND (NOT $3 OR NOT EXISTS(SELECT FROM market_account_formula_snapshot n
+ WHERE n.owner_id=a.owner_id AND n.epoch=a.epoch AND n.revision>s.revision))`, owner, revision, latest, load).Scan(&raw)
+	if err == sql.ErrNoRows {
+		return nil, accountdata.ErrAccess
+	}
+	if err != nil || !load {
+		return nil, err
+	}
+	var data *accountdata.Data
+	if json.Unmarshal(raw, &data) != nil || data == nil || accountdata.Validate(*data) != nil {
+		return nil, accountdata.ErrAccess
+	}
+	return data, nil
 }

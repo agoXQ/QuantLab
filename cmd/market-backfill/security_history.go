@@ -11,6 +11,8 @@ import (
 	marketingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
 )
 
+var errNameConflict = errors.New("conflicting name versions")
+
 const nameHistoryFields = "ts_code,name,start_date,end_date,ann_date,change_reason"
 
 func (s source) nameHistory(ctx context.Context, from, to time.Time) (map[string][]map[string]any, error) {
@@ -49,7 +51,7 @@ func (s source) nameHistory(ctx context.Context, from, to time.Time) (map[string
 			currentEnd, _ := row["end_date"].(string)
 			previousEnd, _ := previous["end_date"].(string)
 			if previous["name"] != name || (currentEnd != "" && previousEnd != "" && previousEnd != currentEnd) {
-				return "", fmt.Errorf("namechange returned conflicting data for %s", id)
+				return "", fmt.Errorf("namechange returned conflicting data for %s: %w", id, errNameConflict)
 			}
 			if previousEnd == "" && currentEnd != "" {
 				previous["end_date"] = currentEnd
@@ -87,6 +89,7 @@ func syncNameHistory(ctx context.Context, provider source, store *marketingest.S
 	if err != nil {
 		return err
 	}
+	var conflicts []error
 	for last := end; !last.Before(start); {
 		if complete[last.Format(time.DateOnly)] && (backfill || last.Before(refreshStart)) {
 			last = last.AddDate(0, 0, -1)
@@ -101,6 +104,26 @@ func syncNameHistory(ctx context.Context, provider source, store *marketingest.S
 			first = prior
 		}
 		rows, err := provider.nameHistory(ctx, first, last)
+		// Narrow a conflicting range down to one announcement day. Never
+		// interpret the failed day as an empty set or split network failures.
+		for errors.Is(err, errNameConflict) && first.Before(last) {
+			first = first.AddDate(0, 0, (int(last.Sub(first).Hours()/24)+1)/2)
+			rows, err = provider.nameHistory(ctx, first, last)
+		}
+		if errors.Is(err, errNameConflict) {
+			if e := store.RecordPending(ctx, "namechange", last, "failed", "conflicting name versions"); e != nil {
+				return errors.Join(e, err)
+			}
+			conflicts = append(conflicts, fmt.Errorf("%s: %w", last.Format(time.DateOnly), err))
+			if limit > 0 {
+				limit--
+				if limit == 0 {
+					break
+				}
+			}
+			last = last.AddDate(0, 0, -1)
+			continue
+		}
 		if err != nil {
 			if !errors.Is(err, marketingest.ErrBudget) && ctx.Err() == nil {
 				err = errors.Join(err, store.RecordPending(ctx, "namechange", last, "failed", "announcement range request or validation failed"))
@@ -116,10 +139,10 @@ func syncNameHistory(ctx context.Context, provider source, store *marketingest.S
 		if limit > 0 {
 			limit -= int(last.Sub(first)/(24*time.Hour)) + 1
 			if limit <= 0 {
-				return nil
+				break
 			}
 		}
 		last = first.AddDate(0, 0, -1)
 	}
-	return nil
+	return errors.Join(conflicts...)
 }

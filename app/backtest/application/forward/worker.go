@@ -9,6 +9,7 @@ import (
 	"log"
 	"math"
 	"sort"
+	"strings"
 	"time"
 
 	bt "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
@@ -21,7 +22,20 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/domain/trade"
 )
 
+type MissingInput struct{ Dependency string }
+
+func (e MissingInput) Error() string { return "missing execution input" }
+func (e MissingInput) Unwrap() error { return Unavailable }
+
+// MaxCachedBars bounds the shared short-window path. Longer windows keep
+// the same requested length and are processed in per-security batches.
+const MaxCachedBars = 128
+
+// ConsumeClose runs before the market snapshot is released.
+type ConsumeClose func(map[string][]marketdata.Bar, executor.StrategyExecutor) error
+type Inputs func(context.Context, *backtestjob.BacktestJob, time.Time, ConsumeClose) (string, error)
 type Runtime struct {
+	Inputs    Inputs
 	Ready     func(context.Context, time.Time) error
 	Benchmark func(context.Context, time.Time, time.Time) (float64, error)
 	Prepare   func(context.Context, *backtestjob.BacktestJob) error
@@ -92,6 +106,12 @@ func (s *Service) claim(ctx context.Context) (event, error) {
 	if e = json.Unmarshal(checkpoint, &v.State); e != nil {
 		return v, e
 	}
+	if v.F.Config.FilterMode != "" && v.Rev > 0 {
+		f := v.State.Filters
+		if v.State.Sessions == 0 || v.State.Last.IsZero() || f.Check(v.F.Config.FilterStart, v.F.Config.DependencyDigest) != nil || f.Keep != v.F.Config.FilterBars {
+			return v, Unavailable
+		}
+	}
 	if v.State.Port == nil {
 		if v.Rev != 0 {
 			return v, Unavailable
@@ -112,6 +132,10 @@ func (s *Service) Step(ctx context.Context) error {
 		if errors.Is(e, Unavailable) {
 			reason = "等待补数或执行条件恢复，保留最近结算结果"
 		}
+		var missing MissingInput
+		if errors.As(e, &missing) {
+			reason = fmt.Sprintf("等待 %s %s，补齐后自动重试", date(v.Due), missing.Dependency)
+		}
 		_, err := s.DB.ExecContext(ctx, `update forward_accounts set blocked=$4, lease_until=clock_timestamp()+interval '1 minute' where id=$1 and generation=$2 and revision=$3`, v.A, v.Gen, v.Rev, reason)
 		if err != nil {
 			return err
@@ -124,6 +148,26 @@ func (s *Service) Step(ctx context.Context) error {
 func (s *Service) process(ctx context.Context, v event) error {
 	a, f := &v.State, v.F
 	day := midnight(v.Due)
+	if s.PublishedDays != nil {
+		days, _, err := s.PublishedDays(ctx, day)
+		if err != nil || len(days) == 0 {
+			return MissingInput{Dependency: "交易日历"}
+		}
+		if date(days[0]) != date(day) {
+			next := midnight(days[0]).Add(15 * time.Hour)
+			if next.Before(v.Due) || f.End != "" && date(next) > f.End {
+				return MissingInput{Dependency: "赛季交易日历"}
+			}
+			res, e := s.DB.ExecContext(ctx, `update forward_accounts set due=$4,blocked=$5,lease_until=null where id=$1 and revision=$2 and generation=$3 and lease_until>clock_timestamp()`, v.A, v.Rev, v.Gen, next, "交易日历修订，"+date(day)+" 顺延至 "+date(next))
+			if e != nil {
+				return e
+			}
+			if n, _ := res.RowsAffected(); n != 1 {
+				return Unavailable
+			}
+			return nil
+		}
+	}
 	if s.Ready == nil {
 		return Unavailable
 	}
@@ -178,36 +222,59 @@ func (s *Service) process(ctx context.Context, v event) error {
 			benchmark = rate(nav)
 		}
 	}
-	bars, evidence, e := s.Bars(ctx, day.Add(15*time.Hour), j.Config.LookbackBars)
-	if e != nil {
-		return e
-	}
-	if evidence == "" || len(bars) == 0 {
-		return Unavailable
-	}
-	for c := range a.Port.Positions {
-		if len(bars[c]) == 0 {
+	var evidence string
+	j.Execution = f.Plan
+	consume := func(bars map[string][]marketdata.Bar, ex executor.StrategyExecutor) error {
+		j.Universe = nil
+		if len(bars) == 0 {
 			return Unavailable
 		}
+		for c := range a.Port.Positions {
+			if len(bars[c]) == 0 {
+				return Unavailable
+			}
+		}
+		a.Halted = map[string]bool{}
+		for c, b := range bars {
+			if len(b) == 0 || date(b[len(b)-1].TradeDate) != date(day) || b[len(b)-1].Close <= 0 {
+				return Unavailable
+			}
+			if !b[len(b)-1].Halted {
+				j.Universe = append(j.Universe, c)
+			} else if a.Port.Position(c) != nil {
+				a.Halted[c] = true
+			}
+		}
+		sort.Strings(j.Universe)
+		return a.Close(ctx, j, day, bars, ex)
 	}
-	a.Halted = map[string]bool{}
-	for c, b := range bars {
-		if len(b) == 0 || date(b[len(b)-1].TradeDate) != date(day) || b[len(b)-1].Close <= 0 {
+	needsSnapshot := false
+	if f.Plan != nil {
+		for _, field := range f.Plan.Fields {
+			if strings.HasPrefix(field, "snapshot:") {
+				needsSnapshot = true
+			}
+		}
+	}
+	if f.Plan != nil && (needsSnapshot || (j.Config.FilterMode != "" && j.Config.LookbackBars > 1) || j.Config.LookbackBars > MaxCachedBars || f.Plan.History || len(f.Plan.References) > 0 || f.Plan.Sessions) {
+		if s.Inputs == nil {
 			return Unavailable
 		}
-		if !b[len(b)-1].Halted {
-			j.Universe = append(j.Universe, c)
-		} else if a.Port.Position(c) != nil {
-			a.Halted[c] = true
+		evidence, err = s.Inputs(ctx, j, day.Add(15*time.Hour), consume)
+	} else {
+		var bars map[string][]marketdata.Bar
+		bars, evidence, err = s.Bars(ctx, day.Add(15*time.Hour), j.Config.LookbackBars)
+		if err == nil && evidence != "" {
+			err = consume(bars, s.Executor)
 		}
 	}
-	sort.Strings(j.Universe)
-	err = a.Close(ctx, j, day, bars, s.Executor)
-	orders = a.Pending
 	if err != nil {
 		return err
 	}
-
+	if evidence == "" {
+		return Unavailable
+	}
+	orders = a.Pending
 	tx, e := s.DB.BeginTx(ctx, nil)
 	if e != nil {
 		return e

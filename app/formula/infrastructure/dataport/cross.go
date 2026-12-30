@@ -146,10 +146,10 @@ func (p *RepositoryDataPort) crossBoardPrices(ctx context.Context, req domain.Ba
 
 func (p *RepositoryDataPort) LoadCrossFields(ctx context.Context, asOf time.Time, points []domain.CrossFieldPoint, fields []string) (map[domain.CrossFieldPoint]map[string]float64, error) {
 	id := domain.DailySnapshot(ctx)
-	if p.dailyFieldsDB == nil || id == "" || id == "0" {
+	if p.publishedDB() == nil || id == "" || id == "0" {
 		return nil, nil
 	}
-	frontier, err := market.ResolveSnapshot(ctx, p.dailyFieldsDB, market.DailySource, id)
+	frontier, err := market.ResolveSnapshot(ctx, p.publishedDB(), market.DailySource, id)
 	if err != nil {
 		return nil, err
 	}
@@ -162,7 +162,7 @@ func (p *RepositoryDataPort) LoadCrossFields(ctx context.Context, asOf time.Time
 		for i, point := range group {
 			codes[i], days[i] = point.Code, point.Date
 		}
-		rows, err := p.dailyFieldsDB.QueryContext(ctx, `
+		rows, err := p.publishedDB().QueryContext(ctx, `
 		WITH points AS (
 		  SELECT * FROM unnest($4::text[],$5::date[]) p(code,day)
 		), requested_days AS (

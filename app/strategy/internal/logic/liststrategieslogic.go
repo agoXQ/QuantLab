@@ -45,7 +45,10 @@ func (l *ListStrategiesLogic) ListStrategies(in *pb.ListStrategiesRequest) (*pb.
 			return nil, status.Error(codes.InvalidArgument, "无效游标")
 		}
 	}
-	q := appStrategy.ListQuery{Offset: offset, ExcludeArchived: in.ExcludeArchived,
+	if in.ForwardOnly && (in.AuthorId <= 0 || in.AuthorId != userIDFromContext(l.ctx)) {
+		return nil, ownerMissing
+	}
+	q := appStrategy.ListQuery{ForwardOnly: in.ForwardOnly, Offset: offset, ExcludeArchived: in.ExcludeArchived,
 		AuthorID: in.AuthorId,
 		Status:   lifecycleFromProto(in.Status),
 		Limit:    int(in.Limit),
@@ -77,7 +80,7 @@ func (l *ListStrategiesLogic) ListStrategies(in *pb.ListStrategiesRequest) (*pb.
 	if q.Limit > 0 && len(items) == q.Limit {
 		cursor = &common.Cursor{HasMore: true, NextCursor: strconv.Itoa(offset + len(items))}
 	}
-	return &pb.ListStrategiesResponse{SupportedPlanVersion: 2, Cursor: cursor,
+	return &pb.ListStrategiesResponse{ForwardFiltered: in.ForwardOnly, SupportedPlanVersion: 2, Cursor: cursor,
 		Strategies: listProtoFromDomain(items),
 	}, nil
 }

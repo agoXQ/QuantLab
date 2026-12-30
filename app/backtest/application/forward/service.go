@@ -31,7 +31,7 @@ type Service struct {
 
 var zone = time.FixedZone("Asia/Shanghai", 28800)
 var Invalid = errors.New("invalid account or input")
-var Conflict = errors.New("preview changed or conflicting request")
+var Conflict = errors.New("预览条件已改变，请重新预览")
 var Unavailable = errors.New("missing evidence")
 var money = regexp.MustCompile("^[0-9]{1,12}([.][0-9]{1,2})?$")
 
@@ -67,7 +67,12 @@ func (s *Service) now(ctx context.Context, tx rowReader) (time.Time, error) {
 
 const engine = "daily-v1"
 
+// Pre-plan consumers only check Engine. Fence off new checkpoints even
+// when a decoder silently ignores Plan and all FILTER state.
+const filterEngine = "daily-filter-v2"
+
 type frozen struct {
+	Plan          *backtestjob.ExecutionPlan `json:",omitempty"`
 	Engine        string
 	Snapshot      strategysync.StrategySnapshot
 	Config        backtestjob.Config
@@ -78,8 +83,14 @@ type frozen struct {
 	End, Revision string
 }
 
+func (f frozen) validFilterPlan() bool {
+	if f.Plan == nil || f.Plan.Version == 1 {
+		return f.Engine == engine && f.Config.FilterMode == "" && f.Config.FilterStart == ""
+	}
+	return f.Engine == filterEngine && f.Plan.Version == 2 && f.Config.FilterBars == f.Plan.FilterBars && f.Config.FilterMode == "run_start_v1" && !f.First.IsZero() && date(f.First) == f.Config.FilterStart && f.Config.DependencyDigest != ""
+}
 func thaw(b []byte, sum string) (f frozen, e error) {
-	if hash(b) != sum || json.Unmarshal(b, &f) != nil || f.Engine != engine {
+	if hash(b) != sum || json.Unmarshal(b, &f) != nil || !f.validFilterPlan() {
 		return f, Unavailable
 	}
 	return f, nil
@@ -97,7 +108,7 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 		var digest string
 		if op == "create" {
 			if key == "" || len(key) > 128 {
-				return nil, Invalid
+				return nil, issue(46013)
 			}
 			raw, err := json.Marshal(p)
 			if err != nil {
@@ -183,7 +194,7 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	preview := op == "preview"
 	sid, vid := id(p, "strategy_id"), id(p, "version_id")
 	if sid == 0 || vid == 0 {
-		return nil, Invalid
+		return nil, issue(46003)
 	}
 	mode := str(p, "mode")
 	if mode == "" {
@@ -206,15 +217,18 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	season := id(p, "season_id")
 	if mode == "contest" {
 		if season == 0 || capital != "" || startDate != "" || str(p, "account_id") != "" || op == "create" && p["public_consent"] != true {
-			return nil, Invalid
+			return nil, issue(46012)
 		}
 		for _, k := range []string{"nickname", "display_name"} {
 			if len(strings.TrimSpace(str(p, k))) == 0 || len(str(p, k)) > 96 {
-				return nil, Invalid
+				return nil, issue(46012)
 			}
 		}
 		query := "select capital::text,starts::text,ends::text from forward_seasons where id=$1 and rules_version=$2"
 		if e := s.DB.QueryRowContext(ctx, query, season, engine).Scan(&capital, &startDate, &end); e != nil {
+			if errors.Is(e, sql.ErrNoRows) {
+				return nil, issue(46012)
+			}
 			return nil, e
 		}
 	} else if mode != "private" || season != 0 {
@@ -222,19 +236,42 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	}
 	amount, e := strconv.ParseFloat(capital, 64)
 	if e != nil || !money.MatchString(capital) || amount <= 0 {
-		return nil, Invalid
+		return nil, issue(46002)
 	}
 	start, e := time.ParseInLocation(time.DateOnly, startDate, zone)
 	if e != nil {
-		return nil, Invalid
+		return nil, issue(46001)
+	}
+	if r, ok := s.Resolver.(interface {
+		ForwardAuthorize(context.Context, int64, int64) (bool, error)
+	}); ok {
+		allowed, err := r.ForwardAuthorize(ctx, sid, owner)
+		if err != nil {
+			return nil, issue(46008)
+		}
+		if !allowed {
+			return nil, issue(46011)
+		}
+	}
+	if e := s.available(ctx, sid); e != nil {
+		return nil, e
 	}
 	v, e := s.version(ctx, owner, sid, vid, preview)
 	timer.record("version", e)
 	if e != nil {
-		return nil, Unavailable
+		if errors.Is(e, strategysync.ErrVersionMismatch) {
+			return nil, issue(46003)
+		}
+		return nil, issue(46008)
 	}
-	if v == nil || v.AuthorID != owner || v.StrategyID != sid || v.VersionID != vid || v.FormulaText == "" {
-		return nil, Invalid
+	if v != nil && v.AuthorID == 0 {
+		return nil, issue(46008)
+	}
+	if v == nil || v.AuthorID != owner {
+		return nil, issue(46011)
+	}
+	if v.StrategyID != sid || v.VersionID != vid || v.FormulaText == "" {
+		return nil, issue(46003)
 	}
 	cfg := backtestjob.DefaultConfig()
 	cfg.StampDutyRate = .0005
@@ -254,12 +291,13 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 		revision, e = s.Revision(ctx)
 		timer.record("revision", e)
 		if e != nil {
-			return nil, e
+			return nil, issue(46009)
 		}
 	}
+	var plan *backtestjob.ExecutionPlan
 	if s.Prepare != nil {
 		j := backtestjob.BacktestJob{UserID: owner, Formula: v.FormulaText, FormulaProfile: v.FormulaProfile, Config: cfg}
-		inputs, err := json.Marshal([]any{s.AnalysisVersion, revision, owner, v, cfg})
+		inputs, err := json.Marshal([]any{"execution-plan-v1", s.AnalysisVersion, revision, owner, v, cfg})
 		if err != nil {
 			return nil, Invalid
 		}
@@ -267,6 +305,7 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 		var a analysisResult
 		if s.analyses.get(analysisKey, &a) {
 			cfg.Adjustment, cfg.DependencyDigest, cfg.RequiresAmount, cfg.LookbackBars = a.Adjustment, a.Digest, a.Amount, a.Bars
+			plan = a.Plan
 			timer.record("analysis_hit", nil)
 		} else {
 			e = s.Prepare(ctx, &j)
@@ -274,31 +313,35 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 			if e != nil {
 				return nil, e
 			}
+			plan = j.Execution
 			cfg = j.Config
 			if cfg.ValidPolicy() {
-				s.analyses.put(ctx, analysisKey, analysisResult{Adjustment: cfg.Adjustment, Digest: cfg.DependencyDigest, Amount: cfg.RequiresAmount, Bars: cfg.LookbackBars}, 5*time.Minute)
+				s.analyses.put(ctx, analysisKey, analysisResult{Plan: plan, Adjustment: cfg.Adjustment, Digest: cfg.DependencyDigest, Amount: cfg.RequiresAmount, Bars: cfg.LookbackBars}, 5*time.Minute)
 			}
 		}
 	}
 	if !cfg.ValidPolicy() {
-		return nil, Invalid
+		return nil, issue(46004)
 	}
 	days, e := s.calendar(ctx, start, preview)
 	timer.record("calendar", e)
 	if e != nil {
-		return nil, e
+		return nil, issue(46010)
 	}
 	now, e := s.now(ctx, s.DB)
 	if e != nil {
 		return nil, e
 	}
 	if season > 0 && !now.Before(start.Add(570*time.Minute)) {
-		return nil, Conflict
+		return nil, issue(46006)
 	}
 	if start.Before(midnight(now)) {
-		return nil, Invalid
+		if !preview && str(p, "digest") != "" {
+			return nil, Conflict
+		}
+		return nil, issue(46001)
 	}
-	f := frozen{Engine: engine, Snapshot: *v, Config: cfg, Capital: amount, Pool: "A", Season: season, End: end}
+	f := frozen{Plan: plan, Engine: engine, Snapshot: *v, Config: cfg, Capital: amount, Pool: "A", Season: season, End: end}
 	f.Revision = revision
 	for _, day := range days {
 		d := midnight(day)
@@ -315,24 +358,27 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if season > 0 {
 		last, err := time.ParseInLocation(time.DateOnly, end, zone)
 		if err != nil {
-			return nil, Invalid
+			return nil, issue(46012)
 		}
 		sessions, err := s.Days(ctx, last)
-		if err != nil {
-			return nil, err
-		}
-		if len(sessions) == 0 {
-			return nil, Unavailable
+		if err != nil || len(sessions) == 0 {
+			return nil, issue(46010)
 		}
 		if !midnight(sessions[0]).Equal(last) {
-			return nil, Invalid
+			return nil, issue(46012)
 		}
 	}
 	if season > 0 && date(f.First) != startDate {
-		return nil, Invalid
+		return nil, issue(46012)
 	}
 	if f.Open.IsZero() {
-		return nil, Unavailable
+		return nil, issue(46010)
+	}
+	if plan != nil && plan.Version == 2 {
+		f.Engine = filterEngine
+		f.Config.FilterMode = "run_start_v1"
+		f.Config.FilterBars = plan.FilterBars
+		f.Config.FilterStart = date(f.First)
 	}
 	b, e := json.Marshal(f)
 	if e != nil {
@@ -340,7 +386,15 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	}
 	sum := hash(b)
 	out := M{"version_no": v.VersionNo, "version_id": str(p, "version_id"), "first_close": stamp(f.First), "earliest_open": stamp(f.Open), "capital": capital, "digest": sum, "rules": "A 股（满足预热窗口）· 佣金 0.03%（最低 5 元）· 卖出印花税 0.05% · 滑点 0.1%"}
-	out["rules"] = fmt.Sprintf("%s · 预热 %d 个交易日 · 最多 %d 只", out["rules"], cfg.LookbackBars, cfg.MaxPositionCount)
+	if f.Config.FilterMode != "" {
+		out["filter_mode"] = f.Config.FilterMode
+		out["filter_start"] = f.Config.FilterStart
+	}
+	warmup := fmt.Sprintf("预热 %d 个交易日", cfg.LookbackBars)
+	if plan != nil && plan.History {
+		warmup = "从各证券上市日起预热"
+	}
+	out["rules"] = fmt.Sprintf("%s · %s · 最多 %d 只", out["rules"], warmup, cfg.MaxPositionCount)
 	if op == "preview" {
 		return out, nil
 	}
@@ -361,12 +415,18 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 		return nil, err
 	}
 	if existing != digest {
-		return nil, Conflict
+		return nil, issue(46013)
 	}
 	if raw != nil {
 		var m M
 		err = json.Unmarshal(raw, &m)
 		return m, err
+	}
+	if err = lockStrategy(ctx, tx, sid); err != nil {
+		return nil, err
+	}
+	if err = s.available(ctx, sid); err != nil {
+		return nil, err
 	}
 	if season > 0 {
 		var c, d, last string
@@ -382,7 +442,10 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if err != nil {
 		return nil, err
 	}
-	if start.Before(midnight(accepted)) || !accepted.Before(f.First) || season > 0 && !accepted.Before(start.Add(570*time.Minute)) {
+	if season > 0 && !accepted.Before(start.Add(570*time.Minute)) {
+		return nil, issue(46006)
+	}
+	if start.Before(midnight(accepted)) || !accepted.Before(f.First) {
 		return nil, Conflict
 	}
 	var a string
@@ -402,7 +465,7 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 			return nil, err
 		}
 		if n, _ := res.RowsAffected(); n != 1 {
-			return nil, Conflict
+			return nil, issue(46007)
 		}
 	}
 	out["account_id"] = a

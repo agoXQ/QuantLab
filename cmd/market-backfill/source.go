@@ -22,6 +22,8 @@ const priceFields = "ts_code,trade_date,open,high,low,close,pre_close,pct_chg,vo
 const marketFlowFields = "trade_date,net_amount,net_amount_rate,buy_elg_amount,buy_lg_amount,buy_md_amount,buy_sm_amount"
 
 var dailyFields = map[string]string{
+	"bak_daily_name":    "ts_code,trade_date,name",
+	"bak_basic":         "ts_code,trade_date,name",
 	"cyq_perf":          "ts_code,trade_date,cost_15pct,cost_50pct,cost_85pct,winner_rate",
 	"margin_detail":     "ts_code,trade_date,rzye,rzmre,rzche",
 	"limit_list_d":      "ts_code,trade_date,limit,first_time,last_time,open_times,fd_amount,limit_times",
@@ -57,15 +59,31 @@ var referenceFields = map[string]string{
 var fullCode = regexp.MustCompile(`^[[:alnum:]]+\.[[:alnum:]]+$`)
 
 type source struct {
+	reportLimit int
+	formula     bool
 	client      *tushare.Client
 	periodsFrom time.Time
 }
 
 func (s source) tradingDays(ctx context.Context, start, end time.Time) ([]time.Time, error) {
-	const fields = "cal_date,is_open"
+	return s.calendarSegment(ctx, start, end, false)
+}
+func (s source) calendarSegment(ctx context.Context, start, end time.Time, planning bool) ([]time.Time, error) {
+	fields := "cal_date,is_open"
+	if planning {
+		fields = "exchange," + fields
+	}
 	params := map[string]any{"exchange": "SSE", "start_date": start.Format(marketDate), "end_date": end.Format(marketDate)}
 	rows, err := s.pages(ctx, "trade_cal", fields, params, func(r map[string]any) (string, error) {
 		d, _ := r["cal_date"].(string)
+		if planning {
+			if r["exchange"] != "SSE" || d < start.Format(marketDate) || d > end.Format(marketDate) {
+				return "", fmt.Errorf("unexpected calendar row: %s", d)
+			}
+			if _, err := time.Parse(marketDate, d); err != nil {
+				return "", err
+			}
+		}
 		return d, nil
 	})
 	if err != nil {
@@ -97,6 +115,9 @@ func (s source) tradingDays(ctx context.Context, start, end time.Time) ([]time.T
 }
 
 func (s source) onDay(ctx context.Context, api string, date time.Time) ([]map[string]any, error) {
+	if api == "dividend_v2" {
+		return s.distributions(ctx, date, true)
+	}
 	if api == "dividend" {
 		return s.exDividends(ctx, date)
 	}
@@ -114,13 +135,19 @@ func (s source) onDay(ctx context.Context, api string, date time.Time) ([]map[st
 			}
 			for _, row := range rows {
 				code := row["ts_code"].(string)
-				if !seen[code] {
-					seen[code] = true
-					all = append(all, row)
+				name, _ := row["name"].(string)
+				if seen[code] || row["idx_type"] != category || strings.TrimSpace(name) == "" || !strings.HasSuffix(code, ".DC") {
+					return nil, fmt.Errorf("ambiguous dc_index identity %s on %s", code, day)
 				}
+				seen[code] = true
+				all = append(all, row)
 			}
 		}
 		return all, nil
+	}
+	// Keep historical names separate from the intraday buying/selling projection.
+	if api == "bak_daily_name" {
+		return s.pages(ctx, "bak_daily", dailyFields[api], map[string]any{"trade_date": day}, key)
 	}
 	rows, err := s.pages(ctx, api, dailyFields[api], map[string]any{"trade_date": day}, key)
 	if err != nil || api != "daily" {
@@ -329,6 +356,8 @@ var errSkipSourceRow = errors.New("skip source row")
 func (s source) pages(ctx context.Context, api, fields string, params map[string]any, key func(map[string]any) (string, error)) ([]map[string]any, error) {
 	limit := 2000
 	switch api {
+	case "bak_basic":
+		limit = 7000
 	case "stock_st", "suspend_d", "tdx_index":
 		limit = 1000
 	case "tdx_member":

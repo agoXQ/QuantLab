@@ -128,7 +128,11 @@ func (s *evaluatorService) Evaluate(ctx context.Context, req EvaluateRequest) (*
 	}
 	if formulaprofile.FromContext(ctx) == formulaprofile.TDXDailyV1 {
 		ctx = domainEval.WithAccountScope(ctx, scope)
-		ctx = domainEval.WithIndicatorResolver(ctx, s.indicatorResolver(req.OwnerID, req.IndicatorRevisionAt, req.IndicatorRevision))
+		resolver := s.indicatorResolver(req.OwnerID, req.IndicatorRevisionAt, req.IndicatorRevision)
+		if snap := replaydata.Get(ctx); snap != nil && snap.Indicators != nil {
+			resolver = s.resolveVersions(req.OwnerID, req.IndicatorRevisionAt, req.IndicatorRevision, nil, snap.Indicators)
+		}
+		ctx = domainEval.WithIndicatorResolver(ctx, resolver)
 	}
 	evalCtx := infraEval.WithDataPort(ctx, req.DataPort)
 	result, err := s.evaluator.Evaluate(evalCtx, compiled.Plan, domainEval.Request{

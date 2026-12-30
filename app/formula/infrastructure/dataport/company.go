@@ -21,10 +21,10 @@ func (p *RepositoryDataPort) LoadCompanyData(ctx context.Context, asOf time.Time
 	result := &domain.CompanyData{Reports: make(map[domain.CompanyPoint]string), Factors: make(map[domain.CompanyPoint]float64),
 		Calendar: make(map[string][]domain.CompanySession), Events: make(map[string][]domain.DividendRevision), AnchorCutoff: cutoff}
 	id := domain.DailySnapshot(ctx)
-	if id == "" || id == "0" || p.dailyFieldsDB == nil || len(q.Points) == 0 {
+	if id == "" || id == "0" || p.publishedDB() == nil || len(q.Points) == 0 {
 		return result, nil
 	}
-	frontier, err := market.ResolveSnapshot(ctx, p.dailyFieldsDB, market.DailySource, id)
+	frontier, err := market.ResolveSnapshot(ctx, p.publishedDB(), market.DailySource, id)
 	if err != nil {
 		return nil, err
 	}
@@ -87,7 +87,7 @@ func (p *RepositoryDataPort) LoadCompanyData(ctx context.Context, asOf time.Time
 			for j, item := range group {
 				points[j], codes[j] = item.point, item.code
 			}
-			observations, err := market.CompanyPoints(ctx, p.dailyFieldsDB, frontier, points, codes, q.Reports, q.Factors)
+			observations, err := market.CompanyPoints(ctx, p.publishedDB(), frontier, points, codes, q.Reports, q.Factors)
 			if err != nil {
 				return nil, err
 			}
@@ -106,7 +106,7 @@ func (p *RepositoryDataPort) LoadCompanyData(ctx context.Context, asOf time.Time
 						}
 					}
 				} else {
-					display, err := mainBusinessDisplay(item.Payload)
+					display, err := MainBusinessDisplay(item.Payload)
 					if err != nil {
 						return nil, err
 					}
@@ -120,7 +120,11 @@ func (p *RepositoryDataPort) LoadCompanyData(ctx context.Context, asOf time.Time
 		}
 	}
 	if q.Events && len(vendor) > 0 {
-		events, err := market.CompanyEventWindow(ctx, p.dailyFieldsDB, frontier, startDate, endDate, cutoff, vendor, q.IncludeEarlierEvents)
+		load := market.CompanyEventWindow
+		if q.MergedEvents {
+			load = market.MergedEventWindow
+		}
+		events, err := load(ctx, p.publishedDB(), frontier, startDate, endDate, cutoff, vendor, q.IncludeEarlierEvents)
 		if err != nil {
 			return nil, err
 		}
@@ -131,7 +135,8 @@ func (p *RepositoryDataPort) LoadCompanyData(ctx context.Context, asOf time.Time
 	return result, nil
 }
 
-func mainBusinessDisplay(raw []byte) (string, error) {
+// MainBusinessDisplay uses the same segment priority for direct and research replays.
+func MainBusinessDisplay(raw []byte) (string, error) {
 	var payload struct {
 		Segments []struct {
 			Name string `json:"bz_item"`
@@ -189,13 +194,30 @@ func readCompanyEvents(out *domain.CompanyData, observations []market.CompanyEve
 			continue
 		}
 		var item struct {
-			Stock float64 `json:"stock_per_share"`
-			Cash  float64 `json:"cash_per_share"`
+			Unresolved   bool    `json:"unresolved"`
+			Announcement string  `json:"imp_ann_date"`
+			Stock        float64 `json:"stock_per_share"`
+			Cash         float64 `json:"cash_per_share"`
 		}
 		if err := json.Unmarshal(row.Payload, &item); err != nil {
 			return err
 		}
 		rev := revisions[len(revisions)-1]
+		if row.Dataset == "dividend_v2" {
+			_, dup := rev.Entitlements[row.Code]
+			if item.Unresolved || dup || item.Announcement == "" {
+				rev.Entitlements[row.Code] = domain.Dividend{Unresolved: true}
+				continue
+			}
+		}
+		if item.Announcement != "" {
+			ann, err := time.Parse(time.DateOnly, item.Announcement)
+			if err != nil || ann.Format(time.DateOnly) > row.Date {
+				rev.Withdrawn = true
+				revisions[len(revisions)-1] = rev
+				continue
+			}
+		}
 		prev := rev.Entitlements[row.Code]
 		rev.Entitlements[row.Code] = domain.Dividend{Stock: prev.Stock + item.Stock, Cash: prev.Cash + item.Cash}
 	}

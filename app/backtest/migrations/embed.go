@@ -13,7 +13,7 @@ var replay string
 var research string
 
 func Schema() string {
-	return initial + "\n" + replay + "\n" + research + "\n" + Forward + "\n" + visibility + "\n" + delivery
+	return initial + "\n" + replay + "\n" + research + "\n" + Forward + "\n" + visibility + "\n" + delivery + "\n" + cash + "\n" + reportCapacity
 }
 
 //go:embed 0005_list_visibility.sql
@@ -24,3 +24,9 @@ var Forward string
 
 //go:embed 0006_preflight_delivery.sql
 var delivery string
+
+//go:embed 0007_cash.sql
+var cash string
+
+//go:embed 0008_report_capacity.sql
+var reportCapacity string

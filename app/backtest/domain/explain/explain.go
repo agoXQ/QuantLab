@@ -15,6 +15,8 @@ type Signal struct {
 }
 
 type OrderEvent struct {
+	OrderID   int64   `json:"order_id,omitempty"`
+	FilledQty int64   `json:"filled_qty,omitempty"`
 	StockCode string  `json:"stock_code"`
 	Side      string  `json:"side"`
 	Quantity  int64   `json:"quantity"`

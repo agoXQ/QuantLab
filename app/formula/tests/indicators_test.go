@@ -269,3 +269,33 @@ func TestIndicators_PeriodMustBePositive(t *testing.T) {
 		t.Fatal("expected error for negative period")
 	}
 }
+
+func TestCCIFlatTypicalPrice(t *testing.T) {
+	cci := indicatorLib(t, "CCI")
+	for _, base := range []float64{0, 1, 2, 3, 4, 5, 6, 7, 8, 9} {
+		h, l, c := base+0.4, base+0.1, base+0.2
+		out, e := cci([]domainInd.Arg{
+			domainInd.SeriesArg(series.FromValues([]float64{h, h, h})),
+			domainInd.SeriesArg(series.FromValues([]float64{l, l, base})),
+			domainInd.SeriesArg(series.FromValues([]float64{c, c, base + 0.3})),
+			domainInd.NumberArg(3),
+		})
+		if e != nil || !math.IsNaN(out.At(2)) {
+			t.Fatalf("flat typical price %v: %v %v", c, out.Values(), e)
+		}
+	}
+}
+
+func TestSumBarsDecimalBoundary(t *testing.T) {
+	for _, name := range []string{"SUMBARS", "SUMBARSX"} {
+		for _, tc := range []struct{ a, b, threshold, want float64 }{
+			{.7, .1, .8, 2}, {.1, .2, math.Nextafter(.3, 1), 3}, {.1, .2, .3, 2},
+		} {
+			v := domainInd.SeriesArg(series.FromValues([]float64{1, tc.a, tc.b}))
+			out, err := indicatorLib(t, name)([]domainInd.Arg{v, domainInd.NumberArg(tc.threshold)})
+			if err != nil || out.At(2) != tc.want {
+				t.Errorf("%s %+v got %v %v", name, tc, out.Values(), err)
+			}
+		}
+	}
+}

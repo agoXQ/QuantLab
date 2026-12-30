@@ -2,7 +2,9 @@ package backtest
 
 import (
 	m "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+	domorder "github.com/agoXQ/QuantLab/app/backtest/domain/order"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/portfolio"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"slices"
 	"sort"
@@ -47,4 +49,24 @@ func (r *decisionRun) removeRetired(code string) {
 	delete(r.caps, code)
 	delete(r.retiring, code)
 	r.rotation = slices.DeleteFunc(r.rotation, func(c string) bool { return c == code })
+}
+
+// Partition in place, preserving the priority order of surviving orders.
+func cancelDelisted(port *portfolio.Portfolio, cashBook *portfolio.CashBook, pendingOrders []*domorder.Order, last map[string]string, date string) ([]*domorder.Order, []*domorder.Order) {
+	var canceled []*domorder.Order
+	active := pendingOrders[:0]
+	for _, o := range pendingOrders {
+		if end := last[o.StockCode]; end != "" && date >= end {
+			if cashBook != nil {
+				o.Settlement = portfolio.CancelEvidence(port, o, cashBook, len(canceled)+1)
+			}
+			o.Status = valueobject.OrderStatusCanceled
+			o.Reason = "delisted"
+			canceled = append(canceled, o)
+		} else {
+			active = append(active, o)
+		}
+	}
+
+	return active, canceled
 }

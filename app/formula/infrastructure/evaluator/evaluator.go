@@ -105,7 +105,7 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 			needsCanonicalBars = true
 		}
 	}
-	keys, filter, refErr := referenceDependencies(plan.Root)
+	keys, filter, refErr := referenceDependencies(plan.Root, replaydata.Filters(ctx) != nil)
 	if refErr != nil {
 		return nil, refErr
 	}
@@ -252,8 +252,10 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 		if hasFlow || mayUseAccountBlocks {
 			// Branches retain lazy data access and only reuse per-stock results.
 			req.RuntimeCache = nil
-		} else if err := account.load(); err != nil {
-			return nil, err
+		} else if account.fixed == nil {
+			if err := account.load(); err != nil {
+				return nil, err
+			}
 		}
 	}
 	var company *companyEvaluation
@@ -282,13 +284,17 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 			hasSections = true
 		}
 	})
-	makeStock := func(code string) *stockContext {
+	// Runtime inputs are immutable for the walk. Sections need all stocks
+	// simultaneously. The sequential walk can reset one scratch context,
+	// since result values own their backing series, never the context.
+	runtime := newRuntimeContext(ctx, deps, req)
+	makeStock := func(code string, ctxStock *stockContext) *stockContext {
 		stockBars := tailBars(bars[code], req.LookbackBars)
 		// We accept stocks with insufficient history; indicators surface NaN
 		// and the reducer drops them. This keeps a single missing security
 		// from killing a 5000-stock universe.
 		stockFins := fins[code]
-		ctxStock := newStockContext(code, stockBars, stockFins, newRuntimeContext(ctx, deps, req))
+		*ctxStock = *newStockContext(code, stockBars, stockFins, runtime)
 		ctxStock.controlData = deferred
 		ctxStock.securityNames = names
 		ctxStock.blocks = blocks
@@ -306,13 +312,17 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 	var section sectionResults
 	if hasSections {
 		for _, code := range req.Universe {
-			contexts = append(contexts, makeStock(code))
+			contexts = append(contexts, makeStock(code, new(stockContext)))
 		}
 		section, err = e.sections(plan.Root, contexts)
 		if err != nil {
 			return nil, err
 		}
+		if b, _ := ctx.Value(sectionKey{}).(*SectionBatches); b != nil && !b.ready {
+			return emptyResult(plan.PlanType), nil
+		}
 	}
+	var scratch stockContext
 	for i, code := range req.Universe {
 		if err := ctx.Err(); err != nil {
 			return nil, err
@@ -325,7 +335,7 @@ func (e *evaluator) evaluate(ctx context.Context, plan *domainCompiler.Execution
 			ctxStock = contexts[i]
 			ctxStock.sections = section
 		} else {
-			ctxStock = makeStock(code)
+			ctxStock = makeStock(code, &scratch)
 		}
 		stockBars := ctxStock.bars
 		v, evalErr := e.evalNode(ctxStock, plan.Root)
@@ -423,6 +433,9 @@ func (e *evaluator) evalAssignment(c *stockContext, a *domainAST.Assignment) (va
 	v, err := e.evalNode(c, a.Value)
 	if err != nil {
 		return value{}, err
+	}
+	if c.locals == nil {
+		c.locals = make(map[string]value)
 	}
 	c.locals[strings.ToLower(a.Name)] = v
 	c.localsVersion++
