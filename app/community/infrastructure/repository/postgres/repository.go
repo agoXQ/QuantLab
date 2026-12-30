@@ -6,10 +6,13 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/lib/pq"
+
 	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	domComment "github.com/agoXQ/QuantLab/app/community/domain/comment"
 	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 	communityErr "github.com/agoXQ/QuantLab/app/community/domain/errors"
+	"github.com/agoXQ/QuantLab/app/community/domain/reaction"
 )
 
 type Repository struct {
@@ -103,14 +106,6 @@ func (r *Repository) CountByAuthor(ctx context.Context, authorID int64) (int64, 
 	return count, nil
 }
 
-func (r *Repository) AddLikeCount(ctx context.Context, id int64, delta int64) error {
-	return r.addContentCount(ctx, id, "like_count", delta)
-}
-
-func (r *Repository) AddFavoriteCount(ctx context.Context, id int64, delta int64) error {
-	return r.addContentCount(ctx, id, "favorite_count", delta)
-}
-
 func (r *Repository) AddCommentCount(ctx context.Context, id int64, delta int64) error {
 	return r.addContentCount(ctx, id, "comment_count", delta)
 }
@@ -175,22 +170,6 @@ func (r *Repository) DeleteComment(ctx context.Context, id int64) error {
 	return nil
 }
 
-func (r *Repository) AddLike(ctx context.Context, contentID, userID int64) (bool, error) {
-	return r.addReaction(ctx, "community_content_like", contentID, userID)
-}
-
-func (r *Repository) RemoveLike(ctx context.Context, contentID, userID int64) (bool, error) {
-	return r.removeReaction(ctx, "community_content_like", contentID, userID)
-}
-
-func (r *Repository) AddFavorite(ctx context.Context, contentID, userID int64) (bool, error) {
-	return r.addReaction(ctx, "community_content_favorite", contentID, userID)
-}
-
-func (r *Repository) RemoveFavorite(ctx context.Context, contentID, userID int64) (bool, error) {
-	return r.removeReaction(ctx, "community_content_favorite", contentID, userID)
-}
-
 func (r *Repository) addContentCount(ctx context.Context, id int64, column string, delta int64) error {
 	stmt := fmt.Sprintf(`
 		UPDATE community_content
@@ -206,27 +185,60 @@ func (r *Repository) addContentCount(ctx context.Context, id int64, column strin
 	return nil
 }
 
-func (r *Repository) addReaction(ctx context.Context, table string, contentID, userID int64) (bool, error) {
-	stmt := fmt.Sprintf(`
-		INSERT INTO %s (content_id, user_id)
-		VALUES ($1, $2)
-		ON CONFLICT (content_id, user_id) DO NOTHING`, table)
-	res, err := r.db.ExecContext(ctx, stmt, contentID, userID)
-	if err != nil {
-		return false, fmt.Errorf("community reaction repository: add: %w", err)
+// Lock the post first so visibility changes and all reaction writers use the same serialization point.
+func (r *Repository) SetReaction(ctx context.Context, userID, contentID int64, kind reaction.Kind, active bool) error {
+	var table, column string
+	switch kind {
+	case reaction.Like:
+		table, column = "community_content_like", "like_count"
+	case reaction.Favorite:
+		table, column = "community_content_favorite", "favorite_count"
+	default:
+		return communityErr.ErrInvalidContent
 	}
-	affected, _ := res.RowsAffected()
-	return affected > 0, nil
-}
+	tx, err := r.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	var id int64
+	err = tx.QueryRowContext(ctx, `SELECT id FROM community_content
+        WHERE id=$1 AND status=$2 AND visibility=$3 FOR UPDATE`,
+		contentID, commonv1.Status_PUBLISHED, commonv1.Visibility_PUBLIC).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return communityErr.ErrContentNotFound
+	}
+	if err != nil {
+		return err
+	}
 
-func (r *Repository) removeReaction(ctx context.Context, table string, contentID, userID int64) (bool, error) {
-	stmt := fmt.Sprintf(`DELETE FROM %s WHERE content_id = $1 AND user_id = $2`, table)
-	res, err := r.db.ExecContext(ctx, stmt, contentID, userID)
-	if err != nil {
-		return false, fmt.Errorf("community reaction repository: remove: %w", err)
+	stmt, delta := "DELETE FROM "+table+" WHERE content_id=$1 AND user_id=$2", -1
+	if active {
+		stmt, delta = "INSERT INTO "+table+" (content_id,user_id) VALUES ($1,$2) ON CONFLICT (content_id,user_id) DO NOTHING", 1
 	}
-	affected, _ := res.RowsAffected()
-	return affected > 0, nil
+	res, err := tx.ExecContext(ctx, stmt, id, userID)
+	if err != nil {
+		return err
+	}
+	changed, err := res.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if changed > 0 {
+		update := fmt.Sprintf("UPDATE community_content SET %[1]s=%[1]s+$1 WHERE id=$2 AND %[1]s+$1>=0", column)
+		res, err = tx.ExecContext(ctx, update, delta, id)
+		if err != nil {
+			return err
+		}
+		n, err := res.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if n != 1 {
+			return reaction.ErrCounterMismatch
+		}
+	}
+	return tx.Commit()
 }
 
 type rowScanner interface {
@@ -285,4 +297,28 @@ func normaliseLimitOffset(limit, offset int) (int, int) {
 		offset = 0
 	}
 	return limit, offset
+}
+
+// A single statement keeps both counters and viewer flags on the same committed snapshot.
+func (r *Repository) States(ctx context.Context, userID int64, ids []int64) (map[int64]reaction.State, error) {
+	const stmt = `SELECT c.id, c.like_count, c.favorite_count,
+        EXISTS (SELECT 1 FROM community_content_like l WHERE l.content_id=c.id AND l.user_id=$1),
+        EXISTS (SELECT 1 FROM community_content_favorite f WHERE f.content_id=c.id AND f.user_id=$1)
+        FROM community_content c
+        WHERE c.id=ANY($2::bigint[]) AND c.status=$3 AND c.visibility=$4`
+	rows, err := r.db.QueryContext(ctx, stmt, userID, pq.Array(ids), commonv1.Status_PUBLISHED, commonv1.Visibility_PUBLIC)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	result := make(map[int64]reaction.State, len(ids))
+	for rows.Next() {
+		var id int64
+		var s reaction.State
+		if err := rows.Scan(&id, &s.LikeCount, &s.FavoriteCount, &s.Liked, &s.Favorited); err != nil {
+			return nil, err
+		}
+		result[id] = s
+	}
+	return result, rows.Err()
 }

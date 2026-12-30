@@ -74,7 +74,5 @@ type Repository interface {
 	ListFeed(ctx context.Context, filter ListFilter) ([]*Content, error)
 	ListByAuthor(ctx context.Context, filter ListFilter) ([]*Content, error)
 	CountByAuthor(ctx context.Context, authorID int64) (int64, error)
-	AddLikeCount(ctx context.Context, id int64, delta int64) error
-	AddFavoriteCount(ctx context.Context, id int64, delta int64) error
 	AddCommentCount(ctx context.Context, id int64, delta int64) error
 }

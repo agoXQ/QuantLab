@@ -14,6 +14,8 @@ import (
 )
 
 type (
+	BatchGetReactionsRequest  = pb.BatchGetReactionsRequest
+	BatchGetReactionsResponse = pb.BatchGetReactionsResponse
 	Comment                   = pb.Comment
 	Content                   = pb.Content
 	CreateCommentRequest      = pb.CreateCommentRequest
@@ -37,6 +39,7 @@ type (
 	ListCommentsResponse      = pb.ListCommentsResponse
 	ListUserContentsRequest   = pb.ListUserContentsRequest
 	ListUserContentsResponse  = pb.ListUserContentsResponse
+	ReactionState             = pb.ReactionState
 	UnfavoriteContentRequest  = pb.UnfavoriteContentRequest
 	UnfavoriteContentResponse = pb.UnfavoriteContentResponse
 	UnlikeContentRequest      = pb.UnlikeContentRequest
@@ -56,6 +59,7 @@ type (
 		DeleteComment(ctx context.Context, in *DeleteCommentRequest, opts ...grpc.CallOption) (*DeleteCommentResponse, error)
 		GetProfile(ctx context.Context, in *GetProfileRequest, opts ...grpc.CallOption) (*GetProfileResponse, error)
 		ListUserContents(ctx context.Context, in *ListUserContentsRequest, opts ...grpc.CallOption) (*ListUserContentsResponse, error)
+		BatchGetReactions(ctx context.Context, in *BatchGetReactionsRequest, opts ...grpc.CallOption) (*BatchGetReactionsResponse, error)
 	}
 
 	defaultCommunityService struct {
@@ -127,4 +131,9 @@ func (m *defaultCommunityService) GetProfile(ctx context.Context, in *GetProfile
 func (m *defaultCommunityService) ListUserContents(ctx context.Context, in *ListUserContentsRequest, opts ...grpc.CallOption) (*ListUserContentsResponse, error) {
 	client := pb.NewCommunityServiceClient(m.cli.Conn())
 	return client.ListUserContents(ctx, in, opts...)
+}
+
+func (m *defaultCommunityService) BatchGetReactions(ctx context.Context, in *BatchGetReactionsRequest, opts ...grpc.CallOption) (*BatchGetReactionsResponse, error) {
+	client := pb.NewCommunityServiceClient(m.cli.Conn())
+	return client.BatchGetReactions(ctx, in, opts...)
 }

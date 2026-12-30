@@ -3,11 +3,13 @@ package handler
 import (
 	"context"
 	"net/http"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 
 	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
+	"github.com/agoXQ/QuantLab/app/community/domain/reaction"
 
 	"github.com/gin-gonic/gin"
 
@@ -25,6 +27,7 @@ func (h *Handler) registerCommunity(rg *gin.RouterGroup) {
 	co.POST("/contents", h.communityCreateContent)
 	co.GET("/contents/:id", h.communityGetContent)
 	co.GET("/feed", h.communityFeed)
+	co.GET("/reactions", h.communityReactions)
 	co.POST("/contents/:id/likes", h.communityLike)
 	co.DELETE("/contents/:id/likes", h.communityUnlike)
 	co.POST("/contents/:id/favorites", h.communityFavorite)
@@ -294,3 +297,51 @@ func (h *Handler) communityUserContents(c *gin.Context) {
 }
 
 var _ = http.StatusOK
+
+func (h *Handler) communityReactions(c *gin.Context) {
+	c.Header("Cache-Control", "private, no-store")
+	if _, ok := requireLogin(c); !ok {
+		return
+	}
+	ids, ok := parseReactionIDs(c)
+	if !ok {
+		response.Error(c, http.StatusBadRequest, errors.New(errors.ErrInvalidParam.Code, "帖子编号无效"))
+		return
+	}
+	out, err := h.svc.Community.BatchGetReactions(middleware.Outgoing(c), &communitypb.BatchGetReactionsRequest{ContentIds: ids})
+	if err != nil {
+		grpcErr(c, err)
+		return
+	}
+	// Protobuf omits false and zero in JSON. Include them explicitly only for visible posts.
+	items := make([]gin.H, 0, len(out.Items))
+	for _, s := range out.Items {
+		item := gin.H{"content_id": s.ContentId, "available": s.Available}
+		if s.Available {
+			item["liked"], item["favorited"] = s.Liked, s.Favorited
+			item["like_count"], item["favorite_count"] = s.LikeCount, s.FavoriteCount
+		}
+		items = append(items, item)
+	}
+	response.OK(c, gin.H{"items": items})
+}
+
+func parseReactionIDs(c *gin.Context) ([]int64, bool) {
+	q := c.Request.URL.Query()
+	if len(q) != 1 || len(q["ids"]) != 1 {
+		return nil, false
+	}
+	parts := strings.Split(q.Get("ids"), ",")
+	if len(parts) > reaction.MaxBatchSize {
+		return nil, false
+	}
+	ids := make([]int64, len(parts))
+	for i, part := range parts {
+		id, err := strconv.ParseUint(part, 10, 53)
+		if err != nil {
+			return nil, false
+		}
+		ids[i] = int64(id)
+	}
+	return ids, reaction.ValidIDs(ids)
+}

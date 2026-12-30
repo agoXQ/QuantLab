@@ -315,6 +315,10 @@ func (p *parser) parseFunctionCall(name string) (domainAST.Node, error) {
 
 		for p.currentIs(domainLexer.TOKEN_COMMA) {
 			p.nextToken()
+			if canonicalName == "MA" && len(args) == 1 && p.currentIs(domainLexer.TOKEN_RPAREN) {
+				return nil, domainErrors.NewErrorWithPos(domainErrors.ErrSyntaxError,
+					"MA 缺少第二个参数，请填写周期，例如 MA(CLOSE,20)", p.current().Pos)
+			}
 			arg, err := p.parseExpression(LOWEST)
 			if err != nil {
 				return nil, err

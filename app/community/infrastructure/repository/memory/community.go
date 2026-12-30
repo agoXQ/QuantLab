@@ -10,6 +10,7 @@ import (
 	domComment "github.com/agoXQ/QuantLab/app/community/domain/comment"
 	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 	communityErr "github.com/agoXQ/QuantLab/app/community/domain/errors"
+	"github.com/agoXQ/QuantLab/app/community/domain/reaction"
 )
 
 type Repository struct {
@@ -122,18 +123,6 @@ func (r *Repository) CountByAuthor(_ context.Context, authorID int64) (int64, er
 	return count, nil
 }
 
-func (r *Repository) AddLikeCount(_ context.Context, id int64, delta int64) error {
-	return r.addContentCount(id, func(row *domContent.Content) {
-		row.LikeCount = addNonNegative(row.LikeCount, delta)
-	})
-}
-
-func (r *Repository) AddFavoriteCount(_ context.Context, id int64, delta int64) error {
-	return r.addContentCount(id, func(row *domContent.Content) {
-		row.FavoriteCount = addNonNegative(row.FavoriteCount, delta)
-	})
-}
-
 func (r *Repository) AddCommentCount(_ context.Context, id int64, delta int64) error {
 	return r.addContentCount(id, func(row *domContent.Content) {
 		row.CommentCount = addNonNegative(row.CommentCount, delta)
@@ -192,20 +181,36 @@ func (r *Repository) DeleteComment(_ context.Context, id int64) error {
 	return nil
 }
 
-func (r *Repository) AddLike(_ context.Context, contentID, userID int64) (bool, error) {
-	return r.addReaction(r.likes, reactionKey{ContentID: contentID, UserID: userID})
-}
-
-func (r *Repository) RemoveLike(_ context.Context, contentID, userID int64) (bool, error) {
-	return r.removeReaction(r.likes, reactionKey{ContentID: contentID, UserID: userID})
-}
-
-func (r *Repository) AddFavorite(_ context.Context, contentID, userID int64) (bool, error) {
-	return r.addReaction(r.favorites, reactionKey{ContentID: contentID, UserID: userID})
-}
-
-func (r *Repository) RemoveFavorite(_ context.Context, contentID, userID int64) (bool, error) {
-	return r.removeReaction(r.favorites, reactionKey{ContentID: contentID, UserID: userID})
+func (r *Repository) SetReaction(_ context.Context, userID, contentID int64, kind reaction.Kind, active bool) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	row := r.contents[contentID]
+	if row == nil || row.Visibility != commonv1.Visibility_PUBLIC || row.Status != commonv1.Status_PUBLISHED {
+		return communityErr.ErrContentNotFound
+	}
+	set, count := r.likes, &row.LikeCount
+	switch kind {
+	case reaction.Like:
+	case reaction.Favorite:
+		set, count = r.favorites, &row.FavoriteCount
+	default:
+		return communityErr.ErrInvalidContent
+	}
+	key := reactionKey{ContentID: contentID, UserID: userID}
+	if _, exists := set[key]; exists == active {
+		return nil
+	}
+	if active {
+		set[key] = struct{}{}
+		*count++
+	} else {
+		if *count <= 0 {
+			return reaction.ErrCounterMismatch
+		}
+		delete(set, key)
+		*count--
+	}
+	return nil
 }
 
 func (r *Repository) addContentCount(id int64, apply func(*domContent.Content)) error {
@@ -217,26 +222,6 @@ func (r *Repository) addContentCount(id int64, apply func(*domContent.Content)) 
 	}
 	apply(row)
 	return nil
-}
-
-func (r *Repository) addReaction(set map[reactionKey]struct{}, key reactionKey) (bool, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if _, ok := set[key]; ok {
-		return false, nil
-	}
-	set[key] = struct{}{}
-	return true, nil
-}
-
-func (r *Repository) removeReaction(set map[reactionKey]struct{}, key reactionKey) (bool, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if _, ok := set[key]; !ok {
-		return false, nil
-	}
-	delete(set, key)
-	return true, nil
 }
 
 func sortContents(rows []*domContent.Content) {
@@ -288,4 +273,21 @@ func addNonNegative(current, delta int64) int64 {
 		return 0
 	}
 	return next
+}
+
+func (r *Repository) States(_ context.Context, userID int64, ids []int64) (map[int64]reaction.State, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	result := make(map[int64]reaction.State, len(ids))
+	for _, id := range ids {
+		row := r.contents[id]
+		if row == nil || row.Status != commonv1.Status_PUBLISHED || row.Visibility != commonv1.Visibility_PUBLIC {
+			continue
+		}
+		key := reactionKey{ContentID: id, UserID: userID}
+		_, liked := r.likes[key]
+		_, favorited := r.favorites[key]
+		result[id] = reaction.State{Liked: liked, Favorited: favorited, LikeCount: row.LikeCount, FavoriteCount: row.FavoriteCount}
+	}
+	return result, nil
 }

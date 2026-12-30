@@ -1526,6 +1526,179 @@ func (x *ListUserContentsResponse) GetCursor() *v1.Cursor {
 	return nil
 }
 
+// The authenticated viewer is taken from metadata, never from a request field.
+type BatchGetReactionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContentIds    []int64                `protobuf:"varint,1,rep,packed,name=content_ids,json=contentIds,proto3" json:"content_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchGetReactionsRequest) Reset() {
+	*x = BatchGetReactionsRequest{}
+	mi := &file_api_community_v1_community_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchGetReactionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchGetReactionsRequest) ProtoMessage() {}
+
+func (x *BatchGetReactionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchGetReactionsRequest.ProtoReflect.Descriptor instead.
+func (*BatchGetReactionsRequest) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *BatchGetReactionsRequest) GetContentIds() []int64 {
+	if x != nil {
+		return x.ContentIds
+	}
+	return nil
+}
+
+type ReactionState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContentId     int64                  `protobuf:"varint,1,opt,name=content_id,json=contentId,proto3" json:"content_id,omitempty"`
+	Available     bool                   `protobuf:"varint,2,opt,name=available,proto3" json:"available,omitempty"`
+	Liked         bool                   `protobuf:"varint,3,opt,name=liked,proto3" json:"liked,omitempty"`
+	Favorited     bool                   `protobuf:"varint,4,opt,name=favorited,proto3" json:"favorited,omitempty"`
+	LikeCount     int64                  `protobuf:"varint,5,opt,name=like_count,json=likeCount,proto3" json:"like_count,omitempty"`
+	FavoriteCount int64                  `protobuf:"varint,6,opt,name=favorite_count,json=favoriteCount,proto3" json:"favorite_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReactionState) Reset() {
+	*x = ReactionState{}
+	mi := &file_api_community_v1_community_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReactionState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReactionState) ProtoMessage() {}
+
+func (x *ReactionState) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReactionState.ProtoReflect.Descriptor instead.
+func (*ReactionState) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ReactionState) GetContentId() int64 {
+	if x != nil {
+		return x.ContentId
+	}
+	return 0
+}
+
+func (x *ReactionState) GetAvailable() bool {
+	if x != nil {
+		return x.Available
+	}
+	return false
+}
+
+func (x *ReactionState) GetLiked() bool {
+	if x != nil {
+		return x.Liked
+	}
+	return false
+}
+
+func (x *ReactionState) GetFavorited() bool {
+	if x != nil {
+		return x.Favorited
+	}
+	return false
+}
+
+func (x *ReactionState) GetLikeCount() int64 {
+	if x != nil {
+		return x.LikeCount
+	}
+	return 0
+}
+
+func (x *ReactionState) GetFavoriteCount() int64 {
+	if x != nil {
+		return x.FavoriteCount
+	}
+	return 0
+}
+
+type BatchGetReactionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*ReactionState       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchGetReactionsResponse) Reset() {
+	*x = BatchGetReactionsResponse{}
+	mi := &file_api_community_v1_community_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchGetReactionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchGetReactionsResponse) ProtoMessage() {}
+
+func (x *BatchGetReactionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchGetReactionsResponse.ProtoReflect.Descriptor instead.
+func (*BatchGetReactionsResponse) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *BatchGetReactionsResponse) GetItems() []*ReactionState {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_api_community_v1_community_proto protoreflect.FileDescriptor
 
 const file_api_community_v1_community_proto_rawDesc = "" +
@@ -1640,7 +1813,21 @@ const file_api_community_v1_community_proto_rawDesc = "" +
 	"\x05limit\x18\x03 \x01(\x05R\x05limit\"r\n" +
 	"\x18ListUserContentsResponse\x12.\n" +
 	"\bcontents\x18\x01 \x03(\v2\x12.community.ContentR\bcontents\x12&\n" +
-	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor2\xf0\a\n" +
+	"\x06cursor\x18\x02 \x01(\v2\x0e.common.CursorR\x06cursor\";\n" +
+	"\x18BatchGetReactionsRequest\x12\x1f\n" +
+	"\vcontent_ids\x18\x01 \x03(\x03R\n" +
+	"contentIds\"\xc6\x01\n" +
+	"\rReactionState\x12\x1d\n" +
+	"\n" +
+	"content_id\x18\x01 \x01(\x03R\tcontentId\x12\x1c\n" +
+	"\tavailable\x18\x02 \x01(\bR\tavailable\x12\x14\n" +
+	"\x05liked\x18\x03 \x01(\bR\x05liked\x12\x1c\n" +
+	"\tfavorited\x18\x04 \x01(\bR\tfavorited\x12\x1d\n" +
+	"\n" +
+	"like_count\x18\x05 \x01(\x03R\tlikeCount\x12%\n" +
+	"\x0efavorite_count\x18\x06 \x01(\x03R\rfavoriteCount\"K\n" +
+	"\x19BatchGetReactionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.community.ReactionStateR\x05items2\xd0\b\n" +
 	"\x10CommunityService\x12R\n" +
 	"\rCreateContent\x12\x1f.community.CreateContentRequest\x1a .community.CreateContentResponse\x12I\n" +
 	"\n" +
@@ -1655,7 +1842,8 @@ const file_api_community_v1_community_proto_rawDesc = "" +
 	"\rDeleteComment\x12\x1f.community.DeleteCommentRequest\x1a .community.DeleteCommentResponse\x12I\n" +
 	"\n" +
 	"GetProfile\x12\x1c.community.GetProfileRequest\x1a\x1d.community.GetProfileResponse\x12[\n" +
-	"\x10ListUserContents\x12\".community.ListUserContentsRequest\x1a#.community.ListUserContentsResponseB,Z*github.com/agoXQ/QuantLab/app/community/pbb\x06proto3"
+	"\x10ListUserContents\x12\".community.ListUserContentsRequest\x1a#.community.ListUserContentsResponse\x12^\n" +
+	"\x11BatchGetReactions\x12#.community.BatchGetReactionsRequest\x1a$.community.BatchGetReactionsResponseB,Z*github.com/agoXQ/QuantLab/app/community/pbb\x06proto3"
 
 var (
 	file_api_community_v1_community_proto_rawDescOnce sync.Once
@@ -1669,7 +1857,7 @@ func file_api_community_v1_community_proto_rawDescGZIP() []byte {
 	return file_api_community_v1_community_proto_rawDescData
 }
 
-var file_api_community_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_api_community_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_api_community_v1_community_proto_goTypes = []any{
 	(*Content)(nil),                   // 0: community.Content
 	(*Comment)(nil),                   // 1: community.Comment
@@ -1699,54 +1887,60 @@ var file_api_community_v1_community_proto_goTypes = []any{
 	(*GetProfileResponse)(nil),        // 25: community.GetProfileResponse
 	(*ListUserContentsRequest)(nil),   // 26: community.ListUserContentsRequest
 	(*ListUserContentsResponse)(nil),  // 27: community.ListUserContentsResponse
-	(v1.Visibility)(0),                // 28: common.Visibility
-	(v1.Status)(0),                    // 29: common.Status
-	(*v1.Cursor)(nil),                 // 30: common.Cursor
+	(*BatchGetReactionsRequest)(nil),  // 28: community.BatchGetReactionsRequest
+	(*ReactionState)(nil),             // 29: community.ReactionState
+	(*BatchGetReactionsResponse)(nil), // 30: community.BatchGetReactionsResponse
+	(v1.Visibility)(0),                // 31: common.Visibility
+	(v1.Status)(0),                    // 32: common.Status
+	(*v1.Cursor)(nil),                 // 33: common.Cursor
 }
 var file_api_community_v1_community_proto_depIdxs = []int32{
-	28, // 0: community.Content.visibility:type_name -> common.Visibility
-	29, // 1: community.Content.status:type_name -> common.Status
+	31, // 0: community.Content.visibility:type_name -> common.Visibility
+	32, // 1: community.Content.status:type_name -> common.Status
 	0,  // 2: community.FeedItem.content:type_name -> community.Content
 	0,  // 3: community.GetContentResponse.content:type_name -> community.Content
-	30, // 4: community.GetFeedRequest.cursor:type_name -> common.Cursor
+	33, // 4: community.GetFeedRequest.cursor:type_name -> common.Cursor
 	2,  // 5: community.GetFeedResponse.items:type_name -> community.FeedItem
-	30, // 6: community.GetFeedResponse.cursor:type_name -> common.Cursor
-	30, // 7: community.ListCommentsRequest.cursor:type_name -> common.Cursor
+	33, // 6: community.GetFeedResponse.cursor:type_name -> common.Cursor
+	33, // 7: community.ListCommentsRequest.cursor:type_name -> common.Cursor
 	1,  // 8: community.ListCommentsResponse.comments:type_name -> community.Comment
-	30, // 9: community.ListCommentsResponse.cursor:type_name -> common.Cursor
+	33, // 9: community.ListCommentsResponse.cursor:type_name -> common.Cursor
 	3,  // 10: community.GetProfileResponse.profile:type_name -> community.UserProfile
-	30, // 11: community.ListUserContentsRequest.cursor:type_name -> common.Cursor
+	33, // 11: community.ListUserContentsRequest.cursor:type_name -> common.Cursor
 	0,  // 12: community.ListUserContentsResponse.contents:type_name -> community.Content
-	30, // 13: community.ListUserContentsResponse.cursor:type_name -> common.Cursor
-	4,  // 14: community.CommunityService.CreateContent:input_type -> community.CreateContentRequest
-	6,  // 15: community.CommunityService.GetContent:input_type -> community.GetContentRequest
-	8,  // 16: community.CommunityService.GetFeed:input_type -> community.GetFeedRequest
-	10, // 17: community.CommunityService.LikeContent:input_type -> community.LikeContentRequest
-	12, // 18: community.CommunityService.UnlikeContent:input_type -> community.UnlikeContentRequest
-	14, // 19: community.CommunityService.FavoriteContent:input_type -> community.FavoriteContentRequest
-	16, // 20: community.CommunityService.UnfavoriteContent:input_type -> community.UnfavoriteContentRequest
-	18, // 21: community.CommunityService.CreateComment:input_type -> community.CreateCommentRequest
-	20, // 22: community.CommunityService.ListComments:input_type -> community.ListCommentsRequest
-	22, // 23: community.CommunityService.DeleteComment:input_type -> community.DeleteCommentRequest
-	24, // 24: community.CommunityService.GetProfile:input_type -> community.GetProfileRequest
-	26, // 25: community.CommunityService.ListUserContents:input_type -> community.ListUserContentsRequest
-	5,  // 26: community.CommunityService.CreateContent:output_type -> community.CreateContentResponse
-	7,  // 27: community.CommunityService.GetContent:output_type -> community.GetContentResponse
-	9,  // 28: community.CommunityService.GetFeed:output_type -> community.GetFeedResponse
-	11, // 29: community.CommunityService.LikeContent:output_type -> community.LikeContentResponse
-	13, // 30: community.CommunityService.UnlikeContent:output_type -> community.UnlikeContentResponse
-	15, // 31: community.CommunityService.FavoriteContent:output_type -> community.FavoriteContentResponse
-	17, // 32: community.CommunityService.UnfavoriteContent:output_type -> community.UnfavoriteContentResponse
-	19, // 33: community.CommunityService.CreateComment:output_type -> community.CreateCommentResponse
-	21, // 34: community.CommunityService.ListComments:output_type -> community.ListCommentsResponse
-	23, // 35: community.CommunityService.DeleteComment:output_type -> community.DeleteCommentResponse
-	25, // 36: community.CommunityService.GetProfile:output_type -> community.GetProfileResponse
-	27, // 37: community.CommunityService.ListUserContents:output_type -> community.ListUserContentsResponse
-	26, // [26:38] is the sub-list for method output_type
-	14, // [14:26] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	33, // 13: community.ListUserContentsResponse.cursor:type_name -> common.Cursor
+	29, // 14: community.BatchGetReactionsResponse.items:type_name -> community.ReactionState
+	4,  // 15: community.CommunityService.CreateContent:input_type -> community.CreateContentRequest
+	6,  // 16: community.CommunityService.GetContent:input_type -> community.GetContentRequest
+	8,  // 17: community.CommunityService.GetFeed:input_type -> community.GetFeedRequest
+	10, // 18: community.CommunityService.LikeContent:input_type -> community.LikeContentRequest
+	12, // 19: community.CommunityService.UnlikeContent:input_type -> community.UnlikeContentRequest
+	14, // 20: community.CommunityService.FavoriteContent:input_type -> community.FavoriteContentRequest
+	16, // 21: community.CommunityService.UnfavoriteContent:input_type -> community.UnfavoriteContentRequest
+	18, // 22: community.CommunityService.CreateComment:input_type -> community.CreateCommentRequest
+	20, // 23: community.CommunityService.ListComments:input_type -> community.ListCommentsRequest
+	22, // 24: community.CommunityService.DeleteComment:input_type -> community.DeleteCommentRequest
+	24, // 25: community.CommunityService.GetProfile:input_type -> community.GetProfileRequest
+	26, // 26: community.CommunityService.ListUserContents:input_type -> community.ListUserContentsRequest
+	28, // 27: community.CommunityService.BatchGetReactions:input_type -> community.BatchGetReactionsRequest
+	5,  // 28: community.CommunityService.CreateContent:output_type -> community.CreateContentResponse
+	7,  // 29: community.CommunityService.GetContent:output_type -> community.GetContentResponse
+	9,  // 30: community.CommunityService.GetFeed:output_type -> community.GetFeedResponse
+	11, // 31: community.CommunityService.LikeContent:output_type -> community.LikeContentResponse
+	13, // 32: community.CommunityService.UnlikeContent:output_type -> community.UnlikeContentResponse
+	15, // 33: community.CommunityService.FavoriteContent:output_type -> community.FavoriteContentResponse
+	17, // 34: community.CommunityService.UnfavoriteContent:output_type -> community.UnfavoriteContentResponse
+	19, // 35: community.CommunityService.CreateComment:output_type -> community.CreateCommentResponse
+	21, // 36: community.CommunityService.ListComments:output_type -> community.ListCommentsResponse
+	23, // 37: community.CommunityService.DeleteComment:output_type -> community.DeleteCommentResponse
+	25, // 38: community.CommunityService.GetProfile:output_type -> community.GetProfileResponse
+	27, // 39: community.CommunityService.ListUserContents:output_type -> community.ListUserContentsResponse
+	30, // 40: community.CommunityService.BatchGetReactions:output_type -> community.BatchGetReactionsResponse
+	28, // [28:41] is the sub-list for method output_type
+	15, // [15:28] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_api_community_v1_community_proto_init() }
@@ -1760,7 +1954,7 @@ func file_api_community_v1_community_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_community_v1_community_proto_rawDesc), len(file_api_community_v1_community_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

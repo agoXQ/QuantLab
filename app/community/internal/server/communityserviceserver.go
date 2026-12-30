@@ -82,3 +82,8 @@ func (s *CommunityServiceServer) ListUserContents(ctx context.Context, in *pb.Li
 	l := logic.NewListUserContentsLogic(ctx, s.svcCtx)
 	return l.ListUserContents(in)
 }
+
+func (s *CommunityServiceServer) BatchGetReactions(ctx context.Context, in *pb.BatchGetReactionsRequest) (*pb.BatchGetReactionsResponse, error) {
+	l := logic.NewBatchGetReactionsLogic(ctx, s.svcCtx)
+	return l.BatchGetReactions(in)
+}

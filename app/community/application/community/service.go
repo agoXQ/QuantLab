@@ -13,6 +13,7 @@ import (
 )
 
 type Service interface {
+	BatchGetReactions(ctx context.Context, userID int64, ids []int64) ([]domReaction.State, error)
 	CreateContent(ctx context.Context, req CreateContentRequest) (*domContent.Content, error)
 	GetContent(ctx context.Context, contentID int64) (*domContent.Content, error)
 	GetFeed(ctx context.Context, req PageRequest) (*FeedResult, error)
@@ -92,71 +93,26 @@ func (s *service) GetFeed(ctx context.Context, req PageRequest) (*FeedResult, er
 }
 
 func (s *service) LikeContent(ctx context.Context, userID, contentID int64) error {
-	if err := validateActorContent(userID, contentID); err != nil {
-		return err
-	}
-	if _, err := s.deps.Contents.Get(ctx, contentID); err != nil {
-		return err
-	}
-	created, err := s.deps.Reactions.AddLike(ctx, contentID, userID)
-	if err != nil {
-		return err
-	}
-	if created {
-		return s.deps.Contents.AddLikeCount(ctx, contentID, 1)
-	}
-	return nil
+	return s.setReaction(ctx, userID, contentID, domReaction.Like, true)
 }
 
 func (s *service) UnlikeContent(ctx context.Context, userID, contentID int64) error {
-	if err := validateActorContent(userID, contentID); err != nil {
-		return err
-	}
-	if _, err := s.deps.Contents.Get(ctx, contentID); err != nil {
-		return err
-	}
-	removed, err := s.deps.Reactions.RemoveLike(ctx, contentID, userID)
-	if err != nil {
-		return err
-	}
-	if removed {
-		return s.deps.Contents.AddLikeCount(ctx, contentID, -1)
-	}
-	return nil
+	return s.setReaction(ctx, userID, contentID, domReaction.Like, false)
 }
 
 func (s *service) FavoriteContent(ctx context.Context, userID, contentID int64) error {
-	if err := validateActorContent(userID, contentID); err != nil {
-		return err
-	}
-	if _, err := s.deps.Contents.Get(ctx, contentID); err != nil {
-		return err
-	}
-	created, err := s.deps.Reactions.AddFavorite(ctx, contentID, userID)
-	if err != nil {
-		return err
-	}
-	if created {
-		return s.deps.Contents.AddFavoriteCount(ctx, contentID, 1)
-	}
-	return nil
+	return s.setReaction(ctx, userID, contentID, domReaction.Favorite, true)
 }
 
 func (s *service) UnfavoriteContent(ctx context.Context, userID, contentID int64) error {
+	return s.setReaction(ctx, userID, contentID, domReaction.Favorite, false)
+}
+
+func (s *service) setReaction(ctx context.Context, userID, contentID int64, kind domReaction.Kind, active bool) error {
 	if err := validateActorContent(userID, contentID); err != nil {
 		return err
 	}
-	if _, err := s.deps.Contents.Get(ctx, contentID); err != nil {
-		return err
-	}
-	removed, err := s.deps.Reactions.RemoveFavorite(ctx, contentID, userID)
-	if err != nil {
-		return err
-	}
-	if removed {
-		return s.deps.Contents.AddFavoriteCount(ctx, contentID, -1)
-	}
-	return nil
+	return s.deps.Reactions.SetReaction(ctx, userID, contentID, kind, active)
 }
 
 func (s *service) CreateComment(ctx context.Context, req CreateCommentRequest) (*domComment.Comment, error) {
@@ -296,4 +252,27 @@ func trimPage[T any](rows []T, limit, offset int) ([]T, PageCursor) {
 		cursor.NextCursor = strconv.Itoa(offset + len(rows))
 	}
 	return rows, cursor
+}
+
+func (s *service) BatchGetReactions(ctx context.Context, userID int64, ids []int64) ([]domReaction.State, error) {
+	if userID <= 0 {
+		return nil, communityErr.ErrInvalidUserID
+	}
+	if !domReaction.ValidIDs(ids) {
+		return nil, communityErr.ErrInvalidContentID
+	}
+	states, err := s.deps.Reactions.States(ctx, userID, ids)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]domReaction.State, len(ids))
+	for i, id := range ids {
+		state, visible := states[id]
+		state.ContentID, state.Available = id, visible
+		if state.LikeCount < 0 || state.FavoriteCount < 0 || state.LikeCount > domReaction.MaxSafeInteger || state.FavoriteCount > domReaction.MaxSafeInteger {
+			return nil, domReaction.ErrCounterMismatch
+		}
+		out[i] = state
+	}
+	return out, nil
 }

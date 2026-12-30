@@ -31,6 +31,7 @@ const (
 	CommunityService_DeleteComment_FullMethodName     = "/community.CommunityService/DeleteComment"
 	CommunityService_GetProfile_FullMethodName        = "/community.CommunityService/GetProfile"
 	CommunityService_ListUserContents_FullMethodName  = "/community.CommunityService/ListUserContents"
+	CommunityService_BatchGetReactions_FullMethodName = "/community.CommunityService/BatchGetReactions"
 )
 
 // CommunityServiceClient is the client API for CommunityService service.
@@ -49,6 +50,7 @@ type CommunityServiceClient interface {
 	DeleteComment(ctx context.Context, in *DeleteCommentRequest, opts ...grpc.CallOption) (*DeleteCommentResponse, error)
 	GetProfile(ctx context.Context, in *GetProfileRequest, opts ...grpc.CallOption) (*GetProfileResponse, error)
 	ListUserContents(ctx context.Context, in *ListUserContentsRequest, opts ...grpc.CallOption) (*ListUserContentsResponse, error)
+	BatchGetReactions(ctx context.Context, in *BatchGetReactionsRequest, opts ...grpc.CallOption) (*BatchGetReactionsResponse, error)
 }
 
 type communityServiceClient struct {
@@ -179,6 +181,16 @@ func (c *communityServiceClient) ListUserContents(ctx context.Context, in *ListU
 	return out, nil
 }
 
+func (c *communityServiceClient) BatchGetReactions(ctx context.Context, in *BatchGetReactionsRequest, opts ...grpc.CallOption) (*BatchGetReactionsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchGetReactionsResponse)
+	err := c.cc.Invoke(ctx, CommunityService_BatchGetReactions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CommunityServiceServer is the server API for CommunityService service.
 // All implementations must embed UnimplementedCommunityServiceServer
 // for forward compatibility.
@@ -195,6 +207,7 @@ type CommunityServiceServer interface {
 	DeleteComment(context.Context, *DeleteCommentRequest) (*DeleteCommentResponse, error)
 	GetProfile(context.Context, *GetProfileRequest) (*GetProfileResponse, error)
 	ListUserContents(context.Context, *ListUserContentsRequest) (*ListUserContentsResponse, error)
+	BatchGetReactions(context.Context, *BatchGetReactionsRequest) (*BatchGetReactionsResponse, error)
 	mustEmbedUnimplementedCommunityServiceServer()
 }
 
@@ -240,6 +253,9 @@ func (UnimplementedCommunityServiceServer) GetProfile(context.Context, *GetProfi
 }
 func (UnimplementedCommunityServiceServer) ListUserContents(context.Context, *ListUserContentsRequest) (*ListUserContentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListUserContents not implemented")
+}
+func (UnimplementedCommunityServiceServer) BatchGetReactions(context.Context, *BatchGetReactionsRequest) (*BatchGetReactionsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetReactions not implemented")
 }
 func (UnimplementedCommunityServiceServer) mustEmbedUnimplementedCommunityServiceServer() {}
 func (UnimplementedCommunityServiceServer) testEmbeddedByValue()                          {}
@@ -478,6 +494,24 @@ func _CommunityService_ListUserContents_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CommunityService_BatchGetReactions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchGetReactionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).BatchGetReactions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_BatchGetReactions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).BatchGetReactions(ctx, req.(*BatchGetReactionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CommunityService_ServiceDesc is the grpc.ServiceDesc for CommunityService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -532,6 +566,10 @@ var CommunityService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListUserContents",
 			Handler:    _CommunityService_ListUserContents_Handler,
+		},
+		{
+			MethodName: "BatchGetReactions",
+			Handler:    _CommunityService_BatchGetReactions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

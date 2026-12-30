@@ -34,10 +34,10 @@ func (h *Handler) checkMembers(c *gin.Context, plan *pb.VersionPlan, public bool
 	if e != nil {
 		return e
 	}
-	for _, m := range plan.Members {
+	for i, m := range plan.Members {
 		v := labels[m.GetVersionId()]
 		if v == nil || v.StrategyId != m.GetStrategyId() || public && !v.Published {
-			return status.Error(codes.InvalidArgument, "成员版本不可访问、未公开或与策略不匹配")
+			return status.Errorf(codes.InvalidArgument, "第 %d 个成员版本不可用，请重新选择", i+1)
 		}
 	}
 	return nil

@@ -19,6 +19,7 @@ service CommunityService {
   rpc DeleteComment(DeleteCommentRequest) returns (DeleteCommentResponse);
   rpc GetProfile(GetProfileRequest) returns (GetProfileResponse);
   rpc ListUserContents(ListUserContentsRequest) returns (ListUserContentsResponse);
+  rpc BatchGetReactions(BatchGetReactionsRequest) returns (BatchGetReactionsResponse);
 }
 
 message Content {
@@ -126,4 +127,22 @@ message ListUserContentsRequest {
 message ListUserContentsResponse {
   repeated Content contents = 1;
   common.Cursor cursor = 2;
+}
+
+// The authenticated viewer is taken from metadata, never from a request field.
+message BatchGetReactionsRequest {
+  repeated int64 content_ids = 1;
+}
+
+message ReactionState {
+  int64 content_id = 1;
+  bool available = 2;
+  bool liked = 3;
+  bool favorited = 4;
+  int64 like_count = 5;
+  int64 favorite_count = 6;
+}
+
+message BatchGetReactionsResponse {
+  repeated ReactionState items = 1;
 }
