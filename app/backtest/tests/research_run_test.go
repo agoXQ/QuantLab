@@ -500,12 +500,18 @@ func TestResearchRun(t *testing.T) {
 	delete(args, "options")
 	source.v.TradingPlan = nil
 	source.v.FormulaText = "FILTER(CLOSE > 1,3)"
+	filtered := preview()
+	if filtered["valid"] != true || filtered["can_submit"] != true || filtered["filter_mode"] != "run_start_v1" || filtered["filter_start"] != "2024-04-01" || filtered["coverage"].(obj)["warmup_start"] != "2024-04-01" {
+		t.Fatal("run-scoped FILTER preview", filtered)
+	}
+	// An independent stateful input still requires a proven history.
+	source.v.FormulaText += " AND EMA(CLOSE,5)>0"
 	if r := preview(); r["valid"] != false || r["can_submit"] != false {
 		t.Fatal("unproved start", r)
 	}
 	runSQL("UPDATE security SET listing_date='2024-01-01' WHERE stock_code='000001'")
 	if r := preview(); r["valid"] != true || r["coverage"].(obj)["warmup_start"] != "2024-01-01" {
-		t.Fatal("verified FILTER", r)
+		t.Fatal("verified EMA alongside FILTER", r)
 	}
 	runSQL("UPDATE security SET listing_date='2023-01-01' WHERE stock_code='000001'")
 	source.v.FormulaText = "CLOSE > REF(HHV(HIGH,80),1)"
