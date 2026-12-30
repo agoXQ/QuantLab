@@ -110,6 +110,12 @@ func TestEvidencePlans(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
+	// Both query plans read the current order projection. Keep the control arm
+	// free of evidence indexes while giving both arms the same settlement column.
+	cash, e := os.ReadFile("../../migrations/0007_cash.sql")
+	if e != nil {
+		t.Fatal(e)
+	}
 	var writes [2][2][]float64
 	var wal [2][2][]float64
 	// Alternate trial order. Each arm gets new relations and identical row IDs.
@@ -130,6 +136,7 @@ func TestEvidencePlans(t *testing.T) {
 				}
 				exec("CREATE SCHEMA evidence_probe; SET LOCAL search_path=evidence_probe")
 				exec(string(initial))
+				exec(string(cash))
 				if idx == 1 {
 					exec(migrations.Schema())
 				}
@@ -150,7 +157,9 @@ func TestEvidencePlans(t *testing.T) {
 				}
 				exec("ANALYZE backtest_order; ANALYZE backtest_trade")
 				for _, kind := range []string{"orders", "trades"} {
-					comparePlans(t, tx, kind, idx)
+					t.Run(kind, func(t *testing.T) {
+						comparePlans(t, tx, kind, idx)
+					})
 				}
 				if idx == 1 {
 					var a, b int64
