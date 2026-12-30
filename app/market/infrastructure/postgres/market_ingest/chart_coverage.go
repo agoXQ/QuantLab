@@ -45,6 +45,12 @@ func (s *Store) ChartUniverse(ctx context.Context, dataset string, day time.Time
 	return codes, rows.Err()
 }
 
+// RepairDataset also includes formula inputs which have independent daily
+// publication schedules. Their audits are explicit so a delayed daily feed
+// cannot stop the ordinary factor refresh.
+func RepairDataset(dataset string) bool {
+	return ChartDataset(dataset) || dataset == "daily_basic" || dataset == "stk_limit" || dataset == "adj_factor"
+}
 func ChartDataset(dataset string) bool {
 	switch dataset {
 	case "margin_detail", "cyq_perf", "bak_daily", "etf_share_size":
@@ -93,6 +99,21 @@ func chartGap(dataset string, expected []string, got map[string]bool) string {
 // include suspended symbols as extra rows with no direction observations.
 func chartValuesPresent(dataset string, row map[string]any) bool {
 	switch dataset {
+	case "daily_basic":
+		for _, key := range []string{"total_share", "float_share", "circ_mv", "free_share"} {
+			n, ok := row[key].(float64)
+			if !ok || n < 0 {
+				return false
+			}
+		}
+		return true
+	case "stk_limit":
+		up, _ := row["up_limit"].(float64)
+		down, _ := row["down_limit"].(float64)
+		return up > 0 && down > 0 && up >= down
+	case "adj_factor":
+		n, _ := row["adj_factor"].(float64)
+		return n > 0
 	case "bak_daily":
 		return row["buying"] != nil && row["selling"] != nil
 	case "etf_share_size":
@@ -110,6 +131,9 @@ func (s *Store) CheckChartBatch(ctx context.Context, dataset string, day time.Ti
 	got := make(map[string]bool, len(rows))
 	for _, row := range rows {
 		code, _ := row["ts_code"].(string)
+		if _, duplicate := got[code]; duplicate {
+			return "duplicate observation: " + code, nil
+		}
 		got[code] = chartValuesPresent(dataset, row)
 	}
 	if gap := chartGap(dataset, expected, got); gap != "" {
@@ -129,7 +153,7 @@ func (s *Store) CheckChartBatch(ctx context.Context, dataset string, day time.Ti
  left join incoming i on i.code=o.object_code
  where not r.withdrawn and (i.code is null or exists(
  select from jsonb_each(jsonb_strip_nulls(o.payload)) f where f.key=any($5::text[]) and (i.value->>f.key) is null
- )) limit 1),'')`, s.source, dataset, day.Format(time.DateOnly), string(payload), "{rzye,rzmre,rzche,cost_15pct,cost_50pct,cost_85pct,winner_rate,buying,selling,total_share,total_size}").Scan(&lost)
+ )) limit 1),'')`, s.source, dataset, day.Format(time.DateOnly), string(payload), "{rzye,rzmre,rzche,cost_15pct,cost_50pct,cost_85pct,winner_rate,buying,selling,total_share,total_size,float_share,circ_mv,free_share,up_limit,down_limit,adj_factor}").Scan(&lost)
 	if err != nil {
 		return "", err
 	}
@@ -151,7 +175,7 @@ type ChartAudit struct {
 
 func (s *Store) AuditChartDay(ctx context.Context, dataset string, day time.Time) (ChartAudit, error) {
 	a := ChartAudit{Source: s.source, Dataset: dataset, Date: day.Format(time.DateOnly)}
-	if !ChartDataset(dataset) {
+	if !RepairDataset(dataset) {
 		return a, fmt.Errorf("unsupported chart dataset %s", dataset)
 	}
 	var withdrawn bool
@@ -171,7 +195,7 @@ func (s *Store) AuditChartDay(ctx context.Context, dataset string, day time.Time
 	if err != nil {
 		return a, err
 	}
-	rows, err := s.lock.QueryContext(ctx, `select object_code,case when $2 in ('bak_daily','etf_share_size') then payload else null end from market_ingest.daily_revision_row where revision_id=$1`, a.Revision, dataset)
+	rows, err := s.lock.QueryContext(ctx, `select object_code,case when $2 in ('bak_daily','etf_share_size','daily_basic','stk_limit','adj_factor') then payload else null end from market_ingest.daily_revision_row where revision_id=$1`, a.Revision, dataset)
 	if err != nil {
 		return a, err
 	}

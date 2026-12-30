@@ -306,26 +306,16 @@ func rollingStd(s series.Series, n int) series.Series {
 			out[i] = math.NaN()
 			continue
 		}
-		var sum, sumSq float64
-		valid := true
-		for j := i - n + 1; j <= i; j++ {
-			v := s.At(j)
-			if math.IsNaN(v) {
-				valid = false
-				break
-			}
-			sum += v
-			sumSq += v * v
+		// Welford's update avoids cancellation on flat or tightly
+		// clustered prices. A missing observation poisons only its window.
+		var mean, m2 float64
+		for k := 0; k < n; k++ {
+			x := s.At(i - n + 1 + k)
+			delta := x - mean
+			mean += delta / float64(k+1)
+			m2 += delta * (x - mean)
 		}
-		if !valid {
-			out[i] = math.NaN()
-			continue
-		}
-		mean := sum / float64(n)
-		variance := (sumSq - float64(n)*mean*mean) / float64(n-1)
-		if variance < 0 {
-			variance = 0
-		}
+		variance := m2 / float64(n-1)
 		out[i] = math.Sqrt(variance)
 	}
 	r, _ := s.WithValues(out)

@@ -2,10 +2,13 @@ package svc
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"log"
 	"os"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -17,8 +20,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/matching"
 
+	"github.com/agoXQ/QuantLab/app/formula/application/tradingrules"
 	"github.com/agoXQ/QuantLab/app/formula/research"
-	"github.com/agoXQ/QuantLab/pkg/formulaprofile"
 )
 
 func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
@@ -37,22 +40,43 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		f.Revision = versions.LatestIndicatorRevision
 	}
 	f.Prepare = func(ctx context.Context, j *backtestjob.BacktestJob) error {
-		if formulaprofile.StoredSource(j.FormulaProfile) != formulaprofile.TDXDailyV1 {
-			return forward.Invalid
+		report, history, why := executionRequirements(ctx, j, "none")
+		if why != "" {
+			slot := ""
+			if why == "CONTEXT_NOT_ALLOWED" {
+				c := j.Config
+				for _, rule := range research.Rules(j.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.RebalanceRule, c.PositionRule, c.RankingRule, c.TradingPlan) {
+					if tradingrules.Check(rule.Path, rule.Text) != nil {
+						slot = rule.Path
+						break
+					}
+				}
+			}
+			if len(report.Issues) > 0 {
+				slot = report.Issues[0].Rule
+			}
+			return forward.RuleIssue(slot)
 		}
-		r, why := PrepareResearch(ctx, j, "none")
-		if why != "" || len(r.References) > 0 {
-			return forward.Invalid
+		// The forward account has no user-specified replay warmup. The
+		// analysis already includes all rule slots and the closing session.
+		if !history {
+			j.Config.LookbackBars = max(1, report.Bars)
 		}
-		for _, field := range r.Fields {
-			switch strings.ToLower(field) {
-			case "open", "high", "low", "close", "vol", "volume", "amount", "pre_close":
-			default:
-				return forward.Invalid
+		j.Execution = &backtestjob.ExecutionPlan{Version: 1, Analysis: report.Version, Fields: report.Fields, References: report.References, History: history}
+		if report.RunFilter {
+			j.Execution.Version = 2
+			j.Execution.FilterBars = report.FilterBars
+		}
+		c := j.Config
+		for _, rule := range research.Rules(j.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.RebalanceRule, c.PositionRule, c.RankingRule, c.TradingPlan) {
+			u := strings.ToUpper(rule.Text)
+			if strings.Contains(u, "ADVANCE_RATIO") || strings.Contains(u, "LIMIT_UP_COUNT") {
+				j.Execution.Sessions = true
 			}
 		}
 		return nil
 	}
+	f.Inputs = forwardInputs(sc.MarketDataDB, sc.Executor)
 	sc.Forward = f
 	if os.Getenv("FORWARD_WORKER_ENABLED") == "true" {
 		ctx, cancel := context.WithCancel(context.Background())
@@ -63,7 +87,7 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 }
 
 type forwardMarket struct {
-	db *sql.DB
+	db snapshotReader
 }
 
 func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, error) {
@@ -71,70 +95,57 @@ func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, 
 	return days, e
 }
 func (f forwardMarket) loadDays(ctx context.Context, start time.Time) ([]time.Time, bool, error) {
-	rows, e := f.db.QueryContext(ctx, "select trade_date,is_open from market_ingest.session where source='daoshare' and trade_date>=$1 order by trade_date limit 45", start.Format(time.DateOnly))
-	if e != nil {
-		return nil, false, e
-	}
-	defer rows.Close()
 	var days []time.Time
-	for rows.Next() {
-		var d time.Time
-		var open bool
-		if e = rows.Scan(&d, &open); e != nil {
-			return nil, false, e
+	// Never use a plan to bridge a gap inside published observations.
+	read := func(query string) error {
+		rows, err := f.db.QueryContext(ctx, query, start.Format(time.DateOnly))
+		if err != nil {
+			return err
 		}
-		if d.Format(time.DateOnly) != start.Format(time.DateOnly) {
-			return nil, false, forward.Unavailable
-		}
-		if open {
-			days = append(days, d)
+		defer rows.Close()
+		for rows.Next() {
+			var d time.Time
+			var open bool
+			if err := rows.Scan(&d, &open); err != nil {
+				return err
+			}
+			if d.Format(time.DateOnly) != start.Format(time.DateOnly) {
+				if len(days) >= 2 {
+					return nil
+				}
+				return forward.Unavailable
+			}
+			if open {
+				days = append(days, d)
+			}
+			start = start.AddDate(0, 0, 1)
 			if len(days) == 3 {
 				break
 			}
 		}
-		start = start.AddDate(0, 0, 1)
+		return rows.Err()
 	}
-	if err := rows.Err(); err != nil {
+	if err := read(`select trade_date,is_open from market_ingest.session where source='daoshare' and trade_date>=$1 order by trade_date limit 45`); err != nil {
 		return nil, false, err
 	}
-	published := len(days) == 3
-	if !published {
-		// Only extend the tail. Missing rows inside the published range fail above.
-		var latest sql.NullTime
-		if e = f.db.QueryRowContext(ctx, "select max(trade_date) from market_ingest.session where source='daoshare'").Scan(&latest); e != nil {
-			return nil, false, e
-		}
-		if !latest.Valid || latest.Time.Format(time.DateOnly) >= start.Format(time.DateOnly) {
-			return nil, false, forward.Unavailable
-		}
-		for len(days) < 3 && start.Year() == 2026 {
-			if announcedOpen2026(start) {
-				days = append(days, start)
-			}
-			start = start.AddDate(0, 0, 1)
+	if len(days) == 3 {
+		return days, true, nil
+	}
+	var available bool
+	if err := f.db.QueryRowContext(ctx, `select to_regclass('market_ingest.forward_calendar') is not null`).Scan(&available); err != nil {
+		return nil, false, err
+	}
+	if available {
+		if err := read(`select trade_date,is_open from market_ingest.forward_calendar where source='daoshare' and exchange='SSE' and trade_date>=$1 and trade_date>(select coalesce(max(trade_date),'-infinity'::date) from market_ingest.session where source='daoshare') order by trade_date limit 45`); err != nil {
+			return nil, false, err
 		}
 	}
-	return days, published, nil
-}
-
-// SSE annual closures, https://www.sse.com.cn/disclosure/dealinstruc/closed/c/c_20251222_10802510.shtml
-// Planning only. Never fabricate bars, bridge gaps or extrapolate into another year.
-func announcedOpen2026(day time.Time) bool {
-	if day.Year() != 2026 || day.Weekday() == time.Saturday || day.Weekday() == time.Sunday {
-		return false
-	}
-	md := int(day.Month())*100 + day.Day()
-	for _, closed := range [][2]int{{101, 103}, {215, 223}, {404, 406}, {501, 505}, {619, 621}, {925, 927}, {1001, 1007}} {
-		if md >= closed[0] && md <= closed[1] {
-			return false
-		}
-	}
-	return true
+	return days, len(days) == 3, nil
 }
 
 // Only complete published daily batches enter the warm-up window. Restrict the
 // projection to OHLCVA so intraday processing cannot see later daily fields.
-func (f forwardMarket) bars(ctx context.Context, at time.Time, n int) (map[string][]marketdata.Bar, string, error) {
+func (f forwardMarket) window(ctx context.Context, at time.Time, n int) (map[string][]marketdata.Bar, string, error) {
 	rows, e := f.db.QueryContext(ctx, `with sessions as (select trade_date from market_ingest.session where source='daoshare' and is_open and trade_date<=$1 order by trade_date desc limit $2)
  select p.trade_date,split_part(p.ts_code,'.',1),p.open,p.high,p.low,p.close,p.pre_close,p.vol,p.amount,b.last_success_at,false
  from sessions s join market_ingest.batch b on b.trade_date=s.trade_date and b.dataset='daily' and b.source='daoshare' and b.status='complete'
@@ -176,11 +187,6 @@ func (f forwardMarket) bars(ctx context.Context, at time.Time, n int) (map[strin
 	}
 	if len(days) != n {
 		return nil, "", forward.Unavailable
-	}
-	for c, b := range data {
-		if len(b) != n {
-			delete(data, c)
-		}
 	}
 	return data, "daily/" + version.UTC().Format(time.RFC3339Nano), nil
 }
@@ -244,24 +250,95 @@ func (f forwardMarket) benchmark(ctx context.Context, first, day time.Time) (flo
 	return nav, err
 }
 
-// A worker shares the most recent complete window across accounts with the
-// same horizon. Its consumers only read the returned bars.
+// Keep only the most recent raw window. Reference series are separately
+// resolved inside the same transaction and never cached across revisions.
+type publishedWindow struct {
+	first    string
+	short    []string
+	mu       sync.Mutex
+	key      [32]byte
+	data     map[string][]marketdata.Bar
+	evidence string
+}
+
+func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Time, n int) (map[string][]marketdata.Bar, string, error) {
+	var batches string
+	err := f.db.QueryRowContext(ctx, `with days as (
+ select trade_date from market_ingest.session where source='daoshare' and is_open and trade_date<=$1 order by trade_date desc limit $2)
+ select coalesce(string_agg(concat_ws('/',d.trade_date,b.dataset,b.status,b.last_success_at),',' order by d.trade_date,b.dataset),'')
+ from days d left join market_ingest.batch b on b.trade_date=d.trade_date and b.source='daoshare' and b.dataset in ('daily','suspend_d')`, at.Format(time.DateOnly), n).Scan(&batches)
+	if err != nil {
+		return nil, "", err
+	}
+	raw, err := json.Marshal([]any{at.Format(time.DateOnly), n, batches})
+	if err != nil {
+		return nil, "", err
+	}
+	key := sha256.Sum256(raw)
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.data == nil || w.key != key {
+		data, version, err := f.window(ctx, at, n)
+		if err != nil {
+			return nil, "", err
+		}
+		last := at.Format(time.DateOnly)
+		first := last
+		var short []string
+		for code, bars := range data {
+			first = min(first, bars[0].TradeDate.Format(time.DateOnly))
+			if bars[len(bars)-1].TradeDate.Format(time.DateOnly) == last {
+				if len(bars) == n {
+					continue
+				}
+				short = append(short, code)
+			}
+			delete(data, code)
+		}
+		sort.Strings(short)
+		w.first, w.short = first, short
+		w.key, w.evidence, w.data = key, fmt.Sprintf("%s/batches/%x", version, key), data
+	}
+	// Listing corrections are independent of daily batch revisions. Recheck
+	// every excluded current symbol even when the underlying bars are cached.
+	if len(w.short) > 0 {
+		listing, err := listingCTE(ctx, f.db)
+		if err != nil {
+			return nil, "", err
+		}
+		last := at.Format(time.DateOnly)
+		var code string
+		err = f.db.QueryRowContext(ctx, listing+`
+   select c from unnest($1::text[]) c
+   where not exists (select 1 from listed where stock_code=c
+    and listing_date>$2 and listing_date<=$3)
+   order by c limit 1`, pq.Array(w.short), w.first, last).Scan(&code)
+		if err == nil {
+			return nil, "", forward.MissingInput{Dependency: "窗口行情 " + code + " " + w.first + " 至 " + last}
+		}
+		if err != sql.ErrNoRows {
+			return nil, "", err
+		}
+	}
+	return w.data, w.evidence, nil
+}
+
 func (f forwardMarket) cachedBars() func(context.Context, time.Time, int) (map[string][]marketdata.Bar, string, error) {
-	var mu sync.Mutex
-	var when time.Time
-	var horizon int
-	var rows map[string][]marketdata.Bar
-	var version string
+	var cache publishedWindow
 	return func(ctx context.Context, d time.Time, n int) (map[string][]marketdata.Bar, string, error) {
-		mu.Lock()
-		defer mu.Unlock()
-		if when.Equal(d) && n == horizon && rows != nil {
-			return rows, version, nil
+		db, ok := f.db.(*sql.DB)
+		if !ok {
+			return cache.read(ctx, f, d, n)
 		}
-		bars, source, err := f.bars(ctx, d, n)
-		if err == nil && len(bars) > 0 {
-			when, horizon, rows, version = d, n, bars, source
+		tx, err := db.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
+		if err != nil {
+			return nil, "", err
 		}
-		return bars, source, err
+		defer tx.Rollback()
+		data, source, err := cache.read(ctx, forwardMarket{db: tx}, d, n)
+		if err != nil {
+			return nil, "", err
+		}
+		return data, source, tx.Commit()
 	}
 }

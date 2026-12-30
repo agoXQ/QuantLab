@@ -2,6 +2,7 @@ package indicators
 
 import (
 	"math"
+	"math/big"
 	"sort"
 
 	"github.com/agoXQ/QuantLab/app/formula/domain/function"
@@ -428,13 +429,29 @@ func tdxSumBars(name string, extend bool) domainInd.Indicator {
 			if !finite(target) {
 				continue
 			}
-			total := 0.0
+			total, magnitude := 0.0, math.Abs(target)
+			var exact, bound *big.Rat
 			for j := i; j >= first; j-- {
 				if !finite(s.At(j)) {
 					break
 				}
 				total += s.At(j)
-				if total >= target {
+				magnitude += math.Abs(s.At(j))
+				reached := total >= target
+				// Only switch to decimal arithmetic when the rounding error could
+				// change the comparison. Never use the error bound as extra credit.
+				if exact != nil {
+					exact.Add(exact, decimalValue(s.At(j)))
+				} else if !finite(total) || math.Abs(total-target) <= magnitude*(float64(i-j+3)*0x1p-51)+math.SmallestNonzeroFloat64*float64(i-j+3) {
+					exact, bound = new(big.Rat), decimalValue(target)
+					for k := j; k <= i; k++ {
+						exact.Add(exact, decimalValue(s.At(k)))
+					}
+				}
+				if exact != nil {
+					reached = exact.Cmp(bound) >= 0
+				}
+				if reached {
 					out[i] = float64(i - j + 1)
 					break
 				}

@@ -21,13 +21,29 @@ var builtinIndicators = map[string]string{
 }
 
 func (s *evaluatorService) indicatorResolver(owner int64, at time.Time, fixed string) domainEval.IndicatorResolver {
+	return s.resolveVersions(owner, at, fixed, nil, nil)
+}
+
+// SnapshotIndicatorResolver records immutable expressions while the normal
+// permission checks and revision frontier are still available.
+func SnapshotIndicatorResolver(svc Service, source library.IndicatorSource, owner int64, at time.Time, fixed string, record map[string]string) domainEval.IndicatorResolver {
+	s := &evaluatorService{service: svc, indicators: source}
+	return s.resolveVersions(owner, at, fixed, record, nil)
+}
+
+func (s *evaluatorService) resolveVersions(owner int64, at time.Time, fixed string, record, frozen map[string]string) domainEval.IndicatorResolver {
 	latest := at.IsZero()
 	if latest {
 		at = time.Now()
 	}
 	return func(ctx context.Context, name string) (*compiler.ExecutionPlan, error) {
 		expression := builtinIndicators[strings.ToUpper(name)]
-		if s.indicators != nil {
+		if frozen != nil {
+			expression = frozen[strings.ToUpper(name)]
+			if expression == "" {
+				return nil, fmt.Errorf("missing frozen indicator %s", name)
+			}
+		} else if s.indicators != nil {
 			if source, ok := s.indicators.(library.IndicatorVersions); ok && latest && fixed == "" {
 				var err error
 				fixed, err = source.LatestIndicatorRevision(ctx)
@@ -59,6 +75,9 @@ func (s *evaluatorService) indicatorResolver(owner int64, at time.Time, fixed st
 		}
 		if compiled == nil || !compiled.Valid || compiled.Plan == nil {
 			return nil, fmt.Errorf("指标 %s 无法编译", name)
+		}
+		if record != nil {
+			record[strings.ToUpper(name)] = expression
 		}
 		return compiled.Plan, nil
 	}

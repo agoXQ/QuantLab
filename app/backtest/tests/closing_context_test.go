@@ -93,7 +93,7 @@ func TestFrozenSectionEvidence(t *testing.T) {
 			}
 			fx.provider.SetBars(code, bars)
 		}
-		created, err := fx.svc.Create(ctxBg(), app.CreateBacktestRequest{FormulaProfile: "tdx_daily_v1", UserID: 1, Formula: expr, Universe: []string{"000001", "000002", "000003", "000004"}, InitialCapital: 100001, Range: vo.DateRange{Start: dates[0], End: dates[1]}, Config: job.Config{MaxPositionCount: 3}})
+		created, err := seedFrozenJob(fx, app.CreateBacktestRequest{FormulaProfile: "tdx_daily_v1", UserID: 1, Formula: expr, Universe: []string{"000001", "000002", "000003", "000004"}, InitialCapital: 100001, Range: vo.DateRange{Start: dates[0], End: dates[1]}, Config: job.Config{MaxPositionCount: 3}})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -156,18 +156,18 @@ func (f frozenDayProvider) SectionDay(_ context.Context, day, version string, co
 func TestFrozenSessionAdapter(t *testing.T) {
 	fx := newFixture(t)
 	fx.deps.MarketData = frozenDayProvider{fx.provider}
-	svc := app.NewService(fx.deps)
+	fx.svc = app.NewService(fx.deps)
 	dates := daily(time.Date(2025, 1, 2, 0, 0, 0, 0, time.UTC), 2)
 	fx.provider.SetCalendar(dates)
 	codes := []string{"000001", "000002", "000003"}
 	for i, c := range codes {
 		fx.provider.SetBars(c, linearBars(dates, []float64{103, 103, 97}[i], 0))
 	}
-	j, e := svc.Create(ctxBg(), app.CreateBacktestRequest{FormulaProfile: "tdx_daily_v1", UserID: 1, Formula: "LIMIT_UP_COUNT()=2 AND ADVANCE_RATIO()>0.66 AND ADVANCE_RATIO()<0.67 AND RANK(CLOSE)=1", Universe: codes, InitialCapital: 100001, Range: vo.DateRange{Start: dates[0], End: dates[1]}, Config: job.Config{MaxPositionCount: 3}})
+	j, e := seedFrozenJob(fx, app.CreateBacktestRequest{FormulaProfile: "tdx_daily_v1", UserID: 1, Formula: "LIMIT_UP_COUNT()=2 AND ADVANCE_RATIO()>0.66 AND ADVANCE_RATIO()<0.67 AND RANK(CLOSE)=1", Universe: codes, InitialCapital: 100001, Range: vo.DateRange{Start: dates[0], End: dates[1]}, Config: job.Config{MaxPositionCount: 3}})
 	if e != nil {
 		t.Fatal(e)
 	}
-	r, e := svc.Run(ctxBg(), j.Job.ID)
+	r, e := fx.svc.Run(ctxBg(), j.Job.ID)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -211,4 +211,21 @@ func TestDailyMembershipSections(t *testing.T) {
 	run("PERCENT_RANK(CLOSE)=1", 1)
 	view.Members = map[string]bool{}
 	run("RANK(CLOSE)=1", 0)
+}
+
+// Pre-existing frozen fixtures must still replay after new admissions close.
+func seedFrozenJob(fx *fixture, req app.CreateBacktestRequest) (*app.CreateBacktestResult, error) {
+	fx.deps.OpenFrozen = func(context.Context, *job.BacktestJob) (md.Provider, error) { return fx.deps.MarketData, nil }
+	fx.svc = app.NewService(fx.deps)
+	j, e := fx.svc.(interface {
+		ResolveInputs(context.Context, app.CreateBacktestRequest) (*job.BacktestJob, error)
+	}).ResolveInputs(ctxBg(), req)
+	if e != nil {
+		return nil, e
+	}
+	j.Config.SnapshotID = "fixture"
+	if e = fx.deps.Jobs.Create(ctxBg(), j); e != nil {
+		return nil, e
+	}
+	return &app.CreateBacktestResult{Job: j}, nil
 }

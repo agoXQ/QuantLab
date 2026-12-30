@@ -35,6 +35,9 @@ type stockContext struct {
 	// fnCache stores pure function results during this stock/formula walk.
 	// localsVersion is part of the cache key so reassignment cannot leak stale
 	// values into later expressions.
+	// Keep the first call inline. A single indicator needs no hash table.
+	firstKey      string
+	firstCall     cachedFunction
 	fnCache       map[string]cachedFunction
 	localsVersion int
 	cacheScope    string
@@ -68,15 +71,21 @@ func newStockContext(code string, bars []series.Bar, fins map[string]float64, ru
 		stockCode:  code,
 		bars:       bars,
 		financials: fins,
-		locals:     make(map[string]value),
-		fnCache:    make(map[string]cachedFunction),
 		cacheScope: "day",
 		runtime:    runtime,
 	}
-	if fins == nil {
-		c.financials = map[string]float64{}
-	}
 	return c
+}
+
+func (c *stockContext) cacheFunction(key string, entry cachedFunction) {
+	if c.firstKey == "" || c.firstKey == key {
+		c.firstKey, c.firstCall = key, entry
+		return
+	}
+	if c.fnCache == nil {
+		c.fnCache = make(map[string]cachedFunction)
+	}
+	c.fnCache[key] = entry
 }
 
 type barProjection struct {

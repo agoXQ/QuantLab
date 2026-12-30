@@ -85,7 +85,19 @@ func (j *BacktestJob) Phase(stage string) {
 	x.Since = now
 	x.Stage = stage
 }
+
+const DelistedHolding = "DELISTED_HOLDING"
+
+var ErrDelistedHolding = errors.New(DelistedHolding)
+
+// Older matching adapters report a missing open. Only an exact frozen
+// boundary for the same security can identify a delisting.
+var missingOpen = regexp.MustCompile(`^missing opening evidence for ([0-9]{6}) on ([0-9]{4}-[0-9]{2}-[0-9]{2})$`)
+
 func (j *BacktestJob) FailureCode(err error) string {
+	if errors.Is(err, ErrDelistedHolding) {
+		return DelistedHolding
+	}
 	x := j.Config.Execution
 	if x == nil {
 		return "EXECUTION_FAILED"
@@ -94,6 +106,13 @@ func (j *BacktestJob) FailureCode(err error) string {
 		return "DATABASE_UNAVAILABLE"
 	}
 	for cause := err; cause != nil; cause = errors.Unwrap(cause) {
+		if x.Stage == "MATCHING" && j.Config.Sample == nil && j.Config.Sessions != nil {
+			if m := missingOpen.FindStringSubmatch(cause.Error()); m != nil {
+				if end := j.Config.Sessions.Delisting[m[1]]; end != "" && m[2] >= end {
+					return DelistedHolding
+				}
+			}
+		}
 		code, _, _ := strings.Cut(cause.Error(), ":")
 		switch code {
 		case "research reference snapshot unavailable":
@@ -156,7 +175,7 @@ func Project(status string, progress float64, x *Execution) PublicDiagnostic {
 	switch x.Code {
 	case "MARKET_DATA_READ_FAILED", "DATABASE_UNAVAILABLE", "RESULT_PERSIST_FAILED", "WORKER_LEASE_EXPIRED":
 		retry = true
-	case "INPUT_SNAPSHOT_CHANGED", "INPUT_SNAPSHOT_UNAVAILABLE", "FORMULA_RUNTIME_ERROR":
+	case DelistedHolding, "INPUT_SNAPSHOT_CHANGED", "INPUT_SNAPSHOT_UNAVAILABLE", "FORMULA_RUNTIME_ERROR":
 		preview = true
 	case "INPUT_INTEGRITY_FAILED":
 	default:

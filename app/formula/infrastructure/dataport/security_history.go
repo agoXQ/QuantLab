@@ -11,10 +11,10 @@ import (
 
 func (p *RepositoryDataPort) LoadSecurityNames(ctx context.Context, asOf time.Time, keys []domainEval.SecurityNameKey) (map[domainEval.SecurityNameKey]string, error) {
 	id := domainEval.DailySnapshot(ctx)
-	if p.dailyFieldsDB == nil || id == "" || id == "0" || len(keys) == 0 {
+	if p.publishedDB() == nil || id == "" || id == "0" || len(keys) == 0 {
 		return nil, nil
 	}
-	frontier, err := marketingest.ResolveSnapshot(ctx, p.dailyFieldsDB, marketingest.DailySource, id)
+	frontier, err := marketingest.ResolveSnapshot(ctx, p.publishedDB(), marketingest.DailySource, id)
 	if err != nil {
 		return nil, err
 	}
@@ -48,7 +48,7 @@ func (p *RepositoryDataPort) LoadSecurityNames(ctx context.Context, asOf time.Ti
 		if len(queries) == 0 {
 			continue
 		}
-		names, err := marketingest.SecurityNames(ctx, p.dailyFieldsDB, marketingest.DailySource, frontier, queries)
+		names, err := marketingest.SecurityNames(ctx, p.publishedDB(), marketingest.DailySource, frontier, queries)
 		if err != nil {
 			return nil, err
 		}

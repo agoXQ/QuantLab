@@ -11,9 +11,10 @@ import (
 
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
-const QualityWarning = "研究模式按整个区间（含预热期）排除有缺口的证券。结果存在事后选样偏差，不能代表原股票池。"
+const QualityWarning = "研究模式按整个区间（含预热期）排除有缺口的证券。结果存在事后选样偏差，不能代表原股票池。持仓证券退市时按零回收压力假设处理，不增加现金，不代表真实结算。"
 
 func poolHash(pool []string) string {
 	b, _ := json.Marshal(pool)
@@ -90,6 +91,7 @@ func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (
 			return false, err
 		}
 	}
+	ctx = replaydata.With(ctx, j.Config.ReplayData)
 	q := Coverage(j)
 	q.Codes = OriginalPool(j)
 	scan := market.CheckResearchCoverageWithDetails

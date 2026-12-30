@@ -27,7 +27,7 @@ func TestRetryIntegrity(t *testing.T) {
 			run(tc.statement)
 			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 			defer cancel()
-			r, e := retryPreview(ctx, db, 7, q, "v")
+			r, e := retryPreview(ctx, db, db, 7, q, "v")
 			if e != nil || r.GetReason() != "INPUT_SNAPSHOT_UNAVAILABLE" || r.GetPreviewId() != "" {
 				t.Errorf("unusable input reissued: reason=%q issued=%v err=%v", r.GetReason(), r.GetPreviewId() != "", e)
 			}
@@ -45,7 +45,7 @@ func TestRetryExpiry(t *testing.T) {
 	run("UPDATE market_bar SET close_price=20; UPDATE backtest_job SET finished_at=now()-interval '1 day'")
 	for _, ttl := range []string{"", "bogus", "999ms", "25h", "24h"} {
 		t.Setenv("QL_REPLAY_RETRY_TTL", ttl)
-		r, e := retryPreview(t.Context(), db, 7, q, "v")
+		r, e := retryPreview(t.Context(), db, db, 7, q, "v")
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -60,7 +60,7 @@ func TestRetryExpiry(t *testing.T) {
 		}
 	}
 	run("UPDATE backtest_job SET finished_at=NULL")
-	r, e := retryPreview(t.Context(), db, 7, q, "v")
+	r, e := retryPreview(t.Context(), db, db, 7, q, "v")
 	if e != nil || r.PreviewId == "" {
 		t.Fatal("missing finish time expired", e)
 	}
@@ -102,7 +102,7 @@ func checkRetryCollection(t *testing.T, activated bool) {
 	}
 	t.Setenv("QL_REPLAY_RETRY_TTL", "")
 	run("SET lock_timeout = '50ms'")
-	if r, err := retryPreview(t.Context(), db, 7, q, "v"); err != unavailable || r != nil {
+	if r, err := retryPreview(t.Context(), db, db, 7, q, "v"); err != unavailable || r != nil {
 		t.Errorf("temporary lock failure issued=%t err=%v", r.GetPreviewId() != "", err)
 	}
 	run("SET lock_timeout TO DEFAULT")
@@ -114,7 +114,7 @@ func checkRetryCollection(t *testing.T, activated bool) {
 	}
 	done := make(chan response, 1)
 	go func() {
-		r, e := retryPreview(context.WithValue(ctx, previewDeliveryKey{}, true), db, 7, q, "v")
+		r, e := retryPreview(context.WithValue(ctx, previewDeliveryKey{}, true), db, db, 7, q, "v")
 		done <- response{r, e}
 	}()
 	// Wait for the block read, after the retry acquired the parent reference.

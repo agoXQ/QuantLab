@@ -175,3 +175,23 @@ func TestCommonDay(t *testing.T) {
 		t.Fatal("board must accept guest")
 	}
 }
+
+func (*source) ForwardAvailable(context.Context, int64) (bool, error) { return true, nil }
+
+func TestFrozenFilterFormats(t *testing.T) {
+	for _, v := range []string{"null", "[1]", "{\"Version\":1}", "{\"Version\":2}", "{\"Version\":3}"} {
+		b := []byte(`{"Engine":"` + engine + `","Plan":` + v + "}")
+		_, err := thaw(b, hash(b))
+		if (err == nil) != (v == "null" || v == "{\"Version\":1}") {
+			t.Errorf("invalid legacy handling %s", v)
+		}
+	}
+	b := []byte(`{"Engine":"` + engine + `","First":"2026-12-18T15:00:00+08:00","Plan":{"Version":2},"Config":{"dependency_digest":"abc","filter_mode":"run_start_v1","filter_start":"2026-12-18"}}`)
+	if _, err := thaw(b, hash(b)); err == nil {
+		t.Error("v2 plan must never use the legacy worker's daily-v1 marker")
+	}
+	b = []byte(strings.Replace(string(b), engine, "daily-filter-v2", 1))
+	if _, err := thaw(b, hash(b)); err != nil {
+		t.Error("cannot recover frozen run", err)
+	}
+}

@@ -176,6 +176,11 @@ func TestDailyPublicationVisibilityCoverageAndRollback(t *testing.T) {
 	if err := store.SaveCalendar(ctx, d0, d2, []time.Time{d0, d1, d2}); err != nil {
 		t.Fatal(err)
 	}
+	// Publish the fixture calendar before the cutoff. An observed-only
+	// calendar cannot establish a missing session in historical coverage.
+	if _, err := db.ExecContext(ctx, "update market_ingest.daily_revision set visible_at=$1 where source=$2 and dataset='trade_cal'", d0.Add(-time.Hour), source); err != nil {
+		t.Fatal(err)
+	}
 	row := func(c float64) []map[string]any {
 		return []map[string]any{{"ts_code": "000001.SZ", "close": c, "vol": 100.0}}
 	}

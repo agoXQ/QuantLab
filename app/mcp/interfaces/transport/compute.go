@@ -327,6 +327,12 @@ func (a Access) jobs(ctx context.Context, in object) *mcp.CallToolResult {
 		item["error_code"] = v.ErrorCode
 		item["stage"] = v.Stage
 		item["stage_elapsed_ms"] = v.StageElapsedMs
+		if v.FilterMode != "" {
+			item["filter_mode"] = v.FilterMode
+			if v.FilterStart != "" {
+				item["filter_start"] = v.FilterStart
+			}
+		}
 		if len(v.Differences) > 0 {
 			item["differences"] = v.Differences
 		}

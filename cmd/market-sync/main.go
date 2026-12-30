@@ -43,6 +43,7 @@ func run() error {
 	budget := flag.Int("daily-request-budget", 7800, "persisted daily request cap, max 7800 to leave headroom below 8000")
 	attempts := flag.Int("attempts", 3, "attempts per source operation")
 	timeout := flag.Duration("timeout", 12*time.Hour, "whole job deadline")
+	prefix := flag.String("history-symbol", "", "stage an unadjusted listing-to-overlap prefix for one qualified security")
 	flag.Parse()
 	first, err := time.Parse("2006-01-02", *start)
 	if err != nil {
@@ -83,6 +84,9 @@ func run() error {
 	db.SetMaxIdleConns(2)
 	if err = db.PingContext(ctx); err != nil {
 		return fmt.Errorf("cannot connect to market database; check MARKET_SYNC_DSN")
+	}
+	if *prefix != "" {
+		return stageHistory(ctx, db, *prefix, first, last, *providerName, *interval, *budget)
 	}
 	store, err := postgres.NewDailySyncStore(ctx, db)
 	if err != nil {

@@ -76,7 +76,7 @@ func TestReferencePlan(t *testing.T) {
 	j := &job.BacktestJob{FormulaProfile: "tdx_daily_v1", Formula: "CLOSE/REF(CLOSE,10)-INDEX_CLOSE('000300')/REF(INDEX_CLOSE('000300'),10)"}
 	report, reason := PrepareResearch(t.Context(), j, "none")
 	b, _ := json.Marshal(report)
-	if reason != "" || report.Bars != 11 || !strings.Contains(string(b), "index:000300.SH") {
+	if reason != "" || !report.Ready || len(report.Issues) != 0 || report.Bars != 11 || !strings.Contains(string(b), "index:000300.SH") {
 		t.Errorf("plan %s: %s", reason, b)
 	}
 }
@@ -108,6 +108,78 @@ func TestAdjustmentAnchor(t *testing.T) {
 		got, err := exec.Execute(ctx, req)
 		if err != nil || len(got.Signals) != 1 || got.Signals[0].Score != want {
 			t.Errorf("%s got %+v %v", mode, got, err)
+		}
+	}
+}
+
+func TestRunFilterSignals(t *testing.T) {
+	_, svc := buildFormulaStackWithDailyFields(true)
+	exec := strategy.NewFormulaExecutor(svc, dataport.NewInMemory())
+	start := time.Date(2026, 1, 5, 0, 0, 0, 0, time.UTC)
+	for formula, want := range map[string]string{
+		"FILTER(C>O,2)": "1001001", "FILTER(C>O,1)": "1010101", "FILTER(C>O,0)": "1000000",
+		"REF(FILTER(C>O,2),1)>0": "0100100", "FILTER(REF(C,1)>O,2)": "1001001",
+		"FILTER(C>O,1) AND FILTER(C>O,2)": "1000001", "FILTER(C>O,2) AND RANK(C)>0": "1001001",
+	} {
+		req := executor.Request{Universe: []string{"A"}, DataVersion: "prices", FormulaProfile: "tdx_daily_v1", Formula: formula, LookbackBars: 3, Bars: map[string][]marketdata.Bar{}}
+		run := replaydata.NewFilterRun("2026-01-05", "test")
+		ctx := replaydata.WithFilters(t.Context(), run)
+		got := ""
+		for i := -1; i < 7; i++ {
+			req.AsOfDate = start.AddDate(0, 0, i)
+			req.Bars["A"] = append(req.Bars["A"], marketdata.Bar{TradeDate: req.AsOfDate, Open: 10, Close: 11, High: 11, Low: 10, Volume: 100})
+			if i < 0 {
+				continue
+			}
+			if i == 1 || i == 4 {
+				b, err := json.Marshal(run)
+				if err != nil {
+					t.Fatal(err)
+				}
+				run = new(replaydata.FilterRun)
+				if json.Unmarshal(b, run) != nil || run.Check("2026-01-05", "test") != nil {
+					t.Fatal("checkpoint")
+				}
+				ctx = replaydata.WithFilters(t.Context(), run)
+			}
+			for repeat := 0; repeat < 2; repeat++ {
+				out, err := exec.Execute(ctx, req)
+				if err != nil {
+					t.Fatal(formula, err)
+				}
+				if repeat == 1 {
+					if len(out.Signals) > 0 {
+						got += "1"
+					} else {
+						got += "0"
+					}
+				}
+			}
+		}
+		if got != want {
+			t.Errorf("%s got %s want %s", formula, got, want)
+		}
+	}
+}
+
+func TestFilterHaltAndResume(t *testing.T) {
+	_, svc := buildFormulaStackWithDailyFields(true)
+	ex := strategy.NewFormulaExecutor(svc, dataport.NewInMemory())
+	day := time.Date(2026, 1, 13, 0, 0, 0, 0, time.UTC)
+	run := replaydata.NewFilterRun("2026-01-13", "fixture")
+	ctx := replaydata.WithFilters(t.Context(), run)
+	req := executor.Request{Universe: []string{"688005"}, DataVersion: "fixture", FormulaProfile: "tdx_daily_v1", Formula: "REF(FILTER(C>0,1),1)>0", LookbackBars: 2, Bars: map[string][]marketdata.Bar{}}
+	for _, i := range []int{0, 1, 2, 3, 6, 7} {
+		req.AsOfDate = day.AddDate(0, 0, i)
+		halted := i >= 1 && i <= 3
+		vol := int64(1000)
+		if halted {
+			vol = 0
+		}
+		req.Bars["688005"] = append(req.Bars["688005"], marketdata.Bar{TradeDate: req.AsOfDate, Open: 37.35, High: 37.35, Low: 37.35, Close: 37.35, Volume: vol, Halted: halted})
+		out, e := ex.Execute(ctx, req)
+		if e != nil || (len(out.Signals) == 1) != (i == 6) {
+			t.Errorf("day=%d signal=%v err=%v", i, out, e)
 		}
 	}
 }

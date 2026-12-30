@@ -1,0 +1,9 @@
+[Unit]
+Description=Formula history ingestion
+
+[Timer]
+OnCalendar=*-*-* 10:15:00 Asia/Shanghai
+Persistent=false
+
+[Install]
+WantedBy=timers.target

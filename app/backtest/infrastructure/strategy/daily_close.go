@@ -17,7 +17,11 @@ func (b closeWindow) Len() int         { return len(b) }
 func (b closeWindow) At(i int) float64 { return b[i].Close }
 
 func (p replayDataPort) DailyClose(req eval.BarsRequest, code string) series.Samples {
-	return closeWindow(visibleReplayBars(p.bars[code], req))
+	bars := visibleReplayBars(p.bars[code], req)
+	if p.requireSessionBar && len(bars) > 0 && !bars[len(bars)-1].TradeDate.Equal(req.AsOfDate) {
+		return closeWindow(nil)
+	}
+	return closeWindow(bars)
 }
 
 func visibleReplayBars(bars []market.Bar, req eval.BarsRequest) []market.Bar {
@@ -33,6 +37,7 @@ func visibleReplayBars(bars []market.Bar, req eval.BarsRequest) []market.Bar {
 // again here so a changed context or replaced bar slice cannot alias an old
 // column, even when the code and pricing version stay the same.
 type meanScope struct {
+	requireSessionBar                          bool
 	owner                                      int64
 	profile, version, daily, account, revision string
 	cutoff, asOf                               time.Time

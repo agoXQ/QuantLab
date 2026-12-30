@@ -401,6 +401,7 @@ func TestWindowBoundToVerifiedUniverse(t *testing.T) {
 		t.Fatal(err)
 	}
 	f.Proof = proofID
+	f.RuleProof = true
 	raw, err := json.Marshal(f.manifest)
 	if err != nil {
 		t.Fatal(err)

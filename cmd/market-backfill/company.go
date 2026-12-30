@@ -1,11 +1,14 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -105,6 +108,9 @@ func nullableNumber(raw any) (float64, error) {
 }
 
 func (s source) exDividends(ctx context.Context, day time.Time) ([]map[string]any, error) {
+	return s.distributions(ctx, day, false)
+}
+func (s source) distributions(ctx context.Context, day time.Time, merged bool) ([]map[string]any, error) {
 	const fields = "ts_code,end_date,div_proc,stk_div,stk_bo_rate,stk_co_rate,cash_div,cash_div_tax,record_date,ex_date,imp_ann_date"
 	date := day.Format(marketDate)
 	events := make(map[string]map[string]any)
@@ -121,41 +127,18 @@ func (s source) exDividends(ctx context.Context, day time.Time) ([]map[string]an
 			return "", fmt.Errorf("invalid implemented dividend on %s", date)
 		}
 		// B-share record dates follow a different market calendar.
-		if strings.HasPrefix(code, "200") && strings.HasSuffix(code, ".SZ") ||
+		if (strings.HasPrefix(code, "200") || code == "201872.SZ") && strings.HasSuffix(code, ".SZ") ||
 			strings.HasPrefix(code, "900") && strings.HasSuffix(code, ".SH") {
 			return "", errSkipSourceRow
 		}
-		for _, field := range []string{"end_date", "record_date", "imp_ann_date"} {
-			raw := row[field]
-			value, err := companyDate(raw, field == "imp_ann_date")
-			if err != nil || (!value.IsZero() && value.After(day)) {
-				return "", fmt.Errorf("invalid %s for dividend %s", field, code)
-			}
-			if !value.IsZero() {
-				row[field] = value.Format(time.DateOnly)
-			}
+		validation := normalizeEntitlement(row, day, code)
+		if merged {
+			return mergeEntitlement(events, code, row, validation)
 		}
-		stock, err := nullableNumber(row["stk_div"])
-		if err != nil || stock < 0 {
-			return "", fmt.Errorf("invalid stock dividend for %s", code)
+		if validation != nil {
+			return "", validation
 		}
-		bonus, bonusErr := nullableNumber(row["stk_bo_rate"])
-		transfer, transErr := nullableNumber(row["stk_co_rate"])
-		cash, cashErr := nullableNumber(row["cash_div_tax"])
-		netCash, netErr := nullableNumber(row["cash_div"])
-		if netErr != nil || netCash < 0 || (cash == 0 && netCash > 0) {
-			return "", fmt.Errorf("missing or invalid pretax dividend for %s", code)
-		}
-		if bonusErr != nil || transErr != nil || cashErr != nil || bonus < 0 || transfer < 0 || cash < 0 {
-			return "", fmt.Errorf("invalid entitlement for %s", code)
-		}
-		if row["stk_div"] == nil || row["stk_div"] == "" {
-			stock = bonus + transfer
-		}
-		if stock == 0 && cash == 0 {
-			return "", fmt.Errorf("implemented distribution contains no known entitlement for %s", code)
-		}
-		row["stock_per_share"], row["cash_per_share"] = stock, cash
+		stock, cash := row["stock_per_share"], row["cash_per_share"]
 		id := fmt.Sprintf("%s/%s/%s", code, row["end_date"], row["record_date"])
 		if previous, exists := events[id]; exists {
 			if previous["stock_per_share"] != stock || previous["cash_per_share"] != cash {
@@ -177,6 +160,11 @@ func (s source) exDividends(ctx context.Context, day time.Time) ([]map[string]an
 func syncCompanyReports(ctx context.Context, provider source, store *marketingest.Store, dataset string, start, end time.Time, backfill bool, limit int) error {
 	if !provider.periodsFrom.IsZero() && provider.periodsFrom.Before(start) {
 		start = provider.periodsFrom
+	}
+	if backfill {
+		if _, err := store.RecheckDisclosures(ctx, dataset, start, end); err != nil {
+			return err
+		}
 	}
 	code := strings.TrimPrefix(dataset, "fina_mainbz/")
 	disclosures, err := provider.disclosures(ctx, code, start, end)
@@ -206,11 +194,11 @@ func syncCompanyReports(ctx context.Context, provider source, store *marketinges
 		if err == nil && len(segments) == 0 {
 			err = store.RecordPending(ctx, dataset, item.Period, "empty", "actual disclosure has no business segments")
 		} else if err == nil {
-			row := map[string]any{"ts_code": code, "actual_date": item.Actual.Format(time.DateOnly), "segments": segments}
+			row := map[string]any{"ts_code": code, "actual_date": item.Actual.Format(time.DateOnly), "segments": segments, "complete_segments": []string{"I", "P", "D"}}
 			if !item.LatestAnnouncement.IsZero() {
 				row["ann_date"] = item.LatestAnnouncement.Format(time.DateOnly)
 			}
-			err = store.Save(ctx, dataset, item.Period, []map[string]any{row})
+			err = store.SaveDisclosure(ctx, dataset, item.Period, []map[string]any{row})
 		}
 		if err != nil {
 			if !errors.Is(err, marketingest.ErrBudget) && ctx.Err() == nil {
@@ -226,4 +214,140 @@ func syncCompanyReports(ctx context.Context, provider source, store *marketinges
 		}
 	}
 	return nil
+}
+
+func syncReportQueue(ctx context.Context, p source, s *marketingest.Store, start, end time.Time, history bool, limit int) error {
+	lane := "daily"
+	if history {
+		lane = "history"
+	} else {
+		start = end.AddDate(0, -7, 0)
+	}
+	batch := p.reportLimit
+	if batch == 0 {
+		batch = 120
+	}
+	codes, err := s.ReportQueue(ctx, start, end, lane, batch)
+	if err != nil {
+		return err
+	}
+	if len(codes) == 0 {
+		return errors.New("formula_reports: missing stock_basic universe")
+	}
+	for _, code := range codes {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		e := syncCompanyReports(ctx, p, s, "fina_mainbz/"+code, start, end, history, limit)
+		if errors.Is(e, marketingest.ErrBudget) || ctx.Err() != nil {
+			return e
+		}
+		if err := s.ReportAttempt(ctx, lane, code, e != nil); err != nil {
+			return err
+		}
+		if e != nil {
+			return e
+		}
+	}
+	return nil
+}
+
+// Unknown issuer or date rejects the batch. An identifiable but ambiguous
+// right remains a barrier for just that issuer.
+func normalizeEntitlement(row map[string]any, day time.Time, code string) error {
+	for _, field := range []string{"end_date", "record_date", "imp_ann_date"} {
+		raw := row[field]
+		value, err := companyDate(raw, field == "imp_ann_date")
+		if err != nil || (!value.IsZero() && value.After(day)) {
+			return fmt.Errorf("invalid %s for dividend %s", field, code)
+		}
+		if !value.IsZero() {
+			row[field] = value.Format(time.DateOnly)
+		}
+	}
+	stock, err := nullableNumber(row["stk_div"])
+	if err != nil || stock < 0 {
+		return fmt.Errorf("invalid stock dividend for %s", code)
+	}
+	bonus, bonusErr := nullableNumber(row["stk_bo_rate"])
+	transfer, transErr := nullableNumber(row["stk_co_rate"])
+	cash, cashErr := nullableNumber(row["cash_div_tax"])
+	netCash, netErr := nullableNumber(row["cash_div"])
+	if netErr != nil || netCash < 0 || (cash == 0 && netCash > 0) {
+		return fmt.Errorf("missing or invalid pretax dividend for %s", code)
+	}
+	if bonusErr != nil || transErr != nil || cashErr != nil || bonus < 0 || transfer < 0 || cash < 0 {
+		return fmt.Errorf("invalid entitlement for %s", code)
+	}
+	if row["stk_div"] == nil || row["stk_div"] == "" {
+		stock = bonus + transfer
+	}
+	if stock == 0 && cash == 0 {
+		return fmt.Errorf("implemented distribution contains no known entitlement for %s", code)
+	}
+	row["stock_per_share"], row["cash_per_share"] = stock, cash
+
+	return nil
+}
+
+func mergeEntitlement(events map[string]map[string]any, code string, row map[string]any, invalid error) (string, error) {
+	candidate := map[string]any{}
+	for k, v := range row {
+		candidate[k] = v
+	}
+	ann, _ := row["imp_ann_date"].(string)
+	record, _ := row["record_date"].(string)
+	unknown := invalid != nil || ann == "" || ann > record
+	if invalid != nil {
+		candidate["problem"] = invalid.Error()
+	}
+	event, duplicate := events[code]
+	if !duplicate {
+		event = row
+		events[code] = event
+		event["evidence"] = []map[string]any{candidate}
+	} else {
+		// Use canonical evidence order so retries cannot change a revision.
+		evidence := event["evidence"].([]map[string]any)
+		key, err := json.Marshal(candidate)
+		if err != nil {
+			return "", err
+		}
+		at := len(evidence)
+		for i, prior := range evidence {
+			raw, err := json.Marshal(prior)
+			if err != nil {
+				return "", err
+			}
+			if bytes.Equal(raw, key) {
+				return "", errSkipSourceRow
+			}
+			if bytes.Compare(raw, key) > 0 {
+				at = i
+				break
+			}
+		}
+		unknown = unknown || event["unresolved"] == true
+		for _, field := range []string{"record_date", "imp_ann_date", "stock_per_share", "cash_per_share", "stk_bo_rate", "stk_co_rate"} {
+			if event[field] != row[field] {
+				unknown = true
+			}
+		}
+		if at == 0 {
+			clear(event)
+			for k, v := range candidate {
+				event[k] = v
+			}
+		}
+		event["evidence"] = slices.Insert(evidence, at, candidate)
+	}
+	if unknown {
+		event["unresolved"] = true
+		delete(event, "cash_per_share")
+		delete(event, "stock_per_share")
+	}
+	if duplicate {
+		return "", errSkipSourceRow
+	}
+	return code, nil
 }

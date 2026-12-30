@@ -21,15 +21,16 @@ type BlockQuery struct {
 // BlockDay keeps source-qualified identities and only the requested matches.
 // A published dataset header is separate from its (possibly empty) data.
 type BlockDay struct {
-	Published  map[string]bool
-	Blocks     map[string]BlockMembership
-	Industries map[string]IndustryMembership
-	Quotes     map[string]map[string]float64
-	Width      map[string]map[string]float64
-	Total      map[string]float64
-	PreviousUp *float64
-	Securities map[string]bool
-	Aliases    map[string]string
+	BoundLabels map[string]string `json:",omitempty"`
+	Published   map[string]bool
+	Blocks      map[string]BlockMembership
+	Industries  map[string]IndustryMembership
+	Quotes      map[string]map[string]float64
+	Width       map[string]map[string]float64
+	Total       map[string]float64
+	PreviousUp  *float64
+	Securities  map[string]bool
+	Aliases     map[string]string
 }
 
 type BlockMembership struct {

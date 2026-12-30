@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"github.com/agoXQ/QuantLab/app/formula/research"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -91,13 +92,26 @@ func (h *Handler) formulaAST(c *gin.Context) {
 	response.OK(c, gin.H{"ast_json": out.AstJson, "formula_profile": out.FormulaProfile})
 }
 
+type catalogueItem struct {
+	*formulapb.FunctionDefinition
+	research.Capability
+	Version string `json:"capability_version"`
+}
+
+func describeFunction(def *formulapb.FunctionDefinition) catalogueItem {
+	return catalogueItem{def, research.CapabilityFor(def.GetName()), research.Version}
+}
 func (h *Handler) formulaListFunctions(c *gin.Context) {
 	out, err := h.svc.Formula.ListFunctions(c.Request.Context(), &formulapb.ListFunctionsRequest{FormulaProfile: c.Query("formula_profile")})
 	if err != nil {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"items": out.Functions, "formula_profile": out.FormulaProfile})
+	items := make([]catalogueItem, 0, len(out.Functions))
+	for _, def := range out.Functions {
+		items = append(items, describeFunction(def))
+	}
+	response.OK(c, gin.H{"items": items, "formula_profile": out.FormulaProfile})
 }
 
 func (h *Handler) formulaGetFunction(c *gin.Context) {
@@ -111,7 +125,7 @@ func (h *Handler) formulaGetFunction(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"function": out.Function, "formula_profile": out.FormulaProfile})
+	response.OK(c, gin.H{"function": describeFunction(out.Function), "formula_profile": out.FormulaProfile})
 }
 
 func (h *Handler) formulaExamples(c *gin.Context) {

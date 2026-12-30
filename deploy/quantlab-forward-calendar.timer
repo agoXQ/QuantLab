@@ -1,0 +1,10 @@
+[Unit]
+Description=Run QuantLab DaoShare forward calendar
+
+[Timer]
+OnCalendar=*-*-* 06:20:00 Asia/Shanghai
+Persistent=true
+Unit=quantlab-forward-calendar.service
+
+[Install]
+WantedBy=timers.target

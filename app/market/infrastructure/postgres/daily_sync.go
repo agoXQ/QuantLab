@@ -11,6 +11,8 @@ import (
 	"github.com/agoXQ/QuantLab/app/market/domain/marketbar"
 )
 
+const dailySyncLockID int64 = 734819204
+
 // DailySyncStore shares the market service schema and commits checkpoints with
 // the corresponding bars. The dedicated connection owns the session lock.
 type DailySyncStore struct {
@@ -23,7 +25,7 @@ func NewDailySyncStore(ctx context.Context, db *sql.DB) (*DailySyncStore, error)
 		return nil, err
 	}
 	var locked bool
-	if err = conn.QueryRowContext(ctx, `SELECT pg_try_advisory_lock(734819204)`).Scan(&locked); err != nil {
+	if err = conn.QueryRowContext(ctx, `SELECT pg_try_advisory_lock($1)`, dailySyncLockID).Scan(&locked); err != nil {
 		conn.Close()
 		return nil, err
 	}
@@ -48,8 +50,12 @@ func NewDailySyncStore(ctx context.Context, db *sql.DB) (*DailySyncStore, error)
 }
 
 func (s *DailySyncStore) Close() {
-	// Discard the physical connection rather than returning a possibly locked
-	// session to the pool when cancellation or network errors prevent unlocking.
+	// Wait for PostgreSQL to release the lock before the next sync starts.
+	// Closing the socket alone races server-side session teardown.
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+	defer cancel()
+	_, _ = s.lock.ExecContext(ctx, `SELECT pg_advisory_unlock($1)`, dailySyncLockID)
+	// Always discard this dedicated session, including on unlock failure.
 	_ = s.lock.Raw(func(any) error { return driver.ErrBadConn })
 	_ = s.lock.Close()
 }

@@ -104,7 +104,12 @@ func TestDecisionFiveStocks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if s.calls["select"] != 2 || r.Snapshots[4].Cash != 540000 || len(r.Snapshots[4].Positions) != 4 || r.Snapshots[5].Cash != 460000 {
+	// A nonzero fee exceeds each exact full-lot budget. Five initial
+	// orders and two retained additions each spend one lot less at day 5.
+	if len(r.Trades) == 0 || r.Trades[0].Quantity != 7900 {
+		t.Fatal("first step exceeds hard cap")
+	}
+	if s.calls["select"] != 2 || r.Snapshots[4].Cash != 547000 || len(r.Snapshots[4].Positions) != 4 || r.Snapshots[5].Cash != 468000 {
 		t.Fatalf("unexpected cash %v -> %v calls=%v", r.Snapshots[4].Cash, r.Snapshots[5].Cash, s.calls)
 	}
 }

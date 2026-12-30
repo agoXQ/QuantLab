@@ -2,7 +2,6 @@ package marketingest
 
 import (
 	"context"
-	"database/sql"
 	"regexp"
 	"time"
 
@@ -12,12 +11,12 @@ import (
 var companyDataset = regexp.MustCompile(`^fina_mainbz/[0-9]{6}\.(SH|SZ|BJ)$`)
 
 func isCompanyDataset(dataset string) bool {
-	return dataset == "adj_factor" || dataset == "dividend" || companyDataset.MatchString(dataset)
+	return dataset == "adj_factor" || dataset == "dividend" || dataset == "dividend_v2" || companyDataset.MatchString(dataset)
 }
 
 // CompanyPoints selects exact daily factors and the latest disclosed report
 // known at each point. A withdrawal supersedes earlier versions of its period.
-func CompanyPoints(ctx context.Context, db *sql.DB, snapshot int64, points []BlockPoint, codes []string, reports, factors bool) ([]BlockObservation, error) {
+func CompanyPoints(ctx context.Context, db ObservationReader, snapshot int64, points []BlockPoint, codes []string, reports, factors bool) ([]BlockObservation, error) {
 	dates, cutoffs := blockPointParams(points)
 	rows, err := db.QueryContext(ctx, `
 		WITH points AS MATERIALIZED (
@@ -26,7 +25,7 @@ func CompanyPoints(ctx context.Context, db *sql.DB, snapshot int64, points []Blo
 		  SELECT DISTINCT day,cutoff FROM points WHERE $6
 		), factor_batches AS MATERIALIZED (
 		  SELECT p.day,p.cutoff,r.id FROM factor_times p JOIN LATERAL (
-		    SELECT id,withdrawn FROM market_ingest.daily_revision r
+		    SELECT id,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision r
 		    WHERE source='daoshare' AND dataset='adj_factor' AND trade_date=p.day AND id<=$1 AND visible_at<=p.cutoff
 		    ORDER BY visible_at DESC,id DESC LIMIT 1
 		  ) r ON NOT r.withdrawn
@@ -39,7 +38,7 @@ func CompanyPoints(ctx context.Context, db *sql.DB, snapshot int64, points []Blo
 		FROM points p JOIN LATERAL (
 		  SELECT o.payload
 		  FROM (
-		    SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,r.withdrawn
+		    SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn
 		    FROM market_ingest.daily_revision r
 		    WHERE source='daoshare' AND r.dataset='fina_mainbz/'||p.code
 		      AND r.id<=$1 AND r.trade_date<=p.day AND r.visible_at<=p.cutoff
@@ -75,26 +74,32 @@ type CompanyEventObservation struct {
 
 // CompanyEventWindow keeps headers for complete days with no events and every
 // revision of an ex-date visible by the request cutoff, including withdrawal.
-func CompanyEventWindow(ctx context.Context, db *sql.DB, snapshot int64, start, end string, cutoff time.Time, codes []string, earlier bool) ([]CompanyEventObservation, error) {
+func CompanyEventWindow(ctx context.Context, db ObservationReader, snapshot int64, start, end string, cutoff time.Time, codes []string, earlier bool) ([]CompanyEventObservation, error) {
+	return distributionWindow(ctx, db, snapshot, start, end, cutoff, codes, earlier, "dividend")
+}
+func MergedEventWindow(ctx context.Context, db ObservationReader, snapshot int64, start, end string, cutoff time.Time, codes []string, earlier bool) ([]CompanyEventObservation, error) {
+	return distributionWindow(ctx, db, snapshot, start, end, cutoff, codes, earlier, "dividend_v2")
+}
+func distributionWindow(ctx context.Context, db ObservationReader, snapshot int64, start, end string, cutoff time.Time, codes []string, earlier bool, dataset string) ([]CompanyEventObservation, error) {
 	rows, err := db.QueryContext(ctx, `
-		WITH history_start AS (
+  WITH history_start AS (
 		  SELECT CASE WHEN $6 THEN LEAST($2::date, min(trade_date)) ELSE $2::date END AS day
-		  FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset='dividend'
+		  FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset=$7
 		    AND id<=$1 AND visible_at<=$4 AND trade_date<=$3
 		), calendar AS MATERIALIZED (
-		  SELECT id,trade_date,visible_at,withdrawn
+		  SELECT id,trade_date,visible_at,(withdrawn OR revision_scope<>'full') AS withdrawn
 		  FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset='trade_cal'
 		    AND id<=$1 AND visible_at<=$4 AND trade_date BETWEEN (SELECT day FROM history_start) AND $3
 		), distributions AS MATERIALIZED (
-		  SELECT id,trade_date,visible_at,withdrawn FROM market_ingest.daily_revision
-		  WHERE source='daoshare' AND dataset='dividend' AND id<=$1 AND visible_at<=$4 AND trade_date BETWEEN (SELECT day FROM history_start) AND $3
+		  SELECT id,trade_date,visible_at,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision
+		  WHERE source='daoshare' AND dataset=$7 AND id<=$1 AND visible_at<=$4 AND trade_date BETWEEN (SELECT day FROM history_start) AND $3
 		)
 		SELECT c.trade_date::text,'trade_cal','',c.id,c.visible_at,c.withdrawn,o.payload
 		FROM calendar c LEFT JOIN market_ingest.daily_revision_row o ON o.revision_id=c.id
 		UNION ALL
-		SELECT d.trade_date::text,'dividend',COALESCE(o.object_code,''),d.id,d.visible_at,d.withdrawn,o.payload
+		SELECT d.trade_date::text,$7::text,COALESCE(o.object_code,''),d.id,d.visible_at,d.withdrawn,o.payload
 		FROM distributions d LEFT JOIN market_ingest.daily_revision_row o ON o.revision_id=d.id AND o.object_code=ANY($5)
-		ORDER BY 1,2,5,4`, snapshot, start, end, cutoff, pq.Array(codes), earlier)
+		ORDER BY 1,2,5,4`, snapshot, start, end, cutoff, pq.Array(codes), earlier, dataset)
 	if err != nil {
 		return nil, err
 	}

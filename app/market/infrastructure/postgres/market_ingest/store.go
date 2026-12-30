@@ -6,9 +6,12 @@ import (
 	"database/sql"
 	"database/sql/driver"
 	_ "embed"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
+	"sync"
 	"time"
 )
 
@@ -18,6 +21,9 @@ var schema string
 var ErrBudget = errors.New("market source daily request budget exhausted")
 
 type Store struct {
+	// The advisory lock pins one PostgreSQL session. Never interleave
+	// two transactions or a pending marker on that same connection.
+	writer sync.Mutex
 	db     *sql.DB
 	lock   *sql.Conn
 	source string
@@ -213,6 +219,8 @@ const recordBatch = `
 // RecordPending leaves any previously committed observations usable and records
 // the failed refresh or empty/partial first load for a later retry.
 func (s *Store) RecordPending(ctx context.Context, dataset string, date time.Time, status, detail string) error {
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	_, err := s.lock.ExecContext(ctx, recordBatch, s.source, dataset, date, status, 0, detail, 1)
 	return err
 }
@@ -332,8 +340,24 @@ func (s *Store) SaveWithVisibility(ctx context.Context, dataset string, date, vi
 }
 
 func (s *Store) saveDaily(ctx context.Context, dataset string, date time.Time, visibleAt *time.Time, rows []map[string]any) error {
+	if dataset == ShanghaiClose || dataset == CSI300Close {
+		if s.source != DailySource || len(rows) != 1 || visibleAt == nil || visibleAt.Before(DecisionCutoff(date, nil, false)) || len(rows[0]) != 3 || rows[0]["ts_code"] != dataset[len(BaoClose)+1:] {
+			return errors.New("invalid single close projection")
+		}
+		price, _ := rows[0]["close"].(float64)
+		hash, _ := rows[0]["digest"].(string)
+		digest, e := hex.DecodeString(hash)
+		if e != nil || len(digest) != 32 || !(price > 0) || math.IsInf(price, 0) {
+			return errors.New("invalid close evidence")
+		}
+	}
+	if dataset == BaoClose {
+		if err := validateBao(s.source, date, visibleAt, rows); err != nil {
+			return err
+		}
+	}
 	statements, projection := datasets[dataset]
-	if (!projection && !hasRawBlockDataset(dataset) && !isCompanyDataset(dataset)) || (len(rows) == 0 && dataset != "suspend_d" && dataset != "dividend") {
+	if (!projection && !hasRawBlockDataset(dataset) && !isCompanyDataset(dataset)) || (len(rows) == 0 && dataset != "suspend_d" && dataset != "dividend" && dataset != "dividend_v2") {
 		return errors.New("cannot commit an unknown or empty dataset")
 	}
 	if rows == nil {
@@ -343,6 +367,8 @@ func (s *Store) saveDaily(ctx context.Context, dataset string, date time.Time, v
 	if err != nil {
 		return err
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -388,6 +414,8 @@ func (s *Store) SaveReferences(ctx context.Context, dataset string, rows []map[s
 	if err != nil {
 		return err
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -435,6 +463,8 @@ func (s *Store) SaveCalendar(ctx context.Context, start, end time.Time, openDays
 	if err != nil {
 		return err
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err

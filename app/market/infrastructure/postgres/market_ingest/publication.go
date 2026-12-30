@@ -50,6 +50,16 @@ func ResolveSnapshot(ctx context.Context, db SnapshotReader, source, raw string)
 	return n, nil
 }
 
+// MatchesRevision verifies a complete JSONB batch against the ingestion fingerprint.
+func MatchesRevision(payload []byte, want string) bool {
+	var rows []map[string]any
+	if json.Unmarshal(payload, &rows) != nil || len(rows) == 0 {
+		return false
+	}
+	_, got, err := revisionPayload(rows)
+	return err == nil && got == want
+}
+
 func revisionPayload(rows []map[string]any) ([]byte, string, error) {
 	ordered := make([]string, 0, len(rows))
 	for _, row := range rows {
@@ -81,18 +91,53 @@ func publishDailyRevision(ctx context.Context, tx *sql.Tx, source, dataset strin
 		version   int
 		visible   time.Time
 		withdrawn bool
+		scope     string
+		now       time.Time
 	}
 	err = tx.QueryRowContext(ctx, `
-		SELECT fingerprint, field_version, visible_at, withdrawn FROM market_ingest.daily_revision
+		SELECT fingerprint, field_version, visible_at, withdrawn, revision_scope, clock_timestamp() FROM market_ingest.daily_revision
 		WHERE source=$1 AND dataset=$2 AND trade_date=$3 ORDER BY id DESC LIMIT 1`,
-		source, dataset, date.Format(time.DateOnly)).Scan(&latest.hash, &latest.version, &latest.visible, &latest.withdrawn)
+		source, dataset, date.Format(time.DateOnly)).Scan(&latest.hash, &latest.version, &latest.visible, &latest.withdrawn, &latest.scope, &latest.now)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
 	version := fieldVersion(dataset)
-	if latest.hash == fingerprint && latest.version == version && latest.withdrawn == withdrawn &&
-		(visibleAt == nil || latest.visible.Equal(*visibleAt)) {
+	if err == nil && visibleAt != nil && visibleAt.After(latest.now) {
+		return errors.New("publication time is in the future")
+	}
+	same := latest.hash == fingerprint && latest.version == version && latest.withdrawn == withdrawn && latest.scope == "full"
+	if same && (visibleAt == nil || !visibleAt.Before(latest.visible)) {
 		return nil
+	}
+	if !withdrawn && err == nil && !same {
+		if latest.withdrawn {
+			return errors.New("cannot refresh a withdrawn publication")
+		}
+		var stale bool
+		if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT FROM market_ingest.daily_revision
+ WHERE source=$1 AND dataset=$2 AND trade_date=$3 AND fingerprint=$4 AND field_version=$5 AND NOT withdrawn)`, source, dataset, date.Format(time.DateOnly), fingerprint, version).Scan(&stale); err != nil {
+			return err
+		}
+		if stale {
+			return errors.New("cannot replay a superseded publication")
+		}
+	}
+	if visibleAt != nil && !errors.Is(err, sql.ErrNoRows) {
+		if latest.withdrawn || latest.scope != "full" || (!same && !visibleAt.After(latest.visible)) {
+			return errors.New("publication conflicts with current revision")
+		}
+		if same {
+			var changed bool
+			if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT FROM market_ingest.daily_revision
+ WHERE source=$1 AND dataset=$2 AND trade_date=$3 AND
+ (withdrawn OR revision_scope<>'full' OR fingerprint<>$4 OR field_version<>$5))`,
+				source, dataset, date.Format(time.DateOnly), fingerprint, version).Scan(&changed); err != nil {
+				return err
+			}
+			if changed {
+				return errors.New("cannot backdate a corrected version")
+			}
+		}
 	}
 	var id int64
 	err = tx.QueryRowContext(ctx, `
@@ -149,9 +194,9 @@ func Coverage(ctx context.Context, db *sql.DB, q CoverageQuery) ([]CoverageDay, 
 	}
 	rows, err := db.QueryContext(ctx, `
 		WITH calendar AS (
-		  SELECT DISTINCT ON (r.trade_date) r.trade_date,(o.payload->>'is_open')::boolean AS is_open
-		  FROM market_ingest.daily_revision r JOIN market_ingest.daily_revision_row o ON o.revision_id=r.id
-		  WHERE r.source=$1 AND r.dataset='trade_cal' AND r.id<=$6 AND r.trade_date BETWEEN $3 AND $4
+		  SELECT DISTINCT ON (r.trade_date) r.trade_date,NOT r.withdrawn AND r.revision_scope='full' AND (o.payload->>'is_open')::boolean AS is_open
+		  FROM market_ingest.daily_revision r LEFT JOIN market_ingest.daily_revision_row o ON o.revision_id=r.id
+		  WHERE r.source=$1 AND r.dataset='trade_cal' AND r.id<=$6 AND r.visible_at<=$5 AND r.trade_date BETWEEN $3 AND $4
 		  ORDER BY r.trade_date,r.visible_at DESC,r.id DESC
 		), report_periods AS (
 		  SELECT (q.start + interval '3 months - 1 day')::date AS trade_date
@@ -165,7 +210,7 @@ func Coverage(ctx context.Context, db *sql.DB, q CoverageQuery) ([]CoverageDay, 
 		    WHERE source=$1 AND dataset=$2 AND id<=$6 AND trade_date BETWEEN $3 AND $4
 		)
 		SELECT d.trade_date::text,
-		  CASE WHEN r.withdrawn THEN 'withdrawn' WHEN r.id IS NOT NULL THEN 'published'
+		  CASE WHEN r.withdrawn THEN 'withdrawn' WHEN r.revision_scope<>'full' THEN 'partial' WHEN r.id IS NOT NULL THEN 'published'
 		       WHEN EXISTS (SELECT 1 FROM market_ingest.daily_revision p
 		         WHERE p.source=$1 AND p.dataset=$2 AND p.trade_date=d.trade_date AND p.id<=$6)
 		       THEN 'not_visible' ELSE 'gap' END,
@@ -208,7 +253,7 @@ type DailyObservation struct {
 func DailyObservations(ctx context.Context, db *sql.DB, source string, snapshot int64, cutoff time.Time, datasets, dates, codes []string) ([]DailyObservation, error) {
 	rows, err := db.QueryContext(ctx, `
 		WITH chosen AS MATERIALIZED (
-		  SELECT DISTINCT ON (r.dataset,r.trade_date) r.id,r.dataset,r.trade_date,r.withdrawn
+		  SELECT DISTINCT ON (r.dataset,r.trade_date) r.id,r.dataset,r.trade_date,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn
 		  FROM market_ingest.daily_revision r
 		  WHERE r.source=$1 AND r.id<=$2 AND r.visible_at<=$3
 		    AND r.trade_date<=($3::timestamptz AT TIME ZONE 'Asia/Shanghai')::date
@@ -265,6 +310,8 @@ func (s *Store) Withdraw(ctx context.Context, dataset string, date time.Time) er
 	if _, ok := datasets[dataset]; !ok && !hasRawBlockDataset(dataset) && !isCompanyDataset(dataset) {
 		return errors.New("unsupported daily dataset for withdrawal")
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err

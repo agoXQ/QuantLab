@@ -17,8 +17,20 @@ import (
 	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 )
 
+// ExecutionPlan captures server-verified dependencies for a locked strategy.
+type ExecutionPlan struct {
+	Version            int
+	Analysis           string
+	Fields, References []string
+	History, Sessions  bool
+	FilterBars         int `json:",omitempty"`
+}
+
 // BacktestJob is the aggregate root for one configured backtest run.
 type BacktestJob struct {
+	SectionSource any            `json:"-"`
+	Execution     *ExecutionPlan `json:"-"`
+
 	Generation        int64                 `json:"-"`
 	ReplayMigration   *ReplayMigration      `json:"replay_migration,omitempty"`
 	IndicatorRevision string                `json:"indicator_revision,omitempty"`
@@ -57,6 +69,10 @@ type BacktestJob struct {
 // always loaded together and never mutated independently.
 type Config struct {
 	Evidence           *ReportEvidence                `json:"evidence_v1,omitempty"`
+	FilterBars         int                            `json:"filter_bars,omitempty"`
+	FilterMode         string                         `json:"filter_mode,omitempty"`
+	FilterStart        string                         `json:"filter_start,omitempty"`
+	SettlementVersion  string                         `json:"settlement_version,omitempty"`
 	SnapshotID         string                         `json:"snapshot_id,omitempty"`
 	RetryOfJobID       int64                          `json:"retry_of_job_id,omitempty"`
 	SnapshotFormat     int                            `json:"snapshot_format,omitempty"`

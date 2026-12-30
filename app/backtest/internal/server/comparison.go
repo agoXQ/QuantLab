@@ -89,7 +89,15 @@ func comparisonProof(j *job.BacktestJob, market, start string) string {
 		}
 	}
 	if r := c.ReplayData; r != nil {
+		if x := r.Extended; x != nil && x.AccountMode != "" {
+			parts = append(parts, x.AccountMode, x.Owner, x.Grant)
+		}
 		parts = append(parts, since(r.References, start), since(r.Factors, start), since(r.Exclusions, start), since(r.IndexEvidence, start), r.HistoryStart)
+		for _, p := range r.Disclosures {
+			if p.Decision >= start {
+				parts = append(parts, p)
+			}
+		}
 	}
 	return fingerprint(parts)
 }

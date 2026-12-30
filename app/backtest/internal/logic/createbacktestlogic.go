@@ -3,6 +3,7 @@ package logic
 import (
 	"context"
 	"fmt"
+	bterr "github.com/agoXQ/QuantLab/app/backtest/domain/errors"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"strconv"
@@ -139,6 +140,9 @@ func (l *CreateBacktestLogic) CreateBacktest(in *pb.CreateBacktestRequest) (*pb.
 		Config:         cfg,
 	})
 	if err != nil {
+		if e, ok := err.(*bterr.BacktestError); ok && e.Code == bterr.ErrInvalidFormula.Code {
+			return nil, status.Error(codes.FailedPrecondition, e.Message)
+		}
 		return nil, formulaprofile.RPCError(err)
 	}
 

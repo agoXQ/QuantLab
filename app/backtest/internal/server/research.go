@@ -25,7 +25,9 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
+	ingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
 	"github.com/agoXQ/QuantLab/pkg/privatecommand"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
@@ -145,7 +147,7 @@ func (s *BacktestServiceServer) resolvePreview(ctx context.Context, owner int64,
 		if q.RetryOfJobId < 0 || q.RunOptions != nil || len(q.Universe) != 0 || q.ExecutionMode != "" || q.RebalancePeriod != "" {
 			return fail("INVALID_OPTIONS")
 		}
-		return retryPreview(ctx, sc.DB, owner, q, fingerprint(v))
+		return retryPreview(ctx, sc.DB, sc.MarketDataDB, owner, q, fingerprint(v))
 	}
 	cfg, e := config(q, v)
 	if e != nil {
@@ -173,7 +175,7 @@ func (s *BacktestServiceServer) resolvePreview(ctx context.Context, owner int64,
 	if e != nil || j.DataVersion == "" {
 		return fail("INPUT_UNAVAILABLE")
 	}
-	j.Config.ResearchIndex = mode == "research"
+	j.Config.ResearchIndex = false
 	if len(q.WarmupPeers) > 6 {
 		return fail("INVALID_OPTIONS")
 	}
@@ -193,7 +195,7 @@ func (s *BacktestServiceServer) resolvePreview(ctx context.Context, owner int64,
 				if err != nil {
 					continue
 				}
-				peer := &job.BacktestJob{Config: pc, Formula: p.FormulaText, FormulaProfile: p.FormulaProfile}
+				peer := &job.BacktestJob{Range: j.Range, Config: pc, Formula: p.FormulaText, FormulaProfile: p.FormulaProfile}
 				if _, why := svc.PrepareResearch(ctx, peer, sc.Config.MarketData.Adjustment); why == "" {
 					j.Config.LookbackBars = max(j.Config.LookbackBars, peer.Config.LookbackBars)
 				}
@@ -222,6 +224,9 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 	j.Config.CoverageDigest = cov.Fingerprint
 	if cov.TradingDigest != "" {
 		j.Config.ComparisonProof = comparisonProof(j, cov.TradingDigest, q.Start)
+	}
+	if reason == "" && j.Config.SettlementVersion == "cash_v1" && !hasOpeningProof(j.Config.Sessions) {
+		reason = "OPENING_EVIDENCE_MISSING"
 	}
 	if reason == "CALENDAR_GAP" && j.Config.RequiredBars > 0 && j.Config.LookbackBars > j.Config.RequiredBars {
 		reason = "WARMUP_INSUFFICIENT"
@@ -284,8 +289,10 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		summary["verified_halt_days"] = s.Count()
 		summary["listing_boundaries"] = len(s.Listing)
 	}
+	discloseAccount(summary, j.Config.ReplayData)
 	if r := j.Config.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
 		summary["index_warning"] = svc.IndexWarning
+		summary["index_reconstruction"] = job.IndexSummary(r.IndexEvidence)
 	}
 	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment)
 	publicConfig.Sample = nil
@@ -293,6 +300,9 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 	summary["config"] = publicConfig
 	if j.Config.ReplayData != nil {
 		summary["replay_data_digest"] = fingerprint(j.Config.ReplayData)
+		if r := j.Config.ReplayData; len(r.Disclosures) > 0 {
+			summary["disclosure_reconstruction"] = disclosureSummary(r.Disclosures)
+		}
 		if len(j.Config.ReplayData.Exclusions) > 0 {
 			summary["reference_exclusions"] = j.Config.ReplayData.Exclusions
 		}
@@ -302,6 +312,16 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		summary["effective_bars"] = j.Config.LookbackBars
 	}
 	report.AddTo(summary)
+	if j.Config.FilterMode != "" {
+		summary["filter_mode"] = j.Config.FilterMode
+		summary["filter_start"] = j.Config.FilterStart
+	}
+	if reason == "" && (cov.Ready || j.Config.Sample != nil) {
+		summary["data_status"] = "ready"
+	} else {
+		summary["data_status"] = "restricted"
+		summary["backtest_ready"] = false
+	}
 	if len(q.Universe) > 0 {
 		summary["universe"] = j.Universe
 		summary["sample_warning"] = "指定股票池，结果仅适用于所选样本"
@@ -483,12 +503,29 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 		return reject("PREVIEW_CHANGED")
 	}
 	j := f.Job
+	if j.Config.RetryOfJobID == 0 && j.Config.SettlementVersion != "cash_v1" {
+		return reject("PREVIEW_CHANGED")
+	}
 	if j.UserID != owner || j.Validate() != nil {
 		return reject("INVALID_JOB")
 	}
 	sc := s.svcCtx
+	// Only submission of a new preview consults live coverage. Jobs already
+	// accepted and retries of the original version keep their immutable inputs.
+	if (j.Config.SnapshotID != "" || j.Config.SnapshotFormat != 0) && j.Config.RetryOfJobID == 0 {
+		ok, err := recheckPreview(ctx, sc, j)
+		if err != nil {
+			return nil, unavailable
+		}
+		if !ok {
+			return reject("PREVIEW_CHANGED")
+		}
+	}
 	if sc.Queue == nil || sc.StrategyResolver == nil || sc.MarketDataDB == nil {
 		return nil, unavailable
+	}
+	if svc.VerifyAccount(ctx, sc.MarketDataDB, j, j.Config.RetryOfJobID == 0) != nil {
+		return reject("PREVIEW_CHANGED")
 	}
 	v, e := sc.StrategyResolver.Resolve(ctx, j.StrategyID, j.VersionID)
 	if e != nil {
@@ -514,7 +551,7 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 			candidate := *j
 			candidate.Universe = svc.OriginalPool(j)
 			candidate.Config.ReplayData = nil
-			report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment)
+			report, reason, proofErr := svc.PrepareSnapshot(ctx, sc.MarketDataDB, &candidate, sc.Config.MarketData.Adjustment, sc.IndicatorSource)
 			if proofErr != nil {
 				return nil, unavailable
 			}
@@ -564,7 +601,7 @@ func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.Research
 	rows, e := s.svcCtx.DB.QueryContext(ctx, `SELECT j.id,coalesce(j.strategy_id,0),coalesce(j.version_id,0),lower(j.status),coalesce(j.progress,0),
  j.status='COMPLETED' AND EXISTS(SELECT FROM backtest_report WHERE job_id=j.id),d.job_id IS NOT NULL,
  to_char(j.start_date,'YYYY-MM-DD'),to_char(j.end_date,'YYYY-MM-DD'),extract(epoch from j.created_at)::bigint,
- CASE WHEN j.status='FAILED' THEN 'EXECUTION_FAILED' ELSE '' END,j.config->'execution',
+ CASE WHEN j.status='FAILED' THEN 'EXECUTION_FAILED' ELSE '' END,j.config->'execution',coalesce(j.config->>'filter_mode',''),coalesce(j.config->>'filter_start',''),
  greatest(0,floor(extract(epoch from (now()-d.created_at))*1000)::bigint)
  FROM backtest_job j LEFT JOIN backtest_dispatch d ON d.job_id=j.id WHERE user_id=$1 AND ($2::bigint=0 OR j.id=$2)
  AND ($3::bigint=0 OR j.version_id=$3) AND ($4::bigint=0 OR j.id<$4)
@@ -579,7 +616,7 @@ func (s *BacktestServiceServer) ResearchJobs(ctx context.Context, q *pb.Research
 	for rows.Next() {
 		v := new(pb.ResearchRow)
 		var raw []byte
-		if e = rows.Scan(&v.Id, &v.StrategyId, &v.VersionId, &v.Status, &v.Progress, &v.ReportReady, &v.Charged, &v.Start, &v.End, &v.Created, &v.Reason, &raw, &v.StageElapsedMs); e != nil {
+		if e = rows.Scan(&v.Id, &v.StrategyId, &v.VersionId, &v.Status, &v.Progress, &v.ReportReady, &v.Charged, &v.Start, &v.End, &v.Created, &v.Reason, &raw, &v.FilterMode, &v.FilterStart, &v.StageElapsedMs); e != nil {
 			return nil, unavailable
 		}
 		var x *job.Execution
@@ -700,4 +737,43 @@ func applyResearchOptions(o *pb.ResearchRunOptions, c *job.Config, start, end ti
 
 func historicalDefault(j *job.BacktestJob, mode string, universe []string, adjustment string) bool {
 	return mode == "research" && len(universe) == 0 && svc.Adjustment(adjustment) == "none" && j.DataVersion == "tushare-daily-raw-v1"
+}
+
+// Rebuild the projection, including excluded stocks, under one market view.
+// An unrelated publication must not invalidate an otherwise unchanged input.
+func recheckPreview(ctx context.Context, sc *svc.ServiceContext, j *job.BacktestJob) (bool, error) {
+	adjustment := sc.Config.MarketData.Adjustment
+	if j.Config.DependencyDigest == "" || j.Config.Adjustment != svc.Adjustment(adjustment) {
+		return false, nil
+	}
+	if sc.MarketDataDB == nil {
+		return false, unavailable
+	}
+	view, err := sc.MarketDataDB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return false, err
+	}
+	defer view.Rollback()
+	candidate := *j
+	candidate.Universe = svc.OriginalPool(j)
+	if j.Config.ReplayData != nil && j.DailySnapshotID != "" && j.DailySnapshotID != "0" {
+		latest, e := ingest.LatestSnapshot(ctx, view, ingest.DailySource)
+		if e != nil {
+			return false, e
+		}
+		candidate.DailySnapshotID = strconv.FormatInt(latest, 10)
+	}
+	r, reason, err := svc.PrepareSnapshot(ctx, view, &candidate, adjustment, sc.IndicatorSource)
+	if err != nil || reason != "" || !r.Ready || r.Digest != j.Config.DependencyDigest || fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
+		return false, err
+	}
+	cov, err := market.PreviewInView(replaydata.With(ctx, candidate.Config.ReplayData), sc.MarketDataDB, view, svc.Coverage(&candidate), j.Config.Sample == nil)
+	if err != nil || cov.Fingerprint != j.Config.CoverageDigest || cov.WarmupStart != j.Config.WarmupStart || fingerprint(cov.SessionsProof) != fingerprint(j.Config.Sessions) {
+		return false, err
+	}
+	if j.Config.Sample == nil {
+		return cov.Ready, nil
+	}
+	effective, sample, why := svc.FilterSample(candidate.Universe, cov)
+	return why == "" && fingerprint(effective) == fingerprint(j.Universe) && fingerprint(sample) == fingerprint(j.Config.Sample), nil
 }

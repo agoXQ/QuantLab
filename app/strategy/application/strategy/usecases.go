@@ -101,7 +101,7 @@ func (s *service) List(ctx context.Context, q ListQuery) ([]*domstrategy.Strateg
 		limit = 50
 	}
 	return s.deps.Strategies.List(ctx, domstrategy.ListQuery{
-		ExcludeArchived: q.ExcludeArchived, BeforeID: q.BeforeID,
+		ForwardOnly: q.ForwardOnly, ExcludeArchived: q.ExcludeArchived || q.ForwardOnly, BeforeID: q.BeforeID,
 		AuthorID:   q.AuthorID,
 		Status:     q.Status,
 		Visibility: q.Visibility,

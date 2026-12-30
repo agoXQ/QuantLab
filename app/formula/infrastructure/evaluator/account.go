@@ -6,6 +6,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/formula/domain/ast"
@@ -14,6 +15,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/formula/domain/series"
 	"github.com/agoXQ/QuantLab/app/market/domain/accountdata"
 	marketingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 type accountEvaluation struct {
@@ -26,6 +28,7 @@ type accountEvaluation struct {
 	universe []string
 	aliases  map[string]string
 	data     map[string]*accountIndex
+	fixed    *accountIndex
 }
 
 func needsAccountData(root ast.Node) bool {
@@ -62,6 +65,20 @@ func needsAccountBlocks(root ast.Node) bool {
 
 func newAccountEvaluation(ctx context.Context, deps domain.DataPort, req domain.Request, bars map[string][]series.Bar) *accountEvaluation {
 	state := accountQuery(ctx, deps, req)
+	if source, ok := deps.(interface{ FixedAccountData() *accountdata.Data }); ok {
+		if snapshot := source.FixedAccountData(); snapshot != nil {
+			build := sync.OnceValue(func() *accountIndex { return indexAccount(snapshot) })
+			if cache, _ := replaydata.Attempt(ctx); cache != nil {
+				type indexKey struct{ data *accountdata.Data }
+				v, _ := cache.LoadOrStore(indexKey{snapshot}, build)
+				build = v.(func() *accountIndex)
+			}
+			state.fixed = build()
+			if r := replaydata.Get(ctx); r != nil && r.Extended != nil {
+				state.aliases = r.Extended.Aliases
+			}
+		}
+	}
 	for _, code := range req.Universe {
 		for _, day := range securityDays(tailBars(bars[code], req.LookbackBars)) {
 			state.addDay(day)
@@ -139,12 +156,16 @@ func (a *accountEvaluation) load() error {
 		}
 		index := indexes[snapshot]
 		if index == nil {
-			index = &accountIndex{markers: snapshot.Markers, portfolios: indexAccountGroups(snapshot.Portfolios), blocks: indexAccountGroups(snapshot.Blocks), members: snapshot.Blocks}
+			index = indexAccount(snapshot)
 			indexes[snapshot] = index
 		}
 		a.data[key] = index
 	}
 	return nil
+}
+
+func indexAccount(snapshot *accountdata.Data) *accountIndex {
+	return &accountIndex{markers: snapshot.Markers, portfolios: indexAccountGroups(snapshot.Portfolios), blocks: indexAccountGroups(snapshot.Blocks), members: snapshot.Blocks}
 }
 
 type accountIndex struct {
@@ -185,8 +206,10 @@ func (a *accountEvaluation) code(raw string) string {
 }
 
 func (e *evaluator) evalAccount(c *stockContext, call *ast.FunctionCall) (value, error) {
-	if err := c.account.load(); err != nil {
-		return value{}, err
+	if c.account.fixed == nil {
+		if err := c.account.load(); err != nil {
+			return value{}, err
+		}
 	}
 	days := securityDays(c.bars)
 	last := len(days) - 1
@@ -198,7 +221,10 @@ func (e *evaluator) evalAccount(c *stockContext, call *ast.FunctionCall) (value,
 		if err := c.account.ctx.Err(); err != nil {
 			return value{}, err
 		}
-		data := c.account.data[marketDay(day, c.account.anchor)]
+		data := c.account.fixed
+		if data == nil {
+			data = c.account.data[marketDay(day, c.account.anchor)]
+		}
 		if data == nil || !strings.Contains(code, ".") {
 			numbers[i] = math.NaN()
 			continue

@@ -3,6 +3,7 @@ package forward
 import (
 	"bytes"
 	"context"
+	"errors"
 	"log"
 	"strings"
 	"testing"
@@ -40,7 +41,7 @@ func TestPrepareReuse(t *testing.T) {
 		t.Errorf("want one analysis and two calendar reads, got %d %d", n, days)
 	}
 	rev = "2"
-	if _, e := s.Call(ctx, 7, "create", "new", p); e != Conflict || n != 2 {
+	if _, e := s.Call(ctx, 7, "create", "new", p); !errors.Is(e, Conflict) || n != 2 {
 		t.Fatal("revision not rechecked", e, n)
 	}
 	if _, e := s.Call(ctx, 9, "preview", "", p); e == nil {
@@ -108,7 +109,7 @@ func TestConcurrentCommandAndRollback(t *testing.T) {
 		t.Fatal(n, e)
 	}
 	p["capital"] = "5000"
-	if _, e = s.Call(ctx, 7, "create", "key", p); e != Conflict {
+	if _, e = s.Call(ctx, 7, "create", "key", p); !errors.Is(e, Conflict) {
 		t.Fatal(e)
 	}
 }
@@ -132,7 +133,7 @@ func TestSeasonChangedDuringPreparation(t *testing.T) {
 	}
 	c, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	if _, e = s.Call(c, 7, "create", "season", p); e != Conflict {
+	if _, e = s.Call(c, 7, "create", "season", p); !errors.Is(e, Conflict) {
 		t.Fatal(e)
 	}
 }
@@ -190,7 +191,7 @@ func TestCachedOwnershipAndCalendar(t *testing.T) {
 	p["digest"] = v["digest"]
 	old := s.Days
 	s.Days = func(c context.Context, d time.Time) ([]time.Time, error) { return old(c, d.AddDate(0, 0, 3)) }
-	if _, e = s.Call(ctx, 7, "create", "calendar", p); e != Conflict || r.reads != 2 {
+	if _, e = s.Call(ctx, 7, "create", "calendar", p); !errors.Is(e, Conflict) || r.reads != 2 {
 		t.Fatal("stale calendar", e, r.reads)
 	}
 }

@@ -32,7 +32,7 @@ func TestVerifiedHistorySQL(t *testing.T) {
 
 	execute(`
  CREATE SCHEMA market_ingest;
- CREATE TABLE market_ingest.daily_revision(id bigint,source text,dataset text,trade_date date,visible_at timestamptz,withdrawn boolean);
+ CREATE TABLE market_ingest.daily_revision(id bigint,source text,dataset text,trade_date date,visible_at timestamptz,withdrawn boolean,revision_scope text default 'full');
  CREATE TABLE market_ingest.daily_revision_row(revision_id bigint,object_code text,payload jsonb);
  CREATE TEMP TABLE security(id bigint,stock_code text,listing_date date,delisting_date date,exchange text,asset_type text);
  CREATE TEMP TABLE trading_calendar(trade_date date,is_open bool);
@@ -48,7 +48,7 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	j.Range.End = j.Range.Start.AddDate(0, 0, 1)
 	run := func(want string) {
 		t.Helper()
-		r, reason, err := PrepareSnapshot(t.Context(), db, j, "none")
+		r, reason, err := legacySnapshot(t.Context(), db, j, "none")
 		if err != nil || reason != want || r.Ready != (want == "") {
 			t.Fatalf("%s: %+v %s %v", j.Formula, r, reason, err)
 		}
@@ -58,6 +58,16 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	if err != nil || !cov.Ready || cov.WarmupStart != "2025-01-01" {
 		t.Fatalf("%+v %v", cov, err)
 	}
+	missing := *j
+	missing.Formula = "RANK(ROUND2(C,2))>0"
+	missing.Config = job.Config{}
+	missing.Universe = []string{"000300", "000999"}
+	if _, why := PrepareResearch(t.Context(), &missing, "none"); why != "" {
+		t.Fatal(why)
+	}
+	if v, err := market.CheckResearchCoverage(t.Context(), db, Coverage(&missing)); err != nil || v.Ready {
+		t.Fatalf("incomplete pool: %+v %v", v, err)
+	}
 	execute("update market_bar set close_price=100 where trade_date='2025-01-02'")
 	next, err := market.CheckResearchCoverage(t.Context(), db, Coverage(j))
 	if err != nil || next.Fingerprint == cov.Fingerprint {
@@ -65,6 +75,31 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	}
 	execute("update security set listing_date=null")
 	run("DEPENDENCY_UNVERIFIED")
+	execute(`create table market_ingest.security_reference(source text,dataset text,ts_code text,list_date date);
+ insert into market_ingest.security_reference values
+ ('daoshare','stock_basic','000300.SH','2025-01-03'),
+ ('daoshare','etf_basic','000300.SZ','2025-01-04'),
+ ('other','stock_basic','000300.SZ','2025-01-05')`)
+	run("DEPENDENCY_UNVERIFIED")
+	execute(`create schema bao_history_v1; create table bao_history_v1.listings(symbol text,ipo date);
+ insert into bao_history_v1.listings values ('sz.000300','2025-01-03')`)
+	run("")
+	if j.Config.ReplayData.HistoryStart["000300"] != "2025-01-03" {
+		t.Fatal("missing qualified IPO fallback")
+	}
+	execute(`update security set listing_date='2025-01-02';
+ insert into market_ingest.security_reference values ('daoshare','stock_basic','000300.SZ','2025-01-01'),('daoshare','stock_basic','000300.SZ','2025-01-01')`)
+	run("")
+	if j.Config.ReplayData.HistoryStart["000300"] != "2025-01-01" {
+		t.Fatal("stock_basic must take precedence")
+	}
+	execute("insert into market_ingest.security_reference values ('daoshare','stock_basic','000300.SZ','2025-01-02')")
+	run("DEPENDENCY_UNVERIFIED")
+	execute("update market_ingest.security_reference set list_date='2025-01-13'")
+	run("DEPENDENCY_UNVERIFIED")
+	execute("drop schema bao_history_v1 cascade; update security set listing_date=null; update market_ingest.security_reference set list_date='2025-01-01'; update market_bar set volume=0 where trade_date='2025-01-01'")
+	run("DEPENDENCY_UNVERIFIED")
+	execute("update market_bar set volume=100 where trade_date='2025-01-01'")
 	j.Config = job.Config{}
 	j.Formula = "INDEX_CLOSE('000300')>0"
 	run("")
@@ -109,7 +144,7 @@ func TestVerifiedHistorySQL(t *testing.T) {
 	j.DailySnapshotID = "13"
 	run("")
 	j.Config = job.Config{}
-	execute("update security set listing_date='2025-01-01'")
+	execute("update security set listing_date=null")
 	j.Formula = "SECURITY('000300.SZ',CLOSE)>0"
 	run("")
 	if got := j.Config.ReplayData.References["equity:000300.SZ"]["2025-01-11"]; got != 101 {

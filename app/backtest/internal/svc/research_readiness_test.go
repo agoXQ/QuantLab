@@ -18,7 +18,7 @@ func TestResearchRuleReadiness(t *testing.T) {
 	if !strings.Contains(string(b), "dependency_digest") {
 		t.Error("missing frozen dependency_digest")
 	}
-	j.Config.TradingPlan = &tradingplan.Plan{TrimSteps: []*tradingplan.Step{{Expression: "FILTER(CLOSE>OPEN,3)"}}}
+	j.Config.TradingPlan = &tradingplan.Plan{TrimSteps: []*tradingplan.Step{{Expression: "EMA(CLOSE,3)"}}}
 	before := j.Config.DependencyDigest
 	report, r := PrepareResearch(t.Context(), j, "")
 	if report.Ready || len(report.Issues) != 1 || report.Issues[0].Reason != "STATE_HISTORY_REQUIRED" || report.Issues[0].Rule != "trading_plan.trim_steps[0].expression" || j.Config.DependencyDigest != before {

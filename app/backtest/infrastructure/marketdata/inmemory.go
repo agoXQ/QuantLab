@@ -62,17 +62,16 @@ func (m *InMemory) LoadBars(_ context.Context, req dommarket.BarsRequest) (map[s
 			out[code] = nil
 			continue
 		}
-		filtered := bars[:0:0]
-		for _, b := range bars {
-			if !req.Range.Start.IsZero() && b.TradeDate.Before(req.Range.Start) {
-				continue
-			}
-			if !req.Range.End.IsZero() && b.TradeDate.After(req.Range.End) {
-				continue
-			}
-			filtered = append(filtered, b)
+		// SetBars stores sorted rows. Copy only the inclusive window.
+		first, last := 0, len(bars)
+		if !req.Range.Start.IsZero() {
+			first = sort.Search(len(bars), func(i int) bool { return !bars[i].TradeDate.Before(req.Range.Start) })
 		}
-		out[code] = filtered
+		if !req.Range.End.IsZero() {
+			last = sort.Search(len(bars), func(i int) bool { return bars[i].TradeDate.After(req.Range.End) })
+		}
+		out[code] = make([]dommarket.Bar, max(0, last-first))
+		copy(out[code], bars[first:])
 	}
 	return out, nil
 }

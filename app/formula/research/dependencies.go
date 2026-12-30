@@ -7,8 +7,11 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"math"
+	"os"
 	"slices"
 	"strings"
+	"time"
 
 	f "github.com/agoXQ/QuantLab/app/formula/application/formula"
 	"github.com/agoXQ/QuantLab/app/formula/domain/ast"
@@ -26,9 +29,36 @@ import (
 	"github.com/agoXQ/QuantLab/pkg/tradingplan"
 )
 
-const Version = "daily-dependencies-v2"
+// Read once so a request cannot straddle two capability versions.
+// The switch restricts new admissions only. Frozen jobs retain their inputs.
+var phaseOneEnabled = os.Getenv("QL_FORMULA_PHASE_ONE") != "off"
+
+// Version is shared by cursors, previews, forward analysis and signed jobs.
+var Version = func() string {
+	if !phaseOneEnabled {
+		return "daily-dependencies-v3-baseline"
+	}
+	if phaseThreeEnabled {
+		return "daily-dependencies-v8"
+	}
+	if phaseTwoEnabled {
+		return "daily-dependencies-v6-phase-two"
+	}
+	return "daily-dependencies-v3"
+}()
+
+func baseline(name string) bool {
+	switch name {
+	case "FILTER", "RANK", "PERCENT_RANK", "UNIVERSE_AVG", "INDEX_CLOSE", "SECURITY",
+		"MA", "REF", "HHV", "LLV", "CROSS", "SUM", "COUNT", "STD", "EVERY", "EXIST",
+		"IF", "MAX", "MIN", "ABS", "ROUND":
+		return true
+	}
+	return false
+}
 
 type Capability struct {
+	Hint      string `json:"backtest_hint,omitempty"`
 	Screening bool   `json:"supports_screening"`
 	Indicator bool   `json:"supports_indicator"`
 	Realtime  bool   `json:"supports_realtime"`
@@ -54,21 +84,58 @@ func CapabilityFor(name string) Capability {
 	case "INDEX_CLOSE", "SECURITY":
 		c.Backtest = true
 		c.Window = "common_sessions"
-	case "MA", "REF", "HHV", "LLV", "CROSS", "SUM", "COUNT", "STD", "EVERY", "EXIST":
-		c.Backtest = true
-		c.Window = "finite"
-	case "IF", "MAX", "MIN", "ABS", "ROUND":
+	case "IF", "ABS", "ACOS", "AMO", "ASIN", "ATAN", "BETWEEN", "CEILING", "CODE", "CODELIKE",
+		"CON2STR", "COS", "DATE", "DTPRICE", "EXP", "FINDSTR", "FLOOR", "FRACPART", "IFC", "IFN", "INTPART",
+		"ISVALID", "LN", "LOG", "MAX", "MAX6", "MIN", "MIN6", "POW", "RANGE", "REVERSE", "ROUND", "ROUND2",
+		"SIN", "SQRT", "STR2CON", "STRCAT", "STRCAT6", "STRCMP", "STRLEN", "STRSPACE", "SUBSTR", "TAN",
+		"TESTSKIP", "VAR2STR", "VARCAT", "VARCAT6", "ZTPRICE":
 		c.Backtest = true
 		c.Window = "arguments"
 	default:
+		if w := windows[name]; w != point {
+			c.Backtest = true
+			c.Window = "finite"
+			c.Requires = "bounded_window"
+			if w == dateReference {
+				c.Window = "calendar"
+				c.Requires = "fixed_date_and_range"
+			}
+		}
 		if fn.IsFutureReference(name) {
 			c.Future = true
 			c.Screening = false
 			c.Indicator = false
 		}
-		if c.Stateful {
+		if c.Stateful && !c.Backtest {
 			c.Window = "state_history"
 		}
+	}
+	if phaseTwoEnabled && fn.ReplayHistory(name) {
+		c.Backtest = true
+		c.Stateful = true
+		c.Window = "state_history"
+		c.Requires = "verified_listing_history"
+	}
+	if phaseTwoEnabled && evidenceCall(name) || phaseThreeEnabled && extendedCall(name) {
+		c.Backtest = true
+		c.Window = "as_of_snapshot"
+		c.Requires = "verified_daily_inputs"
+	}
+	if name == "FILTER" {
+		c.Window = "run_start"
+		c.Requires = "run_start_v1"
+	}
+	if hint := admissionHint(name); hint != "" {
+		c.Hint = hint
+		if !partial(name) {
+			c.Backtest = false
+			c.Hint += "。核验并发布后请重新预检"
+		}
+	}
+	if !phaseOneEnabled && !baseline(name) {
+		c.Backtest = false
+		c.Requires = ""
+		c.Window = "unverified"
 	}
 	return c
 }
@@ -89,12 +156,23 @@ func Rules(selection, buy, sell, risk, rebalance, position, ranking string, p *t
 }
 
 type Issue struct {
+	Deferred bool   `json:"-"` // Internal admission decision. Wire reason stays DEPENDENCY_UNVERIFIED.
+	Detail   string `json:"detail,omitempty"`
 	Rule     string `json:"rule"`
 	Function string `json:"function,omitempty"`
 	Position string `json:"position"`
 	Reason   string `json:"reason"`
 }
+type DependencyWindow struct {
+	Start  string `json:"start"`
+	End    string `json:"end"`
+	Reason string `json:"reason,omitempty"`
+}
 type Report struct {
+	FilterBars int                `json:"filter_bars,omitempty"`
+	RunFilter  bool               `json:"run_filter,omitempty"`
+	Windows    []DependencyWindow `json:"dependency_windows,omitempty"`
+
 	References []string `json:"references,omitempty"`
 	Ready      bool     `json:"backtest_ready"`
 	Version    string   `json:"capability_version"`
@@ -105,7 +183,42 @@ type Report struct {
 }
 
 func (r Report) AddTo(out map[string]any) {
+	if r.RunFilter {
+		out["filter_mode"] = "run_start_v1"
+	}
 	out["backtest_ready"] = r.Ready
+	if len(r.Windows) > 0 {
+		out["dependency_windows"] = r.Windows
+		found, gap := false, false
+		for _, w := range r.Windows {
+			if w.Reason == "UNCHECKED" {
+				out["diagnostics_incomplete"] = true
+				break
+			}
+			if w.Reason == "" && !found {
+				out["first_usable"] = w.Start
+				found = true
+			}
+			if w.Reason != "" && !gap {
+				out["first_gap"] = w.Start
+				gap = true
+			}
+		}
+	}
+	out["data_status"] = "pending"
+	for _, issue := range r.Issues {
+		if issue.Deferred {
+			out["data_status"] = "restricted"
+			break
+		}
+		if issue.Reason == "STATE_HISTORY_REQUIRED" && CapabilityFor(issue.Function).Backtest || issue.Reason == "DEPENDENCY_UNVERIFIED" && CapabilityFor(issue.Function).Requires == "verified_daily_inputs" {
+			continue
+		}
+		if issue.Reason != "DATE_RANGE_REQUIRED" {
+			out["data_status"] = "restricted"
+			break
+		}
+	}
 	out["capability_version"] = r.Version
 	out["dependency_digest"] = r.Digest
 	out["backtest_issues"] = r.Issues
@@ -117,7 +230,32 @@ func (r Report) AddTo(out map[string]any) {
 }
 
 func Analyze(ctx context.Context, profile string, rules []Rule) Report {
-	r := Report{Version: Version, Fields: []string{}, Issues: []Issue{}}
+	return AnalyzeThrough(ctx, profile, rules, time.Time{})
+}
+
+// AnalyzeThrough binds calendar references to the final decision date.
+// A zero end is a syntax-only preview and cannot certify date coverage.
+func AnalyzeThrough(ctx context.Context, profile string, rules []Rule, end time.Time) Report {
+	return analyzeVersion(ctx, profile, rules, end, Version)
+}
+
+// AnalyzeV7Through reproduces the retired evidence plan for offline comparisons.
+func AnalyzeV7Through(ctx context.Context, profile string, rules []Rule, end time.Time) Report {
+	return analyzeVersion(ctx, profile, rules, end, "daily-dependencies-v7")
+}
+
+// AnalyzeLegacyThrough is for revalidating previously signed, non-frozen
+// research jobs only. It does not grant admission to new requests.
+func AnalyzeLegacyThrough(ctx context.Context, profile string, rules []Rule, end time.Time) Report {
+	version := Version
+	if version == "daily-dependencies-v8" {
+		version = "daily-dependencies-v6"
+	}
+	return analyzeVersion(ctx, profile, rules, end, version)
+}
+
+func analyzeVersion(ctx context.Context, profile string, rules []Rule, end time.Time, version string) Report {
+	r := Report{Version: version, Fields: []string{}, Issues: []Issue{}}
 	ctx, err := formulaprofile.With(ctx, profile)
 	if err != nil {
 		r.Issues = append(r.Issues, Issue{Rule: "profile", Reason: "PROFILE_RETIRED"})
@@ -127,7 +265,7 @@ func Analyze(ctx context.Context, profile string, rules []Rule) Report {
 	compiler := f.WithDailyFieldsCapabilities(f.NewService(lexer.NewLexer(), parser.NewParser(funcs, vars), validator.NewValidator(funcs, vars), optimizer.NewOptimizer(), planner.NewPlanner(), funcs))
 	hash := sha256.New()
 	enc := json.NewEncoder(hash)
-	enc.Encode([]string{Version, profile})
+	enc.Encode([]string{version, profile})
 	for _, rule := range rules {
 		if strings.TrimSpace(rule.Text) == "" {
 			continue
@@ -151,31 +289,34 @@ func Analyze(ctx context.Context, profile string, rules []Rule) Report {
 			enc.Encode(rule)
 			continue
 		}
+		original := result.SourceAST
+		if original == nil {
+			original = result.AST
+		}
 		enc.Encode(rule.Path)
+		if err := enc.Encode(original); err != nil {
+			r.Issues = append(r.Issues, Issue{Rule: rule.Path, Reason: "FORMULA_INVALID"})
+			continue
+		}
 		if err := enc.Encode(result.AST); err != nil {
 			r.Issues = append(r.Issues, Issue{Rule: rule.Path, Reason: "FORMULA_INVALID"})
 			continue
 		}
-		a := analysis{report: &r, path: rule.Path, locals: map[string]bool{}, trading: func(name string) bool {
+		a := analysis{report: &r, path: rule.Path, end: end, locals: map[string]input{}, trading: func(name string) bool {
 			def, ok := vars.GetVariable(name)
 			return ok && def.Category == "TradingContext"
 		}}
-		before := len(r.Issues)
-		a.walk(result.AST, "root")
+
+		requirement := a.walk(original, "root")
+		if result.Valid && requirement.text {
+			a.reject("root", "", "TEXT_OUTPUT")
+		}
 		if !result.Valid {
 			a.reject("root", "", "FORMULA_INVALID")
 		}
-		if len(r.Issues) > before {
-			continue
-		}
-		n, ok := result.RequiredDailyBars()
-		switch {
 
-		case !ok || n > 10000:
-			a.reject("root", "", "DEPENDENCY_UNVERIFIED")
-		default:
-			r.Bars = max(r.Bars, n)
-		}
+		r.Bars = max(r.Bars, requirement.bars)
+		r.FilterBars = max(r.FilterBars, requirement.filterBars)
 	}
 	slices.Sort(r.Fields)
 	slices.Sort(r.References)
@@ -189,37 +330,62 @@ type analysis struct {
 	trading func(string) bool
 	report  *Report
 	path    string
-	locals  map[string]bool
+	locals  map[string]input
+	end     time.Time
 }
 
 func (a *analysis) reject(pos, name, reason string) {
-	a.report.Issues = append(a.report.Issues, Issue{a.path, name, pos, reason})
+	a.report.Issues = append(a.report.Issues, Issue{Rule: a.path, Function: name, Position: pos, Reason: reason})
 }
-func (a *analysis) walk(node ast.Node, pos string) {
+
+// Carry requirements through assignments without expanding shared subtrees.
+// Section inputs cannot themselves depend on rank or portfolio context.
+type input struct {
+	filterBars    int
+	bars          int
+	text          bool
+	sectionUnsafe bool
+}
+
+func (in *input) merge(other input) {
+	in.bars = max(in.bars, other.bars)
+	in.filterBars = max(in.filterBars, other.filterBars)
+	in.sectionUnsafe = in.sectionUnsafe || other.sectionUnsafe
+}
+func (a *analysis) walk(node ast.Node, pos string) (out input) {
+	out.bars = 1
 	switch n := node.(type) {
 	case *ast.Program:
 		for i, s := range n.Statements {
-			a.walk(s, fmt.Sprintf("%s[%d]", pos, i))
+			v := a.walk(s, fmt.Sprintf("%s[%d]", pos, i))
+			out.merge(v)
+			out.text = v.text
 		}
 	case *ast.Assignment:
-		a.walk(n.Value, pos+".value")
-		a.locals[strings.ToUpper(n.Name)] = true
+		out = a.walk(n.Value, pos+".value")
+		a.locals[strings.ToUpper(n.Name)] = out
 	case *ast.BinaryExpression:
-		a.walk(n.Left, pos+".left")
-		a.walk(n.Right, pos+".right")
+		out.merge(a.walk(n.Left, pos+".left"))
+		out.merge(a.walk(n.Right, pos+".right"))
 	case *ast.UnaryExpression:
-		a.walk(n.Operand, pos+".operand")
+		out.merge(a.walk(n.Operand, pos+".operand"))
 	case *ast.NumberLiteral, *ast.BoolLiteral:
+	case *ast.StringLiteral:
+		out.text = true
 	case *ast.Identifier:
 		name := strings.ToUpper(n.Name)
+		if name == "TRUE" || name == "FALSE" {
+			return
+		}
 		if a.trading(name) {
+			out.sectionUnsafe = true
 			if a.path != "sell" && a.path != "position" && a.path != "risk" && !strings.HasPrefix(a.path, "trading_plan.trim_steps[") {
 				a.reject(pos, name, "CONTEXT_NOT_ALLOWED")
 			}
 			return
 		}
-		if a.locals[name] {
-			return
+		if v, ok := a.locals[name]; ok {
+			return v
 		}
 		field := map[string]string{"CLOSE": "close", "C": "close", "OPEN": "open", "O": "open", "LOW": "low", "L": "low", "HIGH": "high", "H": "high", "VOL": "volume", "V": "volume", "VOLUME": "volume", "AMOUNT": "amount", "AMO": "amount"}[name]
 		if field == "" {
@@ -229,6 +395,13 @@ func (a *analysis) walk(node ast.Node, pos string) {
 		}
 	case *ast.FunctionCall:
 		name := strings.ToUpper(n.Name)
+		blocked := false
+		if a.report.Version != "daily-dependencies-v6" && a.report.Version != "daily-dependencies-v7" {
+			if hint := deferred(name, n.Args); hint != "" {
+				blocked = true
+				a.report.Issues = append(a.report.Issues, Issue{Rule: a.path, Function: name, Position: pos, Reason: "DEPENDENCY_UNVERIFIED", Deferred: true, Detail: hint})
+			}
+		}
 		if fn.IsReference(name) {
 			key, err := fn.ReferenceKey(n)
 			if err != nil {
@@ -240,26 +413,81 @@ func (a *analysis) walk(node ast.Node, pos string) {
 			}
 			return
 		}
+		if name == "AMO" && !slices.Contains(a.report.Fields, "amount") {
+			a.report.Fields = append(a.report.Fields, "amount")
+		}
+		before := len(a.report.Issues)
 		c := CapabilityFor(name)
 		switch {
-		case c.Future || (name == "REF" || name == "REFV") && len(n.Args) > 1 && negative(n.Args[1]):
+		case name == "FILTER" && a.report.Version != Version:
+			a.reject(pos, name, "STATE_HISTORY_REQUIRED")
+		case name == "FILTER":
+			out.filterBars = 1
+			a.report.RunFilter = true
+			if len(n.Args) != 2 {
+				a.reject(pos, name, "FORMULA_INVALID")
+			} else if v := optimizer.ConstantNumber(n.Args[1]); v == nil || v.Value < 0 || v.Value >= float64(math.MaxInt) || math.Trunc(v.Value) != v.Value {
+				a.reject(pos, name, "FORMULA_INVALID")
+			}
+		case c.Future:
 			a.reject(pos, name, "FUTURE_REFERENCE")
-		case c.Stateful:
+		case phaseThreeEnabled && extendedCall(name):
+			a.field("snapshot:extended:" + name)
+			a.reject(pos, name, "DEPENDENCY_UNVERIFIED")
+			switch name {
+			case "GETNAMEOFCODE", "STKNAME", "MAINBUSINESS", "TOKENWORD", "ZDBLOCK", "ZHBLOCK", "DYBLOCK", "HYBLOCK", "HYZSCODE", "GNBLOCK", "FGBLOCK", "ZSBLOCK", "GNBKZSCODE", "FGBKZSCODE":
+				out.text = true
+			}
+		case phaseTwoEnabled && evidenceCall(name):
+			a.evidence(n, pos, &out)
+		case c.Stateful && c.Window == "state_history" || phaseTwoEnabled && fullWindow(n):
 			a.reject(pos, name, "STATE_HISTORY_REQUIRED")
 		case !c.Backtest:
 			a.reject(pos, name, "DEPENDENCY_UNVERIFIED")
 		}
+		if blocked && len(a.report.Issues) == before+1 && a.report.Issues[before].Reason == "DEPENDENCY_UNVERIFIED" {
+			a.report.Issues = a.report.Issues[:before]
+		}
 		for i, arg := range n.Args {
-			a.walk(arg, fmt.Sprintf("%s.args[%d]", pos, i))
+			v := a.walk(arg, fmt.Sprintf("%s.args[%d]", pos, i))
+			out.merge(v)
+			if v.text && ((i == 0 && (name == "REF" || name == "REFV")) || (i > 0 && name == "IFC")) {
+				out.text = true
+			}
+		}
+		switch name {
+		case "STRCAT", "STRCAT6", "STRSPACE", "SUBSTR", "VARCAT", "VARCAT6", "VAR2STR", "CON2STR", "CODE":
+			out.text = true
+		}
+		if fn.IsSection(name) {
+			if out.sectionUnsafe {
+				a.reject(pos, name, "CONTEXT_NOT_ALLOWED")
+			}
+			out.sectionUnsafe = true
+		}
+		if len(a.report.Issues) == before || windows[name] != point && !fullWindow(n) {
+			extra, reason := windows[name].extra(n.Args, a.end)
+			if reason != "" {
+				a.reject(pos, name, reason)
+			} else if out.bars+extra > maxBars {
+				a.reject(pos, name, "DEPENDENCY_UNVERIFIED")
+			} else {
+				out.bars += extra
+				if out.filterBars > 0 {
+					out.filterBars += extra
+				}
+			}
 		}
 	default:
 		a.reject(pos, "", "DEPENDENCY_UNVERIFIED")
 	}
+	return out
 }
 func negative(node ast.Node) bool {
-	switch v := node.(type) {
-	case *ast.NumberLiteral:
+	if v := optimizer.ConstantNumber(node); v != nil {
 		return v.Value < 0
+	}
+	switch v := node.(type) {
 	case *ast.UnaryExpression:
 		return v.Operator == "-"
 	}

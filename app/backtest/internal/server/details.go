@@ -19,7 +19,7 @@ import (
 // facts, never strategy text or arbitrary nested payloads.
 var projections = map[string]string{
 	"orders": `SELECT (submitted_at AT TIME ZONE 'Asia/Shanghai')::date AS day,id k,stock_code symbol,
- jsonb_build_object('order_id',id::text,'side',side,'quantity',quantity,'status',status,'reason',reason,'limit_price',limit_price,'filled_price',filled_price,'filled_qty',filled_qty) body FROM backtest_order WHERE job_id=$1`,
+ jsonb_build_object('order_id',id::text,'side',side,'quantity',quantity,'status',status,'reason',reason,'limit_price',limit_price,'filled_price',filled_price,'filled_qty',filled_qty) || CASE WHEN settlement IS NULL THEN '{}'::jsonb ELSE jsonb_build_object('settlement',settlement) END body FROM backtest_order WHERE job_id=$1`,
 	"trades": `WITH signed AS (
  SELECT *, (trade_time AT TIME ZONE 'Asia/Shanghai')::date AS day,
  CASE side WHEN 'BUY' THEN quantity WHEN 'SELL' THEN -quantity END AS shares

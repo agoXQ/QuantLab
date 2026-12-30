@@ -11,6 +11,7 @@ type CompanyPoint struct {
 }
 
 type CompanyQuery struct {
+	MergedEvents             bool
 	Points                   []CompanyPoint
 	Reports, Events, Factors bool
 	IncludeEarlierEvents     bool
@@ -33,6 +34,7 @@ type DividendRevision struct {
 }
 
 type Dividend struct {
+	Unresolved  bool `json:",omitempty"`
 	Stock, Cash float64
 }
 

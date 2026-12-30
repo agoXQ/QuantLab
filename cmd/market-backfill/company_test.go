@@ -55,6 +55,7 @@ func TestCompanyProviderContracts(t *testing.T) {
 				data.Items = [][]any{
 					{"600000.SH", "20241231", "预案", nil, nil, nil, nil, nil, "20250417", "20250418", nil},
 					{"200726.SZ", "20241231", "实施", nil, nil, nil, 0.4, 0.5, "20250422", "20250418", "20250410"},
+					{"201872.SZ", "20241231", "实施", nil, nil, nil, 0.4, 0.5, "20250422", "20250418", "20250410"},
 					{"600000.SH", "20241231", "实施", nil, 0.2, 0.3, 0.4, 0.5, "20250417", "20250418", "20250410"},
 					{"600000.SH", "20241231", "实施", nil, 0.2, 0.3, 0.4, 0.5, "20250417", "20250418", "20250409"},
 				}
@@ -101,6 +102,10 @@ func TestCompanyProviderContracts(t *testing.T) {
 	if empty, err := provider.exDividends(ctx, end.AddDate(0, 0, 3)); err != nil || len(empty) != 0 {
 		t.Fatalf("valid empty dividend day returned %v (%v)", empty, err)
 	}
+	merged, mergeErr := provider.onDay(ctx, "dividend_v2", end.AddDate(0, 0, 6))
+	if mergeErr != nil || len(merged) != 1 || merged[0]["unresolved"] != true || merged[0]["cash_per_share"] != nil {
+		t.Errorf("conflict must remain scoped to issuer: %v %v", merged, mergeErr)
+	}
 	for _, offset := range []int{4, 5, 6} {
 		if empty, err := provider.exDividends(ctx, end.AddDate(0, 0, offset)); err == nil || len(empty) != 0 {
 			t.Fatalf("invalid dividend response published on offset %d: %v (%v)", offset, empty, err)
@@ -109,5 +114,45 @@ func TestCompanyProviderContracts(t *testing.T) {
 	factors, err := provider.onDay(ctx, "adj_factor", end)
 	if err != nil || len(factors) != 1 || factors[0]["adj_factor"] != 3.5 {
 		t.Fatalf("unexpected daily adjustment factors: %v (%v)", factors, err)
+	}
+}
+
+func TestEntitlementOrder(t *testing.T) {
+	merge := func(values ...float64) map[string]any {
+		events := map[string]map[string]any{}
+		for _, v := range values {
+			row := map[string]any{"ts_code": "000001.SZ", "record_date": "2024-06-18", "imp_ann_date": "2024-06-11", "stock_per_share": 0.0, "cash_per_share": v}
+			mergeEntitlement(events, "000001.SZ", row, nil)
+		}
+		return events["000001.SZ"]
+	}
+	if !reflect.DeepEqual(merge(4.553, 2.24), merge(2.24, 4.553, 2.24)) {
+		t.Error("unstable conflict on replay")
+	}
+	for _, cash := range []float64{0.03, 0.18, 4.553} {
+		e := merge(cash, cash)
+		if e["cash_per_share"] != cash || len(e["evidence"].([]map[string]any)) != 1 {
+			t.Error("repeated entitlement", cash)
+		}
+	}
+}
+
+func TestSectorConflictingCategory(t *testing.T) {
+	cl, err := tushare.NewClient("fixture", tushare.WithHTTPClient(&http.Client{Transport: fixtureTransport(func(r *http.Request) (*http.Response, error) {
+		var req tushare.Request
+		if e := json.NewDecoder(r.Body).Decode(&req); e != nil {
+			return nil, e
+		}
+		data := tushare.ResponseData{Fields: strings.Split(req.Fields, ","), Items: [][]any{{"BK0989.DC", "20250627", "储能", req.Params["idx_type"], 123, 224}}}
+		raw, e := json.Marshal(tushare.Response{Data: data})
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(bytes.NewReader(raw))}, e
+	})}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	day, _ := time.Parse(time.DateOnly, "2025-06-27")
+	rows, e := (source{client: cl}).onDay(t.Context(), "dc_index", day)
+	if e == nil || len(rows) != 0 {
+		t.Fatal("conflicting sector identities accepted", rows, e)
 	}
 }

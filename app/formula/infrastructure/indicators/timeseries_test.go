@@ -40,3 +40,13 @@ func TestRefRejectsNegativePerBarOffset(t *testing.T) {
 		t.Fatal("expected future offset to be rejected")
 	}
 }
+
+func TestRollingStdFlatAndSmallSpread(t *testing.T) {
+	s := series.FromValues([]float64{4.9, 4.9, 4.9, math.NaN(), 1000000000, 1000000001, 1000000002})
+	got := rollingStd(s, 3)
+	for i, want := range []float64{math.NaN(), math.NaN(), 0, math.NaN(), math.NaN(), math.NaN(), 1} {
+		if v := got.At(i); v != want && !(math.IsNaN(v) && math.IsNaN(want)) {
+			t.Errorf("index %d got %g want %g", i, v, want)
+		}
+	}
+}

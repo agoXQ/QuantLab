@@ -216,7 +216,7 @@ func TestAsync_CancelInterruptsInFlightFormula(t *testing.T) {
 	waiting := waitingExecutor{started: make(chan struct{})}
 	fx.deps.Executor = waiting
 	fx.svc = appBacktest.NewService(fx.deps)
-	created, err := fx.svc.Create(ctxBg(), appBacktest.CreateBacktestRequest{UserID: 1, Formula: "HORCALC('样本',103,0,2)>0",
+	created, err := seedFrozenJob(fx, appBacktest.CreateBacktestRequest{UserID: 1, Formula: "HORCALC('样本',103,0,2)>0",
 		FormulaProfile: "tdx_daily_v1", Universe: []string{"000001"}, InitialCapital: 100000, Range: valueobject.DateRange{Start: start, End: end}})
 	if err != nil {
 		t.Fatal(err)

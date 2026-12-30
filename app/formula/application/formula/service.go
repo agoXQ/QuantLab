@@ -20,6 +20,9 @@ import (
 
 // CompileResult contains the full result of compiling a formula.
 type CompileResult struct {
+	// SourceAST retains branches removed by optimization for dependency checks.
+	// Cached execution plans need only AST; analysis uses the uncached compiler.
+	SourceAST domainAST.Node                `json:"-"`
 	AST       domainAST.Node                `json:"-"`
 	Plan      *domainCompiler.ExecutionPlan `json:"plan"`
 	Valid     bool                          `json:"valid"`
@@ -150,9 +153,10 @@ func (s *service) Compile(ctx context.Context, formula string) (*CompileResult, 
 	}
 
 	return &CompileResult{
-		AST:   optimized,
-		Plan:  plan,
-		Valid: true,
+		SourceAST: node,
+		AST:       optimized,
+		Plan:      plan,
+		Valid:     true,
 	}, nil
 }
 

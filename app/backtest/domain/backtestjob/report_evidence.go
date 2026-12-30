@@ -17,6 +17,7 @@ type ReportEvidence struct {
 	OpeningDigest string                 `json:"opening_digest,omitempty"`
 	History       *replaydata.History    `json:"history,omitempty"`
 	Retired       *replaydata.Retirement `json:"retired,omitempty"`
+	IndexRanges   map[string]IndexRange  `json:"index_ranges,omitempty"`
 	IndexDigest   string                 `json:"index_digest,omitempty"`
 	Checksum      string                 `json:"checksum,omitempty"`
 }
@@ -44,6 +45,7 @@ func (c Config) ProjectEvidence() *ReportEvidence {
 	}
 	if r := c.ReplayData; r != nil && len(r.IndexEvidence) > 0 {
 		p.IndexDigest = evidenceDigest(r.IndexEvidence)
+		p.IndexRanges = IndexSummary(r.IndexEvidence)
 	}
 	p.Checksum = evidenceDigest(p)
 	return p
@@ -61,5 +63,38 @@ func (c Config) EvidenceValid() bool {
 	if sum == "" || sum != evidenceDigest(&p) {
 		return false
 	}
-	return c.Sessions == nil && c.ReplayData == nil || sum == c.ProjectEvidence().Checksum
+	if c.Sessions == nil && c.ReplayData == nil {
+		return true
+	}
+	expected := c.ProjectEvidence()
+	if p.IndexRanges == nil && expected.IndexRanges != nil {
+		// Older projections sealed only the index digest.
+		expected.IndexRanges = nil
+		expected.Checksum = ""
+		return sum == evidenceDigest(expected)
+	}
+	return sum == expected.Checksum
+}
+
+type IndexRange struct {
+	From    string `json:"from"`
+	Through string `json:"through"`
+	Points  int    `json:"points"`
+}
+
+func IndexSummary(proof map[string]map[string]int64) map[string]IndexRange {
+	out := map[string]IndexRange{}
+	for field, dates := range proof {
+		var start, end string
+		for d := range dates {
+			if start == "" || d < start {
+				start = d
+			}
+			end = max(d, end)
+		}
+		if len(dates) > 0 {
+			out[field] = IndexRange{start, end, len(dates)}
+		}
+	}
+	return out
 }

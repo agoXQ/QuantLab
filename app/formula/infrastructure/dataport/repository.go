@@ -33,6 +33,7 @@ type RepositoryDataPort struct {
 	versions      dataversion.Repository
 	adjuster      domainAdj.Adjuster
 	dailyFieldsDB *sql.DB
+	replayReader  PublishedReader
 
 	// Adjustment defaults to AdjustmentPre to match the Market Data service
 	// default; callers can override per RepositoryDataPort instance.

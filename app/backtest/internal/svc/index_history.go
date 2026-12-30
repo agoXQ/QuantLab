@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-const IndexWarning = "研究模式使用事后双源核实的同日指数收盘价，仅适用于收盘后信号，不证明当日15:00已发布。"
+const IndexWarning = "研究模式使用事后双源核实的同日指数行情，仅适用于收盘后信号，不证明当日15:00已发布。"
 
 func reconstructIndex(ctx context.Context, db snapshotReader, frontier int64, code string, q map[string]float64, ex map[string]string) (map[string]int64, error) {
 	var dates, early []string

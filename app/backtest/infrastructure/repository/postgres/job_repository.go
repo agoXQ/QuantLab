@@ -105,12 +105,13 @@ func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob
 			started_at    = $5,
 			finished_at   = $6,
 			progress      = $7
-		WHERE id = $1 AND (NOT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=$1)
+		WHERE id = $1 AND (NOT $9 OR status='RUNNING') AND (NOT EXISTS(SELECT FROM backtest_dispatch WHERE job_id=$1)
  OR ($2='CANCELLED' AND status IN ('CREATED','QUEUED','RUNNING'))
  OR (status='RUNNING' AND $2 IN ('FAILED','RUNNING','COMPLETED') AND EXISTS(
  SELECT FROM backtest_dispatch WHERE job_id=$1 AND generation=$8 AND lease_until>clock_timestamp())))`
 	db := writer(r.db)
-	if job.Generation > 0 && job.Status == valueobject.JobStatusCompleted {
+	terminalBatch := (job.Generation > 0 || job.Config.SettlementVersion != "") && job.Status == valueobject.JobStatusCompleted
+	if terminalBatch {
 		if _, ok := ctx.Value(outputKey{}).(*sql.Tx); !ok {
 			return bterr.ErrInvalidStateTransition
 		}
@@ -123,7 +124,7 @@ func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob
 		cfgJSON,
 		job.StartedAt,
 		job.FinishedAt,
-		job.Progress, job.Generation,
+		job.Progress, job.Generation, terminalBatch,
 	)
 	if err != nil {
 		return fmt.Errorf("update backtest_job: %w", err)
@@ -132,7 +133,7 @@ func (r *JobRepository) Update(ctx context.Context, job *backtestjob.BacktestJob
 	if n == 0 {
 		return bterr.ErrJobNotFound
 	}
-	if job.Generation > 0 && job.Status == valueobject.JobStatusCompleted {
+	if terminalBatch {
 		return ctx.Value(outputKey{}).(*sql.Tx).Commit()
 	}
 	return nil
@@ -351,4 +352,38 @@ func (r *JobRepository) Checkpoint(ctx context.Context, j *backtestjob.BacktestJ
  progress=least(0.99,greatest(j.progress,$4)) FROM backtest_dispatch d WHERE j.id=$1 AND d.job_id=j.id
  AND j.status='RUNNING' AND d.generation=$2 AND d.lease_until>clock_timestamp()`, j.ID, j.Generation, raw, j.Progress)
 	return err
+}
+
+// PollOutput reads committed cancellation on the existing READ COMMITTED
+// transaction. A separate progress write must never wait for that connection
+// or hold a row lock in the output transaction.
+func (r *JobRepository) PollOutput(ctx context.Context, j *backtestjob.BacktestJob, progress float64) (bool, error) {
+	tx, ok := ctx.Value(outputKey{}).(*sql.Tx)
+	if !ok {
+		return false, bterr.ErrInvalidStateTransition
+	}
+	var status string
+	if err := tx.QueryRowContext(ctx, "select status from backtest_job where id=$1", j.ID).Scan(&status); err != nil {
+		return false, err
+	}
+	if status == string(valueobject.JobStatusCancelled) {
+		return true, nil
+	}
+	if progress <= j.Progress {
+		return false, nil
+	}
+	j.Progress = progress
+	stats := r.db.Stats()
+	if stats.MaxOpenConnections > 0 && stats.InUse >= stats.MaxOpenConnections {
+		return false, nil
+	}
+	short, cancel := context.WithTimeout(ctx, 250*time.Millisecond)
+	defer cancel()
+	if j.Generation > 0 {
+		_ = r.Checkpoint(short, j)
+	} else {
+		_, _ = r.db.ExecContext(short, `update backtest_job set progress=greatest(progress,$2)
+ where id=$1 and status='RUNNING' and not exists(select from backtest_dispatch where job_id=$1)`, j.ID, progress)
+	}
+	return false, nil
 }

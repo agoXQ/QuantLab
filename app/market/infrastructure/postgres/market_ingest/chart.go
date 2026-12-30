@@ -189,12 +189,18 @@ const relativeJoin = `
  with base as (select trade_date d from market_ingest.session where source='daoshare' and is_open and trade_date<=p.day order by trade_date desc offset 20 limit 1),
  membership as (
  select max(payload->>'l1_code') code from market_ingest.daily_revision_row
- where object_code=$1 and revision_id=(select id from market_ingest.daily_revision where source='daoshare' and dataset='index_member_all' and trade_date<=p.day and visible_at<(p.day+1)::timestamp at time zone 'Asia/Shanghai' and not withdrawn order by visible_at desc,id desc limit 1)
+ where object_code=$1 and revision_id=(select case when not withdrawn and revision_scope='full' then id end from market_ingest.daily_revision where source='daoshare' and dataset='index_member_all' and trade_date<=p.day and visible_at<(p.day+1)::timestamp at time zone 'Asia/Shanghai' order by visible_at desc,id desc limit 1)
  and (payload->>'in_date')::date<=p.day and coalesce(nullif(payload->>'out_date','')::date,'infinity'::date)>p.day having count(distinct payload->>'l1_code')=1),
  prices as (
  select dp.close stock,ix.close bench,
- (select (o.payload->>'adj_factor')::numeric from market_ingest.daily_revision r join market_ingest.daily_revision_row o on o.revision_id=r.id and o.object_code=$1 where r.source='daoshare' and r.dataset='adj_factor' and r.trade_date=x.d and not r.withdrawn order by r.visible_at desc,r.id desc limit 1) factor,
- (select (o.payload->>'close')::numeric from market_ingest.daily_revision r join market_ingest.daily_revision_row o on o.revision_id=r.id and o.object_code=membership.code where r.source='daoshare' and r.dataset='sw_daily' and r.trade_date=x.d and not r.withdrawn order by r.visible_at desc,r.id desc limit 1) sw,x.d
+ (select (o.payload->>'adj_factor')::numeric from market_ingest.daily_revision_row o where o.object_code=$1 and o.revision_id=(
+ select case when not withdrawn and revision_scope='full' then id end from market_ingest.daily_revision
+ where source='daoshare' and dataset='adj_factor' and trade_date=x.d and visible_at<(p.day+1)::timestamp at time zone 'Asia/Shanghai'
+ order by visible_at desc,id desc limit 1)) factor,
+ (select (o.payload->>'close')::numeric from market_ingest.daily_revision_row o where o.object_code=membership.code and o.revision_id=(
+ select case when not withdrawn and revision_scope='full' then id end from market_ingest.daily_revision
+ where source='daoshare' and dataset='sw_daily' and trade_date=x.d and visible_at<(p.day+1)::timestamp at time zone 'Asia/Shanghai'
+ order by visible_at desc,id desc limit 1)) sw,x.d
  from (select d from base union all select p.day) x left join membership on true
  join market_ingest.daily_price dp on dp.source='daoshare' and dp.dataset='daily' and dp.ts_code=$1 and dp.trade_date=x.d
  left join market_ingest.daily_price ix on ix.source='daoshare' and ix.dataset='index_daily' and ix.ts_code='000300.SH' and ix.trade_date=x.d)

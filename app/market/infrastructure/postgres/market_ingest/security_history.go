@@ -2,7 +2,6 @@ package marketingest
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"time"
@@ -27,6 +26,8 @@ func (s *Store) SaveNameHistory(ctx context.Context, from, to time.Time, byAnnou
 			}
 		}
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err
@@ -67,7 +68,9 @@ type SecurityNameQuery struct {
 
 // SecurityNames resolves each point against the visible revisions of the
 // announcement partitions. A newer replacement can remove a previous event.
-func SecurityNames(ctx context.Context, db *sql.DB, source string, snapshot int64, queries []SecurityNameQuery) (map[int]string, error) {
+// A visible catalogue can attest a listed name only on its snapshot day.
+// The listing interval below independently excludes pre-IPO and delisted names.
+func SecurityNames(ctx context.Context, db ObservationReader, source string, snapshot int64, queries []SecurityNameQuery) (map[int]string, error) {
 	codes := make([]string, len(queries))
 	dates := make([]string, len(queries))
 	cutoffs := make([]time.Time, len(queries))
@@ -90,21 +93,36 @@ func SecurityNames(ctx context.Context, db *sql.DB, source string, snapshot int6
 		), observation_times AS (
 		  SELECT DISTINCT day,cutoff FROM points
 		), catalogues AS MATERIALIZED (
-		  SELECT t.day,t.cutoff,r.id FROM observation_times t
+		  SELECT t.day,t.cutoff,r.id,r.trade_date AS snapshot_day FROM observation_times t
 		  JOIN LATERAL (
-		    SELECT r.id,r.withdrawn FROM market_ingest.daily_revision r
+		    SELECT r.id,r.trade_date,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision r
 		    WHERE r.source=$1 AND r.dataset='stock_basic' AND r.id<=$2
 		      AND r.trade_date<=t.day AND r.visible_at<=t.cutoff
 		    ORDER BY r.trade_date DESC,r.visible_at DESC,r.id DESC LIMIT 1
 		  ) r ON NOT r.withdrawn
+		), dated AS MATERIALIZED (
+		  SELECT t.day,t.cutoff,r.id FROM observation_times t
+		  CROSS JOIN (VALUES ('bak_basic'),('bak_daily_name'),('szse_margin_name')) src(dataset)
+		  JOIN LATERAL (
+		    SELECT id,withdrawn,revision_scope FROM market_ingest.daily_revision b
+		    WHERE source=$1 AND b.dataset=src.dataset AND trade_date=t.day AND id<=$2 AND visible_at<=t.cutoff
+		    ORDER BY visible_at DESC,id DESC LIMIT 1
+		  ) r ON NOT r.withdrawn AND r.revision_scope='full'
+		), snapshots AS (
+		  SELECT q.n,q.ts_code,min(o.payload->>'name') AS name,
+		    count(DISTINCT o.payload->>'name')>1 AS conflict
+		  FROM qualified q JOIN dated dt ON dt.day=q.day AND dt.cutoff=q.cutoff
+		  JOIN market_ingest.daily_revision_row o ON o.revision_id=dt.id AND o.object_code=q.ts_code
+		  GROUP BY q.n,q.ts_code
 		), names AS (
-		  SELECT q.n, COALESCE(event.name,base.name) AS name
+		  SELECT q.n, CASE WHEN snap.conflict OR event.conflict OR event.name<>snap.name THEN NULL
+		    ELSE COALESCE(snap.name,event.name,CASE WHEN base.listed<=q.day AND cat.snapshot_day=q.day THEN base.name END) END AS name
 		  FROM qualified q
 		  LEFT JOIN LATERAL (
-		    SELECT o.payload->>'name' AS name
+		    SELECT min(o.payload->>'name') AS name,count(DISTINCT o.payload->>'name')>1 AS conflict
 		    FROM event_days d
 		    JOIN LATERAL (
-		      SELECT r.id,r.withdrawn FROM market_ingest.daily_revision r
+		      SELECT r.id,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision r
 		      WHERE r.source=$1 AND r.dataset='namechange' AND r.trade_date=d.trade_date
 		        AND r.id<=$2 AND r.visible_at<=q.cutoff
 		      ORDER BY r.visible_at DESC,r.id DESC LIMIT 1
@@ -113,9 +131,11 @@ func SecurityNames(ctx context.Context, db *sql.DB, source string, snapshot int6
 		    WHERE d.object_code=q.ts_code AND d.trade_date<=q.day
 		      AND (o.payload->>'start_date')::date<=q.day
 		      AND ((o.payload->>'end_date') IS NULL OR (o.payload->>'end_date')::date>=q.day)
-		    ORDER BY (o.payload->>'start_date')::date DESC,d.trade_date DESC,r.id DESC,o.ordinal
+		    GROUP BY (o.payload->>'start_date')::date
+		    ORDER BY (o.payload->>'start_date')::date DESC
 		    LIMIT 1
 		  ) event ON true
+		  LEFT JOIN snapshots snap ON snap.n=q.n AND snap.ts_code=q.ts_code
 		  LEFT JOIN catalogues cat ON cat.day=q.day AND cat.cutoff=q.cutoff
 		  LEFT JOIN LATERAL (
 		    SELECT o.payload->>'name' AS name, (o.payload->>'list_date')::date AS listed,

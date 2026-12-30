@@ -31,6 +31,16 @@ func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 	if e != nil {
 		return nil, e
 	}
+	var payload []byte
+	var digest string
+	if err := tx.QueryRowContext(ctx, `select payload,digest from forward_snapshots where account_id=$1`, a).Scan(&payload, &digest); err == nil {
+		if f, err := thaw(payload, digest); err == nil && f.Config.FilterMode != "" {
+			m["filter_mode"] = f.Config.FilterMode
+			m["filter_start"] = f.Config.FilterStart
+		}
+	} else if err != sql.ErrNoRows {
+		return nil, err
+	}
 	var st account
 	if e = json.Unmarshal(raw, &st); e != nil {
 		return nil, e

@@ -51,7 +51,31 @@ func repairChartDay(ctx context.Context, provider source, s *marketingest.Store,
 		log.Printf("already complete %+v", a)
 		return nil
 	}
-	if err = syncDays(ctx, provider, s, api, []time.Time{day}, true); err != nil {
+	if !marketingest.ChartDataset(api) {
+		// The store holds the session writer lock. A cancelled fetch loses its
+		// pages and leaves the old revision and checkpoint untouched.
+		rows, e := provider.onDay(ctx, api, day)
+		if e != nil {
+			return e
+		}
+		gap, e := s.CheckChartBatch(ctx, api, day, rows)
+		if e != nil {
+			return e
+		}
+		if gap != "" {
+			return fmt.Errorf("partial %s %s: %s", api, a.Date, gap)
+		}
+		current, e := s.AuditChartDay(ctx, api, day)
+		if e != nil {
+			return e
+		}
+		if current.Revision != expected {
+			return fmt.Errorf("revision changed during fetch")
+		}
+		if e = s.Save(ctx, api, day, rows); e != nil {
+			return e
+		}
+	} else if err = syncDays(ctx, provider, s, api, []time.Time{day}, true); err != nil {
 		return fmt.Errorf("pending %+v: %w", a, err)
 	}
 	result, err := s.AuditChartDay(ctx, api, day)

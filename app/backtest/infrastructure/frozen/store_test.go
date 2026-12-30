@@ -95,7 +95,21 @@ func TestFrozenMarket(t *testing.T) {
 	if e != nil || len(days) != 1 {
 		t.Fatal(days, e)
 	}
-	exec("UPDATE trading_calendar SET is_open=true")
+	// Gob omits zero fields. Decoding into reused storage must not
+	// leak a previous stock's price or session flags.
+	exec("UPDATE trading_calendar SET is_open=true; INSERT INTO market_bar VALUES('000002','2025-01-02','day','v',0,0,0,0,0,0)")
+	job.Universe = []string{"000001", "000002"}
+	capture("zero")
+	mixed, e := s.Open(c, job)
+	if e != nil {
+		t.Fatal(e)
+	}
+	pair, e := mixed.LoadBars(c, m.BarsRequest{StockCodes: job.Universe, Range: a.Range, DataVersion: "v"})
+	if e != nil || len(pair["000002"]) != 1 || pair["000002"][0].Open != 0 || pair["000002"][0].Volume != 0 || pair["000002"][0].OpeningLimit != 0 {
+		t.Fatalf("cross-symbol residue: %v %v", pair, e)
+	}
+	job.Universe = a.Universe
+	exec("DELETE FROM replay_ref WHERE subject_id='zero'")
 	capture("B")
 	fresh, e := s.Open(c, job)
 	if e != nil {
@@ -104,6 +118,11 @@ func TestFrozenMarket(t *testing.T) {
 	updated, e := fresh.LoadBars(c, req)
 	if e != nil || len(updated["000001"]) != 1 || updated["000001"][0].OpeningLimit != -1 || updated["000001"][0].Open != 11 {
 		t.Fatal("new revision", updated, e)
+	}
+	tampered := a
+	tampered.Config.BuyRule = "C>10"
+	if err := s.Verify(c, &tampered); err == nil || !strings.Contains(err.Error(), "INPUT_SNAPSHOT_CHANGED") {
+		t.Fatal("rule tampering", err)
 	}
 	for _, sample := range []*j.SampleSelection{{Excluded: []string{"000003"}, Missing: 1, RequestedCount: 2}, {Excluded: []string{"000002"}, Missing: 2, RequestedCount: 2}} {
 		forged := a

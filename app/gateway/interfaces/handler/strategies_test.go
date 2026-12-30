@@ -183,3 +183,31 @@ func TestStrategyVersionPayloadIncludesCalculationProfile(t *testing.T) {
 		t.Fatalf("old version did not default to QuantLab: %v", got)
 	}
 }
+
+type pickerClient struct {
+	strategyViewClient
+	request *strategypb.ListStrategiesRequest
+}
+
+func (p *pickerClient) ListStrategies(_ context.Context, q *strategypb.ListStrategiesRequest, _ ...grpc.CallOption) (*strategypb.ListStrategiesResponse, error) {
+	p.request = q
+	return &strategypb.ListStrategiesResponse{}, nil
+}
+func TestForwardPicker(t *testing.T) {
+	p := &pickerClient{}
+	h := NewHandler(&svc.ServiceContext{Strategy: p})
+	for _, id := range []string{"7", "8"} {
+		w := httptest.NewRecorder()
+		c, _ := gin.CreateTestContext(w)
+		c.Request = httptest.NewRequest("GET", "/strategies?purpose=forward&author_id="+id, nil)
+		c.Set("gateway_caller_id", int64(7))
+		p.request = nil
+		h.strategyList(c)
+		if id == "8" && (p.request != nil || w.Code != 403) {
+			t.Error("another owner's list requested")
+		}
+		if id == "7" && (!p.request.GetExcludeArchived() || w.Code != 503) {
+			t.Error("unfiltered page accepted")
+		}
+	}
+}

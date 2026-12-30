@@ -91,6 +91,7 @@ type ForkResult struct {
 // ListQuery filters the list / search use cases.
 type ListQuery struct {
 	ExcludeArchived bool
+	ForwardOnly     bool
 	BeforeID        int64
 	AuthorID        int64
 	Status          valueobject.LifecycleStatus

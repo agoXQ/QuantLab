@@ -243,3 +243,56 @@ func TestChartMarginOpening(t *testing.T) {
 		}
 	}
 }
+
+func TestPhaseTwoRepair(t *testing.T) {
+	db, s := coverageDB(t)
+	ctx := t.Context()
+	day, _ := time.Parse(time.DateOnly, "2019-03-06")
+	if e := s.SaveCalendar(ctx, day, day, []time.Time{day}); e != nil {
+		t.Fatal(e)
+	}
+	if _, e := db.Exec(`insert into market_ingest.daily_price(source,dataset,ts_code,trade_date,close)
+ select 'daoshare','daily',code,'2019-03-06',10 from unnest(array['600000.SH','000001.SZ']) code on conflict do nothing`); e != nil {
+		t.Fatal(e)
+	}
+	if other, e := marketingest.OpenExisting(ctx, db, "daoshare"); e == nil {
+		other.Close()
+		t.Fatal("concurrent writer")
+	}
+	for _, api := range []string{"daily_basic", "stk_limit", "adj_factor"} {
+		t.Run(api, func(t *testing.T) {
+			partial := chartSource(t, []string{"600000.SH"})
+			full := chartSource(t, []string{"600000.SH", "000001.SZ"})
+			rows, e := partial.onDay(ctx, api, day)
+			if e != nil {
+				t.Fatal(e)
+			}
+			if e = s.Save(ctx, api, day, rows); e != nil {
+				t.Fatal(e)
+			}
+			audit, e := s.AuditChartDay(ctx, api, day)
+			if e != nil || !strings.Contains(audit.Gap, "000001.SZ") {
+				t.Fatalf("claimed complete: %+v %v", audit, e)
+			}
+			if e = repairChartDay(ctx, partial, s, api, day, audit.Revision); e == nil {
+				t.Fatal("partial revision accepted")
+			}
+			if e = repairChartDay(ctx, full, s, api, day, audit.Revision); e != nil {
+				t.Fatal(e)
+			}
+			if e = repairChartDay(ctx, full, s, api, day, audit.Revision); e == nil {
+				t.Fatal("stale writer accepted")
+			}
+			if api == "daily_basic" {
+				rows, e := full.onDay(ctx, api, day)
+				if e != nil {
+					t.Fatal(e)
+				}
+				rows[0]["float_share"] = nil
+				if gap, e := s.CheckChartBatch(ctx, api, day, rows); e != nil || gap == "" {
+					t.Fatal(gap, e)
+				}
+			}
+		})
+	}
+}

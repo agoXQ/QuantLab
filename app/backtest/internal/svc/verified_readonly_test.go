@@ -93,11 +93,11 @@ func TestReadOnlyVerifiedMarket(t *testing.T) {
 	}
 	j.DailySnapshotID = strconv.FormatInt(id, 10)
 	_, reason, e := PrepareSnapshot(ctx, db, j, "none")
-	if e != nil || reason != "REFERENCE_GAP" {
+	if e != nil || (reason != "REFERENCE_GAP" && reason != "REFERENCE_NOT_PUBLISHED_GAP" && reason != "REFERENCE_MISSING_GAP" && reason != "REFERENCE_WARMUP_GAP") {
 		t.Fatal("strict", reason, e)
 	}
 	j.Config.ResearchIndex = true
-	_, reason, e = PrepareSnapshot(ctx, db, j, "none")
+	_, reason, e = legacySnapshot(ctx, db, j, "none")
 	if e != nil || reason != "" || j.Config.ReplayData == nil {
 		t.Fatal("research", reason, e)
 	}
@@ -158,7 +158,7 @@ func TestHistoricalRange(t *testing.T) {
 		t.Fatal("pool")
 	}
 	j.Universe = codes[:60]
-	_, reason, e := PrepareSnapshot(ctx, db, j, "none")
+	_, reason, e := legacySnapshot(ctx, db, j, "none")
 	if e != nil || reason != "" {
 		t.Fatal(reason, e)
 	}

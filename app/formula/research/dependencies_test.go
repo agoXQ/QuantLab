@@ -10,7 +10,7 @@ func TestDailyRules(t *testing.T) {
 	const profile = "tdx_daily_v1"
 	const valid = "CLOSE>0"
 	const future = "REFX(CLOSE,1)>0"
-	p := &tradingplan.Plan{BuySteps: []*tradingplan.Step{{Expression: future}}, TrimSteps: []*tradingplan.Step{{Expression: "FILTER(CLOSE>OPEN,3)"}}}
+	p := &tradingplan.Plan{BuySteps: []*tradingplan.Step{{Expression: future}}, TrimSteps: []*tradingplan.Step{{Expression: "EMA(CLOSE,3)"}}}
 	rules := Rules(valid, valid, valid, valid, valid, valid, valid, p)
 	r := Analyze(t.Context(), profile, rules)
 	if r.Ready || len(r.Issues) != 2 || r.Issues[0].Rule != "trading_plan.buy_steps[0].expression" || r.Issues[0].Reason != "FUTURE_REFERENCE" || r.Issues[0].Function != "REFX" || r.Issues[1].Rule != "trading_plan.trim_steps[0].expression" || r.Issues[1].Reason != "STATE_HISTORY_REQUIRED" {

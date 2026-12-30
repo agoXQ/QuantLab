@@ -139,7 +139,9 @@ func (r *StrategyRepository) IncrementViewCount(ctx context.Context, id int64) (
 func (r *StrategyRepository) List(ctx context.Context, q domstrategy.ListQuery) ([]*domstrategy.Strategy, error) {
 	conditions := []string{"1 = 1"}
 	args := []any{}
-	if q.ExcludeArchived {
+	if q.ForwardOnly {
+		conditions = append(conditions, "deletion_token IS NULL AND status<>'ARCHIVED'")
+	} else if q.ExcludeArchived {
 		conditions = append(conditions, "status <> 'ARCHIVED'")
 	}
 	if q.BeforeID > 0 {

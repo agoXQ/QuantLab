@@ -1,10 +1,10 @@
 package server
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"testing"
-	"time"
 
 	store "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
@@ -23,7 +23,7 @@ func largePreviewFixture(t *testing.T) (*BacktestServiceServer, *sql.DB, func(st
  ALTER COLUMN stock_code TYPE varchar(32),ALTER COLUMN period TYPE varchar(8),
  ALTER COLUMN data_version TYPE varchar(32),ADD UNIQUE(stock_code,trade_date,period,data_version);
  INSERT INTO security SELECT i,lpad(i::text,6,'0'),'2021-01-01',NULL,'SZSE' FROM generate_series(2,1000)i;
- INSERT INTO market_bar SELECT stock_code,trade_date,'day',10,12,9,11,100,1000,1,'price-test'
+ INSERT INTO market_bar SELECT stock_code,trade_date,'day',10,12,9,11,100,1000,1,'tushare-daily-raw-v1'
  FROM security CROSS JOIN trading_calendar WHERE id>1 AND trade_date>='2024-01-01'; ANALYZE market_bar`)
 	pool := make([]string, 1000)
 	for i := range pool {
@@ -62,7 +62,7 @@ func TestBatchedPreviewLifecycle(t *testing.T) {
 				t.Fatal(e, result)
 			}
 		}
-		cmd := &pb.ResearchCommand{Action: "backtest_run", CommandId: uuid.NewString(), PreviewId: r.PreviewId, GrantId: p.GrantId, ClientId: p.ClientId, Digest: r.Digest, AcceptedMs: time.Now().UnixMilli()}
+		cmd := &pb.ResearchCommand{Action: "backtest_run", CommandId: uuid.NewString(), PreviewId: r.PreviewId, GrantId: p.GrantId, ClientId: p.ClientId, Digest: r.Digest, AcceptedMs: acceptedAtDB(t, db)}
 		var job int64
 		for range 2 {
 			receipt, e := c.CreateFromPreview(privatecommand.Sign(ctx, 7, cmd), cmd)
@@ -101,11 +101,11 @@ func TestBatchedPreviewLifecycle(t *testing.T) {
 		t.Fatal(e)
 	}
 	obs, count := replaymetrics.Observe(ctx)
-	r, e := retryPreview(obs, db, 7, p, fingerprint(v))
+	r, e := retryPreview(context.WithValue(obs, previewDeliveryKey{}, true), db, s.svcCtx.MarketDataDB, 7, p, fingerprint(v))
 	if e != nil || count.Snapshot()["source_sql"] != 0 {
 		t.Fatal(e, count.Snapshot())
 	}
-	retried := submit(p, r, false)
+	retried := submit(p, r, true)
 	var same bool
 	if e = db.QueryRow("SELECT count(*)=2 AND count(distinct snapshot_id)=1 FROM replay_ref WHERE kind='job' AND subject_id IN ($1,$2)", fmt.Sprint(jobs[0]), fmt.Sprint(retried)).Scan(&same); e != nil || !same {
 		t.Fatal("changed retry input", e)
@@ -113,7 +113,7 @@ func TestBatchedPreviewLifecycle(t *testing.T) {
 	exec("UPDATE backtest_job SET status='COMPLETED',finished_at=now() WHERE id IN ($1,$2)", retried, jobs[4])
 	collect(1)
 	exec("UPDATE backtest_job SET finished_at=now()-interval '2 hours' WHERE id=$1", jobs[0])
-	r, e = retryPreview(ctx, db, 7, p, fingerprint(v))
+	r, e = retryPreview(ctx, db, s.svcCtx.MarketDataDB, 7, p, fingerprint(v))
 	if e != nil || r.Reason != "INPUT_SNAPSHOT_UNAVAILABLE" {
 		t.Fatal("expired retry was accepted", e, r.GetReason())
 	}

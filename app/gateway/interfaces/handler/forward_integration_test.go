@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	st "github.com/agoXQ/QuantLab/app/strategy/pb"
 	"github.com/gin-gonic/gin"
 	_ "github.com/lib/pq"
 	"google.golang.org/grpc"
@@ -92,7 +93,9 @@ func TestForwardHTTP(t *testing.T) {
 		}
 		c.Set("gateway_caller_id", id)
 	})
-	NewHandler(&svc.ServiceContext{Forward: client}).registerForward(r.Group("/api/v1"))
+	h := NewHandler(&svc.ServiceContext{Forward: client, Strategy: &livePicker{strategyViewClient{strategy: &st.Strategy{Id: 1, AuthorId: 71, Title: "低估值趋势策略"}}}})
+	h.registerForward(r.Group("/api/v1"))
+	h.registerStrategies(r.Group("/api/v1"))
 	send := func(method, path string, p forward.M, other bool, want int) forward.M {
 		t.Helper()
 		b, _ := json.Marshal(p)
@@ -107,13 +110,39 @@ func TestForwardHTTP(t *testing.T) {
 		if w.Code != want {
 			t.Fatal(w.Code, w.Body.String())
 		}
-		var v struct{ Data forward.M }
+		var v struct {
+			Data    forward.M
+			Code    int
+			Message string
+		}
 		if e := json.Unmarshal(w.Body.Bytes(), &v); e != nil {
 			t.Fatal(e)
+		}
+		if want >= 400 {
+			return forward.M{"code": v.Code, "message": v.Message}
 		}
 		return v.Data
 	}
 	p := forward.M{"strategy_id": "1", "version_id": "2", "capital": "100000", "start_date": time.Now().AddDate(0, 0, 5).Format(time.DateOnly)}
+	for _, tc := range []struct {
+		field, value string
+		code         int
+	}{{"capital", "0", 46002}, {"capital", "0.001", 46002}, {"capital", "1000000000000", 46002}, {"start_date", "1999-12-31", 46001}, {"version_id", "77", 46003}} {
+		old := p[tc.field]
+		p[tc.field] = tc.value
+		if got := send("POST", "preview", p, false, 400); got["code"] != tc.code {
+			t.Errorf("reason %s: %v", tc.field, got)
+		}
+		p[tc.field] = old
+	}
+	for _, v := range []string{"0.01", "999999999999.99"} {
+		p["capital"] = v
+		send("POST", "preview", p, false, 200)
+	}
+	p["capital"] = "100000"
+	if got := send("POST", "preview", p, true, 404); got["code"] != 46011 {
+		t.Fatal(got)
+	}
 	p["digest"] = send("POST", "preview", p, false, 200)["digest"]
 	a := send("POST", "accounts", p, false, 201)
 	path := "accounts/" + a["account_id"].(string)
@@ -134,4 +163,15 @@ func TestForwardHTTP(t *testing.T) {
 			t.Fatal(e)
 		}
 	}
+}
+
+func (versionSource) ForwardAvailable(context.Context, int64) (bool, error) { return true, nil }
+
+type livePicker struct{ strategyViewClient }
+
+func (p *livePicker) ListStrategies(_ context.Context, q *st.ListStrategiesRequest, _ ...grpc.CallOption) (*st.ListStrategiesResponse, error) {
+	return &st.ListStrategiesResponse{ForwardFiltered: q.ForwardOnly && q.ExcludeArchived && q.AuthorId == 71, Strategies: []*st.Strategy{p.strategy}}, nil
+}
+func (p *livePicker) ListVersions(_ context.Context, q *st.ListVersionsRequest, _ ...grpc.CallOption) (*st.ListVersionsResponse, error) {
+	return &st.ListVersionsResponse{ForwardFiltered: q.ForwardOnly && q.StrategyId == 1, Versions: []*st.StrategyVersion{{Id: 2, StrategyId: 1, VersionNo: "V3", FormulaText: "C>10", FormulaProfile: "tdx_daily_v1"}}}, nil
 }

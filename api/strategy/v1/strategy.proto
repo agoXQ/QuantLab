@@ -118,8 +118,8 @@ message CreateVersionRequest {
 }
 message CreateVersionResponse { int64 version_id = 1; }
 
-message ListVersionsRequest { int64 strategy_id = 1; }
-message ListVersionsResponse { repeated StrategyVersion versions = 1; }
+message ListVersionsRequest { bool forward_only = 2; int64 strategy_id = 1; }
+message ListVersionsResponse { bool forward_filtered = 2; repeated StrategyVersion versions = 1; }
 
 message GetVersionRequest { int64 version_id = 1; }
 message GetVersionResponse { StrategyVersion version = 1; }
@@ -139,6 +139,7 @@ message SearchStrategiesResponse {
 }
 
 message ListStrategiesRequest {
+  bool forward_only = 8;
   bool exclude_archived = 7;
   repeated int64 resolve_version_ids = 5;
   bool public_only = 6;
@@ -148,6 +149,7 @@ message ListStrategiesRequest {
   int32 limit = 4;
 }
 message ListStrategiesResponse {
+  bool forward_filtered = 5;
   repeated VersionLabel labels = 4;
   int32 supported_plan_version = 3;
   repeated Strategy strategies = 1;

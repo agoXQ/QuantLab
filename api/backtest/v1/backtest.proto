@@ -66,6 +66,10 @@ message BacktestJob {
   int64 stage_elapsed_ms = 27;
   repeated InputDifference differences = 29;
   QueueSample scheduling = 28;
+  string settlement_version = 30;
+  int32 max_position_count = 31;
+  string filter_mode = 32;
+  string filter_start = 33;
 }
 
 message ReplayMigration {
@@ -132,6 +136,8 @@ message Trade {
   double price = 5;
   double commission = 6;
   int64 trade_time = 7;
+  double stamp_duty = 8;
+  double slippage = 9;
 }
 
 message Order {
@@ -147,6 +153,29 @@ message Order {
   int64 filled_at = 10;
   double filled_price = 11;
   int64 filled_qty = 12;
+  Settlement settlement = 13;
+}
+
+message Settlement {
+  string version = 1;
+  int64 sequence = 2;
+  string intent = 3;
+  string cash_before = 4;
+  string cash_after = 5;
+  int64 shares_before = 6;
+  int64 shares_after = 7;
+  int64 sellable_before = 8;
+  int64 sellable_after = 9;
+  int64 slots_before = 10;
+  int64 slots_after = 11;
+  string gross = 12;
+  string commission = 13;
+  string stamp_duty = 14;
+  string slippage = 15;
+  string available_before = 16;
+  string available_after = 17;
+  string budget_before = 18;
+  string budget_after = 19;
 }
 
 message Position {
@@ -246,6 +275,8 @@ message ExplanationSignal {
 }
 
 message ExplanationOrder {
+  int64 order_id = 7;
+  int64 filled_qty = 8;
   string stock_code = 1;
   string side = 2;
   int64 quantity = 3;
@@ -395,6 +426,8 @@ message ResearchRow { int64 id=1; int64 strategy_id=2; int64 version_id=3; strin
   int64 stage_elapsed_ms = 18;
   QueueSample scheduling = 19;
   repeated InputDifference differences = 20;
+  string filter_mode = 21;
+  string filter_start = 22;
 }
 message ResearchPage { repeated ResearchRow jobs=1; }
 

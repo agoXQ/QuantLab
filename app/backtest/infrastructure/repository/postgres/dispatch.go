@@ -103,6 +103,10 @@ func (r *JobRepository) BeginOutput(parent context.Context, j *backtestjob.Backt
 		cancel()
 		return nil, nil, e
 	}
+	// Direct database runs have an atomic output transaction but no lease.
+	if j.Generation == 0 {
+		return context.WithValue(ctx, outputKey{}, tx), func() { tx.Rollback(); cancel() }, nil
+	}
 	go func(id, generation int64) {
 		tick := time.NewTicker(15 * time.Second)
 		defer tick.Stop()

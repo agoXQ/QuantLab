@@ -306,3 +306,16 @@ CREATE TABLE IF NOT EXISTS market_ingest.daily_attempt (
 );
 CREATE INDEX IF NOT EXISTS idx_daily_attempt_session
     ON market_ingest.daily_attempt (source, dataset, trade_date, attempted_at DESC);
+
+-- Scheduling only. Never publish future dates as historical market sessions.
+CREATE TABLE IF NOT EXISTS market_ingest.forward_calendar (
+ source text NOT NULL, exchange text NOT NULL, trade_date date NOT NULL,
+ is_open boolean NOT NULL, batch text NOT NULL, fetched_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ revision bigint NOT NULL DEFAULT 1, PRIMARY KEY(source,exchange,trade_date)
+);
+CREATE TABLE IF NOT EXISTS market_ingest.suspension_correction (
+ old_id bigint PRIMARY KEY REFERENCES market_ingest.daily_revision(id),
+ new_id bigint UNIQUE NOT NULL REFERENCES market_ingest.daily_revision(id),
+ old_hash text NOT NULL,new_hash text NOT NULL,notice text NOT NULL,
+ old_timing text NOT NULL,corrected_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);

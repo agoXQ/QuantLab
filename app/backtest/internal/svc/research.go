@@ -28,12 +28,32 @@ func PrepareCoverage(ctx context.Context, j *job.BacktestJob, adjustment string)
 	return reason
 }
 func PrepareResearch(ctx context.Context, j *job.BacktestJob, adjustment string) (research.Report, string) {
+	return snapshotPolicy(research.AnalyzeThrough).prepareResearch(ctx, j, adjustment, false)
+}
+
+type snapshotPolicy func(context.Context, string, []research.Rule, time.Time) research.Report
+
+func (policy snapshotPolicy) prepareResearch(ctx context.Context, j *job.BacktestJob, adjustment string, legacy bool) (research.Report, string) {
 	c := &j.Config
 	if err := tradingrules.CheckRules(j.Formula, c.RankingRule, c.BuyRule, c.SellRule, c.RiskRule, c.PositionRule, c.RebalanceRule, c.TradingPlan); err != nil {
 		return research.Report{}, "CONTEXT_NOT_ALLOWED"
 	}
 	rules := research.Rules(j.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.RebalanceRule, c.PositionRule, c.RankingRule, c.TradingPlan)
-	r := research.Analyze(ctx, j.FormulaProfile, rules)
+	analyze := policy
+	if legacy {
+		analyze = research.AnalyzeLegacyThrough
+	}
+	r := analyze(ctx, j.FormulaProfile, rules, j.Range.End)
+	if !legacy && r.RunFilter {
+		c.FilterMode = "run_start_v1"
+		c.FilterBars = r.FilterBars
+		if c.RequiredBars == 0 {
+			c.LookbackBars = max(1, r.Bars)
+		}
+		if !j.Range.Start.IsZero() {
+			c.FilterStart = j.Range.Start.Format(time.DateOnly)
+		}
+	}
 	if !r.Ready {
 		switch r.Issues[0].Reason {
 		case "PROFILE_RETIRED", "FORMULA_INVALID":
@@ -50,6 +70,9 @@ func PrepareResearch(ctx context.Context, j *job.BacktestJob, adjustment string)
 }
 func Coverage(j *job.BacktestJob) *mp.CoverageRequest {
 	q := &mp.CoverageRequest{Codes: j.Universe, Start: j.Range.Start.Format(time.DateOnly), End: j.Range.End.Format(time.DateOnly), Warmup: int32(j.Config.LookbackBars), DataVersion: j.DataVersion, Required: []string{"price", "volume"}}
+	if j.Config.FilterMode == "run_start_v1" && q.Warmup > 0 {
+		q.Warmup--
+	}
 	if d := j.Config.ReplayData; d != nil && len(d.HistoryStart) > 0 {
 		q.Warmup = int32(d.Warmup)
 	}
@@ -63,6 +86,9 @@ func Coverage(j *job.BacktestJob) *mp.CoverageRequest {
 }
 func VerifyCoverage(db *sql.DB, adjustment string, resultDB ...*sql.DB) func(context.Context, *job.BacktestJob) error {
 	return func(ctx context.Context, j *job.BacktestJob) error {
+		if err := VerifyAccount(ctx, db, j, false); err != nil {
+			return err
+		}
 		if j.Config.SnapshotFormat != 0 || j.Config.SnapshotID != "" {
 			var dst *sql.DB
 			if len(resultDB) > 0 {
@@ -76,7 +102,7 @@ func VerifyCoverage(db *sql.DB, adjustment string, resultDB ...*sql.DB) func(con
 		if j.Config.ReplayData != nil {
 			candidate := *j
 			candidate.Universe = OriginalPool(j)
-			report, reason, err := PrepareSnapshot(ctx, db, &candidate, adjustment)
+			report, reason, err := snapshotPolicy(research.AnalyzeLegacyThrough).prepareSnapshot(ctx, db, &candidate, adjustment, true)
 			if err != nil {
 				return err
 			}

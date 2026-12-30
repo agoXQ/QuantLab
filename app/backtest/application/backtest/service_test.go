@@ -45,3 +45,16 @@ func mustTestDate(t *testing.T, value string) time.Time {
 	}
 	return parsed
 }
+
+func TestDirectAdmissionRequiresEvidence(t *testing.T) {
+	for _, f := range []string{"FILTER(C>0,2)", "FILTER(C>0,-1)", "INDEX_CLOSE('000300')>0", "SECURITY('600001.SH',CLOSE)>0"} {
+		jobs := memory.NewJobRepository()
+		s := NewService(Dependencies{Jobs: jobs})
+		_, err := s.Create(t.Context(), CreateBacktestRequest{
+			UserID: 1, Formula: f, FormulaProfile: "tdx_daily_v1", Universe: []string{"600001"}, InitialCapital: 100000,
+			Range: valueobject.DateRange{Start: mustTestDate(t, "2026-12-18"), End: mustTestDate(t, "2026-12-22")}, Config: backtestjob.DefaultConfig()})
+		if err == nil {
+			t.Errorf("created without verified evidence: %s", f)
+		}
+	}
+}

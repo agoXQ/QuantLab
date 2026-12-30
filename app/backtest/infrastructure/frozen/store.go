@@ -49,10 +49,11 @@ type part struct {
 	Digest     string
 }
 type manifest struct {
-	Proof    string
-	Coverage string `json:",omitempty"`
-	Days     []time.Time
-	Parts    []part
+	RuleProof bool `json:",omitempty"`
+	Proof     string
+	Coverage  string `json:",omitempty"`
+	Days      []time.Time
+	Parts     []part
 }
 type snapshotSource interface {
 	QueryRowContext(context.Context, string, ...any) *sql.Row
@@ -70,8 +71,22 @@ type reader struct {
 
 func digest(b []byte) string { return fmt.Sprintf("sha256:%x", sha256.Sum256(b)) }
 func proof(job *j.BacktestJob) (string, error) {
+	return inputProof(job, true)
+}
+func inputProof(job *j.BacktestJob, includeRules bool) (string, error) {
 	c := job.Config
-	b, e := json.Marshal([]any{2, job.UserID, job.Universe, job.Range, job.DataVersion, job.DailySnapshotID, job.AccountSnapshotID, job.IndicatorRevision, c.Adjustment, c.CoverageDigest, c.DependencyDigest, c.WarmupStart, c.LookbackBars, c.Sample, c.Sessions, c.ReplayData})
+	values := []any{2, job.UserID, job.Universe, job.Range, job.DataVersion, job.DailySnapshotID, job.AccountSnapshotID, job.IndicatorRevision, c.Adjustment, c.CoverageDigest, c.DependencyDigest, c.WarmupStart, c.LookbackBars, c.Sample, c.Sessions, c.ReplayData}
+	// Keep the legacy digest byte-for-byte identical for historical runs.
+	if c.SettlementVersion != "" {
+		values = append(values, c.SettlementVersion, job.InitialCapital, c.MaxPositionCount, c.CommissionRate, c.MinCommission, c.SlippageRate, c.StampDutyMode, c.StampDutyVersion, c.StampDutyRate, c.RebalanceFrequency, c.ExecutionMode, c.DecisionPolicy)
+	}
+	if c.FilterMode != "" || c.FilterStart != "" {
+		values = append(values, c.FilterMode, c.FilterStart, c.FilterBars)
+	}
+	if includeRules {
+		values = append(values, job.FormulaProfile, job.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.PositionRule, c.RankingRule, c.RebalanceRule, c.TradingPlan)
+	}
+	b, e := json.Marshal(values)
 	return digest(b), e
 }
 
@@ -219,7 +234,7 @@ func publishManifest(ctx context.Context, dst *sql.Tx, job *j.BacktestJob, id st
 	if e != nil {
 		return e
 	}
-	a := manifest{Days: days, Parts: parts, Proof: proofID, Coverage: digest([]byte(job.Config.CoverageDigest))}
+	a := manifest{RuleProof: true, Days: days, Parts: parts, Proof: proofID, Coverage: digest([]byte(job.Config.CoverageDigest))}
 	raw, e := json.Marshal(a)
 	if e != nil {
 		return e
@@ -312,7 +327,7 @@ func openSnapshot(ctx context.Context, source snapshotSource, job *j.BacktestJob
 	if digest(raw) != job.Config.SnapshotID || json.Unmarshal(raw, &r.manifest) != nil || len(r.Parts) == 0 {
 		return nil, corrupt
 	}
-	h, e := proof(job)
+	h, e := inputProof(job, r.RuleProof)
 	if e != nil {
 		return nil, changed
 	}

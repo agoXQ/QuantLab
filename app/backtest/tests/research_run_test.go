@@ -140,7 +140,9 @@ func (r researchSource) Resolve(_ context.Context, sid, vid int64) (*strategysyn
 	}
 	return r.v, nil
 }
-func (r researchSource) LatestDataVersion(context.Context) (string, error) { return "price-test", nil }
+func (r researchSource) LatestDataVersion(context.Context) (string, error) {
+	return "tushare-daily-raw-v1", nil
+}
 
 type dropped struct {
 	bt.BacktestServiceClient
@@ -204,8 +206,8 @@ func TestResearchRun(t *testing.T) {
 	runSQL(`INSERT INTO security(stock_code,listing_date) VALUES('000001','2023-01-01'),('000002','2025-01-01');
  INSERT INTO trading_calendar SELECT d,true,now() FROM generate_series('2024-01-01'::date,'2024-04-12'::date,'1 day') d;
  INSERT INTO market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version)
- SELECT '000001',trade_date,'day',10,11,9,10,CASE WHEN trade_date='2024-04-02' THEN 0 ELSE 100 END,'price-test' FROM trading_calendar`)
-	cov := &mp.CoverageRequest{Codes: []string{"000001", "000002"}, Start: "2024-04-01", End: "2024-04-12", Warmup: 60, DataVersion: "price-test"}
+ SELECT '000001',trade_date,'day',10,11,9,10,CASE WHEN trade_date='2024-04-02' THEN 0 ELSE 100 END,'tushare-daily-raw-v1' FROM trading_calendar`)
+	cov := &mp.CoverageRequest{Codes: []string{"000001", "000002"}, Start: "2024-04-01", End: "2024-04-12", Warmup: 60, DataVersion: "tushare-daily-raw-v1"}
 	c, e := market.CheckResearchCoverage(ctx, db, cov)
 	check(t, e)
 	if !c.Ready || c.Suspended != 1 || c.Unlisted != 72 || c.OptionalMissing != 72 {
@@ -245,6 +247,16 @@ func TestResearchRun(t *testing.T) {
 	if c.Reason != "CALENDAR_GAP" {
 		t.Fatal(c)
 	}
+	// A cash_v1 preview requires a frozen opening-limit batch, even when
+	// every order is strictly inside the limits.
+	runSQL(`UPDATE security SET exchange='SZSE';
+ ALTER TABLE market_ingest.daily_revision_row ADD COLUMN object_code text;
+ ALTER TABLE market_ingest.daily_revision ADD COLUMN revision_scope text NOT NULL DEFAULT 'full';
+ INSERT INTO market_ingest.daily_revision(id,source,dataset,trade_date,withdrawn)
+ SELECT 1000+id,source,'stk_limit',trade_date,false FROM market_ingest.daily_revision WHERE dataset='trade_cal';
+ INSERT INTO market_ingest.daily_revision_row(revision_id,object_code,payload)
+ SELECT id,'000001.SZ',jsonb_build_object('ts_code','000001.SZ','trade_date',to_char(trade_date,'YYYYMMDD'),'up_limit',12,'down_limit',8)
+ FROM market_ingest.daily_revision WHERE dataset='stk_limit'`)
 	fx := newFixture(t)
 	calendar := daily(time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC), 12)
 	bars := linearBars(calendar, 25, 0.4)
@@ -253,7 +265,7 @@ func TestResearchRun(t *testing.T) {
 	fx.formula.SetBars("000001", formulaBars(bars))
 	source := researchSource{&strategysync.StrategySnapshot{StrategyID: 1, VersionID: 2, AuthorID: p.Owner, FormulaText: "CLOSE > 1", FormulaProfile: "tdx_daily_v1"}}
 	repo := pg.NewJobRepository(db)
-	verify := svc.VerifyCoverage(db, "pre", db)
+	verify := svc.VerifyCoverage(db, "none", db)
 	fault := os.Getenv("QL_FREEZE_FAULT")
 	calls := 0
 	var disconnect int64
@@ -350,6 +362,7 @@ func TestResearchRun(t *testing.T) {
 	}))
 	registerJourney(t, g, journey)
 	sc := &svc.ServiceContext{Queue: queue.New(2), DB: db, MarketDataDB: db, StrategyResolver: source, BacktestSvc: engine}
+	sc.Config.MarketData.Adjustment = "none"
 	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(sc))
 	go g.Serve(l)
 	defer g.Stop()
@@ -457,7 +470,7 @@ func TestResearchRun(t *testing.T) {
 	}
 	runSQL("UPDATE market_bar SET data_version='other' WHERE trade_date='2024-04-03'")
 	gap := preview()
-	runSQL("UPDATE market_bar SET data_version='price-test' WHERE trade_date='2024-04-03'")
+	runSQL("UPDATE market_bar SET data_version='tushare-daily-raw-v1' WHERE trade_date='2024-04-03'")
 	if gap["reason"] != "PRICE_GAP" || gap["can_submit"] != false || gap["preview_id"] != nil {
 		t.Fatal("gap must block without a credential", gap)
 	}
@@ -487,12 +500,18 @@ func TestResearchRun(t *testing.T) {
 	delete(args, "options")
 	source.v.TradingPlan = nil
 	source.v.FormulaText = "FILTER(CLOSE > 1,3)"
+	filtered := preview()
+	if filtered["valid"] != true || filtered["can_submit"] != true || filtered["filter_mode"] != "run_start_v1" || filtered["filter_start"] != "2024-04-01" || filtered["coverage"].(obj)["warmup_start"] != "2024-04-01" {
+		t.Fatal("run-scoped FILTER preview", filtered)
+	}
+	// An independent stateful input still requires a proven history.
+	source.v.FormulaText += " AND EMA(CLOSE,5)>0"
 	if r := preview(); r["valid"] != false || r["can_submit"] != false {
 		t.Fatal("unproved start", r)
 	}
 	runSQL("UPDATE security SET listing_date='2024-01-01' WHERE stock_code='000001'")
 	if r := preview(); r["valid"] != true || r["coverage"].(obj)["warmup_start"] != "2024-01-01" {
-		t.Fatal("verified FILTER", r)
+		t.Fatal("verified EMA alongside FILTER", r)
 	}
 	runSQL("UPDATE security SET listing_date='2023-01-01' WHERE stock_code='000001'")
 	source.v.FormulaText = "CLOSE > REF(HHV(HIGH,80),1)"
@@ -558,7 +577,7 @@ func TestResearchRun(t *testing.T) {
 				t.Fatal("insufficient warmup admitted")
 			}
 		}
-		runSQL("insert into market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) values('000001','2024-01-31','day',10,11,9,10,100,'price-test')")
+		runSQL("insert into market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) values('000001','2024-01-31','day',10,11,9,10,100,'tushare-daily-raw-v1')")
 	}
 	submit := func() obj {
 		v := preview()
@@ -895,13 +914,7 @@ func TestResearchRun(t *testing.T) {
 	if _, e = s.Accept(ctx, p, uuid.NewString(), []byte("duplicate"), oauth.Compute{Preview: drift["preview_id"].(string), Digest: drift["digest"].(string)}); e != oauth.Stale {
 		t.Fatal("preview reused", e)
 	}
-	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
-		runSQL("INSERT INTO market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) VALUES('000003','2024-04-01','day',10,11,9,10,100,'price-test')")
-		delete(args, "options")
-	} else {
-		runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
-	}
-	// v2 must reject a missing binding, not a correction to the live feed.
+	// Isolate the missing binding from a concurrent coverage change.
 	runSQL("DELETE FROM replay_ref WHERE kind='preview' AND subject_id=$1", drift["preview_id"])
 	check(t, transport.DispatchCompute(ctx, s, client))
 	if r := op(drift); r["reason"] != "SNAPSHOT_UNAVAILABLE" || r["reservation"] != "released" {
@@ -909,6 +922,12 @@ func TestResearchRun(t *testing.T) {
 	}
 	if n, e := s.Balance(ctx, p); n != 5 || e != nil {
 		t.Fatal(n, e)
+	}
+	if os.Getenv("MCP_RESEARCH_PROBE") == "1" {
+		runSQL("INSERT INTO market_bar(stock_code,trade_date,period,open_price,high_price,low_price,close_price,volume,data_version) VALUES('000003','2024-04-01','day',10,11,9,10,100,'tushare-daily-raw-v1')")
+		delete(args, "options")
+	} else {
+		runSQL("UPDATE market_bar SET close_price=11 WHERE trade_date='2024-04-01'")
 	}
 	foreign := submit()
 	runSQL("update backtest_preflight set grant_id=gen_random_uuid() where id=$1", foreign["preview_id"])
@@ -936,10 +955,11 @@ func TestResearchRun(t *testing.T) {
 	}
 	in := submit()
 	runSQL("UPDATE backtest_preflight SET expires_at=date_trunc('milliseconds',o.accepted_at)+interval '1 millisecond' FROM mcp.operations o WHERE o.operation_id=$1 AND id=$2", in["operation_id"], in["preview_id"])
-	// Change a live row after acceptance but before the first claim.
-	runSQL("UPDATE market_bar SET close_price=10.5 WHERE trade_date='2024-04-03'")
 	lost := &dropped{BacktestServiceClient: client}
 	check(t, transport.DispatchCompute(ctx, s, lost))
+	// Change a live row after server acceptance, before reconciliation.
+	// Changes prior to dispatch are rejected separately by TestWithdrawnPreview.
+	runSQL("UPDATE market_bar SET close_price=10.5 WHERE trade_date='2024-04-03'")
 	wire.stopped.Store(true)
 	check(t, s.Migrate())
 	cs.Close()

@@ -1,0 +1,20 @@
+[Unit]
+Description=QuantLab formula monthly ingestion
+After=network-online.target docker.service quantlab-market-backfill.service
+
+[Service]
+Type=oneshot
+User=quantlab
+Group=quantlab
+WorkingDirectory=/opt/quantlab
+EnvironmentFile=/opt/quantlab/market-sync.env
+EnvironmentFile=/opt/quantlab/market-backfill.env
+ExecStart=/usr/bin/flock -F -w 3600 /opt/quantlab/.ingest-queue /opt/quantlab/bin/market-backfill --mode incremental --formula-monthly --datasets formula_daily --daily-request-budget 3500 --request-interval 550ms --timeout 90m
+TimeoutStartSec=155min
+Nice=12
+MemoryMax=768M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/quantlab/.ingest-queue
+ProtectHome=true

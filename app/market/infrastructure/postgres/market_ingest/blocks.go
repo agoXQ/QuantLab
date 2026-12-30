@@ -12,7 +12,7 @@ import (
 
 func hasRawBlockDataset(dataset string) bool {
 	switch dataset {
-	case "cyq_perf", "margin_detail", "limit_list_d", "top_list", "tdx_index", "tdx_member", "tdx_daily", "sw_daily", "index_daily_major", "index_member_all", "index_weight", "index_weight_month":
+	case "szse_margin_name", "bak_daily_name", "bak_basic", BaoClose, ShanghaiClose, CSI300Close, "cyq_perf", "margin_detail", "limit_list_d", "top_list", "tdx_index", "tdx_member", "tdx_daily", "sw_daily", "index_daily_major", "index_member_all", "index_weight", "index_weight_month":
 		return true
 	}
 	return false
@@ -41,7 +41,7 @@ type BlockObservation struct {
 // BlockObservations reads a bundle of same-day or effective catalogue data
 // against the same revision frontier. It groups membership at the database,
 // carrying counts for validation and only returning the requested members.
-func BlockObservations(ctx context.Context, db *sql.DB, snapshot int64, points []BlockPoint, datasets, symbols []string, allMembers bool, labels []string) ([]BlockObservation, error) {
+func BlockObservations(ctx context.Context, db ObservationReader, snapshot int64, points []BlockPoint, datasets, symbols []string, allMembers bool, labels []string) ([]BlockObservation, error) {
 	dates, cutoffs := blockPointParams(points)
 	rows, err := db.QueryContext(ctx, `
 		WITH points AS MATERIALIZED (
@@ -50,28 +50,28 @@ func BlockObservations(ctx context.Context, db *sql.DB, snapshot int64, points [
 		  SELECT p.day,d.dataset,r.id
 		  FROM points p CROSS JOIN unnest($4::text[]) d(dataset)
 		  JOIN LATERAL (
-		    SELECT id,withdrawn FROM market_ingest.daily_revision
+		    SELECT id,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision
 		    WHERE source='daoshare' AND dataset=d.dataset AND id<=$1 AND visible_at<=p.cutoff
 		      AND trade_date<=p.day AND (trade_date=p.day OR dataset IN ('index_member_all','stock_basic'))
 		    ORDER BY trade_date DESC,visible_at DESC,id DESC LIMIT 1
 		  ) r ON NOT r.withdrawn
 		), board_names AS MATERIALIZED (
-		  SELECT c.day,o.object_code,o.payload->>'name' AS name
+		  SELECT c.day,c.dataset,o.object_code,o.payload->>'name' AS name
 		  FROM chosen c JOIN market_ingest.daily_revision_row o ON o.revision_id=c.id
-		  WHERE c.dataset='tdx_index' AND $6
+		  WHERE c.dataset IN ('tdx_index','dc_index') AND $6
 		), memberships AS MATERIALIZED (
-		  SELECT c.day,c.dataset,o.object_code,count(*) AS members,
+		  SELECT c.day,c.dataset,o.object_code,CASE WHEN count(*)=count(DISTINCT o.payload->>'con_code') THEN count(*) ELSE -1 END AS members,
 		    array_agg(DISTINCT o.payload->>'con_code') FILTER (
 		      WHERE (o.payload->>'con_code')=ANY($5) OR ($6 AND (o.object_code=ANY($7) OR label.name=ANY($7)))) AS matching
 		  FROM chosen c JOIN market_ingest.daily_revision_row o ON o.revision_id=c.id
-		  LEFT JOIN board_names label ON label.day=c.day AND label.object_code=o.object_code AND c.dataset='tdx_member'
-		  WHERE c.dataset IN ('tdx_member','index_weight') GROUP BY c.day,c.dataset,o.object_code
+		  LEFT JOIN board_names label ON label.day=c.day AND label.object_code=o.object_code AND ((c.dataset='tdx_member' AND label.dataset='tdx_index') OR (c.dataset='dc_member' AND label.dataset='dc_index'))
+		  WHERE c.dataset IN ('tdx_member','dc_member','index_weight') GROUP BY c.day,c.dataset,o.object_code
 		)
 		SELECT day::text,dataset,'',NULL::jsonb FROM chosen
 		UNION ALL
 		SELECT c.day::text,c.dataset,o.object_code,o.payload
 		FROM chosen c JOIN market_ingest.daily_revision_row o ON o.revision_id=c.id
-		WHERE c.dataset IN ('tdx_index','index_daily','index_daily_major','tdx_daily','sw_daily')
+		WHERE c.dataset IN ('tdx_index','dc_index','bao_index_close','bao_index_close/000001.SH','bao_index_close/000300.SH','index_daily','index_daily_major','tdx_daily','sw_daily')
 		UNION ALL
 		SELECT day::text,dataset,object_code,jsonb_build_object('count',members,'matching',matching)
 		FROM memberships
@@ -132,9 +132,13 @@ func blockPointParams(points []BlockPoint) ([]string, []time.Time) {
 	return dates, cutoffs
 }
 
+type ObservationReader interface {
+	QueryContext(context.Context, string, ...any) (*sql.Rows, error)
+}
+
 // MarketObservations derives daily breadth from full published batches. Index
 // counts require an exact, complete member batch and a quote for every member.
-func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points []BlockPoint, limits, previous, widths bool) ([]BlockObservation, error) {
+func MarketObservations(ctx context.Context, db ObservationReader, snapshot int64, points []BlockPoint, limits, previous, widths bool) ([]BlockObservation, error) {
 	dates, cutoffs := blockPointParams(points)
 	rows, err := db.QueryContext(ctx, `
 		WITH points AS MATERIALIZED (
@@ -147,7 +151,7 @@ func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points 
 		    WITH calendar AS (
 		      SELECT c.trade_date,(o.payload->>'is_open')::boolean AS is_open
 		      FROM (
-		        SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,r.withdrawn
+		        SELECT DISTINCT ON (r.trade_date) r.id,r.trade_date,(r.withdrawn OR r.revision_scope<>'full') AS withdrawn
 		        FROM market_ingest.daily_revision r
 		        WHERE r.source='daoshare' AND r.dataset='trade_cal' AND r.id<=$1 AND r.visible_at<=p.cutoff
 		          AND r.trade_date<p.day AND r.trade_date>=p.day-30
@@ -164,7 +168,7 @@ func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points 
 		    (o.payload->>'pct_chg')::numeric AS pct,(o.payload->>'amount')::numeric AS amount,
 		    (o.payload->>'close')::numeric AS close
 		  FROM required_days p JOIN LATERAL (
-		    SELECT id,withdrawn FROM market_ingest.daily_revision
+		    SELECT id,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision
 		    WHERE source='daoshare' AND dataset='daily' AND trade_date=p.day AND id<=$1 AND visible_at<=p.cutoff
 		    ORDER BY visible_at DESC,id DESC LIMIT 1
 		  ) d ON NOT d.withdrawn
@@ -175,7 +179,7 @@ func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points 
 		  SELECT p.*, (l.payload->>'up_limit')::numeric AS upper, (l.payload->>'down_limit')::numeric AS lower
 		  FROM prices p
 		  LEFT JOIN LATERAL (
-		    SELECT id,withdrawn FROM market_ingest.daily_revision
+		    SELECT id,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision
 		    WHERE source='daoshare' AND dataset='stk_limit' AND trade_date=p.day AND id<=$1 AND visible_at<=p.cutoff
 		    ORDER BY visible_at DESC,id DESC LIMIT 1
 		  ) r ON $4 AND NOT p.previous AND NOT r.withdrawn
@@ -183,7 +187,7 @@ func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points 
 		), selected_weights AS MATERIALIZED (
 		  SELECT p.day,o.object_code,o.payload->>'con_code' AS member
 		  FROM points p JOIN LATERAL (
-		    SELECT id,withdrawn FROM market_ingest.daily_revision
+		    SELECT id,(withdrawn OR revision_scope<>'full') AS withdrawn FROM market_ingest.daily_revision
 		    WHERE source='daoshare' AND dataset='index_weight' AND trade_date=p.day AND id<=$1 AND visible_at<=p.cutoff
 		    ORDER BY visible_at DESC,id DESC LIMIT 1
 		  ) w ON $6 AND NOT w.withdrawn
@@ -199,7 +203,7 @@ func MarketObservations(ctx context.Context, db *sql.DB, snapshot int64, points 
 		FROM daily_inputs GROUP BY requested,previous
 		UNION ALL
 		SELECT w.day::text,'index_width',w.object_code,
-		  jsonb_build_object('count',count(*),'classified',count(p.pct),
+		  jsonb_build_object('count',count(*),'classified',count(distinct w.member) filter(where p.pct is not null),
 		    'up',count(*) FILTER (WHERE p.pct>0),'down',count(*) FILTER (WHERE p.pct<0))
 		FROM selected_weights w LEFT JOIN prices p ON p.requested=w.day AND NOT p.previous AND p.object_code=w.member
 		GROUP BY w.day,w.object_code
@@ -227,6 +231,8 @@ func (s *Store) SaveIndexWeightMonth(ctx context.Context, from, to time.Time, by
 	if to.Before(from) || from.Year() != to.Year() || from.Month() != to.Month() {
 		return fmt.Errorf("invalid index weight month")
 	}
+	s.writer.Lock()
+	defer s.writer.Unlock()
 	tx, err := s.lock.BeginTx(ctx, nil)
 	if err != nil {
 		return err

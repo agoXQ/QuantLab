@@ -34,7 +34,28 @@ func tdxSmooth(name string, argc int) domainInd.Indicator {
 		}
 
 		prev := math.NaN()
-		for i := range out {
+		start := 0
+		// A dynamic smoothing weight can change independently of the input.
+		// Only literal weights, bound to this exact node, can be resumed.
+		cur := args[0].Smooth
+		for _, arg := range args[1:] {
+			if arg.Kind != domainInd.ArgKindNumber {
+				cur = nil
+			}
+		}
+		if cur != nil {
+			cur.Mu.Lock()
+			defer cur.Mu.Unlock()
+			for start < min(cur.Input.Len(), s.Len()) && cur.Input.TimeAt(start).Equal(s.TimeAt(start)) && math.Float64bits(cur.Input.At(start)) == math.Float64bits(s.At(start)) {
+				start++
+			}
+			if start > 0 {
+				copy(out[:start], cur.Output)
+				prev = out[start-1]
+			}
+			defer func() { cur.Input = s; cur.Output = out }()
+		}
+		for i := start; i < len(out); i++ {
 			x := s.At(i)
 			alpha, beta, valid := tdxSmoothingWeights(name, in, i)
 			if !valid || !finite(x) {
