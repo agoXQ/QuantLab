@@ -1,0 +1,9 @@
+=== RUN   TestActualHaltWindow
+    coverage_halt_test.go:69: ready=false missing=3 examples=[{688005 2026-01-14 bar MISSING_BAR} {688005 2026-01-15 bar MISSING_BAR} {688005 2026-01-16 bar MISSING_BAR}]
+    coverage_halt_test.go:69: ready=false missing=2 examples=[{688005 2026-01-14 bar MISSING_BAR} {688005 2026-01-15 bar MISSING_BAR}]
+    coverage_halt_test.go:69: ready=false missing=1 examples=[{688005 2026-01-15 bar MISSING_BAR}]
+    coverage_halt_test.go:69: ready=true missing=0 examples=[]
+    coverage_halt_test.go:69: ready=false missing=1 examples=[{688005 2026-01-16 bar MISSING_BAR}]
+--- PASS: TestActualHaltWindow (0.07s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.714s

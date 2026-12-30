@@ -1,0 +1,20 @@
+{"event": "locked", "at": "2026-12-31T03:15:43+08:00", "dev": {"BE6": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4", "FE4": "9109c653d279317d33b3bbbf22878471ad173993"}}
+{"event": "upload", "at": "2026-12-31T03:15:51+08:00", "path": "/opt/quantlab/.stage-filter-6a7984ba-9109c653-03", "identity": [64514, 146172]}
+{"event": "verified-archives", "at": "2026-12-31T03:16:37+08:00", "files": [19, 118]}
+{"event": "suspension-preview", "at": "2026-12-31T03:16:38+08:00", "revision": 5515, "rows": 16, "fingerprint": "1fafc2e112d587e37d7798f3e01cfad9b27ce8da06d5d71abddc139a6df42bf8"}
+{"event": "isolated-ready", "at": "2026-12-31T03:16:47+08:00", "monitor": true, "network": "none"}
+{"event": "files-backed-up", "at": "2026-12-31T03:16:48+08:00", "web": 1603, "units": ["quantlab@market", "quantlab@formula", "quantlab@backtest", "quantlab@strategy", "quantlab-mcp", "quantlab@gateway"], "config": "82e3c1501450e4b7c0bb0df4e01286f3f7cff584a62830093b27fd2f3698db79"}
+{"event": "restore-pass", "at": "2026-12-31T03:16:52+08:00", "database": "quantlab_market_data", "bytes": 2952513, "sha256": "f6aa70affcf466cd009fd01be6dca06f847c782ca61d147ba08d7d9c50a996d3"}
+{"event": "pre-cutover", "at": "2026-12-31T03:16:52+08:00"}
+{"event": "quiescent", "at": "2026-12-31T03:17:04+08:00"}
+{"event": "restore-pass", "at": "2026-12-31T03:17:05+08:00", "database": "quantlab_strategy", "bytes": 51028, "sha256": "e7f86a5db8b34395ee45ab0839a6ed46206145dc037d02ec8e6a64dbaa06e76b"}
+{"event": "restore-pass", "at": "2026-12-31T03:17:06+08:00", "database": "quantlab_formula", "bytes": 33237, "sha256": "3316623e377143b571835c4f04f11ee5f9a29306796feb2e3709b2152bddf2d9"}
+{"event": "restore-pass", "at": "2026-12-31T03:17:07+08:00", "database": "quantlab_mcp", "bytes": 773507, "sha256": "fc03e518e6ddf4fa8305438084f6ed8bbca623922d938184c91fbc7c18c0f626"}
+{"event": "restore-pass", "at": "2026-12-31T03:18:31+08:00", "database": "quantlab_backtest", "bytes": 368446744, "sha256": "74eaebd2c121ef96d05d84efc413363ba20d5c1cb32e64d248a317b73f2b030e"}
+{"event": "backups-ready", "at": "2026-12-31T03:18:34+08:00", "manifest": "bf92690f1d3eb1be4257b77662d2520ce3a5c6b7a72c2f9c75934630b872d9dc"}
+{"event": "migrations-pass", "at": "2026-12-31T03:18:35+08:00", "ids": ["0007", "0008"]}
+{"event": "calendar-pass", "at": "2026-12-31T03:18:48+08:00", "result": "366|2026-12-31|2027-12-31|244|366|2026-12-30 19:18:36.586107+00|2026-12-30 19:18:42.294261+00", "dates": {"2026-12-31": true, "2027-01-01": false, "2027-01-02": false, "2027-01-03": false, "2027-01-04": true, "2027-01-05": true, "2027-01-06": true}}
+{"event": "index-pass", "at": "2026-12-31T03:18:57+08:00", "result": "bao_index_close/000001.SH|292|292|292\nbao_index_close/000300.SH|292|292|292", "replay": "305|305|292|305|242|242|60"}
+{"event": "error", "at": "2026-12-31T03:18:57+08:00", "kind": "AssertionError", "line": [553, 520, 258], "msg": ""}
+{"event": "recovery-start", "at": "2026-12-31T03:18:57+08:00"}
+{"event": "recovered", "at": "2026-12-31T03:19:06+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": true}

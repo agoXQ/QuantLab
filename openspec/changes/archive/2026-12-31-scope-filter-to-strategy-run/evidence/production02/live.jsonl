@@ -1,0 +1,11 @@
+{"event": "locked", "at": "2026-12-31T03:03:27+08:00", "dev": {"BE6": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4", "FE4": "9109c653d279317d33b3bbbf22878471ad173993"}}
+{"event": "upload", "at": "2026-12-31T03:03:35+08:00", "path": "/opt/quantlab/.stage-filter-6a7984ba-9109c653-02", "identity": [64514, 146170]}
+{"event": "verified-archives", "at": "2026-12-31T03:04:22+08:00", "files": [19, 118]}
+{"event": "suspension-preview", "at": "2026-12-31T03:04:23+08:00", "revision": 5515, "rows": 16, "fingerprint": "1fafc2e112d587e37d7798f3e01cfad9b27ce8da06d5d71abddc139a6df42bf8"}
+{"event": "isolated-ready", "at": "2026-12-31T03:04:31+08:00", "monitor": true, "network": "none"}
+{"event": "files-backed-up", "at": "2026-12-31T03:04:33+08:00", "web": 1603, "units": ["quantlab@market", "quantlab@formula", "quantlab@backtest", "quantlab@strategy", "quantlab-mcp", "quantlab@gateway"], "config": "82e3c1501450e4b7c0bb0df4e01286f3f7cff584a62830093b27fd2f3698db79"}
+{"event": "restore-pass", "at": "2026-12-31T03:04:37+08:00", "database": "quantlab_market_data", "bytes": 2952513, "sha256": "9341f4135a1976961ba747a23b12dbc0eda2b17c4c18333a4f096e105317a4bf"}
+{"event": "pre-cutover", "at": "2026-12-31T03:04:37+08:00"}
+{"event": "error", "at": "2026-12-31T03:04:40+08:00", "kind": "AssertionError", "line": [553, 501, 105], "msg": "('control', 'switch')"}
+{"event": "recovery-start", "at": "2026-12-31T03:04:40+08:00"}
+{"event": "recovered", "at": "2026-12-31T03:04:42+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": false}

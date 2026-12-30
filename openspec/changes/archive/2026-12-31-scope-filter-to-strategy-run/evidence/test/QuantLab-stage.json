@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "revision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "mainProof": "evidence/test/observed1.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/observed1.txt 实测七项进程、磁盘及 core-web-d6fe46c-926455a-02 回执，结合已交付 1afd8656 的迁移工具，映射为 c7dd3e31 的生产代码等价树。d6fe46c7 之后仅有已交付工具和归档，详见 baseline.md"
+  },
+  "associations": [],
+  "source": {
+    "change": "scope-filter-to-strategy-run",
+    "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "commit": "682e50d3b0eb634a8b36c70dc6933828006123dc",
+    "diff": "16aaddfba41c94940e620535dfd17461e55fdd78870fc19a906f46e94621e902",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 682e50d3b0eb634a8b36c70dc6933828006123dc 16aaddfba41c94940e620535dfd17461e55fdd78870fc19a906f46e94621e902 核对 c7dd3e31 起 272 文件完整差异及唯一提交，复用 b8af50d1..c2bede8 与 62e4835..76201bf，统一 replay_snapshot 三处冲突，新增运行状态、数据证明、日历、限定修订及测试。"
+  },
+  "dependencies": [],
+  "plan": "d69b135c798b12600e1be89ddf480d8bf16a65705a92bcab4b6ce6130adfb6eb"
+}

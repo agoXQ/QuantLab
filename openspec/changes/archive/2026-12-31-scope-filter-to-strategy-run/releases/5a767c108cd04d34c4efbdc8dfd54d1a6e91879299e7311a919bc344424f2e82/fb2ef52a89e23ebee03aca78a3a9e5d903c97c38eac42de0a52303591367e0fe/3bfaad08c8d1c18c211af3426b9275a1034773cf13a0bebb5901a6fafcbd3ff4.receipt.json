@@ -1,0 +1,218 @@
+{
+  "intent": {
+    "operationId": "filter-be-6a7984ba-02",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/backend",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab",
+      "repo": "QuantLab",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/backend",
+      "trigger": "manual"
+    },
+    "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+    "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "members": [
+      "scope-filter-to-strategy-run"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab",
+      "ref": "refs/heads/dev",
+      "base": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+      "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+      "tree": "41299372cde417b8fc473d6f4eb4a2cb7c9a95cd",
+      "diff": "4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0",
+      "sources": [
+        {
+          "change": "scope-filter-to-strategy-run",
+          "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+          "proof": "复读 observed14 与 observed13 一致，无冲突。git diff --cached --quiet 4f543cfd 排除 openspec 后退出 0，主干至暂存树的全量二进制差异与已评审来源相同。保留最新主干归档，未改动 openspec。",
+          "disposition": "included",
+          "source": {
+            "change": "scope-filter-to-strategy-run",
+            "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+            "commit": "4f543cfdb8f92f1e7234a512513b2e0620948dba",
+            "diff": "4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0",
+            "generation": 1,
+            "review": "reviewed QuantLab 1 4f543cfdb8f92f1e7234a512513b2e0620948dba 4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0 从 c7dd3e31 复核五笔提交和完整差异。前四笔来源如上，末笔仅 evidence_plan_test.go 两侧补相同结算列，订单及成交分项报告，不改查询和原断言。"
+          },
+          "diff": "4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0"
+        }
+      ],
+      "members": [
+        "scope-filter-to-strategy-run"
+      ],
+      "designs": {
+        "scope-filter-to-strategy-run": "4d6b8b9565f8b5022c13c5c74aa366e6227c3683663799ab62fbb88a32311b4e"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "filter-be-6a7984ba-02",
+      "attempt": "filter-be-6a7984ba-02",
+      "permission": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。 见 review.md 和 evidence/production02/retry-decision.json。沿用的范围为 确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md、evidence/production01/approved-plan.md 和 permission.log。 2026-12-31 追加决定：确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。 仅增加 2025-09-25 的 000300.SH、000001.SH 两个指数收盘版本，合计 292 个交易日、最多 584 条。",
+      "expectedBase": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+      "expectedRevision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+      "guard": "mutex",
+      "file": "filter-backend-linux-amd64.tgz",
+      "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+      "backup": "按获准方案 01 在 /opt/quantlab/backups/filter-6a7984ba-9109c653-02 保存两仓旧程序、配置和静态目录，相关库停写备份及行情变更范围异盘一致备份，先校验和隔离恢复，失败停止。 第 02 批使用新备份和隔离实例，预加载 monitor，验完迁移再停库。",
+      "rollback": "按原方案 01 先停写，隔离不兼容 worker，恢复旧服务、配置、调度和主站入口并验证。保留兼容扩列和修订，禁止直接覆库。"
+    },
+    "decisions": {
+      "scope-filter-to-strategy-run": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2026-12-31",
+          "reference": "确认本次前后端整版验收通过，成交明细分页性能问题后续单独优化，其他三项作为本次上线的验收条件，进入 Deploy 阶段，继续。",
+          "status": "approved",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "scope": "ec3483139dc7db2837dd2eee96ee793ef04ffa0497d9d3a3226ff71fd261d238",
+          "group": "e675dca2ee5d7f930fbc280e0b4a04faafb1c059dd4386c05127966568672320"
+        },
+        "production": {
+          "action": "production",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "status": "approved",
+          "date": "2026-12-31",
+          "reference": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。",
+          "group": "c3026ee47d9de08af1f741c6e638447fae33b8172f67e32c0336e7f74ef80057",
+          "scope": "c481e1c1857e17f7c9c4c5cdce0fba147c49a7bfaaebecc6a5727dbe495fd7f4"
+        }
+      }
+    },
+    "scopes": {
+      "scope-filter-to-strategy-run": {
+        "prepare-release": "ec3483139dc7db2837dd2eee96ee793ef04ffa0497d9d3a3226ff71fd261d238",
+        "production": "c481e1c1857e17f7c9c4c5cdce0fba147c49a7bfaaebecc6a5727dbe495fd7f4"
+      }
+    },
+    "groups": {
+      "prepare-release": "e675dca2ee5d7f930fbc280e0b4a04faafb1c059dd4386c05127966568672320",
+      "production": "c3026ee47d9de08af1f741c6e638447fae33b8172f67e32c0336e7f74ef80057"
+    },
+    "accepted": {
+      "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+      "test": {
+        "run": "0dadce30871c47f5a7cb27f6ae0f7247",
+        "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/test-runs/filter-1231-01/BE6-test",
+        "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+        "tree": "41299372cde417b8fc473d6f4eb4a2cb7c9a95cd"
+      },
+      "reports": {
+        "scope-filter-to-strategy-run": "0ad71a1a38cacc4b52e23192889cf70277327c4d92d6f78a23d15cd2d11401f3"
+      },
+      "facts": {
+        "testRun": "0dadce30871c47f5a7cb27f6ae0f7247",
+        "testCommand": "go test -count=1 -p 1 + go test -tags integration + go vet + scripts/check-filter-resume.sh，范围详见 evidence/test/commands.md",
+        "dependencyLock": "go.mod SHA256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110、go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44、go.work SHA256 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb、go.work.sum SHA256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+        "result": "pass",
+        "log": "evidence/test/ 必测范围 results.tsv、BE6-parity.log、scale7-clean.log、BE6-be-build.log。可选性能失败见 probe7native.log",
+        "report": "openspec/changes/scope-filter-to-strategy-run/test-report.md",
+        "checks": {
+          "scope-filter-to-strategy-run": {
+            "AC-01": "pass",
+            "AC-02": "pass",
+            "AC-03": "pass",
+            "AC-04": "pass",
+            "AC-05": "pass",
+            "AC-06": "pass",
+            "AC-07": "pass",
+            "AC-08": "pass",
+            "AC-09": "pass",
+            "AC-10": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "e675dca2ee5d7f930fbc280e0b4a04faafb1c059dd4386c05127966568672320",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab",
+        "repo": "QuantLab",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/backend",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "scope-filter-to-strategy-run": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          },
+          "prod/quantlab.wang/web": {
+            "repoId": "github.com/agoXQ/QuantLab-FE",
+            "repo": "QuantLab-FE",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/web",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "943db5d93bbb41f8b14c4cad2247d64f",
+        "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/test-runs/filter-1231-01/BE6-build",
+        "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+        "tree": "41299372cde417b8fc473d6f4eb4a2cb7c9a95cd"
+      },
+      "guides": {
+        "scope-filter-to-strategy-run": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "f3f31e6d944f1d25d0e7d1d1ae691c9815a0fba0a99cfefb1666d122d5d04d82"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "filter-be-6a7984ba-02",
+        "attempt": "filter-be-6a7984ba-02",
+        "permission": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。 见 review.md 和 evidence/production02/retry-decision.json。沿用的范围为 确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md、evidence/production01/approved-plan.md 和 permission.log。 2026-12-31 追加决定：确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。 仅增加 2025-09-25 的 000300.SH、000001.SH 两个指数收盘版本，合计 292 个交易日、最多 584 条。",
+        "expectedBase": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+        "expectedRevision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+        "guard": "mutex",
+        "file": "filter-backend-linux-amd64.tgz",
+        "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+        "backup": "按获准方案 01 在 /opt/quantlab/backups/filter-6a7984ba-9109c653-02 保存两仓旧程序、配置和静态目录，相关库停写备份及行情变更范围异盘一致备份，先校验和隔离恢复，失败停止。 第 02 批使用新备份和隔离实例，预加载 monitor，验完迁移再停库。",
+        "rollback": "按原方案 01 先停写，隔离不兼容 worker，恢复旧服务、配置、调度和主站入口并验证。保留兼容扩列和修订，禁止直接覆库。"
+      },
+      "command": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 4 -mod=readonly -trimpath -ldflags=\"-s -w\" ，详见 evidence/test/commands.md"
+    },
+    "expectedBase": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "expectedRevision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "previous": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b"
+  },
+  "outcome": {
+    "operationId": "filter-be-6a7984ba-02",
+    "status": "failed",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "filter-be-6a7984ba-02",
+    "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+    "proof": "evidence/production02/live.jsonl 03:04:40 行情隔离恢复通过，控制器在 begin 后误重做 prepare-release，DevFlow 拒绝，详见 BE6-prepare-release-diagnosis.json，未停服或切换。远端 events.log SHA256 f93588f7acf355d2a7a7f3460acbce9fe24f40c2114344da3de75f5ac1a15ebc。",
+    "recovery": {
+      "authorization": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。 见 review.md 和 evidence/production02/retry-decision.json。沿用的范围为 确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md、evidence/production01/approved-plan.md 和 permission.log。 2026-12-31 追加决定：确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。 仅增加 2025-09-25 的 000300.SH、000001.SH 两个指数收盘版本，合计 292 个交易日、最多 584 条。",
+      "base": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+      "result": "pass",
+      "proof": "evidence/production02/recovery-readback.txt、web-recovered.txt 与 post-observed.txt 对比，实测原版进程、磁盘、入口、目录身份和旧回执一致，11 个定时器已恢复，原站及健康复验通过，未写业务数据，无须回切。"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+=== RUN   TestActualHaltWindow
+    coverage_halt_test.go:69: ready=false missing=3 examples=[]
+    coverage_halt_test.go:69: ready=false missing=2 examples=[]
+    coverage_halt_test.go:69: ready=false missing=1 examples=[]
+    coverage_halt_test.go:69: ready=false missing=0 examples=[]
+    coverage_halt_test.go:72: coverage want=true got=warmup_start:"2025-12-11" sessions:1 suspended:3 reason:"CALENDAR_GAP" fingerprint:"cb452f1216df2561eb8c11b7bc4f230fc43fac32ea10bec1fd4b9780346c7de0" suggestion:"核对交易日历、历史行情与预热区间后重新预检" err=<nil>
+--- FAIL: TestActualHaltWindow (0.09s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.899s
+FAIL

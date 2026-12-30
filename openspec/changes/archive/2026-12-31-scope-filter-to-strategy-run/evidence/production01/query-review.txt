@@ -1,0 +1,15 @@
+2026-12-31T02:28:17+08:00
+BEGIN
+SET
+Append
+  ->  Index Scan using daily_revision_row_pkey on daily_revision_row
+        Index Cond: (revision_id = 5515)
+  ->  Nested Loop
+        ->  Index Only Scan using idx_daily_revision_selection on daily_revision
+              Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date >= '2025-09-25'::date) AND (trade_date <= '2026-12-30'::date))
+        ->  Index Scan using idx_daily_revision_row_object on daily_revision_row daily_revision_row_1
+              Index Cond: ((revision_id = daily_revision.id) AND (object_code = ANY ('{000300.SH,000001.SH}'::text[])))
+              Filter: (revision_id <> 5515)
+628
+ROLLBACK
+active

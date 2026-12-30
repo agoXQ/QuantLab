@@ -1,0 +1,82 @@
+=== RUN   TestForwardHTTP
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/forward/preview   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func2 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func3 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func4 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func5 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/stop --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func6 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func7 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/daily --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func8 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func9 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/board --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func10 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/entries/:entry_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func11 (2 handlers)
+[GIN-debug] POST   /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/plan-support --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).planSupport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGet-fm (2 handlers)
+[GIN-debug] PUT    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyUpdate-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyDelete-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreateVersion-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyListVersions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyPublish-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/archive --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyArchive-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/fork --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyFork-fm (2 handlers)
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=74.5µs result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=4.625µs result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.333µs result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=49.625µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=22.917µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.040083ms result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.292µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=125ns result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.083µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.917µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=447.583µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=7.083µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=2.958µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=212.875µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.542µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=291ns result=failed
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.334µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.541µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=226.084µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=556.834µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=8.292µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=2µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=422.667µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=528.5µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.3105ms result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=587.666µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=447.417µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=213.334µs result=ok
+2026/12/31 00:58:53 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=208ns result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=31.042µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=8.541µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=663.667µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=1.106416ms result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=24.083µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=20.417µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=776.458µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=809.917µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.630167ms result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=1.410458ms result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=824.917µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=402.833µs result=ok
+2026/12/31 00:58:54 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=291ns result=ok
+    forward_integration_test.go:161: ✔ 浏览器经网关与 gRPC 在隔离数据库创建、读取及停止账户 (1912.60175ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 1
+        ℹ fail 0
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 1947.457834
+        
+--- PASS: TestForwardHTTP (2.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.967s

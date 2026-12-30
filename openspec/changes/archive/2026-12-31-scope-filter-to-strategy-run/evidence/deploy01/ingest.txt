@@ -1,0 +1,21 @@
+2026/12/30 21:30:15 … complete=5 pending=0 failed=0
+2026/12/30 21:30:19 … complete=5 pending=0 failed=0
+2026/12/30 21:30:39 dataset=moneyflow_dc complete=5 pending=0 failed=0
+2026/12/30 21:30:45 dataset=bak_daily complete=4 pending=1 failed=0
+2026/12/30 21:30:45 dataset=bak_daily has unconfirmed coverage; empty and partial dates remain eligible for backfill
+2026/12/30 21:30:52 dataset=stk_limit complete=5 pending=0 failed=0
+2026/12/30 21:30:55 dataset=stock_st complete=5 pending=0 failed=0
+2026/12/30 21:30:57 dataset=suspend_d complete=5 pending=0 failed=0
+2026/12/30 21:30:57 etf_share_size: 1 recent trading dates are still pending
+Failed to start QuantLab DaoShare incremental market ingestion.
+Stopped QuantLab DaoShare incremental market ingestion.
+Failed to start QuantLab DaoShare incremental market ingestion.
+bak_daily|empty|0
+daily|complete|5577
+etf_share_size|empty|0
+index_daily|complete|6
+margin_detail|empty|0
+stk_limit|complete|5662
+stock_st|complete|195
+suspend_d|complete|11
+10040 kB|27 GB|9120 kB

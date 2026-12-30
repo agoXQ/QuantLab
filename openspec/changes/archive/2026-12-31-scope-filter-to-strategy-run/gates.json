@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "change": "scope-filter-to-strategy-run",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "P2不管，其他的继续",
+      "scope": "5d66c827e8bf194f3c102ce9983b397221b450492db08c59ad72405d80df762e"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "确认以上技术方案和开发任务，进入 Coding 阶段，继续开发。",
+      "scope": "4d6b8b9565f8b5022c13c5c74aa366e6227c3683663799ab62fbb88a32311b4e"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-31",
+      "reference": "确认本次前后端整版验收通过，成交明细分页性能问题后续单独优化，其他三项作为本次上线的验收条件，进入 Deploy 阶段，继续。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "scope": "ec3483139dc7db2837dd2eee96ee793ef04ffa0497d9d3a3226ff71fd261d238",
+      "group": "e675dca2ee5d7f930fbc280e0b4a04faafb1c059dd4386c05127966568672320"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2026-12-31",
+      "reference": "确认本次前后端整版验收通过，成交明细分页性能问题后续单独优化，其他三项作为本次上线的验收条件，进入 Deploy 阶段，继续。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "scope": "aa56c8d45a65c4b276f09387e494dc9f72ceba2c068c265a0964ede333344ec1",
+      "group": "fd09ddd673edf0c0a80f67c41c2be5fe2c8cdb8319a019aa33334eeda06b0ce9"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。",
+      "group": "64142bac54409124cce31d8efb3c6c82a8ae7f5051c35085cd0cc379258f1311",
+      "scope": "c5012aad840aacc845e48929de7001c021a51ddbf95896ae676c1ed0e1f874e1"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。",
+      "group": "948be68522b5998e08cb55883454d76cfc32a433b82e57c8f51e321285dbfce4",
+      "scope": "f7c12871fd9af5efc59ab49cf0a89ba278b6db455586ed2f4560a60c8aebf806"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。",
+      "group": "6b3c394315376f1b3bf6604f3583dd612e929827d3841b4d047589eed02fe835",
+      "scope": "ec8452582782d4566c5eab8771c1b097e64261c7fe1321f57b0b6cef6fdf35fd"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。",
+      "group": "ca4e72a7d64431287d12c0bb423b9d7836e0362bfe7e80eaecccabdf65c57315",
+      "scope": "1ada7a2cb070da1bdede712203657999db429ddbe61f310b642ab14a77983fbc"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。",
+      "group": "c3026ee47d9de08af1f741c6e638447fae33b8172f67e32c0336e7f74ef80057",
+      "scope": "c481e1c1857e17f7c9c4c5cdce0fba147c49a7bfaaebecc6a5727dbe495fd7f4"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。",
+      "group": "dc8feb026742c9ff023b260e2a5342f032dda27e44aa184b771529518adb15c8",
+      "scope": "3665ebf4a3629852b5b5bd784705cb717fd53b9d6a86560abbb9f2027de2a4db"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认授权第 03 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。",
+      "group": "df7d552da9cdc2775fee424e9afe01d2ea67fb3af649c332fdca7cb863bd1cc2",
+      "scope": "aff6d5fb9a2d6b4f75c1e428fbc0cf34cf54d58bc1bdf60482640bd3106c32c0"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "确认授权第 03 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。",
+      "group": "34f28a91fe6ce12aa8ea568e8667e806a0e38fac0767867b819b8dbf83c0fb49",
+      "scope": "218e2e8f6942fb107f71197fdf046665046993f86410597113662f49268881a9"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "授权第 04 批，按上述范围补齐三日证据并上线，沿用原验收及回滚方案",
+      "group": "48b16f29581a250543d63154851ae8990794020999e43a3b447dad5a1cee3d4b",
+      "scope": "08dcd45780b827b36232146b3a2af5380a2dbf2bc96420084b824315281569ac"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "status": "approved",
+      "date": "2026-12-31",
+      "reference": "授权第 04 批，按上述范围补齐三日证据并上线，沿用原验收及回滚方案",
+      "group": "a921b13e5293c57db74243ce9f1d41cb423b2bd03ff0fac0c46bc798dbb43d46",
+      "scope": "c8178bb20e9d3d901fd5b0bfd45b3c485257390396b38da0d7365da719d5033b"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 1.1 及隔离回归记录，补充数据库回归 cff3f5eb"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 1.2 及隔离回归记录，Test 退回修订 3ceb5b20"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 1.3 及隔离回归记录，MCP 跨服务补充回归 e3bfbd4b"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 1.4 及隔离回归记录"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 1.5 及隔离回归记录"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 2.1 及隔离回归记录"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 2.2 及隔离回归记录"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 2.3 及隔离回归记录，MCP 跨服务补充回归 e3bfbd4b"
+    },
+    "2.4": {
+      "red": "scenario",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 2.4 及隔离回归记录"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 3.1 及隔离回归记录"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 3.2 及隔离回归记录"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 3.3 及隔离回归记录"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 3.4 及隔离回归记录"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 4.1 及隔离回归记录，Test 退回修订 3ceb5b20，补充数据库回归 cff3f5eb，MCP 跨服务补充回归 e3bfbd4b"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 逐任务证据 4.2 及隔离回归记录"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-10": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "targets": {
+        "prod/quantlab.wang/backend": {
+          "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+          "operationId": "filter-be-6a7984ba-04",
+          "digest": "2a2c4c7fa96e3dc12a475c81c12486c16f97db5281fa1663d5b9c54c766b1258"
+        }
+      }
+    },
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "11187ecb74dc2977991ffcce97b2b8fe8d9006dfccfd80e3c89ac0c8a01f2635",
+          "operationId": "filter-web-9109c653-04",
+          "digest": "775d31b1a6e1bc3798140b3ec21b4103d15b8cecc7259a97d26e80caf2457324"
+        }
+      }
+    }
+  }
+}

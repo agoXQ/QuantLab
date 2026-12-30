@@ -1,0 +1,128 @@
+{
+  "intent": {
+    "operationId": "filter-web-9109c653-merge-01",
+    "op": "merge",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "11187ecb74dc2977991ffcce97b2b8fe8d9006dfccfd80e3c89ac0c8a01f2635",
+    "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+    "members": [
+      "scope-filter-to-strategy-run"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+      "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+      "tree": "4afde3a5a016af33af41ef75f0bebfb1c71be6d5",
+      "diff": "7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3",
+      "sources": [
+        {
+          "change": "scope-filter-to-strategy-run",
+          "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+          "proof": "复读 observed12 与 observed5 一致，无冲突。git diff --cached --quiet 50550987 退出 0，主干至暂存树的全量二进制差异与已评审来源相同。个人公式由生产基线提供，十文件差异与此前试合树逐字节一致。",
+          "disposition": "included",
+          "source": {
+            "change": "scope-filter-to-strategy-run",
+            "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+            "commit": "a77caa3823f82d4b04243a685df9a0417029ee82",
+            "diff": "7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3",
+            "generation": 1,
+            "review": "reviewed QuantLab-FE 1 a77caa3823f82d4b04243a685df9a0417029ee82 7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3 核对 246c9551 起 29 文件完整差异及唯一提交，复用 bef2999..3a15b44 与 0db737b..41aabd9，保留主干 ChartWorkspace，合并详情结算与研究入口懒加载，补充口径与预览。"
+          },
+          "diff": "7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3"
+        }
+      ],
+      "members": [
+        "scope-filter-to-strategy-run"
+      ],
+      "designs": {
+        "scope-filter-to-strategy-run": "4d6b8b9565f8b5022c13c5c74aa366e6227c3683663799ab62fbb88a32311b4e"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "merge",
+      "operationId": "filter-web-9109c653-merge-01",
+      "permission": "确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md 和 evidence/production01/permission.log，核对远端旧值后仅快进。"
+    },
+    "decisions": {
+      "scope-filter-to-strategy-run": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2026-12-31",
+          "reference": "确认本次前后端整版验收通过，成交明细分页性能问题后续单独优化，其他三项作为本次上线的验收条件，进入 Deploy 阶段，继续。",
+          "status": "approved",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "scope": "aa56c8d45a65c4b276f09387e494dc9f72ceba2c068c265a0964ede333344ec1",
+          "group": "fd09ddd673edf0c0a80f67c41c2be5fe2c8cdb8319a019aa33334eeda06b0ce9"
+        }
+      }
+    },
+    "scopes": {
+      "scope-filter-to-strategy-run": {
+        "prepare-release": "aa56c8d45a65c4b276f09387e494dc9f72ceba2c068c265a0964ede333344ec1"
+      }
+    },
+    "groups": {
+      "prepare-release": "fd09ddd673edf0c0a80f67c41c2be5fe2c8cdb8319a019aa33334eeda06b0ce9"
+    },
+    "accepted": {
+      "releaseId": "11187ecb74dc2977991ffcce97b2b8fe8d9006dfccfd80e3c89ac0c8a01f2635",
+      "test": {
+        "run": "d6c7c30b64f64a95bcc1c9fdfb9951ca",
+        "releaseId": "11187ecb74dc2977991ffcce97b2b8fe8d9006dfccfd80e3c89ac0c8a01f2635",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/test-runs/filter-1231-01/FE4-test",
+        "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+        "tree": "4afde3a5a016af33af41ef75f0bebfb1c71be6d5"
+      },
+      "reports": {
+        "scope-filter-to-strategy-run": "0ad71a1a38cacc4b52e23192889cf70277327c4d92d6f78a23d15cd2d11401f3"
+      },
+      "facts": {
+        "testRun": "d6c7c30b64f64a95bcc1c9fdfb9951ca",
+        "testCommand": "npm run lint、node --test --test-concurrency=3 scripts/*.test.mjs 及浏览器实连，详见 evidence/test/commands.md",
+        "dependencyLock": "package-lock.json SHA256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+        "result": "pass",
+        "log": "evidence/test/ 必测范围 FE4-fe-unit2.log、FE4-combined.log、FE4-BE6-upgrade.log、linked6-*.log、FE4-fe-build.log",
+        "report": "openspec/changes/scope-filter-to-strategy-run/test-report.md",
+        "checks": {
+          "scope-filter-to-strategy-run": {
+            "AC-01": "pass",
+            "AC-02": "pass",
+            "AC-03": "pass",
+            "AC-04": "pass",
+            "AC-05": "pass",
+            "AC-06": "pass",
+            "AC-07": "pass",
+            "AC-08": "pass",
+            "AC-09": "pass",
+            "AC-10": "pass"
+          }
+        }
+      }
+    },
+    "production": null,
+    "expectedBase": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "expectedRevision": "personal-formulas-d7c0a1dd-02@64514-2621441",
+    "previous": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "artifact": null
+  },
+  "outcome": {
+    "operationId": "filter-web-9109c653-merge-01",
+    "status": "merged",
+    "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+    "proof": "evidence/production01/FE4-push.log 核实远端旧值，FE4-actual.txt 和 fetch 落点一致。"
+  }
+}

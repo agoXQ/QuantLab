@@ -1,0 +1,32 @@
+2026-12-31T01:35:39+08:00
+quantlab-market-history.service activating
+quantlab-market-breadth.service failed
+quantlab-market-sync.service inactive
+quantlab-market-backfill.service failed
+quantlab-verified.service inactive
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   39G   28G  59% /
+/dev/vda2        69G   39G   28G  59% /
+/dev/vda2 /      ext4
+loop1     74M loop 
+loop2  116.7M loop /snap/lxd/41628
+loop3     74M loop /snap/core22/3177
+loop4   63.8M loop /snap/core20/3015
+loop6   32.5M loop /snap/snapd/28332
+sr0       19M rom  
+vda       70G disk 
+├─vda1     1M part 
+└─vda2    70G part /
+vdb       80G disk /srv/quantlab-data
+8.5G	/opt/quantlab/backups
+quantlab_mcp|16 MB
+1|0
+0|0
+2026-01-13|37.350000|45755308
+2026-01-19|33.180000|89257403
+0
+30839
+f4708fdba029fc15042344a4e063aa22e1515f1abe4bd2c2a71beb8cc431cab4  /opt/quantlab/bin/verified-v1/reconcile.py
+64514/2621441
+pg_restore (PostgreSQL) 16.16
+pg_dump (PostgreSQL) 16.16

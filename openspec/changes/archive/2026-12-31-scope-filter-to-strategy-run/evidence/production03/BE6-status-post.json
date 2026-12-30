@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "base": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "revision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "mainProof": "evidence/production03/post-observed.txt、post-fetch.log 和 post-permission.log 对比第 01 批已合入 H。",
+    "baseProof": "evidence/test/observed13.txt 实测七项进程、磁盘及 core-web-d6fe46c-926455a-02 回执，结合已交付 1afd8656 的迁移工具，映射为 c7dd3e31 的生产代码等价树。d6fe46c7 之后仅有已交付工具和归档，详见 baseline.md。77d7635f 仅新增个人公式归档记录，git diff c7dd3e31 77d7635f 排除 openspec 后为空，与实测应用同源等价。 第 03 批 post-observed.txt 复读 P 与原映射一致。"
+  },
+  "associations": []
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "9109c653d279317d33b3bbbf22878471ad173993",
+    "base": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "revision": "personal-formulas-d7c0a1dd-02@64514-2621441",
+    "mainProof": "evidence/production01/supp-observed.txt 及 supp-fetch.log，远端已合入 H，生产仍为 P。",
+    "baseProof": "evidence/test/observed11.txt 实测 current、主站与源站摘要 9532f1d0 和 1603 文件与个人公式第 02 批一致"
+  },
+  "verification": {
+    "testRun": "d6c7c30b64f64a95bcc1c9fdfb9951ca",
+    "buildRun": "26fe50a3646f468089024ab3254c8048",
+    "testCommand": "npm run lint、node --test --test-concurrency=3 scripts/*.test.mjs 及浏览器实连，详见 evidence/test/commands.md",
+    "buildCommand": "VITE_MARKET_BREADTH=true npm run build",
+    "dependencyLock": "package-lock.json SHA256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+    "result": "pass",
+    "log": "evidence/test/ 必测范围 FE4-fe-unit2.log、FE4-combined.log、FE4-BE6-upgrade.log、linked6-*.log、FE4-fe-build.log",
+    "report": "openspec/changes/scope-filter-to-strategy-run/test-report.md",
+    "checks": {
+      "scope-filter-to-strategy-run": {
+        "AC-01": "pass",
+        "AC-02": "pass",
+        "AC-03": "pass",
+        "AC-04": "pass",
+        "AC-05": "pass",
+        "AC-06": "pass",
+        "AC-07": "pass",
+        "AC-08": "pass",
+        "AC-09": "pass",
+        "AC-10": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "filter-web-9109c653-01",
+    "attempt": "filter-web-9109c653-01",
+    "permission": "确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md、evidence/production01/approved-plan.md 和 permission.log。 2026-12-31 追加决定：确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。 仅增加 2025-09-25 的 000300.SH、000001.SH 两个指数收盘版本，合计 292 个交易日、最多 584 条。",
+    "expectedBase": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "expectedRevision": "personal-formulas-d7c0a1dd-02@64514-2621441",
+    "guard": "mutex",
+    "file": "filter-web.tgz",
+    "artifact": "97fa9f41134d5de60f5d35b9e86187c545b265a90bf56561b92cec61800a0d21",
+    "backup": "按获准方案 01 在 /opt/quantlab/backups/filter-6a7984ba-9109c653-01 保存两仓旧程序、配置和静态目录，相关库停写备份及行情变更范围异盘一致备份，先校验和隔离恢复，失败停止。",
+    "rollback": "按原方案 01 先停写，隔离不兼容 worker，恢复旧服务、配置、调度和主站入口并验证。保留兼容扩列和修订，禁止直接覆库。"
+  }
+}

@@ -1,0 +1,87 @@
+2026-12-31T03:36:41+08:00
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-04
+64514/2629720
+a24cf9b2afb10c7fd8d64b6551d78b5a9170860b56d7311063ea30edf810fc80  /var/www/quantlab/current/index.html
+active
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /proc/197939/exe
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /opt/quantlab/bin/market
+quantlab@market recent error lines 0
+active
+7118807a2becaf546ad291e1977f918f0f09da3a53ef3e500181aea69c57b450  /proc/197943/exe
+7118807a2becaf546ad291e1977f918f0f09da3a53ef3e500181aea69c57b450  /opt/quantlab/bin/formula
+quantlab@formula recent error lines 0
+active
+653a938b343b0bdbe89d0ae9eae2776e2ab117f8d7ad6d942bd356ce043aadae  /proc/198004/exe
+653a938b343b0bdbe89d0ae9eae2776e2ab117f8d7ad6d942bd356ce043aadae  /opt/quantlab/bin/strategy
+quantlab@strategy recent error lines 0
+active
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /proc/198528/exe
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /opt/quantlab/bin/backtest
+quantlab@backtest recent error lines 0
+active
+feb45c87d137835e0cb6462bbdb1a2b4eb8e644448841b602c6866bb988cbb1e  /proc/198042/exe
+feb45c87d137835e0cb6462bbdb1a2b4eb8e644448841b602c6866bb988cbb1e  /opt/quantlab/bin/mcp
+quantlab-mcp recent error lines 0
+active
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /proc/198082/exe
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /opt/quantlab/bin/gateway
+quantlab@gateway recent error lines 0
+e640c599e8a3e3ea283a33ed3fd1dc462f5f42b41c63bb1bb4d3baa8e9dace8c  /opt/quantlab/bin/market-backfill
+0a5caf23c1f0b46f4ecdcd7a1e888989aca44e678a2c74bb32e62e6635e1939d  /opt/quantlab/bin/market-sync
+{"status":"ok"}
+{"status":"ok"}
+metrics ok
+quantlab-backtests.timer resumed
+quantlab-chart-daily.timer resumed
+quantlab-chart-history.timer resumed
+quantlab-chart-repair.timer resumed
+quantlab-external-factors.timer resumed
+quantlab-external-securities.timer resumed
+quantlab-market-backfill.timer resumed
+quantlab-market-breadth.timer resumed
+quantlab-market-history.timer resumed
+quantlab-market-sync.timer resumed
+quantlab-verified.timer resumed
+NextElapseUSecRealtime=Thu 2026-12-31 06:20:00 CST
+ActiveState=active
+3b67f6ad698a1d7fb73294a681e6d964045a7615e22e89927be618dff68a1dbc exited none
+10|24|56|38|10|372
+total_return|numeric(30,6)
+settlement|jsonb
+annual_return|numeric(30,6)
+market_ingest.forward_calendar|market_ingest.suspension_correction
+bao_index_close/000001.SH|2025-09-25|2026-12-11|292|1
+bao_index_close/000300.SH|2025-09-25|2026-12-11|292|1
+5515|f
+31499|f
+sh.688005|2026-01-16|HALT_MATCH|37.3500|31499
+d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792  deployed.json
+d65daa6c58dc31be5158147cc3ee14abaabf74fc5a3cc9f5c46b0ce1f13b7397  backup-sha.json
+366|2026-12-31|2027-12-31|244|366|2027-01-04
+BEGIN
+SET
+SET
+305|305|292|305|242|242|60
+ROLLBACK
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49165803520 21562900480  70% /
+/dev/vdb       84358815744 59849904128 20197167104  75% /srv/quantlab-data
+/dev/vda2      73859022848 49165803520 21562900480  70% /
+. 64514/1337264
+/opt/quantlab/.stage-filter-6a7984ba-9109c653-04 64514/134990
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-04 64514/2629720
+{
+  "id": "3b67f6ad698a1d7fb73294a681e6d964045a7615e22e89927be618dff68a1dbc",
+  "mount": "0e422e58ecd74e37115d86a32a1f74cc670d497b28bade81243972d60e4021aa"
+}
+exited none [{"Type":"volume","Name":"0e422e58ecd74e37115d86a32a1f74cc670d497b28bade81243972d60e4021aa","Source":"/var/lib/docker/volumes/0e422e58ecd74e37115d86a32a1f74cc670d497b28bade81243972d60e4021aa/_data","Destination":"/var/lib/postgresql/data","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+[]
+2026-12-31T03:36:52+08:00
+253|250|3|0|1
+2026-01-14|169913|HALT_MATCH|f|37.3500|5513||
+2026-01-15|169914|HALT_MATCH|f|37.3500|5514|2|CONFLICT
+2026-01-16|169915|HALT_MATCH|f|37.3500|31499||
+enabled
+FORWARD_ENABLED=true
+FORWARD_ENABLED=true
+FORWARD_WORKER_ENABLED=true

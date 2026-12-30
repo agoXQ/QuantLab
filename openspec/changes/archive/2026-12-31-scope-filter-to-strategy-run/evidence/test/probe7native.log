@@ -1,0 +1,26 @@
+=== RUN   TestEvidencePlans
+=== RUN   TestEvidencePlans/orders
+    evidence_plan_test.go:224: orders index=0 rewrite=0 median=300.153ms buffers=1152 temp=1861 Limit[21×1] Sort[21×1]:top-N heapsort WindowAgg[100000×1] Gather Merge[100000×1] Sort[50000×2]:external merge Seq Scan[50000×2]
+    evidence_plan_test.go:224: orders index=0 rewrite=1 median=113.754ms buffers=2305 temp=0 Nested Loop[21×1] Limit[21×1] Gather Merge[21×1] Sort[21×2]:top-N heapsort Seq Scan[50000×2] Materialize[1×21] Limit[1×1] Gather Merge[1×1] Sort[1×2]:top-N heapsort Seq Scan[50000×2]
+=== RUN   TestEvidencePlans/trades
+    evidence_plan_test.go:224: trades index=0 rewrite=0 median=685.950ms buffers=1235 temp=10623 Limit[21×1] Sort[21×1]:top-N heapsort WindowAgg[100000×1] Sort[100000×1]:external merge Subquery Scan[100000×1] WindowAgg[100000×1] Incremental Sort[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Sort[100000×1]:external merge Seq Scan[100000×1]
+    evidence_plan_test.go:224: trades index=0 rewrite=1 median=567.961ms buffers=2470 temp=4145 Nested Loop[21×1] Limit[21×1] Sort[21×1]:top-N heapsort Subquery Scan[100000×1] WindowAgg[100000×1] Incremental Sort[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Sort[100000×1]:external merge Seq Scan[100000×1] Materialize[1×21] Limit[1×1] Sort[1×1]:top-N heapsort Subquery Scan[100000×1] Subquery Scan[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Sort[100000×1]:external merge Seq Scan[100000×1]
+=== RUN   TestEvidencePlans/orders#01
+    evidence_plan_test.go:224: orders index=1 rewrite=0 median=270.971ms buffers=2125 temp=953 Limit[21×1] Sort[21×1]:top-N heapsort WindowAgg[100000×1] Index Scan[100000×1]:idx_order_evidence/Backward
+    evidence_plan_test.go:224: orders index=1 rewrite=1 median=0.060ms buffers=8 temp=0 Nested Loop[21×1] Limit[21×1] Index Scan[21×1]:idx_order_evidence/Forward Materialize[1×21] Limit[1×1] Index Scan[1×1]:idx_order_evidence/Backward
+=== RUN   TestEvidencePlans/trades#01
+    evidence_plan_test.go:211: expected bounded scans on idx_trade_evidence, got Nested Loop[21×1] Limit[21×1] Sort[21×1]:top-N heapsort Subquery Scan[100000×1] WindowAgg[100000×1] Incremental Sort[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Sort[100000×1]:external merge Seq Scan[100000×1] Materialize[1×21] Limit[1×1] Sort[1×1]:top-N heapsort Subquery Scan[100000×1] Subquery Scan[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Subquery Scan[100000×1] WindowAgg[100000×1] Sort[100000×1]:external merge Seq Scan[100000×1]
+=== NAME  TestEvidencePlans
+    evidence_plan_test.go:169: extra index bytes orders=4079616 trades=4079616
+    evidence_plan_test.go:176: orders WAL median bytes 26095409 -> 34529199
+    evidence_plan_test.go:177: orders write medians ms 494.534 -> 546.600 (+10.5%), raw [521.643 492.689 496.379 489.642 491.346 503.997] vs [559.518 542.519 538.939 544.651 548.571 548.548]
+    evidence_plan_test.go:176: trades WAL median bytes 26895409 -> 35329199
+    evidence_plan_test.go:177: trades write medians ms 920.294 -> 972.253 (+5.6%), raw [912.515 921.606 950.277 923.672 912.99 918.982] vs [953.482 977.133 970.263 966.263 997.208 974.242]
+--- FAIL: TestEvidencePlans (35.46s)
+    --- PASS: TestEvidencePlans/orders (2.98s)
+    --- PASS: TestEvidencePlans/trades (9.49s)
+    --- PASS: TestEvidencePlans/orders#01 (1.91s)
+    --- FAIL: TestEvidencePlans/trades#01 (3.11s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/server	35.940s
+FAIL

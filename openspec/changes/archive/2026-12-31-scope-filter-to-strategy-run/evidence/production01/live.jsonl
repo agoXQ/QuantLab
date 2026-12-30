@@ -1,0 +1,8 @@
+{"event": "locked", "at": "2026-12-31T02:18:38+08:00", "dev": {"BE6": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4", "FE4": "9109c653d279317d33b3bbbf22878471ad173993"}}
+{"event": "upload", "at": "2026-12-31T02:18:46+08:00", "path": "/opt/quantlab/.stage-filter-6a7984ba-9109c653-01", "identity": [64514, 142985]}
+{"event": "verified-archives", "at": "2026-12-31T02:19:33+08:00", "files": [19, 118]}
+{"event": "suspension-preview", "at": "2026-12-31T02:19:34+08:00", "revision": 5515, "rows": 16, "fingerprint": "1fafc2e112d587e37d7798f3e01cfad9b27ce8da06d5d71abddc139a6df42bf8"}
+{"event": "files-backed-up", "at": "2026-12-31T02:19:46+08:00", "web": 1603, "units": ["quantlab@market", "quantlab@formula", "quantlab@backtest", "quantlab@strategy", "quantlab-mcp", "quantlab@gateway"], "config": "82e3c1501450e4b7c0bb0df4e01286f3f7cff584a62830093b27fd2f3698db79"}
+{"event": "error", "at": "2026-12-31T02:24:58+08:00", "kind": "RuntimeError", "line": [543, 489, 191, 51], "msg": "('docker', 1, \"pg_restore: error: could not execute query: ERROR:  ql_monitor requires shared_preload_libraries\\nCommand was: CREATE FUNCTION public.ql_events(bigint) RETURNS SETOF text\\n    LANGUAGE c STRICT\\n    AS '$libdir/monitor', 'ql_events';\\n\\n\\n\")"}
+{"event": "recovery-start", "at": "2026-12-31T02:24:58+08:00"}
+{"event": "recovered", "at": "2026-12-31T02:24:59+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": false}

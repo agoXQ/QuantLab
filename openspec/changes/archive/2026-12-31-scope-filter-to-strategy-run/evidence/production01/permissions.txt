@@ -1,0 +1,22 @@
+f: bin/verified-v1/reconcile.py
+drwxr-xr-x root root bin
+drwxr-x--- root root verified-v1
+-rw-r----- root root reconcile.py
+WorkingDirectory=
+User=
+Group=
+lrwxrwxrwx 1 root root  7 Nov 20 23:31 market-data-venv/bin/python -> python3
+lrwxrwxrwx 1 root root 16 Nov 20 23:31 market-data-venv/bin/python3 -> /usr/bin/python3
+lrwxrwxrwx 1 root root  7 Nov 20 23:31 market-data-venv/bin/python3.10 -> python3
+ExecStart=/opt/quantlab/market-data-venv/bin/python -Bu /opt/quantlab/bin/verified-v1/incremental.py --write
+-rw------- 1 root root 0 Dec 14 01:13 /run/lock/quantlab-formula-release.lock
+-rw------- 1 root root 0 Dec 25 23:18 /run/quantlab-install.lock
+-rw-r--r-- 1 root root 0 Dec 25 23:18 /run/quantlab-release.lock
+64514 293533
+64528 2
+batch|5360 kB|0
+daily_attempt|6328 kB|0
+daily_revision|10056 kB|0
+daily_revision_row|27 GB|25822
+request_budget|80 kB|0
+stock_suspension|9216 kB|0

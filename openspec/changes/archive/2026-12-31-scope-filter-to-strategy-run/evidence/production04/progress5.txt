@@ -1,0 +1,13 @@
+Thu Dec 31 03:34:46 CST 2026
+-rw------- 1 root root 347K Dec 31 03:33 bao_history_v1.observation.bin
+-rw------- 1 root root 257K Dec 31 03:33 market_ingest.daily_revision_row.bin
+-rw------- 1 root root 352M Dec 31 03:34 quantlab_backtest.dump
+-rw------- 1 root root  33K Dec 31 03:33 quantlab_formula.dump
+-rw------- 1 root root 2.9M Dec 31 03:33 quantlab_market_data.dump
+-rw------- 1 root root 756K Dec 31 03:33 quantlab_mcp.dump
+-rw------- 1 root root  50K Dec 31 03:33 quantlab_strategy.dump
+inactive
+quantlab_backtest|||00:00:10.568444|COPY public.bac
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   45G   21G  69% /
+/dev/vdb         79G   56G   19G  75% /srv/quantlab-data

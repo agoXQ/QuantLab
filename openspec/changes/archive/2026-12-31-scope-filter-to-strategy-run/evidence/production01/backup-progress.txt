@@ -1,0 +1,22 @@
+2026-12-31T02:20:22+08:00
+-rw------- 1 root root  693 Dec 31 02:19 events.log
+-rwxr-xr-x 1 root root  68M Dec 30 19:03 formula
+-rwxr-xr-x 1 root root  60M Dec 30 21:33 gateway
+-rw------- 1 root root  157 Dec 31 02:19 isolated.json
+-rwxr-xr-x 1 root root  67M Dec 30 21:33 market
+-rwxr-xr-x 1 root root  11M Dec 24 23:43 market-backfill
+-rwxr-xr-x 1 root root 6.9M Dec 14 19:07 market-sync
+-rw------- 1 root root    0 Dec 31 02:19 market_ingest.daily_revision_row.bin
+-rwxr-xr-x 1 root root  20M Dec 28 16:53 mcp
+-rw------- 1 root root 164K Dec 31 02:19 old-web.json
+-rw------- 1 root root  443 Dec 31 02:19 owned.json
+-rwxr-xr-x 1 root root  67M Dec 25 23:45 strategy
+-rw------- 1 root root  422 Dec 31 02:19 suspension-preview.json
+-rw------- 1 root root 1.4K Dec 31 02:19 units.json
+drwxr-xr-x 4 root root 4.0K Dec 31 00:41 web
+ql-restore-filter-6a7984ba-9109c653-01
+quantlab-production-postgresql-1
+active
+|active|IO|copy (select * from 
+|active|IO|copy (select * from 
+|active|IO|copy (select * from 

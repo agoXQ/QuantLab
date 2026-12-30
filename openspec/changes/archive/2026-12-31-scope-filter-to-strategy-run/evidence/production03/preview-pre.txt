@@ -1,0 +1,6 @@
+=== RUN   TestReleaseWindow
+    livepreview_test.go:43: backtest input periods 61 listing history false reason 
+    livepreview_test.go:53: without first quote 2025-09-25 REFERENCE_WARMUP_GAP
+    livepreview_test.go:76: 2026-12-31T15:00:00+08:00 2027-01-04T09:30:00+08:00 A 股（满足预热窗口）· 佣金 0.03%（最低 5 元）· 卖出印花税 0.05% · 滑点 0.1% · 预热 61 个交易日 · 最多 5 只
+--- PASS: TestReleaseWindow (0.19s)
+PASS

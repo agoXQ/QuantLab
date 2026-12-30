@@ -1,0 +1,66 @@
+2026-12-31T01:59:19+08:00
+  quantlab-mcp.service loaded active running QuantLab MCP
+NEXT                        LEFT     LAST                        PASSED       UNIT                           ACTIVATES
+Thu 2026-12-31 02:00:00 CST 40s left Thu 2026-12-31 01:45:01 CST 14min ago    quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 20:33:37 CST 18h left Wed 2026-12-30 20:33:25 CST 5h 25min ago quantlab-market-sync.timer     quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 18h left Wed 2026-12-30 20:45:01 CST 5h 14min ago quantlab-market-backfill.timer quantlab-market-backfill.service
+Fri 2027-01-01 01:15:00 CST 23h left Thu 2026-12-31 01:15:00 CST 44min ago    quantlab-market-history.timer  quantlab-market-history.service
+
+4 timers listed.
+Pass --all to see loaded but inactive timers, too.
+[]
+0
+2026-12-31|990
+2026-12-30|769
+2026-12-30
+54 GB
+max_connections|80
+server_version|16.16
+0
+revision
+lease_until
+mode
+status
+0
+EnvironmentFiles=/opt/quantlab/.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-forward/common.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-forward/worker.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-mcp/backtest.env (ignore_errors=no)
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@backtest.service.d/forward.conf /etc/systemd/system/quantlab@backtest.service.d/mcp.conf /etc/systemd/system/quantlab@backtest.service.d/resources.conf /etc/systemd/system/quantlab@backtest.service.d/retired.conf /etc/systemd/system/quantlab@backtest.service.d/sustain.conf /etc/systemd/system/quantlab@backtest.service.d/zz-retired-v2.conf /etc/systemd/system/quantlab@backtest.service.d/zzz-retired-v3.conf /etc/systemd/system/quantlab@backtest.service.d/zzzz-retired-v4.conf
+EnvironmentFiles=/opt/quantlab/.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-mcp/strategy.env (ignore_errors=no)
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@strategy.service.d/mcp.conf
+EnvironmentFiles=/etc/quantlab-mcp/mcp.env (ignore_errors=no)
+FragmentPath=/etc/systemd/system/quantlab-mcp.service
+DropInPaths=/etc/systemd/system/quantlab-mcp.service.d/quota-admin.conf
+EnvironmentFiles=/opt/quantlab/market-sync.env (ignore_errors=no)
+FragmentPath=/etc/systemd/system/quantlab-verified.service
+DropInPaths=
+/opt/quantlab/market-data-venv
+drwxr-xr-x 54 root root 4096 Dec 31 00:41 /opt/quantlab/backups
+drwxr-xr-x  4 root root 4096 Dec 31 00:41 /var/www/quantlab/releases/personal-formulas-d7c0a1dd-02
+-rwxr-xr-x 1 root root 10744836 Dec 24 23:43 /opt/quantlab/bin/market-backfill
+-rwxr-xr-x 1 root root  7131320 Dec 14 19:07 /opt/quantlab/bin/market-sync
+0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a  /opt/quantlab/bin/market-backfill
+f7dd8eca6c73a4b2d964b30afd8b19c75346df591e36d682309643eb8180a80f  /opt/quantlab/bin/market-sync
+127.0.0.1:8190
+127.0.0.1:8104
+127.0.0.1:8102
+127.0.0.1:8100
+127.0.0.1:8098
+127.0.0.1:8096
+127.0.0.1:8094
+127.0.0.1:8092
+127.0.0.1:8093
+127.0.0.1:8088
+127.0.0.1:8089
+127.0.0.1:8086
+127.0.0.1:8087
+127.0.0.1:8084
+127.0.0.1:8085
+127.0.0.1:8082
+127.0.0.1:8083
+127.0.0.1:8081
+127.0.0.1:8000

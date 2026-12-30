@@ -1,0 +1,12 @@
+2026-12-31T03:00:09+08:00
+quantlab-mcp.service loaded active running QuantLab MCP
+NEXT                        LEFT          LAST                        PASSED       UNIT                                  ACTIVATES
+Thu 2026-12-31 03:00:22 CST 13s left      Thu 2026-12-31 03:00:07 CST 1s ago       quantlab-backtests.timer              quantlab-backtests.service
+Thu 2026-12-31 03:02:00 CST 1min 50s left Thu 2026-12-31 03:00:01 CST 8s ago       quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Thu 2026-12-31 03:05:00 CST 4min 50s left Thu 2026-12-31 03:00:01 CST 8s ago       quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Thu 2026-12-31 03:15:00 CST 14min left    Thu 2026-12-31 03:00:01 CST 8s ago       quantlab-market-breadth.timer         quantlab-market-breadth.service
+Thu 2026-12-31 15:00:00 CST 11h left      n/a                         n/a          quantlab-chart-repair.timer           quantlab-chart-repair.service
+Thu 2026-12-31 20:32:48 CST 17h left      Wed 2026-12-30 20:33:25 CST 6h ago       quantlab-market-sync.timer            quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 17h left      Wed 2026-12-30 20:45:01 CST 6h ago       quantlab-market-backfill.timer        quantlab-market-backfill.service
+Thu 2026-12-31 21:41:27 CST 18h left      Wed 2026-12-30 21:41:08 CST 5h 19min ago quantlab-verified.timer               quantlab-verified.service
+Thu 2026-12-31 23:01:29 CST 20h left      Wed 2026-12-30 23:00:30 CST 3h 59min ago quantlab-external-factors.timer       quantlab-external@factors.service

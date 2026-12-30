@@ -1,0 +1,4 @@
+=== RUN   TestForwardHistoryMarketScale
+    forward_scale_test.go:87: pq: could not write to file "base/pgsql_tmp/pgsql_tmp6380.26": No space left on device (53100)
+--- FAIL: TestForwardHistoryMarketScale (0.72s)
+FAIL

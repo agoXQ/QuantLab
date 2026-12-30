@@ -1,0 +1,21 @@
+=== RUN   TestDelistingHTTP
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestGet-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCancel-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/hide --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestHide-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/retry --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestRetry-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/compare/:candidate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestComparison-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/report --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestReport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestOrders-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/trades --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestTrades-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/positions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestPositions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/explanations --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestExplanations-fm (2 handlers)
+2026/12/31 01:04:24 [backtest] diagnostic_id=e76128c2-3234-4187-8018-aff8dfd6b910 stage=MATCHING error_code=DELISTED_HOLDING
+--- PASS: TestDelistingHTTP (2.26s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	3.111s

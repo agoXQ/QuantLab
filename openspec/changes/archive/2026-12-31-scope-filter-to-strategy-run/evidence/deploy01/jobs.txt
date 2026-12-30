@@ -1,0 +1,40 @@
+2026-12-31T01:35:51+08:00
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   56G   19G  75% /srv/quantlab-data
+quantlab-market-history.service
+Result=success
+ExecMainStartTimestamp=Thu 2026-12-31 01:15:00 CST
+ExecMainExitTimestamp=n/a
+ExecMainStatus=0
+missing 31
+datasets ['bak_daily', 'stk_limit', 'stock_st']
+quantlab-market-breadth.service
+Result=exit-code
+ExecMainStartTimestamp=Thu 2026-12-31 01:30:00 CST
+ExecMainExitTimestamp=Thu 2026-12-31 01:33:42 CST
+ExecMainStatus=1
+Failed to 1
+exit-code 1
+datasets []
+quantlab-market-backfill.service
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 21:26:18 CST
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+ExecMainStatus=1
+Failed to 2
+exit-code 2
+datasets ['bak_daily', 'daily', 'daily_basic', 'dc_daily', 'dc_index', 'dc_member', 'etf_basic', 'etf_share_size', 'fund_daily', 'index_daily', 'moneyflow_dc', 'moneyflow_ind_dc', 'moneyflow_mkt_dc', 'stk_limit', 'stock_basic', 'stock_st', 'suspend_d']
+/srv/quantlab-data/adj-factor-check-20261230-014734
+/srv/quantlab-data/calendar-25e3034-01
+/srv/quantlab-data/capacity-d30ef2c-01
+/srv/quantlab-data/limits-b8da729-01
+/srv/quantlab-data/limits-v1
+/srv/quantlab-data/lost+found
+/srv/quantlab-data/market-history-v1
+/srv/quantlab-data/mcp-capital-195fb494-01
+/srv/quantlab-data/opening-218bfbf-01
+/srv/quantlab-data/pg-market
+market-core-core-1afd8656-20261230-01
+market-dates-2afd82e-558b844-03
+market-dates-87a5adf-dce7d94-01
+web-market-date-7e7b1b1-01

@@ -1,0 +1,5 @@
+--- FAIL: TestPostgres_TDXSecurityHistoryAndST (0.21s)
+    security_history_test.go:266: catalogue at 2026-12-31 00:42:09.525954 +0800 Asia/Shanghai: got {Text: Valid:false}, expected visible=true
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/formula/tests	1.058s
+FAIL

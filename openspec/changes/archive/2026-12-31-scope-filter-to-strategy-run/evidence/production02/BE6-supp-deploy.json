@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "base": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "revision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "mainProof": "evidence/production02/post-observed.txt、post-fetch.log 和 post-permission.log 对比第 01 批已合入 H。",
+    "baseProof": "evidence/test/observed13.txt 实测七项进程、磁盘及 core-web-d6fe46c-926455a-02 回执，结合已交付 1afd8656 的迁移工具，映射为 c7dd3e31 的生产代码等价树。d6fe46c7 之后仅有已交付工具和归档，详见 baseline.md。77d7635f 仅新增个人公式归档记录，git diff c7dd3e31 77d7635f 排除 openspec 后为空，与实测应用同源等价。 第 02 批 post-observed.txt 复读 P 与原映射一致。"
+  },
+  "verification": {
+    "testRun": "0dadce30871c47f5a7cb27f6ae0f7247",
+    "buildRun": "943db5d93bbb41f8b14c4cad2247d64f",
+    "testCommand": "go test -count=1 -p 1 + go test -tags integration + go vet + scripts/check-filter-resume.sh，范围详见 evidence/test/commands.md",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 4 -mod=readonly -trimpath -ldflags=\"-s -w\" ，详见 evidence/test/commands.md",
+    "dependencyLock": "go.mod SHA256 a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110、go.sum SHA256 a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44、go.work SHA256 4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb、go.work.sum SHA256 195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a",
+    "result": "pass",
+    "log": "evidence/test/ 必测范围 results.tsv、BE6-parity.log、scale7-clean.log、BE6-be-build.log。可选性能失败见 probe7native.log",
+    "report": "openspec/changes/scope-filter-to-strategy-run/test-report.md",
+    "checks": {
+      "scope-filter-to-strategy-run": {
+        "AC-01": "pass",
+        "AC-02": "pass",
+        "AC-03": "pass",
+        "AC-04": "pass",
+        "AC-05": "pass",
+        "AC-06": "pass",
+        "AC-07": "pass",
+        "AC-08": "pass",
+        "AC-09": "pass",
+        "AC-10": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "filter-be-6a7984ba-02",
+    "attempt": "filter-be-6a7984ba-02",
+    "permission": "确认授权第 02 批重试上线，后端 6a7984ba 和前端 9109c653 版本不变，数据修订范围、三项上线验收及回滚方案保持不变，继续。 见 review.md 和 evidence/production02/retry-decision.json。沿用的范围为 确认本次发布和回滚方案，授权后端 6a7984ba 和前端 9109c653 合入 dev 并上线到 quantlab.wang 生产环境，按方案完成数据修订和三项上线验收，失败时按方案回滚，继续。 见 review.md、evidence/production01/approved-plan.md 和 permission.log。 2026-12-31 追加决定：确认追加 2025 年 9 月 25 日的两条指数行情记录，其他发布和回滚方案保持不变，继续上线。 仅增加 2025-09-25 的 000300.SH、000001.SH 两个指数收盘版本，合计 292 个交易日、最多 584 条。",
+    "expectedBase": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "expectedRevision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "guard": "mutex",
+    "file": "filter-backend-linux-amd64.tgz",
+    "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+    "backup": "按获准方案 01 在 /opt/quantlab/backups/filter-6a7984ba-9109c653-02 保存两仓旧程序、配置和静态目录，相关库停写备份及行情变更范围异盘一致备份，先校验和隔离恢复，失败停止。 第 02 批使用新备份和隔离实例，预加载 monitor，验完迁移再停库。",
+    "rollback": "按原方案 01 先停写，隔离不兼容 worker，恢复旧服务、配置、调度和主站入口并验证。保留兼容扩列和修订，禁止直接覆库。"
+  }
+}

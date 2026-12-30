@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "revision": "web-feedback-246c9551-01@64514-2524947",
+    "mainProof": "evidence/test/observed1.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/observed1.txt 实测 current、设备 inode、1541 文件、HTTPS 与源站入口摘要匹配 web-feedback-246c9551-01"
+  },
+  "associations": [
+    {
+      "commit": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+      "change": "unify-personal-formulas",
+      "disposition": "included",
+      "proof": "已合入 d7c0a1dd，核实父链 246c9551 和 6a05fdbb，生产仍为 web-feedback-246c9551-01，完整十文件均保留"
+    }
+  ],
+  "source": {
+    "change": "scope-filter-to-strategy-run",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "commit": "a77caa3823f82d4b04243a685df9a0417029ee82",
+    "diff": "7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3",
+    "generation": 1,
+    "review": "reviewed QuantLab-FE 1 a77caa3823f82d4b04243a685df9a0417029ee82 7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3 核对 246c9551 起 29 文件完整差异及唯一提交，复用 bef2999..3a15b44 与 0db737b..41aabd9，保留主干 ChartWorkspace，合并详情结算与研究入口懒加载，补充口径与预览。"
+  },
+  "dependencies": [],
+  "plan": "fd8747f91af8b684dca7f6162e08d521eb1cd9e1a582bea7e3b5a5867f1ea154"
+}

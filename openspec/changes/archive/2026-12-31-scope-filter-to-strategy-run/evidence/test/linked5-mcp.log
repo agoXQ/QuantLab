@@ -1,0 +1,16 @@
+=== RUN   TestSaveRecovery
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/mcp/consents/:id  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func2 (2 handlers)
+[GIN-debug] POST   /api/v1/mcp/consents/:id/decision --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func3 (2 handlers)
+[GIN-debug] GET    /api/v1/mcp/intents/:id   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func4 (2 handlers)
+[GIN-debug] POST   /api/v1/mcp/intents/:id/decision --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func5 (2 handlers)
+[GIN-debug] GET    /api/v1/mcp/audit         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func6 (2 handlers)
+[GIN-debug] GET    /api/v1/mcp/grants        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func7 (2 handlers)
+[GIN-debug] POST   /api/v1/mcp/grants/:id/revoke --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func8 (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (2 handlers)
+--- PASS: TestSaveRecovery (4.83s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	5.642s

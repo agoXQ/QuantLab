@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "allowed": true,
+  "state": "success",
+  "next": "archive",
+  "missing": [],
+  "main": null,
+  "base": null,
+  "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+  "members": [
+    "scope-filter-to-strategy-run"
+  ],
+  "operationId": "filter-be-6a7984ba-04",
+  "outcome": {
+    "operationId": "filter-be-6a7984ba-04",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "filter-be-6a7984ba-04",
+    "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+    "receipt": "/opt/quantlab/backups/filter-6a7984ba-9109c653-04/deployed.json SHA256 d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792 evidence/production04/deployed.json",
+    "proof": "evidence/production04/live.jsonl 备份恢复、跨年、停牌及指数验收，preview-live.txt、web-live.txt 及 web-checked.txt 复验。",
+    "smoke": {
+      "scope-filter-to-strategy-run": "pass"
+    }
+  }
+}

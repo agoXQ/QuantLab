@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-31T03:36:29+08:00",
+  "tag": "filter-6a7984ba-9109c653-04",
+  "heads": {
+    "BE6": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "FE4": "9109c653d279317d33b3bbbf22878471ad173993"
+  },
+  "artifacts": {
+    "BE6": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+    "FE4": "97fa9f41134d5de60f5d35b9e86187c545b265a90bf56561b92cec61800a0d21"
+  },
+  "web": [
+    64514,
+    2629720
+  ],
+  "timer": "Thu 2026-12-31 06:20:00 CST",
+  "backup": "d65daa6c58dc31be5158147cc3ee14abaabf74fc5a3cc9f5c46b0ce1f13b7397",
+  "checks": [
+    "calendar",
+    "cross-year-preview",
+    "halt-250",
+    "index-61",
+    "http",
+    "web",
+    "worker"
+  ]
+}

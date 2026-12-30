@@ -1,0 +1,30 @@
+quantlab_backtest
+plpgsql
+32
+quantlab_formula
+plpgsql
+6
+quantlab_strategy
+plpgsql
+9
+quantlab_mcp
+plpgsql
+13
+quantlab_market_data
+plpgsql
+79
+stopped|2|0
+active|8|0
+0
+market_ingest|daily_price
+market_ingest|daily_revision_row
+market_ingest|daily_attempt
+market_ingest|daily_revision
+258|0
+1
+quantlab-postgres-monitor:e8a86ea sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5
+uid=70(postgres) gid=70(postgres) groups=70(postgres),70(postgres)
+64514/2621441
+200
+Result=success
+ActiveState=inactive

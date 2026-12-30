@@ -1,0 +1,21 @@
+2026-12-31T01:36:01+08:00
+quantlab-market-breadth.service
+2026/12/31 01:31:23 breadth stage=audit day=2026-12-30 days=397 elapsed=31.975256001s
+2026/12/31 01:31:37 breadth stage=rosters day=2026-12-30 elapsed=13.779471082s
+2026/12/31 01:33:40 breadth stage=projection day=2026-12-30 elapsed=2m3.154756604s
+2026/12/31 01:33:42 breadth stage=total day=2026-12-30 elapsed=2m50.37219993s
+2026/12/31 01:33:42 snapshot changed
+quantlab-market-breadth.service: Main process exited, code=exited, status=1/FAILURE
+quantlab-market-breadth.service: Failed with result 'exit-code'.
+Failed to start QuantLab market breadth after required batches arrive.
+quantlab-market-breadth.service: Consumed 2min 14.492s CPU time.
+quantlab-market-backfill.service
+….service: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.
+….service: Consumed 11.476s CPU time.
+….service: Scheduled restart job, restart counter is at 3.
+Stopped QuantLab DaoShare incremental market ingestion.
+….service: Consumed 11.476s CPU time.
+….service: Start request repeated too quickly.
+….service: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.

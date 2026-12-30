@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "filter-be-6a7984ba-01",
+    "status": "failed",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "filter-be-6a7984ba-01",
+    "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "artifact": "0303640eb4dacf63a0d8371055a8bc28d72f0344e6a1a5c6405d00fb3ddae85b",
+    "proof": "evidence/production01/live.jsonl 02:24:58 两包上传完成，行情隔离恢复因未预加载 monitor 失败，未停服或切换。远端 events.log SHA256 6a6a7c794aec0fcf56b0dc98c5953fed8b9caed140fa28a67f17d71da495a91f。"
+  }
+}

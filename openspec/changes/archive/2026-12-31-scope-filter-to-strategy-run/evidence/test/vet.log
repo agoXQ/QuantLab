@@ -1,0 +1,2 @@
+app/formula/tests/profile_test.go:25:2: missing go.sum entry for module providing package github.com/jackc/pgx/v5/stdlib (imported by github.com/agoXQ/QuantLab/app/formula/tests); to add:
+	go get -t github.com/agoXQ/QuantLab/app/formula/tests

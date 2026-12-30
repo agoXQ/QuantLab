@@ -1,0 +1,65 @@
+2026-12-31T02:25:22+08:00
+/var/www/quantlab/releases/personal-formulas-d7c0a1dd-02
+64514/2621441
+9532f1d0b89d67e334b0857e93f44beecedcc54cf8f5b8b24884dd1b78a423ab  /var/www/quantlab/current/index.html
+active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3868571/exe
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+quantlab@market recent error lines 0
+active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+quantlab@formula recent error lines 0
+active
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /proc/3305151/exe
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /opt/quantlab/bin/strategy
+quantlab@strategy recent error lines 0
+active
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+quantlab@backtest recent error lines 0
+active
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+quantlab-mcp recent error lines 0
+active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3868548/exe
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+quantlab@gateway recent error lines 0
+0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a  /opt/quantlab/bin/market-backfill
+f7dd8eca6c73a4b2d964b30afd8b19c75346df591e36d682309643eb8180a80f  /opt/quantlab/bin/market-sync
+{"status":"ok"}
+{"status":"ok"}
+metrics ok
+quantlab-backtests.timer resumed
+quantlab-chart-daily.timer resumed
+quantlab-chart-history.timer resumed
+quantlab-chart-repair.timer resumed
+quantlab-external-factors.timer resumed
+quantlab-external-securities.timer resumed
+quantlab-market-backfill.timer resumed
+quantlab-market-breadth.timer resumed
+quantlab-market-history.timer resumed
+quantlab-market-sync.timer resumed
+quantlab-verified.timer resumed
+NextElapseUSecRealtime=
+ActiveState=inactive
+5a7da9dad5d199a9215d814568a9bda07bf160d86f90fd1a8de2dfbad95035a5 exited none
+10|24|56|38|10|372
+total_return|numeric(10,6)
+annual_return|numeric(10,6)
+|
+5515|f
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 42554077184 28174626816  61% /
+/dev/vdb       84358815744 59839160320 20207910912  75% /srv/quantlab-data
+/dev/vda2      73859022848 42554077184 28174626816  61% /
+{"event": "error", "at": "2026-12-31T02:24:58+08:00", "kind": "RuntimeError", "line": [543, 489, 191, 51], "msg": "('docker', 1, \"pg_restore: error: could not execute query: ERROR:  ql_monitor requires shared_preload_libraries\\nCommand was: CREATE FUNCTION public.ql_events(bigint) RETURNS SETOF text\\n    LANGUAGE c STRICT\\n    AS '$libdir/monitor', 'ql_events';\\n\\n\\n\")"}
+{"event": "recovery-start", "at": "2026-12-31T02:24:58+08:00"}
+{"event": "recovered", "at": "2026-12-31T02:24:59+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": false}
+monitor
+ql_events|$libdir/monitor
+-rw------- 1 root root 347K Dec 31 02:24 bao_history_v1.observation.bin
+-rw------- 1 root root 157K Dec 31 02:24 market_ingest.daily_revision_row.bin
+-rw------- 1 root root 2.9M Dec 31 02:24 quantlab_market_data.dump
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 volume /var/lib/postgresql/data

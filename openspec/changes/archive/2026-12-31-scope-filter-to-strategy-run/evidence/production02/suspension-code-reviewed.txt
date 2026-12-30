@@ -1,0 +1,98 @@
+
+
+def revisions(db,start,end,index):
+    names=['index_daily','index_daily_major'] if index else ['suspend_d','stock_st','daily']
+    return db.execute("""SELECT DISTINCT ON(dataset,trade_date) dataset,trade_date,id,withdrawn
+          FROM market_ingest.daily_revision
+          WHERE source='daoshare' AND dataset=ANY(%s) AND trade_date BETWEEN %s AND %s
+          AND visible_at<=now() ORDER BY dataset,trade_date,visible_at DESC,id DESC""",
+          (names,start,end)).fetchall()
+
+
+def references(db,symbol,versions,gaps):
+    ids={i:(k,d) for k,d,i,wd in versions if not wd and (k!='daily' or d in gaps)}
+    refs=defaultdict(dict)
+    if ids:
+        obj=symbol[3:]+'.'+symbol[:2].upper()
+        for i,p in db.execute("""SELECT revision_id,payload FROM market_ingest.daily_revision_row
+               WHERE object_code=%s AND revision_id=ANY(%s::bigint[])""",(obj,list(ids))):
+            k,d=ids[i]
+            if (k in refs[d] or p.get('ts_code')!=obj or p.get('trade_date')!=d.strftime('%Y%m%d')):
+                refs[d]['ambiguous']=True
+            refs[d][k]=p
+            refs[d].setdefault('revision_ids',{})[k]=i
+    return refs
+
+
+def reconcile(db,symbol,days,bars,versions,write,listing=None):
+    index=symbol in INDEX
+    if not bars or set(bars).difference(days):
+        raise ValueError('unmapped source dates')
+    with db.transaction():
+        db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+        local={}
+        previous=None
+        if not index:
+            for row in db.execute("""SELECT trade_date,open_price,high_price,low_price,
+                       close_price,volume,amount,data_version FROM public.market_bar
+                       WHERE stock_code=%s AND period='day' AND trade_date BETWEEN %s AND %s""",
+                       (symbol[3:],days[0],days[-1])):
+                if row[0] in local:
+                    raise ValueError('ambiguous base')
+                local[row[0]]=row[1:]
+            prev=db.execute("""SELECT b.close_price FROM public.market_bar b
+                WHERE b.stock_code=%s AND b.period='day' AND b.trade_date=(
+                SELECT max(trade_date) FROM public.trading_calendar WHERE is_open AND trade_date<%s)""",
+                (symbol[3:],days[0])).fetchone()
+            previous=prev[0] if prev else None
+        refs=references(db,symbol,versions,set(days)-local.keys())
+        existing={}
+        if write:
+            existing=dict(db.execute("""SELECT trade_date,digest FROM bao_history_v1.latest
+                WHERE symbol=%s AND trade_date BETWEEN %s AND %s""",(symbol,days[0],days[-1])))
+        records=[]
+        stats=Counter()
+        for day in days:
+            bar=bars.get(day)
+            base=local.get(day)
+            ref=refs[day]
+            verdict=classify(bar,base,ref,previous)
+            stats[verdict]+=1
+            if not index and not base:
+                stats['stock_gaps']+=1
+            if bar and bar[7]:
+                stats['st_days']+=1
+            prices=[str(x) if x is not None else None for x in bar[:6]] if bar else None
+            status=bar[6:] if bar else (None,None)
+            evidence={'source':'baostock','adjustflag':'3','reference':ref}
+            if listing:
+                evidence['ipo']=str(listing[0])
+                evidence['delisted']=str(listing[1]) if listing[1] else None
+            if base:
+                evidence['version']=base[-1]
+                evidence['base_digest']=hashlib.sha256(str(base).encode()).hexdigest()
+            if bar and bar[6] is False:
+                evidence['previous_close']=str(previous) if previous is not None else None
+            previous=base[3] if base else (bar[3] if bar and verdict!='CONFLICT' else None)
+            digest=hashlib.sha256(json.dumps([symbol,str(day),prices,status,evidence,verdict],
+                                             sort_keys=True,allow_nan=False).encode()).hexdigest()
+            if not write or existing.get(day)==digest:
+                continue
+            # Avoid duplicating verified stock OHLC in the secondary store.
+            records.append((symbol,day,index,not index and base is None,verdict,*status,
+                            Jsonb(prices) if prices and verdict!='MATCH' else None,Jsonb(evidence),digest))
+        if records:
+            with db.cursor().copy("""COPY bao_history_v1.observation
+               (symbol,trade_date,is_index,gap,verdict,trading,is_st,bar,evidence,digest) FROM STDIN""") as cp:
+                for record in records:
+                    cp.write_row(record)
+        stats['inserted']=len(records)
+        return stats
+
+def guard():
+    if shutil.disk_usage('/').free < 10_400_000_000:
+DropInPaths=/etc/systemd/system/quantlab@strategy.service.d/mcp.conf
+DropInPaths=/etc/systemd/system/quantlab@backtest.service.d/forward.conf /etc/systemd/system/quantlab@backtest.service.d/mcp.conf /etc/systemd/system/quantlab@backtest.service.d/resources.conf /etc/systemd/system/quantlab@backtest.service.d/retired.conf /etc/systemd/system/quantlab@backtest.service.d/sustain.conf /etc/systemd/system/quantlab@backtest.service.d/zz-retired-v2.conf /etc/systemd/system/quantlab@backtest.service.d/zzz-retired-v3.conf /etc/systemd/system/quantlab@backtest.service.d/zzzz-retired-v4.conf
+drwxr-xr-x  2 root root 4096 Dec 16 00:49 /etc/systemd/system/quantlab@strategy.service.d
+drwxr-xr-x 24 root root 4096 Dec 31 02:18 /opt/quantlab
+drwxr-xr-x  3 root root 4096 Dec 30 21:33 /opt/quantlab/bin

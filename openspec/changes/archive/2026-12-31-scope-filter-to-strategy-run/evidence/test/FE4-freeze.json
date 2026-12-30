@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "base": "d7c0a1dd87a2839f6e50d3b40f1e49118a73f267",
+    "revision": "personal-formulas-d7c0a1dd-02@64514-2621441",
+    "mainProof": "evidence/test/observed11.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/observed11.txt 实测 current、主站与源站摘要 9532f1d0 和 1603 文件与个人公式第 02 批一致"
+  },
+  "associations": [],
+  "source": {
+    "change": "scope-filter-to-strategy-run",
+    "base": "246c95518a66d9568f3b8a589d6cc3a20efabb9e",
+    "commit": "a77caa3823f82d4b04243a685df9a0417029ee82",
+    "diff": "7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3",
+    "generation": 1,
+    "review": "reviewed QuantLab-FE 1 a77caa3823f82d4b04243a685df9a0417029ee82 7c824e5e2ef936e17772b635453a942ce10a8bc9c5a79933e342b489ddbb62c3 核对 246c9551 起 29 文件完整差异及唯一提交，复用 bef2999..3a15b44 与 0db737b..41aabd9，保留主干 ChartWorkspace，合并详情结算与研究入口懒加载，补充口径与预览。"
+  },
+  "dependencies": [],
+  "plan": "99aa33eb27e3112abb557420eb7b194040b3ab2048c8232869c7e93ad78cd1da",
+  "resolution": {
+    "status": "compatible",
+    "proof": "复读 observed12 与 observed5 一致，无冲突。git diff --cached --quiet 50550987 退出 0，主干至暂存树的全量二进制差异与已评审来源相同。个人公式由生产基线提供，十文件差异与此前试合树逐字节一致。"
+  }
+}

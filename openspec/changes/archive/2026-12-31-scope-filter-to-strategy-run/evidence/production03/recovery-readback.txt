@@ -1,0 +1,145 @@
+2026-12-31T03:19:15+08:00
+/var/www/quantlab/releases/personal-formulas-d7c0a1dd-02
+64514/2621441
+9532f1d0b89d67e334b0857e93f44beecedcc54cf8f5b8b24884dd1b78a423ab  /var/www/quantlab/current/index.html
+active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/173066/exe
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+quantlab@market recent error lines 0
+active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/173069/exe
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+quantlab@formula recent error lines 0
+active
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /proc/173097/exe
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /opt/quantlab/bin/strategy
+quantlab@strategy recent error lines 0
+active
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/173072/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+quantlab@backtest recent error lines 0
+active
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/173135/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+quantlab-mcp recent error lines 0
+active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/173169/exe
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+quantlab@gateway recent error lines 0
+0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a  /opt/quantlab/bin/market-backfill
+f7dd8eca6c73a4b2d964b30afd8b19c75346df591e36d682309643eb8180a80f  /opt/quantlab/bin/market-sync
+{"status":"ok"}
+{"status":"ok"}
+metrics ok
+quantlab-backtests.timer resumed
+quantlab-chart-daily.timer resumed
+quantlab-chart-history.timer resumed
+quantlab-chart-repair.timer resumed
+quantlab-external-factors.timer resumed
+quantlab-external-securities.timer resumed
+quantlab-market-backfill.timer resumed
+quantlab-market-breadth.timer resumed
+quantlab-market-history.timer resumed
+quantlab-market-sync.timer resumed
+quantlab-verified.timer resumed
+NextElapseUSecRealtime=
+ActiveState=inactive
+a12d6eb4bebec14c8bd09c41b5685694e24f97e7b7d3418a181ddc0bc589741e exited none
+10|24|56|38|10|372
+total_return|numeric(30,6)
+settlement|jsonb
+annual_return|numeric(30,6)
+market_ingest.forward_calendar|market_ingest.suspension_correction
+bao_index_close/000001.SH|2025-09-25|2026-12-11|292|1
+bao_index_close/000300.SH|2025-09-25|2026-12-11|292|1
+5515|f
+31499|f
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 46491987968 24236716032  66% /
+/dev/vdb       84358815744 59846270976 20200800256  75% /srv/quantlab-data
+/dev/vda2      73859022848 46491987968 24236716032  66% /
+. 64514/1335600
+/opt/quantlab/.stage-filter-6a7984ba-9109c653-03 64514/146172
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-03 64514/2628027
+{
+  "id": "a12d6eb4bebec14c8bd09c41b5685694e24f97e7b7d3418a181ddc0bc589741e",
+  "mount": "fdebef20fa0af3e26ccdcf6dea598cd782885781dbb92573c21134f3f5bac61a"
+}
+exited none [{"Type":"volume","Name":"fdebef20fa0af3e26ccdcf6dea598cd782885781dbb92573c21134f3f5bac61a","Source":"/var/lib/docker/volumes/fdebef20fa0af3e26ccdcf6dea598cd782885781dbb92573c21134f3f5bac61a/_data","Destination":"/var/lib/postgresql/data","Driver":"local","Mode":"","RW":true,"Propagation":""}]
+[]
+2026-12-31T03:19:20+08:00
+{"event": "index-pass", "at": "2026-12-31T03:18:57+08:00", "result": "bao_index_close/000001.SH|292|292|292\nbao_index_close/000300.SH|292|292|292", "replay": "305|305|292|305|242|242|60"}
+{"event": "error", "at": "2026-12-31T03:18:57+08:00", "kind": "AssertionError", "line": [553, 520, 258], "msg": ""}
+{"event": "recovery-start", "at": "2026-12-31T03:18:57+08:00"}
+{"event": "recovered", "at": "2026-12-31T03:19:06+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": true}
+7c50caacfa5089ca36215aefadeb88b04c889b74507fa266883b25e4c7f881d1  events.log
+bf92690f1d3eb1be4257b77662d2520ce3a5c6b7a72c2f9c75934630b872d9dc  backup-sha.json
+74eaebd2c121ef96d05d84efc413363ba20d5c1cb32e64d248a317b73f2b030e  quantlab_backtest.dump
+3316623e377143b571835c4f04f11ee5f9a29306796feb2e3709b2152bddf2d9  quantlab_formula.dump
+f6aa70affcf466cd009fd01be6dca06f847c782ca61d147ba08d7d9c50a996d3  quantlab_market_data.dump
+fc03e518e6ddf4fa8305438084f6ed8bbca623922d938184c91fbc7c18c0f626  quantlab_mcp.dump
+e7f86a5db8b34395ee45ab0839a6ed46206145dc037d02ec8e6a64dbaa06e76b  quantlab_strategy.dump
+8fc83584b28f1f361a9a5c2d4c0e51c684342e52cd49ad36184a6b68079d6fca  bao_history_v1.observation.bin
+5d244d5009b18f8083da171169630a497e6468771d627e88a4923fa325e58342  market_ingest.daily_revision_row.bin
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+{
+  "counts": "10|24|56|38|10|372"
+}{
+  "Source": "daoshare",
+  "Date": "2026-01-16",
+  "Symbol": "688005.SH",
+  "Notice": "https://static.cninfo.com.cn/finalpage/2026-01-16/1224936821.PDF",
+  "Before": "09:30-09:30",
+  "After": "全天",
+  "Original": 5515,
+  "Published": 31499,
+  "OriginalHash": "e5470db453a08bd69e80d533a4135f4d44f0e7682ef2d7c65243fa5011e497c1",
+  "NewHash": "1fafc2e112d587e37d7798f3e01cfad9b27ce8da06d5d71abddc139a6df42bf8",
+  "Rows": 16
+}        return 'GAP_MATCH'
+    return 'MATCH' if local is not None else 'GAP_OBSERVED'
+
+
+def classify(b,local,ref,previous):
+    if b is None:
+        return 'MISSING' if local is None else 'SOURCE_MISSING'
+    return check(b,local,ref,previous)
+
+
+def fetch(bs,symbol,start,end):
+    fields='date,code,open,high,low,close,volume,amount'
+    if symbol not in INDEX:
+        fields+=',tradestatus,isST'
+    result=bs.query_history_k_data_plus(symbol,fields,start_date=str(start),
+                                        end_date=str(end),frequency='d',adjustflag='3')
+    if result is None or result.error_code!='0' or result.fields!=fields.split(','):
+        raise RuntimeError('BaoStock request rejected')
+    bars={}
+    while result.next():
+        day,bar=parse(result.get_row_data(),symbol)
+        if day in bars or not start<=day<=end:
+            raise ValueError('duplicate or out-of-range observation')
+        bars[day]=bar
+    if result.error_code!='0' or not bars:
+        raise RuntimeError('empty or interrupted response')
+    return bars
+
+def listing_dates(bs):
+    rs=bs.query_stock_basic()
+    if not rs or rs.error_code!='0' or rs.fields[:5]!=['code','code_name','ipoDate','outDate','type']:
+        raise RuntimeError('invalid listing metadata')
+    result={}
+    while rs.next():
+        row=rs.get_row_data()
+        if row[4]!='1' or not row[2] or not row[0].startswith(('sh.','sz.')):
+            continue
+        if row[0] in result:
+            raise ValueError('duplicate security')
+        result[row[0]]=(dt.date.fromisoformat(row[2]),dt.date.fromisoformat(row[3]) if row[3] else None)
+    if not result or rs.error_code!='0':
+        raise RuntimeError('incomplete listings')
+    return result
+
+
+def plan(db,start,end,scope,listings,stats):
+    days=[r[0] for r in db.execute("""SELECT trade_date FROM public.trading_calendar

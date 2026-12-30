@@ -1,0 +1,23 @@
+def guard():
+    if shutil.disk_usage('/').free < 10_400_000_000:
+        raise RuntimeError('disk reserve')
+
+
+def deadline(sig,frame):
+    raise TimeoutError('source timeout')
+
+
+def bounded(seconds,fn,*args):
+    signal.alarm(seconds)
+    try:
+        return fn(*args)
+    finally:
+        signal.alarm(0)
+EnvironmentFile=/opt/quantlab/.env
+EnvironmentFile=/etc/quantlab-forward/common.env
+EnvironmentFile=/etc/quantlab-forward/worker.env
+EnvironmentFile=/etc/quantlab-mcp/backtest.env
+EnvironmentFile=/opt/quantlab/.env
+EnvironmentFile=/etc/quantlab-mcp/strategy.env
+quantlab-mcp.service loaded active running QuantLab MCP
+2026-12-31T03:02:48+08:00

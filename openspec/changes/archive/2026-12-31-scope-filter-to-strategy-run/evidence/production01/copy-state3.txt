@@ -1,0 +1,19 @@
+Thu Dec 31 02:23:42 CST 2026
+-rw------- 1 root root 130K Dec 31 02:23 market_ingest.daily_revision_row.bin
+783287|quantlab_market_data|COPY TO|139668|562
+quantlab_market_data|active|IO|DataFileRead|00:03:55.422308|copy (select * from market_inges
+quantlab_market_data|active|IO|DataFileRead|00:03:55.422308|copy (select * from market_inges
+quantlab_market_data|active|IO|DataFileRead|00:03:55.422308|copy (select * from market_inges
+active
+92619
+rchar: 6906262255
+read_bytes: 6949539840
+92622
+rchar: 5303706069
+read_bytes: 5314957312
+92623
+rchar: 4110148309
+read_bytes: 4120072192
+{"event": "verified-archives", "at": "2026-12-31T02:19:33+08:00", "files": [19, 118]}
+{"event": "suspension-preview", "at": "2026-12-31T02:19:34+08:00", "revision": 5515, "rows": 16, "fingerprint": "1fafc2e112d587e37d7798f3e01cfad9b27ce8da06d5d71abddc139a6df42bf8"}
+{"event": "files-backed-up", "at": "2026-12-31T02:19:46+08:00", "web": 1603, "units": ["quantlab@market", "quantlab@formula", "quantlab@backtest", "quantlab@strategy", "quantlab-mcp", "

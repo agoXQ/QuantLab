@@ -1,0 +1,93 @@
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /formula/validate         --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Validate-fm (1 handlers)
+[GIN-debug] POST   /formula/compile          --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Compile-fm (1 handlers)
+[GIN-debug] POST   /formula/ast              --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetAST-fm (1 handlers)
+[GIN-debug] POST   /formula/explain          --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Explain-fm (1 handlers)
+[GIN-debug] GET    /formula/functions        --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListFunctions-fm (1 handlers)
+[GIN-debug] GET    /formula/functions/:name  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetFunction-fm (1 handlers)
+[GIN-debug] GET    /formula/examples         --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListExamples-fm (1 handlers)
+[GIN-debug] POST   /formula/evaluate         --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Evaluate-fm (1 handlers)
+[GIN-debug] POST   /formula/screen           --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Screen-fm (1 handlers)
+[GIN-debug] GET    /formula/library          --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListSavedFormulas-fm (1 handlers)
+[GIN-debug] POST   /formula/library          --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).CreateSavedFormula-fm (1 handlers)
+[GIN-debug] GET    /formula/library/:id      --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetSavedFormula-fm (1 handlers)
+[GIN-debug] PUT    /formula/library/:id      --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).UpdateSavedFormula-fm (1 handlers)
+[GIN-debug] POST   /formula/library/:id/publish --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).PublishSavedFormula-fm (1 handlers)
+[GIN-debug] DELETE /formula/library/:id      --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).DeleteSavedFormula-fm (1 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/formula/validate  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Validate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/compile   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Compile-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/ast       --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetAST-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/explain   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Explain-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/functions --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListFunctions-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/functions/:name --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetFunction-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/examples  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListExamples-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/evaluate  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Evaluate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/screen    --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Screen-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/library   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListSavedFormulas-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/library   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).CreateSavedFormula-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetSavedFormula-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).UpdateSavedFormula-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/library/:id/publish --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).PublishSavedFormula-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).DeleteSavedFormula-fm (1 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/formula/validate  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Validate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/compile   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Compile-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/ast       --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetAST-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/explain   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Explain-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/functions --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListFunctions-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/functions/:name --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetFunction-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/examples  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListExamples-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/evaluate  --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Evaluate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/screen    --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).Screen-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/library   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).ListSavedFormulas-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/library   --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).CreateSavedFormula-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).GetSavedFormula-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).UpdateSavedFormula-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formula/library/:id/publish --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).PublishSavedFormula-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/formula/library/:id --> github.com/agoXQ/QuantLab/app/formula/interfaces/http.(*Handler).DeleteSavedFormula-fm (1 handlers)
+--- FAIL: TestPostgres_TDXSecurityHistoryAndST (0.16s)
+    security_history_test.go:266: catalogue at 2026-12-31 00:42:36.755063 +0800 Asia/Shanghai: got {Text:目录证券 Valid:true}, expected visible=false
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/formula/tests	1.671s
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	0.443s
+--- FAIL: TestForwardLocalExchange (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardFrozenPlan (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardReferenceExchange (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardHistoryExchange (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardLongWindow (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardBatchRank (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardDependencyWindow (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardCalendarTail (0.00s)
+    forward_test.go:379: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardLongWindowStartsHalted (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestForwardFilterResume (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestDirectFrozenFilter (0.00s)
+    forward_test.go:113: dial tcp 127.0.0.1:55483: connect: connection refused
+--- FAIL: TestCorrectedHalt (0.00s)
+    run_filter_test.go:161: dial tcp 127.0.0.1:55483: connect: connection refused
+2026/12/31 00:42:36 coverage stage=refresh elapsed=1.042µs result=timeout next=2ms
+2026/12/31 00:42:36 coverage stage=refresh elapsed=2.708µs result=ok next=1ms
+2026/12/31 00:42:36 coverage stage=refresh elapsed=1.834µs result=timeout next=60ms
+2026/12/31 00:42:36 coverage stage=refresh elapsed=6.084µs result=timeout next=120ms
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/svc	1.641s
+FAIL

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "revision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "mainProof": "evidence/test/observed9.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/observed9.txt 实测七项进程、磁盘及 core-web-d6fe46c-926455a-02 回执，结合已交付 1afd8656 的迁移工具，映射为 c7dd3e31 的生产代码等价树。d6fe46c7 之后仅有已交付工具和归档，详见 baseline.md"
+  },
+  "associations": [],
+  "source": {
+    "change": "scope-filter-to-strategy-run",
+    "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "commit": "4f543cfdb8f92f1e7234a512513b2e0620948dba",
+    "diff": "4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 4f543cfdb8f92f1e7234a512513b2e0620948dba 4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0 从 c7dd3e31 复核五笔提交和完整差异。前四笔来源如上，末笔仅 evidence_plan_test.go 两侧补相同结算列，订单及成交分项报告，不改查询和原断言。"
+  },
+  "dependencies": []
+}

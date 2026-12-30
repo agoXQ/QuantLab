@@ -1,0 +1,13 @@
+t
+1
+1
+[docker-entrypoint.sh] [postgres]
+drwxr-xr-x  2 root root 4096 Dec 16 00:49 /etc/systemd/system/quantlab@strategy.service.d
+drwxr-xr-x 23 root root 4096 Dec 31 00:57 /opt/quantlab
+drwxr-xr-x  3 root root 4096 Dec 31 00:41 /var/www/quantlab
+-rw------- 1 root     root     131 Dec  6 00:20 /opt/quantlab/market-backfill.env
+-rw------- 1 root     root     210 Dec 14 21:32 /opt/quantlab/market-breadth.env
+-rw------- 1 quantlab quantlab 252 Nov 20 01:18 /opt/quantlab/market-sync.env
+755 root root
+quantlab-mcp.service loaded active running QuantLab MCP
+2026-12-31T02:02:25+08:00

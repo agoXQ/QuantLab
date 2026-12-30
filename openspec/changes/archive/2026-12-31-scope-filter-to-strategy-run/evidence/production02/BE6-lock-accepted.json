@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "stages": {
+    "prd": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab/.agents/skills/devflow-prd/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "td": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab/.agents/skills/devflow-td/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "coding": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab/.agents/skills/devflow-coding/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "test": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab/.agents/skills/devflow-test/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "deploy": {
+      "mode": "override",
+      "sources": [
+        ".devflow/skills/deploy/SKILL.md"
+      ],
+      "reason": [
+        "project"
+      ]
+    }
+  },
+  "item": {
+    "change": "scope-filter-to-strategy-run",
+    "repo": "QuantLab",
+    "generation": 1,
+    "workspace": "ready",
+    "progress": {
+      "state": "clean",
+      "head": "4f543cfdb8f92f1e7234a512513b2e0620948dba",
+      "reviewed": "4f543cfdb8f92f1e7234a512513b2e0620948dba",
+      "checkpoint": null,
+      "savedAt": null,
+      "staged": 0,
+      "unstaged": 0,
+      "untracked": 0,
+      "uncovered": []
+    },
+    "effective": {
+      "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+      "profile": "retained-v2",
+      "release": null
+    },
+    "risk": "persistent",
+    "basis": [
+      "default"
+    ],
+    "disposition": "retain",
+    "next": "inspect"
+  },
+  "effectiveRoot": "/Users/agoxq/Documents/Project/QuantLab",
+  "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+  "release": null,
+  "effective": {
+    "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+    "profile": "retained-v2",
+    "release": null
+  },
+  "schema": "openspec/schemas/devflow",
+  "guide": "FLOW.md",
+  "reviewTemplate": "review-template.md",
+  "allowed": true,
+  "missing": [],
+  "memberScopes": {
+    "scope-filter-to-strategy-run": {
+      "prepare-release": "ec3483139dc7db2837dd2eee96ee793ef04ffa0497d9d3a3226ff71fd261d238"
+    }
+  },
+  "groups": {
+    "prepare-release": "e675dca2ee5d7f930fbc280e0b4a04faafb1c059dd4386c05127966568672320"
+  },
+  "scopes": {
+    "prepare-release": "ec3483139dc7db2837dd2eee96ee793ef04ffa0497d9d3a3226ff71fd261d238"
+  },
+  "releaseId": "fb2ef52a89e23ebee03aca78a3a9e5d903c97c38eac42de0a52303591367e0fe",
+  "members": [
+    "scope-filter-to-strategy-run"
+  ]
+}

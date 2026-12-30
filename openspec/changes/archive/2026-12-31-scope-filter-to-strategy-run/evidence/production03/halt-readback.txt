@@ -1,0 +1,79 @@
+2026-12-31T03:19:46+08:00
+        o,h,l,c,v,a = [D(x) if x != '' else None for x in row[2:8]]
+        if not all(x is not None and x.is_finite() and 0<x<D('1e10') for x in (o,h,l,c)):
+            raise ValueError('invalid price')
+        if not (l<=min(o,c)<=max(o,c)<=h):
+            raise ValueError('invalid range')
+        if trading is False:
+            if l!=h or v not in (None,0) or a not in (None,0):
+                raise ValueError('inconsistent halt')
+        elif (v is None or a is None or not v.is_finite() or not a.is_finite()
+              or v<=0 or v!=v.to_integral_value() or a<=0):
+            raise ValueError('invalid turnover')
+    except InvalidOperation as exc:
+        raise ValueError('invalid number') from exc
+    return date,(o,h,l,c,v,a,trading,st)
+
+
+def check(b,local,ref,previous):
+    if 'ambiguous' in ref:
+        return 'CONFLICT'
+    if b[6] is None:
+        quotes=[ref[k] for k in ('index_daily','index_daily_major') if k in ref]
+        for quote in quotes:
+            if quote.get('close') is None:
+                return 'CONFLICT'
+            for i,k in enumerate(('open','high','low','close')):
+                if k in quote and abs(D(str(quote[k]))-b[i])>D('0.0005'):
+                    return 'CONFLICT'
+        return 'INDEX_MATCH' if quotes else 'INDEX_OBSERVED'
+    if local is not None:
+        if (tuple(local[:4])!=b[:4] or (local[4] or 0)!=(b[4] or 0)
+                or abs((local[5] or 0)-(b[5] or 0))>1):
+            return 'CONFLICT'
+    if 'stock_st' in ref and not b[7]:
+        return 'CONFLICT'
+    evt=ref.get('suspend_d',{})
+    full=evt.get('suspend_type')=='S' and not evt.get('suspend_timing')
+    if not b[6]:
+        if (evt and not full) or (previous is not None and previous!=b[3]):
+            return 'CONFLICT'
+        return 'HALT_MATCH' if full and previous is not None else 'HALT_OBSERVED'
+    if full:
+        return 'CONFLICT'
+    if evt.get('suspend_timing'):
+        return 'INTRADAY_EVENT'
+    if local is None and 'daily' in ref:
+        raw=ref['daily']
+        for i,k in enumerate(('open','high','low','close','vol','amount')):
+            if raw.get(k) is None:
+                return 'GAP_OBSERVED'
+            value=D(str(raw[k]))*(100 if i==4 else 1000 if i==5 else 1)
+            if abs(value-b[i])>(1 if i==5 else 0):
+                return 'CONFLICT'
+        return 'GAP_MATCH'
+    return 'MATCH' if local is not None else 'GAP_OBSERVED'
+
+
+def classify(b,local,ref,previous):
+UTF8
+366|2026-12-31|2027-12-31|244|366|2027-01-04
+2026-01-14|daily|6951|2026-12-15 17:15:11.233726+00|f||
+2026-01-14|stock_st|5393|2026-12-14 17:29:53.196621+00|f||
+2026-01-14|suspend_d|5513|2026-12-14 17:30:59.281+00|f|688005.SH|{"ts_code": "688005.SH", "trade_date": "20260114", "suspend_type": "S", "suspend_timing": null}
+2026-01-15|daily|6952|2026-12-15 17:15:12.376994+00|f||
+2026-01-15|stock_st|5394|2026-12-14 17:29:53.742081+00|f||
+2026-01-15|suspend_d|5514|2026-12-14 17:30:59.830552+00|f|688005.SH|{"ts_code": "688005.SH", "trade_date": "20260115", "suspend_type": "R", "suspend_timing": null}
+2026-01-15|suspend_d|5514|2026-12-14 17:30:59.830552+00|f|688005.SH|{"ts_code": "688005.SH", "trade_date": "20260115", "suspend_type": "S", "suspend_timing": null}
+2026-01-16|daily|6953|2026-12-15 17:15:13.589064+00|f||
+2026-01-16|stock_st|5395|2026-12-14 17:29:54.294057+00|f||
+2026-01-16|suspend_d|5515|2026-12-14 17:31:00.378392+00|f|688005.SH|{"ts_code": "688005.SH", "trade_date": "20260116", "suspend_type": "S", "suspend_timing": "09:30-09:30"}
+2026-01-16|suspend_d|31499|2026-12-30 19:18:57.885003+00|f|688005.SH|{"ts_code": "688005.SH", "trade_date": "20260116", "suspend_type": "S", "suspend_timing": ""}
+2026-01-13|37.350000|45755308
+2026-01-19|33.180000|89257403
+2026-01-14|S|
+2026-01-15|R|
+2026-01-15|S|
+2026-01-16|S|
+2026-01-19|R|
+250|0|1|1

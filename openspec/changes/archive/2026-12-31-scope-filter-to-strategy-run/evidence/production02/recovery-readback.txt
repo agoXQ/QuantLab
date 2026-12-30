@@ -1,0 +1,67 @@
+2026-12-31T03:04:50+08:00
+/var/www/quantlab/releases/personal-formulas-d7c0a1dd-02
+64514/2621441
+9532f1d0b89d67e334b0857e93f44beecedcc54cf8f5b8b24884dd1b78a423ab  /var/www/quantlab/current/index.html
+active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3868571/exe
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+quantlab@market recent error lines 0
+active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+quantlab@formula recent error lines 0
+active
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /proc/3305151/exe
+b29d50a6af8601ee5f772130732bedf22d15c67dacd459a913d8c67faf441854  /opt/quantlab/bin/strategy
+quantlab@strategy recent error lines 0
+active
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+quantlab@backtest recent error lines 0
+active
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+quantlab-mcp recent error lines 0
+active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3868548/exe
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+quantlab@gateway recent error lines 0
+0b6ad09b1b0e55617606e2d280c5361e9e588d3fa00f27a1b1a557f07bfe404a  /opt/quantlab/bin/market-backfill
+f7dd8eca6c73a4b2d964b30afd8b19c75346df591e36d682309643eb8180a80f  /opt/quantlab/bin/market-sync
+{"status":"ok"}
+{"status":"ok"}
+metrics ok
+quantlab-backtests.timer resumed
+quantlab-chart-daily.timer resumed
+quantlab-chart-history.timer resumed
+quantlab-chart-repair.timer resumed
+quantlab-external-factors.timer resumed
+quantlab-external-securities.timer resumed
+quantlab-market-backfill.timer resumed
+quantlab-market-breadth.timer resumed
+quantlab-market-history.timer resumed
+quantlab-market-sync.timer resumed
+quantlab-verified.timer resumed
+NextElapseUSecRealtime=
+ActiveState=inactive
+e2a324c07f637ebf9977837991486524c5c4e702bb35f1644393e4f60349df90 exited none
+10|24|56|38|10|372
+total_return|numeric(10,6)
+annual_return|numeric(10,6)
+|
+5515|f
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 43670687744 27058016256  62% /
+/dev/vdb       84358815744 59842637824 20204433408  75% /srv/quantlab-data
+/dev/vda2      73859022848 43670687744 27058016256  62% /
+{"event": "error", "at": "2026-12-31T03:04:40+08:00", "kind": "AssertionError", "line": [553, 501, 105], "msg": "('control', 'switch')"}
+{"event": "recovery-start", "at": "2026-12-31T03:04:40+08:00"}
+{"event": "recovered", "at": "2026-12-31T03:04:42+08:00", "original": "personal-formulas-d7c0a1dd-02", "retainedRevisions": false}
+f93588f7acf355d2a7a7f3460acbce9fe24f40c2114344da3de75f5ac1a15ebc  events.log
+9341f4135a1976961ba747a23b12dbc0eda2b17c4c18333a4f096e105317a4bf  quantlab_market_data.dump
+8fc83584b28f1f361a9a5c2d4c0e51c684342e52cd49ad36184a6b68079d6fca  bao_history_v1.observation.bin
+5d244d5009b18f8083da171169630a497e6468771d627e88a4923fa325e58342  market_ingest.daily_revision_row.bin
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+. 64514/1311634
+/opt/quantlab/.stage-filter-6a7984ba-9109c653-02 64514/146170
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-02 64514/2626344

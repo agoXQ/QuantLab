@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "base": "77d7635f15d1ee962df9e768b8c164eab1ca201c",
+    "revision": "core-web-d6fe46c-926455a-02@fb1122e841af6df2",
+    "mainProof": "evidence/test/observed13.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test/observed13.txt 实测七项进程、磁盘及 core-web-d6fe46c-926455a-02 回执，结合已交付 1afd8656 的迁移工具，映射为 c7dd3e31 的生产代码等价树。d6fe46c7 之后仅有已交付工具和归档，详见 baseline.md。77d7635f 仅新增个人公式归档记录，git diff c7dd3e31 77d7635f 排除 openspec 后为空，与实测应用同源等价。"
+  },
+  "associations": [],
+  "source": {
+    "change": "scope-filter-to-strategy-run",
+    "base": "c7dd3e316db78b1d10e28fb6546c3c2764d2ac55",
+    "commit": "4f543cfdb8f92f1e7234a512513b2e0620948dba",
+    "diff": "4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 4f543cfdb8f92f1e7234a512513b2e0620948dba 4dfe02f79c8b9a55bf78ee22a2df7040066a5b07a5c4aef4f2d09d6e232c73b0 从 c7dd3e31 复核五笔提交和完整差异。前四笔来源如上，末笔仅 evidence_plan_test.go 两侧补相同结算列，订单及成交分项报告，不改查询和原断言。"
+  },
+  "dependencies": [],
+  "plan": "6e8218498c36ecd207ebc5083747427c0ffdd006dd370a2bea19a2f96eb9c2d7",
+  "resolution": {
+    "status": "compatible",
+    "proof": "复读 observed14 与 observed13 一致，无冲突。git diff --cached --quiet 4f543cfd 排除 openspec 后退出 0，主干至暂存树的全量二进制差异与已评审来源相同。保留最新主干归档，未改动 openspec。"
+  }
+}

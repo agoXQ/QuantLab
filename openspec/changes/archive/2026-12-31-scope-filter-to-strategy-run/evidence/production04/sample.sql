@@ -1,0 +1,6 @@
+select jsonb_build_object(
+'market_bar',(select jsonb_agg(t) from (select stock_code,trade_date,period,data_version,open_price,high_price,low_price,close_price,volume,amount,adj_factor from market_bar where stock_code='688005' and period='day' and trade_date between '2025-12-11' and '2026-12-25') t),
+'market_ingest.daily_revision',(select jsonb_agg(t) from (select id,source,dataset,trade_date,visible_at,withdrawn from market_ingest.daily_revision where id in (5513,5514,5515,31499))t),
+'market_ingest.batch',(select jsonb_agg(t) from (select source,trade_date,dataset,status from market_ingest.batch where dataset='suspend_d' and source='daoshare' and trade_date between '2026-01-14' and '2026-01-16')t),
+'market_ingest.stock_suspension',(select jsonb_agg(t) from (select source,trade_date,ts_code,suspend_type,suspend_timing from market_ingest.stock_suspension where ts_code='688005.SH' and source='daoshare' and trade_date between '2026-01-14' and '2026-01-16')t),
+'bao_history_v1.latest',(select jsonb_agg(t) from (select id,symbol,trade_date,verdict,gap,trading,bar,evidence,is_index from bao_history_v1.latest where symbol='sh.688005' and trade_date between '2026-01-14' and '2026-01-16')t));

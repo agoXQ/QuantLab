@@ -1,0 +1,11 @@
+--- FAIL: TestSharedBatchFaults (0.18s)
+    batch_data_test.go:169: missing index evidence must identify the index and requested date without issuing a preview: {"backtest_issues":[],"backtest_ready":false,"capability_version":"daily-dependencies-v8","data_status":"restricted","dependency_digest":"sha256:aeb76dd8ea40df024b10ad57b75595da3315e802ca995be584eef78523507a7e","references":["index:000300.SH"],"required_daily_bars":1,"required_fields":[]}
+    batch_data_test.go:173: 5  ERROR_UNSPECIFIED
+    batch_data_test.go:173: 2 NOT_FOUND ERROR_UNSPECIFIED
+    batch_data_test.go:173: 1  ERROR_UNSPECIFIED
+    batch_data_test.go:173: 3 REFERENCE_UNVERIFIED ERROR_UNSPECIFIED
+    batch_data_test.go:173: 4  UNAVAILABLE
+    batch_data_test.go:175: incorrect fault isolation: map[block_bytes:1055 block_misses:3 block_read_bytes:192 block_reads:6 blocks:3 compressions:3 digest_probes:2 digest_reads:6 opening_array_bytes:192 opening_buckets:3 opening_days:12 opening_queries:2 opening_rows:12 opening_skipped:1 publish_bytes:192 publish_reads:6 source_bytes:2231 source_canonical_bytes:2231 source_codes:1 source_completed:1 source_field_bytes:2269 source_path_legacy:1 source_rows:72 source_scans:1 source_sql:1 spool_bytes:3215 stage_file_live_bytes:0 stage_file_peak_bytes:3215 stage_file_written_bytes:3215 supplement_queries:4]
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/server	0.914s
+FAIL

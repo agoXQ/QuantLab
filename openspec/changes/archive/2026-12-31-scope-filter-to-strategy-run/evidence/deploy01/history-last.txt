@@ -1,0 +1,23 @@
+2026-12-31T01:36:59+08:00
+Result=exit-code
+ExecMainExitTimestamp=Thu 2026-12-31 01:36:17 CST
+ExecMainStatus=1
+ActiveState=failed
+2026/12/31 01:33:26 dataset=bak_daily date=2020-12-25 partial: missing 79: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920006.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ
+2026/12/31 01:33:27 dataset=bak_daily date=2020-12-28 partial: missing 77: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920006.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ
+2026/12/31 01:33:27 dataset=bak_daily complete=0 pending=120 failed=0
+2026/12/31 01:33:27 dataset=bak_daily has unconfirmed coverage; empty and partial dates remain eligible for backfill
+2026/12/31 01:34:35 dataset=stk_limit complete=79 pending=0 failed=0
+2026/12/31 01:35:37 dataset=stock_st complete=119 pending=0 failed=0
+2026/12/31 01:36:17 dataset=suspend_d complete=79 pending=0 failed=0
+2026/12/31 01:36:17 dc_member: 1 dates failed; completed dates are preserved: 2025-06-27: dc_member returned an invalid code or trade date
+Failed to start QuantLab resumable DaoShare historical market ingestion.
+NEXT                        LEFT      LAST                        PASSED       UNIT                           ACTIVATES
+Thu 2026-12-31 01:45:00 CST 8min left Thu 2026-12-31 01:30:00 CST 6min ago     quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 20:33:37 CST 18h left  Wed 2026-12-30 20:33:25 CST 5h 3min ago  quantlab-market-sync.timer     quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 19h left  Wed 2026-12-30 20:45:01 CST 4h 51min ago quantlab-market-backfill.timer quantlab-market-backfill.service
+Fri 2027-01-01 01:15:00 CST 23h left  Thu 2026-12-31 01:15:00 CST 21min ago    quantlab-market-history.timer  quantlab-market-history.service
+
+4 timers listed.
+Pass --all to see loaded but inactive timers, too.
+0

@@ -1,0 +1,13 @@
+Thu Dec 31 02:23:02 CST 2026
+-rw------- 1 root root 52K Dec 31 02:21 market_ingest.daily_revision_row.bin
+783287|quantlab_market_data|COPY TO|58962|233
+quantlab_market_data|active|IO|DataFileRead|00:03:15.721892|copy (select * from market_inges
+quantlab_market_data|active|IO|DataFileRead|00:03:15.721892|copy (select * from market_inges
+quantlab_market_data|active|IPC|MessageQueueSend|00:03:15.721892|copy (select * from market_inges
+active
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   40G   27G  61% /
+/dev/vdb         79G   56G   19G  75% /srv/quantlab-data
+daily_revision_row|21 GB|353837596|674759405
+daily_revision_row|195 MB|2914620|2320689
+observation|67 MB|9371343|2276167

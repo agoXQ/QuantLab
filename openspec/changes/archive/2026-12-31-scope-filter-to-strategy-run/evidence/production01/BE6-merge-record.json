@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "filter-be-6a7984ba-merge-01",
+    "status": "merged",
+    "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+    "proof": "evidence/production01/BE6-push.log 核实远端旧值，BE6-actual.txt 和 fetch 落点一致。"
+  }
+}

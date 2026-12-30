@@ -1,0 +1,8 @@
+=== RUN   TestForwardHistoryMarketScale
+    forward_scale_test.go:121: symbols=5577 bars=1 elapsed=55.269208ms checkpoint=1015089
+    forward_scale_test.go:121: symbols=5577 bars=250 elapsed=2.171622668s checkpoint=1015089
+--- PASS: TestForwardHistoryMarketScale (16.37s)
+PASS
+197591040
+OOM=false Exit=0
+386

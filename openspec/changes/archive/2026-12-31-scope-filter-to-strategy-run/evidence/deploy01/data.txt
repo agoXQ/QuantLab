@@ -1,0 +1,45 @@
+2026-12-31T01:31:09+08:00
+quantlab_backtest|785 MB
+quantlab_formula|8223 kB
+quantlab_market_data|54 GB
+quantlab_strategy|8567 kB
+||bao_history_v1.latest
+5515|e5470db453a08bd69e80d533a4135f4d44f0e7682ef2d7c65243fa5011e497c1|16|f|full|complete|16|t|S|09:30-09:30
+2026-01-14|S|
+2026-01-15|R|
+2026-01-15|S|
+2026-01-16|S|09:30-09:30
+2026-01-19|R|
+2026-01-13|daily|37.35
+2026-01-19|daily|33.18
+session
+index_daily|2026-12-30
+daily|2026-12-30
+trade_cal|2026-12-30
+annual_return|numeric(10,6)
+total_return|numeric(10,6)
+forward_seasons|16 kB
+forward_entries|32 kB
+backtest_report|4472 kB
+forward_boards|16 kB
+forward_daily|24 kB
+forward_accounts|232 kB
+forward_snapshots|64 kB
+forward_requests|32 kB
+forward_events|32 kB
+forward_orders|72 kB
+forward_fills|64 kB
+start_date
+end_date
+total 0
+Result=success
+ActiveState=activating
+SubState=start
+
+Result=success
+ActiveState=activating
+SubState=start
+quantlab@backtest forward True worker True secret-ready True
+quantlab@strategy forward False worker False secret-ready False
+quantlab@gateway forward True worker False secret-ready True
+quantlab-mcp forward False worker False secret-ready False

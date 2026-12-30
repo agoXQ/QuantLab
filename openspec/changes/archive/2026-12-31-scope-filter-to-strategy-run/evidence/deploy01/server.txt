@@ -1,0 +1,79 @@
+2026-12-31T01:30:21+08:00
+x86_64
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   39G   28G  59% /
+/dev/vda2        69G   39G   28G  59% /
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1554         325         140        1839        1733
+Swap:           4095         563        3532
+quantlab-production-postgresql-1 quantlab-postgres-monitor:e8a86ea
+NEXT                        LEFT          LAST                        PASSED       UNIT                                  ACTIVATES
+Thu 2026-12-31 01:30:27 CST 5s left       Thu 2026-12-31 01:30:12 CST 9s ago       quantlab-backtests.timer              quantlab-backtests.service
+Thu 2026-12-31 01:32:00 CST 1min 37s left Thu 2026-12-31 01:30:00 CST 22s ago      quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Thu 2026-12-31 01:35:00 CST 4min 37s left Thu 2026-12-31 01:30:00 CST 22s ago      quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Thu 2026-12-31 15:00:00 CST 13h left      Wed 2026-12-30 15:00:01 CST 10h ago      quantlab-chart-repair.timer           quantlab-chart-repair.service
+Thu 2026-12-31 20:33:37 CST 19h left      Wed 2026-12-30 20:33:25 CST 4h 56min ago quantlab-market-sync.timer            quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 19h left      Wed 2026-12-30 20:45:01 CST 4h 45min ago quantlab-market-backfill.timer        quantlab-market-backfill.service
+Thu 2026-12-31 21:41:36 CST 20h left      Wed 2026-12-30 21:41:08 CST 3h 49min ago quantlab-verified.timer               quantlab-verified.service
+Thu 2026-12-31 23:01:37 CST 21h left      Wed 2026-12-30 23:00:30 CST 2h 29min ago quantlab-external-factors.timer       quantlab-external@factors.service
+Thu 2026-12-31 23:15:00 CST 21h left      Wed 2026-12-30 23:15:01 CST 2h 15min ago quantlab-chart-daily.timer            quantlab-chart-daily.service
+Fri 2027-01-01 00:10:00 CST 22h left      Thu 2026-12-31 00:10:02 CST 1h 20min ago quantlab-chart-history.timer          quantlab-chart-history.service
+Sun 2027-01-03 20:00:33 CST 3 days left   Sun 2026-12-27 20:01:56 CST 3 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+n/a                         n/a           Thu 2026-12-31 01:30:00 CST 22s ago      quantlab-market-breadth.timer         quantlab-market-breadth.service
+n/a                         n/a           Thu 2026-12-31 01:15:00 CST 15min ago    quantlab-market-history.timer         quantlab-market-history.service
+
+13 timers listed.
+  UNIT                          LOAD   ACTIVE SUB     DESCRIPTION
+  quantlab-mcp.service          loaded active running QuantLab MCP
+  quantlab@backtest.service     loaded active running QuantLab production service backtest
+  quantlab@billing.service      loaded active running QuantLab production service billing
+  quantlab@community.service    loaded active running QuantLab production service community
+  quantlab@formula.service      loaded active running QuantLab production service formula
+  quantlab@gateway.service      loaded active running QuantLab production service gateway
+  quantlab@market.service       loaded active running QuantLab production service market
+  quantlab@notification.service loaded active running QuantLab production service notification
+  quantlab@portfolio.service    loaded active running QuantLab production service portfolio
+  quantlab@ranking.service      loaded active running QuantLab production service ranking
+  quantlab@strategy.service     loaded active running QuantLab production service strategy
+  quantlab@training.service     loaded active running QuantLab production service training
+  quantlab@user.service         loaded active running QuantLab production service user
+  quantlab-market-breadth.timer loaded active running Check market breadth dependencies after close
+  quantlab-market-history.timer loaded active running Resume QuantLab market history in bounded overnight batches
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+15 loaded units listed.
+drwxr-xr-x 54 root     root     4096 Dec 31 00:41 /opt/quantlab/backups
+drwxr-xr-x  3 root     root     4096 Dec 30 21:33 /opt/quantlab/bin
+drwx------  2 quantlab quantlab 4096 Dec 26 00:01 /opt/quantlab/config
+lrwxrwxrwx  1 root     root       56 Dec 31 00:41 /var/www/quantlab/current -> /var/www/quantlab/releases/personal-formulas-d7c0a1dd-02
+MARKET_SYNC_START
+MARKET_SYNC_REQUEST_INTERVAL
+MARKET_SYNC_DAILY_REQUEST_BUDGET
+MARKET_SYNC_DSN
+DAOSHARE_API_KEY
+MARKET_SYNC_PROVIDER
+MARKET_SYNC_REQUEST_INTERVAL
+backtest
+bao-history-81882fe-01.py
+billing
+chart-refresh
+community
+formula
+gateway
+market
+market-backfill
+market-breadth
+market-maintain
+market-sync
+mcp
+notification
+portfolio
+ranking
+strategy
+training
+user
+verified-v1
+{"status":"ok"}
+0 True
