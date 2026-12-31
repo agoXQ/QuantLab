@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "change": "align-stock-directory",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "align-stock-directory",
+          "generation": 1,
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230/QuantLab",
+          "branch": "codex/align-stock-directory-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9d14be0035e8e5c390e93deb8a96987245f3d55f",
+          "tree": "cc8abff56fe38941705c22e112efaa0a223cc222",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-align-stock-directory-9d14be00-test-1",
+          "run": 1
+        },
+        {
+          "commit": "9d14be0035e8e5c390e93deb8a96987245f3d55f",
+          "tree": "cc8abff56fe38941705c22e112efaa0a223cc222",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-align-stock-directory-9d14be00-build-2",
+          "run": 2
+        }
+      ],
+      "attempts": []
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "align-stock-directory",
+          "generation": 1,
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230/QuantLab-FE",
+          "branch": "codex/align-stock-directory-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-test-1",
+          "run": 1
+        },
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-build-2",
+          "run": 2
+        },
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-build-3",
+          "run": 3
+        }
+      ],
+      "attempts": []
+    }
+  }
+}

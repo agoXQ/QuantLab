@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "change": "align-stock-directory",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，PRD v2 确认通过，开始技术设计吧」",
+      "scope": "e31e76c87c1219a83006efb6c02934e55dc1b9d4d8ae17393cb7b4dd4ccd78a0"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，PRD v3 确认通过，更新技术设计吧」",
+      "scope": "a6548f7149dda78bb533b401ca9574e5ad9f97d9ded09fb09e7a404d6f085c2d"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，TD v2 和任务清单确认通过，开始开发吧」",
+      "scope": "e06e854fc40939cb941920f4568fecf41c534def92d81055126883184ce85c5b"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 a17aa812 和后端 9d14be00 验收通过，开始准备发布吧」",
+      "scope": "183fee413d13d0722c1a2677b7ffa067ec3d3249253a259a2eba56ced1d89fc2"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 a17aa812 和后端 9d14be00 验收通过，开始准备发布吧」",
+      "scope": "db072c447da0cb7f37e837fe3cf8b3551fa2eeb1bc978312d431a807a5581b85"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 2958332f 和后端 921a0dd1 验收通过，继续准备发布吧」",
+      "scope": "4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 2958332f 和后端 921a0dd1 验收通过，继续准备发布吧」",
+      "scope": "3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，授权前端 2958332f 和后端 921a0dd1 发布到 quantlab.wang 生产环境，避开并行任务，重新核实基线、健康状态和备份后上线，出现异常按方案回滚。」",
+      "scope": "5d923f3211969b20d8545d6d557e9ebc2305a2e75cc6045fd25be62cc7e9b476"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户原文「ok，授权前端 2958332f 和后端 921a0dd1 发布到 quantlab.wang 生产环境，避开并行任务，重新核实基线、健康状态和备份后上线，出现异常按方案回滚。」",
+      "scope": "614055feb804858598e93d6e66179aa853a716c763941d435def2ae1ff3b3837"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 02 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、数据库连续空闲、避开并行任务、重验基线健康与备份及异常按原方案回滚的确认中答复「授权第 02 批按上述条件发布和回滚」",
+      "scope": "c83570647d20278279ccb6df69b2b5f2df815106a29a1eafa186a2ffc6f6fc96"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 02 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、数据库连续空闲、避开并行任务、重验基线健康与备份及异常按原方案回滚的确认中答复「授权第 02 批按上述条件发布和回滚」",
+      "scope": "5adf9eaf79f3197417bc86dc48a7a3b1f77d5ab561a6141fd41c653192878c43"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 03 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、仅允许经核实的旧版同一预热告警且不复权日线正常、避开并行任务、连续空闲、复核基线健康及备份、其余异常停止或回切的确认中答复「授权第 03 批按上述条件发布和回滚」",
+      "scope": "750224773f48dfb8b9e64574937c8d73199a91f6cb16db0fe0b379ccd2e48019"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 03 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、仅允许经核实的旧版同一预热告警且不复权日线正常、避开并行任务、连续空闲、复核基线健康及备份、其余异常停止或回切的确认中答复「授权第 03 批按上述条件发布和回滚」",
+      "scope": "d7b8057abbdca536f450351fdb4ed0356682b739975a8c2d7f413736d6f10cf9"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 04 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、沿用第 03 批条件、仅对浏览器明确取消的 Logo 请求独立复验下载、摘要与实际显示、其他异常或重验失败按原方案停止或回滚的确认中答复「授权第 04 批按上述条件发布和回滚」",
+      "scope": "6b8b84f3be21d2a2ddfa3f675bba4f2189cf03b50ed3e374fdf742c4edcdf669"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-30",
+      "status": "approved",
+      "reference": "用户在明确列出第 04 批、前端 2958332f、后端 921a0dd1、quantlab.wang 生产环境、沿用第 03 批条件、仅对浏览器明确取消的 Logo 请求独立复验下载、摘要与实际显示、其他异常或重验失败按原方案停止或回滚的确认中答复「授权第 04 批按上述条件发布和回滚」",
+      "scope": "d83d39036e83d66bf93926caef7d3768d89369e20f9653b537b933fb3d4a8aad"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 6be5dbe3 和后端 c436ac7a 验收通过，继续准备发布吧」",
+      "scope": "324c0e7c458a8af509d16bf7df7b6d5f69fc588942dff75da4e01e7415231292"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "用户原文「ok，前端 6be5dbe3 和后端 c436ac7a 验收通过，继续准备发布吧」",
+      "scope": "0789e0ff867d79e10afef6fe13f0afac52460b2872ec9c9f407f1e63d0fb7727"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "用户在明确列出前端 6be5dbe3、后端 c436ac7a、quantlab.wang 生产环境、避开并行任务、重验基线、连续空闲、健康和备份、异常按方案回滚的授权建议后答复「发布」",
+      "scope": "0434d3a27608843bf8eb03ed07e4fa1c01be81b6fd528e6ba726a5141afc3315"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-31",
+      "status": "approved",
+      "reference": "用户在明确列出前端 6be5dbe3、后端 c436ac7a、quantlab.wang 生产环境、避开并行任务、重验基线、连续空闲、健康和备份、异常按方案回滚的授权建议后答复「发布」",
+      "scope": "195d219411031fc1fd6bb6dce8d1352e58007ba4956905f2446ba71426bfcde7"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1，AC-1.1、AC-1.4，D"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.2，AC-1.1、AC-1.4，D、W"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.3，AC-1.4，D"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.4，AC-1.3，D、N、M"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.5，AC-1.3，D、N、R"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1，AC-1.3、AC-1.4，D、W、S"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.2，AC-1.2，D、S"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.3，AC-1.3，D"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.4，AC-1.3、AC-1.4，H、D、S"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.5，AC-1.2，D、S"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1，AC-1.5，B1"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.2，AC-1.5，B2"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.3，AC-1.5，A"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.1，AC-1.5，D"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.2，AC-1.5，D、N"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.3，AC-1.5，H、D、S"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.4，AC-1.5，H、D"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-1.3": "pass",
+    "AC-1.4": "pass",
+    "AC-1.5": "pass",
+    "frontend-static": "pass",
+    "frontend-unit": "pass",
+    "stock-browser": "pass",
+    "market-regression": "pass",
+    "gateway-market-postgres": "pass",
+    "go-test-vet": "pass",
+    "candidate-builds": "pass",
+    "artifact-contents": "pass",
+    "formula-availability": "pass",
+    "parallel-workflow-regression": "pass",
+    "dist-loading": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "c436ac7a2aee4032302f171c712d6422327e797c",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "bash test-commands.sh\n# Start the isolated 62 and 5266 row services as described in test-report.md\npython3 directory-probe.py",
+      "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+      "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+      "result": "pass",
+      "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+      "artifact": "14f5572bd29ca760715cfe74cbb65f708fdfda3b7aae351321d4f4b2d85a0f44",
+      "base": "29877cf3193aa72d9a12b472cd41a9b65dcfda90",
+      "environment": "prod",
+      "attempt": "stock-directory-c436ac7a-6be5dbe3-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "evidence/gen3-release/deployed.json SHA-256 23d12940bcfdf6ecd07c887b5289be066661c538599a57b0ec232efddb97f9ac"
+    },
+    "QuantLab-FE": {
+      "commit": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+      "testRun": 10,
+      "buildRun": 11,
+      "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:63333 SIDEBAR_LIVE=http://127.0.0.1:63359 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+      "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "quantlab-fe.tar.gz",
+      "artifact": "21bced5c59c61a307d737f64d073ea6c233f0fdb3fd664aed39441fa56685a55",
+      "base": "9109c653d279317d33b3bbbf22878471ad173993",
+      "environment": "prod",
+      "attempt": "stock-directory-c436ac7a-6be5dbe3-01",
+      "guard": "mutex",
+      "status": "success",
+      "smoke": "pass",
+      "receipt": "evidence/gen3-release/deployed.json SHA-256 23d12940bcfdf6ecd07c887b5289be066661c538599a57b0ec232efddb97f9ac"
+    }
+  }
+}

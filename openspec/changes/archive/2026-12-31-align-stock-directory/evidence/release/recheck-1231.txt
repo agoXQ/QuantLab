@@ -1,0 +1,203 @@
+fetch
+/Users/agoxq/Documents/Project/QuantLab
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+missing
+/Users/agoxq/Documents/Project/QuantLab-FE
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+missing
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+missing
+29877cf3 docs: archive strategy-run FILTER and production readiness verification
+6a7984ba Integrate scope-filter-to-strategy-run
+77d7635f docs: 归档统一公式管理、主站前端 d7c0a1dd 发布与验证记录
+4f543cfd Align order plan fixtures to settlement and report trade plans separately
+e3bfbd4b Verify MCP run-start scope separately from independent EMA history
+cff3f5eb Allow visible same-day catalogue names for already listed securities
+3ceb5b20 Preserve batch preflight diagnostics when no index revision is available
+682e50d3 Scope FILTER to each strategy run and align verified replay and forward inputs
+c7dd3e31 docs: 归档第二轮网页反馈改进、四副图修复及前端 246c9551 生产验证
+0add5fac docs: archive market core tablespace migration and production evidence
+43c164db merge: integrate verified market tablespace maintenance tools
+1afd8656 ops(market): guard five-step tablespace moves, recovery and deferred backup cleanup
+old=29877cf3193aa72d9a12b472cd41a9b65dcfda90 dev=29877cf3193aa72d9a12b472cd41a9b65dcfda90 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+integrate latest dev and repeat verification
+result=3
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab-FE
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+missing
+9109c65 Integrate scope-filter-to-strategy-run
+a77caa3 Show strategy-run filter scope and recoverable forward admission errors
+d7c0a1d Integrate unify-personal-formulas
+6a05fdb feat(formulas): 统一个人公式来源并支持安全删除本地单条记录
+246c955 fix: 个股四副图历史不足提示随读数展示，保留底部可见性
+a5b3acb test: 等待组合下拉框展开并核对保存的策略与版本
+a13736a fix: 统一指标和研究结果展示，明确训练阶段、列表状态与 404 导航
+old=9109c653d279317d33b3bbbf22878471ad173993 dev=9109c653d279317d33b3bbbf22878471ad173993 candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+integrate latest dev and repeat verification
+result=3
+
+prod
+2026-12-31T04:02:30+08:00
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-04
+/opt/quantlab/backups/filter-6a7984ba-9109c653-04
+/opt/quantlab/backups/filter-6a7984ba-9109c653-03
+/opt/quantlab/backups/filter-6a7984ba-9109c653-02
+/opt/quantlab/backups/filter-6a7984ba-9109c653-01
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   46G   21G  69% /
+/dev/vdb         79G   56G   19G  75% /srv/quantlab-data
+quantlab-chart-daily.service failed failed
+quantlab-formula-v2-cutover-12ac23bc-r2.service failed failed
+quantlab-formula-v2-cutover-12ac23bc.service failed failed
+quantlab-maintain@factors.service failed failed
+quantlab-maintain@securities-L.service failed failed
+quantlab-market-backfill.service failed failed
+quantlab-market-history.service failed failed
+quantlab-mcp.service active running
+quantlab-year-cyq-1215-a.service failed failed
+quantlab-year-member-1215.service failed failed
+quantlab@backtest.service active running
+quantlab@billing.service active running
+quantlab@community.service active running
+quantlab@formula.service active running
+quantlab@gateway.service active running
+quantlab@market.service active running
+quantlab@notification.service active running
+quantlab@portfolio.service active running
+quantlab@ranking.service active running
+quantlab@strategy.service active running
+quantlab@training.service active running
+quantlab@user.service active running
+Thu 2026-12-31 04:02:39 CST 9s left       Thu 2026-12-31 04:02:24 CST 5s ago       quantlab-backtests.timer              quantlab-backtests.service
+Thu 2026-12-31 04:04:00 CST 1min 29s left Thu 2026-12-31 04:02:01 CST 28s ago      quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Thu 2026-12-31 04:05:00 CST 2min 29s left Thu 2026-12-31 04:00:01 CST 2min 28s ago quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Thu 2026-12-31 04:15:00 CST 12min left    Thu 2026-12-31 04:00:01 CST 2min 28s ago quantlab-market-breadth.timer         quantlab-market-breadth.service
+Thu 2026-12-31 06:20:00 CST 2h 17min left n/a                         n/a          quantlab-forward-calendar.timer       quantlab-forward-calendar.service
+Thu 2026-12-31 15:00:00 CST 10h left      n/a                         n/a          quantlab-chart-repair.timer           quantlab-chart-repair.service
+Thu 2026-12-31 20:30:02 CST 16h left      Wed 2026-12-30 20:33:25 CST 7h ago       quantlab-market-sync.timer            quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 16h left      Wed 2026-12-30 20:45:01 CST 7h ago       quantlab-market-backfill.timer        quantlab-market-backfill.service
+Thu 2026-12-31 21:41:15 CST 17h left      Wed 2026-12-30 21:41:08 CST 6h ago       quantlab-verified.timer               quantlab-verified.service
+Thu 2026-12-31 23:00:31 CST 18h left      Wed 2026-12-30 23:00:30 CST 5h 1min ago  quantlab-external-factors.timer       quantlab-external@factors.service
+Thu 2026-12-31 23:15:00 CST 19h left      n/a                         n/a          quantlab-chart-daily.timer            quantlab-chart-daily.service
+Fri 2027-01-01 00:10:00 CST 20h left      n/a                         n/a          quantlab-chart-history.timer          quantlab-chart-history.service
+Fri 2027-01-01 01:15:00 CST 21h left      n/a                         n/a          quantlab-market-history.timer         quantlab-market-history.service
+Sun 2027-01-03 20:00:59 CST 3 days left   Sun 2026-12-27 20:01:56 CST 3 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+MainPID=197939
+NRestarts=0
+ActiveState=active
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /opt/quantlab/bin/market
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /proc/197939/exe
+MainPID=198082
+NRestarts=0
+ActiveState=active
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /opt/quantlab/bin/gateway
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /proc/198082/exe
+a24cf9b2afb10c7fd8d64b6551d78b5a9170860b56d7311063ea30edf810fc80  /var/www/quantlab/current/index.html
+manifest 32610d430ced8df21ced87d7e1d24e0259b79b70fe41d10b6f97b70ed9041291
+locks []
+2026-12-31T04:02:32+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+locks []
+2026-12-31T04:02:34+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+locks []
+2026-12-31T04:02:36+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+locks []
+2026-12-31T04:02:38+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+locks []
+2026-12-31T04:02:40+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T04:02:40+08:00 dashboard/metrics 200 0.004s
+2026-12-31T04:02:42+08:00 dashboard/metrics 200 0.004s
+2026-12-31T04:02:44+08:00 dashboard/metrics 200 0.004s
+2026-12-31T04:02:44+08:00 dashboard/metrics verified 3
+2026-12-31T04:02:44+08:00 security APIs 8000 legacy 600693 5851
+2026-12-31T04:02:44+08:00 security APIs 80 legacy 600693 5851
+daily 8000 True 60 2026-12-30
+daily 80 True 60 2026-12-30
+2026-12-31T04:02:44+08:00
+
+p2
+2026-12-31T04:03:03+08:00
+64514/2629720
+d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/deployed.json
+deployed.json
+quantlab-market-backfill
+Result=exit-code
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+SubState=failed
+quantlab-market-history
+Result=exit-code
+ExecMainExitTimestamp=Thu 2026-12-31 01:36:17 CST
+SubState=failed
+quantlab-chart-daily
+Result=exit-code
+ExecMainExitTimestamp=Wed 2026-12-30 23:15:32 CST
+SubState=failed
+quantlab-external@factors
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 23:08:53 CST
+SubState=dead
+market
+0
+0
+gateway
+0
+0
+2026-12-30|5577|5577|2026-12-30
+2026-12-31T04:03:03+08:00
+
+p3
+2026-12-31T04:03:38+08:00
+quantlab-chart-daily
+2026/12/30 23:15:32 margin_detail: 1 recent trading dates are still pending
+quantlab-chart-daily.service: Main process exited, code=exited, status=1/FAILURE
+quantlab-chart-daily.service: Failed with result 'exit-code'.
+Failed to start QuantLab chart data daily.
+quantlab-market-history
+2026/12/31 01:33:24 dataset=bak_daily date=2020-12-23 partial: missing 81: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920006.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ
+2026/12/31 01:33:25 dataset=bak_daily date=2020-12-24 partial: missing 85: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ,920030.BJ
+2026/12/31 01:33:26 dataset=bak_daily date=2020-12-25 partial: missing 79: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920006.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ
+2026/12/31 01:33:27 dataset=bak_daily date=2020-12-28 partial: missing 77: 302132.SZ,832317.BJ,833874.BJ,833994.BJ,920000.BJ,920006.BJ,920010.BJ,920017.BJ,920021.BJ,920023.BJ
+2026/12/31 01:36:17 dc_member: 1 dates failed; completed dates are preserved: 2025-06-27: dc_member returned an invalid code or trade date
+quantlab-market-history.service: Main process exited, code=exited, status=1/FAILURE
+quantlab-market-history.service: Failed with result 'exit-code'.
+Failed to start QuantLab resumable DaoShare historical market ingestion.
+quantlab-market-backfill
+2026/12/30 21:30:57 etf_share_size: 1 recent trading dates are still pending
+quantlab-market-backfill.service: Main process exited, code=exited, status=1/FAILURE
+quantlab-market-backfill.service: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.
+quantlab-market-backfill.service: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.
+2026-12-31T04:03:38+08:00
+
+pub
+Thu Dec 31 04:03:19 CST 2026
+{"status":"ok"}
+a24cf9b2afb10c7fd8d64b6551d78b5a9170860b56d7311063ea30edf810fc80  -
+0 5851 600693
+
+oldpkg
+52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666  /private/tmp/ql-asd2-QuantLab-align-stock-directory-921a0dd1-build-4/dist/stock-directory-services-linux-amd64.tar.gz
+0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d  /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-2958332f-build-9/quantlab-fe.tar.gz
+1	12
+2	7
+
+merge
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab
+git version 2.39.2 (Apple Git-143)
+9ac5649b29de1e89da3bfcd7374b2b591edabdcb
+ 16 files changed, 486 insertions(+), 32 deletions(-)
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab-FE
+git version 2.39.2 (Apple Git-143)
+d3451880776baa1f281cead2cec073b3adc250cf
+ 24 files changed, 2666 insertions(+), 645 deletions(-)
+
+prepare-release (backend then frontend)
+3 {"allowed": false, "missing": ["unknown or changed baseline: verify dependencies, replace and retest"]}
+3 {"allowed": false, "missing": ["unknown or changed baseline: verify dependencies, replace and retest"]}

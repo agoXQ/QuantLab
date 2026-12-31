@@ -1,0 +1,140 @@
+# stopped and reversed before gateway. Automated restore confirmation halted on recurring pattern refresh alert.
+# journalResult exit=0
+2026-12-30T21:17:15+08:00
+market 3843498
+['pattern refresh failed'] False 2026/12/30 21:16:56 pattern refresh failed after 18.628645ms: 日线或复权因子批次尚未就绪
+market 3843659
+['pattern refresh failed'] False 2026/12/30 21:16:59 pattern refresh failed after 20.897201ms: 日线或复权因子批次尚未就绪
+market 2321875
+['pattern refresh failed'] False 2026/12/30 01:31:24 pattern refresh failed after 15.336671ms: 日线或复权因子批次尚未就绪
+['pattern refresh failed'] False 2026/12/30 01:32:24 pattern refresh failed after 20.926716ms: 日线或复权因子批次尚未就绪
+2026-12-30T21:17:16+08:00
+
+# post02 exit=0
+2026-12-30T21:17:19+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3843659/exe
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3668439/exe
+NRestarts=0
+ActiveState=active
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /proc/3668212/exe
+NRestarts=0
+ActiveState=active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+12
+Wed 2026-12-30 21:30:00 CST 12min left    Wed 2026-12-30 21:15:01 CST 2min 20s ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 3h 57min left Wed 2026-12-30 01:15:01 CST 20h ago      quantlab-market-history.timer  quantlab-market-history.service
+Thu 2026-12-31 20:33:37 CST 23h left      Wed 2026-12-30 20:33:25 CST 43min ago    quantlab-market-sync.timer     quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 23h left      Wed 2026-12-30 20:45:01 CST 32min ago    quantlab-market-backfill.timer quantlab-market-backfill.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   37G   30G  55% /
+/dev/vda2        69G   37G   30G  55% /
+manifest 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+/healthz 200 None 15
+/api/v1/dashboard/metrics 200 0 158
+/api/v1/markets/securities?page=1&page_size=1 200 0 231
+first page 5851 1
+2026-12-30T21:17:22+08:00
+VM-0-11-ubuntu
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+gateway config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 19:03:45 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+market config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 21:16:59 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+explicit market automigrate True
+outstanding jobs, dispatch, long tx, lock waits|0|0|0|0
+2026-12-30T21:17:22+08:00
+200 application/json; charset=utf-8 0.081739s /healthz
+200 text/html 0.073097s /markets/stocks
+200 application/json; charset=utf-8 0.080263s /api/v1/markets/securities?page=1&page_size=1
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 600 2026-12-20 22:29:02.341610835 +0800
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   55G   20G  74% /srv/quantlab-data
+occupied /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-02
+occupied /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-02
+occupied /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-02
+occupied /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-02-rollback
+2026-12-30T21:17:22+08:00
+absent /opt/quantlab/bin/.stock-directory-921a0dd1-2958332f-02-market
+absent /opt/quantlab/bin/.stock-directory-921a0dd1-2958332f-02-gateway
+absent /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-02
+no quantlab release locks
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-30T21:17:23+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:17:23+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:17:23+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:17:23+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:17:23+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:17:25+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:17:27+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:17:27+08:00 dashboard/metrics verified 3
+2026-12-30T21:17:27+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:17:27+08:00
+/opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-02 64514 136467
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-02 64514 2515906
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-02-rollback 64514 2517391
+/opt/quantlab/backups/stock-directory-921a0dd1-2958332f-02 64514 1310823
+2026-12-30T21:17:28+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+old backup + both unactivated directories + schema verified
+remaining stage files ['gateway']
+success receipt False restore marker False
+2026-12-30T21:17:28+08:00
+
+# diag2out exit=0
+2026-12-30T21:18:07+08:00
+daily|2026-12-30
+adj_factor|2026-12-29
+daily|2026-12-30
+adj_factor|2026-12-29
+2026-12-30|5577|5577
+pattern pending BEFORE change 7
+3843498 pending pattern 1 panics / warnings / schema errors 0
+3843659 pending pattern 2 panics / warnings / schema errors 0
+http://127.0.0.1:8000 200 0 True 60 2026-12-30
+http://127.0.0.1 200 0 True 60 2026-12-30
+https://quantlab.wang 200 0 True 60 2026-12-30
+nginx access.log status counts 21:16:50 to 21:17:09 Counter({'200': 21})
+2026-12-30T21:18:09+08:00
+
+# postBrowser02 exit=0
+Wed Dec 30 21:17:44 CST 2026
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+before /welcome /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 10
+old tab /strategies /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 25
+verified old lazy chunk /assets/StrategyList-DEG4tBmK.js application/javascript
+restored stock quote guest /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 20
+guest redirect /formulas /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 20
+guest redirect /trainings /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 20
+guest redirect /backtests /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 20
+guest redirect /workspace /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 20
+direct /strategies /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 33
+refresh /strategies /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 33
+direct /community /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 38
+refresh /community /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 38
+PASS browser recovery on OLD version only https://quantlab.wang
+Wed Dec 30 21:18:33 CST 2026

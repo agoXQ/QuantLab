@@ -1,0 +1,136 @@
+Read-only scheduler checks, before batch 02. All times Shanghai.
+2026-12-30T20:56:56+08:00 ([], 'auto-restart', '0', 'failed', 'quantlab-market-breadth.timer') remaining 183
+2026-12-30T20:57:52+08:00 ([], 'auto-restart', '0', 'failed', 'quantlab-market-breadth.timer') remaining 127
+2026-12-30T20:58:49+08:00 ([], 'auto-restart', '0', 'failed', 'quantlab-market-breadth.timer') remaining 70
+2026-12-30T20:59:45+08:00 ([], 'auto-restart', '0', 'failed', 'quantlab-market-breadth.timer') remaining 14
+2026-12-30T21:00:13+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 308
+2026-12-30T21:00:41+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 280
+2026-12-30T21:01:37+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 224
+2026-12-30T21:02:34+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 167
+2026-12-30T21:03:30+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 111
+2026-12-30T21:04:26+08:00 ([], 'auto-restart', '0', 'dead', 'retry') remaining 55
+2026-12-30T21:05:23+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 576
+2026-12-30T21:06:19+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 520
+2026-12-30T21:07:15+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 464
+2026-12-30T21:08:11+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 408
+2026-12-30T21:09:08+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 351
+2026-12-30T21:10:04+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 295
+2026-12-30T21:11:00+08:00 (['quantlab-market-backfill.service'], 'start', '1', 'dead', 'quantlab-market-breadth.timer') remaining 239
+2026-12-30T21:11:28+08:00 ([], 'auto-restart', '1', 'dead', 'quantlab-market-breadth.timer') remaining 211
+2026-12-30T21:11:56+08:00 ([], 'auto-restart', '1', 'dead', 'quantlab-market-breadth.timer') remaining 183
+2026-12-30T21:12:53+08:00 ([], 'auto-restart', '1', 'dead', 'quantlab-market-breadth.timer') remaining 126
+2026-12-30T21:13:49+08:00 ([], 'auto-restart', '1', 'dead', 'quantlab-market-breadth.timer') remaining 70
+2026-12-30T21:14:45+08:00 ([], 'auto-restart', '1', 'dead', 'quantlab-market-breadth.timer') remaining 14
+2026-12-30T21:15:13+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 664
+potential window, recheck independently
+
+2026-12-30T21:00:55+08:00
+MainPID=0
+Result=exit-code
+NRestarts=0
+ActiveState=activating
+SubState=auto-restart
+dataset=moneyflow_mkt_dc complete=5 pending=0 failed=0
+dataset=moneyflow_ind_dc complete=5 pending=0 failed=0
+dataset=moneyflow_dc complete=5 pending=0 failed=0
+dataset=bak_daily complete=4 pending=1 failed=0
+dataset=stk_limit complete=5 pending=0 failed=0
+dataset=stock_st complete=5 pending=0 failed=0
+dataset=suspend_d complete=5 pending=0 failed=0
+daily|2026-12-30
+etf_share_size|2026-12-29
+adj_factor|2026-12-29
+1613|2026-12-30
+2026-12-30T21:00:55+08:00
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 21:00:01 CST
+ActiveState=inactive
+SubState=dead
+Result=success
+ActiveState=inactive
+SubState=dead
+StateChangeTimestamp=n/a
+
+2026-12-30T21:06:54+08:00
+MainPID=3826637
+Result=success
+NRestarts=1
+ActiveState=activating
+SubState=start
+dataset=suspend_d complete=5 pending=0 failed=0
+dataset=daily complete=5 pending=0 failed=0
+dataset=index_daily complete=5 pending=0 failed=0
+dataset=daily_basic complete=5 pending=0 failed=0
+dataset=fund_daily complete=5 pending=0 failed=0
+dataset=etf_share_size complete=4 pending=1 failed=0
+dataset=dc_daily complete=5 pending=0 failed=0
+daily|2026-12-30
+etf_share_size|2026-12-29
+adj_factor|2026-12-29
+1613|2026-12-30
+2026-12-30T21:06:54+08:00
+Result=success
+ExecMainStartTimestamp=Wed 2026-12-30 21:05:22 CST
+ExecMainExitTimestamp=n/a
+SubState=start
+
+2026-12-30T21:11:50+08:00
+MainPID=0
+Result=exit-code
+NRestarts=1
+ActiveState=activating
+SubState=auto-restart
+dataset=moneyflow_mkt_dc complete=5 pending=0 failed=0
+dataset=moneyflow_ind_dc complete=5 pending=0 failed=0
+dataset=moneyflow_dc complete=5 pending=0 failed=0
+dataset=bak_daily complete=4 pending=1 failed=0
+dataset=stk_limit complete=5 pending=0 failed=0
+dataset=stock_st complete=5 pending=0 failed=0
+dataset=suspend_d complete=5 pending=0 failed=0
+daily|2026-12-30
+etf_share_size|2026-12-29
+adj_factor|2026-12-29
+1613|2026-12-30
+2026-12-30T21:11:50+08:00
+Result=exit-code
+ExecMainStartTimestamp=Wed 2026-12-30 21:05:22 CST
+ExecMainExitTimestamp=Wed 2026-12-30 21:11:18 CST
+SubState=auto-restart
+2026-12-30T21:11:50+08:00
+
+main exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+
+fr exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+
+b2 exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+
+f2 exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+Independent preflight after scheduled breadth task. exit=0
+2026-12-30T21:15:23+08:00
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 21:15:01 CST
+ActiveState=inactive
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:11:18 CST
+SubState=auto-restart
+2026-12-30T21:15:25+08:00 verified old service, gateway, web, health, RPC 2321875 3668439
+2026-12-30T21:15:25+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:15:25+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:15:26+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:15:27+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:15:30+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:15:30+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:15:30+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:15:30+08:00 dashboard/metrics 200 0.003s
+2026-12-30T21:15:32+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:15:34+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:15:34+08:00 dashboard/metrics verified 3
+2026-12-30T21:15:34+08:00

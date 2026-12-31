@@ -1,0 +1,146 @@
+2026-12-30T21:31:28+08:00 QuantLab old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+2026-12-30T21:31:29+08:00 QuantLab prepare-release PASS 4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249
+2026-12-30T21:31:30+08:00 QuantLab production PASS 750224773f48dfb8b9e64574937c8d73199a91f6cb16db0fe0b379ccd2e48019
+2026-12-30T21:31:32+08:00 QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T21:31:32+08:00 QuantLab-FE prepare-release PASS 3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0
+2026-12-30T21:31:33+08:00 QuantLab-FE production PASS d7b8057abbdca536f450351fdb4ed0356682b739975a8c2d7f413736d6f10cf9
+2026-12-30T21:31:38+08:00 READY
+2026-12-30T21:31:39+08:00 locked stock-directory-921a0dd1-2958332f-03
+2026-12-30T21:31:39+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:31:39+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:31:39+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:40+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:42+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:44+08:00 await GATES
+2026-12-30T21:31:47+08:00 QuantLab old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+2026-12-30T21:31:47+08:00 QuantLab prepare-release PASS 4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249
+2026-12-30T21:31:48+08:00 QuantLab production PASS 750224773f48dfb8b9e64574937c8d73199a91f6cb16db0fe0b379ccd2e48019
+2026-12-30T21:31:50+08:00 QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T21:31:50+08:00 QuantLab-FE prepare-release PASS 3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0
+2026-12-30T21:31:51+08:00 QuantLab-FE production PASS d7b8057abbdca536f450351fdb4ed0356682b739975a8c2d7f413736d6f10cf9
+2026-12-30T21:31:51+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:31:51+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:54+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:56+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:56+08:00 dashboard/metrics verified 3
+2026-12-30T21:31:56+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:31:56+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:57+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:58+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:00+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:32:00+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:32:00+08:00 prior market exact pattern pending count 3843659 4
+2026-12-30T21:32:00+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:32:01+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:32:02+08:00 verified backup /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-03 64514 1310739 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d 29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7
+2026-12-30T21:32:02+08:00 await STREAM
+2026-12-30T21:32:15+08:00 matched package 40600370 52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666
+2026-12-30T21:32:16+08:00 verified temporary service /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03/market 64514 146039 d5b78bbc0b16af1aeed666ffac88d7ed2ac09f65c56da39131881617fc43c053
+2026-12-30T21:32:17+08:00 verified temporary service /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03/gateway 64514 146040 5fdfc38414dadd109d0347b88d46b3e1136561fb16a2120d4a93c142ecfbab39
+2026-12-30T21:32:17+08:00 matched package 1383818 0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d
+2026-12-30T21:32:17+08:00 staged /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03 d5b78bbc0b16af1aeed666ffac88d7ed2ac09f65c56da39131881617fc43c053 1bbe6d2cddacebe9587c68f51deb8a046f7c4a7f6eed22da53bcc261cafd1239 1359 dfc04a9c7bf2a76f92cdb022404d98c9916bec722d28324535c50552c61d883b
+2026-12-30T21:32:17+08:00 staged directory /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03 64514 146037 0o700
+2026-12-30T21:32:17+08:00 staged directory /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03 64514 2515911 0o755
+2026-12-30T21:32:17+08:00 staged directory /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback 64514 2520352 0o755
+2026-12-30T21:32:17+08:00 reverse assets 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+2026-12-30T21:32:17+08:00 await ACTIVATE
+2026-12-30T21:32:20+08:00 QuantLab old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+2026-12-30T21:32:21+08:00 QuantLab prepare-release PASS 4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249
+2026-12-30T21:32:22+08:00 QuantLab production PASS 750224773f48dfb8b9e64574937c8d73199a91f6cb16db0fe0b379ccd2e48019
+2026-12-30T21:32:23+08:00 QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T21:32:24+08:00 QuantLab-FE prepare-release PASS 3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0
+2026-12-30T21:32:24+08:00 QuantLab-FE production PASS d7b8057abbdca536f450351fdb4ed0356682b739975a8c2d7f413736d6f10cf9
+2026-12-30T21:32:25+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:32:26+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:32:26+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:32:26+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:27+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:28+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:28+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:32:28+08:00 dashboard/metrics verified 1
+2026-12-30T21:32:31+08:00 prior market exact pattern pending count 3843659 4
+2026-12-30T21:32:31+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:32:31+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:32:31+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:32+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:33+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:36+08:00 ready market 3866713 d5b78bbc0b16af1aeed666ffac88d7ed2ac09f65c56da39131881617fc43c053 restart to checks in 2.31s
+2026-12-30T21:32:36+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:32:36+08:00 confirmed pre-existing pattern pending only 1
+2026-12-30T21:32:36+08:00 market journal errors 0 schema/panic 0 automatic restarts 0
+2026-12-30T21:32:36+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:32:37+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:32:37+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:32:37+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:32:37+08:00 old gateway and new market compatibility OK
+2026-12-30T21:32:37+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:32:37+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:38+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:39+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:39+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:32:39+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:41+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:42+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:42+08:00 ready gateway 3867298 5fdfc38414dadd109d0347b88d46b3e1136561fb16a2120d4a93c142ecfbab39 restart to checks in 0.16s
+2026-12-30T21:32:42+08:00 gateway journal errors 0 schema/panic 0 automatic restarts 0
+2026-12-30T21:32:42+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:32:43+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:32:43+08:00 security APIs 8000 scoped 600693 5851
+2026-12-30T21:32:43+08:00 security APIs 80 scoped 600693 5851
+2026-12-30T21:32:43+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:32:43+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:44+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:45+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:32:45+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:32:45+08:00 dashboard/metrics verified 1
+2026-12-30T21:32:46+08:00 temporary link /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-03 64514 655905
+2026-12-30T21:32:46+08:00 web active /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03
+2026-12-30T21:32:46+08:00 await VERIFIED
+2026-12-30T21:33:24+08:00 STOP RuntimeError missing confirmation VERIFIED 23
+2026-12-30T21:33:24+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:33:24+08:00 temporary link /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-03 64514 655859
+2026-12-30T21:33:25+08:00 restore temporary file /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03/gateway 64514 142942
+2026-12-30T21:33:25+08:00 ready gateway 3868548 29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7 restart to checks in 0.15s
+2026-12-30T21:33:25+08:00 gateway journal errors 0 schema/panic 0 automatic restarts 0
+2026-12-30T21:33:25+08:00 restore temporary file /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03/market 64514 146038
+2026-12-30T21:33:27+08:00 ready market 3868571 a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d restart to checks in 2.31s
+2026-12-30T21:33:28+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:33:28+08:00 confirmed pre-existing pattern pending only 1
+2026-12-30T21:33:28+08:00 market journal errors 0 schema/panic 0 automatic restarts 0
+2026-12-30T21:33:28+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:33:28+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:33:28+08:00 ROLLED BACK a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d 29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+2026-12-30T21:33:28+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:33:30+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:33:32+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:33:32+08:00 dashboard/metrics verified 3
+2026-12-30T21:33:32+08:00 SSH result after stop 5
+Traceback (most recent call last):
+  File "/private/tmp/ql-asd03-ctrl-w8Nfi1xm/deploy.py", line 132, in <module>
+    if __name__=='__main__':launch()
+  File "/private/tmp/ql-asd03-ctrl-w8Nfi1xm/deploy.py", line 112, in launch
+    require(browser.returncode==0 and 'PASS anonymous old/new browser checks' in browser_output,'browser smoke')
+  File "/private/tmp/ql-asd03-ctrl-w8Nfi1xm/deploy.py", line 25, in require
+    if not ok:raise RuntimeError(m)
+RuntimeError: browser smoke
+
+Local exit 1. Browser output (stderr flushed before buffered stdout).
+before /welcome /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 10
+READY
+FAIL Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'request failed /QuantLab_logo.jpg'
++ ]
+- []
+ [ 'request failed /QuantLab_logo.jpg' ]
+old tab /strategies /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 25
+verified old lazy chunk /assets/StrategyList-DEG4tBmK.js application/javascript
+desktop first daily chart 600693
+BSE first 920139 chart retained
+SSE first 600693 chart retained
+SZSE first 000620 chart retained
+scoped search, across pages and back /assets/index-CTq66rR6.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+618x665 scoped first, drawer, date and reload /assets/index-CTq66rR6.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19
+guest redirect /formulas/screener?pool=guest-watchlist /assets/index-CTq66rR6.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 19

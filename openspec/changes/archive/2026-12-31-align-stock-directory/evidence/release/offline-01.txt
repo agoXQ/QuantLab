@@ -1,0 +1,43 @@
+Local simulation using accepted tarballs and synthetic services, previous site and stop points.
+Wed Dec 30 20:44:53 CST 2026
+730c508e485b3957f16cb4d927e3e8c5149eee2795d2b10b67c6bd216f278275  base.py
+2363346d6c019a5775817b28ee27c78631317999079ba883d96b4b7589e06b9d  switch.py
+4408d54d1af13c0bd86e4f671a71650b6c560fee6bca5a19597d535d3cfb0111  deploy.py
+71cafd042b488af56412adb8cb8b2544bed6a9f7516dfb5d52ec29daa43913f8  offline.py
+f2b82bb0f70a850652ee38918dee5ffbe4cc16652414d5bf30cbcf8408b53964  /private/tmp/ql-asd01-browser.mjs
+16777234:40826043 40700 .
+16777234:40827694 100644 base.py
+16777234:40828615 100644 switch.py
+16777234:40828891 100644 deploy.py
+16777234:40829002 100644 offline.py
+16777234:40826267 100644 /private/tmp/ql-asd01-browser.mjs
+
+Wed Dec 30 20:43:30 CST 2026
+simulated market PASS [('market', True), ('market', False)]
+simulated gateway PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated browser PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated metrics PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated pass PASS [('market', True), ('gateway', True)]
+Wed Dec 30 20:43:43 CST 2026
+
+Final controller. More time for the browser and more scheduling headroom required before activation.
+Wed Dec 30 20:47:57 CST 2026
+730c508e485b3957f16cb4d927e3e8c5149eee2795d2b10b67c6bd216f278275  base.py
+56f74521c0e410af4d7e4adbffa780dbc7a0c2bc187469654ffb35464624d933  switch.py
+33747f21371ce1c6e343fd59716c80595302231ff48f69e6334e81096cbbf42a  deploy.py
+71cafd042b488af56412adb8cb8b2544bed6a9f7516dfb5d52ec29daa43913f8  offline.py
+f2b82bb0f70a850652ee38918dee5ffbe4cc16652414d5bf30cbcf8408b53964  /private/tmp/ql-asd01-browser.mjs
+16777234:40826043 40700 .
+16777234:40827694 100644 base.py
+16777234:40828615 100644 switch.py
+16777234:40828891 100644 deploy.py
+16777234:40829002 100644 offline.py
+16777234:40826267 100644 /private/tmp/ql-asd01-browser.mjs
+
+Wed Dec 30 20:47:45 CST 2026
+simulated market PASS [('market', True), ('market', False)]
+simulated gateway PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated browser PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated metrics PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated pass PASS [('market', True), ('gateway', True)]
+Wed Dec 30 20:47:57 CST 2026

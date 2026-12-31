@@ -1,0 +1,52 @@
+Read-only scheduler checks, before batch 03. All times Shanghai.
+2026-12-30T21:20:53+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 324
+2026-12-30T21:21:50+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 268
+2026-12-30T21:22:46+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 212
+2026-12-30T21:23:42+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 155
+2026-12-30T21:24:39+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 99
+2026-12-30T21:25:35+08:00 ([], 'auto-restart', '1', 'dead', 'retry') remaining 43
+2026-12-30T21:26:31+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-market-breadth.timer') remaining 208
+2026-12-30T21:27:27+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-market-breadth.timer') remaining 152
+2026-12-30T21:28:24+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-market-breadth.timer') remaining 95
+2026-12-30T21:29:20+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-market-breadth.timer') remaining 39
+2026-12-30T21:30:02+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-verified.timer') remaining 662
+2026-12-30T21:30:16+08:00 (['quantlab-market-backfill.service'], 'start', '2', 'dead', 'quantlab-verified.timer') remaining 648
+2026-12-30T21:30:58+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 606
+potential window, recheck independently
+
+main exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+
+fr exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+
+b2 exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+
+f2 exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+Independent checks after 21:30. exit=0
+2026-12-30T21:31:07+08:00
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+SubState=auto-restart
+2026-12-30T21:31:09+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:31:09+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:31:09+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:10+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:11+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:31:14+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:31:14+08:00 prior market exact pattern pending count 3843659 4
+2026-12-30T21:31:14+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+baseline exact warning and delayed factor confirmed True
+2026-12-30T21:31:14+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:31:14+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:31:14+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:16+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:18+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:31:18+08:00 dashboard/metrics verified 3
+2026-12-30T21:31:18+08:00

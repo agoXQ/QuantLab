@@ -1,0 +1,125 @@
+2026-12-30T20:51:32+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3668439/exe
+NRestarts=0
+ActiveState=active
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /proc/3668212/exe
+NRestarts=0
+ActiveState=active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+12
+Wed 2026-12-30 21:00:00 CST 8min left     Wed 2026-12-30 20:45:01 CST 6min ago  quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 4h 23min left Wed 2026-12-30 01:15:01 CST 19h ago   quantlab-market-history.timer  quantlab-market-history.service
+Thu 2026-12-31 20:33:37 CST 23h left      Wed 2026-12-30 20:33:25 CST 18min ago quantlab-market-sync.timer     quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 23h left      Wed 2026-12-30 20:45:01 CST 6min ago  quantlab-market-backfill.timer quantlab-market-backfill.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   36G   31G  55% /
+/dev/vda2        69G   36G   31G  55% /
+manifest 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+/healthz 200 None 15
+/api/v1/dashboard/metrics 200 0 158
+/api/v1/markets/securities?page=1&page_size=1 200 0 231
+first page 5851 1
+2026-12-30T20:51:37+08:00
+VM-0-11-ubuntu
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+gateway config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 19:03:45 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+market config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 01:31:24 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+explicit market automigrate True
+outstanding jobs, dispatch, long tx, lock waits|0|0|0|0
+2026-12-30T20:51:37+08:00
+200 application/json; charset=utf-8 0.077045s /healthz
+200 text/html 0.077543s /markets/stocks
+200 application/json; charset=utf-8 0.070748s /api/v1/markets/securities?page=1&page_size=1
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 600 2026-12-20 22:29:02.341610835 +0800
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   55G   20G  74% /srv/quantlab-data
+available /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-01
+available /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-01
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-01
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-01-rollback
+2026-12-30T20:51:37+08:00
+absent /opt/quantlab/bin/.stock-directory-921a0dd1-2958332f-01-market
+absent /opt/quantlab/bin/.stock-directory-921a0dd1-2958332f-01-gateway
+absent /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-01
+no quantlab release locks
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-30T20:51:38+08:00 verified old service, gateway, web, health, RPC 2321875 3668439
+2026-12-30T20:51:38+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T20:51:38+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T20:51:38+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T20:51:38+08:00 dashboard/metrics 200 0.081s
+2026-12-30T20:51:40+08:00 dashboard/metrics 200 0.187s
+2026-12-30T20:51:43+08:00 dashboard/metrics 200 0.065s
+2026-12-30T20:51:43+08:00 dashboard/metrics verified 3
+2026-12-30T20:51:43+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T20:51:43+08:00
+
+Post-stop sample only. PG UTC | backtest | market | select or show | idle in tx | lock waits | max transaction ms. No SQL text retained.
+2026-12-30T20:51:45+08:00
+12:51:45.982|0|1|0|0|0|1210
+
+12:51:46.984|0|1|0|0|0|179
+
+12:51:47.987|0|1|0|0|0|1182
+
+12:51:48.989|0|0|0|0|0|-1
+
+12:51:49.991|0|1|0|0|0|876
+
+12:51:50.993|0|0|0|0|0|-1
+
+12:51:51.996|0|0|0|0|0|-1
+
+12:51:52.998|0|0|0|0|0|-1
+
+12:51:54.000|0|0|0|0|0|-1
+
+12:51:55.002|0|0|0|0|0|-1
+
+12:51:56.005|0|0|0|0|0|-1
+
+12:51:57.007|0|0|0|0|0|-1
+
+12:51:58.010|0|0|0|0|0|-1
+
+12:51:59.012|0|0|0|0|0|-1
+
+12:52:00.015|0|0|0|0|0|-1
+
+12:52:01.018|0|0|0|0|0|-1
+
+12:52:02.020|0|0|0|0|0|-1
+
+12:52:03.022|0|0|0|0|0|-1
+
+12:52:04.024|0|0|0|0|0|-1
+
+12:52:05.027|0|0|0|0|0|-1
+
+12:52:06.028|0|0|0|0|0|-1
+
+12:52:07.030|0|0|0|0|0|-1
+2026-12-30T20:52:07+08:00

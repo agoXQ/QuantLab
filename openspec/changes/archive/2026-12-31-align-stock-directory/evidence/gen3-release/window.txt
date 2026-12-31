@@ -1,0 +1,193 @@
+Thu Dec 31 15:51:02 CST 2026
+0
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+1
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+2
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+old=29877cf3193aa72d9a12b472cd41a9b65dcfda90 dev=29877cf3193aa72d9a12b472cd41a9b65dcfda90 candidate=c436ac7a2aee4032302f171c712d6422327e797c reviewed=29877cf3193aa72d9a12b472cd41a9b65dcfda90
+3
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+old=9109c653d279317d33b3bbbf22878471ad173993 dev=9109c653d279317d33b3bbbf22878471ad173993 candidate=6be5dbe3f2c967cc936970b6f1044a4eae17c705 reviewed=9109c653d279317d33b3bbbf22878471ad173993
+
+Initial read-only SSH connection closed before preflight. Subsequent preflight:
+2026-12-31T15:51:37+08:00
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+7118807a2becaf546ad291e1977f918f0f09da3a53ef3e500181aea69c57b450  /opt/quantlab/bin/formula
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+d65daa6c58dc31be5158147cc3ee14abaabf74fc5a3cc9f5c46b0ce1f13b7397  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/backup-sha.json
+caaddfd096bc41cfa7c60481fccce69b0c8e90939210cd42d7caef9686add9ab  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/quantlab_market_data.dump
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+0
+0
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-04
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   46G   21G  69% /
+/dev/vdb         79G   56G   19G  75% /srv/quantlab-data
+quantlab-chart-daily.service failed failed
+quantlab-formula-v2-cutover-12ac23bc-r2.service failed failed
+quantlab-formula-v2-cutover-12ac23bc.service failed failed
+quantlab-maintain@factors.service failed failed
+quantlab-maintain@securities-L.service failed failed
+quantlab-market-backfill.service failed failed
+quantlab-market-history.service failed failed
+quantlab-mcp.service active running
+quantlab-year-cyq-1215-a.service failed failed
+quantlab-year-member-1215.service failed failed
+quantlab@backtest.service active running
+quantlab@billing.service active running
+quantlab@community.service active running
+quantlab@formula.service active running
+quantlab@gateway.service active running
+quantlab@market.service active running
+quantlab@notification.service active running
+quantlab@portfolio.service active running
+quantlab@ranking.service active running
+quantlab@strategy.service active running
+quantlab@training.service active running
+quantlab@user.service active running
+Thu 2026-12-31 15:51:46 CST 6s left       Thu 2026-12-31 15:51:31 CST 8s ago       quantlab-backtests.timer              quantlab-backtests.service
+Thu 2026-12-31 15:52:00 CST 20s left      Thu 2026-12-31 15:50:01 CST 1min 38s ago quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Thu 2026-12-31 15:55:00 CST 3min 20s left Thu 2026-12-31 15:50:01 CST 1min 38s ago quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Thu 2026-12-31 16:00:00 CST 8min left     Thu 2026-12-31 15:45:01 CST 6min ago     quantlab-market-breadth.timer         quantlab-market-breadth.service
+Thu 2026-12-31 20:30:02 CST 4h 38min left Wed 2026-12-30 20:33:25 CST 19h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 4h 53min left Wed 2026-12-30 20:45:01 CST 19h ago      quantlab-market-backfill.timer        quantlab-market-backfill.service
+Thu 2026-12-31 21:41:15 CST 5h 49min left Wed 2026-12-30 21:41:08 CST 18h ago      quantlab-verified.timer               quantlab-verified.service
+Thu 2026-12-31 23:00:31 CST 7h left       Wed 2026-12-30 23:00:30 CST 16h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Thu 2026-12-31 23:15:00 CST 7h left       n/a                         n/a          quantlab-chart-daily.timer            quantlab-chart-daily.service
+Fri 2027-01-01 00:10:00 CST 8h left       n/a                         n/a          quantlab-chart-history.timer          quantlab-chart-history.service
+Fri 2027-01-01 01:15:00 CST 9h left       n/a                         n/a          quantlab-market-history.timer         quantlab-market-history.service
+Fri 2027-01-01 06:20:00 CST 14h left      Thu 2026-12-31 06:20:01 CST 9h ago       quantlab-forward-calendar.timer       quantlab-forward-calendar.service
+Fri 2027-01-01 15:00:00 CST 23h left      Thu 2026-12-31 15:00:01 CST 51min ago    quantlab-chart-repair.timer           quantlab-chart-repair.service
+Sun 2027-01-03 20:00:59 CST 3 days left   Sun 2026-12-27 20:01:56 CST 3 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/deployed.json
+backtest
+backup-sha.json
+bao_history_v1.observation.bin
+before.json
+config.tar
+deployed.json
+events.log
+formula
+gateway
+isolated.json
+market
+market-backfill
+market-sync
+market_ingest.daily_revision_row.bin
+mcp
+old-web.json
+owned.json
+quantlab_backtest.dump
+quantlab_formula.dump
+quantlab_market_data.dump
+quantlab_mcp.dump
+quantlab_strategy.dump
+strategy
+suspension-preview.json
+units.json
+MainPID=197939
+NRestarts=0
+ActiveState=active
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /opt/quantlab/bin/market
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /proc/197939/exe
+0
+MainPID=198082
+NRestarts=0
+ActiveState=active
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /opt/quantlab/bin/gateway
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /proc/198082/exe
+0
+a24cf9b2afb10c7fd8d64b6551d78b5a9170860b56d7311063ea30edf810fc80  /var/www/quantlab/current/index.html
+manifest 32610d430ced8df21ced87d7e1d24e0259b79b70fe41d10b6f97b70ed9041291
+matching lock inodes 0
+2026-12-31T15:51:41+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T15:51:43+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T15:51:45+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T15:51:47+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T15:51:49+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T15:51:49+08:00 dashboard/metrics 200 0.005s
+2026-12-31T15:51:51+08:00 dashboard/metrics 200 0.004s
+2026-12-31T15:51:53+08:00 dashboard/metrics 200 0.004s
+2026-12-31T15:51:53+08:00 dashboard/metrics verified 3
+2026-12-31T15:51:53+08:00 security APIs 8000 legacy 600693 5851
+2026-12-31T15:51:53+08:00 security APIs 80 legacy 600693 5851
+2026-12-31T15:51:53+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-30']
+2026-12-31T15:51:54+08:00 existing schema, overview, views d1d93db880910c8e33753db8004b7477de9f75738a79338455610c97d57c2e28 ['1693|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-31T15:51:54+08:00
+
+2026-12-31T15:53:33+08:00
+Result=success
+ExecMainExitTimestamp=Thu 2026-12-31 15:45:01 CST
+SubState=dead
+NEXT                        LEFT      LAST                        PASSED   UNIT                          ACTIVATES
+Thu 2026-12-31 16:00:00 CST 6min left Thu 2026-12-31 15:45:01 CST 8min ago quantlab-market-breadth.timer quantlab-market-breadth.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+2026-12-31T15:53:33+08:00 verified old service, gateway, web, health, RPC 197939 198082
+2026-12-31T15:53:33+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-31T15:53:33+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T15:53:35+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T15:53:36+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T15:53:38+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-30']
+2026-12-31T15:53:38+08:00 security APIs 8000 legacy 600693 5851
+2026-12-31T15:53:38+08:00 security APIs 80 legacy 600693 5851
+2026-12-31T15:53:38+08:00 dashboard/metrics 200 0.004s
+2026-12-31T15:53:40+08:00 dashboard/metrics 200 0.004s
+2026-12-31T15:53:42+08:00 dashboard/metrics 200 0.004s
+2026-12-31T15:53:42+08:00 dashboard/metrics verified 3
+2026-12-31T15:53:43+08:00 existing schema, overview, views d1d93db880910c8e33753db8004b7477de9f75738a79338455610c97d57c2e28 ['1693|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+Three samples of release locks available
+2026-12-31T15:53:45+08:00
+
+2026-12-31T16:00:20+08:00
+Result=success
+ExecMainExitTimestamp=Thu 2026-12-31 16:00:01 CST
+SubState=dead
+NEXT                        LEFT       LAST                        PASSED  UNIT                          ACTIVATES
+Thu 2026-12-31 16:15:00 CST 14min left Thu 2026-12-31 16:00:01 CST 18s ago quantlab-market-breadth.timer quantlab-market-breadth.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+2026-12-31T16:00:20+08:00 verified old service, gateway, web, health, RPC 197939 198082
+2026-12-31T16:00:20+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-31T16:00:20+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T16:00:21+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T16:00:22+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T16:00:25+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-30']
+2026-12-31T16:00:25+08:00 security APIs 8000 legacy 600693 5851
+2026-12-31T16:00:25+08:00 security APIs 80 legacy 600693 5851
+2026-12-31T16:00:25+08:00 dashboard/metrics 200 0.004s
+2026-12-31T16:00:27+08:00 dashboard/metrics 200 0.005s
+2026-12-31T16:00:29+08:00 dashboard/metrics 200 0.005s
+2026-12-31T16:00:29+08:00 dashboard/metrics verified 3
+2026-12-31T16:00:29+08:00 existing schema, overview, views d1d93db880910c8e33753db8004b7477de9f75738a79338455610c97d57c2e28 ['1693|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+Three samples of release locks available
+2026-12-31T16:00:31+08:00
+
+fc16110db0ea24bf328f2aa1260860371e705d9f4f77ce3c3fdb4ac3c5682bbc  base.py
+e4d8af4da571c941a40d06b751276950757d4b65e0bfea65f29b69c92dff1c36  switch.py
+7937c6b7094906331890416afe65d3a1d88ce3a344f684a7d4c05c517bc67cd8  deploy.py
+9e564789a7d87d248907271029a6f7bfc5744f6b08748f70b621baab9517e77f  browser.mjs
+e725e583b73f5de53ee6bdaeb159b3d7ae9c3a228896f7023142a0daaa594fd0  offline.py
+direct /community /assets/index-BTBceilf.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 39
+refresh /community /assets/index-BTBceilf.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 39
+PASS anonymous old/new browser checks http://127.0.0.1:49524
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.

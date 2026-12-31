@@ -1,0 +1,219 @@
+Thu Dec 31 04:09:57 CST 2026
+old=29877cf3193aa72d9a12b472cd41a9b65dcfda90 dev=29877cf3193aa72d9a12b472cd41a9b65dcfda90 candidate=c436ac7a2aee4032302f171c712d6422327e797c reviewed=29877cf3193aa72d9a12b472cd41a9b65dcfda90
+c436ac7a feat(market): filter stock pages and adjacent selections by exchange
+Thu Dec 31 04:10:00 CST 2026
+old=9109c653d279317d33b3bbbf22878471ad173993 dev=9109c653d279317d33b3bbbf22878471ad173993 candidate=6be5dbe3f2c967cc936970b6f1044a4eae17c705 reviewed=9109c653d279317d33b3bbbf22878471ad173993
+6be5dbe test(markets): 验证游客登录回跳和实际导入的完整自选池
+37d3463 feat(markets): 直达首只个股日线，按交易所或自选浏览单栏名单
+
+checkf
+Thu Dec 31 04:07:31 CST 2026
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+✔ pages preserve the first visible stock and clamp short lists (0.206167ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.860833
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 180.084333
+
+adj4
+Thu Dec 31 04:09:08 CST 2026
+--- PASS: TestCommunityReactionsHTTP (0.04s)
+--- PASS: TestPortfolioWorkflow (0.05s)
+16
+39
+
+extra
+Thu Dec 31 04:08:06 CST 2026
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50571.412208
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10929.009583
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1281.533458
+
+visual
+Thu Dec 31 04:09:21 CST 2026
+]
+✔ window 1366 (4155.757667ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9177.130917
+✔ select, reopen, cancel and restore focus 390 (2775.989542ms)
+✔ select, reopen, cancel and restore focus 618 (2615.361625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11084.2525
+daily-1366.png
+daily-618.png
+filter-1366.png
+filter-618.png
+list-1366.png
+list-618.png
+scope-1366.png
+scope-618.png
+
+load2
+Thu Dec 31 04:08:31 CST 2026
+✔ first-failure (988.732834ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14053.592208
+
+buildb
+Thu Dec 31 04:07:28 CST 2026
+be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9  -
+332d6f73dec9383763ce84e33f0cc2bc03b1dd9a10f466fbf4dfcb766caa09b0  dist/gateway
+640a4516c2d9398e328859e14ce7a5625baf70a5a74a2696216effee493b8a44  dist/market
+14f5572bd29ca760715cfe74cbb65f708fdfda3b7aae351321d4f4b2d85a0f44  dist/stock-directory-services-linux-amd64.tar.gz
+dist/market:  ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=acdff086ae41141227983e61f6858d20e93e7298, stripped
+dist/gateway: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=f1a2ebbf7cc90edd559a672f98fd8fac6e892ad3, stripped
+
+buildf
+Thu Dec 31 04:07:32 CST 2026
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+21bced5c59c61a307d737f64d073ea6c233f0fdb3fd664aed39441fa56685a55  quantlab-fe.tar.gz
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+ℹ todo 0
+ℹ duration_ms 10626.450667
+
+core3
+Warning: truncated output (original token count: 707)
+Total output lines: 27
+
+Thu Dec 31 04:08:47 CST 2026
+SIDEBAR_ORIGIN=http://127.0.0.1:63333 SIDEBAR_LIVE=http://127.0.0.1:63359
+page=1&page_size=1&exchange=SZSE 200 0 SZSE 21 ['002493'] None
+page=1&page_size=1&exchange=SZSE&keyword=002 200 0 SZSE 20 ['002493'] None
+page=1&page_size=1 200 0 None 62 ['600232'] None
+page=1&page_size=10&keyword=60046 200 0 None 3 ['600466', '600467', '600468'] None
+page=1&page_size=10&keyword=60046&exchange=SSE 200 0 SSE 0 [] None
+page=1&page_size=10&keyword=60046&exchange=SZSE 200 0 SZSE 0 [] None
+page=1&page_size=10&keyword=60046&exchange=BSE 200 0 BSE 0 [] None
+page_size=9&exchange=SZSE&keyword=002&page=1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] None
+page_size=9&exchange=SZSE&keyword=002&page=2 200 0 SZSE 20 ['002008', '002009', '002010', '002011', '002012', '002013', '002014', '002015', '002016'] None
+page_size=9&exchange=SZSE&keyword=002&page=3 200 0 SZSE 20 ['002017', '002018'] None
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002493&step=-1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 1, 'position': 1, 'status': 'boundary'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002007&step=1 200 0 SZSE 20 ['002008', '002009', '002010', '002011', '002012', '002013', '002014', '002015', '002016'] {'anchor_position': 9, 'positi…7 tokens truncated…'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002008&step=-1 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 10, 'position': 9, 'status': 'found'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=002018&step=1 200 0 SZSE 20 ['002017', '002018'] {'anchor_position': 20, 'position': 20, 'status': 'boundary'}
+page_size=9&exchange=SZSE&keyword=002&anchor_code=600232 200 0 SZSE 20 ['002493', '002654', '002001', '002002', '002003', '002004', '002005', '002006', '002007'] {'anchor_position': 0, 'position': 0, 'status': 'missing'}
+page=1&page_size=10&exchange= 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange= 400 10001 None None [] None
+page=1&page_size=10&exchange=szse 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=szse 400 10001 None None [] None
+page=1&page_size=10&exchange=XX 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=XX 400 10001 None None [] None
+page=1&page_size=10&exchange=SSE&exchange=BSE 400 10001 None None [] None
+anchor_code=002493&page_size=9&exchange=SSE&exchange=BSE 400 10001 None None [] None
+limit=15&exchange=XX 200 0 None None ['600232', '002493', '002654', '600466', '920001', '000620', '600467', '600468', '600701', '002001', '920101', '600702', '002002', '920102', '600703'] None
+24 stock directory HTTP assertions passed
+fixture exits 1 0
+✔ 2.1 same account 401 still refreshes and retries once (315.983125ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63913.691916
+
+verify3
+✔ 4.2 one scope menu, no search popup, cross-market stars, current quote stays (2912.349791ms)
+✔ 4.3 9-10-9 across filtered pages (1341.527958ms)
+✔ 4.3 real Gateway, Market and database (1504.004583ms)
+✔ 4.4 distinguish confirmed empty, invalid and unavailable without broadening scope (4454.221875ms)
+dist/stock-directory-services-linux-amd64.tar.gz 40737846 14f5572bd29ca760715cfe74cbb65f708fdfda3b7aae351321d4f4b2d85a0f44 2 verified
+quantlab-fe.tar.gz 1393470 21bced5c59c61a307d737f64d073ea6c233f0fdb3fd664aed39441fa56685a55 118 verified
+d32257a7ca685ab99137ab32d8a3c8742adedb1f38ff8b08d809409b7bad37fb  review.md
+c79eea4d0f0f661764aab6ee71687af2447dab2d470ae9d3ee1bb2d415cdc9ff  release.md
+7b1e78a2bad517d1d605d7778f223888f207b7a1f8164369a44322ba97e1ad92  gates.json
+0e7a84578e682da4eab4be41702ad30a47865a7d884d02c3a0f53c9b4e60c678  isolation.json
+bac0b3703d6074b218e4d067a8e270290b35518b0b1a175444c2f3030132c3df  test-report.md
+be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9  -
+5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c  package-lock.json
+ℹ pass 5
+
+prodEnd
+2026-12-31T04:10:07+08:00
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+/var/www/quantlab/releases/filter-6a7984ba-9109c653-04
+Thu 2026-12-31 04:15:00 CST 4min 52s left Thu 2026-12-31 04:00:01 CST 10min ago quantlab-market-breadth.timer   quantlab-market-breadth.service
+Thu 2026-12-31 06:20:00 CST 2h 9min left  n/a                         n/a       quantlab-forward-calendar.timer quantlab-forward-calendar.service
+Thu 2026-12-31 20:30:02 CST 16h left      Wed 2026-12-30 20:33:25 CST 7h ago    quantlab-market-sync.timer      quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 16h left      Wed 2026-12-30 20:45:01 CST 7h ago    quantlab-market-backfill.timer  quantlab-market-backfill.service
+Fri 2027-01-01 01:15:00 CST 21h left      n/a                         n/a       quantlab-market-history.timer   quantlab-market-history.service
+d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/deployed.json
+MainPID=197939
+NRestarts=0
+ActiveState=active
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /opt/quantlab/bin/market
+4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908  /proc/197939/exe
+MainPID=198082
+NRestarts=0
+ActiveState=active
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /opt/quantlab/bin/gateway
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /proc/198082/exe
+a24cf9b2afb10c7fd8d64b6551d78b5a9170860b56d7311063ea30edf810fc80  /var/www/quantlab/current/index.html
+manifest 32610d430ced8df21ced87d7e1d24e0259b79b70fe41d10b6f97b70ed9041291
+matching lock inodes 0
+2026-12-31T04:10:08+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T04:10:10+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T04:10:12+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T04:10:14+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+matching lock inodes 0
+2026-12-31T04:10:16+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-31T04:10:16+08:00 dashboard/metrics 200 0.005s
+2026-12-31T04:10:18+08:00 dashboard/metrics 200 0.005s
+2026-12-31T04:10:20+08:00 dashboard/metrics 200 0.005s
+2026-12-31T04:10:20+08:00 dashboard/metrics verified 3
+2026-12-31T04:10:20+08:00 security APIs 8000 legacy 600693 5851
+2026-12-31T04:10:20+08:00 security APIs 80 legacy 600693 5851
+daily 8000 True 60 2026-12-30
+daily 80 True 60 2026-12-30
+2026-12-31T04:10:21+08:00

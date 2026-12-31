@@ -1,0 +1,12 @@
+python3 evidence/release/rehearse-files.py | exit 0
+Wed Dec 30 20:35:45 CST 2026
+local inputs validated, services 2+2, web 116 116
+merged full manifest only 1475 PASS
+reverse full manifest only 1475 PASS
+physical fresh 190 files, both entry asset sets PASS
+physical fallback 190 files, both entry asset sets PASS
+simulated stop after market restored market PASS
+simulated stop after gateway restored gateway,market PASS
+simulated stop after web restored web,gateway,market PASS
+file activation and stale-link refusal PASS
+Only local files tested. No service restart, concurrent lock test, live database recovery or production smoke.

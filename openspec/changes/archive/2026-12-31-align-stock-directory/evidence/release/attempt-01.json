@@ -1,0 +1,40 @@
+{
+  "QuantLab": {
+    "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+    "testRun": 3,
+    "buildRun": 4,
+    "testCommand": "GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar' && GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/application/market ./app/market/tests && GOPROXY=off go vet ./app/market/interfaces/grpc ./app/market/application/market ./app/market/internal/logic ./app/market/internal/server ./app/market/infrastructure/postgres ./app/market/pb ./app/market/testdata ./app/gateway/interfaces/handler\nGOPROXY=off GIN_MODE=release go test -count=1 -tags integration -v ./app/gateway/interfaces/handler -run '^(TestCommunityReactionsHTTP|TestPortfolioWorkflow) starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py\n# After starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py",
+    "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+    "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+    "result": "pass",
+    "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+    "artifact": "52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666",
+    "base": "fef8283593d897fbf327042850d03415f945a758",
+    "environment": "prod",
+    "attempt": "stock-directory-921a0dd1-2958332f-01",
+    "guard": "mutex",
+    "status": "failed",
+    "smoke": "not-run",
+    "receipt": "evidence/release/production-01.txt SHA-256 f90f210a4478070b64f605f795ad415eb67b152837705893ce19e9168e70ffeb (2026-12-30 20:51:20 +08, busy database session in locked preflight, exit 1, no writes)",
+    "recovery": "无需回切。20:51:32 至 20:51:43 复核原 Market 2321875、Gateway 3668439 和 core-web-d6fe46c-926455a-02，原摘要不变，备份、暂存、新站、回切路径均未创建，锁已释放。见 evidence/release/recovery-01.txt。"
+  },
+  "QuantLab-FE": {
+    "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+    "testRun": 8,
+    "buildRun": 9,
+    "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:53015 SIDEBAR_LIVE=http://127.0.0.1:53048 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+    "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+    "result": "pass",
+    "file": "quantlab-fe.tar.gz",
+    "artifact": "0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d",
+    "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+    "environment": "prod",
+    "attempt": "stock-directory-921a0dd1-2958332f-01",
+    "guard": "mutex",
+    "status": "failed",
+    "smoke": "not-run",
+    "receipt": "evidence/release/production-01.txt SHA-256 f90f210a4478070b64f605f795ad415eb67b152837705893ce19e9168e70ffeb (2026-12-30 20:51:20 +08, busy database session in locked preflight, exit 1, no writes)",
+    "recovery": "无需回切。20:51:32 至 20:51:43 复核原 Market 2321875、Gateway 3668439 和 core-web-d6fe46c-926455a-02，原摘要不变，备份、暂存、新站、回切路径均未创建，锁已释放。见 evidence/release/recovery-01.txt。"
+  }
+}

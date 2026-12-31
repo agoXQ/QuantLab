@@ -1,0 +1,86 @@
+2026-12-30T21:47:40+08:00
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+MainPID=3868571
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3868571/exe
+MainPID=3868548
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3868548/exe
+absent /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-04
+absent /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-04
+absent /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-04
+absent /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-04-rollback
+absent /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-04
+4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b  /var/www/quantlab/current/index.html
+{"status":"ok"}2026-12-30T21:47:41+08:00
+
+Read-only check for pending or active work (busy after attempt, no retry)
+2026-12-30T21:47:54+08:00
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+SubState=failed
+2026-12-30T21:47:55+08:00 verified old service, gateway, web, health, RPC 3868571 3868548
+2026-12-30T21:47:55+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:47:55+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:47:56+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:47:57+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:47:58+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:47:59+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:00+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:01+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:03+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:04+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:05+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:06+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:07+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:08+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:09+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:10+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+2026-12-30T21:48:11+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|1|0|0
+Traceback (most recent call last):
+  File "<stdin>", line 256, in <module>
+  File "<stdin>", line 160, in guards
+  File "<stdin>", line 103, in jobs
+  File "<stdin>", line 23, in require
+RuntimeError: database did not become continuously idle
+
+2026-12-30T21:48:21+08:00
+quantlab_market_data|client backend|active|n/a|n/a|64|1
+2026-12-30T21:48:21+08:00
+
+
+Independent old version and API verification
+2026-12-30T21:48:29+08:00
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+MainPID=3868571
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3868571/exe
+MainPID=3868548
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3868548/exe
+absent /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-04
+absent /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-04
+absent /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-04
+absent /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-04-rollback
+absent /var/www/quantlab/.current-stock-directory-921a0dd1-2958332f-04
+4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b  /var/www/quantlab/current/index.html
+{"status":"ok"}2026-12-30T21:48:30+08:00
+2026-12-30T21:48:30+08:00 verified old service, gateway, web, health, RPC 3868571 3868548
+2026-12-30T21:48:30+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:48:30+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:48:31+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+2026-12-30T21:48:31+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:48:33+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:48:35+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:48:35+08:00 dashboard/metrics verified 3
+old site and APIs PASS
+2026-12-30T21:48:35+08:00

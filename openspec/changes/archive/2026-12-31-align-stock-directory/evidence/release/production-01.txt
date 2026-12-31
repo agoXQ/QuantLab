@@ -1,0 +1,30 @@
+2026-12-30T20:51:09+08:00 QuantLab old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+2026-12-30T20:51:10+08:00 QuantLab prepare-release PASS 4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249
+2026-12-30T20:51:11+08:00 QuantLab production PASS 5d923f3211969b20d8545d6d557e9ebc2305a2e75cc6045fd25be62cc7e9b476
+2026-12-30T20:51:12+08:00 QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T20:51:13+08:00 QuantLab-FE prepare-release PASS 3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0
+2026-12-30T20:51:13+08:00 QuantLab-FE production PASS 614055feb804858598e93d6e66179aa853a716c763941d435def2ae1ff3b3837
+2026-12-30T20:51:18+08:00 READY
+2026-12-30T20:51:18+08:00 locked stock-directory-921a0dd1-2958332f-01
+2026-12-30T20:51:20+08:00 verified old service, gateway, web, health, RPC 2321875 3668439
+2026-12-30T20:51:20+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T20:51:20+08:00 backtest jobs,dispatch,active workers,db transactions 0|0|0|1
+Traceback (most recent call last):
+File "<string>", line 391, in <module>
+File "<string>", line 150, in guards
+File "<string>", line 93, in jobs
+File "<string>", line 23, in require
+RuntimeError: busy jobs or database
+Traceback (most recent call last):
+  File "/private/tmp/ql-asd01-ctrl-hgXEbzX2/deploy.py", line 131, in <module>
+    if __name__=='__main__':launch()
+  File "/private/tmp/ql-asd01-ctrl-hgXEbzX2/deploy.py", line 118, in launch
+    require(remote.wait(timeout=20)==0 and passed,'deployment did not confirm success')
+  File "/private/tmp/ql-asd01-ctrl-hgXEbzX2/deploy.py", line 24, in require
+    if not ok:raise RuntimeError(m)
+RuntimeError: deployment did not confirm success
+
+Local exit 1. Preloaded browser received EOF before CHECK. No post-switch smoke.
+before /welcome /assets/index-COBdYcYk.js application/javascript /assets/index-CdDqX4ip.css text/css verified assets 10
+READY
+FAIL expected CHECK on stdin []

@@ -1,0 +1,114 @@
+Scheduler monitoring, read-only
+2026-12-30T21:35:52+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 312
+2026-12-30T21:36:48+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 256
+2026-12-30T21:37:45+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 199
+2026-12-30T21:38:41+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 143
+2026-12-30T21:39:37+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 87
+2026-12-30T21:40:33+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-verified.timer') remaining 31
+2026-12-30T21:41:16+08:00 (['quantlab-verified.service'], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 223
+2026-12-30T21:41:30+08:00 (['quantlab-verified.service'], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 209
+2026-12-30T21:41:58+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 181
+2026-12-30T21:42:26+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 153
+2026-12-30T21:43:22+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 97
+2026-12-30T21:44:19+08:00 ([], 'auto-restart', '2', 'dead', 'quantlab-market-breadth.timer') remaining 40
+2026-12-30T21:45:01+08:00 (['quantlab-market-breadth.service'], 'auto-restart', '2', 'start', 'retry') remaining 56
+2026-12-30T21:45:15+08:00 ([], 'auto-restart', '2', 'dead', 'retry') remaining 42
+2026-12-30T21:46:11+08:00 ([], 'failed', '3', 'dead', 'quantlab-market-breadth.timer') remaining 828
+potential window, recheck independently
+
+Preliminary read only check (not an execution window)
+2026-12-30T21:42:28+08:00
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+SubState=auto-restart
+2026-12-30T21:42:30+08:00 verified old service, gateway, web, health, RPC 3868571 3868548
+2026-12-30T21:42:30+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:42:30+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:42:31+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:42:32+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:42:35+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:42:35+08:00 prior market exact pattern pending count 3868571 4
+2026-12-30T21:42:35+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+baseline exact warning and delayed factor confirmed True
+2026-12-30T21:42:35+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:42:35+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:42:35+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:42:37+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:42:39+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:42:39+08:00 dashboard/metrics verified 3
+2026-12-30T21:42:40+08:00
+
+At end of scheduled work and last retry (selected lines, sanitized)
+2026-12-30T21:46:29+08:00
+MainPID=0
+ControlPID=0
+Result=exit-code
+NRestarts=3
+ExecMainStartTimestamp=Wed 2026-12-30 21:26:18 CST
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+ExecMainStatus=1
+ActiveState=failed
+SubState=failed
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 21:45:01 CST
+SubState=dead
+Result=success
+ExecMainExitTimestamp=Wed 2026-12-30 21:41:53 CST
+SubState=dead
+2026-12-30T21:46:42+08:00
+[redacted]: Scheduled restart job, restart counter is at 2.
+Stopped QuantLab DaoShare incremental market ingestion.
+[redacted]: Consumed 11.266s CPU time.
+Starting QuantLab DaoShare incremental market ingestion...
+2026/12/30 21:26:33 dataset=daily complete=5 pending=0 failed=0
+2026/12/30 21:26:36 dataset=index_daily complete=5 pending=0 failed=0
+2026/12/30 21:27:14 dataset=fund_daily complete=5 pending=0 failed=0
+2026/12/30 21:27:20 dataset=etf_share_size has unconfirmed coverage; empty and partial dates remain eligible for backfill
+2026/12/30 21:27:23 dataset=dc_daily complete=5 pending=0 failed=0
+2026/12/30 21:30:13 dataset=stock_basic reference_rows=5932
+2026/12/30 21:30:15 dataset=etf_basic reference_rows=3981
+2026/12/30 21:30:45 dataset=bak_daily complete=4 pending=1 failed=0
+2026/12/30 21:30:45 dataset=bak_daily has unconfirmed coverage; empty and partial dates remain eligible for backfill
+2026/12/30 21:30:57 etf_share_size: 1 recent trading dates are still pending
+[redacted]: Main process exited, code=exited, status=1/FAILURE
+[redacted]: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.
+[redacted]: Consumed 11.476s CPU time.
+[redacted]: Scheduled restart job, restart counter is at 3.
+Stopped QuantLab DaoShare incremental market ingestion.
+[redacted]: Consumed 11.476s CPU time.
+[redacted]: Start request repeated too quickly.
+[redacted]: Failed with result 'exit-code'.
+Failed to start QuantLab DaoShare incremental market ingestion.
+
+Remote refs re-fetched and checked
+main 0 old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+fr 0 old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+b2 0 old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+f2 0 old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+Independent preflight before taking locks
+2026-12-30T21:46:55+08:00
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:30:57 CST
+SubState=failed
+2026-12-30T21:46:57+08:00 verified old service, gateway, web, health, RPC 3868571 3868548
+2026-12-30T21:46:57+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:46:57+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:46:58+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:46:59+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:47:02+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:47:02+08:00 prior market exact pattern pending count 3868571 4
+2026-12-30T21:47:03+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+baseline exact warning and delayed factor confirmed True
+2026-12-30T21:47:03+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:47:03+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:47:03+08:00 dashboard/metrics 200 0.003s
+2026-12-30T21:47:05+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:47:07+08:00 dashboard/metrics 200 0.005s
+2026-12-30T21:47:07+08:00 dashboard/metrics verified 3
+2026-12-30T21:47:07+08:00

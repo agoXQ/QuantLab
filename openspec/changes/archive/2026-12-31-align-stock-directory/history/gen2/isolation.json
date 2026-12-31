@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "change": "align-stock-directory",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "align-stock-directory",
+          "generation": 1,
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230/QuantLab",
+          "branch": "codex/align-stock-directory-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "align-stock-directory",
+          "generation": 2,
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab",
+          "branch": "codex/align-stock-directory-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory",
+          "reason": "2026-12-30 对齐已上线的 core-web-d6fe46c-926455a-02，按发布指引换代复测"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "9d14be0035e8e5c390e93deb8a96987245f3d55f",
+          "tree": "cc8abff56fe38941705c22e112efaa0a223cc222",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-align-stock-directory-9d14be00-test-1",
+          "run": 1
+        },
+        {
+          "commit": "9d14be0035e8e5c390e93deb8a96987245f3d55f",
+          "tree": "cc8abff56fe38941705c22e112efaa0a223cc222",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-align-stock-directory-9d14be00-build-2",
+          "run": 2
+        },
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "tree": "b556cd4a28e789489c51844634911558443c48b3",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-align-stock-directory-921a0dd1-test-3",
+          "run": 3
+        },
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "tree": "b556cd4a28e789489c51844634911558443c48b3",
+          "digest": "3664ae6ee71e2512b5ea9ace6b6f8d5e0b1e532d84e18f86c4022ffd6b2eaf87",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-align-stock-directory-921a0dd1-build-4",
+          "run": 4
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar' && GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/application/market ./app/market/tests && GOPROXY=off go vet ./app/market/interfaces/grpc ./app/market/application/market ./app/market/internal/logic ./app/market/internal/server ./app/market/infrastructure/postgres ./app/market/pb ./app/market/testdata ./app/gateway/interfaces/handler\nGOPROXY=off GIN_MODE=release go test -count=1 -tags integration -v ./app/gateway/interfaces/handler -run '^(TestCommunityReactionsHTTP|TestPortfolioWorkflow) starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py\n# After starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+          "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+          "result": "pass",
+          "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+          "artifact": "52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666",
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-01.txt SHA-256 f90f210a4478070b64f605f795ad415eb67b152837705893ce19e9168e70ffeb (2026-12-30 20:51:20 +08, busy database session in locked preflight, exit 1, no writes)",
+          "recovery": "无需回切。20:51:32 至 20:51:43 复核原 Market 2321875、Gateway 3668439 和 core-web-d6fe46c-926455a-02，原摘要不变，备份、暂存、新站、回切路径均未创建，锁已释放。见 evidence/release/recovery-01.txt。"
+        },
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar' && GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/application/market ./app/market/tests && GOPROXY=off go vet ./app/market/interfaces/grpc ./app/market/application/market ./app/market/internal/logic ./app/market/internal/server ./app/market/infrastructure/postgres ./app/market/pb ./app/market/testdata ./app/gateway/interfaces/handler\nGOPROXY=off GIN_MODE=release go test -count=1 -tags integration -v ./app/gateway/interfaces/handler -run '^(TestCommunityReactionsHTTP|TestPortfolioWorkflow) starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py\n# After starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+          "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+          "result": "pass",
+          "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+          "artifact": "52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666",
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-02",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "evidence/release/production-02.txt SHA-256 f10060793c3fe757ee7bc513edd928bac89a4e66155168bd48d81a848d142ae2 (2026-12-30 21:16:57 +08, pattern refresh alarm after Market restart, reversed Market, exit 1)",
+          "recovery": "仅 Market 切换后已恢复原程序。回切后自动复核再次遇到相同的形态刷新日志，未生成自动标记。21:17:19 至 21:18:33 独立复核原 Market 3843659、Gateway 3668439 和 core-web-d6fe46c-926455a-02 站点，程序摘要及结构与原版一致，原站业务、日线和浏览器通过。见 evidence/release/recovery-02.txt。"
+        },
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar' && GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/application/market ./app/market/tests && GOPROXY=off go vet ./app/market/interfaces/grpc ./app/market/application/market ./app/market/internal/logic ./app/market/internal/server ./app/market/infrastructure/postgres ./app/market/pb ./app/market/testdata ./app/gateway/interfaces/handler\nGOPROXY=off GIN_MODE=release go test -count=1 -tags integration -v ./app/gateway/interfaces/handler -run '^(TestCommunityReactionsHTTP|TestPortfolioWorkflow) starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py\n# After starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+          "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+          "result": "pass",
+          "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+          "artifact": "52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666",
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-03",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "evidence/release/production-03.txt SHA-256 cb8da07f8ea1b0d8471720e77d0352f346d17b5a342c0a1a6e351fb3c5a3caf5 (2026-12-30 21:33:24 +08, browser request failed for logo, reversed Web, Gateway, Market, local exit 1)",
+          "recovery": "21:33:28 逆序恢复 Web、Gateway 和 Market。旧站入口及双向分包保存在 stock-directory-921a0dd1-2958332f-03-rollback。原 Gateway 3868548 和 Market 3868571，21:34:54 原站、Logo、日线、业务及浏览器复验通过。见 evidence/release/recovery-03.txt。"
+        },
+        {
+          "commit": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+          "testRun": 3,
+          "buildRun": 4,
+          "testCommand": "GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/internal/server ./app/market/infrastructure/postgres ./app/gateway/interfaces/handler -run '^TestSidebar' && GOPROXY=off GIN_MODE=release go test -count=1 -v ./app/market/application/market ./app/market/tests && GOPROXY=off go vet ./app/market/interfaces/grpc ./app/market/application/market ./app/market/internal/logic ./app/market/internal/server ./app/market/infrastructure/postgres ./app/market/pb ./app/market/testdata ./app/gateway/interfaces/handler\nGOPROXY=off GIN_MODE=release go test -count=1 -tags integration -v ./app/gateway/interfaces/handler -run '^(TestCommunityReactionsHTTP|TestPortfolioWorkflow) starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py\n# After starting the isolated 62-row and 5266-row fixtures as in joint-commands.txt\npython3 directory-probe.py",
+          "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0 GOMAXPROCS=4 COPYFILE_DISABLE=1 GOPROXY=off\nmkdir -p dist\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/market ./app/market\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o dist/gateway ./app/gateway\ntar --no-mac-metadata -czf dist/stock-directory-services-linux-amd64.tar.gz -C dist market gateway",
+          "dependencyLock": "SHA-256 (shasum -a 256 go.mod go.sum go.work go.work.sum) be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+          "result": "pass",
+          "file": "dist/stock-directory-services-linux-amd64.tar.gz",
+          "artifact": "52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666",
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-04",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-04.txt SHA-256 1091b425a52d9d15353336cd06808b6411b475e1d95e69867a5f960d4022145e (2026-12-30 21:47:28 +08, exclusive lock busy at flock before acquisition, exit 1, no writes)",
+          "recovery": "无需回切。21:47:40 至 21:48:35 核实 Market 3868571、Gateway 3868548 和第 03 批回切站点均不变。第 04 批无备份、暂存、站点或临时链接。原站入口、工作台、证券及日线复核通过。见 evidence/release/recovery-04.txt。"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "align-stock-directory",
+          "generation": 1,
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230/QuantLab-FE",
+          "branch": "codex/align-stock-directory-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "align-stock-directory",
+          "generation": 2,
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "path": "/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab-FE",
+          "branch": "codex/align-stock-directory-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/align-stock-directory",
+          "reason": "2026-12-30 对齐已上线的 core-web-d6fe46c-926455a-02，按发布指引换代复测"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-test-1",
+          "run": 1
+        },
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-build-2",
+          "run": 2
+        },
+        {
+          "commit": "a17aa8122b8adbe92015299ff3ac0c13315fb60c",
+          "tree": "303333fc8529aa306057bf924e3b4878615652b4",
+          "digest": "b8b083c1e3609d524ae95bfe4b5e97176e769a5ada2497f60789cccb96d41662",
+          "generation": 1,
+          "path": "/private/tmp/ql-asd-QuantLab-FE-align-stock-directory-a17aa812-build-3",
+          "run": 3
+        },
+        {
+          "commit": "09a4bcc0f0ffaba4e099495e60f28298b2ecba3b",
+          "tree": "981dc4dd19c3375b37040c64b4afe3b1f73ea234",
+          "digest": "80b7a46c8d01853cadd354cc9e0907c9a6689b9ea28f1bdd685fc4dc5841672f",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-test-4",
+          "run": 4
+        },
+        {
+          "commit": "09a4bcc0f0ffaba4e099495e60f28298b2ecba3b",
+          "tree": "981dc4dd19c3375b37040c64b4afe3b1f73ea234",
+          "digest": "80b7a46c8d01853cadd354cc9e0907c9a6689b9ea28f1bdd685fc4dc5841672f",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-build-5",
+          "run": 5
+        },
+        {
+          "commit": "09a4bcc0f0ffaba4e099495e60f28298b2ecba3b",
+          "tree": "981dc4dd19c3375b37040c64b4afe3b1f73ea234",
+          "digest": "80b7a46c8d01853cadd354cc9e0907c9a6689b9ea28f1bdd685fc4dc5841672f",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-test-6",
+          "run": 6
+        },
+        {
+          "commit": "09a4bcc0f0ffaba4e099495e60f28298b2ecba3b",
+          "tree": "981dc4dd19c3375b37040c64b4afe3b1f73ea234",
+          "digest": "80b7a46c8d01853cadd354cc9e0907c9a6689b9ea28f1bdd685fc4dc5841672f",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-build-7",
+          "run": 7
+        },
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "tree": "53b888c451fd60fe3bdb80959d2f291734157e6a",
+          "digest": "3967109782115eb002b734cb8dbe7fd189758e1fea50d329e530b5ffd17ea13e",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-2958332f-test-8",
+          "run": 8
+        },
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "tree": "53b888c451fd60fe3bdb80959d2f291734157e6a",
+          "digest": "3967109782115eb002b734cb8dbe7fd189758e1fea50d329e530b5ffd17ea13e",
+          "generation": 2,
+          "path": "/private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-2958332f-build-9",
+          "run": 9
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "testRun": 8,
+          "buildRun": 9,
+          "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:53015 SIDEBAR_LIVE=http://127.0.0.1:53048 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quantlab-fe.tar.gz",
+          "artifact": "0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-01",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-01.txt SHA-256 f90f210a4478070b64f605f795ad415eb67b152837705893ce19e9168e70ffeb (2026-12-30 20:51:20 +08, busy database session in locked preflight, exit 1, no writes)",
+          "recovery": "无需回切。20:51:32 至 20:51:43 复核原 Market 2321875、Gateway 3668439 和 core-web-d6fe46c-926455a-02，原摘要不变，备份、暂存、新站、回切路径均未创建，锁已释放。见 evidence/release/recovery-01.txt。"
+        },
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "testRun": 8,
+          "buildRun": 9,
+          "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:53015 SIDEBAR_LIVE=http://127.0.0.1:53048 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quantlab-fe.tar.gz",
+          "artifact": "0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-02",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "evidence/release/production-02.txt SHA-256 f10060793c3fe757ee7bc513edd928bac89a4e66155168bd48d81a848d142ae2 (2026-12-30 21:16:57 +08, pattern refresh alarm after Market restart, reversed Market, exit 1)",
+          "recovery": "仅 Market 切换后已恢复原程序。回切后自动复核再次遇到相同的形态刷新日志，未生成自动标记。21:17:19 至 21:18:33 独立复核原 Market 3843659、Gateway 3668439 和 core-web-d6fe46c-926455a-02 站点，程序摘要及结构与原版一致，原站业务、日线和浏览器通过。见 evidence/release/recovery-02.txt。"
+        },
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "testRun": 8,
+          "buildRun": 9,
+          "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:53015 SIDEBAR_LIVE=http://127.0.0.1:53048 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quantlab-fe.tar.gz",
+          "artifact": "0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-03",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "failed",
+          "receipt": "evidence/release/production-03.txt SHA-256 cb8da07f8ea1b0d8471720e77d0352f346d17b5a342c0a1a6e351fb3c5a3caf5 (2026-12-30 21:33:24 +08, browser request failed for logo, reversed Web, Gateway, Market, local exit 1)",
+          "recovery": "21:33:28 逆序恢复 Web、Gateway 和 Market。旧站入口及双向分包保存在 stock-directory-921a0dd1-2958332f-03-rollback。原 Gateway 3868548 和 Market 3868571，21:34:54 原站、Logo、日线、业务及浏览器复验通过。见 evidence/release/recovery-03.txt。"
+        },
+        {
+          "commit": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+          "testRun": 8,
+          "buildRun": 9,
+          "testCommand": "npm ci --offline --no-audit --no-fund\n./node_modules/.bin/tsc --noEmit --pretty false && npm run lint && npm run test:formula && node --test scripts/stock-*.test.mjs scripts/screen-navigation.test.mjs scripts/query-display.test.mjs scripts/screen-session.test.mjs\nSIDEBAR_ORIGIN=http://127.0.0.1:53015 SIDEBAR_LIVE=http://127.0.0.1:53048 node --test --test-concurrency=2 scripts/stock-{directory,navigation,sidebar,watchlist,scope}.browser.mjs\nnode --test --test-concurrency=2 scripts/{market-overview-date,screen-return,fund-rankings,stock-data}.browser.mjs && VITE_MARKET_BREADTH=true node --test scripts/breadth.browser.mjs && VITE_MARKET_BREADTH=false node --test --test-name-pattern=\"disabled flag\" scripts/breadth.browser.mjs\nnode --input-type=module < stock-directory-visual.mjs && node --test stock-directory-acceptance.mjs",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build && COPYFILE_DISABLE=1 tar --no-mac-metadata -czf quantlab-fe.tar.gz dist && shasum -a 256 quantlab-fe.tar.gz",
+          "dependencyLock": "package-lock.json SHA-256 5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "quantlab-fe.tar.gz",
+          "artifact": "0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "prod",
+          "attempt": "stock-directory-921a0dd1-2958332f-04",
+          "guard": "mutex",
+          "status": "failed",
+          "smoke": "not-run",
+          "receipt": "evidence/release/production-04.txt SHA-256 1091b425a52d9d15353336cd06808b6411b475e1d95e69867a5f960d4022145e (2026-12-30 21:47:28 +08, exclusive lock busy at flock before acquisition, exit 1, no writes)",
+          "recovery": "无需回切。21:47:40 至 21:48:35 核实 Market 3868571、Gateway 3868548 和第 03 批回切站点均不变。第 04 批无备份、暂存、站点或临时链接。原站入口、工作台、证券及日线复核通过。见 evidence/release/recovery-04.txt。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+simulated no pre-existing warning exception PASS
+simulated consecutive-idle reset and never-idle stop PASS
+simulated market PASS [('market', True), ('market', False)]
+simulated gateway PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated browser PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated metrics PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated pass PASS [('market', True), ('gateway', True)]

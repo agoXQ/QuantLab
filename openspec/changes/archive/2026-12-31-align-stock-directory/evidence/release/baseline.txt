@@ -1,0 +1,94 @@
+2026-12-30 Asia/Shanghai
+Git fetch (old → new, all fast-forward checks OK)
+main fef8283593d897fbf327042850d03415f945a758 -> fef8283593d897fbf327042850d03415f945a758
+bt fef8283593d897fbf327042850d03415f945a758 -> fef8283593d897fbf327042850d03415f945a758
+ft 926455abf8874c4606466f4b774c7cb6608ce57d -> 926455abf8874c4606466f4b774c7cb6608ce57d
+
+Initial version checks
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=9d14be0035e8e5c390e93deb8a96987245f3d55f reviewed=fef8283593d897fbf327042850d03415f945a758
+integrate latest dev and repeat verification
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=a17aa8122b8adbe92015299ff3ac0c13315fb60c reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+integrate latest dev and repeat verification
+Result: both exited 3, no production action
+
+Recheck before final exports
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+Result: both exited 0
+
+Read-only server observations
+2026-12-30T20:10:18+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3668439/exe
+NRestarts=0
+ActiveState=active
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /proc/3668212/exe
+NRestarts=0
+ActiveState=active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+12
+Wed 2026-12-30 20:33:22 CST 23min left   Tue 2026-12-29 20:33:01 CST 23h ago      quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 34min left   Tue 2026-12-29 20:45:00 CST 23h ago      quantlab-market-backfill.timer quantlab-market-backfill.service
+Wed 2026-12-30 20:45:00 CST 34min left   Wed 2026-12-30 18:45:01 CST 1h 25min ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 5h 4min left Wed 2026-12-30 01:15:01 CST 18h ago      quantlab-market-history.timer  quantlab-market-history.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   37G   30G  55% /
+/dev/vda2        69G   37G   30G  55% /
+manifest 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+/healthz 200 None 15
+/api/v1/dashboard/metrics 200 0 158
+/api/v1/markets/securities?page=1&page_size=1 200 0 231
+first page 5851 1
+
+2026-12-30T20:17:38+08:00
+VM-0-11-ubuntu
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+gateway config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 19:03:45 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+market config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 01:31:24 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+explicit market automigrate True
+outstanding jobs, dispatch, long tx, lock waits|0|0|0|0
+2026-12-30T20:17:39+08:00
+200 application/json; charset=utf-8 0.116080s /healthz
+200 text/html 0.064186s /markets/stocks
+200 application/json; charset=utf-8 0.112549s /api/v1/markets/securities?page=1&page_size=1
+
+Read-only follow-up. Historical dump is a symbolic link, see dereferenced size below.
+2026-12-30T20:21:11+08:00
+/opt/quantlab/bin/market 69755064 bytes 755 2026-12-30 01:31:12.757919616 +0800
+/opt/quantlab/bin/gateway 62255288 bytes 755 2026-12-30 19:03:45.534662596 +0800
+/var/www/quantlab/current/index.html 949 bytes 644 2026-12-30 19:02:54.910823761 +0800
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 72 bytes 777 2026-12-30 01:46:03.630959459 +0800
+0
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+200 text/html 0.125027s /
+200 text/html 0.108573s /markets/stocks
+200 application/json; charset=utf-8 0.119232s /api/v1/markets/securities?page=1&page_size=1
+200 application/json; charset=utf-8 0.061951s /healthz
+
+2026-12-30T20:21:27+08:00
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 bytes 600 2026-12-20 22:29:02.341610835 +0800
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   55G   20G  74% /srv/quantlab-data

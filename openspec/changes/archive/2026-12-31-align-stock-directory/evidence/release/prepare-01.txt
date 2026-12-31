@@ -1,0 +1,186 @@
+align-stock-directory | 2026-12-30 Asia/Shanghai | preparation only
+openspec validate align-stock-directory --strict | main & retained-v1 schema PASS
+test-report.md sha256 bac0b3703d6074b218e4d067a8e270290b35518b0b1a175444c2f3030132c3df
+isolation.json sha256 cde9232298b181d2702cbe79c968ea3786e442ff2daea86b8b935bf626d9a8fc
+git fetch origin refs/heads/dev:refs/remotes/origin/dev + history & ancestry checks
+/Users/agoxq/Documents/Project/QuantLab {"old":"fef8283593d897fbf327042850d03415f945a758","after":"fef8283593d897fbf327042850d03415f945a758","code":0}
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab {"old":"fef8283593d897fbf327042850d03415f945a758","after":"fef8283593d897fbf327042850d03415f945a758","code":0}
+/Users/agoxq/.codex/worktrees/ql-stock-dir-1230-r2/QuantLab-FE {"old":"926455abf8874c4606466f4b774c7cb6608ce57d","after":"926455abf8874c4606466f4b774c7cb6608ce57d","code":0}
+
+QuantLab check-baseline.sh exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+check --action prepare-release --observed-base fef8283593d897fbf327042850d03415f945a758 exit=0
+{"effective":{"commit":"aec43e9425fa97f872671ddb2550934c59af1e2c","profile":"retained-v1","release":"v1.0.0"},"deploy":{"mode":"override","sources":[".devflow/skills/deploy/SKILL.md"],"reason":["project"]},"workspace":"ready","generation":2,"progress":{"state":"clean","head":"921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf","reviewed":"921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf","checkpoint":null,"savedAt":null,"staged":0,"unstaged":0,"untracked":0,"uncovered":[]},"allowed":true,"missing":[],"scope":"4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249"}
+
+QuantLab-FE check-baseline.sh exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+check --action prepare-release --observed-base 926455abf8874c4606466f4b774c7cb6608ce57d exit=0
+{"effective":{"commit":"aec43e9425fa97f872671ddb2550934c59af1e2c","profile":"retained-v1","release":"v1.0.0"},"deploy":{"mode":"override","sources":[".devflow/skills/deploy/SKILL.md"],"reason":["project"]},"workspace":"ready","generation":2,"progress":{"state":"unprotected","head":"2958332f07acf0ffa26971f2553e660bfcb77f7b","reviewed":"2958332f07acf0ffa26971f2553e660bfcb77f7b","checkpoint":null,"savedAt":null,"staged":0,"unstaged":0,"untracked":0,"uncovered":["ignored"]},"allowed":true,"missing":[],"scope":"3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0"}
+FE ignored files only: node_modules/ (not shipped).
+git diff --quiet d6fe46c7 fef82835 -- . :(exclude)openspec | exit 0
+git diff --exit-code 41287977 fef82835 -- app/market | exit 0
+Previous receipt SHA-256 fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d matches target.
+
+Re-read candidate tar members + dist files, recomputed all five manifests, matched saved bytes.
+archive dist/stock-directory-services-linux-amd64.tar.gz 40600370 52f25b2cccd6db83a281b300e6f37c426d01efcedde6a5d846aed213720f2666
+services 2 de7a624d29cd8c9ba2388a02f04e9aebeb45c56d4c29950a9da254f615cb5665
+archive quantlab-fe.tar.gz 1383818 0a391f705459bed264772b0f06403e18f37bc62f2597ffe7acc62d145583d91d
+web 116 1bbe6d2cddacebe9587c68f51deb8a046f7c4a7f6eed22da53bcc261cafd1239
+refs 4
+current 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+merged 1475 dfc04a9c7bf2a76f92cdb022404d98c9916bec722d28324535c50552c61d883b
+reverse 1475 2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf
+path 16777234 40417131 /private/tmp/ql-asd2-QuantLab-align-stock-directory-921a0dd1-test-3
+path 16777234 40424438 /private/tmp/ql-asd2-QuantLab-align-stock-directory-921a0dd1-build-4
+path 16777234 40472501 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-test-4
+path 16777234 40473038 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-build-5
+path 16777234 40538439 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-test-6
+path 16777234 40540067 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-09a4bcc0-build-7
+path 16777234 40599522 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-2958332f-test-8
+path 16777234 40600212 /private/tmp/ql-asd2-QuantLab-FE-align-stock-directory-2958332f-build-9
+
+Read-only production evidence BEFORE any release for this change. No switch, no smoke for the new candidates.
+2026-12-30T20:31:40+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/2321875/exe
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3668439/exe
+NRestarts=0
+ActiveState=active
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /proc/3668212/exe
+NRestarts=0
+ActiveState=active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+12
+Wed 2026-12-30 20:33:22 CST 1min 40s left Tue 2026-12-29 20:33:01 CST 23h ago      quantlab-market-sync.timer     quantlab-market-sync.service
+Wed 2026-12-30 20:45:00 CST 13min left    Tue 2026-12-29 20:45:00 CST 23h ago      quantlab-market-backfill.timer quantlab-market-backfill.service
+Wed 2026-12-30 20:45:00 CST 13min left    Wed 2026-12-30 18:45:01 CST 1h 46min ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 4h 43min left Wed 2026-12-30 01:15:01 CST 19h ago      quantlab-market-history.timer  quantlab-market-history.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   37G   30G  55% /
+/dev/vda2        69G   37G   30G  55% /
+manifest 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+/healthz 200 None 15
+/api/v1/dashboard/metrics 200 0 158
+/api/v1/markets/securities?page=1&page_size=1 200 0 231
+first page 5851 1
+2026-12-30T20:31:43+08:00
+VM-0-11-ubuntu
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+gateway config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 19:03:45 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+market config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 01:31:24 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+explicit market automigrate True
+outstanding jobs, dispatch, long tx, lock waits|0|0|0|0
+2026-12-30T20:31:43+08:00
+200 application/json; charset=utf-8 0.076204s /healthz
+200 text/html 0.112698s /markets/stocks
+200 application/json; charset=utf-8 0.068067s /api/v1/markets/securities?page=1&page_size=1
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 600 2026-12-20 22:29:02.341610835 +0800
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   55G   20G  74% /srv/quantlab-data
+available /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-01
+available /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-01
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-01
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-01-rollback
+2026-12-30T20:31:43+08:00
+
+Scheduling and current API baseline. An initial database-size probe used nonexistent quantlab_market (exit 2). Corrected from deploy/production/update-market.sh to quantlab_market_data below. Read only.
+2026-12-30T20:34:21+08:00
+sync
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 20:33:25 CST
+ExecMainExitTimestamp=n/a
+ActiveState=activating
+SubState=start
+backfill
+Result=exit-code
+NRestarts=3
+ExecMainStartTimestamp=Tue 2026-12-29 21:30:56 CST
+ExecMainExitTimestamp=Tue 2026-12-29 21:38:07 CST
+ActiveState=failed
+SubState=failed
+breadth
+Result=success
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 18:45:01 CST
+ExecMainExitTimestamp=Wed 2026-12-30 18:45:01 CST
+ActiveState=inactive
+SubState=dead
+history
+Result=exit-code
+NRestarts=0
+ExecMainStartTimestamp=n/a
+ExecMainExitTimestamp=n/a
+ActiveState=failed
+SubState=failed
+Wed 2026-12-30 20:45:00 CST 10min left    Tue 2026-12-29 20:45:00 CST 23h ago      quantlab-market-backfill.timer quantlab-market-backfill.service
+Wed 2026-12-30 20:45:00 CST 10min left    Wed 2026-12-30 18:45:01 CST 1h 49min ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 4h 40min left Wed 2026-12-30 01:15:01 CST 19h ago      quantlab-market-history.timer  quantlab-market-history.service
+n/a                         n/a           Wed 2026-12-30 20:33:25 CST 56s ago      quantlab-market-sync.timer     quantlab-market-sync.service
+6195929 quantlab-market-sync.service start running
+market database total bytes|57338354711
+http://127.0.0.1:8000 /healthz 200 status ok
+http://127.0.0.1:8000 /api/v1/dashboard/metrics 200 code 0 today_backtests present True
+http://127.0.0.1 /healthz 200 status ok
+http://127.0.0.1 /api/v1/dashboard/metrics 200 code 0 today_backtests present True
+2026-12-30T20:34:21+08:00
+
+Timer configuration and previous journal keyword counts only. Counts do not identify the cause.
+2026-12-30T20:34:43+08:00
+quantlab-market-backfill.service
+Restart=on-failure
+RestartUSec=15min
+Result=exit-code
+ExecMainStatus=1
+OnSuccess=
+ActiveState=failed
+StateChangeTimestamp=Tue 2026-12-29 21:53:07 CST
+TimersCalendar={ OnCalendar=Mon..Fri *-*-* 20:45:00 Asia/Shanghai ; next_elapse=Wed 2026-12-30 20:45:00 CST }
+quantlab-market-history.service
+Restart=no
+RestartUSec=100ms
+Result=exit-code
+ExecMainStatus=0
+OnSuccess=
+ActiveState=failed
+StateChangeTimestamp=Wed 2026-12-30 01:15:01 CST
+TimersCalendar={ OnCalendar=*-*-* 01:15:00 Asia/Shanghai ; next_elapse=Thu 2026-12-31 01:15:00 CST }
+quantlab-market-breadth.service
+Restart=no
+RestartUSec=100ms
+Result=success
+ExecMainStatus=0
+OnSuccess=
+ActiveState=inactive
+StateChangeTimestamp=Wed 2026-12-30 18:45:01 CST
+TimersCalendar={ OnCalendar=*-*-* 00..18:00/15:00 Asia/Shanghai ; next_elapse=Thu 2026-12-31 00:00:00 CST }
+TimersCalendar={ OnCalendar=*-*-* 21..23:00/15:00 Asia/Shanghai ; next_elapse=Wed 2026-12-30 21:00:00 CST }
+TimersCalendar={ OnCalendar=*-*-* 20:45:00 Asia/Shanghai ; next_elapse=Wed 2026-12-30 20:45:00 CST }
+quantlab-market-backfill journal count 87
+failed with result 4
+status=1/FAILURE 3
+scheduled restart 3
+quantlab-market-history journal count 5
+failed with result 1
+status=1/FAILURE 1
+2026-12-30T20:34:43+08:00

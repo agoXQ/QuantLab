@@ -1,0 +1,140 @@
+2026-12-30 Asia/Shanghai. Batch 03 preparation.
+main exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+
+fr exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+
+b2 exit=0
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758
+old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+
+f2 exit=0
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d
+old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+
+{"repo":"QuantLab","head":"921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf","allowed":true,"missing":[],"scopes":{"td":"a6548f7149dda78bb533b401ca9574e5ad9f97d9ded09fb09e7a404d6f085c2d","coding":"e06e854fc40939cb941920f4568fecf41c534def92d81055126883184ce85c5b","prepare-release":"4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249","production":"750224773f48dfb8b9e64574937c8d73199a91f6cb16db0fe0b379ccd2e48019"}}
+{"repo":"QuantLab-FE","head":"2958332f07acf0ffa26971f2553e660bfcb77f7b","allowed":true,"missing":[],"scopes":{"td":"a6548f7149dda78bb533b401ca9574e5ad9f97d9ded09fb09e7a404d6f085c2d","coding":"e06e854fc40939cb941920f4568fecf41c534def92d81055126883184ce85c5b","prepare-release":"3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0","production":"d7b8057abbdca536f450351fdb4ed0356682b739975a8c2d7f413736d6f10cf9"}}
+Candidate packages and manifests identical.
+Production baseline and archive verification, exit=0
+2026-12-30T21:19:31+08:00
+VM-0-11-ubuntu
+x86_64
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+fb1122e841af6df27e3c9baed25fcae3d956197ac6aa0c5f021e688dbf41686d  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/deployed.json
+NRestarts=0
+ActiveState=active
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /opt/quantlab/bin/market
+a4cac640d7201b4ead58e4eea2ed1e62094a670fcfd6283640b2d6ff7cf0794d  /proc/3843659/exe
+NRestarts=0
+ActiveState=active
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /proc/3668439/exe
+NRestarts=0
+ActiveState=active
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /opt/quantlab/bin/community
+c8a3328164811e6ca3553d77a6d24389bdb1ef8e6f2963f6e2067170dc1a6ff2  /proc/3668212/exe
+NRestarts=0
+ActiveState=active
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /opt/quantlab/bin/formula
+331a14a22f8c807e32a61c86d38c461abc81c7aa95751d3f77eb0383b3c442ec  /proc/3668364/exe
+12
+Wed 2026-12-30 21:30:00 CST 10min left    Wed 2026-12-30 21:15:01 CST 4min 32s ago quantlab-market-breadth.timer  quantlab-market-breadth.service
+Thu 2026-12-31 01:15:00 CST 3h 55min left Wed 2026-12-30 01:15:01 CST 20h ago      quantlab-market-history.timer  quantlab-market-history.service
+Thu 2026-12-31 20:33:37 CST 23h left      Wed 2026-12-30 20:33:25 CST 46min ago    quantlab-market-sync.timer     quantlab-market-sync.service
+Thu 2026-12-31 20:45:00 CST 23h left      Wed 2026-12-30 20:45:01 CST 34min ago    quantlab-market-backfill.timer quantlab-market-backfill.service
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda2        69G   37G   30G  55% /
+/dev/vda2        69G   37G   30G  55% /
+manifest 1401 f4acb637b373ba8ef7f108a91c73b681c0e9512a0aac48d7f2c99d130335fe3f
+/healthz 200 None 15
+/api/v1/dashboard/metrics 200 0 158
+/api/v1/markets/securities?page=1&page_size=1 200 0 231
+first page 5851 1
+2026-12-30T21:19:33+08:00
+VM-0-11-ubuntu
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+gateway config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 19:03:45 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+market config readable
+NRestarts=0
+ExecMainStartTimestamp=Wed 2026-12-30 21:16:59 CST
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@market.service.d/85-chart-month.conf /etc/systemd/system/quantlab@market.service.d/chart.conf
+explicit market automigrate True
+outstanding jobs, dispatch, long tx, lock waits|0|0|0|0
+2026-12-30T21:19:33+08:00
+200 application/json; charset=utf-8 0.073825s /healthz
+200 text/html 0.072769s /markets/stocks
+200 application/json; charset=utf-8 0.066393s /api/v1/markets/securities?page=1&page_size=1
+/srv/quantlab-data/release-backups/replay-7b60ec0-e876e07-01/market.dump
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 600 2026-12-20 22:29:02.341610835 +0800
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         79G   55G   20G  74% /srv/quantlab-data
+available /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-03
+available /opt/quantlab/.stage-stock-directory-921a0dd1-2958332f-03
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03
+available /var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+2026-12-30T21:19:34+08:00
+Result=exit-code
+Description=Incremental BaoStock verification
+ActiveState=failed
+SubState=failed
+FragmentPath=/etc/systemd/system/quantlab-verified.service
+NextElapseUSecRealtime=Wed 2026-12-30 21:41:05 CST
+2026-12-30T21:19:34+08:00
+/opt/quantlab/backups/replay-7b60ec0-e876e07-01/market.dump 3823262635 600 2026-12-20 22:29:02.341610835 +0800 64528:2228227
+historical dump bytes read 2476736512
+sha256 a36d5f252a62c67058e454e1b827aecc8a592cc73c2df0ab1994dfd43aff3639
+market_ingest table data entries 20
+2026-12-30T21:19:58+08:00
+
+Old service warning, idle checks and daily data. No window length asserted yet.
+2026-12-30T21:21:06+08:00
+MainPID=0
+ControlPID=0
+ExecMainExitTimestamp=Wed 2026-12-30 21:11:18 CST
+SubState=auto-restart
+2026-12-30T21:21:07+08:00 verified old service, gateway, web, health, RPC 3843659 3668439
+2026-12-30T21:21:07+08:00 market startup: missing overview, schema lock, waiting ['0', '0', '0']
+2026-12-30T21:21:07+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:21:08+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:21:09+08:00 backtest jobs,dispatch,active workers,db transactions,long tx,lock waits 0|0|0|0|0|0
+2026-12-30T21:21:12+08:00 existing schema, overview, views 7580fd267943c26a377e6507869d8f2e86b779259daf9ed1a65f91a124c16308 ['1613|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+2026-12-30T21:21:12+08:00 prior market exact pattern pending count 3843659 4
+2026-12-30T21:21:12+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-29']
+baseline exact warning and delayed factor confirmed True
+2026-12-30T21:21:12+08:00 security APIs 8000 legacy 600693 5851
+2026-12-30T21:21:12+08:00 security APIs 80 legacy 600693 5851
+2026-12-30T21:21:12+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:21:14+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:21:16+08:00 dashboard/metrics 200 0.004s
+2026-12-30T21:21:16+08:00 dashboard/metrics verified 3
+2026-12-30T21:21:16+08:00
+
+Controller and simulation. Local test with synthetic failures.
+Wed Dec 30 21:20:56 CST 2026
+adef5f9a19032d575b9fe4f6b909c731f738498a6504d3f9ebbe8f22899f56d6  base.py
+7f4cf533868221297730c7e04e33d454621180ea8bb069abbe32f90fda4b4d0d  switch.py
+fac9956b3950418cc932ac125d4cec05b9a993849ff153bff7cc2f6d029cae64  deploy.py
+1900a20991fd56d549fb2832abca2f08499ce67ce6c213ae2b974e92f72fa379  offline.py
+f2b82bb0f70a850652ee38918dee5ffbe4cc16652414d5bf30cbcf8408b53964  /private/tmp/ql-asd01-browser.mjs
+16777234:41281089 40700 .
+16777234:41287615 100644 base.py
+16777234:41287618 100644 switch.py
+16777234:41287623 100644 deploy.py
+16777234:41287624 100644 offline.py
+16777234:40826267 100644 /private/tmp/ql-asd01-browser.mjs
+
+Wed Dec 30 21:20:43 CST 2026
+simulated exact warning, other error, service, previous state and changed factor guards PASS
+simulated consecutive-idle reset and never-idle stop PASS
+simulated market PASS [('market', True), ('market', False)]
+simulated gateway PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated browser PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated metrics PASS [('market', True), ('gateway', True), ('gateway', False), ('market', False)]
+simulated pass PASS [('market', True), ('gateway', True)]
+Wed Dec 30 21:20:56 CST 2026

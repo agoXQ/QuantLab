@@ -1,0 +1,41 @@
+✔ first request (0.323083ms)
+✔ refresh (0.043083ms)
+✔ retry (0.035292ms)
+✔ offline (0.044125ms)
+✔ failure (0.033791ms)
+✔ success (0.02725ms)
+✔ only the current user, source and latest run or history entry can restore (0.550459ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (0.541209ms)
+✔ 3.2 only effective conditions are compared (0.23975ms)
+(node:86273) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 3.3 restricted page rejects old gateway, wrong exchange and mixed pages (1.49825ms)
+✔ 3.3 restricted location checks the scope even for missing or boundary results (0.895791ms)
+✔ 3.3 all exchanges, leading zeros and literal keywords survive page and location calls (0.224709ms)
+✔ 3.3 unrestricted callers omit exchange and reject a narrowed response (0.195917ms)
+(node:86274) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detail queries forward cancellation when switching stocks (1.841834ms)
+✔ location accepts one consistent page, rejects legacy and inconsistent results (0.72625ms)
+✔ 4.1 MA keeps requested order, readout uses selected week and history extends it (1.37025ms)
+✔ 4.1 EMA starts at SMA, BOLL uses sample deviation, training stays unchanged (0.316875ms)
+✔ 3.3 five ascending market days, distinct calendar positions, server clipping and exact minute selection (1.333083ms)
+✔ 3.3 lunch breaks price and average lines, cumulative volume does not reset (0.251375ms)
+✔ 3.3 detect missing morning close with end-labelled minutes before resuming (0.442917ms)
+✔ 4.2 preserve input order and reject empty, five, duplicate, decimal or out-of-range periods (0.657292ms)
+✔ 4.2 BOLL validates decimal text before converting (0.157709ms)
+✔ 4.2 corrupted values affect only one selection or group (0.369125ms)
+✔ 2.4 cursor joins equal boundary once and rejects changed basis, mismatched code and backward paging (2.378166ms)
+✔ 2.4 date-anchored windows use actual closing dates, including short weeks across months (0.236917ms)
+✔ only stock directory supplies a search, watchlist monitor supplies scope (0.5535ms)
+✔ preserve date and unique order across overlapping pages (0.096625ms)
+✔ complete row capacity respects exact boundaries (0.050041ms)
+✔ pages preserve the first visible stock and clamp short lists (0.206167ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.860833

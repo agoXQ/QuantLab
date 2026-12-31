@@ -1,0 +1,18 @@
+2026-12-30T21:47:18+08:00 QuantLab old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf reviewed=fef8283593d897fbf327042850d03415f945a758
+2026-12-30T21:47:19+08:00 QuantLab prepare-release PASS 4c6dccce7658772f959e29b77114bb585b7f73bc5184febf757c78ecb593c249
+2026-12-30T21:47:20+08:00 QuantLab production PASS 6b8b84f3be21d2a2ddfa3f675bba4f2189cf03b50ed3e374fdf742c4edcdf669
+2026-12-30T21:47:21+08:00 QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=2958332f07acf0ffa26971f2553e660bfcb77f7b reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+2026-12-30T21:47:22+08:00 QuantLab-FE prepare-release PASS 3cc8863db95a431bf6ea7daa45c92cfae61108051fe36c4106daae91934023f0
+2026-12-30T21:47:23+08:00 QuantLab-FE production PASS d83d39036e83d66bf93926caef7d3768d89369e20f9653b537b933fb3d4a8aad
+2026-12-30T21:47:28+08:00 READY
+Traceback (most recent call last):
+File "<string>", line 431, in <module>
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+Traceback (most recent call last):
+  File "/private/tmp/ql-asd04-ctrl-YwsfI36u/deploy.py", line 132, in <module>
+    if __name__=='__main__':launch()
+  File "/private/tmp/ql-asd04-ctrl-YwsfI36u/deploy.py", line 119, in launch
+    require(remote.wait(timeout=20)==0 and passed,'deployment did not confirm success')
+  File "/private/tmp/ql-asd04-ctrl-YwsfI36u/deploy.py", line 25, in require
+    if not ok:raise RuntimeError(m)
+RuntimeError: deployment did not confirm success

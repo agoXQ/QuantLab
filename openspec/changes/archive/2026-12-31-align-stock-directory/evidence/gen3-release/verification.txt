@@ -1,0 +1,45 @@
+2026-12-31T16:18:44+08:00
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+RECEIPT {"backend": "c436ac7a2aee4032302f171c712d6422327e797c", "backups": "/opt/quantlab/backups/stock-directory-c436ac7a-6be5dbe3-01", "batch": "stock-directory-c436ac7a-6be5dbe3-01", "datetime": "2026-12-31T16:18:36.961635+08:00", "frontend": "6be5dbe3f2c967cc936970b6f1044a4eae17c705", "gateway": "332d6f73dec9383763ce84e33f0cc2bc03b1dd9a10f466fbf4dfcb766caa09b0", "gateway_pid": 1126328, "manifest": "f51a10b2481927a8849a7d898600f682d584b52ae0da6623a80591cf417e975b", "market": "640a4516c2d9398e328859e14ce7a5625baf70a5a74a2696216effee493b8a44", "market_pid": 1125326, "previous": "/var/www/quantlab/releases/filter-6a7984ba-9109c653-04", "previous_gateway": "159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe", "previous_market": "4e035fc98ae5afc315166295447115090cdf191bf1cabefba1ce097c46a51908", "reverse": "aeea8a88b26d45c21b4a346eb0b3b3b94a986ad3e72f1e7c68cc7cf64d1b6628", "rollback": "/var/www/quantlab/releases/stock-directory-c436ac7a-6be5dbe3-01-rollback", "service_archive": "14f5572bd29ca760715cfe74cbb65f708fdfda3b7aae351321d4f4b2d85a0f44", "verification": "passed", "web": "/var/www/quantlab/releases/stock-directory-c436ac7a-6be5dbe3-01", "web_archive": "21bced5c59c61a307d737f64d073ea6c233f0fdb3fd664aed39441fa56685a55"}
+sha 23d12940bcfdf6ecd07c887b5289be066661c538599a57b0ec232efddb97f9ac
+market 1125326 640a4516c2d9398e328859e14ce7a5625baf70a5a74a2696216effee493b8a44 0
+gateway 1126328 332d6f73dec9383763ce84e33f0cc2bc03b1dd9a10f466fbf4dfcb766caa09b0 0
+web /var/www/quantlab/releases/stock-directory-c436ac7a-6be5dbe3-01 f51a10b2481927a8849a7d898600f682d584b52ae0da6623a80591cf417e975b
+backup and rollback files verified /opt/quantlab/backups/stock-directory-c436ac7a-6be5dbe3-01 /var/www/quantlab/releases/stock-directory-c436ac7a-6be5dbe3-01-rollback
+stage remaining []
+2026-12-31T16:18:45+08:00 security APIs 8000 scoped 600693 5851
+2026-12-31T16:18:45+08:00 security APIs 80 scoped 600693 5851
+2026-12-31T16:18:46+08:00 direct and proxy raw daily 600693 PASS, latest date/expected/actual/factor ['2026-12-30', '5577', '5577', '2026-12-30']
+2026-12-31T16:18:46+08:00 dashboard/metrics 200 0.004s
+2026-12-31T16:18:48+08:00 dashboard/metrics 200 0.005s
+2026-12-31T16:18:50+08:00 dashboard/metrics 200 0.005s
+2026-12-31T16:18:50+08:00 dashboard/metrics verified 3
+2026-12-31T16:18:50+08:00 existing schema, overview, views d1d93db880910c8e33753db8004b7477de9f75738a79338455610c97d57c2e28 ['1693|2026-12-30', '1|5b9e336be5ca795f3fca6155f1b75a91']
+public /markets/stocks 200 949 687abf9c622400af0e5c2f1bdab2fdf3c8f6411f6b050ac922ef2a77070e5c37
+public /QuantLab_logo.jpg 200 54331 8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8
+public /healthz 200 15 a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288
+locks []
+access.log during release by status Counter({'200': 624, '206': 6, '304': 1, '405': 1})
+independent check passed
+2026-12-31T16:18:50+08:00
+2026-12-31T16:19:20+08:00
+Result=success
+ExecMainExitTimestamp=Thu 2026-12-31 16:15:01 CST
+16:05:48 POST /
+2026-12-31T16:19:20+08:00
+Thu Dec 31 16:18:49 CST 2026
+0
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+1
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+2
+QuantLab.git
+29877cf3193aa72d9a12b472cd41a9b65dcfda90 -> 29877cf3193aa72d9a12b472cd41a9b65dcfda90
+old=29877cf3193aa72d9a12b472cd41a9b65dcfda90 dev=29877cf3193aa72d9a12b472cd41a9b65dcfda90 candidate=c436ac7a2aee4032302f171c712d6422327e797c reviewed=29877cf3193aa72d9a12b472cd41a9b65dcfda90
+3
+QuantLab-FE.git
+9109c653d279317d33b3bbbf22878471ad173993 -> 9109c653d279317d33b3bbbf22878471ad173993
+old=9109c653d279317d33b3bbbf22878471ad173993 dev=9109c653d279317d33b3bbbf22878471ad173993 candidate=6be5dbe3f2c967cc936970b6f1044a4eae17c705 reviewed=9109c653d279317d33b3bbbf22878471ad173993

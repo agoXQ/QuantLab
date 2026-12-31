@@ -1,0 +1,70 @@
+Port 5417 is in use, trying another one...
+618 to quote ms 478 calls [
+  { page: '1', page_size: '1' },
+  { page_size: '1', anchor_code: '600693', step: '0' }
+]
+switch [
+  { page: '1', page_size: '1' },
+  { page_size: '1', anchor_code: '600693', step: '0' },
+  { page_size: '9', anchor_code: '600693', step: '0' },
+  {
+    page_size: '9',
+    anchor_code: '600693',
+    step: '0',
+    exchange: 'SZSE'
+  },
+  {
+    page_size: '9',
+    anchor_code: '600693',
+    step: '0',
+    keyword: '002',
+    exchange: 'SZSE'
+  },
+  {
+    page_size: '9',
+    anchor_code: '002654',
+    step: '1',
+    keyword: '002',
+    exchange: 'SZSE'
+  }
+]
+✔ window 618 (5004.523167ms)
+1366 to quote ms 520 calls [
+  { page: '1', page_size: '1' },
+  { page_size: '1', anchor_code: '600693', step: '0' },
+  { page_size: '10', anchor_code: '600693', step: '0' }
+]
+switch [
+  { page: '1', page_size: '1' },
+  { page_size: '1', anchor_code: '600693', step: '0' },
+  { page_size: '10', anchor_code: '600693', step: '0' },
+  {
+    page_size: '10',
+    anchor_code: '600693',
+    step: '0',
+    exchange: 'SZSE'
+  },
+  {
+    page_size: '10',
+    anchor_code: '600693',
+    step: '0',
+    keyword: '002',
+    exchange: 'SZSE'
+  },
+  {
+    page_size: '10',
+    anchor_code: '002654',
+    step: '1',
+    keyword: '002',
+    exchange: 'SZSE'
+  }
+]
+✔ window 1366 (4155.757667ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9177.130917
