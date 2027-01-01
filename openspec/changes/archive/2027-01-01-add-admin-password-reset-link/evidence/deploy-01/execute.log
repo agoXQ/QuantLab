@@ -1,0 +1,43 @@
+LOCKED 2027-01-01T11:54:45.529711+00:00 19447083008
+CHECKED 2027-01-01T11:55:00.635745+00:00 b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7 45d017f529087b80f6d90dc6f6f813a128fdf4c2b990e178397f74df31253bfc
+OLD_READY
+locked-prod b PASS
+locked-prod f PASS
+deploy-begin b PASS
+deploy-begin f PASS
+2027-01-01T11:55:14.426959+00:00 authorized and locked
+2027-01-01T11:55:14.704686+00:00 staged web files 2134 original 128 and all old assets PASS
+2027-01-01T11:55:14.987943+00:00 schema migrated, permissions verified, policy disabled
+2027-01-01T11:55:15.066091+00:00 runtime role login + permission PASS
+atomic /etc/nginx/conf.d/.ql-reset-d31ecca2-bpmq_b9b 64514 674297 to /etc/nginx/conf.d/quantlab.conf
+atomic /opt/quantlab/config/.ql-reset-d31ecca2-us_gnkt5 64514 146272 to /opt/quantlab/config/user.yaml
+atomic /opt/quantlab/bin/.ql-reset-d31ecca2-juhye6jx 64514 141697 to /opt/quantlab/bin/user
+2027-01-01T11:55:16.293220+00:00 user restarted and checked
+atomic /opt/quantlab/bin/.ql-reset-d31ecca2-kiatsqos 64514 146222 to /opt/quantlab/bin/gateway
+2027-01-01T11:55:17.455942+00:00 gateway restarted and checked
+2027-01-01T11:55:18.017524+00:00 CheckSession invalid identity denied, role, dashboard, health and disabled HTTPS PASS
+BACKEND 2027-01-01T11:55:18.017552+00:00
+Public HTTPS gateway health + disabled POST checks PASS
+link /var/www/quantlab/.current-web-reset-7259c8c1-0101-01 64514 674250 to /var/www/quantlab/releases/web-reset-7259c8c1-0101-01
+ACTIVE 2027-01-01T11:55:18.642578+00:00
+Old tab lazy route PASS
+Empty link desktop/mobile direct + refresh, CSP and no API PASS
+Login and protected deep links render PASS
+JS CSS hashes and MIME PASS
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Public HTTPS gateway health + disabled POST checks PASS
+2027-01-01T11:55:28.353538+00:00 SUCCESS 187d7e77b4841d95260c79901d42ec901ee5be4fe9154ea666e54a1f316f21a4 available 19417948160
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-password-reset-link/evidence/deploy-01/driver.py", line 111, in <module>
+    if __name__=='__main__':execute()
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-password-reset-link/evidence/deploy-01/driver.py", line 104, in execute
+    until(p,'SUCCESS')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-password-reset-link/evidence/deploy-01/driver.py", line 47, in until
+    if not line:raise RuntimeError('stopped before '+label)
+RuntimeError: stopped before SUCCESS

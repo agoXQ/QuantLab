@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "base": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "revision": "web-panels-19773991-0101-01",
+    "mainProof": "evidence/test-02/baseline.log ls-remote dev",
+    "baseProof": "evidence/test-01/baseline.log 站点源文件与公开入口摘要及线上版本目录与 19773991 回执匹配，evidence/test-02/baseline.log 复查一致"
+  },
+  "source": {
+    "change": "add-admin-password-reset-link",
+    "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "commit": "a2dfe8e9da1cfe406882021ed9c649252891792c",
+    "diff": "19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123",
+    "review": "reviewed QuantLab-FE 1 a2dfe8e9da1cfe406882021ed9c649252891792c 19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123 核对80c2bda及a2dfe8e两笔提交的11个文件，覆盖入口拆分、管理与设密页面、跨标签身份修复及浏览器脚本，无依赖或构建产物。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": []
+}

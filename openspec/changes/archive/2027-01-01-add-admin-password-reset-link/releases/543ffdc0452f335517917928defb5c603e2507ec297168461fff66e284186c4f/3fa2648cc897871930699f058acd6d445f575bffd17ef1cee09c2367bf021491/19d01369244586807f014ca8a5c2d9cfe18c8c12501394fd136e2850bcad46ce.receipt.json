@@ -1,0 +1,146 @@
+{
+  "intent": {
+    "operationId": "merge-reset-7259c8c1-0101-01",
+    "op": "merge",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "3fa2648cc897871930699f058acd6d445f575bffd17ef1cee09c2367bf021491",
+    "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "members": [
+      "add-admin-password-reset-link"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+      "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+      "tree": "358d1af52244dff54d0f6bddfbefab1ab56568ae",
+      "diff": "19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123",
+      "sources": [
+        {
+          "change": "add-admin-password-reset-link",
+          "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+          "proof": "evidence/deploy-prep-01/stage.log、stage-browser.log，策略已上线，主干未变。第二次试合暂存与已通过 58 项浏览器测试的第一次逐字节相同，完整差异仅本项 11 个文件，反向差异与策略项 15 文件摘要完全相同。",
+          "disposition": "included",
+          "source": {
+            "change": "add-admin-password-reset-link",
+            "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+            "commit": "a2dfe8e9da1cfe406882021ed9c649252891792c",
+            "diff": "19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123",
+            "review": "reviewed QuantLab-FE 1 a2dfe8e9da1cfe406882021ed9c649252891792c 19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123 核对80c2bda及a2dfe8e两笔提交的11个文件，覆盖入口拆分、管理与设密页面、跨标签身份修复及浏览器脚本，无依赖或构建产物。",
+            "generation": 1
+          },
+          "diff": "19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123"
+        }
+      ],
+      "members": [
+        "add-admin-password-reset-link"
+      ],
+      "designs": {
+        "add-admin-password-reset-link": "0d422430929e5ae78954f2ebef93f6a664683b0c26439d8a34ae70a7f1062ce0"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "merge",
+      "operationId": "merge-reset-7259c8c1-0101-01",
+      "permission": "确认授权将后端 d31ecca2、前端 7259c8c1 合入各自的 dev 分支，并且在合并后上线"
+    },
+    "decisions": {
+      "add-admin-password-reset-link": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "status": "approved",
+          "reference": "确认验收后端 d31ecca2、前端 7259c8c1，继续 Deploy 发布准备吧",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "scope": "0f19ddaf20c6f115326784cc2e278987969197919beac37f62ef98f9ae195f3b",
+          "group": "dcbe8e59b49adb3243d358b2e89068ccb0a96d13d7f7a0a2a781f39380a4e11a"
+        }
+      }
+    },
+    "scopes": {
+      "add-admin-password-reset-link": {
+        "prepare-release": "0f19ddaf20c6f115326784cc2e278987969197919beac37f62ef98f9ae195f3b"
+      }
+    },
+    "groups": {
+      "prepare-release": "dcbe8e59b49adb3243d358b2e89068ccb0a96d13d7f7a0a2a781f39380a4e11a"
+    },
+    "accepted": {
+      "releaseId": "3fa2648cc897871930699f058acd6d445f575bffd17ef1cee09c2367bf021491",
+      "test": {
+        "run": "2282a40d98a347e28b4ce8c52e40c8cf",
+        "releaseId": "3fa2648cc897871930699f058acd6d445f575bffd17ef1cee09c2367bf021491",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/test-runs/admin-reset-0101-03-f-retest",
+        "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+        "tree": "358d1af52244dff54d0f6bddfbefab1ab56568ae"
+      },
+      "reports": {
+        "add-admin-password-reset-link": "7844f4816c7bcd8f6debfee37db2cf354a417bc34a859d7a5406bbb1ec21d0fd"
+      },
+      "facts": {
+        "testRun": "2282a40d98a347e28b4ce8c52e40c8cf",
+        "testCommand": "npm run lint、npm run build、node --test scripts/*.test.mjs、重置与策略浏览器联调和 TLS，见 evidence/deploy-prep-01/commands.md",
+        "dependencyLock": "evidence/test-02/f-lock-test.txt package-lock.json sha256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+        "result": "pass",
+        "log": "evidence/deploy-prep-01/commands.md、verify.log 及 test-report.md 中第三轮结果",
+        "report": "test-report.md",
+        "checks": {
+          "add-admin-password-reset-link": {
+            "AC-16.1": "pass",
+            "AC-16.1#01": "pass",
+            "AC-16.1#02": "pass",
+            "AC-16.1#03": "pass",
+            "AC-16.1#04": "pass",
+            "AC-16.1#05": "pass",
+            "AC-16.2": "pass",
+            "AC-16.2#06": "pass",
+            "AC-16.2#07": "pass",
+            "AC-16.2#08": "pass",
+            "AC-16.2#09": "pass",
+            "AC-16.2#10": "pass",
+            "AC-16.2#11": "pass",
+            "AC-16.3": "pass",
+            "AC-16.3#12": "pass",
+            "AC-16.3#13": "pass",
+            "AC-16.3#14": "pass",
+            "AC-16.3#15": "pass",
+            "AC-16.3#16": "pass",
+            "AC-16.3#17": "pass",
+            "AC-16.4": "pass",
+            "AC-16.4#18": "pass",
+            "AC-16.4#19": "pass",
+            "AC-16.4#20": "pass",
+            "AC-16.5": "pass",
+            "AC-16.5#21": "pass",
+            "AC-16.5#22": "pass",
+            "AC-16.5#23": "pass"
+          }
+        }
+      }
+    },
+    "production": null,
+    "expectedBase": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "expectedRevision": "web-picker-a7b5752c-0101-01",
+    "previous": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "artifact": null
+  },
+  "outcome": {
+    "operationId": "merge-reset-7259c8c1-0101-01",
+    "status": "merged",
+    "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "proof": "evidence/deploy-01/f-push.log 快进及 f-readback.log 远端 dev 复读，fetch 一致"
+  }
+}

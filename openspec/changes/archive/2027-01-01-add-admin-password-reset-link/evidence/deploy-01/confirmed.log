@@ -1,0 +1,8 @@
+{'artifact': 'b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7', 'at': '2027-01-01T11:55:28.330947+00:00', 'attempt': 'reset-d31ecca2-0101-01', 'backup': '/opt/quantlab/backups/reset-d31ecca2-0101-01', 'commit': 'd31ecca24af1397c0425de6a2261efa48165fc79', 'policy': 'disabled', 'services': {'gateway': '8d34a19c95d843b4cb028d638666e6b50c2ecbdb680138f06239a914d38880cf', 'user': '55df39fbdb4b08936fed752ea761fa1d3a23e0526ad7f88164feaf80d23095aa'}, 'smoke': 'pass', 'web': {'artifact': '45d017f529087b80f6d90dc6f6f813a128fdf4c2b990e178397f74df31253bfc', 'attempt': 'web-reset-7259c8c1-0101-01', 'commit': '7259c8c1469c9649bce7efe3b765df0f7748489b', 'path': '/var/www/quantlab/releases/web-reset-7259c8c1-0101-01'}}
+original receipt, processes, grpc, role, policy off, nginx, dashboard, health, current, old web, 5 temporary names absent PASS
+2027-01-01T11:55:51.575347+00:00 /var/www/quantlab/releases/web-reset-7259c8c1-0101-01 19417829376
+user 3240511 55df39fbdb4b08936fed752ea761fa1d3a23e0526ad7f88164feaf80d23095aa 0
+error-priority lines 0
+gateway 3240556 8d34a19c95d843b4cb028d638666e6b50c2ecbdb680138f06239a914d38880cf 0
+error-priority lines 0
+failed units none

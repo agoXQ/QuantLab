@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-reset-d31ecca2-0101-01",
+    "status": "not-executed",
+    "proof": "evidence/deploy-01/b-push.log 本地 zsh 对冒号的解析导致 refspec 校验失败，未写远端。b-probe.log 复读仍为 61fd2330"
+  }
+}

@@ -1,0 +1,28 @@
+issued target 3 lookup+issue_ms 190
+age 899 HTTP 200 latency_ms 507
+issued target 4 lookup+issue_ms 215
+age 900 HTTP 410 latency_ms 15
+issued target 5 lookup+issue_ms 315
+age 901 HTTP 410 latency_ms 25
+issued target 6 lookup+issue_ms 236
+valid ASCII 8 and 72 PASS
+issued target 7 lookup+issue_ms 219
+audit outage and final audit failure roll back both credential and session; same link later succeeds PASS
+issued target 8 lookup+issue_ms 167
+59s retry_after=1, 60s replacement, old ID isolation, immediate revoke PASS
+issued target 9 lookup+issue_ms 147
+issued target 10 lookup+issue_ms 515
+issued target 11 lookup+issue_ms 683
+issued target 12 lookup+issue_ms 503
+ordinary password change, status cycle, restored admin grant and issuer authority PASS
+credential events complete|3
+inspect|4
+issue|11
+lookup|11
+revoke|1
+log audit markers 71 matches 0
+log app markers 71 matches 0
+log proxy markers 71 matches 0
+log pg markers 71 matches 0
+audited requests 41
+PASS

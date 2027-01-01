@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+    "base": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/deploy-prep-02/sync.log 与 base.log 远端 dev、父提交和基线复查",
+    "baseProof": "evidence/deploy-prep-01/archive-base.log 及 doc-diff.log，生产回执 e675dc23 与运行文件实测未变，到 61fd2330 仅归档，排除 openspec 完整差异为空，evidence/deploy-prep-01/confirm.log 再次匹配。evidence/deploy-prep-02/base.log 与原验收基线匹配"
+  }
+}

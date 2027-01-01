@@ -1,0 +1,15 @@
+9 isolated accounts registered, bcrypt 10
+identity, exact email, roles, target drift, mandatory fields PASS
+issued target 3 lookup+issue_ms 103
+issuance leaves login unchanged; latest hides secret; reauth rejection preserves link; preview and account mismatch PASS
+invalid password HTTP 401
+invalid password HTTP 401
+invalid refresh HTTP 401
+invalid refresh HTTP 401
+one winner confirmed by login; old access+refresh denied both devices; bystander, profile, counters PASS
+log audit markers 36 matches 0
+log app markers 36 matches 0
+log proxy markers 36 matches 0
+log pg markers 36 matches 0
+audited requests 31
+PASS

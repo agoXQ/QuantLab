@@ -1,0 +1,41 @@
+Fri Jan  1 19:29:51 CST 2027
+6cb652c93dddaa8dc10d6587426e2d5a6fa9976a	refs/heads/dev
+a7b5752cbf8bdbe68dd1aa161491dacf356ace7f	refs/heads/dev
+2027-01-01T19:29:59+08:00
+x86_64
+MainPID=3630698
+NRestarts=0
+User=quantlab
+Group=quantlab
+Id=quantlab@user.service
+ActiveState=active
+SubState=running
+
+MainPID=2879090
+NRestarts=0
+User=quantlab-gateway
+Group=quantlab-gateway
+Id=quantlab@gateway.service
+ActiveState=active
+SubState=running
+quantlab-alert-freshness.timer quantlab-alert-freshness.service
+quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+quantlab-backtests.timer quantlab-backtests.service
+quantlab-market-sync.timer quantlab-market-sync.service
+quantlab-market-backfill.timer quantlab-market-backfill.service
+quantlab-market-breadth.timer quantlab-market-breadth.service
+quantlab-verified.timer quantlab-verified.service
+quantlab-external-factors.timer quantlab-external@factors.service
+quantlab-chart-daily.timer quantlab-chart-daily.service
+quantlab-chart-history.timer quantlab-chart-history.service
+quantlab-market-history.timer quantlab-market-history.service
+quantlab-forward-calendar.timer quantlab-forward-calendar.service
+quantlab-chart-repair.timer quantlab-chart-repair.service
+quantlab-external-securities.timer quantlab-external@securities.service
+      Avail Mounted on
+19613630464 /
+19613630464 /
+/var/www/quantlab/releases/web-picker-a7b5752c-0101-01
+64514 655892 1798802738
+98a1977377a51b708d911b2196c2010d37ea4369ee718147a5beba451bb9ae34  /var/www/quantlab/current/index.html
+{"status":"ok"}{"status":"ok"}

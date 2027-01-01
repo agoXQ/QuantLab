@@ -1,0 +1,44 @@
+=== RUN   TestSessionLoad
+=== RUN   TestSessionLoad/1
+=== PAUSE TestSessionLoad/1
+=== RUN   TestSessionLoad/10
+=== PAUSE TestSessionLoad/10
+=== RUN   TestSessionLoad/30
+=== PAUSE TestSessionLoad/30
+=== CONT  TestSessionLoad/1
+=== CONT  TestSessionLoad/30
+=== CONT  TestSessionLoad/10
+{"@timestamp":"2027-01-01T18:44:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=6.3Mi, TotalAlloc=165.6Mi, Sys=27.1Mi, NumGC=57","level":"stat"}
+clients=1 round=0 reads=120 errors=0 rps=2.00 p50_us=6683 p95_us=24674 p99_us=54041 pool_waits=0
+clients=10 round=0 reads=1200 errors=0 rps=20.00 p50_us=7054 p95_us=26965 p99_us=64529 pool_waits=395
+clients=30 round=0 reads=3600 errors=0 rps=60.00 p50_us=13394 p95_us=54312 p99_us=117075 pool_waits=5149
+{"@timestamp":"2027-01-01T18:45:08.344+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.7Mi, TotalAlloc=323.7Mi, Sys=27.1Mi, NumGC=107","level":"stat"}
+{"@timestamp":"2027-01-01T18:46:08.337+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=4.7Mi, TotalAlloc=481.8Mi, Sys=27.1Mi, NumGC=155","level":"stat"}
+{"@timestamp":"2027-01-01T18:47:08.338+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.2Mi, TotalAlloc=639.3Mi, Sys=27.1Mi, NumGC=203","level":"stat"}
+{"@timestamp":"2027-01-01T18:48:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=6.4Mi, TotalAlloc=796.6Mi, Sys=27.1Mi, NumGC=253","level":"stat"}
+{"@timestamp":"2027-01-01T18:49:08.340+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.0Mi, TotalAlloc=953.8Mi, Sys=27.1Mi, NumGC=299","level":"stat"}
+clients=1 round=1 reads=600 errors=0 rps=2.00 p50_us=4934 p95_us=15453 p99_us=38947 pool_waits=0
+clients=10 round=1 reads=6000 errors=0 rps=20.00 p50_us=5241 p95_us=16050 p99_us=38982 pool_waits=2007
+clients=30 round=1 reads=18000 errors=0 rps=60.00 p50_us=9659 p95_us=27906 p99_us=62316 pool_waits=25796
+{"@timestamp":"2027-01-01T18:50:08.338+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=5.8Mi, TotalAlloc=1111.6Mi, Sys=27.1Mi, NumGC=347","level":"stat"}
+{"@timestamp":"2027-01-01T18:51:08.342+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.2Mi, TotalAlloc=1270.0Mi, Sys=27.4Mi, NumGC=397","level":"stat"}
+{"@timestamp":"2027-01-01T18:52:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.0Mi, TotalAlloc=1427.6Mi, Sys=27.4Mi, NumGC=441","level":"stat"}
+{"@timestamp":"2027-01-01T18:53:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=8.0Mi, TotalAlloc=1584.5Mi, Sys=27.4Mi, NumGC=483","level":"stat"}
+{"@timestamp":"2027-01-01T18:54:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=5.6Mi, TotalAlloc=1742.2Mi, Sys=27.4Mi, NumGC=527","level":"stat"}
+clients=1 round=2 reads=600 errors=0 rps=2.00 p50_us=8086 p95_us=74732 p99_us=209395 pool_waits=0
+clients=10 round=2 reads=6000 errors=0 rps=20.00 p50_us=8767 p95_us=76716 p99_us=222170 pool_waits=1943
+clients=30 round=2 reads=18000 errors=0 rps=60.00 p50_us=15644 p95_us=155788 p99_us=342417 pool_waits=25816
+{"@timestamp":"2027-01-01T18:55:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=8.2Mi, TotalAlloc=1899.7Mi, Sys=27.4Mi, NumGC=571","level":"stat"}
+{"@timestamp":"2027-01-01T18:56:08.339+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.3Mi, TotalAlloc=2057.2Mi, Sys=27.4Mi, NumGC=619","level":"stat"}
+{"@timestamp":"2027-01-01T18:57:08.340+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=5.8Mi, TotalAlloc=2215.1Mi, Sys=27.4Mi, NumGC=669","level":"stat"}
+{"@timestamp":"2027-01-01T18:58:08.340+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=7.2Mi, TotalAlloc=2373.1Mi, Sys=27.4Mi, NumGC=715","level":"stat"}
+{"@timestamp":"2027-01-01T18:59:08.341+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=8.2Mi, TotalAlloc=2531.0Mi, Sys=27.4Mi, NumGC=761","level":"stat"}
+clients=1 round=3 reads=600 errors=0 rps=2.00 p50_us=5301 p95_us=79973 p99_us=192890 pool_waits=0
+clients=10 round=3 reads=6000 errors=0 rps=20.00 p50_us=5735 p95_us=76673 p99_us=186834 pool_waits=1849
+clients=30 round=3 reads=18000 errors=0 rps=60.00 p50_us=10113 p95_us=124027 p99_us=287454 pool_waits=25664
+--- PASS: TestSessionLoad (0.00s)
+    --- PASS: TestSessionLoad/1 (960.02s)
+    --- PASS: TestSessionLoad/10 (960.02s)
+    --- PASS: TestSessionLoad/30 (960.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/internal/server	961.573s

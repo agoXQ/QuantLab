@@ -1,0 +1,554 @@
+?   	github.com/agoXQ/QuantLab/app/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/passwordreset	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/strategysync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/follow	[no test files]
+=== RUN   TestBoundaries
+--- PASS: TestBoundaries (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/domain/passwordreset	0.403s
+?   	github.com/agoXQ/QuantLab/app/user/domain/strategysync	[no test files]
+=== RUN   TestValidateUsername
+=== RUN   TestValidateUsername/happy
+=== RUN   TestValidateUsername/with-dash
+=== RUN   TestValidateUsername/too-short
+=== RUN   TestValidateUsername/with-space
+=== RUN   TestValidateUsername/with-symbol
+--- PASS: TestValidateUsername (0.00s)
+    --- PASS: TestValidateUsername/happy (0.00s)
+    --- PASS: TestValidateUsername/with-dash (0.00s)
+    --- PASS: TestValidateUsername/too-short (0.00s)
+    --- PASS: TestValidateUsername/with-space (0.00s)
+    --- PASS: TestValidateUsername/with-symbol (0.00s)
+=== RUN   TestValidateEmail
+--- PASS: TestValidateEmail (0.00s)
+=== RUN   TestValidateAvatarURL
+=== RUN   TestValidateAvatarURL/empty_clears_avatar
+=== RUN   TestValidateAvatarURL/public_HTTPS
+=== RUN   TestValidateAvatarURL/explicit_HTTPS_port
+=== RUN   TestValidateAvatarURL/HTTP
+=== RUN   TestValidateAvatarURL/credentials
+=== RUN   TestValidateAvatarURL/localhost
+=== RUN   TestValidateAvatarURL/localhost_subdomain
+=== RUN   TestValidateAvatarURL/single-label_intranet
+=== RUN   TestValidateAvatarURL/local_domain
+=== RUN   TestValidateAvatarURL/IPv4_literal
+=== RUN   TestValidateAvatarURL/IPv6_literal
+=== RUN   TestValidateAvatarURL/short_IPv4_literal
+=== RUN   TestValidateAvatarURL/hex_IPv4_literal
+=== RUN   TestValidateAvatarURL/nonstandard_port
+=== RUN   TestValidateAvatarURL/relative_URL
+=== RUN   TestValidateAvatarURL/too_long
+--- PASS: TestValidateAvatarURL (0.00s)
+    --- PASS: TestValidateAvatarURL/empty_clears_avatar (0.00s)
+    --- PASS: TestValidateAvatarURL/public_HTTPS (0.00s)
+    --- PASS: TestValidateAvatarURL/explicit_HTTPS_port (0.00s)
+    --- PASS: TestValidateAvatarURL/HTTP (0.00s)
+    --- PASS: TestValidateAvatarURL/credentials (0.00s)
+    --- PASS: TestValidateAvatarURL/localhost (0.00s)
+    --- PASS: TestValidateAvatarURL/localhost_subdomain (0.00s)
+    --- PASS: TestValidateAvatarURL/single-label_intranet (0.00s)
+    --- PASS: TestValidateAvatarURL/local_domain (0.00s)
+    --- PASS: TestValidateAvatarURL/IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/IPv6_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/short_IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/hex_IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/nonstandard_port (0.00s)
+    --- PASS: TestValidateAvatarURL/relative_URL (0.00s)
+    --- PASS: TestValidateAvatarURL/too_long (0.00s)
+=== RUN   TestUserValidate
+--- PASS: TestUserValidate (0.00s)
+=== RUN   TestApplyProfilePatch
+--- PASS: TestApplyProfilePatch (0.00s)
+=== RUN   TestEnsureLoginable
+=== RUN   TestEnsureLoginable/active
+=== RUN   TestEnsureLoginable/suspended
+=== RUN   TestEnsureLoginable/banned
+=== RUN   TestEnsureLoginable/deleted
+--- PASS: TestEnsureLoginable (0.00s)
+    --- PASS: TestEnsureLoginable/active (0.00s)
+    --- PASS: TestEnsureLoginable/suspended (0.00s)
+    --- PASS: TestEnsureLoginable/banned (0.00s)
+    --- PASS: TestEnsureLoginable/deleted (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/domain/user	0.777s
+?   	github.com/agoXQ/QuantLab/app/user/domain/valueobject	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/password	[no test files]
+=== RUN   TestCountCreatorsOnlyActiveCreatorAccounts
+--- PASS: TestCountCreatorsOnlyActiveCreatorAccounts (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/memory	1.168s
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/postgres	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/strategysync	[no test files]
+=== RUN   TestAccessIdentityIncludesVerifiedTokenGeneration
+--- PASS: TestAccessIdentityIncludesVerifiedTokenGeneration (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/token	1.270s
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/reset	[no test files]
+=== RUN   TestCredentialRPCLogPolicy
+--- PASS: TestCredentialRPCLogPolicy (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/interfaces/rpcprivacy	0.854s
+?   	github.com/agoXQ/QuantLab/app/user/internal/config	[no test files]
+=== RUN   TestRefreshTokenMapsAuthenticationErrors
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/invalid_token
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/expired_token
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/suspended_account
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/backend_failure
+--- PASS: TestRefreshTokenMapsAuthenticationErrors (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/invalid_token (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/expired_token (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/suspended_account (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/backend_failure (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/internal/logic	1.312s
+?   	github.com/agoXQ/QuantLab/app/user/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/pb	[no test files]
+=== RUN   TestChangePassword
+--- PASS: TestChangePassword (0.00s)
+=== RUN   TestRefreshTokenHappyPath
+--- PASS: TestRefreshTokenHappyPath (0.00s)
+=== RUN   TestUpdateAccount
+--- PASS: TestUpdateAccount (0.00s)
+=== RUN   TestStrategyAndBacktestCounters
+--- PASS: TestStrategyAndBacktestCounters (0.00s)
+=== RUN   TestHTTP_RegisterLoginFollow
+--- PASS: TestHTTP_RegisterLoginFollow (0.00s)
+=== RUN   TestHTTP_DuplicateRegisterConflicts
+--- PASS: TestHTTP_DuplicateRegisterConflicts (0.00s)
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/private_address
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/numeric_host
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_URL
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_request_body
+--- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/private_address (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/numeric_host (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_URL (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_request_body (0.00s)
+=== RUN   TestAuthMiddleware_BearerAndSelfEdit
+--- PASS: TestAuthMiddleware_BearerAndSelfEdit (0.00s)
+=== RUN   TestAuthMiddleware_AccessRejectsRefreshToken
+--- PASS: TestAuthMiddleware_AccessRejectsRefreshToken (0.00s)
+=== RUN   TestGRPCAuthInterceptor_StampsUserID
+--- PASS: TestGRPCAuthInterceptor_StampsUserID (0.00s)
+=== RUN   TestRevokedBearerCannotFallBack
+--- PASS: TestRevokedBearerCannotFallBack (0.00s)
+=== RUN   TestPostgres_UserCRUD
+--- PASS: TestPostgres_UserCRUD (0.05s)
+=== RUN   TestPostgres_FollowFlow
+--- PASS: TestPostgres_FollowFlow (0.02s)
+=== RUN   TestResetMigration
+--- PASS: TestResetMigration (0.01s)
+=== RUN   TestStaleProfile
+--- PASS: TestStaleProfile (0.02s)
+=== RUN   TestPairVersions
+--- PASS: TestPairVersions (0.00s)
+=== RUN   TestRegisterLoginUpdate
+--- PASS: TestRegisterLoginUpdate (0.00s)
+=== RUN   TestUpdateProfileRejectsUnsafeAvatarURL
+--- PASS: TestUpdateProfileRejectsUnsafeAvatarURL (0.00s)
+=== RUN   TestRegisterRejectsDuplicates
+--- PASS: TestRegisterRejectsDuplicates (0.00s)
+=== RUN   TestLoginInvalidPassword
+--- PASS: TestLoginInvalidPassword (0.00s)
+=== RUN   TestFollowUnfollow
+--- PASS: TestFollowUnfollow (0.00s)
+=== RUN   TestStrategySync_DispatchEnvelope
+2027/01/01 19:32:38 [strategysync] user=1 strategy_count +1
+2027/01/01 19:32:38 [strategysync] user=1 strategy_count -1
+--- PASS: TestStrategySync_DispatchEnvelope (0.00s)
+=== RUN   TestBacktestSync_DispatchEnvelope
+2027/01/01 19:32:38 [backtestsync] user=1 backtest_count +1 job=101
+--- PASS: TestBacktestSync_DispatchEnvelope (0.00s)
+=== RUN   TestNewJWTIssuer_RejectsShortSecret
+--- PASS: TestNewJWTIssuer_RejectsShortSecret (0.00s)
+=== RUN   TestKeyRotation_VerifyHonoursPreviousKey
+--- PASS: TestKeyRotation_VerifyHonoursPreviousKey (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/tests	2.365s
+?   	github.com/agoXQ/QuantLab/app/user/userservice	[no test files]
+=== RUN   TestResetProxy
+--- PASS: TestResetProxy (0.00s)
+=== RUN   TestResetFailClosed
+--- PASS: TestResetFailClosed (0.06s)
+=== RUN   TestResetRollbackSwitch
+--- PASS: TestResetRollbackSwitch (0.04s)
+=== RUN   TestResetTwoDevices
+--- PASS: TestResetTwoDevices (0.10s)
+=== RUN   TestResetOutage
+--- PASS: TestResetOutage (0.10s)
+=== RUN   TestResetFlows
+=== RUN   TestResetFlows/reauth
+=== RUN   TestResetFlows/eligibility
+=== RUN   TestResetFlows/replace
+=== RUN   TestResetFlows/revoke
+=== RUN   TestResetFlows/preview
+=== RUN   TestResetFlows/race
+=== RUN   TestResetFlows/audit
+=== RUN   TestResetFlows/audit_down
+=== RUN   TestResetFlows/lookup
+2027/01/01 19:32:40 [password-reset] request=11ed4014-4942-4054-a228-ecca394c45fa action=lookup result=DENIED
+--- PASS: TestResetFlows (0.58s)
+    --- PASS: TestResetFlows/reauth (0.12s)
+    --- PASS: TestResetFlows/eligibility (0.04s)
+    --- PASS: TestResetFlows/replace (0.09s)
+    --- PASS: TestResetFlows/revoke (0.06s)
+    --- PASS: TestResetFlows/preview (0.10s)
+    --- PASS: TestResetFlows/race (0.07s)
+    --- PASS: TestResetFlows/audit (0.06s)
+    --- PASS: TestResetFlows/audit_down (0.01s)
+    --- PASS: TestResetFlows/lookup (0.04s)
+=== RUN   TestResetDrift
+--- PASS: TestResetDrift (0.13s)
+=== RUN   TestResetResendRaces
+--- PASS: TestResetResendRaces (0.10s)
+=== RUN   TestResetBadInputs
+--- PASS: TestResetBadInputs (0.08s)
+=== RUN   TestResetAuditRetention
+--- PASS: TestResetAuditRetention (0.05s)
+=== RUN   TestResetSQLRevoked
+2027/01/01 19:32:40 [sql-console] request_id=86f82664-4748-4de0-8f0a-6c444a9e1652 action=query status=401 elapsed=74.959µs
+--- PASS: TestResetSQLRevoked (0.00s)
+=== RUN   TestResetProxyInput
+2027/01/01 19:32:40 [password-reset] request=4343cd25-3a4e-45fe-9cd9-0e8dd994a2bd action=lookup result=INVALID_INPUT
+2027/01/01 19:32:40 [password-reset] request=b3fa9a97-063c-4d48-a533-a0b4382b3389 action=lookup result=INVALID_INPUT
+2027/01/01 19:32:40 [password-reset] request=3bb1b816-7f05-4bef-a80a-c7d54b0b4223 action=lookup result=DENIED
+2027/01/01 19:32:40 [password-reset] request=de26d1ed-c754-4539-ac69-49ec345780bc action=lookup result=INVALID_INPUT
+--- PASS: TestResetProxyInput (0.02s)
+=== RUN   TestResetUnknownCredentialFormat
+--- PASS: TestResetUnknownCredentialFormat (1.07s)
+=== RUN   TestResetIssuerDisabled
+--- PASS: TestResetIssuerDisabled (0.02s)
+=== RUN   TestResetHashFailure
+--- PASS: TestResetHashFailure (0.04s)
+=== RUN   TestResetRestrictedRole
+--- PASS: TestResetRestrictedRole (0.02s)
+=== RUN   TestResetManifestCAS
+--- PASS: TestResetManifestCAS (0.02s)
+=== RUN   TestResetConcurrentClose
+=== RUN   TestResetConcurrentClose/issue
+=== RUN   TestResetConcurrentClose/revoke
+--- PASS: TestResetConcurrentClose (0.10s)
+    --- PASS: TestResetConcurrentClose/issue (0.05s)
+    --- PASS: TestResetConcurrentClose/revoke (0.05s)
+=== RUN   TestResetConsumptionFailure
+--- PASS: TestResetConsumptionFailure (0.06s)
+=== RUN   TestResetUTC
+--- PASS: TestResetUTC (0.04s)
+=== RUN   TestResetLimitWindow
+2027/01/01 19:32:42 [password-reset] request=c2c6c0f9-28ce-4196-a3ef-13d362388632 action=inspect result=RATE_LIMITED
+--- PASS: TestResetLimitWindow (0.06s)
+=== RUN   TestResetRemaining
+--- PASS: TestResetRemaining (0.00s)
+=== RUN   TestResetBoundary
+=== RUN   TestResetBoundary/lookup
+2027/01/01 19:32:42 [password-reset] request=ffe6635f-11c4-474b-baf0-d5481f046451 action=lookup result=LOGIN_REQUIRED
+=== RUN   TestResetBoundary/issue
+2027/01/01 19:32:42 [password-reset] request=11f9c099-a49b-49fd-9ce1-60930e55b023 action=issue result=LOGIN_REQUIRED
+=== RUN   TestResetBoundary/revoke
+2027/01/01 19:32:42 [password-reset] request=05810928-1ec9-47c9-b0d9-dbc0b53cd39c action=revoke result=LOGIN_REQUIRED
+=== RUN   TestResetBoundary/inspect
+2027/01/01 19:32:42 [password-reset] request=505ae3d9-1958-459b-b024-81ae923f2113 action=inspect result=LINK_INVALID
+=== RUN   TestResetBoundary/complete
+2027/01/01 19:32:42 [password-reset] request=ebcfe97f-fa6b-4f72-b8de-5e212bb20567 action=complete result=LINK_INVALID
+=== RUN   TestResetBoundary/origin
+2027/01/01 19:32:42 [password-reset] request=69c99544-0dcd-4600-a58e-b8f80b4ab086 action=issue result=DENIED
+--- PASS: TestResetBoundary (0.00s)
+    --- PASS: TestResetBoundary/lookup (0.00s)
+    --- PASS: TestResetBoundary/issue (0.00s)
+    --- PASS: TestResetBoundary/revoke (0.00s)
+    --- PASS: TestResetBoundary/inspect (0.00s)
+    --- PASS: TestResetBoundary/complete (0.00s)
+    --- PASS: TestResetBoundary/origin (0.00s)
+=== RUN   TestResetSessionUnavailable
+2027/01/01 19:32:42 [gateway] GET /api/v1/users/42 503 16µs
+--- PASS: TestResetSessionUnavailable (0.00s)
+=== RUN   TestResetSessionQueryBudget
+--- PASS: TestResetSessionQueryBudget (0.00s)
+=== RUN   TestSQLConsoleGateway
+2027/01/01 19:32:42 [sql-console] request_id=61827c46-645d-462d-a9d9-4d3f1a02ba04 action=access status=200 elapsed=139.542µs
+2027/01/01 19:32:42 [sql-console] request_id=a5d0a87b-e9ca-44a9-b5f5-e311fd78ea6d action=access status=200 elapsed=114.416µs
+2027/01/01 19:32:42 [sql-console] request_id=d3560c68-5d2d-4e66-9fc1-b1d22a5b0e68 actor=9 action=query status=403 elapsed=154.042µs
+2027/01/01 19:32:42 [sql-console] request_id=ab050428-6305-4831-921d-b354f7d33589 actor=7 action=preview status=403 elapsed=80µs
+2027/01/01 19:32:42 [sql-console] request_id=d697357d-b027-4761-9444-f8dda472b98f actor=8 action=preview status=403 elapsed=103.209µs
+2027/01/01 19:32:42 [sql-console] request_id=76459050-b18a-417a-9a71-b15c8eaabcc1 actor=8 action=confirm status=403 elapsed=137.25µs
+2027/01/01 19:32:42 [sql-console] request_id=2cf1b0f5-2e63-4a1e-b88d-df5ffc41339f action=open status=200 elapsed=107.166µs
+2027/01/01 19:32:42 [sql-console] request_id=7e7b4b67-2cd7-4f9e-9886-073c13affb14 action=catalog status=200 elapsed=85.417µs
+2027/01/01 19:32:42 [sql-console] request_id=ab668ad4-766f-450c-95e5-a29f180bad2f action=query status=200 elapsed=102.917µs
+2027/01/01 19:32:42 [sql-console] request_id=66d0131f-1606-47ea-9e69-146833ced0cd action=cancel status=200 elapsed=65.375µs
+2027/01/01 19:32:42 [sql-console] request_id=e549c662-7304-4503-9a1e-33e55086e6bf action=status status=200 elapsed=64.792µs
+2027/01/01 19:32:42 [sql-console] request_id=9bc6c9c7-9c16-40dd-b6a0-4ff7951ba74c action=history status=200 elapsed=82.166µs
+2027/01/01 19:32:42 [sql-console] request_id=977898df-88dc-4a19-84e7-fd4f353d0e23 action=revoke status=200 elapsed=65.5µs
+2027/01/01 19:32:42 [sql-console] request_id=4a6881a5-30f3-4976-a017-79663aa9211c actor=7 action=confirm status=403 elapsed=13.042µs
+2027/01/01 19:32:42 [sql-console] request_id=069238e7-e5f0-49f9-8d86-b0d8cefc1b2b actor=7 action=confirm status=403 elapsed=10.959µs
+2027/01/01 19:32:42 [sql-console] request_id=964b9fca-86d6-4a19-88fc-3d2967c1579b actor=7 action=confirm status=503 elapsed=8.917µs
+2027/01/01 19:32:42 [sql-console] request_id=35270612-60d6-4376-b6cc-1cc434dcb665 actor=7 action=confirm status=503 elapsed=10µs
+2027/01/01 19:32:42 [sql-console] request_id=cee6a6e2-11f2-4495-b749-6ac64626b161 action=query status=401 elapsed=2.583µs
+2027/01/01 19:32:42 [sql-console] request_id=ee6ff12d-dae3-4f47-a0c9-a1d4604100ea action=query status=401 elapsed=2.416µs
+2027/01/01 19:32:42 [sql-console] request_id=b8183245-ac2b-42f7-9db4-b0f511e05d2d action=query status=401 elapsed=7.083µs
+2027/01/01 19:32:42 [sql-console] request_id=28fc6729-3f1b-468a-9bbd-32d52ea08bbc action=query status=401 elapsed=6.875µs
+2027/01/01 19:32:42 [sql-console] request_id=fe09b3a7-6545-4b5c-aee5-95680375fbb5 action=query status=401 elapsed=7.417µs
+2027/01/01 19:32:42 [sql-console] request_id=0c2d4251-87d7-4c29-8b59-0c0b2138f8d8 action=query status=403 elapsed=2.042µs
+2027/01/01 19:32:42 [sql-console] request_id=26b680e2-2fc5-4763-941c-2e6f2b7c434e action=query status=401 elapsed=1.916µs
+2027/01/01 19:32:42 [sql-console] request_id=988696bc-3c3f-4c22-a7ce-56b20bf432d8 action=query status=403 elapsed=1.75µs
+2027/01/01 19:32:42 [sql-console] request_id=47c152cc-ab22-4021-a05c-7ce60cbf2bb5 action=query status=403 elapsed=1.791µs
+2027/01/01 19:32:42 [sql-console] request_id=08096129-3495-4293-be96-d463de4ad48c action=query status=403 elapsed=2µs
+2027/01/01 19:32:42 [sql-console] request_id=eed0ccef-27f2-4d9d-be19-84931707d36d action=query status=403 elapsed=1.958µs
+2027/01/01 19:32:42 [sql-console] request_id=a8804813-4e59-427f-9755-da50da7e2156 action=query status=403 elapsed=2µs
+2027/01/01 19:32:42 [sql-console] request_id=48658f8d-7104-4a83-9be0-354f6f51df00 action=query status=403 elapsed=1.75µs
+2027/01/01 19:32:42 [sql-console] request_id=e8214263-3010-4aa7-84a1-6243c32656e5 action=query status=403 elapsed=1.583µs
+2027/01/01 19:32:42 [sql-console] request_id=3c56cf0e-5a2a-4b5a-8dac-80cdfffacdbb action= status=403 elapsed=1.666µs
+2027/01/01 19:32:42 [sql-console] request_id=1fd4ba64-ccd9-4abc-a03b-da2c1527e081 action= status=403 elapsed=3.459µs
+2027/01/01 19:32:42 [sql-console] request_id=27de5f3d-d80e-4965-8118-e9a5da47cfa3 action= status=403 elapsed=1.959µs
+2027/01/01 19:32:42 [sql-console] request_id=ab006e88-6d1d-431a-9c84-9a078fac828c actor=7 action=query status=400 elapsed=19.25µs
+2027/01/01 19:32:42 [sql-console] request_id=d4138920-d9dd-46db-aafe-1cd358faaa81 actor=7 action=query status=413 elapsed=437.75µs
+2027/01/01 19:32:42 [sql-console] request_id=bf16a3c9-0661-4609-96c1-437d226979f5 action=access status=200 elapsed=5.584µs
+2027/01/01 19:32:42 [sql-console] request_id=3cb972b7-6097-47ba-a305-556a39198f0f action=confirm status=403 elapsed=2.375µs
+2027/01/01 19:32:42 [gateway] GET /healthz 200 2.167µs
+--- PASS: TestSQLConsoleGateway (0.00s)
+=== RUN   TestSQLConsolePrivateFailures
+--- PASS: TestSQLConsolePrivateFailures (0.00s)
+=== RUN   TestSQLConsoleLogScope
+--- PASS: TestSQLConsoleLogScope (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	5.116s
+=== RUN   TestAccountFormulaRoutesUseAuthenticatedCaller
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+--- PASS: TestAccountFormulaRoutesUseAuthenticatedCaller (0.00s)
+=== RUN   TestBacktestListWhenServiceIsUnconfigured
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/anonymous
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/authenticated
+--- PASS: TestBacktestListWhenServiceIsUnconfigured (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/anonymous (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/authenticated (0.00s)
+=== RUN   TestBreadthBrowser
+    breadth_fixture_test.go:18: opt-in browser integration
+--- SKIP: TestBreadthBrowser (0.00s)
+=== RUN   TestBreadthRoutes
+--- PASS: TestBreadthRoutes (0.00s)
+=== RUN   TestCatalogueAdmission
+--- PASS: TestCatalogueAdmission (0.00s)
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:22: requires local fixture RPC
+--- SKIP: TestChartWindowHTTP (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestCommunityReactionsHTTP
+    community_reactions_test.go:73: set COMMUNITY_TEST_DSN for isolated PostgreSQL tests
+--- SKIP: TestCommunityReactionsHTTP (0.00s)
+=== RUN   TestCommunityReactionsBrowser
+    community_reactions_test.go:146: set COMMUNITY_TEST_FE to the frontend directory with Vite running
+--- SKIP: TestCommunityReactionsBrowser (0.00s)
+=== RUN   TestDashboardMetrics
+--- PASS: TestDashboardMetrics (0.00s)
+=== RUN   TestDashboardWindowUsesShanghaiCalendarDay
+--- PASS: TestDashboardWindowUsesShanghaiCalendarDay (0.00s)
+=== RUN   TestDashboardMetricsUnavailableIsNotZero
+--- PASS: TestDashboardMetricsUnavailableIsNotZero (0.00s)
+=== RUN   TestDecisionGateway
+--- PASS: TestDecisionGateway (0.00s)
+=== RUN   TestDeletionRequiresLogin
+--- PASS: TestDeletionRequiresLogin (0.00s)
+=== RUN   TestDeletionRoutes
+--- PASS: TestDeletionRoutes (0.00s)
+=== RUN   TestFormulaCallerUsesAuthenticatedIdentity
+--- PASS: TestFormulaCallerUsesAuthenticatedIdentity (0.00s)
+=== RUN   TestForwardHTTP
+    forward_integration_test.go:41: dedicated PostgreSQL required
+--- SKIP: TestForwardHTTP (0.00s)
+=== RUN   TestForwardRoutes
+--- PASS: TestForwardRoutes (0.00s)
+=== RUN   TestForwardOff
+--- PASS: TestForwardOff (0.00s)
+=== RUN   TestFundRankingsBrowser
+    fund_rankings_fixture_test.go:21: set FUND_RANKINGS_FE and FUND_RANKINGS_RPC for browser integration
+--- SKIP: TestFundRankingsBrowser (0.00s)
+=== RUN   TestFundRankingsInvalidPage
+--- PASS: TestFundRankingsInvalidPage (0.00s)
+=== RUN   TestFundRankingsRouting
+--- PASS: TestFundRankingsRouting (0.00s)
+=== RUN   TestFundRankingsErrors
+--- PASS: TestFundRankingsErrors (0.00s)
+=== RUN   TestFundRankingsExistingRoutes
+--- PASS: TestFundRankingsExistingRoutes (0.00s)
+=== RUN   TestGrafanaPermissions
+=== RUN   TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED
+--- PASS: TestGrafanaPermissions (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED (0.00s)
+=== RUN   TestGrafanaSingleUse
+--- PASS: TestGrafanaSingleUse (0.00s)
+=== RUN   TestGrafanaExpiryAndCapacity
+--- PASS: TestGrafanaExpiryAndCapacity (0.00s)
+=== RUN   TestGrafanaSessionBounds
+--- PASS: TestGrafanaSessionBounds (0.00s)
+=== RUN   TestIntradayFailuresHTTP
+--- PASS: TestIntradayFailuresHTTP (0.00s)
+=== RUN   TestIntradaySessionsHTTP
+--- PASS: TestIntradaySessionsHTTP (0.00s)
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/default
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/daily
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile
+--- PASS: TestSaveSignalsChecksTheStoredFormulaProfile (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/default (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/daily (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile (0.00s)
+=== RUN   TestMCPRequiresWebsiteSession
+--- PASS: TestMCPRequiresWebsiteSession (0.00s)
+=== RUN   TestMCPIntentRequiresSession
+--- PASS: TestMCPIntentRequiresSession (0.00s)
+=== RUN   TestQuotaAdminLogin
+--- PASS: TestQuotaAdminLogin (0.00s)
+=== RUN   TestOpsAccess
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.977625ms
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=31.459µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=2.708µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=22.5µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=18.083µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=3.542µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=3.583µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=2.541µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=2µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=2.583µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.416µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=2.458µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=2.25µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.625µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=1.583µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.792µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.875µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=1.667µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.958µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.708µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=1.541µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.959µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=403 elapsed=1.708µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.291µs
+--- PASS: TestOpsAccess (0.00s)
+=== RUN   TestOpsSocketRollback
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=1.245875ms
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=256.667µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=413 elapsed=16.458µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=200 elapsed=208.333µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/database status=400 elapsed=133.833µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=502 elapsed=119.25µs
+2027/01/01 19:32:41 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=5.125µs
+--- PASS: TestOpsSocketRollback (0.00s)
+=== RUN   TestPatternEndpoints
+--- PASS: TestPatternEndpoints (0.00s)
+=== RUN   TestPatternWatchlistInput
+--- PASS: TestPatternWatchlistInput (0.00s)
+=== RUN   TestPatternCallBudget
+--- PASS: TestPatternCallBudget (0.00s)
+=== RUN   TestPatternHTTPFixture
+    pattern_test.go:98: manual browser fixture
+--- SKIP: TestPatternHTTPFixture (0.00s)
+=== RUN   TestQuotaAdminBoundaries
+--- PASS: TestQuotaAdminBoundaries (0.00s)
+=== RUN   TestMyQuota
+--- PASS: TestMyQuota (0.00s)
+=== RUN   TestWorkspaceRankingUnavailable
+--- PASS: TestWorkspaceRankingUnavailable (0.00s)
+=== RUN   TestResearchRoutes
+--- PASS: TestResearchRoutes (0.00s)
+=== RUN   TestResearchGlobalSort
+--- PASS: TestResearchGlobalSort (0.00s)
+=== RUN   TestSidebarDirectoryIntegration
+    sidebar_fixture_test.go:22: set SIDEBAR_TEST_DSN for temporary table
+--- SKIP: TestSidebarDirectoryIntegration (0.00s)
+=== RUN   TestSidebarLocateGateway
+--- PASS: TestSidebarLocateGateway (0.00s)
+=== RUN   TestSidebarLocateGatewayExchange
+--- PASS: TestSidebarLocateGatewayExchange (0.00s)
+=== RUN   TestSidebarPageGateway
+--- PASS: TestSidebarPageGateway (0.00s)
+=== RUN   TestSidebarPageGatewayExchange
+--- PASS: TestSidebarPageGatewayExchange (0.00s)
+=== RUN   TestStockSeriesHTTP
+--- PASS: TestStockSeriesHTTP (0.00s)
+=== RUN   TestStockSeriesHTTPParams
+--- PASS: TestStockSeriesHTTPParams (0.00s)
+=== RUN   TestStrategyVersionPayloadHidesFormulaForNonOwner
+--- PASS: TestStrategyVersionPayloadHidesFormulaForNonOwner (0.00s)
+=== RUN   TestCanViewStrategyFormulaAllowsPublicAndOwner
+--- PASS: TestCanViewStrategyFormulaAllowsPublicAndOwner (0.00s)
+=== RUN   TestStrategyGetRecordsAuthorizedPublicView
+--- PASS: TestStrategyGetRecordsAuthorizedPublicView (0.00s)
+=== RUN   TestStrategyGetDoesNotRecordForbiddenView
+--- PASS: TestStrategyGetDoesNotRecordForbiddenView (0.00s)
+=== RUN   TestStrategyVersionPayloadIncludesCalculationProfile
+--- PASS: TestStrategyVersionPayloadIncludesCalculationProfile (0.00s)
+=== RUN   TestForwardPicker
+--- PASS: TestForwardPicker (0.00s)
+=== RUN   TestRequireTrainingRejectsAnonymousBeforeServiceLookup
+--- PASS: TestRequireTrainingRejectsAnonymousBeforeServiceLookup (0.00s)
+=== RUN   TestRequireTrainingReportsMissingServiceForLoggedInUser
+--- PASS: TestRequireTrainingReportsMissingServiceForLoggedInUser (0.00s)
+=== RUN   TestUserProfileUsesLiveSourceCounts
+--- PASS: TestUserProfileUsesLiveSourceCounts (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.377s
+?   	github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/svc	[no test files]
+=== RUN   TestPolicyDrift
+=== RUN   TestPolicyDrift/MCP_QUOTA_ADMIN_ID
+=== RUN   TestPolicyDrift/QUANTLAB_GRAFANA_EDITOR_IDS
+=== RUN   TestPolicyDrift/QUANTLAB_OPS_VIEWER_IDS
+--- PASS: TestPolicyDrift (0.00s)
+    --- PASS: TestPolicyDrift/MCP_QUOTA_ADMIN_ID (0.00s)
+    --- PASS: TestPolicyDrift/QUANTLAB_GRAFANA_EDITOR_IDS (0.00s)
+    --- PASS: TestPolicyDrift/QUANTLAB_OPS_VIEWER_IDS (0.00s)
+=== RUN   TestMalformedBody
+--- PASS: TestMalformedBody (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/pkg/resetwire	0.389s

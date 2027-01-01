@@ -1,0 +1,25 @@
+2027-01-01T19:46:03+08:00
+uid=998(quantlab) gid=998(quantlab) groups=998(quantlab)
+uid=10001(quantlab-gateway) gid=10001(quantlab-gateway) groups=10001(quantlab-gateway)
+total 0
+-rwxr-xr-x 1 root     root     62529720 Jan  1 15:11 /opt/quantlab/bin/gateway
+-rwxr-xr-x 1 root     root     98581127 Dec 16 01:19 /opt/quantlab/bin/user
+-rw------- 1 quantlab quantlab      899 Nov 15 00:36 /opt/quantlab/config/gateway.yaml
+-rw------- 1 quantlab quantlab      821 Nov 15 00:36 /opt/quantlab/config/user.yaml
+NRestarts=0
+User=quantlab
+Group=quantlab
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@user.service.d/quota-admin.conf
+
+NRestarts=0
+User=quantlab-gateway
+Group=quantlab-gateway
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf /etc/systemd/system/quantlab@gateway.service.d/zz-sql.conf
+quantlab-production-postgresql-1 quantlab-postgres-monitor:e8a86ea
+      Avail Mounted on
+19610423296 /
+19610423296 /

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "revision": "web-picker-a7b5752c-0101-01",
+    "mainProof": "evidence/deploy-prep-01/freeze-base.log dev 复读",
+    "baseProof": "evidence/deploy-prep-01/freeze-base.log 生产链接、源站和 HTTPS 入口与策略版 a7b5752c 构建清单相符"
+  },
+  "source": {
+    "change": "add-admin-password-reset-link",
+    "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "commit": "a2dfe8e9da1cfe406882021ed9c649252891792c",
+    "diff": "19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123",
+    "review": "reviewed QuantLab-FE 1 a2dfe8e9da1cfe406882021ed9c649252891792c 19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123 核对80c2bda及a2dfe8e两笔提交的11个文件，覆盖入口拆分、管理与设密页面、跨标签身份修复及浏览器脚本，无依赖或构建产物。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "3f6948a328114da2d39a8c704737258b6fc574d79fb63cc12def94de2d315d69",
+  "resolution": {
+    "status": "compatible",
+    "proof": "evidence/deploy-prep-01/stage.log、stage-browser.log，策略已上线，主干未变。第二次试合暂存与已通过 58 项浏览器测试的第一次逐字节相同，完整差异仅本项 11 个文件，反向差异与策略项 15 文件摘要完全相同。"
+  }
+}

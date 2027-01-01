@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+read -r src new ref old
+test "$ref" = refs/heads/dev
+test "$old" = "$EXPECTED_OLD"
+test "$new" = "$EXPECTED_NEW"
+git merge-base --is-ancestor "$old" "$new"
+if read -r more; then exit 1; fi

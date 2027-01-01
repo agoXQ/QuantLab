@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-reset-d31ecca2-0101-02",
+    "status": "not-executed",
+    "proof": "evidence/deploy-01/b-push2.log Git 凭据助手未提供身份，未写远端。b-probe2.log 远端 dev 仍为 61fd2330"
+  }
+}

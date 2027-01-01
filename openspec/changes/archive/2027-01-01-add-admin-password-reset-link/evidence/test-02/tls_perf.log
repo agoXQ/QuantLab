@@ -1,0 +1,17 @@
+18:58:55 batch 1 issue_complete_ms [(107.59, 192.99), (95.33, 188.19), (92.4, 201.8)]
+18:59:36 batch 2 issue_complete_ms [(82.13, 176.44), (82.02, 175.18), (84.09, 172.07)]
+19:00:17 batch 3 issue_complete_ms [(115.99, 235.88), (112.92, 232.41), (113.66, 221.67)]
+19:00:58 batch 4 issue_complete_ms [(72.97, 147.62), (72.79, 148.63), (75.17, 147.71)]
+19:01:39 batch 5 issue_complete_ms [(73.23, 150.76), (73.08, 152.01), (73.36, 153.59)]
+19:02:20 batch 6 issue_complete_ms [(73.12, 148.21), (78.37, 148.44), (75.05, 147.93)]
+19:03:01 batch 7 issue_complete_ms [(92.07, 176.72), (91.89, 165.18), (91.42, 166.41)]
+19:03:42 batch 8 issue_complete_ms [(82.08, 183.52), (81.59, 182.75), (85.27, 177.26)]
+24 resets at bcrypt=10, 8 batches of 3. Old access and refresh admitted 0, new login OK, 24 control requests OK
+issue p50/p95 ms [82.08, 113.66]
+complete p50/p95 ms [172.07, 232.41]
+log audit markers 200 matches 0
+log app markers 200 matches 0
+log proxy markers 200 matches 0
+log pg markers 200 matches 0
+audited requests 72
+PASS

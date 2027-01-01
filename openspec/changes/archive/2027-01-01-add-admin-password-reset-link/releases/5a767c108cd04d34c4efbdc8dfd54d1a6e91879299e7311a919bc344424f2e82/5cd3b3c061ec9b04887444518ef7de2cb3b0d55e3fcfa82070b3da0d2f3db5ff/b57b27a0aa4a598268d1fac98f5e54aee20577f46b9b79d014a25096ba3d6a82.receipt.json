@@ -1,0 +1,234 @@
+{
+  "intent": {
+    "operationId": "reset-d31ecca2-0101-01",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/backend",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab",
+      "repo": "QuantLab",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/backend",
+      "trigger": "manual"
+    },
+    "releaseId": "5cd3b3c061ec9b04887444518ef7de2cb3b0d55e3fcfa82070b3da0d2f3db5ff",
+    "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+    "members": [
+      "add-admin-password-reset-link"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab",
+      "ref": "refs/heads/dev",
+      "base": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+      "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+      "tree": "4ac3f835740487d0b8e8026a9eeb08872921a2e9",
+      "diff": "04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830",
+      "sources": [
+        {
+          "change": "add-admin-password-reset-link",
+          "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+          "proof": "evidence/deploy-prep-01/doc-diff.log，基线相对 6cb652c9 仅 263 个规格归档文件。试合后排除 openspec 与 abfdaf0a 完整差异为空，51 个业务文件差异摘要与第 1 代复核一致，已验收的全部实现和测试均保留。",
+          "disposition": "included",
+          "source": {
+            "change": "add-admin-password-reset-link",
+            "base": "5a7f284e221a84f7d550ac9eaad7042bc234badd",
+            "commit": "5cd8575d0c732c4527418aacf3564579655da6dd",
+            "diff": "04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830",
+            "review": "reviewed QuantLab 1 5cd8575d0c732c4527418aacf3564579655da6dd 04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830 完整差异含 b5bc7adc 和 5cd8575d 共 51 个文件，后一次仅在 User 和 Gateway 装配中加入登录凭据日志保护、共享策略和测试，复现脚本及两次结果保留在主仓。",
+            "generation": 1
+          },
+          "diff": "04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830"
+        }
+      ],
+      "members": [
+        "add-admin-password-reset-link"
+      ],
+      "designs": {
+        "add-admin-password-reset-link": "0d422430929e5ae78954f2ebef93f6a664683b0c26439d8a34ae70a7f1062ce0"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "reset-d31ecca2-0101-01",
+      "attempt": "reset-d31ecca2-0101-01",
+      "permission": "确认授权将后端 d31ecca2、前端 7259c8c1 合入各自的 dev 分支，并且在合并后上线",
+      "expectedBase": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+      "expectedRevision": "forward-ipo-e675dc23-01",
+      "guard": "mutex",
+      "file": "release/reset-d31ecca2.tar.gz",
+      "artifact": "b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7",
+      "backup": "/opt/quantlab/backups/reset-d31ecca2-0101-01/verified.json SHA256 12aab7232f2c5c0035520b7b88eec860d4e908870a5688f49be6e2c285f2cf85。13 个文件、2052 个 Web 文件清单、数据库隔离恢复与迁移验证通过，见 evidence/deploy-01/restore4.log",
+      "rollback": "默认关闭，首笔重置前若服务验证失败立即停止，按授权恢复旧程序、配置和代理，保留兼容增量列并复查健康、会话及业务，不恢复密码快照。"
+    },
+    "decisions": {
+      "add-admin-password-reset-link": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "status": "approved",
+          "reference": "确认验收后端 d31ecca2、前端 7259c8c1，继续 Deploy 发布准备吧",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "scope": "512f4fa5237468ec64fe292cf39e5d8e449490203cb8e463f859ea88e055cf8f",
+          "group": "0a6ff01f94eedbe013f2298db2159496c65b66b9a0df09a654755e1e57267227"
+        },
+        "production": {
+          "action": "production",
+          "status": "approved",
+          "date": "2027-01-01",
+          "reference": "确认授权将后端 d31ecca2、前端 7259c8c1 合入各自的 dev 分支，并且在合并后上线",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "scope": "8b0dbb47d547c95f464cd7e1f6fc4bc81b5e88759474870f22632133112ac26e",
+          "group": "b63373f5fae64ddd95132ad62e34f2db9444e296ac000f0799d21d020f644dad"
+        }
+      }
+    },
+    "scopes": {
+      "add-admin-password-reset-link": {
+        "prepare-release": "512f4fa5237468ec64fe292cf39e5d8e449490203cb8e463f859ea88e055cf8f",
+        "production": "8b0dbb47d547c95f464cd7e1f6fc4bc81b5e88759474870f22632133112ac26e"
+      }
+    },
+    "groups": {
+      "prepare-release": "0a6ff01f94eedbe013f2298db2159496c65b66b9a0df09a654755e1e57267227",
+      "production": "b63373f5fae64ddd95132ad62e34f2db9444e296ac000f0799d21d020f644dad"
+    },
+    "accepted": {
+      "releaseId": "5cd3b3c061ec9b04887444518ef7de2cb3b0d55e3fcfa82070b3da0d2f3db5ff",
+      "test": {
+        "run": "6c476e2a88154fd68bd3ea9dcb463b43",
+        "releaseId": "5cd3b3c061ec9b04887444518ef7de2cb3b0d55e3fcfa82070b3da0d2f3db5ff",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/test-runs/admin-reset-0101-03-b-test",
+        "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+        "tree": "4ac3f835740487d0b8e8026a9eeb08872921a2e9"
+      },
+      "reports": {
+        "add-admin-password-reset-link": "7844f4816c7bcd8f6debfee37db2cf354a417bc34a859d7a5406bbb1ec21d0fd"
+      },
+      "facts": {
+        "testRun": "6c476e2a88154fd68bd3ea9dcb463b43",
+        "testCommand": "go test -count=1 -v ./app/user/... ./app/gateway/... ./pkg/resetwire 及 race、resetbrowser、TLS，见 evidence/deploy-prep-01/commands.md",
+        "dependencyLock": "evidence/test-02/b-lock.txt sha256 65ce9606a6065815737fa9ecd1362316d5205731550899b0cb93bb757682294f",
+        "result": "pass",
+        "log": "evidence/deploy-prep-01/commands.md、verify.log 及 test-report.md 中第三轮结果",
+        "report": "test-report.md",
+        "checks": {
+          "add-admin-password-reset-link": {
+            "AC-16.1": "pass",
+            "AC-16.1#01": "pass",
+            "AC-16.1#02": "pass",
+            "AC-16.1#03": "pass",
+            "AC-16.1#04": "pass",
+            "AC-16.1#05": "pass",
+            "AC-16.2": "pass",
+            "AC-16.2#06": "pass",
+            "AC-16.2#07": "pass",
+            "AC-16.2#08": "pass",
+            "AC-16.2#09": "pass",
+            "AC-16.2#10": "pass",
+            "AC-16.2#11": "pass",
+            "AC-16.3": "pass",
+            "AC-16.3#12": "pass",
+            "AC-16.3#13": "pass",
+            "AC-16.3#14": "pass",
+            "AC-16.3#15": "pass",
+            "AC-16.3#16": "pass",
+            "AC-16.3#17": "pass",
+            "AC-16.4": "pass",
+            "AC-16.4#18": "pass",
+            "AC-16.4#19": "pass",
+            "AC-16.4#20": "pass",
+            "AC-16.5": "pass",
+            "AC-16.5#21": "pass",
+            "AC-16.5#22": "pass",
+            "AC-16.5#23": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "0a6ff01f94eedbe013f2298db2159496c65b66b9a0df09a654755e1e57267227",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab",
+        "repo": "QuantLab",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/backend",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "add-admin-password-reset-link": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          },
+          "prod/quantlab.wang/web": {
+            "repoId": "github.com/agoXQ/QuantLab-FE",
+            "repo": "QuantLab-FE",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/web",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "55f8bc8670fa4289889c0b83ea4f431d",
+        "releaseId": "5cd3b3c061ec9b04887444518ef7de2cb3b0d55e3fcfa82070b3da0d2f3db5ff",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/test-runs/admin-reset-0101-03-b-final",
+        "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+        "tree": "4ac3f835740487d0b8e8026a9eeb08872921a2e9"
+      },
+      "guides": {
+        "add-admin-password-reset-link": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "f3f31e6d944f1d25d0e7d1d1ae691c9815a0fba0a99cfefb1666d122d5d04d82"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "reset-d31ecca2-0101-01",
+        "attempt": "reset-d31ecca2-0101-01",
+        "permission": "确认授权将后端 d31ecca2、前端 7259c8c1 合入各自的 dev 分支，并且在合并后上线",
+        "expectedBase": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+        "expectedRevision": "forward-ipo-e675dc23-01",
+        "guard": "mutex",
+        "file": "release/reset-d31ecca2.tar.gz",
+        "artifact": "b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7",
+        "backup": "/opt/quantlab/backups/reset-d31ecca2-0101-01/verified.json SHA256 12aab7232f2c5c0035520b7b88eec860d4e908870a5688f49be6e2c285f2cf85。13 个文件、2052 个 Web 文件清单、数据库隔离恢复与迁移验证通过，见 evidence/deploy-01/restore4.log",
+        "rollback": "默认关闭，首笔重置前若服务验证失败立即停止，按授权恢复旧程序、配置和代理，保留兼容增量列并复查健康、会话及业务，不恢复密码快照。"
+      },
+      "command": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o release/$name ./app/$name 依次构建 user、gateway，并封装九份文件"
+    },
+    "expectedBase": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+    "expectedRevision": "forward-ipo-e675dc23-01",
+    "previous": "d31ecca24af1397c0425de6a2261efa48165fc79",
+    "artifact": "b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7"
+  },
+  "outcome": {
+    "operationId": "reset-d31ecca2-0101-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "reset-d31ecca2-0101-01",
+    "commit": "d31ecca24af1397c0425de6a2261efa48165fc79",
+    "artifact": "b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7",
+    "receipt": "/opt/quantlab/backups/reset-d31ecca2-0101-01/receipt.json SHA256 187d7e77b4841d95260c79901d42ec901ee5be4fe9154ea666e54a1f316f21a4",
+    "proof": "evidence/deploy-01/execute.log 持锁冒烟通过，成功行带时间戳导致本机结束判断异常，确认原回执及线上结果见 confirmed.log、public.sha256 与 health.log，未重发",
+    "smoke": {
+      "add-admin-password-reset-link": "pass"
+    }
+  }
+}

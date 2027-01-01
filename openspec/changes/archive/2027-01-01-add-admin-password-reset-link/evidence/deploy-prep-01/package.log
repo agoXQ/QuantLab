@@ -1,0 +1,17 @@
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK
+app/sqlconsole/go.mod: OK
+app/sqlconsole/go.sum: OK
+go version go1.25.0 darwin/arm64
+release/user: OK
+release/gateway: OK
+deploy/production/nginx.conf: OK
+deploy/production/reset_activate.sql: OK
+deploy/production/reset_grants.sql: OK
+deploy/production/reset_maintenance.sql: OK
+deploy/production/reset_policy.py: OK
+deploy/production/PASSWORD_RESET.md: OK
+app/user/infrastructure/repository/postgres/reset.sql: OK
+b0bcc27382c79201900977d41ab3a7382312a9525918d59dceba82463a27c7e7  release/reset-d31ecca2.tar.gz

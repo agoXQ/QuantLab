@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "web-reset-7259c8c1-0101-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/web",
+    "attempt": "web-reset-7259c8c1-0101-01",
+    "commit": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "artifact": "45d017f529087b80f6d90dc6f6f813a128fdf4c2b990e178397f74df31253bfc",
+    "receipt": "/opt/quantlab/backups/reset-d31ecca2-0101-01/receipt.json SHA256 187d7e77b4841d95260c79901d42ec901ee5be4fe9154ea666e54a1f316f21a4",
+    "proof": "evidence/deploy-01/execute.log 持锁冒烟通过，成功行带时间戳导致本机结束判断异常，确认原回执及线上结果见 confirmed.log、public.sha256 与 health.log，未重发",
+    "smoke": {
+      "add-admin-password-reset-link": "pass"
+    }
+  }
+}

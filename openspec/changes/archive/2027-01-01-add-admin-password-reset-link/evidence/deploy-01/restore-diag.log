@@ -1,0 +1,43 @@
+ALTER SCHEMA ql_console OWNER TO ql_console_owner;
+ALTER FUNCTION public.ql_events(bigint) OWNER TO quantlab;
+ALTER TABLE public.app_user OWNER TO quantlab;
+ALTER SEQUENCE public.app_user_id_seq OWNER TO quantlab;
+ALTER TABLE public.user_follow OWNER TO quantlab;
+ALTER SEQUENCE public.user_follow_id_seq OWNER TO quantlab;
+ALTER TABLE ql_console.instance OWNER TO ql_console_owner;
+ALTER TABLE ql_console.receipt OWNER TO ql_console_owner;
+GRANT USAGE ON SCHEMA public TO sql_ro_user;
+GRANT USAGE ON SCHEMA public TO sql_rw_user;
+GRANT USAGE ON SCHEMA ql_console TO sql_rw_user;
+REVOKE ALL ON FUNCTION public.ql_events(bigint) FROM PUBLIC;
+GRANT ALL ON FUNCTION public.ql_events(bigint) TO ql_monitor;
+GRANT DELETE ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(xmin) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(xmin) ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(ctid) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(ctid) ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(id) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(id),INSERT(id) ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(follower_id) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(follower_id),INSERT(follower_id),UPDATE(follower_id) ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(followee_id) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(followee_id),INSERT(followee_id),UPDATE(followee_id) ON TABLE public.user_follow TO sql_rw_user;
+GRANT SELECT(created_at) ON TABLE public.user_follow TO sql_ro_user;
+GRANT SELECT(created_at),INSERT(created_at),UPDATE(created_at) ON TABLE public.user_follow TO sql_rw_user;
+GRANT USAGE ON SEQUENCE public.user_follow_id_seq TO sql_rw_user;
+GRANT SELECT ON TABLE ql_console.instance TO sql_rw_user;
+GRANT SELECT,INSERT ON TABLE ql_console.receipt TO sql_rw_user;
+3502; 0 0 ACL - SCHEMA public pg_database_owner
+3504; 0 0 ACL - SCHEMA ql_console ql_console_owner
+3505; 0 0 ACL public FUNCTION ql_events(bigint) quantlab
+3507; 0 0 ACL public TABLE user_follow quantlab
+3508; 0 0 ACL public COLUMN user_follow.xmin quantlab
+3509; 0 0 ACL public COLUMN user_follow.ctid quantlab
+3510; 0 0 ACL public COLUMN user_follow.id quantlab
+3511; 0 0 ACL public COLUMN user_follow.follower_id quantlab
+3512; 0 0 ACL public COLUMN user_follow.followee_id quantlab
+3513; 0 0 ACL public COLUMN user_follow.created_at quantlab
+3515; 0 0 ACL public SEQUENCE user_follow_id_seq quantlab
+3516; 0 0 ACL ql_console TABLE instance ql_console_owner
+3517; 0 0 ACL ql_console TABLE receipt ql_console_owner
+3c1a3b2879460b3ccc37d561238b55b297970c080891c80e660df14c592a7831  user.dump

@@ -1,0 +1,14 @@
+2027-01-01 18:39:37 +08 git ls-remote origin refs/heads/dev
+QuantLab 6cb652c93dddaa8dc10d6587426e2d5a6fa9976a
+QuantLab-FE 1977399120d4c0d9ac67a53a9546f9cdfd2c8c24
+18:39:40 +08 只读 SSH 核实运行进程与安装的同名文件一致
+forward-ipo-e675dc23-01/receipt.json 1c4f30d0235adfae3e12c753f5b68dc902e432f4d0d7fb1f4f16279d3b5c64f7
+backtest e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420
+user 19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931
+gateway 206c1cea684f9cfb63f582c919e29adb5f6ffe47dfddf2060c103d07baf9e2a4
+归档 fix-forward-ipo-window/production01、add-admin-sql-console 的进程摘要与上方一致。后端物理回执 e675dc23ce49dedb517b32cf23cb884274a108ee，之后三次提交仅 openspec。非规格树零差异，使用等价生产源码 6cb652c9 进行计划，未将归档提交描述成部署。
+web-panels-19773991-0101-01 current/index.html 和公开首页同为 506cabd80e646c7fe7d3c94e2aa6567343df913f9504b990a1f43a184ed30c83，对应 align-responsive-workspace-panels 发布回执。
+6cb652c93dddaa8dc10d6587426e2d5a6fa9976a Archive responsive panel alignment release 1977399
+5a7f284e221a84f7d550ac9eaad7042bc234badd Archive verified strategy cards and detail release 399d53e5
+f81848c8e9279cb536160b10862a5287cf430f99 Archive verified forward IPO window release and automatic recovery for nine trackers
+git diff --exit-code e675dc23 6cb652c9 excluding openspec = 0

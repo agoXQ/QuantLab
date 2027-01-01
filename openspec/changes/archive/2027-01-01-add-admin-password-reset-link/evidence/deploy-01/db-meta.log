@@ -1,0 +1,55 @@
+2027-01-01T19:46:48+08:00
+755 root root /opt/quantlab/backups
+700 quantlab quantlab /opt/quantlab/config
+644 root root /etc/nginx/conf.d/quantlab.conf
+ql_mcp|f|f|f|f
+ql_breadth_lookup_5c42fd0|f|f|f|f
+ql_chart_reader|f|t|f|f
+ql_chart_refresh|f|t|f|f
+ql_chart_job|f|t|f|f
+ql_monitor|f|f|f|f
+ql_console_owner|f|f|f|f
+sql_ctl|f|f|f|f
+sql_ro_backtest|f|f|f|f
+sql_ro_community|f|f|f|f
+sql_ro_formula|f|f|f|f
+sql_ro_market_data|f|f|f|f
+sql_ro_mcp|f|f|f|f
+sql_ro_notification|f|f|f|f
+sql_ro_platform|f|f|f|f
+sql_ro_portfolio|f|f|f|f
+sql_ro_strategy|f|f|f|f
+sql_rw_backtest|f|f|f|f
+sql_rw_formula|f|f|f|f
+sql_rw_market_data|f|f|f|f
+sql_rw_notification|f|f|f|f
+sql_rw_strategy|f|f|f|f
+sql_ro_training|f|f|f|f
+sql_ro_user|f|f|f|f
+sql_rw_user|f|f|f|f
+none|-1|0
+public|{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,sql_ro_user=U/pg_database_owner,sql_rw_user=U/pg_database_owner}
+plpgsql
+1
+5432 ['sslmode']
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name quantlab.wang www.quantlab.wang;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    root /var/www/quantlab/current;
+    include /etc/quantlab-mcp/public.inc;
+    location / { try_files $uri $uri/ /index.html; }
+    location /assets/ {
+    location ^~ /api/v1/admin/sql {
+        access_log /var/log/nginx/access.log ql_sql;
+        error_log /dev/null crit;
+        add_header Cache-Control "no-store" always;
+    location /api/ {
+    location = /healthz { proxy_pass http://127.0.0.1:8000/healthz; }
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5
+CanReload=yes
+regular empty file /run/quantlab-install.lock
+regular empty file /run/quantlab-release.lock
+regular empty file /run/lock/quantlab-formula-release.lock

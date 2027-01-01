@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/test-01/baseline.log ls-remote dev",
+    "baseProof": "evidence/test-01/baseline.log 生产回执 e675dc23 和进程摘要，至 6cb652c9 的差异仅规格归档，生产代码完全等价"
+  }
+}

@@ -1,0 +1,10 @@
+=== RUN   TestResetBrowser
+=== RUN   TestResetBrowser/success
+=== RUN   TestResetBrowser/lost
+=== RUN   TestResetBrowser/revoke
+--- PASS: TestResetBrowser (10.17s)
+    --- PASS: TestResetBrowser/success (4.14s)
+    --- PASS: TestResetBrowser/lost (3.07s)
+    --- PASS: TestResetBrowser/revoke (2.95s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	11.010s

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "change": "add-admin-password-reset-link",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-password-reset-link",
+          "generation": 1,
+          "base": "5a7f284e221a84f7d550ac9eaad7042bc234badd",
+          "path": "/Users/agoxq/.devflow/worktrees/a12dca1a5859ed74dee1b8d8/QuantLab",
+          "branch": "codex/add-admin-password-reset-link-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-password-reset-link",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-password-reset-link",
+          "generation": 1,
+          "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+          "path": "/Users/agoxq/.devflow/worktrees/3b8fba0d3ad6df82fb797b7e/QuantLab-FE",
+          "branch": "codex/add-admin-password-reset-link-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-password-reset-link",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    }
+  }
+}

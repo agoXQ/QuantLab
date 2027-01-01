@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+    "base": "61fd2330dc190168ce0483348cd9be65402c3ac7",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/deploy-01/sync.log、base.log 和 permissions.log 以及 b-probe.log 和 b-probe2.log",
+    "baseProof": "evidence/deploy-prep-01/archive-base.log 及 doc-diff.log，生产回执 e675dc23 与运行文件实测未变，到 61fd2330 仅归档，排除 openspec 完整差异为空，evidence/deploy-prep-01/confirm.log 再次匹配。evidence/deploy-prep-02/base.log 与原验收基线匹配，evidence/deploy-01/base.log 最新复核"
+  },
+  "verification": {
+    "testRun": "6c476e2a88154fd68bd3ea9dcb463b43",
+    "buildRun": "55f8bc8670fa4289889c0b83ea4f431d",
+    "testCommand": "go test -count=1 -v ./app/user/... ./app/gateway/... ./pkg/resetwire 及 race、resetbrowser、TLS，见 evidence/deploy-prep-01/commands.md",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o release/$name ./app/$name 依次构建 user、gateway，并封装九份文件",
+    "dependencyLock": "evidence/test-02/b-lock.txt sha256 65ce9606a6065815737fa9ecd1362316d5205731550899b0cb93bb757682294f",
+    "result": "pass",
+    "log": "evidence/deploy-prep-01/commands.md、verify.log 及 test-report.md 中第三轮结果",
+    "report": "test-report.md",
+    "checks": {
+      "add-admin-password-reset-link": {
+        "AC-16.1": "pass",
+        "AC-16.1#01": "pass",
+        "AC-16.1#02": "pass",
+        "AC-16.1#03": "pass",
+        "AC-16.1#04": "pass",
+        "AC-16.1#05": "pass",
+        "AC-16.2": "pass",
+        "AC-16.2#06": "pass",
+        "AC-16.2#07": "pass",
+        "AC-16.2#08": "pass",
+        "AC-16.2#09": "pass",
+        "AC-16.2#10": "pass",
+        "AC-16.2#11": "pass",
+        "AC-16.3": "pass",
+        "AC-16.3#12": "pass",
+        "AC-16.3#13": "pass",
+        "AC-16.3#14": "pass",
+        "AC-16.3#15": "pass",
+        "AC-16.3#16": "pass",
+        "AC-16.3#17": "pass",
+        "AC-16.4": "pass",
+        "AC-16.4#18": "pass",
+        "AC-16.4#19": "pass",
+        "AC-16.4#20": "pass",
+        "AC-16.5": "pass",
+        "AC-16.5#21": "pass",
+        "AC-16.5#22": "pass",
+        "AC-16.5#23": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-reset-d31ecca2-0101-03",
+    "permission": "确认授权将后端 d31ecca2、前端 7259c8c1 合入各自的 dev 分支，并且在合并后上线"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "repoId": "github.com/agoXQ/QuantLab",
+  "ref": "refs/heads/dev",
+  "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+  "commit": "412872c7e5e706fd0013d6a33bca0d8f706f06a7",
+  "tree": "7c4ccb44851e483222457b8240bb163cda7ea6d8",
+  "diff": "51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5",
+  "sources": [
+    {
+      "change": "add-admin-password-reset-link",
+      "commit": "412872c7e5e706fd0013d6a33bca0d8f706f06a7",
+      "proof": "evidence/test-01/b-review.log 与 recheck.log，完整暂存差异逐字节等于已复核开发差异，无冲突或额外文件。主干仅新增规格归档或工作台样式，入口保留原有 mobile.css 导入。",
+      "disposition": "included",
+      "source": {
+        "change": "add-admin-password-reset-link",
+        "base": "5a7f284e221a84f7d550ac9eaad7042bc234badd",
+        "commit": "b5bc7adc6c21241e88352da4f9c04daae8d21b5c",
+        "diff": "51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5",
+        "review": "reviewed QuantLab 1 b5bc7adc6c21241e88352da4f9c04daae8d21b5c 51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5 逐项核对基线至唯一提交的48个文件，覆盖User协议生成与会话版本、重置事务、受限代理、部署与隔离测试，无合并提交或无关文件。",
+        "generation": 1
+      },
+      "diff": "51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5"
+    }
+  ],
+  "members": [
+    "add-admin-password-reset-link"
+  ],
+  "designs": {
+    "add-admin-password-reset-link": "0d422430929e5ae78954f2ebef93f6a664683b0c26439d8a34ae70a7f1062ce0"
+  },
+  "dependencies": []
+}

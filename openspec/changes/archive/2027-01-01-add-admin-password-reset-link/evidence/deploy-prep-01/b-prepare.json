@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/deploy-prep-01/base.log 远端 dev 及本轮 fetch",
+    "baseProof": "evidence/test-01/baseline.log 生产回执 e675dc23 和进程摘要，至 6cb652c9 的差异仅规格归档，生产代码完全等价，evidence/test-02/baseline.log 复查一致，evidence/test-02/acceptance-base.log 版本与制品摘要再次核对，evidence/deploy-prep-01/base.log 再次复查"
+  },
+  "verification": {
+    "testRun": "384127746a704f4fa724ee9d47dbeae2",
+    "buildRun": "031c5930a1a94d63ac4f7ec9c29153b1",
+    "testCommand": "go test -count=1 -v ./app/user/... ./app/gateway/... ./pkg/resetwire，另执行 race、resetload、resetbrowser、SQL、真实 TLS 和回退，见 evidence/test-02/commands.md",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w' -o release/$name ./app/$name 依次构建 user、gateway，并封装九份文件",
+    "dependencyLock": "evidence/test-02/b-lock.txt sha256 65ce9606a6065815737fa9ecd1362316d5205731550899b0cb93bb757682294f",
+    "result": "pass",
+    "log": "evidence/test-02/commands.md 含各组日志、复现命令与环境。evidence/test-02/output-verification.log 为制品核验",
+    "report": "test-report.md",
+    "checks": {
+      "add-admin-password-reset-link": {
+        "AC-16.1": "pass",
+        "AC-16.1#01": "pass",
+        "AC-16.1#02": "pass",
+        "AC-16.1#03": "pass",
+        "AC-16.1#04": "pass",
+        "AC-16.1#05": "pass",
+        "AC-16.2": "pass",
+        "AC-16.2#06": "pass",
+        "AC-16.2#07": "pass",
+        "AC-16.2#08": "pass",
+        "AC-16.2#09": "pass",
+        "AC-16.2#10": "pass",
+        "AC-16.2#11": "pass",
+        "AC-16.3": "pass",
+        "AC-16.3#12": "pass",
+        "AC-16.3#13": "pass",
+        "AC-16.3#14": "pass",
+        "AC-16.3#15": "pass",
+        "AC-16.3#16": "pass",
+        "AC-16.3#17": "pass",
+        "AC-16.4": "pass",
+        "AC-16.4#18": "pass",
+        "AC-16.4#19": "pass",
+        "AC-16.4#20": "pass",
+        "AC-16.5": "pass",
+        "AC-16.5#21": "pass",
+        "AC-16.5#22": "pass",
+        "AC-16.5#23": "pass"
+      }
+    }
+  }
+}

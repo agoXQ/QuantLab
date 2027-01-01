@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/test-01/baseline.log ls-remote dev",
+    "baseProof": "evidence/test-01/baseline.log 生产回执 e675dc23 和进程摘要，至 6cb652c9 的差异仅规格归档，生产代码完全等价"
+  },
+  "source": {
+    "change": "add-admin-password-reset-link",
+    "base": "5a7f284e221a84f7d550ac9eaad7042bc234badd",
+    "commit": "b5bc7adc6c21241e88352da4f9c04daae8d21b5c",
+    "diff": "51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5",
+    "review": "reviewed QuantLab 1 b5bc7adc6c21241e88352da4f9c04daae8d21b5c 51dfa6e889117ef4ae5abe3856d0e50b13380c0236752c2c7699559355d7e4d5 逐项核对基线至唯一提交的48个文件，覆盖User协议生成与会话版本、重置事务、受限代理、部署与隔离测试，无合并提交或无关文件。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "34d4723a3a65e95487ec5bc73bbddfcbf158feb5d8c50bfcff151703cb0b8bd7"
+}

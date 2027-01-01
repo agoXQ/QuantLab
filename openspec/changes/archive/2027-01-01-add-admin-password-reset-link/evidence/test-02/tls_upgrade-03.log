@@ -1,0 +1,8 @@
+old schema, 4 users and 4 logins via old Linux User & Gateway, no sv in 8 JWTs PASS
+backup read back, lock timeout leaves no column, double migration, version defaults and disabled state PASS
+new Gateway + legacy User missing CheckSession denies authenticated traffic and issuance PASS
+new User + old Gateway compatible while disabled, old JWT and refresh valid pre-reset PASS
+issued target 4 lookup+issue_ms 78
+issued target 3 lookup+issue_ms 69
+rollback switch: 3 old pairs rejected, bystander and profile, membership, follow and counts preserved, old link never revived PASS
+PASS

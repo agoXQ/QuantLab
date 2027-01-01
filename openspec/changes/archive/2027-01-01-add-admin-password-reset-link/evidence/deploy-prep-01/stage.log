@@ -1,0 +1,18 @@
+v24.11.1
+11.6.2
+ scripts/password-reset-live.browser.mjs | 106 +++++++++++++
+ scripts/password-reset.browser.mjs      | 238 ++++++++++++++++++++++++++++
+ src/App.tsx                             |   1 +
+ src/bootstrap.tsx                       |  10 ++
+ src/components/AppLayout.tsx            |   4 +-
+ src/features/passwordReset/Admin.tsx    | 268 ++++++++++++++++++++++++++++++++
+ src/features/passwordReset/Public.tsx   | 153 ++++++++++++++++++
+ src/features/passwordReset/api.ts       |  88 +++++++++++
+ src/features/passwordReset/reset.css    |  99 ++++++++++++
+ src/main.tsx                            |  27 ++--
+ src/pages/Admin.tsx                     |  74 ++++-----
+ 11 files changed, 1022 insertions(+), 46 deletions(-)
+19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123  -
+4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3  -
+4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3  -
+19bf0bd2507134d5a54eecc472999fd716e24114cd5162ae5ec8bb27d600d123  -

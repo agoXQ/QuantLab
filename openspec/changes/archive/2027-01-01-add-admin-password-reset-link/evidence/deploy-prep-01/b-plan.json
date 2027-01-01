@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "revision": "forward-ipo-e675dc23-01",
+    "mainProof": "evidence/deploy-prep-01/base.log 远端 dev 及本轮 fetch",
+    "baseProof": "evidence/test-01/baseline.log 生产回执 e675dc23 和进程摘要，至 6cb652c9 的差异仅规格归档，生产代码完全等价，evidence/test-02/baseline.log 复查一致，evidence/deploy-prep-01/base.log 再次复查"
+  },
+  "source": {
+    "change": "add-admin-password-reset-link",
+    "base": "5a7f284e221a84f7d550ac9eaad7042bc234badd",
+    "commit": "5cd8575d0c732c4527418aacf3564579655da6dd",
+    "diff": "04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830",
+    "review": "reviewed QuantLab 1 5cd8575d0c732c4527418aacf3564579655da6dd 04bccc608472da9e175575c6ca381180e085d2e1779362300698f855ac934830 完整差异含 b5bc7adc 和 5cd8575d 共 51 个文件，后一次仅在 User 和 Gateway 装配中加入登录凭据日志保护、共享策略和测试，复现脚本及两次结果保留在主仓。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": []
+}
