@@ -36,7 +36,9 @@ type GapExample struct {
 }
 
 type CoverageDetails struct {
-	TradingDigest string `json:"-"`
+	excludedOpening replaydata.OpeningCounts
+	bseFirstDays    map[string]string
+	TradingDigest   string `json:"-"`
 	*pb.CoverageResult
 	SessionsProof *replaydata.Sessions `json:"-"`
 	// These sets can overlap. Research exclusions must remove all missing
@@ -139,8 +141,20 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		}
 	}
 	if verified && len(dates) > 0 {
-		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart)
+		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart, withOpening)
 		if err != nil {
+			return nil, err
+		}
+	}
+	if verified && withOpening && currentVenues(ctx) && len(dates) > 0 && q.DataVersion == "tushare-daily-raw-v1" {
+		if out.SessionsProof == nil {
+			out.SessionsProof = &replaydata.Sessions{}
+		}
+		out.SessionsProof.VenueVersion = venueVersion(ctx)
+		if err = addVenueListings(ctx, tx, q, out); err == errVenueConflict {
+			out.Reason = "IDENTITY_CONFLICT"
+			return out, nil
+		} else if err != nil {
 			return nil, err
 		}
 	}
@@ -168,7 +182,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 				s.Delisting[code] = last
 			}
 		}
-		if len(s.Listing) == 0 && len(s.Delisting) == 0 && len(s.Halts) == 0 && s.History == nil && s.Retired == nil && s.Opening == nil {
+		if s.VenueVersion == 0 && len(s.Listing) == 0 && len(s.Delisting) == 0 && len(s.Halts) == 0 && s.History == nil && s.Retired == nil && s.Opening == nil {
 			out.SessionsProof = nil
 		}
 	}
@@ -186,13 +200,13 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 	if cache != nil && len(q.Codes) >= 1000 && out.SessionsProof != nil {
 		// Future-dated revisions can become visible without a new transaction.
 		err = tx.QueryRowContext(ctx, `select case when pg_is_in_recovery() or exists (
- select 1 from market_ingest.daily_revision where source='daoshare' and dataset in ('trade_cal','stk_limit','suspend_d') and visible_at>now())
+ select 1 from market_ingest.daily_revision where source='daoshare' and dataset in ('trade_cal','stk_limit','suspend_d','stock_basic') and visible_at>now())
  then '' else json_build_array(pg_current_snapshot()::text,pg_postmaster_start_time(),current_database(),current_user,current_schemas(true),current_setting('TimeZone'),current_setting('DateStyle'))::text end`).Scan(&stamp)
 		if err != nil {
 			return nil, err
 		}
 		if stamp != "" {
-			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx))
+			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx)) + sessionScope(ctx)
 			if v != nil {
 				stamp += "/timeline-v1/" + seriesSHA(ctx)
 			}
@@ -249,6 +263,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			return nil, err
 		}
 	}
+	bindOpening(ctx, out, strict)
 	if err = sessionDigest(out); err != nil {
 		return nil, err
 	}
@@ -504,6 +519,9 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 		if first == "" {
 			first = s.Listing[code]
 		}
+		if last == "" && s.VenueVersion >= sessionVersion {
+			last = s.Delisting[code]
+		}
 		halts = s.Halts[code]
 	}
 	for token := range strings.SplitSeq(packed, ";") {
@@ -539,6 +557,11 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 		}
 		day.cell = cell
 	}
+	var before replaydata.OpeningCounts
+	if f.book != nil {
+		before = counts(out.SessionsProof.Opening)
+	}
+	bseFirstDay := out.bseFirstDays[code]
 	hasGap, tradable := false, false
 	for i := range days {
 		d := &days[i]
@@ -557,7 +580,7 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 			}
 			if f.book != nil && dates[i] >= q.Start {
 				price, _, _ := strings.Cut(flags[2:], ",")
-				f.book.observe(out.SessionsProof.Opening, dates[i], code, price)
+				f.book.observe(out.SessionsProof.Opening, dates[i], code, price, bseFirstDay)
 			}
 			d.cell = ""
 		}
@@ -625,6 +648,13 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 		}
 	}
 	if hasGap {
+		if f.book != nil {
+			delta := subtract(counts(out.SessionsProof.Opening), before)
+			out.excludedOpening.Checked += delta.Checked
+			out.excludedOpening.Unknown += delta.Unknown
+			out.excludedOpening.Up += delta.Up
+			out.excludedOpening.Down += delta.Down
+		}
 		out.MissingCodes = append(out.MissingCodes, code)
 	}
 	if tradable {

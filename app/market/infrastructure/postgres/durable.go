@@ -31,7 +31,7 @@ func loadPreview(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, strict 
 	var gen int64
 	err := tx.QueryRowContext(ctx, `select json_build_array(current_user,current_schemas(true),current_setting('TimeZone'),current_setting('DateStyle'))::text,
  (select count(*) from research_years.changes)
- where not exists(select from market_ingest.daily_revision where source='daoshare' and dataset in ('trade_cal','stk_limit','suspend_d') and visible_at>now())
+ where not exists(select from market_ingest.daily_revision where source='daoshare' and dataset in ('trade_cal','stk_limit','suspend_d','stock_basic') and visible_at>now())
  and (select count(*) from pg_trigger where tgname='research_refresh' and tgenabled in ('O','A')
  and tgfoid='research_years.changed()'::regprocedure and tgrelid in ('security'::regclass,'market_bar'::regclass,'trading_calendar'::regclass,
  'market_ingest.daily_revision'::regclass,'market_ingest.daily_revision_row'::regclass,'bao_history_v1.observation'::regclass,'bao_history_v1.listings'::regclass,'bao_history_v1.hs300_pair'::regclass))=8`).Scan(&scope, &gen)
@@ -44,7 +44,7 @@ func loadPreview(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, strict 
 	if sha := seriesSHA(ctx); sha != "" {
 		scope += "/timeline-v1/" + sha
 	}
-	k = cacheToken{fmt.Sprintf("%x", sha256.Sum256([]byte(previewKey("proof-v1/"+scope, q, strict)))), gen}
+	k = cacheToken{fmt.Sprintf("%x", sha256.Sum256([]byte(previewKey("proof-venues/"+scope+sessionScope(ctx), q, strict)))), gen}
 	var raw []byte
 	if e := tx.QueryRowContext(ctx, "select body from research_years.proofs where k=$1 and generation=$2 and saved>now()-interval '24 hours'", k.key, gen).Scan(&raw); e != nil {
 		return k, nil

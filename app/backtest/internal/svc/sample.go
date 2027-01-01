@@ -91,6 +91,7 @@ func VerifyFrozenCoverage(ctx context.Context, db *sql.DB, j *job.BacktestJob) (
 			return false, err
 		}
 	}
+	ctx = market.WithFrozenVenues(ctx, j.Config.Sessions)
 	ctx = replaydata.With(ctx, j.Config.ReplayData)
 	q := Coverage(j)
 	q.Codes = OriginalPool(j)

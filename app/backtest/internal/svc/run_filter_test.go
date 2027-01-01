@@ -118,6 +118,9 @@ func TestDirectFrozenFilter(t *testing.T) {
 		if err = creator(t.Context(), j); err != nil {
 			t.Fatal(err)
 		}
+		if proof := j.Config.Sessions; proof == nil || proof.VenueVersion != 0 || proof.Opening == nil || proof.Opening.Effective != nil {
+			t.Fatal("direct strict job used research-only evidence")
+		}
 		if j.Config.FilterStart != "2026-12-21" || j.Config.SnapshotID == "" || j.ID == 0 {
 			t.Fatal("missing direct evidence")
 		}

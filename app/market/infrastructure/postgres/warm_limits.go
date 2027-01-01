@@ -96,6 +96,12 @@ func (w *warmDay) put(code, raw string) error {
 		return nil
 	}
 	hi, lo, _ := strings.Cut(raw, "|")
+	// A present upper with an absent lower cannot be produced by
+	// compactPrice. Reserve this pair for the exact BSE marker.
+	if bseMarker(hi, lo) {
+		w.pairs[i] = [2]uint64{1, 0}
+		return nil
+	}
 	h, e := compactPrice(hi)
 	if e != nil {
 		return e
@@ -113,5 +119,8 @@ func (w *warmDay) pair(code string) [2]string {
 		return [2]string{}
 	}
 	p := w.pairs[i]
+	if p == [2]uint64{1, 0} {
+		return [2]string{noDailyLimit, noDailyLimit}
+	}
 	return [2]string{expandPrice(p[0]), expandPrice(p[1])}
 }

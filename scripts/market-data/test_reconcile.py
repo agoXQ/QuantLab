@@ -58,3 +58,30 @@ class Rules(unittest.TestCase):
                 return trade
         with self.assertRaisesRegex(ValueError,'duplicate'):
             r.fetch(Source(),'sz.000070',day,day)
+
+class GapBreakdown(unittest.TestCase):
+    def test_reasons_partition(self):
+        full = {'suspend_d': {'suspend_type': 'S'}}
+        cases = [('MISSING', full, 'HALT_UNCONFIRMED'),
+                 ('MISSING', {}, 'NO_OBSERVATION'),
+                 ('CONFLICT', full, 'CONFLICT'),
+                 ('HALT_MATCH', full, 'VERIFIED_HALT'),
+                 ('CONFLICT', {'suspend_d': {'suspend_type':'S','suspend_timing':'10:00'}}, 'INTRADAY'),
+                 ('HALT_OBSERVED', full, 'HALT_UNCONFIRMED')]
+        for verdict, ref, expected in cases:
+            self.assertEqual(r.gap_reason(verdict,ref),expected)
+
+    def test_synthetic_gap_ledger(self):
+        # Deliberately leave 67 sessions without an event. A suspension
+        # revision by itself must never generate a verified halt.
+        from collections import Counter
+        events = {i: {'suspend_d': {'suspend_type':'S'}} for i in range(2994)}
+        counts = Counter(r.gap_reason(r.classify(None,None,events.get(i,{}),None),
+                                      events.get(i,{})) for i in range(3061))
+        self.assertEqual(counts, {'HALT_UNCONFIRMED':2994, 'NO_OBSERVATION':67})
+
+class HaltChain(unittest.TestCase):
+    def test_daily_conflict(self):
+        b = r.parse(halt,'sz.000070')[1]
+        ref = {'suspend_d':{'suspend_type':'S'}, 'daily':{'vol':1}}
+        self.assertEqual(r.check(b,None,ref,D('8.03')), 'CONFLICT')

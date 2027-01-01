@@ -82,26 +82,38 @@ func TestPreparedOpening(t *testing.T) {
 		for len(q.Codes) < n {
 			q.Codes = append(q.Codes, fmt.Sprintf("%06d", len(q.Codes)+1))
 		}
-		t.Run(fmt.Sprint(n), func(t *testing.T) {
-			ctx := context.Background()
-			want, e := market.PreviewInView(ctx, db, tx, q, true)
-			if e != nil {
-				t.Fatal(e)
-			}
-			if !want.Ready || want.SessionsProof.Opening.Up != 1 || want.SessionsProof.Opening.Unknown != 3 {
-				t.Fatalf("bad limit fixture: %+v", want.SessionsProof.Opening)
-			}
-			execFixture(t, tx, "ALTER SEQUENCE day_reads RESTART WITH 1")
-			p, e := Prepare(ctx, db, tx, q, true)
-			if e != nil {
-				t.Fatal(e)
-			}
-			defer p.Close()
-			if !reflect.DeepEqual(p.Coverage, want) {
-				t.Fatalf("opening changed: %+v vs %+v", p.Coverage.SessionsProof.Opening, want.SessionsProof.Opening)
-			}
-			assertReads(t, tx, 4)
-		})
+		for _, mode := range []string{"strict", "research"} {
+			t.Run(fmt.Sprintf("%s/%d", mode, n), func(t *testing.T) {
+				strict := mode == "strict"
+				ctx := t.Context()
+				reference := ctx
+				// The direct reader defaults to the latest venue rules. New
+				// strict jobs still use the pre-rollout version.
+				if strict {
+					reference = market.WithFrozenVenues(ctx, nil)
+				}
+				want, e := market.PreviewInView(reference, db, tx, q, strict)
+				if e != nil {
+					t.Fatal(e)
+				}
+				if !want.Ready || want.SessionsProof.Opening.Up != 1 || want.SessionsProof.Opening.Unknown != 3 {
+					t.Fatalf("bad limit fixture: %+v", want.SessionsProof.Opening)
+				}
+				execFixture(t, tx, "ALTER SEQUENCE day_reads RESTART WITH 1")
+				p, e := Prepare(ctx, db, tx, q, strict)
+				if e != nil {
+					t.Fatal(e)
+				}
+				defer p.Close()
+				if got := p.Coverage.SessionsProof.VenueVersion; (got == 0) != strict || got != want.SessionsProof.VenueVersion {
+					t.Fatalf("venue version: prepared=%d reference=%d", got, want.SessionsProof.VenueVersion)
+				}
+				if !reflect.DeepEqual(p.Coverage, want) {
+					t.Fatalf("opening changed: %+v vs %+v", p.Coverage.SessionsProof.Opening, want.SessionsProof.Opening)
+				}
+				assertReads(t, tx, 4)
+			})
+		}
 	}
 }
 

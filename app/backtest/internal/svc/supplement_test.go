@@ -158,3 +158,50 @@ func TestSupplement(t *testing.T) {
 		t.Error("no factor")
 	}
 }
+
+// An input signed before three-venue coverage has neither VenueVersion nor
+// the retrospective BJ listing. A later market upgrade must not rewrite it.
+func TestFrozenLegacyVenue(t *testing.T) {
+	dsn := os.Getenv("QL_TEST_PG")
+	if dsn == "" {
+		t.Skip("requires a fresh PG")
+	}
+	db, e := sql.Open("postgres", dsn)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	_, e = db.Exec(`create schema market_ingest;
+ create table market_ingest.daily_revision(id bigint,source text,dataset text,trade_date date,visible_at timestamptz,withdrawn boolean);
+ create table market_ingest.daily_revision_row(revision_id bigint,object_code text,payload jsonb);
+ insert into market_ingest.daily_revision values(1,'daoshare','stk_limit','2025-01-03',now(),false);
+ insert into market_ingest.daily_revision_row values(1,'920001.BJ','{"ts_code":"920001.BJ","trade_date":"20250103","up_limit":12,"down_limit":8}');
+ create temp table security(id bigint,stock_code text,exchange text,asset_type text,listing_date date,delisting_date date);
+ create temp table trading_calendar(trade_date date,is_open boolean);
+ create temp table market_bar(stock_code text,trade_date date,period text,data_version text,open_price numeric,high_price numeric,low_price numeric,close_price numeric,volume bigint,amount numeric,adj_factor numeric);
+ insert into security values(1,'920001','BSE','STOCK',null,null);
+ insert into trading_calendar values('2025-01-03',true);
+ insert into market_bar values('920001','2025-01-03','day','tushare-daily-raw-v1',10,10,10,10,100,1000,1)`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Exec("drop schema market_ingest cascade")
+	j := &job.BacktestJob{DataVersion: "tushare-daily-raw-v1", Universe: []string{"920001"}}
+	j.Range.Start = time.Date(2025, 1, 3, 0, 0, 0, 0, time.UTC)
+	j.Range.End = j.Range.Start
+	j.Config.Adjustment = "none"
+	c, e := market.CheckOpeningCoverage(market.WithFrozenVenues(t.Context(), nil), db, Coverage(j))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if c.SessionsProof.Opening.Unknown != 1 {
+		t.Fatal("legacy sample unexpectedly matched BJ")
+	}
+	j.Config.Sessions = c.SessionsProof
+	j.Config.CoverageDigest = c.Fingerprint
+	j.Config.WarmupStart = c.WarmupStart
+	if ok, e := VerifyFrozenCoverage(t.Context(), db, j); e != nil || !ok {
+		t.Fatal("legacy frozen coverage invalidated", e)
+	}
+}

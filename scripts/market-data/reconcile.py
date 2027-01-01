@@ -94,7 +94,7 @@ def check(b,local,ref,previous):
     evt=ref.get('suspend_d',{})
     full=evt.get('suspend_type')=='S' and not evt.get('suspend_timing')
     if not b[6]:
-        if (evt and not full) or (previous is not None and previous!=b[3]):
+        if 'daily' in ref or (evt and not full) or (previous is not None and previous!=b[3]):
             return 'CONFLICT'
         return 'HALT_MATCH' if full and previous is not None else 'HALT_OBSERVED'
     if full:
@@ -117,6 +117,22 @@ def classify(b,local,ref,previous):
     if b is None:
         return 'MISSING' if local is None else 'SOURCE_MISSING'
     return check(b,local,ref,previous)
+
+
+def gap_reason(verdict, ref):
+    """Explain an absent bar without promoting a single-source observation."""
+    event = ref.get('suspend_d', {})
+    if 'ambiguous' in ref:
+        return 'CONFLICT'
+    if event.get('suspend_timing'):
+        return 'INTRADAY'
+    if verdict == 'CONFLICT':
+        return verdict
+    if event.get('suspend_type') == 'S':
+        return 'VERIFIED_HALT' if verdict == 'HALT_MATCH' else 'HALT_UNCONFIRMED'
+    if verdict == 'HALT_OBSERVED':
+        return 'HALT_UNCONFIRMED'
+    return 'NO_OBSERVATION' if verdict == 'MISSING' else verdict
 
 
 def fetch(bs,symbol,start,end):
@@ -198,8 +214,9 @@ def plan(db,start,end,scope,listings,stats):
 
 def revisions(db,start,end,index):
     names=['index_daily','index_daily_major'] if index else ['suspend_d','stock_st','daily']
-    return db.execute("""SELECT DISTINCT ON(dataset,trade_date) dataset,trade_date,id,withdrawn
-          FROM market_ingest.daily_revision
+    return db.execute("""SELECT DISTINCT ON(dataset,trade_date) dataset,trade_date,id,
+          withdrawn OR coalesce(to_jsonb(r)->>'revision_scope','full')!='full'
+          FROM market_ingest.daily_revision r
           WHERE source='daoshare' AND dataset=ANY(%s) AND trade_date BETWEEN %s AND %s
           AND visible_at<=now() ORDER BY dataset,trade_date,visible_at DESC,id DESC""",
           (names,start,end)).fetchall()
@@ -220,7 +237,7 @@ def references(db,symbol,versions,gaps):
     return refs
 
 
-def reconcile(db,symbol,days,bars,versions,write,listing=None):
+def reconcile(db,symbol,days,bars,versions,write,listing=None,details=None):
     index=symbol in INDEX
     if not bars or set(bars).difference(days):
         raise ValueError('unmapped source dates')
@@ -237,7 +254,7 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None):
                     raise ValueError('ambiguous base')
                 local[row[0]]=row[1:]
             prev=db.execute("""SELECT b.close_price FROM public.market_bar b
-                WHERE b.stock_code=%s AND b.period='day' AND b.trade_date=(
+                WHERE b.stock_code=%s AND b.period='day' AND b.close_price>0 AND b.volume>0 AND b.trade_date=(
                 SELECT max(trade_date) FROM public.trading_calendar WHERE is_open AND trade_date<%s)""",
                 (symbol[3:],days[0])).fetchone()
             previous=prev[0] if prev else None
@@ -256,6 +273,11 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None):
             stats[verdict]+=1
             if not index and not base:
                 stats['stock_gaps']+=1
+                reason = gap_reason(verdict, ref)
+                stats[f'gap:{day.year}:{symbol[:2]}:{reason}'] += 1
+                if details is not None:
+                    details.append({'symbol':symbol, 'date':str(day), 'reason':reason,
+                                    'verdict':verdict, 'revisions':ref.get('revision_ids', {})})
             if bar and bar[7]:
                 stats['st_days']+=1
             prices=[str(x) if x is not None else None for x in bar[:6]] if bar else None
@@ -269,7 +291,9 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None):
                 evidence['base_digest']=hashlib.sha256(str(base).encode()).hexdigest()
             if bar and bar[6] is False:
                 evidence['previous_close']=str(previous) if previous is not None else None
-            previous=base[3] if base else (bar[3] if bar and verdict!='CONFLICT' else None)
+            # A missing or unconfirmed day breaks the valuation chain.
+            previous=base[3] if base and base[3] and base[3]>0 and (base[4] or 0)>0 else (
+                bar[3] if verdict=='HALT_MATCH' else None)
             digest=hashlib.sha256(json.dumps([symbol,str(day),prices,status,evidence,verdict],
                                              sort_keys=True,allow_nan=False).encode()).hexdigest()
             if not write or existing.get(day)==digest:
@@ -323,7 +347,10 @@ def run(db,bs,a):
         time.sleep(.15)
         try:
             bars=bounded(40,fetch,bs,s,days[0],days[-1])
-            result=reconcile(db,s,days,bars,versions,a.write,listing.get(s))
+            details = [] if getattr(a,'gap_details',False) else None
+            result=reconcile(db,s,days,bars,versions,a.write,listing.get(s),details)
+            for item in details or ():
+                print('gap',json.dumps(item,sort_keys=True),flush=True)
         except (ValueError,RuntimeError,InvalidOperation) as ex:
             stats['rejected_symbols']+=1
             print('rejected',s,type(ex).__name__,flush=True)
@@ -348,6 +375,7 @@ def main():
     parser.add_argument('end',type=dt.date.fromisoformat)
     parser.add_argument('--offset',type=int,default=0)
     parser.add_argument('--limit',type=int,default=600)
+    parser.add_argument('--gap-details',action='store_true',help='include per-session reconciliation evidence')
     parser.add_argument('--write',action='store_true')
     a=parser.parse_args()
     if not (0<=a.offset and 1<=a.limit<=1000 and 0<=(a.end-a.start).days<=(3660 if a.scope=='index' else 366)):

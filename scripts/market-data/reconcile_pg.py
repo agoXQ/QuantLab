@@ -26,7 +26,21 @@ with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
     assert r.plan(db,day,day,'gaps',{s:(day+r.dt.timedelta(days=1),None)},r.Counter())=={}
     def call(row,write=True):
         return r.reconcile(db,row[1],[day],dict([r.parse(row,row[1])]),ver,write)
-    assert call(halt,False)['HALT_MATCH']==1
+    details = []
+    outcome = r.reconcile(db,s,[day],dict([r.parse(halt,s)]),ver,False,details=details)
+    assert outcome['HALT_MATCH']==1 and outcome['gap:2025:sz:VERIFIED_HALT']==1
+    assert details == [dict(symbol=s,date=str(day),reason='VERIFIED_HALT',
+                            verdict='HALT_MATCH',revisions={'suspend_d':1})]
+    assert db.execute(query).fetchall()==old
+    # An unconfirmed halt cannot anchor a second day, even at the same price.
+    following=day+r.dt.timedelta(days=1)
+    db.execute("insert into public.trading_calendar values (%s,true)",(following,))
+    db.execute("""insert into market_ingest.daily_revision_row values(2,'000070.SZ',
+              '{"ts_code":"000070.SZ","trade_date":"20250709","suspend_type":"S"}')""")
+    observations=dict.fromkeys([day,following],r.parse(halt,s)[1])
+    versions=[('suspend_d',following,2,False)]
+    assert r.reconcile(db,s,[day,following],observations,versions,False)['HALT_OBSERVED']==2
+    assert r.reconcile(db,s,[day,following],observations,ver+versions,False)['HALT_MATCH']==2
     db.execute(r.DDL)
     assert call(halt)['inserted']==1 and call(halt)['inserted']==0
     assert db.execute("select trading,volume,close_price from bao_history_v1.verified_supplement").fetchone()==(False,None,r.D('8.03'))

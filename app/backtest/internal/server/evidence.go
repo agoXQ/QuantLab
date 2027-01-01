@@ -129,10 +129,13 @@ func (x *evidence) summary() fields {
 			p = c.ProjectEvidence()
 		}
 		summarySessions := &replaydata.Sessions{Opening: p.Opening}
-		config["market_data_warnings"] = marketWarnings(summarySessions, c.Adjustment)
+		config["market_data_warnings"] = marketWarnings(summarySessions, c.Adjustment, c.Sample != nil)
 		if p.HasSessions {
 			if p.Opening != nil {
 				config["opening_limits"] = openingFields(p.Opening, p.OpeningDigest)
+				if c.Sample != nil && p.Opening.Effective != nil {
+					config["effective_opening_limits"] = p.Opening.Effective
+				}
 			}
 			config["verified_halt_days"] = p.HaltCount
 			config["listing_boundaries"] = p.ListingCount

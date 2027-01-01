@@ -31,6 +31,7 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	bt "github.com/agoXQ/QuantLab/app/backtest/pb"
 	marketapp "github.com/agoXQ/QuantLab/app/market/application/market"
+	vo "github.com/agoXQ/QuantLab/app/market/domain/valueobject"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 	"github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth"
 	"github.com/agoXQ/QuantLab/app/mcp/interfaces/transport"
@@ -106,12 +107,20 @@ func newServiceBench(t *testing.T) *serviceBench {
 	for i := range codes {
 		codes[i] = fmt.Sprintf("%06d", i+1)
 	}
+	return wireServiceBench(t, db, codes, serviceSource{}, "pre")
+}
+
+type benchSource interface {
+	Resolve(context.Context, int64, int64) (*strategysync.StrategySnapshot, error)
+	LatestDataVersion(context.Context) (string, error)
+}
+
+func wireServiceBench(t *testing.T, db *sql.DB, codes []string, src benchSource, adjustment string) *serviceBench {
 	q := queue.New(8)
-	src := serviceSource{}
 	data := marketdata.NewFromMarketServiceWithBars(marketapp.NewService(marketapp.Dependencies{
-		Calendar: market.NewCalendarRepository(db)}), market.NewMarketBarRepository(db), "pre")
+		Calendar: market.NewCalendarRepository(db)}), market.NewMarketBarRepository(db), vo.Adjustment(adjustment))
 	engine := app.NewService(app.Dependencies{
-		VerifyCoverage: svc.VerifyCoverage(db, "pre", db), OpenFrozen: (frozen.Store{DB: db}).Open,
+		VerifyCoverage: svc.VerifyCoverage(db, adjustment, db), OpenFrozen: (frozen.Store{DB: db}).Open,
 		Jobs: pg.NewJobRepository(db), Orders: pg.NewOrderRepository(db), Trades: pg.NewTradeRepository(db),
 		Portfolios: pg.NewPortfolioRepository(db), Reports: pg.NewReportRepository(db),
 		Explains: pg.NewExplainRepository(db), Executor: newFixture(t).executor,
@@ -121,8 +130,10 @@ func newServiceBench(t *testing.T) *serviceBench {
 	b := &serviceBench{db: db, queue: q, engine: engine}
 	l := bufconn.Listen(1 << 20)
 	g := grpc.NewServer(grpc.UnaryInterceptor(b.unary), grpc.StreamInterceptor(b.stream))
-	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(&svc.ServiceContext{
-		Queue: q, DB: db, MarketDataDB: db, StrategyResolver: src, BacktestSvc: engine}))
+	sc := &svc.ServiceContext{
+		Queue: q, DB: db, MarketDataDB: db, StrategyResolver: src, BacktestSvc: engine}
+	sc.Config.MarketData.Adjustment = adjustment
+	bt.RegisterBacktestServiceServer(g, server.NewBacktestServiceServer(sc))
 	go g.Serve(l)
 	t.Cleanup(g.Stop)
 	conn, err := grpc.NewClient("passthrough:///local", grpc.WithTransportCredentials(insecure.NewCredentials()),

@@ -225,7 +225,8 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 	if cov.TradingDigest != "" {
 		j.Config.ComparisonProof = comparisonProof(j, cov.TradingDigest, q.Start)
 	}
-	if reason == "" && j.Config.SettlementVersion == "cash_v1" && !hasOpeningProof(j.Config.Sessions) {
+	sampled := mode == "research" && j.Config.Sample != nil
+	if reason == "" && j.Config.SettlementVersion == "cash_v1" && !hasOpeningProof(j.Config.Sessions, sampled) {
 		reason = "OPENING_EVIDENCE_MISSING"
 	}
 	if reason == "CALENDAR_GAP" && j.Config.RequiredBars > 0 && j.Config.LookbackBars > j.Config.RequiredBars {
@@ -285,6 +286,9 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		}
 		if o := s.Opening; o != nil {
 			summary["opening_limits"] = openingSummary(o)
+			if sampled {
+				summary["effective_opening_limits"] = openingCounts(o, sampled)
+			}
 		}
 		summary["verified_halt_days"] = s.Count()
 		summary["listing_boundaries"] = len(s.Listing)
@@ -294,7 +298,7 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		summary["index_warning"] = svc.IndexWarning
 		summary["index_reconstruction"] = job.IndexSummary(r.IndexEvidence)
 	}
-	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment)
+	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment, sampled)
 	publicConfig.Sample = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig
@@ -767,6 +771,7 @@ func recheckPreview(ctx context.Context, sc *svc.ServiceContext, j *job.Backtest
 	if err != nil || reason != "" || !r.Ready || r.Digest != j.Config.DependencyDigest || fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
 		return false, err
 	}
+	ctx = market.WithFrozenVenues(ctx, j.Config.Sessions)
 	cov, err := market.PreviewInView(replaydata.With(ctx, candidate.Config.ReplayData), sc.MarketDataDB, view, svc.Coverage(&candidate), j.Config.Sample == nil)
 	if err != nil || cov.Fingerprint != j.Config.CoverageDigest || cov.WarmupStart != j.Config.WarmupStart || fingerprint(cov.SessionsProof) != fingerprint(j.Config.Sessions) {
 		return false, err

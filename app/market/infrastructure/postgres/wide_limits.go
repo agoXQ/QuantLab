@@ -54,6 +54,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 		}
 		return overlayLimits(ctx, tx, q)
 	}
+	// Legacy packed levels have only been verified for Shanghai and Shenzhen.
 	if preview {
 		if b, ok := frozenLimits(ctx, tx, q); ok {
 			return b, nil
@@ -69,7 +70,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
  SELECT DISTINCT ON (trade_date) trade_date,id,withdrawn FROM market_ingest.daily_revision
  WHERE source='daoshare' AND dataset='stk_limit' AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()
  ORDER BY trade_date,visible_at DESC,id DESC),
- names AS MATERIALIZED (SELECT stock_code,stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code FROM security WHERE stock_code=ANY($3))
+ names AS MATERIALIZED (SELECT stock_code,stock_code||`+venueSuffix(ctx, "exchange")+` code FROM security WHERE stock_code=ANY($3))
  SELECT to_char(v.trade_date,'YYYY-MM-DD'),v.id,coalesce(n.stock_code,''),
  CASE WHEN x.payload->>'ts_code'=x.object_code AND x.payload->>'trade_date'=to_char(v.trade_date,'YYYYMMDD')
  AND jsonb_typeof(x.payload->'up_limit')='number' AND jsonb_typeof(x.payload->'down_limit')='number'
@@ -114,7 +115,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 			continue
 		}
 		hi, lo, _ := strings.Cut(raw, "|")
-		d.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+		d.levels[code] = dailyPair(hi, lo)
 	}
 	return book, rows.Err()
 }
@@ -133,7 +134,25 @@ func priceKey(s string) string {
 	}
 	return "000000000000"[len(a):] + a + "." + b
 }
-func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
+
+// BSE XXZTJG/XXDTJG encode no daily price limits as 99999.99/0.
+// Preserve the pair separately from missing data. It is not a tradable
+// boundary and still requires verified listing evidence at observation.
+const noDailyLimit = "BSE_NO_LIMIT"
+
+func bseMarker(hi, lo string) bool {
+	if lo != "0" && !(len(lo) > 2 && strings.HasPrefix(lo, "0.") && strings.TrimRight(lo[2:], "0") == "") {
+		return false
+	}
+	return strings.TrimRight(hi, "0") == "99999.99"
+}
+func dailyPair(hi, lo string) [2]string {
+	if bseMarker(hi, lo) {
+		return [2]string{noDailyLimit, noDailyLimit}
+	}
+	return [2]string{priceKey(hi), priceKey(lo)}
+}
+func (book limitBook) observe(o *replaydata.Opening, day, code, raw, bseFirstDay string) {
 	d := book[day]
 	if d == nil {
 		o.Unknown++
@@ -146,6 +165,14 @@ func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
 	limits := d.pair(code)
 	hi, lo := limits[0], limits[1]
 	v := priceKey(raw)
+	if lo == noDailyLimit {
+		if day == bseFirstDay && v != "" && v <= priceKey("99999.99") {
+			o.Checked++
+		} else {
+			o.Unknown++
+		}
+		return
+	}
 	if lo == "" || hi <= lo || v < lo || v > hi {
 		o.Unknown++
 		return
@@ -189,7 +216,7 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 		return nil, false
 	}
 	replaymetrics.Add(ctx, "supplement_queries", 1)
-	names, e := tx.QueryContext(ctx, `select stock_code,case exchange when 'SSE' then '.SH' else '.SZ' end from security where stock_code=any($1) and exchange in ('SSE','SZSE')`, pq.Array(q.Codes))
+	names, e := tx.QueryContext(ctx, `select stock_code,`+venueSuffix(ctx, "exchange")+` from security where stock_code=any($1) and exchange in ('SSE','SZSE','BSE')`, pq.Array(q.Codes))
 	if e != nil {
 		return nil, false
 	}
@@ -198,6 +225,9 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 	for names.Next() {
 		var code, suffix string
 		if names.Scan(&code, &suffix) != nil || len(code) != 6 {
+			return nil, false
+		}
+		if suffix == ".BJ" {
 			return nil, false
 		}
 		allowed[code+suffix] = code
@@ -277,7 +307,7 @@ func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limi
  count(*) FILTER (WHERE revision_scope='full') OVER (PARTITION BY trade_date ORDER BY visible_at DESC,id DESC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) newer
  FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset='stk_limit'
  AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()),
- names AS (SELECT stock_code,stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code FROM security WHERE stock_code=ANY($3))
+ names AS (SELECT stock_code,stock_code||`+venueSuffix(ctx, "exchange")+` code FROM security WHERE stock_code=ANY($3))
  SELECT to_char(v.trade_date,'YYYY-MM-DD'),v.id,v.revision_scope='partial',v.withdrawn,
  coalesce(x.object_code,''),coalesce(n.stock_code,''),
  CASE WHEN x.payload->>'ts_code'=x.object_code AND x.payload->>'trade_date'=to_char(v.trade_date,'YYYYMMDD')
@@ -318,10 +348,15 @@ func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limi
 			continue
 		}
 		hi, lo, ok := strings.Cut(raw, "|")
-		if !ok || priceKey(lo) == "" || priceKey(hi) <= priceKey(lo) {
+		pair := dailyPair(hi, lo)
+		valid := pair[1] != "" && pair[0] > pair[1]
+		if pair[1] == noDailyLimit {
+			valid = venueVersion(ctx) >= firstDayVersion
+		}
+		if !ok || !valid {
 			return nil, errors.New("invalid limit revision")
 		}
-		d.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+		d.levels[code] = pair
 	}
 	return book, rows.Err()
 }
