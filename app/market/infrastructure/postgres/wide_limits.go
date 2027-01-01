@@ -54,6 +54,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 		}
 		return overlayLimits(ctx, tx, q)
 	}
+	// Legacy packed levels have only been verified for Shanghai and Shenzhen.
 	if preview {
 		if b, ok := frozenLimits(ctx, tx, q); ok {
 			return b, nil
@@ -69,7 +70,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
  SELECT DISTINCT ON (trade_date) trade_date,id,withdrawn FROM market_ingest.daily_revision
  WHERE source='daoshare' AND dataset='stk_limit' AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()
  ORDER BY trade_date,visible_at DESC,id DESC),
- names AS MATERIALIZED (SELECT stock_code,stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code FROM security WHERE stock_code=ANY($3))
+ names AS MATERIALIZED (SELECT stock_code,stock_code||`+venueSuffix(ctx, "exchange")+` code FROM security WHERE stock_code=ANY($3))
  SELECT to_char(v.trade_date,'YYYY-MM-DD'),v.id,coalesce(n.stock_code,''),
  CASE WHEN x.payload->>'ts_code'=x.object_code AND x.payload->>'trade_date'=to_char(v.trade_date,'YYYYMMDD')
  AND jsonb_typeof(x.payload->'up_limit')='number' AND jsonb_typeof(x.payload->'down_limit')='number'
@@ -189,7 +190,7 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 		return nil, false
 	}
 	replaymetrics.Add(ctx, "supplement_queries", 1)
-	names, e := tx.QueryContext(ctx, `select stock_code,case exchange when 'SSE' then '.SH' else '.SZ' end from security where stock_code=any($1) and exchange in ('SSE','SZSE')`, pq.Array(q.Codes))
+	names, e := tx.QueryContext(ctx, `select stock_code,`+venueSuffix(ctx, "exchange")+` from security where stock_code=any($1) and exchange in ('SSE','SZSE','BSE')`, pq.Array(q.Codes))
 	if e != nil {
 		return nil, false
 	}
@@ -198,6 +199,9 @@ func frozenLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limit
 	for names.Next() {
 		var code, suffix string
 		if names.Scan(&code, &suffix) != nil || len(code) != 6 {
+			return nil, false
+		}
+		if suffix == ".BJ" {
 			return nil, false
 		}
 		allowed[code+suffix] = code
@@ -277,7 +281,7 @@ func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limi
  count(*) FILTER (WHERE revision_scope='full') OVER (PARTITION BY trade_date ORDER BY visible_at DESC,id DESC ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) newer
  FROM market_ingest.daily_revision WHERE source='daoshare' AND dataset='stk_limit'
  AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()),
- names AS (SELECT stock_code,stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code FROM security WHERE stock_code=ANY($3))
+ names AS (SELECT stock_code,stock_code||`+venueSuffix(ctx, "exchange")+` code FROM security WHERE stock_code=ANY($3))
  SELECT to_char(v.trade_date,'YYYY-MM-DD'),v.id,v.revision_scope='partial',v.withdrawn,
  coalesce(x.object_code,''),coalesce(n.stock_code,''),
  CASE WHEN x.payload->>'ts_code'=x.object_code AND x.payload->>'trade_date'=to_char(v.trade_date,'YYYYMMDD')

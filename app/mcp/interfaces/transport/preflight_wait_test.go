@@ -197,3 +197,12 @@ func TestPreflightReceiptRevision(t *testing.T) {
 	}
 	poll(current, "current")
 }
+
+func TestOpeningRejectionAudit(t *testing.T) {
+	for reason, want := range map[string]string{"OPENING_EVIDENCE_MISSING": "OPENING_EVIDENCE_MISSING", "private input": "rejected"} {
+		got := previewOutcome(result(object{"reason": reason, "can_submit": false}), "ok")
+		if got != want {
+			t.Errorf("got %s want %s", got, want)
+		}
+	}
+}

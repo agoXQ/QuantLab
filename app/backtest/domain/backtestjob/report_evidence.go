@@ -41,6 +41,10 @@ func (c Config) ProjectEvidence() *ReportEvidence {
 		if o := s.Opening; o != nil {
 			p.OpeningDigest = evidenceDigest(o)
 			p.Opening = &replaydata.Opening{HistorySHA: o.HistorySHA, Checked: o.Checked, Unknown: o.Unknown, Up: o.Up, Down: o.Down}
+			if o.Effective != nil {
+				effective := *o.Effective
+				p.Opening.Effective = &effective
+			}
 		}
 	}
 	if r := c.ReplayData; r != nil && len(r.IndexEvidence) > 0 {

@@ -119,6 +119,22 @@ def classify(b,local,ref,previous):
     return check(b,local,ref,previous)
 
 
+def gap_reason(verdict, ref):
+    """Explain an absent bar without promoting a single-source observation."""
+    event = ref.get('suspend_d', {})
+    if 'ambiguous' in ref:
+        return 'CONFLICT'
+    if event.get('suspend_timing'):
+        return 'INTRADAY'
+    if verdict == 'CONFLICT':
+        return verdict
+    if event.get('suspend_type') == 'S':
+        return 'VERIFIED_HALT' if verdict == 'HALT_MATCH' else 'HALT_UNCONFIRMED'
+    if verdict == 'HALT_OBSERVED':
+        return 'HALT_UNCONFIRMED'
+    return 'NO_OBSERVATION' if verdict == 'MISSING' else verdict
+
+
 def fetch(bs,symbol,start,end):
     fields='date,code,open,high,low,close,volume,amount'
     if symbol not in INDEX:
@@ -220,7 +236,7 @@ def references(db,symbol,versions,gaps):
     return refs
 
 
-def reconcile(db,symbol,days,bars,versions,write,listing=None):
+def reconcile(db,symbol,days,bars,versions,write,listing=None,details=None):
     index=symbol in INDEX
     if not bars or set(bars).difference(days):
         raise ValueError('unmapped source dates')
@@ -256,6 +272,11 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None):
             stats[verdict]+=1
             if not index and not base:
                 stats['stock_gaps']+=1
+                reason = gap_reason(verdict, ref)
+                stats[f'gap:{day.year}:{symbol[:2]}:{reason}'] += 1
+                if details is not None:
+                    details.append({'symbol':symbol, 'date':str(day), 'reason':reason,
+                                    'verdict':verdict, 'revisions':ref.get('revision_ids', {})})
             if bar and bar[7]:
                 stats['st_days']+=1
             prices=[str(x) if x is not None else None for x in bar[:6]] if bar else None
@@ -323,7 +344,10 @@ def run(db,bs,a):
         time.sleep(.15)
         try:
             bars=bounded(40,fetch,bs,s,days[0],days[-1])
-            result=reconcile(db,s,days,bars,versions,a.write,listing.get(s))
+            details = [] if getattr(a,'gap_details',False) else None
+            result=reconcile(db,s,days,bars,versions,a.write,listing.get(s),details)
+            for item in details or ():
+                print('gap',json.dumps(item,sort_keys=True),flush=True)
         except (ValueError,RuntimeError,InvalidOperation) as ex:
             stats['rejected_symbols']+=1
             print('rejected',s,type(ex).__name__,flush=True)
@@ -348,6 +372,7 @@ def main():
     parser.add_argument('end',type=dt.date.fromisoformat)
     parser.add_argument('--offset',type=int,default=0)
     parser.add_argument('--limit',type=int,default=600)
+    parser.add_argument('--gap-details',action='store_true',help='include per-session reconciliation evidence')
     parser.add_argument('--write',action='store_true')
     a=parser.parse_args()
     if not (0<=a.offset and 1<=a.limit<=1000 and 0<=(a.end-a.start).days<=(3660 if a.scope=='index' else 366)):

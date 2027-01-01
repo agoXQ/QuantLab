@@ -285,6 +285,13 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		}
 		if o := s.Opening; o != nil {
 			summary["opening_limits"] = openingSummary(o)
+			if mode == "research" && j.Config.Sample != nil {
+				if o.Effective != nil {
+					summary["effective_opening_limits"] = o.Effective
+				} else {
+					summary["effective_opening_limits"] = replaydata.OpeningCounts{Checked: o.Checked, Unknown: o.Unknown, Up: o.Up, Down: o.Down}
+				}
+			}
 		}
 		summary["verified_halt_days"] = s.Count()
 		summary["listing_boundaries"] = len(s.Listing)
@@ -767,6 +774,7 @@ func recheckPreview(ctx context.Context, sc *svc.ServiceContext, j *job.Backtest
 	if err != nil || reason != "" || !r.Ready || r.Digest != j.Config.DependencyDigest || fingerprint(candidate.Config.ReplayData) != fingerprint(j.Config.ReplayData) {
 		return false, err
 	}
+	ctx = market.WithFrozenVenues(ctx, j.Config.Sessions)
 	cov, err := market.PreviewInView(replaydata.With(ctx, candidate.Config.ReplayData), sc.MarketDataDB, view, svc.Coverage(&candidate), j.Config.Sample == nil)
 	if err != nil || cov.Fingerprint != j.Config.CoverageDigest || cov.WarmupStart != j.Config.WarmupStart || fingerprint(cov.SessionsProof) != fingerprint(j.Config.Sessions) {
 		return false, err

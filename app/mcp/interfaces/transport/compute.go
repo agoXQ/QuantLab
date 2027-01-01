@@ -204,7 +204,9 @@ func (a Access) previewResponse(ctx context.Context, q *bt.ResearchPreview, w *p
 	}
 	if r.Reason != "" {
 		data["next_action"] = map[string]string{
-			"REFERENCE_GAP": "核对引用证券与指数的缺失行情", "REFERENCE_WARMUP_GAP": "检查引用行情预热区间", "NO_COMPLETE_SAMPLE": "当前区间没有可交易的完整样本，调整股票池或日期后重新预检",
+			"OPENING_EVIDENCE_MISSING": "请核对有效股票池的历史开盘价与涨跌停限价，补齐证据后重新预检",
+			"IDENTITY_CONFLICT":        "请核对证券交易所和上市日期，修正冲突后重新预检",
+			"REFERENCE_GAP":            "核对引用证券与指数的缺失行情", "REFERENCE_WARMUP_GAP": "检查引用行情预热区间", "NO_COMPLETE_SAMPLE": "当前区间没有可交易的完整样本，调整股票池或日期后重新预检",
 			"PROFILE_RETIRED": "选择受支持的日线公式版本", "NOT_FOUND": "核对账号、策略和版本",
 			"PLAN_CONFLICT": "移除覆盖参数并核对原版本计划", "FORMULA_INVALID": "检查公式后另存新版本",
 			"DEPENDENCY_UNVERIFIED": "核对公式依赖和历史窗口，当前无法验证",

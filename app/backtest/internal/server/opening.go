@@ -2,10 +2,15 @@ package server
 
 import "github.com/agoXQ/QuantLab/pkg/replaydata"
 
-// Coverage only provides aggregate unknown counts. A partial proof
-// cannot identify which future orders would lack a valid opening limit.
+// An absent proof or a retained bar without limits must block settlement.
 func hasOpeningProof(s *replaydata.Sessions) bool {
-	return s != nil && s.Opening != nil && s.Opening.Checked > 0 && s.Opening.Unknown == 0
+	if s == nil || s.Opening == nil {
+		return false
+	}
+	if e := s.Opening.Effective; e != nil {
+		return e.Checked > 0 && e.Unknown == 0
+	}
+	return s.Opening.Checked > 0 && s.Opening.Unknown == 0
 }
 
 func openingSummary(o *replaydata.Opening) fields {
@@ -24,7 +29,7 @@ func marketWarnings(s *replaydata.Sessions, adjustment string) []string {
 	warnings := []string{"停牌仅按已核实记录处理，未核实的行情缺口不能推定为停牌。"}
 	if s == nil || s.Opening == nil || s.Opening.Checked == 0 {
 		warnings = append(warnings, "未记录有效的历史开盘限价证据，无法确认涨跌停限制覆盖。")
-	} else if s.Opening.Unknown > 0 {
+	} else if !hasOpeningProof(s) {
 		warnings = append(warnings, "部分证券日没有可靠限价，未核实日不推定涨跌停，可能高估成交。")
 	}
 	if adjustment == "none" {

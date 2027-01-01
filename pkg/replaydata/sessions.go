@@ -2,12 +2,14 @@ package replaydata
 
 // Sessions contains only restrictions relevant to the requested date range.
 type Sessions struct {
-	Retired   *Retirement                `json:"retirement,omitempty"`
-	History   *History                   `json:"history,omitempty"`
-	Delisting map[string]string          `json:"delisting,omitempty"`
-	Opening   *Opening                   `json:"opening,omitempty"`
-	Listing   map[string]string          `json:"listing,omitempty"`
-	Halts     map[string]map[string]Halt `json:"halts,omitempty"`
+	VenueVersion    int                        `json:"venue_version,omitempty"`
+	ListingRevision int64                      `json:"listing_revision,omitempty"`
+	Retired         *Retirement                `json:"retirement,omitempty"`
+	History         *History                   `json:"history,omitempty"`
+	Delisting       map[string]string          `json:"delisting,omitempty"`
+	Opening         *Opening                   `json:"opening,omitempty"`
+	Listing         map[string]string          `json:"listing,omitempty"`
+	Halts           map[string]map[string]Halt `json:"halts,omitempty"`
 }
 type Halt struct {
 	ID    int64   `json:"id"`

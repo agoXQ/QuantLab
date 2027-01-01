@@ -30,12 +30,17 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 		return err
 	}
 	o := &replaydata.Opening{}
+	excluded := make(map[string]bool, len(out.MissingCodes))
+	for _, code := range out.MissingCodes {
+		excluded[code] = true
+	}
+	tally := &openingTally{Opening: o, excluded: excluded, removed: &out.excludedOpening}
 	var err error
 	if sink == nil {
 		replaymetrics.Add(ctx, "source_scans", 1)
-		err = readOpening(ctx, tx, o, openingLive, q.Start, q.End, pq.Array(q.Codes), q.DataVersion)
+		err = readOpening(ctx, tx, tally, openingLive, q.Start, q.End, pq.Array(q.Codes), q.DataVersion)
 	} else {
-		err = stagedOpening(ctx, tx, o, q, sink)
+		err = stagedOpening(ctx, tx, tally, q, sink)
 	}
 	if err != nil {
 		return err
@@ -45,6 +50,12 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 	}
 	out.SessionsProof.Opening = o
 	return nil
+}
+
+type openingTally struct {
+	*replaydata.Opening
+	excluded map[string]bool
+	removed  *replaydata.OpeningCounts
 }
 
 // Only the source differs. Keep limit visibility and numeric comparison in PostgreSQL.
@@ -61,7 +72,7 @@ const openingStaged = `
  WHERE b.trade_date BETWEEN $1 AND $2),
 `
 
-func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source string, args ...any) error {
+func readOpening(ctx context.Context, tx *sql.Tx, o *openingTally, source string, args ...any) error {
 	replaymetrics.Add(ctx, "supplement_queries", 1)
 	rows, err := tx.QueryContext(ctx, `
  WITH versions AS MATERIALIZED (
@@ -69,7 +80,7 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source 
  WHERE source='daoshare' AND dataset='stk_limit' AND trade_date BETWEEN $1 AND $2 AND visible_at<=now()
  ORDER BY trade_date,visible_at DESC,id DESC),
  bars AS (
- SELECT b.trade_date,b.stock_code,b.open_price,b.stock_code||case s.exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' end code
+ SELECT b.trade_date,b.stock_code,b.open_price,b.stock_code||`+venueSuffix(ctx, "s.exchange")+` code
 `+source+` evidence AS (
  SELECT b.trade_date,b.stock_code,b.open_price,v.id,
  CASE WHEN x.n=1 AND x.payload->>'ts_code'=b.code AND x.payload->>'trade_date'=to_char(b.trade_date,'YYYYMMDD')
@@ -87,7 +98,8 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source 
  THEN case when open_price=hi then 1 when open_price=lo then -1 else 0 end end hit FROM bounds)
  SELECT to_char(trade_date,'YYYY-MM-DD'),coalesce(id,0),count(hit),count(*)-count(hit),
  array_agg(stock_code ORDER BY stock_code) filter(where hit=1),
- array_agg(stock_code ORDER BY stock_code) filter(where hit=-1)
+ array_agg(stock_code ORDER BY stock_code) filter(where hit=-1),
+ array_agg(stock_code) filter(where hit is not null), array_agg(stock_code) filter(where hit is null)
  FROM hits GROUP BY trade_date,id ORDER BY trade_date`, args...)
 	if err != nil {
 		return err
@@ -98,8 +110,8 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source 
 		var date string
 		var id int64
 		var checked, unknown int
-		var up, down []string
-		if err = rows.Scan(&date, &id, &checked, &unknown, pq.Array(&up), pq.Array(&down)); err != nil {
+		var up, down, valid, invalid []string
+		if err = rows.Scan(&date, &id, &checked, &unknown, pq.Array(&up), pq.Array(&down), pq.Array(&valid), pq.Array(&invalid)); err != nil {
 			return err
 		}
 		if id > 0 {
@@ -108,12 +120,29 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, source 
 			}
 			o.Revisions[date] = id
 		}
+		for _, code := range valid {
+			if o.excluded[code] {
+				o.removed.Checked++
+			}
+		}
+		for _, code := range invalid {
+			if o.excluded[code] {
+				o.removed.Unknown++
+			}
+		}
 		o.Checked += checked
 		o.Unknown += unknown
 		o.Up += len(up)
 		o.Down += len(down)
 		for side, codes := range map[int][]string{1: up, -1: down} {
 			for _, c := range codes {
+				if o.excluded[c] {
+					if side == 1 {
+						o.removed.Up++
+					} else {
+						o.removed.Down++
+					}
+				}
 				if o.Hits == nil {
 					o.Hits = map[string]map[string]int{}
 				}
@@ -140,7 +169,7 @@ type openingRangeRows interface {
 	OpeningPricesBetween(ctx context.Context, first, last int, visit func([]string, []int64, []string) error) error
 }
 
-func stagedOpening(ctx context.Context, tx *sql.Tx, o *replaydata.Opening, q *pb.CoverageRequest, sink CoverageRows) error {
+func stagedOpening(ctx context.Context, tx *sql.Tx, o *openingTally, q *pb.CoverageRequest, sink CoverageRows) error {
 	start, err := time.Parse(time.DateOnly, q.Start)
 	if err != nil {
 		return err

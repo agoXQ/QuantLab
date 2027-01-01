@@ -133,6 +133,9 @@ func (x *evidence) summary() fields {
 		if p.HasSessions {
 			if p.Opening != nil {
 				config["opening_limits"] = openingFields(p.Opening, p.OpeningDigest)
+				if p.Opening.Effective != nil {
+					config["effective_opening_limits"] = p.Opening.Effective
+				}
 			}
 			config["verified_halt_days"] = p.HaltCount
 			config["listing_boundaries"] = p.ListingCount

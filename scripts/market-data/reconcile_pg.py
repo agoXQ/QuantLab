@@ -26,7 +26,12 @@ with psycopg.connect(os.environ['DSN'],autocommit=True) as db:
     assert r.plan(db,day,day,'gaps',{s:(day+r.dt.timedelta(days=1),None)},r.Counter())=={}
     def call(row,write=True):
         return r.reconcile(db,row[1],[day],dict([r.parse(row,row[1])]),ver,write)
-    assert call(halt,False)['HALT_MATCH']==1
+    details = []
+    outcome = r.reconcile(db,s,[day],dict([r.parse(halt,s)]),ver,False,details=details)
+    assert outcome['HALT_MATCH']==1 and outcome['gap:2025:sz:VERIFIED_HALT']==1
+    assert details == [dict(symbol=s,date=str(day),reason='VERIFIED_HALT',
+                            verdict='HALT_MATCH',revisions={'suspend_d':1})]
+    assert db.execute(query).fetchall()==old
     db.execute(r.DDL)
     assert call(halt)['inserted']==1 and call(halt)['inserted']==0
     assert db.execute("select trading,volume,close_price from bao_history_v1.verified_supplement").fetchone()==(False,None,r.D('8.03'))
