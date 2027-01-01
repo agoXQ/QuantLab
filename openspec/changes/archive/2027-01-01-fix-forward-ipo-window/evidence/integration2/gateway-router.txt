@@ -1,0 +1,47 @@
+=== RUN   TestSQLConsoleGateway
+2027/01/01 15:14:46 [sql-console] request_id=35099aeb-cf8f-42d6-8616-9cb41cfd560e action=access status=200 elapsed=572.709µs
+2027/01/01 15:14:46 [sql-console] request_id=129f9c94-314d-42d3-b9f8-a85c579a0938 action=access status=200 elapsed=158.667µs
+2027/01/01 15:14:46 [sql-console] request_id=31c32514-478a-4ccd-9ca3-6e78f511a025 actor=9 action=query status=403 elapsed=143.666µs
+2027/01/01 15:14:46 [sql-console] request_id=f7860bff-4f72-4c36-8d8b-65ef434b5c69 actor=7 action=preview status=403 elapsed=113.5µs
+2027/01/01 15:14:46 [sql-console] request_id=34cede97-7d9d-4d56-8634-0d43cb3b4d09 actor=8 action=preview status=403 elapsed=129.584µs
+2027/01/01 15:14:46 [sql-console] request_id=047aa114-19dd-443c-9b9e-dfa33f759356 actor=8 action=confirm status=403 elapsed=116.75µs
+2027/01/01 15:14:46 [sql-console] request_id=ca2447a5-b8dd-4cac-9c56-2989a9156f60 action=open status=200 elapsed=120.625µs
+2027/01/01 15:14:46 [sql-console] request_id=cf3f4e9b-2f3b-4d2a-a03c-e200f2454195 action=catalog status=200 elapsed=96.167µs
+2027/01/01 15:14:46 [sql-console] request_id=b429bc5f-c4c4-4cd2-9da3-af643d93439d action=query status=200 elapsed=113.792µs
+2027/01/01 15:14:46 [sql-console] request_id=13addf57-1f31-497f-9e36-3d8e9b339429 action=cancel status=200 elapsed=98.584µs
+2027/01/01 15:14:46 [sql-console] request_id=685abdae-eb9f-448a-a293-20c0989a00dc action=status status=200 elapsed=90.459µs
+2027/01/01 15:14:46 [sql-console] request_id=a05a0247-10f1-4408-a58b-af9fd9a3504c action=history status=200 elapsed=87.458µs
+2027/01/01 15:14:46 [sql-console] request_id=561dc92d-2a68-47ce-824e-ec817a4e9e3f action=revoke status=200 elapsed=91.375µs
+2027/01/01 15:14:46 [sql-console] request_id=b143eb28-74d7-4100-ac65-46827ca54a32 actor=7 action=confirm status=403 elapsed=13.167µs
+2027/01/01 15:14:46 [sql-console] request_id=99177a28-20f3-498b-8607-0451545ccd54 actor=7 action=confirm status=403 elapsed=11.417µs
+2027/01/01 15:14:46 [sql-console] request_id=530c9800-e5a4-4aba-a1c0-aa9f83e5060e actor=7 action=confirm status=503 elapsed=10.458µs
+2027/01/01 15:14:46 [sql-console] request_id=4887f459-d5e0-4ec2-8eee-d102358c1bee actor=7 action=confirm status=503 elapsed=11.958µs
+2027/01/01 15:14:46 [sql-console] request_id=08f85bef-4202-4a7a-9985-d1f414ba8322 action=query status=401 elapsed=3.25µs
+2027/01/01 15:14:46 [sql-console] request_id=0fba80fa-babc-48b2-a8bd-d5b0149cdd01 action=query status=401 elapsed=3.375µs
+2027/01/01 15:14:46 [sql-console] request_id=3464cd9f-38bb-443b-88fe-877aa0d3140b action=query status=401 elapsed=10.292µs
+2027/01/01 15:14:46 [sql-console] request_id=5da22120-fd32-4f23-845e-38ec2beef1cc action=query status=401 elapsed=9.792µs
+2027/01/01 15:14:46 [sql-console] request_id=3539ce39-91da-46b9-b330-7c08e998c456 action=query status=401 elapsed=9.125µs
+2027/01/01 15:14:46 [sql-console] request_id=f7ddc6a4-b20e-4736-a6bb-7b850e2693dd action=query status=403 elapsed=2.709µs
+2027/01/01 15:14:46 [sql-console] request_id=0b3a90d4-765c-4ddb-82a3-34efc04a6ca0 action=query status=401 elapsed=2.791µs
+2027/01/01 15:14:46 [sql-console] request_id=a88fc795-fee4-4ec8-8888-a806684cf24e action=query status=403 elapsed=2.208µs
+2027/01/01 15:14:46 [sql-console] request_id=6cf748de-2d94-4781-b7e2-ed27f83b3ea8 action=query status=403 elapsed=2µs
+2027/01/01 15:14:46 [sql-console] request_id=5b824365-4dfa-4fae-8f4d-703e2b4ca13d action=query status=403 elapsed=2.833µs
+2027/01/01 15:14:46 [sql-console] request_id=4eb33be0-63bf-42c3-887f-6be4525d21fc action=query status=403 elapsed=4.375µs
+2027/01/01 15:14:46 [sql-console] request_id=4d86e141-e3da-4c44-bfab-3ff77ff6a44f action=query status=403 elapsed=2.167µs
+2027/01/01 15:14:46 [sql-console] request_id=76a06d01-c214-4ad6-9c3d-47bc1dfe94bd action=query status=403 elapsed=2.208µs
+2027/01/01 15:14:46 [sql-console] request_id=43a2c5c9-89c4-402f-a70d-468eebb4816d action=query status=403 elapsed=2.333µs
+2027/01/01 15:14:46 [sql-console] request_id=6550dd9a-c357-438b-9ea1-d7cb2b7964ad action= status=403 elapsed=1.875µs
+2027/01/01 15:14:46 [sql-console] request_id=3687cb7d-f392-40dc-9efc-0cb0058e5f84 action= status=403 elapsed=1.875µs
+2027/01/01 15:14:46 [sql-console] request_id=0b002bb2-6fcb-4287-b0e4-00d5bef3e4fd action= status=403 elapsed=1.833µs
+2027/01/01 15:14:46 [sql-console] request_id=f3062975-1405-4435-98bf-8f9cd69a2910 actor=7 action=query status=400 elapsed=26.041µs
+2027/01/01 15:14:46 [sql-console] request_id=c3269dc9-20cb-4ea6-84bb-21bfbd1bd9cb actor=7 action=query status=413 elapsed=508.292µs
+2027/01/01 15:14:46 [sql-console] request_id=9c95a97f-be11-49f9-bff1-2d11eb0ea224 action=access status=200 elapsed=5.541µs
+2027/01/01 15:14:46 [sql-console] request_id=0799936a-5dc2-463f-a428-ffa3787183d7 action=confirm status=403 elapsed=3.541µs
+2027/01/01 15:14:46 [gateway] GET /healthz 200 35.166µs
+--- PASS: TestSQLConsoleGateway (0.00s)
+=== RUN   TestSQLConsolePrivateFailures
+--- PASS: TestSQLConsolePrivateFailures (0.00s)
+=== RUN   TestSQLConsoleLogScope
+--- PASS: TestSQLConsoleLogScope (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.512s

@@ -1,0 +1,43 @@
+execution-status 0 merged []
+execution-pre 0 None []
+{"at": "2027-01-01T15:45:02+08:00", "attempt": "forward-ipo-e675dc23-01", "base": "sql-0b46dae-da55eb1-05", "event": "locked", "timers": 14, "units": {"community": 3668212, "formula": 197943, "gateway": 2879090, "market": 1125326, "mcp": 198042, "strategy": 198004}}
+old=e675dc23ce49dedb517b32cf23cb884274a108ee dev=e675dc23ce49dedb517b32cf23cb884274a108ee candidate=e675dc23ce49dedb517b32cf23cb884274a108ee reviewed=e675dc23ce49dedb517b32cf23cb884274a108ee
+old=e675dc23ce49dedb517b32cf23cb884274a108ee dev=e675dc23ce49dedb517b32cf23cb884274a108ee candidate=e675dc23ce49dedb517b32cf23cb884274a108ee reviewed=e675dc23ce49dedb517b32cf23cb884274a108ee
+locked-auth 0 None []
+deployment-ready 0 ready []
+locked-pending 0 pending []
+sent verified artifact
+{"at": "2027-01-01T15:45:10+08:00", "event": "owned", "identity": [64514, 1343921], "path": "/opt/quantlab/backups/forward-ipo-e675dc23-01"}
+{"at": "2027-01-01T15:45:10+08:00", "event": "owned", "identity": [64514, 146223], "path": "/opt/quantlab/.stage-forward-ipo-e675dc23-01"}
+{"at": "2027-01-01T15:45:34+08:00", "event": "owned", "identity": [64514, 146241], "path": "/opt/quantlab/.stage-forward-ipo-e675dc23-01/backtest"}
+{"at": "2027-01-01T15:45:35+08:00", "attempt": "forward-ipo-e675dc23-01", "event": "verified-files", "free": 21439090688, "host": "VM-0-11-ubuntu", "new": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420", "old": "b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247"}
+{"at": "2027-01-01T15:45:38+08:00", "event": "isolated-ready", "id": "6f4fb379e7c528757595894296da5e6284f2077d22d6821ccd6a107bc5741090"}
+{"at": "2027-01-01T15:45:38+08:00", "event": "owned", "identity": [26, 7969782], "path": "/run/forward-ipo-e675dc23-01.env"}
+{"at": "2027-01-01T15:45:38+08:00", "event": "owned", "identity": [26, 7969783], "path": "/run/systemd/system/quantlab@backtest.service.d/zzzzzz-forward-ipo-e675dc23-01.conf"}
+{"at": "2027-01-01T15:45:40+08:00", "event": "active", "pid": 2922900, "sha": "b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247", "worker": false}
+{"at": "2027-01-01T15:45:40+08:00", "counts": [0, 0, 9, 0, 0], "event": "draining"}
+{"at": "2027-01-01T15:45:46+08:00", "counts": [0, 0, 9, 0, 0], "event": "draining"}
+{"at": "2027-01-01T15:45:52+08:00", "counts": [0, 0, 9, 0, 0], "event": "draining"}
+{"at": "2027-01-01T15:45:58+08:00", "counts": [0, 0, 8, 0, 0], "event": "draining"}
+{"at": "2027-01-01T15:46:04+08:00", "counts": [0, 0, 5, 0, 0], "event": "draining"}
+{"at": "2027-01-01T15:46:10+08:00", "event": "drained"}
+{"at": "2027-01-01T15:46:56+08:00", "bytes": 368588998, "event": "archive-readable"}
+{"at": "2027-01-01T15:47:36+08:00", "counts": "11|33|22|11|56|38|372", "event": "restore-tested", "manifest": "ee01728a63bf1bc084ff314ffbd9fdc327338c1a4f096ae1087419042eb65939"}
+{"at": "2027-01-01T15:47:36+08:00", "event": "restore-stopped", "id": "6f4fb379e7c528757595894296da5e6284f2077d22d6821ccd6a107bc5741090"}
+{"at": "2027-01-01T15:47:36+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:47:39+08:00", "event": "replaced", "sha": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420"}
+{"at": "2027-01-01T15:47:40+08:00", "event": "active", "pid": 2925860, "sha": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420", "worker": false}
+{"at": "2027-01-01T15:47:40+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:47:52+08:00", "event": "active", "pid": 2926174, "sha": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420", "worker": true}
+{"at": "2027-01-01T15:47:52+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:48:07+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:48:22+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:48:37+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:48:52+08:00", "changed": 0, "event": "301698", "fills": 36, "missing_fee": 0, "orders": 51, "original": 9, "other": 0, "recovered": 0, "sample": 9, "unexpected": 0, "unique_fills": 36, "waiting": 9}
+{"at": "2027-01-01T15:49:07+08:00", "changed": 0, "event": "301698", "fills": 39, "missing_fee": 0, "orders": 55, "original": 9, "other": 0, "recovered": 5, "sample": 9, "unexpected": 0, "unique_fills": 39, "waiting": 4}
+{"at": "2027-01-01T15:49:22+08:00", "changed": 0, "event": "301698", "fills": 47, "missing_fee": 0, "orders": 55, "original": 9, "other": 0, "recovered": 9, "sample": 9, "unexpected": 0, "unique_fills": 47, "waiting": 0}
+{"at": "2027-01-01T15:49:41+08:00", "changed": 0, "event": "301698", "fills": 47, "missing_fee": 0, "orders": 55, "original": 9, "other": 0, "recovered": 9, "sample": 9, "unexpected": 0, "unique_fills": 47, "waiting": 0}
+{"at": "2027-01-01T15:49:43+08:00", "dashboard": "ok", "event": "verified", "health": "ok", "memory": 745369600, "others_unchanged": true, "pid": 2926174, "ports": [8092, 8093], "seasons": "ok", "timers": 14}
+{"artifact": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420", "at": "2027-01-01T15:49:43+08:00", "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee", "event": "success", "receipt": "1c4f30d0235adfae3e12c753f5b68dc902e432f4d0d7fb1f4f16279d3b5c64f7"}
+{"absent": true, "after": 19779035136, "at": "2027-01-01T15:49:43+08:00", "before": 19705384960, "event": "cleaned"}
+{"at": "2027-01-01T15:49:44+08:00", "current": true, "event": "post-clean", "pid": 2926174}

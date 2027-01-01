@@ -1,0 +1,22 @@
+2027-01-01T15:49:26+08:00
+MainPID=2926174
+NRestarts=0
+MemoryCurrent=772386816
+ waiting | leased | other 
+---------+--------+-------
+       0 |      0 |     0
+(1 row)
+
+checks 9 distinct 9 results {'eligible': 9} gaps 1
+worker_errors 0
+ datname | state | wait_event_type | wait_event | count | elapsed 
+---------+-------+-----------------+------------+-------+---------
+(0 rows)
+
+ width | closed | blocked | leases 
+-------+--------+---------+--------
+    60 |      2 |       0 |      0
+    61 |      5 |       0 |      0
+   120 |      1 |       0 |      0
+   270 |      1 |       0 |      0
+(4 rows)

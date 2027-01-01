@@ -1,0 +1,18 @@
+2027-01-01T15:49:16+08:00
+MainPID=2926174
+NRestarts=0
+MemoryCurrent=777203712
+ waiting | leased | other 
+---------+--------+-------
+       0 |      0 |     0
+(1 row)
+
+checks 9 distinct 9 results {'eligible': 9} gaps 1
+worker_errors 0
+ datname | state | wait_event_type | wait_event | count | elapsed 
+---------+-------+-----------------+------------+-------+---------
+(0 rows)
+
+ERROR:  syntax error at or near "QENDdocker"
+LINE 1: QENDdocker exec -i -e PGOPTIONS='-c default_transaction_read...
+        ^

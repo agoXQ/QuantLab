@@ -1,0 +1,42 @@
+2027-01-01T15:41:40+08:00
+-rw------- 1 root root 0 Dec 14 01:13 /run/lock/quantlab-formula-release.lock
+-rw------- 1 root root 0 Dec 25 23:18 /run/quantlab-install.lock
+-rw-r--r-- 1 root root 0 Dec 25 23:18 /run/quantlab-release.lock
+600 quantlab regular file
+600 quantlab regular file
+/opt/quantlab/backups/sql-web-sql-b95e7d9-dd67624-01
+/opt/quantlab/backups/targets-sql-0b46dae-da55eb1-04
+/opt/quantlab/backups/targets-sql-b95e7d9-dd67624-01
+/opt/quantlab/backups/targets-sql-b95e7d9-dd67624-03
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49141583872 21587120128  70% /
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1671         277         137        1770        1634
+Swap:           4095         551        3544
+ql-restore-filter-6a7984ba-9109c653-04
+ql-restore-filter-6a7984ba-9109c653-03
+ql-restore-filter-6a7984ba-9109c653-02
+ql-restore-filter-6a7984ba-9109c653-01
+[docker-entrypoint.sh] [postgres] map[/var/lib/postgresql/data:{}]
+f
+27
+targets-sql-b95e7d9-dd67624-01
+targets-sql-b95e7d9-dd67624-03
+web-55b5bed-20261215-01
+web-a14b76a-20261215-01
+web-d3555ec-20261215-01
+web-feedback-246c9551-01
+web-market-date-7e7b1b1-01
+web-training-fc4f1ea-01
+quantlab@backtest.service active
+quantlab@billing.service active
+quantlab@community.service active
+quantlab@formula.service active
+quantlab@gateway.service active
+quantlab@market.service active
+quantlab@notification.service active
+quantlab@portfolio.service active
+quantlab@ranking.service active
+quantlab@strategy.service active
+quantlab@training.service active
+quantlab@user.service active

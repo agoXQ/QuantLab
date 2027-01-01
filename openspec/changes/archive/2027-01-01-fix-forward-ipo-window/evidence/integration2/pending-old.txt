@@ -1,0 +1,37 @@
+=== RUN   TestPending301698
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=193.584µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=773.958µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=3.318167ms result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=27.833µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=770.542µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=8.791µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=13.542µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=498.916µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=255.208µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=676µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=2.846917ms result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=1.37775ms result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=593.375µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=203.541µs result=ok
+2027/01/01 15:12:13 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=292ns result=ok
+    upgrade_it_test.go:70: revision=3 prior_days=3 pending=1 filled=0 blocked=301698 live_lease=true
+--- PASS: TestPending301698 (1.85s)
+PASS
+        2.65 real         1.56 user         0.14 sys
+           538476544  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               32652  page reclaims
+                 450  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 142  messages sent
+               45622  messages received
+                 437  signals received
+                 134  voluntary context switches
+                7147  involuntary context switches
+         24976559718  instructions retired
+          6159724068  cycles elapsed
+           512181256  peak memory footprint

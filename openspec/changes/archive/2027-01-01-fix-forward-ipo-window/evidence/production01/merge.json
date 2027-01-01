@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "908bab73387871a15959639c89672a67305393ed",
+    "base": "908bab73387871a15959639c89672a67305393ed",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/production01/before-sync.txt 两仓核对",
+    "baseProof": "evidence/production01/before.txt 与第三轮基线一致"
+  },
+  "verification": {
+    "testRun": "af1aa1aaa52a4536a448e640f70c8542",
+    "buildRun": "3de36c3bd89a43dcaa3f4079f6189b73",
+    "testCommand": "go test -count=1 -json ./app/backtest/... + go vet + race + gateway + PostgreSQL + TestUpgrade301698 + TestPending301698 + scale, evidence/integration3/runbook.txt",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w' -o dist/backtest ./app/backtest",
+    "dependencyLock": "evidence/integration3/test-lock.txt SHA-256 be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+    "result": "pass",
+    "log": "evidence/integration3/commands.txt, retry-new.txt, settlement.txt, pending-new.txt, build.txt",
+    "report": "test-report.md",
+    "checks": {
+      "fix-forward-ipo-window": {
+        "AC-4": "pass",
+        "AC-8": "pass",
+        "AC-9": "pass",
+        "upgrade-301698": "pass",
+        "pending-270": "pass",
+        "forward-http": "pass",
+        "forward-race": "pass",
+        "finite-scale": "pass",
+        "backtest-linux": "pass",
+        "release-baseline": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-forward-ipo-e675dc23-01",
+    "permission": "用户原文“确认授权将 e675dc23 合入 dev，并按上述方案发布至 quantlab.wang 生产环境，异常时按方案回滚。上线后重点验证 301698 导致的 9 条已有跟踪是否全部自动恢复。” 对应 forward-ipo-e675dc23-01，目标 prod/quantlab.wang/backend。 GitHub dev 未保护且 push=true，限 M 到 H 快进。"
+  }
+}

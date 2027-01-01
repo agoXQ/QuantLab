@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "forward-ipo-e675dc23-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "forward-ipo-e675dc23-01",
+    "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+    "artifact": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420",
+    "receipt": "/opt/quantlab/backups/forward-ipo-e675dc23-01/receipt.json SHA-256 1c4f30d0235adfae3e12c753f5b68dc902e432f4d0d7fb1f4f16279d3b5c64f7",
+    "proof": "evidence/production01/operation.log、postcheck.txt、monitor4.txt。锁内原9条恢复9条，两次复核一致，无历史差异，9笔日结和收盘，11笔旧订单成交去重，健康检查通过。",
+    "smoke": {
+      "fix-forward-ipo-window": "pass"
+    }
+  }
+}

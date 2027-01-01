@@ -1,0 +1,12 @@
+go version go1.25.0 darwin/arm64
+REGRESSION_OK
+VET_OK
+RACE_OK
+--- PASS: TestSupplement (0.45s)
+PASS
+--- PASS: TestVerifiedHistorySQL (0.08s)
+PASS
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK

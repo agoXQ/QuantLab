@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+    "base": "908bab73387871a15959639c89672a67305393ed",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/production01/merge-result.txt 与 post-sync.txt",
+    "baseProof": "evidence/production01/post.txt 与 before.txt 版本一致"
+  },
+  "verification": {
+    "testRun": "af1aa1aaa52a4536a448e640f70c8542",
+    "buildRun": "3de36c3bd89a43dcaa3f4079f6189b73",
+    "testCommand": "go test -count=1 -json ./app/backtest/... + go vet + race + gateway + PostgreSQL + TestUpgrade301698 + TestPending301698 + scale, evidence/integration3/runbook.txt",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w' -o dist/backtest ./app/backtest",
+    "dependencyLock": "evidence/integration3/test-lock.txt SHA-256 be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+    "result": "pass",
+    "log": "evidence/integration3/commands.txt, retry-new.txt, settlement.txt, pending-new.txt, build.txt",
+    "report": "test-report.md",
+    "checks": {
+      "fix-forward-ipo-window": {
+        "AC-4": "pass",
+        "AC-8": "pass",
+        "AC-9": "pass",
+        "upgrade-301698": "pass",
+        "pending-270": "pass",
+        "forward-http": "pass",
+        "forward-race": "pass",
+        "finite-scale": "pass",
+        "backtest-linux": "pass",
+        "release-baseline": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "forward-ipo-e675dc23-01",
+    "attempt": "forward-ipo-e675dc23-01",
+    "permission": "仅限 quantlab.wang 的 quantlab@backtest，按 release.md 备份、切换、验证和必要的程序回切。禁止数据回写及整站部署。",
+    "expectedBase": "908bab73387871a15959639c89672a67305393ed",
+    "expectedRevision": "sql-0b46dae-da55eb1-05",
+    "guard": "mutex",
+    "file": "dist/backtest",
+    "artifact": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420",
+    "backup": "生产锁内将当前程序 b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247、配置和单元复制到受限独立备份目录，备份 quantlab_backtest 并回读和隔离恢复核验，未通过停止。详见 release.md。",
+    "rollback": "仅按 release.md 在锁内停止新 worker、核实账本兼容性，原子恢复备份的 backtest、移除本批临时设置并复验。保留已提交结果，数据异常暂停处理并单独确认。"
+  }
+}

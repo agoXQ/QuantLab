@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "f9259212356fda297275a5130b7f457748ba07a5",
+    "base": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/integration2/observed6.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/integration2/observed6.txt 生产网关和 add-admin-sql-console/deploy-0101/delivery.json 摘要一致，production-05.log 已报告发布成功，回测仍为 6a7984ba 的制品。"
+  }
+}

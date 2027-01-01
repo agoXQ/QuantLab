@@ -1,0 +1,382 @@
+=== RUN   TestSQLConsoleGateway
+2027/01/01 15:20:30 [sql-console] request_id=31694536-a103-4f6d-875d-76777d7ff1e5 action=access status=200 elapsed=474.208µs
+2027/01/01 15:20:30 [sql-console] request_id=532ee65d-b04b-453a-a374-382d23b7fdb4 action=access status=200 elapsed=140.417µs
+2027/01/01 15:20:30 [sql-console] request_id=28b6e21d-857a-4ff7-ac22-4a339444c4c6 actor=9 action=query status=403 elapsed=123.541µs
+2027/01/01 15:20:30 [sql-console] request_id=ad711686-6649-44ff-9328-e972aab512a7 actor=7 action=preview status=403 elapsed=117.458µs
+2027/01/01 15:20:30 [sql-console] request_id=0fd448cc-0572-4e68-af69-49fe54e48213 actor=8 action=preview status=403 elapsed=113.542µs
+2027/01/01 15:20:30 [sql-console] request_id=fa1250df-ee02-4d4c-a213-b4b0d4e41ebb actor=8 action=confirm status=403 elapsed=92.583µs
+2027/01/01 15:20:30 [sql-console] request_id=5fe22934-ae72-4d17-98d2-1eb1c1d4ca41 action=open status=200 elapsed=84.709µs
+2027/01/01 15:20:30 [sql-console] request_id=f38bded1-d438-460e-a928-9658f717a297 action=catalog status=200 elapsed=80.875µs
+2027/01/01 15:20:30 [sql-console] request_id=7da98f12-6647-421e-9a49-33f29be5da69 action=query status=200 elapsed=107.5µs
+2027/01/01 15:20:30 [sql-console] request_id=7a72dea7-122a-44ef-9991-49cffa5476fd action=cancel status=200 elapsed=83.333µs
+2027/01/01 15:20:30 [sql-console] request_id=408dba1f-3f06-4c27-9c3b-90af65e564de action=status status=200 elapsed=75.75µs
+2027/01/01 15:20:30 [sql-console] request_id=c6c06200-fcd7-4030-9381-e500efcb960f action=history status=200 elapsed=109.25µs
+2027/01/01 15:20:30 [sql-console] request_id=406f30d5-af6d-4d31-95f5-f74c54007aff action=revoke status=200 elapsed=91.667µs
+2027/01/01 15:20:30 [sql-console] request_id=ef9f24b5-f7ed-4889-a6b0-092187d2a0be actor=7 action=confirm status=403 elapsed=16.291µs
+2027/01/01 15:20:30 [sql-console] request_id=5ac376ae-13a5-4ffa-9755-82fc80677ee2 actor=7 action=confirm status=403 elapsed=16.25µs
+2027/01/01 15:20:30 [sql-console] request_id=228e9604-4ba1-4a4d-b56d-cc43accd5780 actor=7 action=confirm status=503 elapsed=12.25µs
+2027/01/01 15:20:30 [sql-console] request_id=6cd2d18e-1726-40a3-bef7-72715bbdbfe3 actor=7 action=confirm status=503 elapsed=10.167µs
+2027/01/01 15:20:30 [sql-console] request_id=879eaf5d-09fa-49ba-ad29-e9472635cc34 action=query status=401 elapsed=2.958µs
+2027/01/01 15:20:30 [sql-console] request_id=02396987-0d13-463b-bcd8-37825098ff91 action=query status=401 elapsed=2.667µs
+2027/01/01 15:20:30 [sql-console] request_id=1b7defcf-3149-4f4d-8460-2495111e89a1 action=query status=401 elapsed=7µs
+2027/01/01 15:20:30 [sql-console] request_id=1b6b5c5a-2ec7-4591-97d3-81467752d6d1 action=query status=401 elapsed=8.25µs
+2027/01/01 15:20:30 [sql-console] request_id=b1ca1d29-aace-4f49-a362-4a154ec217e5 action=query status=401 elapsed=7.208µs
+2027/01/01 15:20:30 [sql-console] request_id=a0ae7cca-bca4-4d5a-91a8-13f191228914 action=query status=403 elapsed=2.291µs
+2027/01/01 15:20:30 [sql-console] request_id=dac00d4e-56e6-4637-a6fe-6a4c2f37d3d6 action=query status=401 elapsed=2.459µs
+2027/01/01 15:20:30 [sql-console] request_id=4e7f1ad4-374e-4be1-9725-027eb3a0a70e action=query status=403 elapsed=2µs
+2027/01/01 15:20:30 [sql-console] request_id=e91c8507-1987-47aa-b7fe-6c6c2ae10095 action=query status=403 elapsed=1.791µs
+2027/01/01 15:20:30 [sql-console] request_id=e3a1077c-cd1d-4200-b1df-7688d1116a92 action=query status=403 elapsed=3.292µs
+2027/01/01 15:20:30 [sql-console] request_id=5de3420d-67a9-4766-a74a-d4f4a3c28922 action=query status=403 elapsed=1.708µs
+2027/01/01 15:20:30 [sql-console] request_id=1800efe2-0ae2-40f9-b4bf-6c462a2a788f action=query status=403 elapsed=1.875µs
+2027/01/01 15:20:30 [sql-console] request_id=bab62644-4546-4d78-9136-639e77c12018 action=query status=403 elapsed=1.5µs
+2027/01/01 15:20:30 [sql-console] request_id=13a2d9d3-9475-4492-97f3-e933381456ed action=query status=403 elapsed=1.666µs
+2027/01/01 15:20:30 [sql-console] request_id=19728278-b8d5-466c-a3b5-fea44f654b29 action= status=403 elapsed=1.833µs
+2027/01/01 15:20:30 [sql-console] request_id=24b7088c-ae0b-4b40-8ce4-6b90f1471f1e action= status=403 elapsed=1.625µs
+2027/01/01 15:20:30 [sql-console] request_id=cc035bc9-a4a7-48bf-9102-9c8fc348fc6e action= status=403 elapsed=1.417µs
+2027/01/01 15:20:30 [sql-console] request_id=edcd5481-da07-47e5-b1ff-e2a0fa4ad0fc actor=7 action=query status=400 elapsed=21.667µs
+2027/01/01 15:20:30 [sql-console] request_id=f695b8f6-85ab-4f0b-9818-04b811755024 actor=7 action=query status=413 elapsed=94.042µs
+2027/01/01 15:20:30 [sql-console] request_id=d8481d5e-dd80-433b-9897-bf5c30080a51 action=access status=200 elapsed=4.459µs
+2027/01/01 15:20:30 [sql-console] request_id=8350716e-2272-4d82-8072-08cf7aa19b2a action=confirm status=403 elapsed=1.958µs
+2027/01/01 15:20:30 [gateway] GET /healthz 200 29.625µs
+--- PASS: TestSQLConsoleGateway (0.00s)
+=== RUN   TestSQLConsolePrivateFailures
+--- PASS: TestSQLConsolePrivateFailures (0.00s)
+=== RUN   TestSQLConsoleLogScope
+--- PASS: TestSQLConsoleLogScope (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.878s
+=== RUN   TestAccountFormulaRoutesUseAuthenticatedCaller
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+--- PASS: TestAccountFormulaRoutesUseAuthenticatedCaller (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestFormulaCallerUsesAuthenticatedIdentity
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+--- PASS: TestFormulaCallerUsesAuthenticatedIdentity (0.00s)
+=== RUN   TestForwardHTTP
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/forward/preview   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func2 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func3 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func4 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func5 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/stop --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func6 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func7 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/daily --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func8 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func9 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/board --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func10 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/entries/:entry_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func11 (2 handlers)
+[GIN-debug] POST   /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/plan-support --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).planSupport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGet-fm (2 handlers)
+[GIN-debug] PUT    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyUpdate-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyDelete-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreateVersion-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyListVersions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyPublish-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/archive --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyArchive-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/fork --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyFork-fm (2 handlers)
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=94.834µs result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=5.208µs result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=3.792µs result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=61.542µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=17.667µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=478.375µs result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=5.542µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=250ns result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.958µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=2.25µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=486.084µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=8.334µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=3.583µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=277.166µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=5.875µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=709ns result=failed
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.625µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.958µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=282.209µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=754.542µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=9.084µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=2.833µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=537.584µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=726.625µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.7355ms result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=665.208µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=531.583µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=215.708µs result=ok
+2027/01/01 15:20:31 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=83ns result=ok
+--- PASS: TestForwardHTTP (0.04s)
+=== RUN   TestForwardRoutes
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/mcp/consents/:id  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func2 (1 handlers)
+[GIN-debug] POST   /api/v1/mcp/consents/:id/decision --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func3 (1 handlers)
+[GIN-debug] GET    /api/v1/mcp/intents/:id   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func4 (1 handlers)
+[GIN-debug] POST   /api/v1/mcp/intents/:id/decision --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func5 (1 handlers)
+[GIN-debug] GET    /api/v1/mcp/audit         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func6 (1 handlers)
+[GIN-debug] GET    /api/v1/mcp/grants        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func7 (1 handlers)
+[GIN-debug] POST   /api/v1/mcp/grants/:id/revoke --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.mountControl.mountControl.func1.func8 (1 handlers)
+[GIN-debug] GET    /api/v1/mcp/quota         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).mountQuota.func1 (1 handlers)
+[GIN-debug] GET    /api/v1/mcp/quota-admin   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).mountQuota.func3 (2 handlers)
+[GIN-debug] POST   /api/v1/mcp/quota-admin/lookup --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).mountQuota.(*Handler).mountQuota.func4.func5 (2 handlers)
+[GIN-debug] POST   /api/v1/mcp/quota-admin/update --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).mountQuota.(*Handler).mountQuota.func4.func6 (2 handlers)
+[GIN-debug] GET    /api/v1/admin/observability/access --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerOps.func3 (1 handlers)
+[GIN-debug] POST   /api/v1/admin/observability/dashboard --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerOps.func3 (1 handlers)
+[GIN-debug] POST   /api/v1/admin/observability/database --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerOps.func3 (1 handlers)
+[GIN-debug] POST   /api/v1/admin/observability/logs/search --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerOps.func3 (1 handlers)
+[GIN-debug] GET    /api/v1/admin/grafana/access --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerNative.func1 (1 handlers)
+[GIN-debug] POST   /api/v1/admin/grafana/tickets --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerNative.func1 (1 handlers)
+[GIN-debug] POST   /api/v1/admin/grafana/sessions/revoke --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerNative.func1 (1 handlers)
+[GIN-debug] GET    /api/v1/dashboard/metrics --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).dashboardMetrics-fm (1 handlers)
+[GIN-debug] POST   /api/v1/users/register    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userRegister-fm (1 handlers)
+[GIN-debug] POST   /api/v1/users/login       --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userLogin-fm (1 handlers)
+[GIN-debug] POST   /api/v1/users/token/refresh --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userRefreshToken-fm (1 handlers)
+[GIN-debug] POST   /api/v1/users/:id/password --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userChangePassword-fm (1 handlers)
+[GIN-debug] PATCH  /api/v1/users/:id/account --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userUpdateAccount-fm (1 handlers)
+[GIN-debug] GET    /api/v1/users/:id         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userGet-fm (1 handlers)
+[GIN-debug] GET    /api/v1/users/:id/profile --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userProfile-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/users/:id/profile --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userUpdateProfile-fm (1 handlers)
+[GIN-debug] POST   /api/v1/users/:id/follow  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userFollow-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/users/:id/follow  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userUnfollow-fm (1 handlers)
+[GIN-debug] GET    /api/v1/users/:id/followers --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userFollowers-fm (1 handlers)
+[GIN-debug] GET    /api/v1/users/:id/following --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).userFollowing-fm (1 handlers)
+[GIN-debug] POST   /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreate-fm (1 handlers)
+[GIN-debug] GET    /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyList-fm (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/plan-support --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).planSupport-fm (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGet-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyUpdate-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyDelete-fm (1 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreateVersion-fm (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyListVersions-fm (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (1 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyPublish-fm (1 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/archive --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyArchive-fm (1 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/fork --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyFork-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/validate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaValidate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/compile  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaCompile-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/ast      --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaAST-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/explain  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaExplain-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formulas/functions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaListFunctions-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formulas/functions/:name --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaGetFunction-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formulas/examples --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaExamples-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/evaluate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaEvaluate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/screen   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaScreen-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formulas/library  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryList-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/library  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryCreate-fm (1 handlers)
+[GIN-debug] GET    /api/v1/formulas/library/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryGet-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/formulas/library/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryUpdate-fm (1 handlers)
+[GIN-debug] POST   /api/v1/formulas/library/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryPublish-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/formulas/library/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaLibraryDelete-fm (1 handlers)
+[GIN-debug] POST   /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestGet-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCancel-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/hide --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestHide-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/retry --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestRetry-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/compare/:candidate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestComparison-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/report --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestReport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestOrders-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/trades --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestTrades-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/positions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestPositions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/explanations --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestExplanations-fm (2 handlers)
+[GIN-debug] POST   /api/v1/forward/preview   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func2 (1 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func3 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func4 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func5 (1 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/stop --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func6 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func7 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/daily --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func8 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func9 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/board --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func10 (1 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/entries/:entry_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func11 (1 handlers)
+[GIN-debug] POST   /api/v1/trainings         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingCreate-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/batches/:batch_id/opportunities --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingListOpportunities-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/opportunities/:opportunity_id/sessions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingStartSession-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/sessions/:session_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingGetSession-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/active-session --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingGetActiveSession-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/sessions/:session_id/bars --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingListSessionBars-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/sessions/:session_id/chart-context --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingChartContext-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/sessions/:session_id/advance --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingAdvanceStage-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/sessions/:session_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingPlaceOrder-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/sessions/:session_id/complete --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingCompleteSession-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/sessions/:session_id/result --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingGetResult-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/sessions/:session_id/replay --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingGetReplay-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/orders/:order_id/cancel --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingCancelOrder-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/account --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingGetAccount-fm (1 handlers)
+[GIN-debug] POST   /api/v1/trainings/account/reset --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingResetAccount-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/overview --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingOverview-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/records --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingListRecords-fm (1 handlers)
+[GIN-debug] GET    /api/v1/trainings/records/heatmap --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).trainingHeatmap-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/securities/:stock_code --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetSecurity-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/securities --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketListSecurities-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/exchanges --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketListExchanges-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/industries --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketListIndustries-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/bars      --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetBars-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/pattern-bars --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).patternRequest-fm (1 handlers)
+[GIN-debug] POST   /api/v1/markets/pattern-screen --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).patternRequest-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/financials --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetFinancials-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/factors   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetFactors-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/index     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetIndex-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/calendar  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetCalendar-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/versions  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).marketGetVersions-fm (1 handlers)
+[GIN-debug] POST   /api/v1/markets/breadth   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).breadth.func16 (1 handlers)
+[GIN-debug] POST   /api/v1/markets/breadth/details --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).breadth.func17 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/funds     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func18 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/funds/rankings --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func19 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/overview  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func20 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/turnover  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func21 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func22 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func23 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/predictions/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func24 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/prediction/poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).stockPredictionPoll-fm (1 handlers)
+[GIN-debug] POST   /api/v1/markets/quotes/:code/prediction/poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).stockPredictionPoll-fm (1 handlers)
+[GIN-debug] POST   /api/v1/markets/quotes/:code/prediction/share --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).publishStockPrediction-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/sectors   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func25 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/sectors/:code --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func26 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/etfs      --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func27 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/intraday --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func28 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/series --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func29 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/intraday-sessions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func1.func30 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/history --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func12.(*Handler).registerMarketDashboards.func1.func33 (1 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/chart-context --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).chartContext-fm (1 handlers)
+[GIN-debug] GET    /api/v1/markets/etfs/:code/history --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketDashboards.(*Handler).registerMarketDashboards.func12.(*Handler).registerMarketDashboards.func1.func34 (1 handlers)
+[GIN-debug] GET    /api/v1/watchlist         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).researchRoute.func5 (1 handlers)
+[GIN-debug] POST   /api/v1/watchlist/items   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).researchRoute.func6 (1 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/items/:code --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).researchRoute.func7 (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/signals --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).signalRead.(*Handler).researchRoute.func11 (1 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/signals/results --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).signalRead.(*Handler).researchRoute.func12 (1 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/signals --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerMarketResearch.(*Handler).researchRoute.func10 (1 handlers)
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (1 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (1 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (1 handlers)
+[GIN-debug] GET    /api/v1/rankings          --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingList-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/trainings --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingTrainingList-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/trainings/snapshots --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingTrainingSnapshots-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/strategies/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingStrategyRank-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/strategies/:id/history --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingHistory-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/authors/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingAuthorRank-fm (1 handlers)
+[GIN-debug] GET    /api/v1/rankings/snapshots --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).rankingSnapshots-fm (1 handlers)
+[GIN-debug] GET    /api/v1/research/assets   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).researchAssets-fm (1 handlers)
+[GIN-debug] POST   /api/v1/portfolios/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).savePortfolioVersion-fm (1 handlers)
+[GIN-debug] GET    /api/v1/portfolios/:id/versions/:version --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).readPortfolioVersion-fm (1 handlers)
+[GIN-debug] POST   /api/v1/portfolios        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioCreate-fm (1 handlers)
+[GIN-debug] GET    /api/v1/portfolios        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioList-fm (1 handlers)
+[GIN-debug] GET    /api/v1/portfolios/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioGet-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/portfolios/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioUpdate-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/portfolios/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioDelete-fm (1 handlers)
+[GIN-debug] POST   /api/v1/portfolios/:id/items --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioAddItem-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/portfolios/:id/items/:item_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioRemoveItem-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/portfolios/:id/weights --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioUpdateWeights-fm (1 handlers)
+[GIN-debug] POST   /api/v1/portfolios/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioPublish-fm (1 handlers)
+[GIN-debug] GET    /api/v1/portfolios/:id/analytics --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioAnalytics-fm (1 handlers)
+[GIN-debug] GET    /api/v1/portfolios/:id/equity-curve --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).portfolioEquityCurve-fm (1 handlers)
+[GIN-debug] POST   /api/v1/community/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateContent-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityGetContent-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/feed    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFeed-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/reactions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityReactions-fm (1 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityLike-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnlike-fm (1 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFavorite-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnfavorite-fm (1 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateComment-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityListComments-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/community/comments/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityDeleteComment-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/profile --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserProfile-fm (1 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserContents-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/strategies/generate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiGenerateStrategy-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/strategies/:id/explain --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiExplainStrategy-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/strategies/:id/optimize --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiOptimizeStrategy-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/portfolios/generate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiGeneratePortfolio-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/portfolios/:id/optimize --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiOptimizePortfolio-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/backtests/:id/analyze --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiAnalyzeBacktest-fm (1 handlers)
+[GIN-debug] POST   /api/v1/ai/chat           --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiChat-fm (1 handlers)
+[GIN-debug] GET    /api/v1/ai/tasks/:id      --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiGetTask-fm (1 handlers)
+[GIN-debug] GET    /api/v1/ai/reports        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).aiGetReport-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/membership --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingGetMembership-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/membership/purchase --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingPurchaseMembership-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/membership/cancel --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCancelMembership-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/subscriptions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCreateSubscription-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/billing/subscriptions/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCancelSubscription-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/subscriptions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingListSubscriptions-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/orders    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCreateOrder-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/orders/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingGetOrder-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/orders    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingListOrders-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/payments  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCreatePayment-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/payments/webhook --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingPaymentWebhook-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/creators/:id/revenue --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingCreatorRevenue-fm (1 handlers)
+[GIN-debug] POST   /api/v1/billing/settlements --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingRequestSettlement-fm (1 handlers)
+[GIN-debug] GET    /api/v1/billing/settlements --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).billingListSettlements-fm (1 handlers)
+[GIN-debug] GET    /api/v1/notifications     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifList-fm (1 handlers)
+[GIN-debug] GET    /api/v1/notifications/unread-count --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifUnreadCount-fm (1 handlers)
+[GIN-debug] POST   /api/v1/notifications/:id/read --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifMarkRead-fm (1 handlers)
+[GIN-debug] POST   /api/v1/notifications/read-all --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifMarkAllRead-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/notifications/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifDelete-fm (1 handlers)
+[GIN-debug] GET    /api/v1/notifications/preferences --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifGetPreferences-fm (1 handlers)
+[GIN-debug] PUT    /api/v1/notifications/preferences --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifUpdatePreferences-fm (1 handlers)
+[GIN-debug] POST   /api/v1/notifications/subscriptions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifCreateSubscription-fm (1 handlers)
+[GIN-debug] DELETE /api/v1/notifications/subscriptions/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifCancelSubscription-fm (1 handlers)
+[GIN-debug] GET    /api/v1/notifications/subscriptions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).notifListSubscriptions-fm (1 handlers)
+--- PASS: TestForwardRoutes (0.00s)
+=== RUN   TestForwardOff
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+--- PASS: TestForwardOff (0.00s)
+=== RUN   TestStrategyGetRecordsAuthorizedPublicView
+--- PASS: TestStrategyGetRecordsAuthorizedPublicView (0.00s)
+=== RUN   TestForwardPicker
+--- PASS: TestForwardPicker (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.555s
+=== RUN   TestAccessIdentityIncludesVerifiedTokenGeneration
+--- PASS: TestAccessIdentityIncludesVerifiedTokenGeneration (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/token	0.764s

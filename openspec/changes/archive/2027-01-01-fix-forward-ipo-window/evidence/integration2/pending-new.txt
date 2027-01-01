@@ -1,0 +1,25 @@
+=== RUN   TestPending301698
+{"@timestamp":"2027-01-01T15:13:16.549+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.3Mi, TotalAlloc=5.3Mi, Sys=18.6Mi, NumGC=3","level":"stat"}
+2027/01/01 15:13:22 {"event":"forward_window_check","tracking":"852b8273fd7c7573","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2025-11-24","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/2fc7baf2428e41f3b1d51eec2972f7181b77a61a10fce81498fd718715173c4e","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5413,"new":166,"gaps":1,"halted":7,"blocked":0,"items":[{"symbol":"688766.SH","reason":"missing_daily","first":"2025-11-24","dates":["2025-11-26"]}]}
+    upgrade_it_test.go:84: advanced at 1m6.169372625s
+    upgrade_it_test.go:96: revision=4 history unchanged, daily=4 orders=1 fills=1 commission once, inventory and frozen digest checked, open+close events=2
+--- PASS: TestPending301698 (84.20s)
+PASS
+       85.02 real         2.20 user         0.28 sys
+            58343424  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                4144  page reclaims
+                 434  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 547  messages sent
+               57235  messages received
+                2920  signals received
+                1876  voluntary context switches
+               39692  involuntary context switches
+         38854958006  instructions retired
+          9232032492  cycles elapsed
+            32473760  peak memory footprint

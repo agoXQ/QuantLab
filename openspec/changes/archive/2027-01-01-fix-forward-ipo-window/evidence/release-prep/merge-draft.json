@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "908bab73387871a15959639c89672a67305393ed",
+    "base": "908bab73387871a15959639c89672a67305393ed",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/release-prep/sync.txt 与 observed.txt",
+    "baseProof": "evidence/release-prep/observed.txt 与 evidence/integration3/baseline.md，生产服务摘要再次核对一致"
+  },
+  "verification": {
+    "testRun": "af1aa1aaa52a4536a448e640f70c8542",
+    "buildRun": "3de36c3bd89a43dcaa3f4079f6189b73",
+    "testCommand": "go test -count=1 -json ./app/backtest/... + go vet + race + gateway + PostgreSQL + TestUpgrade301698 + TestPending301698 + scale, evidence/integration3/runbook.txt",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w' -o dist/backtest ./app/backtest",
+    "dependencyLock": "evidence/integration3/test-lock.txt SHA-256 be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+    "result": "pass",
+    "log": "evidence/integration3/commands.txt, retry-new.txt, settlement.txt, pending-new.txt, build.txt",
+    "report": "test-report.md",
+    "checks": {
+      "fix-forward-ipo-window": {
+        "AC-4": "pass",
+        "AC-8": "pass",
+        "AC-9": "pass",
+        "upgrade-301698": "pass",
+        "pending-270": "pass",
+        "forward-http": "pass",
+        "forward-race": "pass",
+        "finite-scale": "pass",
+        "backtest-linux": "pass",
+        "release-baseline": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-forward-ipo-e675dc23-01",
+    "permission": "GitHub dev 无保护，当前账户 push=true，预演成功。需用户同意将本整版快进到 dev，按 M 条件写入。"
+  }
+}

@@ -1,0 +1,11 @@
+2027-01-01T15:41:16+08:00
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 quantlab-postgres-monitor:e8a86ea 
+plpgsql
+785 MB
+TimeoutStopUSec=30s
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@backtest.service.d/forward.conf /etc/systemd/system/quantlab@backtest.service.d/mcp.conf /etc/systemd/system/quantlab@backtest.service.d/resources.conf /etc/systemd/system/quantlab@backtest.service.d/retired.conf /etc/systemd/system/quantlab@backtest.service.d/sustain.conf /etc/systemd/system/quantlab@backtest.service.d/zz-retired-v2.conf /etc/systemd/system/quantlab@backtest.service.d/zzz-retired-v3.conf /etc/systemd/system/quantlab@backtest.service.d/zzzz-retired-v4.conf
+/usr/bin/python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'psycopg'

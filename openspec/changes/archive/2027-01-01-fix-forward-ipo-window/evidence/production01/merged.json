@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-forward-ipo-e675dc23-01",
+    "status": "merged",
+    "proof": "evidence/production01/merge-result.txt 推送后 fetch 和 ls-remote 实测一致",
+    "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee"
+  }
+}

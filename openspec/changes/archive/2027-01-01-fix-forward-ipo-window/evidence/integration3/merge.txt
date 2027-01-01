@@ -1,0 +1,18 @@
+908bab73387871a15959639c89672a67305393ed
+7ef9b358f1bc8cf8bda91d5baad36edc2b28d6e9
+ app/backtest/application/forward/window.go       | 123 ++++++++
+ app/backtest/application/forward/window_test.go  | 118 +++++++
+ app/backtest/application/forward/worker.go       |  33 +-
+ app/backtest/domain/forwardwindow/window.go      |  65 ++++
+ app/backtest/domain/forwardwindow/window_test.go |  37 +++
+ app/backtest/internal/svc/finite_catalog.go      | 234 ++++++++++++++
+ app/backtest/internal/svc/finite_checks_test.go  | 376 +++++++++++++++++++++++
+ app/backtest/internal/svc/finite_scale_test.go   | 126 ++++++++
+ app/backtest/internal/svc/finite_window.go       | 242 +++++++++++++++
+ app/backtest/internal/svc/finite_window_test.go  | 144 +++++++++
+ app/backtest/internal/svc/forward.go             |  42 ++-
+ app/backtest/internal/svc/forward_history.go     | 104 +++++--
+ app/backtest/internal/svc/forward_inputs.go      | 229 ++++++++------
+ app/backtest/internal/svc/forward_test.go        |  19 +-
+ 14 files changed, 1757 insertions(+), 135 deletions(-)
+afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677  -

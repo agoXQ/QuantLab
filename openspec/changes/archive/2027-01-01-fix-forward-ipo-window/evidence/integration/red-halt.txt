@@ -1,0 +1,29 @@
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=238.209µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=1.499084ms result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=756.917µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=43.958µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=627.084µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=7.125µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=18.333µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=517.5µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=388.334µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=574.541µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.146042ms result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=594.875µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=502.75µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=246.167µs result=ok
+2027/01/01 15:06:38 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=375ns result=ok
+--- FAIL: TestFiniteGapBeforeHalt (0.25s)
+    finite_checks_test.go:367: width=5 role=0 calls=0 result={Day:2026-12-31 First:2026-12-25 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/4f95ae19da1ae40ce3aa02a965935700a72ae8bc6c627622de020bd28a6ed31f Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=5 role=1 calls=0 result={Day:2026-12-31 First:2026-12-25 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/4f95ae19da1ae40ce3aa02a965935700a72ae8bc6c627622de020bd28a6ed31f Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=5 role=2 calls=0 result={Day:2026-12-31 First:2026-12-25 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/4f95ae19da1ae40ce3aa02a965935700a72ae8bc6c627622de020bd28a6ed31f Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=5 role=4 calls=0 result={Day:2026-12-31 First:2026-12-25 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/4f95ae19da1ae40ce3aa02a965935700a72ae8bc6c627622de020bd28a6ed31f Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=5 role=8 calls=0 result={Day:2026-12-31 First:2026-12-25 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/4f95ae19da1ae40ce3aa02a965935700a72ae8bc6c627622de020bd28a6ed31f Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=150 role=0 calls=0 result={Day:2026-12-31 First:2026-06-05 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/b8127b71f04d29ba228fc2131b84a503fbe3f66d2f4deccf34764d6fbd6a8f1e Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=150 role=1 calls=0 result={Day:2026-12-31 First:2026-06-05 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/b8127b71f04d29ba228fc2131b84a503fbe3f66d2f4deccf34764d6fbd6a8f1e Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=150 role=2 calls=0 result={Day:2026-12-31 First:2026-06-05 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/b8127b71f04d29ba228fc2131b84a503fbe3f66d2f4deccf34764d6fbd6a8f1e Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=150 role=4 calls=0 result={Day:2026-12-31 First:2026-06-05 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/b8127b71f04d29ba228fc2131b84a503fbe3f66d2f4deccf34764d6fbd6a8f1e Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+    finite_checks_test.go:367: width=150 role=8 calls=0 result={Day:2026-12-31 First:2026-06-05 Last:2026-12-31 Source:daily/2026-12-31T15:02:01Z/batches/b8127b71f04d29ba228fc2131b84a503fbe3f66d2f4deccf34764d6fbd6a8f1e Catalog:0 Result:incomplete Checked:0 Eligible:0 New:0 Gaps:0 Halted:0 Blocked:0 Items:[]} err=missing execution input
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.967s
+FAIL

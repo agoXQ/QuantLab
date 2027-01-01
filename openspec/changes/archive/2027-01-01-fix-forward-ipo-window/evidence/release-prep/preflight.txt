@@ -1,0 +1,40 @@
+2027-01-01T15:36:07+08:00
+x86_64
+MainPID=198528
+NRestarts=0
+ExecMainStartTimestamp=Thu 2026-12-31 03:35:46 CST
+MemoryCurrent=698814464
+MemoryHigh=939524096
+MemoryMax=1073741824
+ActiveState=active
+ActiveEnterTimestamp=Thu 2026-12-31 03:35:46 CST
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /proc/198528/exe
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /opt/quantlab/bin/backtest
+755 root:root 73580728 /opt/quantlab/bin/backtest
+LISTEN 0      4096       127.0.0.1:8092       0.0.0.0:*    users:(("backtest",pid=198528,fd=10))              
+LISTEN 0      4096       127.0.0.1:8093       0.0.0.0:*    users:(("backtest",pid=198528,fd=8))               
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49266302976 21462401024  70% /
+/dev/vdb       84358815744 60507095040 19539976192  76% /srv/quantlab-data
+2026-12-28+16:53:45.8033312450 /opt/quantlab/backups/filter-6a7984ba-9109c653-04/backtest
+2026-12-28+16:53:45.8033312450 /opt/quantlab/backups/filter-6a7984ba-9109c653-03/backtest
+2026-12-28+16:53:45.8033312450 /opt/quantlab/backups/filter-6a7984ba-9109c653-02/backtest
+2026-12-28+16:53:45.8033312450 /opt/quantlab/backups/filter-6a7984ba-9109c653-01/backtest
+2026-12-28+16:50:49.0678960530 /opt/quantlab/backups/bt-3172430-20261228-02/backtest
+2026-12-26+00:45:28.3850842050 /opt/quantlab/backups/bt-3172430-20261228-01/backtest
+200 http://127.0.0.1:8000/healthz
+200 http://127.0.0.1/healthz
+200 http://127.0.0.1/api/v1/forward/seasons
+ db_size | jobs | dispatch | leases | wait_leases 
+---------+------+----------+--------+-------------
+ 785 MB  |    0 |        0 |      1 |           1
+(1 row)
+
+ width | planned | waiting | due_close | history_count | overlaps 
+-------+---------+---------+-----------+---------------+----------
+    60 | f       |       2 |         2 |             2 |        0
+    61 | f       |       4 |         4 |             4 |        0
+    61 | t       |       1 |         1 |             0 |        0
+   120 | f       |       1 |         1 |             1 |        0
+   270 | f       |       1 |         1 |             1 |        0
+(5 rows)

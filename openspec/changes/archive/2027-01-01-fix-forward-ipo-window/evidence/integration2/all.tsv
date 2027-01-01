@@ -1,0 +1,842 @@
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardBudget	0
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire	10
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire/calls	0
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire/calls/caller_cancel	0.25
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire/calls/create	3
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire/calls/deadline	10
+pass	github.com/agoXQ/QuantLab/app/backtest	TestForwardWire/calls/preview	3
+pass	github.com/agoXQ/QuantLab/app/backtest	TestResearchTimeout	0
+pass	application/backtest	TestBarIndexReferencesSourceBarsWithoutCopyingValues	0
+pass	application/backtest	TestClosingAfterDelisting	0
+pass	application/backtest	TestCreateLoadsDefaultUniverseFromSecuritySource	0
+pass	application/backtest	TestCycleFromFills	0
+pass	application/backtest	TestDailyMeanShardOwnership	0
+pass	application/backtest	TestDailyMeanShardOwnership/4095	0
+pass	application/backtest	TestDailyMeanShardOwnership/4096	0
+pass	application/backtest	TestDailyMeanShardOwnership/4097	0
+pass	application/backtest	TestDecisionMatch	0
+pass	application/backtest	TestDirectAdmissionRequiresEvidence	0
+pass	application/backtest	TestExecutionDateDuty	0
+pass	application/backtest	TestFirstSessionConsumesRebalancePeriod	0
+pass	application/backtest	TestFlushExplainLogsReleasesPayloadsAfterSuccessfulWrite	0
+pass	application/backtest	TestForwardOpen	0
+pass	application/backtest	TestForwardPlan	0
+pass	application/backtest	TestForwardResumedSchedule	0
+pass	application/backtest	TestForwardSwapAndIdle	0
+pass	application/backtest	TestFrozenHalt	0
+pass	application/backtest	TestFrozenReuse	0
+pass	application/backtest	TestHistoricalSellOnlyDuty	0
+pass	application/backtest	TestHistoryWindows	0
+pass	application/backtest	TestMatchingSnapshotIncludesOnlyRequestedOrders	0
+pass	application/backtest	TestOpeningRestrictions	0
+pass	application/backtest	TestPlanFills	0
+pass	application/backtest	TestPureMarketSplit	0
+pass	application/backtest	TestRankedBuySignalsMatchesFullSort	0.04
+pass	application/backtest	TestRepeatedClosingRead	0
+pass	application/backtest	TestReplayCalendarNormalizesWithoutBars	0
+pass	application/backtest	TestReplayHistoryRetainsPerStockBarsWithoutRetainingWindow	0
+pass	application/backtest	TestReplayPricesDoNotLeakAcrossDaysOrWindows	0
+pass	application/backtest	TestReplayWindowAliasMeter	0
+pass	application/backtest	TestReplayWindowDenseIndexCounters	0.16
+pass	application/backtest	TestReplayWindowExactCapacity	0
+pass	application/backtest	TestReplayWindowHistoryLength	0
+pass	application/backtest	TestReplayWindowIndex	0
+pass	application/backtest	TestReplayWindowPrivateHistoryCapacity	0.01
+pass	application/backtest	TestReplayWindowReference	0.26
+pass	application/backtest	TestReplayWindowShardFailure	0
+pass	application/backtest	TestReplayWindowTemplate	0
+pass	application/backtest	TestRetireZero	0
+pass	application/backtest	TestRetiredBook	0
+pass	application/backtest	TestRetirementMerge	0
+pass	application/backtest	TestSignalsToExplainBoundsDiagnosticPayload	0
+pass	application/backtest	TestSingleFrozenRuleDoesNotBuildSharedCache	0
+pass	application/backtest	TestSplitBeforeAdditionalFill	0
+pass	application/forward	TestAnalysisKeyTracksInputs	0.01
+pass	application/forward	TestCacheBoundaries	0.01
+pass	application/forward	TestCachedOwnershipAndCalendar	0.01
+pass	application/forward	TestCalendarCorrectionBeforeProcessing	0.02
+pass	application/forward	TestCloseBoundaryAndRecheck	0.02
+pass	application/forward	TestClosingMark	0
+pass	application/forward	TestCommonDay	0.02
+pass	application/forward	TestConcurrentCommandAndRollback	0.03
+pass	application/forward	TestEndMustTrade	0.01
+pass	application/forward	TestFillPrecision	0.03
+pass	application/forward	TestForwardBarrier	0.12
+pass	application/forward	TestForwardReasons	0.02
+pass	application/forward	TestForwardReservation	0.04
+pass	application/forward	TestForwardUnavailableStages	0.03
+pass	application/forward	TestFrozenFilterFormats	0
+pass	application/forward	TestLateAndCorrupt	0.02
+pass	application/forward	TestLock	0.02
+pass	application/forward	TestMarkLoad	0.41
+pass	application/forward	TestNoArchiveReader	0.01
+pass	application/forward	TestPlanCompatibility	0
+pass	application/forward	TestPostCloseAtomic	0.03
+pass	application/forward	TestPreparationOutsideTransaction	0.02
+pass	application/forward	TestPrepareReuse	0.02
+pass	application/forward	TestPublicAccess	0.02
+pass	application/forward	TestRanks	0.02
+pass	application/forward	TestRestart	0.04
+pass	application/forward	TestSeason	0.03
+pass	application/forward	TestSeasonChangedDuringPreparation	0.02
+pass	application/forward	TestSeasonGuards	0.02
+pass	application/forward	TestStageLogging	0.02
+pass	application/forward	TestStop	0.03
+pass	application/forward	TestStoppedLease	0.02
+pass	application/forward	TestUnpublishedDaysNotCached	0.01
+pass	application/forward	TestWindowAtomicFailure	0.04
+pass	application/forward	TestWindowLogPages	0
+pass	application/forward	TestWindowRoleSnapshot	0
+pass	application/strategysync	TestBaselineHandler_DedupesSamePublish	0
+pass	application/strategysync	TestBaselineHandler_OnPublished_CreatesAndSubmits	0
+pass	application/strategysync	TestBaselineHandler_OnVersionCreatedIsNoop	0
+pass	application/strategysync	TestBaselineHandler_PicksRangeFromCalendar	0
+pass	application/strategysync	TestBaselineHandler_RejectsEmptyFormula	0
+pass	domain/analysis	TestConstraint	0
+pass	domain/analysis	TestFirstAndSplit	0
+pass	domain/analysis	TestFlatRemovalAndOpen	0
+pass	domain/analysis	TestMissingAssetEvidence	0
+pass	domain/analysis	TestPartialAndOpen	0
+pass	domain/analysis	TestPartialSales	0
+pass	domain/analysis	TestPayoff	0
+pass	domain/analysis	TestResearchFees	0
+pass	domain/analysis	TestResearchSplit	0
+pass	domain/analysis	TestStageYears	0
+pass	domain/analysis	TestWindow	0
+pass	domain/backtestjob	TestDecisionInvalid	0
+pass	domain/backtestjob	TestDecisionSnapshot	0
+pass	domain/backtestjob	TestDefaultConfigUsesTradingMode	0
+pass	domain/backtestjob	TestFailureBoundary	0
+pass	domain/backtestjob	TestLegacyIndexProjection	0
+pass	domain/backtestjob	TestSnapshotBindingSurvivesQueue	0
+pass	domain/backtestjob	TestStampDutySnapshot	0
+pass	domain/backtestjob	TestStateMachine	0
+pass	domain/backtestjob	TestStateMachine/cancel_running	0
+pass	domain/backtestjob	TestStateMachine/cancel_terminal_job_is_rejected	0
+pass	domain/backtestjob	TestStateMachine/completed_job_re-queue_is_rejected	0
+pass	domain/backtestjob	TestStateMachine/created_->_queued	0
+pass	domain/backtestjob	TestStateMachine/failed_job_can_be_re-queued_for_retry	0
+pass	domain/backtestjob	TestStateMachine/queued_->_running_->_completed	0
+pass	domain/backtestjob	TestStateMachine/re-queue_clears_previous_attempt_timestamps	0
+pass	domain/backtestjob	TestStateMachine/running_job_re-queue_is_rejected	0
+pass	domain/decision	TestBudget	0
+pass	domain/decision	TestPriority	0
+pass	domain/decision	TestSchedule	0
+pass	domain/forwardwindow	TestClassify	0
+pass	domain/forwardwindow	TestClassify/N	0
+pass	domain/forwardwindow	TestClassify/N+1	0
+pass	domain/forwardwindow	TestClassify/N-1	0
+pass	domain/forwardwindow	TestClassify/acquired	0
+pass	domain/forwardwindow	TestClassify/equity	0
+pass	domain/forwardwindow	TestClassify/future	0
+pass	domain/forwardwindow	TestClassify/halt	0
+pass	domain/forwardwindow	TestClassify/held	0
+pass	domain/forwardwindow	TestClassify/missing_first	0
+pass	domain/forwardwindow	TestClassify/pending	0
+pass	domain/forwardwindow	TestClassify/required_new	0
+pass	domain/forwardwindow	TestClassify/unknown	0
+pass	domain/portfolio	TestImpossibleQuote	0
+pass	domain/portfolio	TestLotBoundaries	0
+pass	domain/portfolio	TestOpeningRollback	0
+pass	domain/portfolio	TestOpeningSequence	0
+pass	domain/portfolio	TestReservedSlot	0
+pass	domain/portfolio	TestSnapshotStableAcrossMapIterations	0
+pass	infrastructure/frozen	TestBoundedGobScratch	0
+pass	infrastructure/frozen	TestCacheBudgetConcurrent	0
+pass	infrastructure/frozen	TestDaySpoolChecksAndCleanup	0
+pass	infrastructure/frozen	TestDecodeMovement	0
+pass	infrastructure/frozen	TestDecodeStats	0
+pass	infrastructure/frozen	TestFrozenCashInputs	0
+pass	infrastructure/frozen	TestFrozenReplayWindowCapability	0
+pass	infrastructure/frozen	TestPhaseOneFrozenRules	0
+pass	infrastructure/frozen	TestReaderWindowOwnership	0
+pass	infrastructure/frozen	TestRunFilterProof	0
+pass	infrastructure/frozen	TestSegmentAdmission	0.01
+pass	infrastructure/frozen	TestSegmentAdmission/busy	0
+pass	infrastructure/frozen	TestSegmentAdmission/disabled	0
+pass	infrastructure/frozen	TestSegmentAdmission/duplicate	0
+pass	infrastructure/frozen	TestSegmentAdmission/empty	0
+pass	infrastructure/frozen	TestSegmentAdmission/exact	0
+pass	infrastructure/frozen	TestSegmentAdmission/four	0
+pass	infrastructure/frozen	TestSegmentAdmission/notOwner	0
+pass	infrastructure/frozen	TestSegmentAdmission/one	0
+pass	infrastructure/frozen	TestSegmentAdmission/pool	0
+pass	infrastructure/frozen	TestSegmentAdmission/reordered	0
+pass	infrastructure/frozen	TestSegmentAdmission/short	0
+pass	infrastructure/frozen	TestSegmentAdmission/slow	0
+pass	infrastructure/frozen	TestSegmentAdmission/subset	0
+pass	infrastructure/frozen	TestSegmentAdmission/three	0
+pass	infrastructure/frozen	TestSegmentAdmission/two	0
+pass	infrastructure/frozen	TestSegmentAdmission/warmup	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback	0.01
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/changed	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/crossPage	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/disabled	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/mixed	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/reverse	0
+pass	infrastructure/frozen	TestSegmentCarryAndFallback/split	0
+pass	infrastructure/frozen	TestSegmentCharge	0
+pass	infrastructure/frozen	TestSegmentConcurrentBudget	0
+pass	infrastructure/frozen	TestSegmentDecodeCounters	0
+pass	infrastructure/frozen	TestSegmentDirectFallback	0
+pass	infrastructure/frozen	TestSegmentDirectFallback/mixed	0
+pass	infrastructure/frozen	TestSegmentDirectFallback/reverse	0
+pass	infrastructure/frozen	TestSegmentDirectFallback/split	0
+pass	infrastructure/frozen	TestSegmentFailures	0
+pass	infrastructure/frozen	TestSegmentFailures/cancelBeforeEOF	0
+pass	infrastructure/frozen	TestSegmentFailures/cancelDuringDrain	0
+pass	infrastructure/frozen	TestSegmentFailures/checksum	0
+pass	infrastructure/frozen	TestSegmentFailures/digest	0
+pass	infrastructure/frozen	TestSegmentFailures/missing	0
+pass	infrastructure/frozen	TestSegmentMerge	0
+pass	infrastructure/frozen	TestSegmentMixedSpare	0.01
+pass	infrastructure/frozen	TestSegmentSparseAndScratch	0
+pass	infrastructure/frozen	TestSegmentStreamClose	0
+pass	infrastructure/frozen	TestSpareIncludedUntilEndWindow	0
+pass	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused	0
+pass	infrastructure/frozen	TestWindowInvalidDigestAndInterruptedRead	0
+pass	infrastructure/marketdata	TestBasicDatasetBacktestAdjustmentGuard	0
+pass	infrastructure/marketdata	TestBoundedRangeCopy	0
+pass	infrastructure/marketdata	TestDailyWindowOptIn	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/1	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/127	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/128	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/129	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/256	0
+pass	infrastructure/marketdata	TestLoadBarsBatchBoundsAndMapping/273	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing/empty_codes	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing/empty_result	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing/missing_nil_and_empty_bars	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing/nil_codes	0
+pass	infrastructure/marketdata	TestLoadBarsBatchEmptyAndMissing/nil_result	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/canceled	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/empty_codes	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/first_batch	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/last_batch	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/middle_batch	0
+pass	infrastructure/marketdata	TestLoadBarsBatchErrors/nil_codes	0
+pass	infrastructure/marketdata	TestObservedReplayBatches	0
+pass	infrastructure/marketdata	TestRawDailyDuplicateDate	0
+pass	infrastructure/marketdata	TestRawDailyFillCapacity	0.01
+pass	infrastructure/marketdata	TestRawDailyFillMapping	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows/cancel	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows/close	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows/over-limit	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows/refused-after-row	0
+pass	infrastructure/marketdata	TestRawDailyNoRetryAfterRows/scan	0
+pass	infrastructure/marketdata	TestRawDailyOrder	0
+pass	infrastructure/marketdata	TestRawDailySparseWindow	0.09
+pass	infrastructure/marketdata	TestRawDailySparseWindow/33	0.02
+pass	infrastructure/marketdata	TestRawDailySparseWindow/60	0.03
+pass	infrastructure/marketdata	TestRawDailySparseWindow/65	0.04
+pass	infrastructure/queue/memory	TestDequeueAfterCloseUnblocks	0.02
+pass	infrastructure/queue/memory	TestDequeueRespectsContext	0.05
+pass	infrastructure/queue/memory	TestEnqueueAfterCloseFails	0
+pass	infrastructure/queue/memory	TestEnqueueDequeue	0
+pass	infrastructure/repository/memory	TestBacktestCountUsesOwnerAndStatus	0
+pass	infrastructure/repository/memory	TestDashboardMetricsCountStartedJobsAndUniqueStrategies	0
+pass	infrastructure/repository/memory	TestDeletionPagination	0
+pass	infrastructure/repository/memory	TestDeletionTerminalOnly	0
+pass	infrastructure/strategy	TestFastCloseRequiresSession	0
+pass	infrastructure/strategy	TestFormulaExecutor_CachesFallbackBarsAndFinancials	0
+pass	infrastructure/strategy	TestFormulaExecutor_ReusesReplayBarsWithinRuntimeCache	0
+pass	infrastructure/strategy	TestPhaseOneArchivedNoFallback	0
+pass	infrastructure/strategy	TestPriceOnlyReplayAllocations	0
+pass	infrastructure/strategy	TestReplayBatch	0
+pass	infrastructure/strategysync	TestDispatch_IgnoresUnknownEventType	0
+pass	infrastructure/strategysync	TestDispatch_PropagatesHandlerError	0
+pass	infrastructure/strategysync	TestDispatch_RejectsMalformedJSON	0
+pass	infrastructure/strategysync	TestDispatch_RoutesPublishedAndVersionCreated	0
+pass	infrastructure/strategysync	TestEnvelopeRoundtripFromStrategyService	0
+pass	infrastructure/worker	TestConfiguredWorkerLimit	0.19
+pass	infrastructure/worker	TestUnclaimedNotification	0
+pass	infrastructure/worker	TestWindow	0
+pass	internal/logic	TestDirectDeferred	0
+pass	internal/logic	TestEnsureJobOwnerRequiresAuthenticatedOwner	0
+pass	internal/logic	TestEnsureJobOwnerRequiresAuthenticatedOwner/different_caller	0
+pass	internal/logic	TestEnsureJobOwnerRequiresAuthenticatedOwner/missing_caller	0
+pass	internal/logic	TestOrderAuditPages	0
+pass	internal/logic	TestRetirementFeedback	0
+pass	internal/logic	TestSafeDifferences	0
+pass	internal/logic	TestSafeFailure	0
+pass	internal/logic	TestSafeFailure/INPUT_INTEGRITY_FAILED	0
+pass	internal/logic	TestSafeFailure/INPUT_SNAPSHOT_CHANGED	0
+pass	internal/logic	TestSafeFailure/MARKET_DATA_READ_FAILED	0
+pass	internal/logic	TestSafeFailure/RESULT_PERSIST_FAILED	0
+pass	internal/server	TestCAGR	0
+pass	internal/server	TestCompactComparison	0
+pass	internal/server	TestComparisonLevels	0
+pass	internal/server	TestDefaultBeforeSnapshot	0
+pass	internal/server	TestDisclosureReport	0
+pass	internal/server	TestFeeEvidence	0
+pass	internal/server	TestOpeningProof	0
+pass	internal/server	TestPreflightBatchFrames	0
+pass	internal/server	TestPreflightBatchRejects	0
+pass	internal/server	TestPreflightBatchRejects/bad_slot	0
+pass	internal/server	TestPreflightBatchRejects/client	0
+pass	internal/server	TestPreflightBatchRejects/duplicate	0
+pass	internal/server	TestPreflightBatchRejects/empty	0
+pass	internal/server	TestPreflightBatchRejects/grant	0
+pass	internal/server	TestPreflightBatchRejects/retry	0
+pass	internal/server	TestPreflightBatchRejects/tampered	0
+pass	internal/server	TestPreflightBatchRejects/too_many	0
+pass	internal/server	TestPreflightBatchRejects/unsigned	0
+pass	internal/server	TestPreflightBatchRoutes	0
+pass	internal/server	TestPreviewWireCompatibility	0
+pass	internal/server	TestPrivateCapitalSignature	0
+pass	internal/server	TestPrivateFeeOptions	0
+pass	internal/server	TestRetryConcurrentCollection	0
+pass	internal/server	TestRetryIntegrity	0
+pass	internal/server	TestSlotDeadlineDuringSourceFailure	0
+pass	internal/server	TestWebComparisonOwner	0
+pass	internal/svc	TestAdjustmentAnchor	0
+pass	internal/svc	TestAlignedPlan	0
+pass	internal/svc	TestBacktestFormulaStackEnforcesPublicCapabilities	0
+pass	internal/svc	TestBacktestReplayUsesHistoricalDailyFields	0
+pass	internal/svc	TestBacktestStackEvaluatesHistoricalCombinations	0
+pass	internal/svc	TestCashOpen	0
+pass	internal/svc	TestCorrectedHalt	0.04
+pass	internal/svc	TestDeferredBeforeFreeze	0
+pass	internal/svc	TestDirectFrozenFilter	0.26
+pass	internal/svc	TestDisclosureGuard	0
+pass	internal/svc	TestFilterHaltAndResume	0
+pass	internal/svc	TestFilterResultWindows	0
+pass	internal/svc	TestFiniteBatch	0.2
+pass	internal/svc	TestFiniteBlockDiagnostics	0.14
+pass	internal/svc	TestFiniteBoundary	0.16
+pass	internal/svc	TestFiniteDelisted	0.14
+pass	internal/svc	TestFiniteExplicit	0.14
+pass	internal/svc	TestFiniteGapBeforeHalt	0.21
+pass	internal/svc	TestFiniteHaltEstimate	0.14
+pass	internal/svc	TestFiniteIPO	0.15
+pass	internal/svc	TestFiniteIdentity	0.22
+pass	internal/svc	TestFiniteLease	0.22
+pass	internal/svc	TestFiniteLease/stop	0.05
+pass	internal/svc	TestFiniteLease/takeover	0.17
+pass	internal/svc	TestFiniteLegacy	0.16
+pass	internal/svc	TestFiniteLog	0.15
+pass	internal/svc	TestFiniteLongVersion	0.15
+pass	internal/svc	TestFiniteMatrix	3.62
+pass	internal/svc	TestFiniteMissing	0.05
+pass	internal/svc	TestFinitePrefix	0.05
+pass	internal/svc	TestFiniteProtected	0.14
+pass	internal/svc	TestFiniteRankControl	0.36
+pass	internal/svc	TestFiniteRejectsInvalidInputs	0.7
+pass	internal/svc	TestFiniteRejectsInvalidInputs/batch	0.03
+pass	internal/svc	TestFiniteRejectsInvalidInputs/both_calendars	0.14
+pass	internal/svc	TestFiniteRejectsInvalidInputs/calendar	0.14
+pass	internal/svc	TestFiniteRejectsInvalidInputs/duplicate	0.14
+pass	internal/svc	TestFiniteRejectsInvalidInputs/halt_conflict	0.14
+pass	internal/svc	TestFiniteRejectsInvalidInputs/invalid	0.03
+pass	internal/svc	TestFiniteRejectsInvalidInputs/unusable	0.05
+pass	internal/svc	TestFiniteRejectsInvalidInputs/whole_day	0.03
+pass	internal/svc	TestFiniteRetry	0.16
+pass	internal/svc	TestFiniteShared	0.09
+pass	internal/svc	TestFiniteSharedCache	0.05
+pass	internal/svc	TestForwardBatchRank	0.67
+pass	internal/svc	TestForwardCalendarTail	0.02
+pass	internal/svc	TestForwardCatalog	0.01
+pass	internal/svc	TestForwardDependencyWindow	0.22
+pass	internal/svc	TestForwardFilterResume	0.08
+pass	internal/svc	TestForwardFrozenPlan	0.22
+pass	internal/svc	TestForwardHistoryExchange	0.23
+pass	internal/svc	TestForwardLocalExchange	0.1
+pass	internal/svc	TestForwardLongWindow	0.26
+pass	internal/svc	TestForwardLongWindowStartsHalted	0.32
+pass	internal/svc	TestForwardReferenceExchange	0.24
+pass	internal/svc	TestFrozenFilter	0
+pass	internal/svc	TestFrozenIdentityFailsClosed	0
+pass	internal/svc	TestFrozenIndex	0
+pass	internal/svc	TestLongWindow	0
+pass	internal/svc	TestNilServiceContextClose	0
+pass	internal/svc	TestNoFutureReference	0
+pass	internal/svc	TestOrderOracleCoverage	0
+pass	internal/svc	TestPanelNotice	0
+pass	internal/svc	TestPanelRejectedOnce	0
+pass	internal/svc	TestPhaseOneBoundaries	0
+pass	internal/svc	TestPhaseOneReplay	0.02
+pass	internal/svc	TestPhaseOneReplay/ABS	0
+pass	internal/svc	TestPhaseOneReplay/ACOS	0
+pass	internal/svc	TestPhaseOneReplay/AMO	0
+pass	internal/svc	TestPhaseOneReplay/ASIN	0
+pass	internal/svc	TestPhaseOneReplay/ATAN	0
+pass	internal/svc	TestPhaseOneReplay/AVG	0
+pass	internal/svc	TestPhaseOneReplay/BARSSINCEN	0
+pass	internal/svc	TestPhaseOneReplay/BETWEEN	0
+pass	internal/svc	TestPhaseOneReplay/BOLL	0
+pass	internal/svc	TestPhaseOneReplay/BOLL_DOWN	0
+pass	internal/svc	TestPhaseOneReplay/BOLL_MID	0
+pass	internal/svc	TestPhaseOneReplay/BOLL_UP	0
+pass	internal/svc	TestPhaseOneReplay/CCI	0
+pass	internal/svc	TestPhaseOneReplay/CEILING	0
+pass	internal/svc	TestPhaseOneReplay/CODE	0
+pass	internal/svc	TestPhaseOneReplay/CODELIKE	0
+pass	internal/svc	TestPhaseOneReplay/CON2STR	0
+pass	internal/svc	TestPhaseOneReplay/COS	0
+pass	internal/svc	TestPhaseOneReplay/COUNT	0
+pass	internal/svc	TestPhaseOneReplay/CROSS	0
+pass	internal/svc	TestPhaseOneReplay/CROSSDOWN	0
+pass	internal/svc	TestPhaseOneReplay/DATE	0
+pass	internal/svc	TestPhaseOneReplay/DOWNNDAY	0
+pass	internal/svc	TestPhaseOneReplay/DTPRICE	0
+pass	internal/svc	TestPhaseOneReplay/EVERY	0
+pass	internal/svc	TestPhaseOneReplay/EXIST	0
+pass	internal/svc	TestPhaseOneReplay/EXISTR	0
+pass	internal/svc	TestPhaseOneReplay/EXP	0
+pass	internal/svc	TestPhaseOneReplay/FINDHIGH	0
+pass	internal/svc	TestPhaseOneReplay/FINDHIGHBARS	0
+pass	internal/svc	TestPhaseOneReplay/FINDLOW	0
+pass	internal/svc	TestPhaseOneReplay/FINDLOWBARS	0
+pass	internal/svc	TestPhaseOneReplay/FINDSTR	0
+pass	internal/svc	TestPhaseOneReplay/FLOOR	0
+pass	internal/svc	TestPhaseOneReplay/FRACPART	0
+pass	internal/svc	TestPhaseOneReplay/HHV	0
+pass	internal/svc	TestPhaseOneReplay/HHVBARS	0
+pass	internal/svc	TestPhaseOneReplay/HHVLLV	0
+pass	internal/svc	TestPhaseOneReplay/HOD	0
+pass	internal/svc	TestPhaseOneReplay/IFC	0
+pass	internal/svc	TestPhaseOneReplay/IFN	0
+pass	internal/svc	TestPhaseOneReplay/INTPART	0
+pass	internal/svc	TestPhaseOneReplay/ISVALID	0
+pass	internal/svc	TestPhaseOneReplay/LAST	0
+pass	internal/svc	TestPhaseOneReplay/LLV	0
+pass	internal/svc	TestPhaseOneReplay/LLVBARS	0
+pass	internal/svc	TestPhaseOneReplay/LN	0
+pass	internal/svc	TestPhaseOneReplay/LOD	0
+pass	internal/svc	TestPhaseOneReplay/LOG	0
+pass	internal/svc	TestPhaseOneReplay/LONGCROSS	0
+pass	internal/svc	TestPhaseOneReplay/MA	0
+pass	internal/svc	TestPhaseOneReplay/MAX	0
+pass	internal/svc	TestPhaseOneReplay/MAX6	0
+pass	internal/svc	TestPhaseOneReplay/MIN	0
+pass	internal/svc	TestPhaseOneReplay/MIN6	0
+pass	internal/svc	TestPhaseOneReplay/MULAR	0
+pass	internal/svc	TestPhaseOneReplay/NDAY	0
+pass	internal/svc	TestPhaseOneReplay/PERCENT_RANK	0
+pass	internal/svc	TestPhaseOneReplay/POW	0
+pass	internal/svc	TestPhaseOneReplay/RANGE	0
+pass	internal/svc	TestPhaseOneReplay/RANK	0
+pass	internal/svc	TestPhaseOneReplay/REF	0
+pass	internal/svc	TestPhaseOneReplay/REFDATE	0
+pass	internal/svc	TestPhaseOneReplay/REFV	0
+pass	internal/svc	TestPhaseOneReplay/REVERSE	0
+pass	internal/svc	TestPhaseOneReplay/ROC	0
+pass	internal/svc	TestPhaseOneReplay/ROUND	0
+pass	internal/svc	TestPhaseOneReplay/ROUND2	0
+pass	internal/svc	TestPhaseOneReplay/SIN	0
+pass	internal/svc	TestPhaseOneReplay/SQRT	0
+pass	internal/svc	TestPhaseOneReplay/STD	0
+pass	internal/svc	TestPhaseOneReplay/STR2CON	0
+pass	internal/svc	TestPhaseOneReplay/STRCAT	0
+pass	internal/svc	TestPhaseOneReplay/STRCAT6	0
+pass	internal/svc	TestPhaseOneReplay/STRCMP	0
+pass	internal/svc	TestPhaseOneReplay/STRLEN	0
+pass	internal/svc	TestPhaseOneReplay/STRSPACE	0
+pass	internal/svc	TestPhaseOneReplay/SUBSTR	0
+pass	internal/svc	TestPhaseOneReplay/SUM	0
+pass	internal/svc	TestPhaseOneReplay/TAN	0
+pass	internal/svc	TestPhaseOneReplay/TESTSKIP	0
+pass	internal/svc	TestPhaseOneReplay/TFILT	0
+pass	internal/svc	TestPhaseOneReplay/TR	0
+pass	internal/svc	TestPhaseOneReplay/UNIVERSE_AVG	0
+pass	internal/svc	TestPhaseOneReplay/UPDOWN	0
+pass	internal/svc	TestPhaseOneReplay/UPNDAY	0
+pass	internal/svc	TestPhaseOneReplay/VAR2STR	0
+pass	internal/svc	TestPhaseOneReplay/VARCAT	0
+pass	internal/svc	TestPhaseOneReplay/VARCAT6	0
+pass	internal/svc	TestPhaseOneReplay/WMA	0
+pass	internal/svc	TestPhaseOneReplay/WR	0
+pass	internal/svc	TestPhaseOneReplay/ZTPRICE	0
+pass	internal/svc	TestPhaseTwoContinuation	0.01
+pass	internal/svc	TestPhaseTwoContinuation/ATR(H,L,C,14)	0
+pass	internal/svc	TestPhaseTwoContinuation/BARSLAST(C>115)	0
+pass	internal/svc	TestPhaseTwoContinuation/EMA(C,10)	0
+pass	internal/svc	TestPhaseTwoContinuation/MACD(C,12,26,9)	0
+pass	internal/svc	TestPhaseTwoContinuation/RSI(C,14)	0
+pass	internal/svc	TestPhaseTwoContinuation/SAR(3,2,20)	0
+pass	internal/svc	TestPhaseTwoContinuation/SUM(C,0)	0
+pass	internal/svc	TestPhaseTwoContinuation/VALUEWHEN(C>115,C)	0
+pass	internal/svc	TestReferencePlan	0
+pass	internal/svc	TestRefreshBackoff	0.06
+pass	internal/svc	TestResearchRuleReadiness	0
+pass	internal/svc	TestRunFilterPlan	0
+pass	internal/svc	TestRunFilterSignals	0
+pass	internal/svc	TestRunParity	0
+pass	internal/svc	TestRunParity/0	0
+pass	internal/svc	TestRunParity/1	0
+pass	internal/svc	TestSampleRejectsIncompleteEvidence	0
+pass	internal/svc	TestStaleSignal	0
+pass	internal/svc	TestTurnoverPlanAfterSuspension	0
+pass	internal/svc	TestWarmDelayReset	0
+pass	internal/svc	TestWarmSerial	0
+pass	migrations	TestCombinedStoredConfig	0
+pass	migrations	TestOrderedMigrationFiles	0
+pass	migrations	TestSettlementRoute	0
+pass	tests	TestAsync_CancelInterruptsInFlightFormula	0
+pass	tests	TestAsync_CancelStopsRunningJob	0
+pass	tests	TestAsync_HTTPRunReturns202	0.02
+pass	tests	TestAsync_SubmitDrivesWorkerToCompletion	0.02
+pass	tests	TestAsync_SubmitWithoutQueueErrors	0
+pass	tests	TestBacktestPinsAccountSnapshotForCallerAndProfile	0
+pass	tests	TestClosingEvidence	0
+pass	tests	TestClosingRuleReplay	0.01
+pass	tests	TestClosingRuleReplay/account	0
+pass	tests	TestClosingRuleReplay/account#01	0
+pass	tests	TestClosingRuleReplay/cycle	0
+pass	tests	TestClosingRuleReplay/cycle#01	0
+pass	tests	TestClosingRuleReplay/peak	0
+pass	tests	TestClosingRuleReplay/peak#01	0
+pass	tests	TestDailyCloseActualWindows	0
+pass	tests	TestDailyCloseContextIsolation	0
+pass	tests	TestDailyCloseContextIsolation/account	0
+pass	tests	TestDailyCloseContextIsolation/daily	0
+pass	tests	TestDailyCloseContextIsolation/day	0
+pass	tests	TestDailyCloseContextIsolation/indicator	0
+pass	tests	TestDailyCloseContextIsolation/input	0
+pass	tests	TestDailyCloseContextIsolation/order	0
+pass	tests	TestDailyCloseContextIsolation/owner	0
+pass	tests	TestDailyCloseContextIsolation/version	0
+pass	tests	TestDailyCloseContextIsolation/window	0
+pass	tests	TestDailyCloseFallback	0
+pass	tests	TestDailyCloseFallback/C+1	0
+pass	tests	TestDailyCloseFallback/C>MA(C,5)_AND_C>0	0
+pass	tests	TestDailyCloseFallback/CROSS(MA(C,5),MA(C,60))	0
+pass	tests	TestDailyCloseFallback/EMA(C,5)>0	0
+pass	tests	TestDailyCloseFallback/FILTER(C>0,3)	0
+pass	tests	TestDailyCloseFallback/LAST_TF("5m",C>0)	0
+pass	tests	TestDailyCloseFallback/MA(C,0)>0	0
+pass	tests	TestDailyCloseFallback/MA(C,C)>0	0
+pass	tests	TestDailyCloseFallback/MA(H,5)>0	0
+pass	tests	TestDailyCloseFallback/POSITION_QTY>0	0
+pass	tests	TestDailyCloseFallback/REF(C,1)>0	0
+pass	tests	TestDailyCloseFallback/X:=MA(C,5);X>0	0
+pass	tests	TestDailyCloseSharing	0
+pass	tests	TestDailyCloseSinglePoint	0
+pass	tests	TestDailyCloseSinglePoint/10<C	0
+pass	tests	TestDailyCloseSinglePoint/C!=10	0
+pass	tests	TestDailyCloseSinglePoint/C<=10	0
+pass	tests	TestDailyCloseSinglePoint/C=10	0
+pass	tests	TestDailyCloseSinglePoint/C==10	0
+pass	tests	TestDailyCloseSinglePoint/C>=MA(C,5)	0
+pass	tests	TestDailyCloseSinglePoint/CLOSE>0	0
+pass	tests	TestDailyCloseSinglePoint/MA(CLOSE,5)<MA(CLOSE,60)	0
+pass	tests	TestDailyCloseSinglePoint/ma(c,3)>0	0
+pass	tests	TestDailyCloseV2Rotate	0
+pass	tests	TestDailyCloseV2Trading	0.04
+pass	tests	TestDailyCloseVisibility	0
+pass	tests	TestDailyMembershipSections	0
+pass	tests	TestDecisionEntry	0
+pass	tests	TestDecisionExplainsSkip	0
+pass	tests	TestDecisionFiveStocks	0
+pass	tests	TestDecisionRealFormulaAndDrawdown	0
+pass	tests	TestDecisionRetryIsolation	0
+pass	tests	TestDecisionRotation	0
+pass	tests	TestDelistingModes	0
+pass	tests	TestDelistingModes/empty	0
+pass	tests	TestDelistingModes/research	0
+pass	tests	TestDelistingModes/researchSell	0
+pass	tests	TestDelistingModes/strict	0
+pass	tests	TestDelistingModes/strictSell	0
+pass	tests	TestFormulaProfileWireContract	0
+pass	tests	TestForwardReplayParity	0
+pass	tests	TestFrozenSectionEvidence	0
+pass	tests	TestFrozenSessionAdapter	0
+pass	tests	TestHTTP_CreateAndRun	0
+pass	tests	TestHTTP_CreateValidationErrors	0
+pass	tests	TestHTTP_CreateValidationErrors/bad_date	0
+pass	tests	TestHTTP_CreateValidationErrors/bad_rebalance	0
+pass	tests	TestHTTP_CreateValidationErrors/missing_formula	0
+pass	tests	TestHTTP_GetNotFound	0
+pass	tests	TestPhaseOneJobs	0.06
+pass	tests	TestPhaseOneJobs/ABS	0
+pass	tests	TestPhaseOneJobs/ACOS	0
+pass	tests	TestPhaseOneJobs/AMO	0
+pass	tests	TestPhaseOneJobs/ASIN	0
+pass	tests	TestPhaseOneJobs/ATAN	0
+pass	tests	TestPhaseOneJobs/AVG	0
+pass	tests	TestPhaseOneJobs/BARSSINCEN	0
+pass	tests	TestPhaseOneJobs/BETWEEN	0
+pass	tests	TestPhaseOneJobs/BOLL	0
+pass	tests	TestPhaseOneJobs/BOLL_DOWN	0
+pass	tests	TestPhaseOneJobs/BOLL_MID	0
+pass	tests	TestPhaseOneJobs/BOLL_UP	0
+pass	tests	TestPhaseOneJobs/CCI	0
+pass	tests	TestPhaseOneJobs/CEILING	0
+pass	tests	TestPhaseOneJobs/CODE	0
+pass	tests	TestPhaseOneJobs/CODELIKE	0
+pass	tests	TestPhaseOneJobs/CON2STR	0
+pass	tests	TestPhaseOneJobs/COS	0
+pass	tests	TestPhaseOneJobs/COUNT	0
+pass	tests	TestPhaseOneJobs/CROSS	0
+pass	tests	TestPhaseOneJobs/CROSSDOWN	0
+pass	tests	TestPhaseOneJobs/DATE	0
+pass	tests	TestPhaseOneJobs/DOWNNDAY	0
+pass	tests	TestPhaseOneJobs/DTPRICE	0
+pass	tests	TestPhaseOneJobs/EVERY	0
+pass	tests	TestPhaseOneJobs/EXIST	0
+pass	tests	TestPhaseOneJobs/EXISTR	0
+pass	tests	TestPhaseOneJobs/EXP	0
+pass	tests	TestPhaseOneJobs/FINDHIGH	0
+pass	tests	TestPhaseOneJobs/FINDHIGHBARS	0
+pass	tests	TestPhaseOneJobs/FINDLOW	0
+pass	tests	TestPhaseOneJobs/FINDLOWBARS	0
+pass	tests	TestPhaseOneJobs/FINDSTR	0
+pass	tests	TestPhaseOneJobs/FLOOR	0
+pass	tests	TestPhaseOneJobs/FRACPART	0
+pass	tests	TestPhaseOneJobs/HHV	0
+pass	tests	TestPhaseOneJobs/HHVBARS	0
+pass	tests	TestPhaseOneJobs/HHVLLV	0
+pass	tests	TestPhaseOneJobs/HOD	0
+pass	tests	TestPhaseOneJobs/IFC	0
+pass	tests	TestPhaseOneJobs/IFN	0
+pass	tests	TestPhaseOneJobs/INTPART	0
+pass	tests	TestPhaseOneJobs/ISVALID	0
+pass	tests	TestPhaseOneJobs/LAST	0
+pass	tests	TestPhaseOneJobs/LLV	0
+pass	tests	TestPhaseOneJobs/LLVBARS	0
+pass	tests	TestPhaseOneJobs/LN	0
+pass	tests	TestPhaseOneJobs/LOD	0
+pass	tests	TestPhaseOneJobs/LOG	0
+pass	tests	TestPhaseOneJobs/LONGCROSS	0
+pass	tests	TestPhaseOneJobs/MA	0
+pass	tests	TestPhaseOneJobs/MAX	0
+pass	tests	TestPhaseOneJobs/MAX6	0
+pass	tests	TestPhaseOneJobs/MIN	0
+pass	tests	TestPhaseOneJobs/MIN6	0
+pass	tests	TestPhaseOneJobs/MULAR	0
+pass	tests	TestPhaseOneJobs/NDAY	0
+pass	tests	TestPhaseOneJobs/PERCENT_RANK	0
+pass	tests	TestPhaseOneJobs/POW	0
+pass	tests	TestPhaseOneJobs/RANGE	0
+pass	tests	TestPhaseOneJobs/RANK	0
+pass	tests	TestPhaseOneJobs/REF	0
+pass	tests	TestPhaseOneJobs/REFDATE	0
+pass	tests	TestPhaseOneJobs/REFV	0
+pass	tests	TestPhaseOneJobs/REVERSE	0
+pass	tests	TestPhaseOneJobs/ROC	0
+pass	tests	TestPhaseOneJobs/ROUND	0
+pass	tests	TestPhaseOneJobs/ROUND2	0
+pass	tests	TestPhaseOneJobs/SIN	0
+pass	tests	TestPhaseOneJobs/SQRT	0
+pass	tests	TestPhaseOneJobs/STD	0
+pass	tests	TestPhaseOneJobs/STR2CON	0
+pass	tests	TestPhaseOneJobs/STRCAT	0
+pass	tests	TestPhaseOneJobs/STRCAT6	0
+pass	tests	TestPhaseOneJobs/STRCMP	0
+pass	tests	TestPhaseOneJobs/STRLEN	0
+pass	tests	TestPhaseOneJobs/STRSPACE	0
+pass	tests	TestPhaseOneJobs/SUBSTR	0
+pass	tests	TestPhaseOneJobs/SUM	0
+pass	tests	TestPhaseOneJobs/TAN	0
+pass	tests	TestPhaseOneJobs/TESTSKIP	0
+pass	tests	TestPhaseOneJobs/TFILT	0
+pass	tests	TestPhaseOneJobs/TR	0
+pass	tests	TestPhaseOneJobs/UNIVERSE_AVG	0
+pass	tests	TestPhaseOneJobs/UPDOWN	0
+pass	tests	TestPhaseOneJobs/UPNDAY	0
+pass	tests	TestPhaseOneJobs/VAR2STR	0
+pass	tests	TestPhaseOneJobs/VARCAT	0
+pass	tests	TestPhaseOneJobs/VARCAT6	0
+pass	tests	TestPhaseOneJobs/WMA	0
+pass	tests	TestPhaseOneJobs/WR	0
+pass	tests	TestPhaseOneJobs/ZTPRICE	0
+pass	tests	TestPlanReplay	0
+pass	tests	TestPlanSnapshot	0
+pass	tests	TestProgress_HTTPStatusReportsCompletion	0
+pass	tests	TestRankAtClose	0
+pass	tests	TestRecomputationEvaluationTiming	0.01
+pass	tests	TestRecomputationTrace	0.01
+pass	tests	TestReconcile_FailsStuckRunning	0
+pass	tests	TestReconcile_RequeuesQueuedJobs	0.02
+pass	tests	TestReplayWindowExactMerge	0
+pass	tests	TestReplayWindowFallback	0.02
+pass	tests	TestReplayWindowFallback/archive	0.01
+pass	tests	TestReplayWindowFallback/early	0
+pass	tests	TestReplayWindowFallback/late	0
+pass	tests	TestReplayWindowFirstDifference	0.01
+pass	tests	TestReplayWindowLifetime	0
+pass	tests	TestReplayWindowLifetime/frozen	0
+pass	tests	TestReplayWindowLifetime/normal	0
+pass	tests	TestReplayWindowLifetime/second_load_cancelled	0
+pass	tests	TestReplayWindowObservations	0.01
+pass	tests	TestReplayWindowPhases	0
+pass	tests	TestReplayWindowPrivateHistory	0
+pass	tests	TestReplayWindowServiceEquivalence	0.03
+pass	tests	TestReplayWindowServiceEquivalence/early	0.01
+pass	tests	TestReplayWindowServiceEquivalence/frozen	0.01
+pass	tests	TestReplayWindowServiceEquivalence/late	0.01
+pass	tests	TestReplayWindowServiceEquivalence/preloaded	0.01
+pass	tests	TestReplayWindowServiceEquivalence/unmarked	0.01
+pass	tests	TestReplayWindowSharedIndex	0
+pass	tests	TestServiceWindowedReplayMatchesFullHistory	0.01
+pass	tests	TestServiceWindowedReplayMatchesFullHistory/fallback	0
+pass	tests	TestServiceWindowedReplayMatchesFullHistory/partial-calendar	0
+pass	tests	TestServiceWindowedReplayMatchesFullHistory/windowed	0
+pass	tests	TestService_CompletesCalendarFromBars	0
+pass	tests	TestService_FullRun_FilterFinancials	0
+pass	tests	TestService_PublishesLifecycleEvents	0
+pass	tests	TestService_RunIdempotent	0
+pass	tests	TestService_TDXControlSkipsOnlyCurrentStockAndDay	0
+pass	tests	TestService_TDXStatefulSignalsReplay	0
+pass	tests	TestService_TDXStringSignalReplaysPreviousTradingBar	0
+pass	tests	TestService_TradingModeKeepsHoldingsWithoutSellSignal	0
+pass	tests	TestService_UsesJobCostConfigForMatching	0
+pass	tests	TestService_ValidationErrors	0
+pass	tests	TestService_ValidationErrors/missing_formula	0
+pass	tests	TestService_ValidationErrors/missing_universe	0
+pass	tests	TestService_ValidationErrors/zero_capital	0
+skip	infrastructure/frozen	TestClippedOpeningEvidence	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestFrozenMarket	0	set QL_TEST_PG
+skip	infrastructure/frozen	TestOverlappingMarketReads	0	requires isolated Postgres
+skip	infrastructure/frozen	TestPreparedGroupPublication	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPreparedOpening	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPreparedRejectsChangedSelection	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPreparedRejectsDamagedOutput	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPreparedSourceReplay	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPreparedSupplementAndCancellation	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPublishChecksActualDigest	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestPublishChecksConflictingWriter	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestRecheckCachedWindowFaults	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestStagedFileLifetime	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestVerifyDigestAndFallback	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowAccounting	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowBoundToVerifiedUniverse	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowCancelBeforeEOF	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowConcurrentReadersAndLongWarmup	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowDeniesOversizedTailBeforeAllocating	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/cancel	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/close	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/differentVersion	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/disabled	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/duplicate	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/jump	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/over	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/reverse	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/subset	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowFallsBackWhenTailCannotBeReused/zero	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowInvalidDigestAndInterruptedRead/busy	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowInvalidDigestAndInterruptedRead/closed	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowInvalidDigestAndInterruptedRead/malformed	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/frozen	TestWindowReusesOnlyAdjacentSuffix	0	requires an empty isolated PostgreSQL test database
+skip	infrastructure/marketdata	TestRawDailyProjection	0	requires an isolated test database
+skip	infrastructure/repository/postgres	TestCashFence	0	isolated PostgreSQL
+skip	infrastructure/repository/postgres	TestCashOrder	0	isolated PostgreSQL
+skip	infrastructure/repository/postgres	TestDeletionPostgres	0	isolated postgres required
+skip	infrastructure/repository/postgres	TestMixedSettlement	0	isolated PostgreSQL
+skip	infrastructure/repository/postgres	TestRecoveryAfterDisconnect	0	requires PG
+skip	internal/logic	TestQueueEstimate	0	requires isolated pg
+skip	internal/logic	TestQueueProjection	0	requires isolated pg
+skip	internal/logic	TestResearchSummaries	0	requires isolated database
+skip	internal/server	TestBatchedPreviewLifecycle	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestBatchedPreviewSourceCommitFailure	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestCompactRelease	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestEvidenceCycles	0	requires isolated pg
+skip	internal/server	TestFreshGrant	0	requires isolated pg
+skip	internal/server	TestFrozenDelistingDate	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestOriginalVersionRetry	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestPhaseOneStalePreview	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestPreviewAcknowledgementAndLoss	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestPreviewDeliveryUpgrade	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryConcurrentCollection/activated	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryConcurrentCollection/legacy	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryExpiry	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/bad_manifest	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/bad_payload	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/detached_part	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/lost_block	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/lost_credential	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestRetryIntegrity/no_input	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestSharedBatchData	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestSharedBatchFaults	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestSharedBatchRevision	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestSharedSourceTimeout	0	set QL_TEST_PG to isolated Postgres
+skip	internal/server	TestWithdrawnPreview	0	set QL_TEST_PG to isolated Postgres
+skip	internal/svc	TestAdmissionEndOfDay	0	requires empty disposable QL41_PG
+skip	internal/svc	TestAdmissionVersion	0	requires empty disposable QL41_PG
+skip	internal/svc	TestAmountPanel	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestArchiveClosePanel	0	requires isolated close archive
+skip	internal/svc	TestBoardAdmissionPanel	0	isolated quote panel required
+skip	internal/svc	TestDailyAudit	0	isolated wide copy required
+skip	internal/svc	TestFilterWindow	0	requires empty disposable QL41_PG
+skip	internal/svc	TestFiniteScale	0	requires isolated loopback PostgreSQL
+skip	internal/svc	TestForwardHistoryMarketScale	0	requires isolated loopback PostgreSQL and memory budget
+skip	internal/svc	TestFrozenSeries	0
+skip	internal/svc	TestHistoricalAdmissionPanel	0	requires the isolated market archive
+skip	internal/svc	TestHistoricalGaps	0	dedicated price and source copies required
+skip	internal/svc	TestHistoricalRange	0
+skip	internal/svc	TestIndexEvidenceBoundary	0	requires empty disposable QL41_PG
+skip	internal/svc	TestIndexExecution	0	isolated quote panel required
+skip	internal/svc	TestIndexUniverse	0	isolated quote panel required
+skip	internal/svc	TestMarketChain	0	requires isolated panel
+skip	internal/svc	TestMorePanel	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestNameExecution	0	isolated quote panel required
+skip	internal/svc	TestNameUniverse	0	requires isolated names
+skip	internal/svc	TestNewAccountReplay	0	isolated PostgreSQL copy required
+skip	internal/svc	TestObservedThird	0	isolated DaoShare sample required
+skip	internal/svc	TestOrderPanel	0	requires cash settlement and isolated panel
+skip	internal/svc	TestPackedHistory	0
+skip	internal/svc	TestPairedMarketQuotes	0	isolated 2026-12-25 market copy required
+skip	internal/svc	TestPanelCalendar	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelConditions	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelDeviation	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelEquality	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelNotice/000661	0	issuer document required
+skip	internal/svc	TestPanelNotice/000960	0	issuer document required
+skip	internal/svc	TestPanelNotice/002271	0	issuer document required
+skip	internal/svc	TestPanelNotice/002508	0	issuer document required
+skip	internal/svc	TestPanelNotice/002687	0	issuer document required
+skip	internal/svc	TestPanelNotice/002937	0	isolated bars, archive and reviewed notices required
+skip	internal/svc	TestPanelNotice/300521	0	issuer document required
+skip	internal/svc	TestPanelNotice/300708	0	issuer document required
+skip	internal/svc	TestPanelNotice/300747	0	issuer document required
+skip	internal/svc	TestPanelNotice/300842	0	issuer document required
+skip	internal/svc	TestPanelNotice/300976	0	issuer document required
+skip	internal/svc	TestPanelNotice/301052	0	issuer document required
+skip	internal/svc	TestPanelOffsets	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelParity	0	dedicated disposable postgres required
+skip	internal/svc	TestPanelReplay	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPanelText	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestPhaseThree	0	requires empty disposable QL41_PG
+skip	internal/svc	TestPhaseTwo	0	requires empty disposable QL41_PG
+skip	internal/svc	TestPhaseTwoSample	0	requires read-only market sample from 2026-12-25
+skip	internal/svc	TestPrepareYears	0
+skip	internal/svc	TestPreviewDailyFrontier	0	set QL_TEST_PG to an isolated database without market_ingest
+skip	internal/svc	TestProductionFields	0	isolated 2026-12-25 market copy required
+skip	internal/svc	TestProductionSeries	0	isolated 2026-12-25 market copy required
+skip	internal/svc	TestRawBoards	0	isolated DaoShare sample required
+skip	internal/svc	TestReadOnlyVerifiedMarket	0	explicit read-only acceptance only
+skip	internal/svc	TestReferencePanel	0	isolated panel required
+skip	internal/svc	TestReferenceYear	0	requires isolated versioned bars and security_full
+skip	internal/svc	TestRemainingChain	0	requires isolated panel
+skip	internal/svc	TestRetrospectiveIndexPanel	0	requires isolated public index copies
+skip	internal/svc	TestRollingPanel	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestSectionPanel	0	isolated 2026.06.18.135738 bars required
+skip	internal/svc	TestStatePanel	0	requires isolated panel
+skip	internal/svc	TestSupplement	0	dedicated PG required
+skip	internal/svc	TestThreeDayWithdrawal	0	requires empty disposable QL41_PG
+skip	internal/svc	TestUnifiedTime	0	requires empty disposable QL41_PG
+skip	internal/svc	TestVerifiedHistorySQL	0	requires a fresh disposable database without market_ingest
+skip	internal/svc	TestVisibleFields	0	requires isolated five-session export
+skip	internal/svc	TestWideAcceptance	0	dedicated multi-year market copy required
+skip	internal/svc	TestWideContinuity	0	dedicated wide and source copies required
+skip	internal/svc	TestWindowExtremes	0	isolated 2026.06.18.135738 bars required
+skip	migrations	TestAttemptJournal	0	requires isolated pg
+skip	migrations	TestBacktestTelemetry	0	isolated PG required
+skip	migrations	TestLargeSettlementReport	0	isolated PostgreSQL
+skip	migrations	TestSettlementOutbox	0	isolated PG required
+skip	tests	TestDecisionPostgresClaim	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestFullMarketMorningStarMemory	0	set QUANTLAB_MEMORY_TEST=1 for the full-market memory reproduction
+skip	tests	TestFullMarketPool	0	requires offline daily bars
+skip	tests	TestMarketData_EndToEndRun	0	MARKET_TEST_DSN not set; skipping market data wiring test
+skip	tests	TestOriginalReplay	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPlanPostgres	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPostgres_EndToEndRun	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPostgres_JobCRUD	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPostgres_OrdersTradesSnapshotsReport	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPostgres_PinnedDailySnapshotSurvivesRetry	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestPostgres_QueuedReplayKeepsFormulaProfile	0	BACKTEST_TEST_DSN not set; skipping postgres repo tests
+skip	tests	TestRealPhaseOne	0	isolated daily copy required

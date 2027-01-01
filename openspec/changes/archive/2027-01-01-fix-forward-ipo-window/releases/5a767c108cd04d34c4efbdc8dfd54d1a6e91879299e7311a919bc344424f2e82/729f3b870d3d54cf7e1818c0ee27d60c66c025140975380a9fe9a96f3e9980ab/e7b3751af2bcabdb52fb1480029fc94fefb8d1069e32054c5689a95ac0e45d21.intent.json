@@ -1,0 +1,120 @@
+{
+  "operationId": "merge-forward-ipo-e675dc23-01",
+  "op": "merge",
+  "targetId": "prod/quantlab.wang/backend",
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "releaseId": "729f3b870d3d54cf7e1818c0ee27d60c66c025140975380a9fe9a96f3e9980ab",
+  "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+  "members": [
+    "fix-forward-ipo-window"
+  ],
+  "manifest": {
+    "version": 1,
+    "repoId": "github.com/agoXQ/QuantLab",
+    "ref": "refs/heads/dev",
+    "base": "908bab73387871a15959639c89672a67305393ed",
+    "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+    "tree": "395dda95d85cbe886f280bf9bf917616d8530563",
+    "diff": "afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677",
+    "sources": [
+      {
+        "change": "fix-forward-ipo-window",
+        "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+        "proof": "evidence/integration3/merge.txt 和 observed9.txt。生产实测与 dev 应用等价。试合 14 个文件，完整差异与已复核来源一致，网关、用户服务、SQL 控制台与部署文件保留主干内容。前一轮附加接口与构建对照通过。",
+        "disposition": "included",
+        "source": {
+          "change": "fix-forward-ipo-window",
+          "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+          "commit": "7ef9b358f1bc8cf8bda91d5baad36edc2b28d6e9",
+          "diff": "afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677",
+          "generation": 1,
+          "review": "reviewed QuantLab 1 7ef9b358f1bc8cf8bda91d5baad36edc2b28d6e9 afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677 对照 2582ccb1 完整二进制差异与 candidate inspect 一致。原 3198b034 加 7ef9b358 两笔，仅原 14 个文件，新增修复只处理缺行后的停牌"
+        },
+        "diff": "afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677"
+      }
+    ],
+    "members": [
+      "fix-forward-ipo-window"
+    ],
+    "designs": {
+      "fix-forward-ipo-window": "48d9589b469e75b64c0939723931e25fd7ef6af258cfde1a34234c92072db313"
+    },
+    "dependencies": []
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-forward-ipo-e675dc23-01",
+    "permission": "用户原文“确认授权将 e675dc23 合入 dev，并按上述方案发布至 quantlab.wang 生产环境，异常时按方案回滚。上线后重点验证 301698 导致的 9 条已有跟踪是否全部自动恢复。” 对应 forward-ipo-e675dc23-01，目标 prod/quantlab.wang/backend。 GitHub dev 未保护且 push=true，限 M 到 H 快进。"
+  },
+  "decisions": {
+    "fix-forward-ipo-window": {
+      "prepare-release": {
+        "action": "prepare-release",
+        "date": "2027-01-01",
+        "reference": "用户原文“确认验收以上整版测试版本，继续发布准备。” 对应第三轮整版 R=729f3b870d3d54cf7e1818c0ee27d60c66c025140975380a9fe9a96f3e9980ab H=e675dc23ce49dedb517b32cf23cb884274a108ee",
+        "status": "approved",
+        "repo": "QuantLab",
+        "targetId": "prod/quantlab.wang/backend",
+        "group": "15e1db1ced69ed6cdaba2dd082bc011ac8336f9c0d16b4ad6ba7d264bbcc0773",
+        "scope": "c1abaa8924475134c8a86f773853a36669ead7f25683841c60adbab74a1c9a84"
+      }
+    }
+  },
+  "scopes": {
+    "fix-forward-ipo-window": {
+      "prepare-release": "c1abaa8924475134c8a86f773853a36669ead7f25683841c60adbab74a1c9a84"
+    }
+  },
+  "groups": {
+    "prepare-release": "15e1db1ced69ed6cdaba2dd082bc011ac8336f9c0d16b4ad6ba7d264bbcc0773"
+  },
+  "accepted": {
+    "releaseId": "729f3b870d3d54cf7e1818c0ee27d60c66c025140975380a9fe9a96f3e9980ab",
+    "test": {
+      "run": "af1aa1aaa52a4536a448e640f70c8542",
+      "releaseId": "729f3b870d3d54cf7e1818c0ee27d60c66c025140975380a9fe9a96f3e9980ab",
+      "targetId": "prod/quantlab.wang/backend",
+      "purpose": "test",
+      "path": "/Users/agoxq/.devflow/test-runs/forward-ipo-7ef9b358-03-test",
+      "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+      "tree": "395dda95d85cbe886f280bf9bf917616d8530563"
+    },
+    "reports": {
+      "fix-forward-ipo-window": "b1f55be77916789ad176ee5d9ba465ce6968a3a0ed50b97a783a49001fd0434e"
+    },
+    "facts": {
+      "testRun": "af1aa1aaa52a4536a448e640f70c8542",
+      "testCommand": "go test -count=1 -json ./app/backtest/... + go vet + race + gateway + PostgreSQL + TestUpgrade301698 + TestPending301698 + scale, evidence/integration3/runbook.txt",
+      "dependencyLock": "evidence/integration3/test-lock.txt SHA-256 be5274f7593e3c8a2f936e89242db9e3f93bd8170ce30adf89a8dd2cfa1f97d9",
+      "result": "pass",
+      "log": "evidence/integration3/commands.txt, retry-new.txt, settlement.txt, pending-new.txt, build.txt",
+      "report": "test-report.md",
+      "checks": {
+        "fix-forward-ipo-window": {
+          "AC-4": "pass",
+          "AC-8": "pass",
+          "AC-9": "pass",
+          "upgrade-301698": "pass",
+          "pending-270": "pass",
+          "forward-http": "pass",
+          "forward-race": "pass",
+          "finite-scale": "pass",
+          "backtest-linux": "pass",
+          "release-baseline": "pass"
+        }
+      }
+    }
+  },
+  "production": null,
+  "expectedBase": "908bab73387871a15959639c89672a67305393ed",
+  "expectedRevision": "sql-0b46dae-da55eb1-05",
+  "previous": "908bab73387871a15959639c89672a67305393ed",
+  "artifact": null
+}

@@ -1,0 +1,13 @@
+{
+  "op": "deploy",
+  "operationId": "forward-ipo-e675dc23-01",
+  "attempt": "forward-ipo-e675dc23-01",
+  "permission": "仅限 quantlab.wang 的 quantlab@backtest，按 release.md 备份、切换、验证和必要的程序回切。禁止数据回写及整站部署。",
+  "expectedBase": "908bab73387871a15959639c89672a67305393ed",
+  "expectedRevision": "sql-0b46dae-da55eb1-05",
+  "guard": "mutex",
+  "file": "dist/backtest",
+  "artifact": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420",
+  "backup": "生产锁内将当前程序 b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247、配置和单元复制到受限独立备份目录，备份 quantlab_backtest 并回读和隔离恢复核验，未通过停止。详见 release.md。",
+  "rollback": "仅按 release.md 在锁内停止新 worker、核实账本兼容性，原子恢复备份的 backtest、移除本批临时设置并复验。保留已提交结果，数据异常暂停处理并单独确认。"
+}

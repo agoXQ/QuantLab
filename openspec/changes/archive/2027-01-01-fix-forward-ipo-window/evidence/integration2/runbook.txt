@@ -1,0 +1,31 @@
+# 2027-01-01 独立运行记录
+
+测试目录 /Users/agoxq/.devflow/test-runs/forward-ipo-7ef9b358-02-test
+构建目录 /Users/agoxq/.devflow/test-runs/forward-ipo-7ef9b358-02-build
+环境 Go 1.25.0 darwin/arm64，PostgreSQL 16.16 临时容器，仅监听回环。EV 指向本目录，FORWARD_TEST_DSN 指向该临时实例。下列是实测命令记录，运行编号见两个 out-export 文件。旧版源码从 Git 提取 f9259212 的 app、api、pkg 和四份依赖文件。外部测试 overlay 只添加新测试文件，未改候选源码。
+
+常规、竞态、独立数据库和压力验证
+
+go version; shasum -a 256 go.mod go.sum go.work go.work.sum > "$EV/test-lock.txt"; go test -count=1 -json ./app/backtest/... >/private/tmp/ipo-it-all-7ef9.jsonl 2>"$EV/test-errors.txt" || { grep '"Action":"fail"' /private/tmp/ipo-it-all-7ef9.jsonl|head;exit 1; }; echo REGRESSION_OK; go vet ./app/backtest/...; echo VET_OK; go test -race -count=1 -json ./app/backtest/application/forward ./app/backtest/domain/forwardwindow ./app/backtest/internal/svc ./app/backtest/tests -run 'TestFinite|TestForward|TestClassify|TestWindow(LogPages|AtomicFailure|RoleSnapshot)|TestRestart|TestPostClose|TestStoppedLease|TestLateAndCorrupt' -skip '^(TestFiniteScale|TestForwardHistoryMarketScale)$' >/private/tmp/ipo-it-race-7ef9.jsonl; echo RACE_OK; go test -c -o /private/tmp/ipo-it-svc-7ef9 ./app/backtest/internal/svc
+
+for t in TestSupplement TestVerifiedHistorySQL; do db="it2_${t:l}"; docker exec ql-ipo-it-3198b034 createdb -U postgres "$db"; REPLAY_TEST_DSN="postgres://postgres@127.0.0.1:50905/$db?sslmode=disable" /private/tmp/ipo-it-svc-7ef9 -test.run "^$t$" -test.v > "$EV/$t.txt" 2>&1; tail -2 "$EV/$t.txt"; done
+
+export FORWARD_SCALE_DSN="$FORWARD_TEST_DSN"; for t in TestForwardHistoryMarketScale TestFiniteScale; do GOMEMLIMIT=770MiB /usr/bin/time -l /private/tmp/ipo-it-svc-7ef9 -test.timeout 10m -test.v -test.run "^$t$" >"$EV/$t.txt" 2>&1 || { tail -26 "$EV/$t.txt"; exit 1; }; grep -E 'PASS:|maximum resident' "$EV/$t.txt"; done
+
+旧版待处理记录与新候选自然接管
+
+export UPGRADE_DSN="postgres://postgres@127.0.0.1:50905/replay301698?sslmode=disable"; for phase in new old; do (if [ "$phase" = old ]; then cd /private/tmp/ql-it-old-3198; fi; printf '{"Replace":{"%s/app/backtest/internal/svc/upgrade_it_test.go":"%s/upgrade_test.go.txt"}}' "$PWD" "$EV" > /private/tmp/ql-ipo-$phase-7ef9.json; go test -overlay=/private/tmp/ql-ipo-$phase-7ef9.json -c -o /private/tmp/ql-ipo-$phase-7ef9 ./app/backtest/internal/svc); done; for phase in old new; do UPGRADE_PHASE=$phase GOMEMLIMIT=770MiB /usr/bin/time -l /private/tmp/ql-ipo-$phase-7ef9 -test.v -test.run '^TestUpgrade301698$' -test.timeout 5m > "$EV/retry-$phase.txt" 2>&1 || { tail -29 "$EV/retry-$phase.txt"; exit 1; }; grep -E 'upgrade_it|PASS|maximum resident' "$EV/retry-$phase.txt"; done
+
+270 日含待成交订单的独立账户库
+
+export UPGRADE_DSN="postgres://postgres@127.0.0.1:50905/replay301698?sslmode=disable"; for phase in new old; do (if [ "$phase" = old ]; then cd /private/tmp/ql-it-old-3198; fi; printf '{"Replace":{"%s/app/backtest/internal/svc/upgrade_it_test.go":"%s/pending_test.go.txt"}}' "$PWD" "$EV" > /private/tmp/ql-ipo-pending-$phase-7ef9.json; go test -overlay=/private/tmp/ql-ipo-pending-$phase-7ef9.json -c -o /private/tmp/ql-ipo-pending-$phase-7ef9 ./app/backtest/internal/svc); done; for phase in old new; do UPGRADE_PHASE=$phase GOMEMLIMIT=770MiB /usr/bin/time -l /private/tmp/ql-ipo-pending-$phase-7ef9 -test.v -test.run '^TestPending301698$' -test.timeout 5m > "$EV/pending-$phase.txt" 2>&1 || { tail -29 "$EV/pending-$phase.txt"; exit 1; }; grep -E 'upgrade_it|PASS|maximum resident' "$EV/pending-$phase.txt"; done
+
+独立构建
+
+mkdir -p dist; shasum -a 256 go.mod go.sum go.work go.work.sum > "$EV/build-lock.txt"; { go version; CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -buildvcs=false -ldflags='-s -w' -o dist/backtest ./app/backtest; file dist/backtest; shasum -a 256 dist/backtest; shasum -a 256 -c "$EV/build-lock.txt"; } 2>&1 |tee "$EV/build.txt"
+
+核验实际取数范围见 ../integration/coverage.sql 与 ../integration/calendar.sql。仅取逐日覆盖与停牌、目录、日历，断言损坏行计数为零、末日两种价格无收盘差异。无行情报价值和用户原始账户资料导出。fixture.py 在隔离库生成常量价格，收盘 10，保留停牌和价格行存在性。实际投影压缩文件 SHA-256 为 8d1fdf08f2c2ba04fb60f76a89492c110a6fa87f56715fdf18205e24f6911c93，日历为 3aa01f7a273b3c0b8dcb144e3f634b0de512b4b6ebca96baaba78f89d12ad3a3。风险计数另见 risk-count.sql。未写线上数据。
+
+逐户核对 SQL，仅针对本地合成账户，列为合成编号、窗口、是否含 Plan、原修订、新修订、新领取次数、旧等待、新等待、摘要相同、下次处理时间、目标日日结数。
+
+select b.id,b.width,b.hasplan,b.revision as old_revision,a.revision,a.generation-b.generation as attempts,b.blocked as old_reason,a.blocked, b.digest=s.digest as unchanged,a.due at time zone 'Asia/Shanghai' as next_due,(select count(*) from forward_daily where account_id=a.id and day='2026-12-31') as settled from before_replay b join forward_accounts a using(id) join forward_snapshots s on s.account_id=a.id order by b.id;

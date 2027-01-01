@@ -1,0 +1,40 @@
+=== RUN   TestUpgrade301698
+    upgrade_it_test.go:78: leases_at_start 9
+    upgrade_it_test.go:86: elapsed=1.276542ms completed=0
+{"@timestamp":"2027-01-01T15:10:36.374+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=3.8Mi, TotalAlloc=5.4Mi, Sys=14.9Mi, NumGC=2","level":"stat"}
+2027/01/01 15:10:36 {"event":"forward_window_check","tracking":"852b8273fd7c7573","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-09","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/06b892946771dbfb1439e4b57f19f94e390b00bf702f3699c5ef0f41df2fcf9b","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5558,"new":22,"gaps":0,"halted":7,"blocked":0,"items":null}
+2027/01/01 15:10:37 {"event":"forward_window_check","tracking":"5e26b69a741221b2","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-09","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/06b892946771dbfb1439e4b57f19f94e390b00bf702f3699c5ef0f41df2fcf9b","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5558,"new":22,"gaps":0,"halted":7,"blocked":0,"items":null}
+    upgrade_it_test.go:86: elapsed=1m0.811396667s completed=2
+2027/01/01 15:10:37 {"event":"forward_window_check","tracking":"1872e8376637b06d","attempt":3,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-08","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/e1c65f359205a60474328e5159e2626665b327744a29f73272055c41b68787f9","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5557,"new":23,"gaps":0,"halted":7,"blocked":0,"items":null}
+    upgrade_it_test.go:86: elapsed=1m1.315300583s completed=3
+2027/01/01 15:10:37 {"event":"forward_window_check","tracking":"bdb68d29e9ca4e93","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-08","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/e1c65f359205a60474328e5159e2626665b327744a29f73272055c41b68787f9","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5557,"new":23,"gaps":0,"halted":7,"blocked":0,"items":null}
+2027/01/01 15:10:37 {"event":"forward_window_check","tracking":"a48b9b920acfae5c","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-08","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/e1c65f359205a60474328e5159e2626665b327744a29f73272055c41b68787f9","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5557,"new":23,"gaps":0,"halted":7,"blocked":0,"items":null}
+2027/01/01 15:10:37 {"event":"forward_window_check","tracking":"10e9abb319ef33b9","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-08","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/e1c65f359205a60474328e5159e2626665b327744a29f73272055c41b68787f9","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5557,"new":23,"gaps":0,"halted":7,"blocked":0,"items":null}
+    upgrade_it_test.go:86: elapsed=1m1.821494875s completed=6
+2027/01/01 15:10:39 {"event":"forward_window_check","tracking":"b8711333b16dbdd5","attempt":5,"part":1,"parts":1,"day":"2026-12-31","first":"2026-07-09","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/ab7b3e3336fb642e04c3e8b1ab1c8642db1b473f1b2dc6264724d16a0eec7869","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5509,"new":71,"gaps":0,"halted":7,"blocked":0,"items":null}
+    upgrade_it_test.go:86: elapsed=1m2.844875333s completed=7
+2027/01/01 15:10:46 {"event":"forward_window_check","tracking":"ee8ce32c2e12ea5b","attempt":2,"part":1,"parts":1,"day":"2026-12-31","first":"2025-11-24","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/2fc7baf2428e41f3b1d51eec2972f7181b77a61a10fce81498fd718715173c4e","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5413,"new":166,"gaps":1,"halted":7,"blocked":0,"items":[{"symbol":"688766.SH","reason":"missing_daily","first":"2025-11-24","dates":["2025-11-26"]}]}
+    upgrade_it_test.go:86: elapsed=1m10.403399125s completed=8
+2027/01/01 15:10:46 {"event":"forward_window_check","tracking":"bf7148dba007e128","attempt":2,"part":1,"parts":1,"day":"2026-12-31","first":"2026-10-08","last":"2026-12-31","source":"daily/2026-12-31T13:33:42.459594Z/batches/e1c65f359205a60474328e5159e2626665b327744a29f73272055c41b68787f9","catalog_revision":31513,"result":"eligible","checked":5587,"eligible":5557,"new":23,"gaps":0,"halted":7,"blocked":0,"items":null}
+    upgrade_it_test.go:86: elapsed=1m10.90505075s completed=9
+    upgrade_it_test.go:100: 9 recovered once, no residual waiting, no replacement, prior closes and digests unchanged, no orders/fills, all 9 detail views fresh
+--- PASS: TestUpgrade301698 (87.96s)
+PASS
+       89.38 real         4.93 user         0.45 sys
+           351289344  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               23263  page reclaims
+                1021  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                1234  messages sent
+              111576  messages received
+                2820  signals received
+                1120  voluntary context switches
+               59502  involuntary context switches
+         72087302796  instructions retired
+         17496456549  cycles elapsed
+           338428792  peak memory footprint

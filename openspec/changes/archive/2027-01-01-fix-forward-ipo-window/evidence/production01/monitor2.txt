@@ -1,0 +1,15 @@
+2027-01-01T15:48:50+08:00
+MainPID=2926174
+NRestarts=0
+MemoryCurrent=238227456
+ waiting | leased | other 
+---------+--------+-------
+       9 |      1 |     0
+(1 row)
+
+checks 0 distinct 0 results {} gaps 0
+worker_errors 0
+       datname        | state  | wait_event_type | wait_event | count |     elapsed     
+----------------------+--------+-----------------+------------+-------+-----------------
+ quantlab_market_data | active |                 |            |     1 | 00:00:00.025713
+(1 row)

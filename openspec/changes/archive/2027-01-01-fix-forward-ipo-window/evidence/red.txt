@@ -1,0 +1,20 @@
+--- FAIL: TestFiniteIPO (0.09s)
+    finite_window_test.go:76: expected settlement: account 1 close: missing execution input (等待 2026-12-31 窗口行情 301698 2026-12-25 至 2026-12-31，补齐后自动重试)
+--- FAIL: TestFiniteMissing (0.14s)
+    finite_window_test.go:83: expected settlement: account 1 close: missing execution input (等待 2026-12-31 窗口行情 600002 2026-12-25 至 2026-12-31，补齐后自动重试)
+--- FAIL: TestFiniteProtected (0.05s)
+    finite_window_test.go:93: failed select revision=0 and blocked is not null and blocked not like '%600002%' and not exists(select from forward_daily) from forward_accounts: <nil>
+--- FAIL: TestFiniteBatch (0.17s)
+    finite_window_test.go:99: expected settlement: account 1 close: decision formula: FORMULA_RUNTIME_ERROR: missing execution input (等待 2026-12-31 上市历史行情 600130 2026-12-30，补齐后自动重试)
+--- FAIL: TestFiniteLog (0.17s)
+    finite_window_test.go:113: missing diagnostic forward_window_check in 
+    finite_window_test.go:113: missing diagnostic 600002.SH in 
+    finite_window_test.go:113: missing diagnostic 600003.SH in 
+    finite_window_test.go:113: missing diagnostic 2026-12-29 in 
+    finite_window_test.go:113: missing diagnostic 2026-12-30 in 
+    finite_window_test.go:113: missing diagnostic 2026-12-31 in 
+    finite_window_test.go:117: account 1 close: missing execution input
+--- FAIL: TestFiniteRetry (0.16s)
+    finite_window_test.go:132: expected settlement: account 1 close: missing execution input (等待 2026-12-31 窗口行情 301698 2026-12-25 至 2026-12-31，补齐后自动重试)
+--- FAIL: TestFiniteShared (0.06s)
+    finite_window_test.go:140: expected settlement: account 1 close: decision formula: FORMULA_RUNTIME_ERROR: missing execution input (等待 2026-12-31 上市历史行情 600064 2026-12-30，补齐后自动重试)

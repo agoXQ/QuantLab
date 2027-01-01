@@ -1,0 +1,157 @@
+=== RUN   TestUpgrade301698
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=184.291µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=1.197375ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=996.042µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=26.209µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=702.375µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=7.041µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=12.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=650.291µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=325.667µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=678.792µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.303333ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=740.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=620.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=281.959µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=166ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=8.458µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=182.167µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.788875ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.584µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=546.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=5.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=11.375µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=583.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=292.208µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=543.667µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.071208ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=607.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=525.25µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=262.333µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=125ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.833µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=616.167µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.746667ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.209µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=858.375µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=6.083µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=12.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.535334ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=250.416µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=528.416µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.058375ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=524.459µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=553.833µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=246.125µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=125ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.25µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=147.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=558µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=11.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=520.042µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=4.583µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=9.333µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=545.083µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=269.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=522.083µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.055334ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=563.459µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=578.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=273.125µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=167ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=158.125µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=553.791µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.583µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=546.333µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=3.709µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=8.25µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=573.833µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=272.041µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=538.375µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.064583ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=531.375µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=503.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=220.083µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=84ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.792µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=164.416µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=568.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.042µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=486.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=3.041µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=5.958µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=487.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=228.958µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=505.541µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=977.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=533.958µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=478.958µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=245.208µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=125ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=2.959µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=746.458µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=572.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=7.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=545.792µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=5.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=15.167µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=563.875µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=241.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=1.678791ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=1.025375ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=568.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=519.667µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=249µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=83ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=4µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=159.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=523.084µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=4.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=505.541µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=4.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=7.25µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=501µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=233.042µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=506.417µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=923.333µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=456.5µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=440.292µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=201.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=125ns result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=139.208µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.284584ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=6.125µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=456.75µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=3.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=8.917µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.189416ms result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=245.459µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=478.125µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=867.208µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=587.875µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=462.542µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=200.625µs result=ok
+2027/01/01 15:03:33 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=125ns result=ok
+    upgrade_it_test.go:60: previous session 6 account 8 close: missing execution input
+--- FAIL: TestUpgrade301698 (3.89s)
+FAIL
+        4.68 real         3.16 user         0.24 sys
+           643284992  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               39066  page reclaims
+                 428  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 381  messages sent
+               86777  messages received
+                 654  signals received
+                 241  voluntary context switches
+               16477  involuntary context switches
+         49170784614  instructions retired
+         12229808410  cycles elapsed
+           616694864  peak memory footprint

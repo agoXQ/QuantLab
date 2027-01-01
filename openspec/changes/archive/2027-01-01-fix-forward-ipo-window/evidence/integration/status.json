@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "base": "f9259212356fda297275a5130b7f457748ba07a5",
+    "main": "f9259212356fda297275a5130b7f457748ba07a5",
+    "revision": "stock-directory-c436ac7a-6be5dbe3-01",
+    "mainProof": "evidence/integration/observed1.txt 远端 dev 实测",
+    "baseProof": "evidence/integration/baseline.md 线上组件实测 c436ac7a，至 f9259212 仅 OpenSpec 归档，应用树等价"
+  }
+}

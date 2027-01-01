@@ -1,0 +1,62 @@
+=== RUN   TestFiniteScale
+    finite_scale_test.go:101: gap=false n=1 finite=false pass=0 elapsed=82.342333ms setup=76.861083ms queries=6 rows=5580 heapMiB=11 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=1 finite=false pass=1 elapsed=6.340958ms setup=2.210875ms queries=5 rows=3 heapMiB=4 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=1 finite=true pass=0 elapsed=77.697459ms setup=72.953917ms queries=12 rows=11161 heapMiB=14 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=1 finite=true pass=1 elapsed=17.0205ms setup=12.997333ms queries=11 rows=5584 heapMiB=14 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=60 finite=false pass=0 elapsed=694.528333ms setup=687.930625ms queries=6 rows=334623 heapMiB=75 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=60 finite=false pass=1 elapsed=8.918541ms setup=4.745083ms queries=5 rows=3 heapMiB=84 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=60 finite=true pass=0 elapsed=597.111709ms setup=592.385709ms queries=12 rows=340263 heapMiB=207 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=60 finite=true pass=1 elapsed=21.403584ms setup=16.39375ms queries=11 rows=5643 heapMiB=221 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=128 finite=false pass=0 elapsed=1.249014666s setup=1.243736041s queries=6 rows=713859 heapMiB=410 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=128 finite=false pass=1 elapsed=21.02775ms setup=8.461416ms queries=5 rows=3 heapMiB=202 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=128 finite=true pass=0 elapsed=1.317734084s setup=1.313691042s queries=12 rows=719567 heapMiB=467 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=128 finite=true pass=1 elapsed=23.791542ms setup=19.8625ms queries=11 rows=5711 heapMiB=481 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=129 finite=false pass=0 elapsed=2.01081275s setup=153.156292ms queries=187 rows=1444449 heapMiB=237 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=129 finite=false pass=1 elapsed=1.770607875s setup=7.204416ms queries=186 rows=1438872 heapMiB=171 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=129 finite=true pass=0 elapsed=2.695342375s setup=922.5055ms queries=282 rows=2169592 heapMiB=11 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=129 finite=true pass=1 elapsed=2.692033875s setup=908.171625ms queries=281 rows=2164015 heapMiB=15 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=250 finite=false pass=0 elapsed=3.884320125s setup=8.340292ms queries=188 rows=2788507 heapMiB=27 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=250 finite=false pass=1 elapsed=3.7171705s setup=9.276666ms queries=188 rows=2788507 heapMiB=27 included=5577 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=false n=250 finite=true pass=0 elapsed=5.532373541s setup=1.821609041s queries=285 rows=4188589 heapMiB=17 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=false n=250 finite=true pass=1 elapsed=5.628015958s setup=1.905159083s queries=285 rows=4188589 heapMiB=17 included=5577 excluded=0 reportBytes=297 err=<nil>
+    finite_scale_test.go:101: gap=true n=1 finite=false pass=0 elapsed=29.017208ms setup=24.073583ms queries=6 rows=5579 heapMiB=13 included=5576 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=true n=1 finite=false pass=1 elapsed=6.75325ms setup=2.365959ms queries=5 rows=3 heapMiB=13 included=5576 excluded=0 reportBytes=154 err=<nil>
+    finite_scale_test.go:101: gap=true n=1 finite=true pass=0 elapsed=29.090042ms setup=24.93225ms queries=12 rows=11160 heapMiB=14 included=5576 excluded=1 reportBytes=386 err=<nil>
+    finite_scale_test.go:101: gap=true n=1 finite=true pass=1 elapsed=16.112125ms setup=11.34575ms queries=11 rows=5584 heapMiB=14 included=5576 excluded=1 reportBytes=386 err=<nil>
+    finite_scale_test.go:101: gap=true n=60 finite=false pass=0 elapsed=567.925125ms setup=0s queries=7 rows=334622 heapMiB=71 included=0 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=60 finite=false pass=1 elapsed=3.074083ms setup=0s queries=6 rows=4 heapMiB=71 included=0 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=60 finite=true pass=0 elapsed=596.239792ms setup=591.645583ms queries=12 rows=340261 heapMiB=205 included=5575 excluded=2 reportBytes=478 err=<nil>
+    finite_scale_test.go:101: gap=true n=60 finite=true pass=1 elapsed=20.209875ms setup=15.096666ms queries=11 rows=5643 heapMiB=219 included=5575 excluded=2 reportBytes=478 err=<nil>
+    finite_scale_test.go:101: gap=true n=128 finite=false pass=0 elapsed=1.203046584s setup=0s queries=7 rows=713858 heapMiB=399 included=0 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=128 finite=false pass=1 elapsed=3.328916ms setup=0s queries=6 rows=4 heapMiB=399 included=0 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=128 finite=true pass=0 elapsed=1.287153709s setup=1.282883042s queries=12 rows=719565 heapMiB=462 included=5575 excluded=2 reportBytes=478 err=<nil>
+    finite_scale_test.go:101: gap=true n=128 finite=true pass=1 elapsed=18.862417ms setup=14.872333ms queries=11 rows=5711 heapMiB=476 included=5575 excluded=2 reportBytes=478 err=<nil>
+    finite_scale_test.go:101: gap=true n=129 finite=false pass=0 elapsed=933.196209ms setup=19.50175ms queries=99 rows=724885 heapMiB=142 included=5576 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=129 finite=false pass=1 elapsed=871.997ms setup=6.096167ms queries=98 rows=719309 heapMiB=227 included=5576 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=129 finite=true pass=0 elapsed=2.687857125s setup=897.969458ms queries=283 rows=2169074 heapMiB=11 included=5575 excluded=2 reportBytes=491 err=<nil>
+    finite_scale_test.go:101: gap=true n=129 finite=true pass=1 elapsed=2.810731334s setup=895.793667ms queries=282 rows=2163498 heapMiB=15 included=5575 excluded=2 reportBytes=491 err=<nil>
+    finite_scale_test.go:101: gap=true n=250 finite=false pass=0 elapsed=1.793838292s setup=8.620917ms queries=100 rows=1394006 heapMiB=7 included=5576 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=250 finite=false pass=1 elapsed=1.762631708s setup=7.53075ms queries=100 rows=1394006 heapMiB=7 included=5576 excluded=0 reportBytes=154 err=missing execution input
+    finite_scale_test.go:101: gap=true n=250 finite=true pass=0 elapsed=6.333989375s setup=2.191515625s queries=286 rows=4187588 heapMiB=10 included=5575 excluded=2 reportBytes=491 err=<nil>
+{"@timestamp":"2027-01-01T15:11:44.061+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=11.5Mi, TotalAlloc=21930.9Mi, Sys=598.3Mi, NumGC=1925","level":"stat"}
+    finite_scale_test.go:101: gap=true n=250 finite=true pass=1 elapsed=6.057352667s setup=1.967374042s queries=286 rows=4187588 heapMiB=10 included=5575 excluded=2 reportBytes=491 err=<nil>
+--- PASS: TestFiniteScale (62.40s)
+PASS
+       62.41 real        37.26 user         4.15 sys
+           646873088  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               76765  page reclaims
+                 437  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                7198  messages sent
+              833568  messages received
+               53970  signals received
+               37800  voluntary context switches
+              611040  involuntary context switches
+        592144356162  instructions retired
+        146344062548  cycles elapsed
+           622068816  peak memory footprint

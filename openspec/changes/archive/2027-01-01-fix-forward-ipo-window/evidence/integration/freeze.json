@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "base": "f9259212356fda297275a5130b7f457748ba07a5",
+    "main": "f9259212356fda297275a5130b7f457748ba07a5",
+    "revision": "stock-directory-c436ac7a-6be5dbe3-01",
+    "mainProof": "evidence/integration/observed1.txt 远端 dev 实测",
+    "baseProof": "evidence/integration/baseline.md 线上组件实测 c436ac7a，至 f9259212 仅 OpenSpec 归档，应用树等价"
+  },
+  "source": {
+    "change": "fix-forward-ipo-window",
+    "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+    "commit": "3198b034878ae7df988ffc95cdabb6195bfce410",
+    "diff": "73698e8fd567b41ba9becb9f268c9cac00f2c91e49d7b19c75c96d3d45fd4228",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 3198b034878ae7df988ffc95cdabb6195bfce410 73698e8fd567b41ba9becb9f268c9cac00f2c91e49d7b19c75c96d3d45fd4228 复核单提交相对 2582ccb1 的完整二进制差异与暂存摘要、candidate inspect 返回内容一致，限模拟盘输入、分类、日志和回归测试"
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "6bf0274fd7c63bebf95e245daf13ee6b9a10fb973ad1d0115a5dd6e061439ef6",
+  "resolution": {
+    "status": "compatible",
+    "proof": "evidence/integration/merge.txt 与 observed2.txt。主干前进仅归档。无冲突，父链、14 个源码与测试文件完整差异和来源一致，未改接口，无额外修复。"
+  }
+}

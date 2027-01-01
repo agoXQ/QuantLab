@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "de4aa402d9d3012e03a79e0c819deef6be81203b",
+    "base": "de4aa402d9d3012e03a79e0c819deef6be81203b",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/integration3/observed7.txt 远端 dev 实测",
+    "baseProof": "evidence/integration3/baseline.md 实际生产网关 0b46dae0，已合入，OpenSpec 归档无应用差异"
+  }
+}

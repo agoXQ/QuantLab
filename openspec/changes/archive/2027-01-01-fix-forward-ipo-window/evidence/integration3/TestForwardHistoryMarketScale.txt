@@ -1,0 +1,23 @@
+=== RUN   TestForwardHistoryMarketScale
+    forward_scale_test.go:121: symbols=5577 bars=1 elapsed=139.065167ms checkpoint=1015089
+    forward_scale_test.go:121: symbols=5577 bars=250 elapsed=4.507390667s checkpoint=1015089
+--- PASS: TestForwardHistoryMarketScale (23.21s)
+PASS
+       23.22 real        23.14 user         1.74 sys
+           174211072  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10780  page reclaims
+                 430  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                 762  messages sent
+              389634  messages received
+               14101  signals received
+                5799  voluntary context switches
+              157539  involuntary context switches
+        297841438867  instructions retired
+         63896120404  cycles elapsed
+           143934208  peak memory footprint

@@ -1,0 +1,97 @@
+package svc
+
+import (
+ "context"
+ "database/sql"
+ "os"
+ "strings"
+ "testing"
+ "time"
+
+ "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
+ job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+ "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
+ "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy"
+ "github.com/agoXQ/QuantLab/app/backtest/migrations"
+ "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
+)
+
+func TestPending301698(t *testing.T) {
+ dsn:=os.Getenv("UPGRADE_DSN")
+ if !strings.HasPrefix(dsn,"postgres://postgres@127.0.0.1:") || !strings.HasSuffix(dsn,"/replay301698?sslmode=disable"){t.Fatal("local replay fixture required")}
+ m,err:=sql.Open("postgres",dsn);if err!=nil{t.Fatal(err)};defer m.Close()
+ db,err:=sql.Open("postgres",strings.Replace(dsn,"/replay301698?","/pending301698?",1));if err!=nil{t.Fatal(err)};defer db.Close()
+ run:=func(q string){t.Helper();if _,e:=db.Exec(q);e!=nil{t.Fatal(e)}}
+ n:=func(q string)int{t.Helper();var v int;if e:=db.QueryRow(q).Scan(&v);e!=nil{t.Fatal(e)};return v}
+ run(migrations.Forward)
+ t.Setenv("FORWARD_ENABLED","true"); t.Setenv("FORWARD_WORKER_ENABLED","false")
+ t.Setenv("FORWARD_RPC_SECRET","local-301698-integration-no-real-secret")
+ _,ev:=buildFormulaStackWithDailyFields(false)
+ makeService:=func(rule string)*ServiceContext{
+ sc:=&ServiceContext{DB:db,MarketDataDB:m,Executor:strategy.NewFormulaExecutor(ev,dataport.NewInMemory()),StrategyResolver:&versionFixture{rule}}
+ sc.startForward(matching.NewNextOpenEngine(matching.EngineConfig{}),nil)
+ return sc
+ }
+ ctx:=t.Context()
+ var cn=time.FixedZone("CN",8*3600)
+ s:=makeService("C>MA(C,270)").Forward
+ if os.Getenv("UPGRADE_PHASE")=="old"{
+ prepare:=s.Prepare
+ s.Prepare=func(ctx context.Context,j *job.BacktestJob)error{if e:=prepare(ctx,j);e!=nil{return e};j.Execution=nil;return nil}
+ now:=time.Date(2026,12,28,10,0,0,0,cn)
+ s.Now=func()time.Time{return now}
+ p:=map[string]any{"strategy_id":"1","version_id":"2","start_date":"2026-12-28","capital":"100000"}
+ pre,e:=s.Call(ctx,7,"preview","",p);if e!=nil{t.Fatal("preview",e)}
+ p["digest"]=pre["digest"]
+ if _,e=s.Call(ctx,7,"create","pending",p);e!=nil{t.Fatal("create",e)}
+ // Only the three historical closes use a controlled one-stock signal.
+ published:=s.Bars
+ s.Bars=func(ctx context.Context,at time.Time,width int)(map[string][]marketdata.Bar,string,error){
+ if width!=270 || at.Day()>30 {t.Fatal(at,width)}
+ rows,e:=m.QueryContext(ctx,"select trade_date from trading_calendar where is_open and trade_date<=$1 order by trade_date desc limit 270",at.Format(time.DateOnly));if e!=nil{t.Fatal(e)}
+ defer rows.Close()
+ bars:=make([]marketdata.Bar,270)
+ for i:=269;rows.Next();i--{
+ var d time.Time
+ if e:=rows.Scan(&d);e!=nil{t.Fatal(e)}
+ close:=10.0
+ if d.Format(time.DateOnly)=="2026-12-30"{close=10.5}
+ bars[i]=marketdata.Bar{StockCode:"600000",TradeDate:d,Open:10,Close:close,High:11,Low:9,PreClose:10,Volume:1000,Amount:100000}
+ }
+ return map[string][]marketdata.Bar{"600000":bars},"prior-synthetic",rows.Err()
+ }
+ for i:=28;i<=30;i++{now=time.Date(2026,12,i,16,0,0,0,cn);if err:=s.Step(ctx);err!=nil{t.Fatal(i,err)}}
+ s.Bars=published
+ if n("select count(*) from forward_orders")!=1||n("select count(*) from forward_daily")!=3{t.Fatal("missing planned order")}
+ run("create table before_order as select a.*,s.digest from forward_accounts a join forward_snapshots s on s.account_id=a.id;create table old_daily as select * from forward_daily")
+ now=time.Date(2026,12,31,16,0,0,0,cn)
+ if e:=s.Step(ctx);e==nil { t.Fatal("expected IPO blockage") }
+ if n("select count(*) from forward_accounts a join before_order b using(id) where a.revision=3 and a.blocked like '%窗口行情 301698%' and a.checkpoint=b.checkpoint and a.due=b.due and a.lease_until>clock_timestamp()")!=1 || n("select count(*) from forward_fills")!=0 {t.Fatal("old account changed")}
+ t.Log("revision=3 prior_days=3 pending=1 filled=0 blocked=301698 live_lease=true")
+ return
+ }
+ s.Resolver=nil
+ s.Now=func()time.Time{return time.Date(2027,1,1,14,0,0,0,cn)}
+ worker,cancel:=context.WithCancel(ctx)
+ done:=make(chan struct{})
+ go func(){defer close(done);s.Run(worker)}()
+ defer func(){cancel();<-done}()
+ begin:=time.Now()
+ for n("select count(*) from forward_daily where day='2026-12-31'")==0{
+ if time.Since(begin)>105*time.Second{t.Fatal("did not advance")}
+ time.Sleep(time.Second)
+ }
+ t.Log("advanced at",time.Since(begin))
+ snapshot:=func()string{
+ var state string
+ e:=db.QueryRow(`select concat_ws('/',revision,checkpoint,(select jsonb_agg(payload) from forward_fills),(select jsonb_agg(payload) from forward_orders),(select count(*) from forward_events)) from forward_accounts`).Scan(&state)
+ if e!=nil{t.Fatal(e)}
+ return state
+ }
+ after:=snapshot()
+ time.Sleep(18*time.Second)
+ if snapshot()!=after {t.Fatal("duplicate fill, commission, event, or order")}
+ if n("select count(*) from forward_accounts a join before_order b using(id) join forward_snapshots s on s.account_id=a.id where a.revision=4 and a.generation=b.generation+2 and a.blocked is null and a.lease_until is null and b.digest=s.digest and a.checkpoint#>'{Port,Positions}' ? '600000'")!=1{t.Fatal("account or inventory")}
+ if n("select count(*) from forward_fills")!=1 || n("select count(*) from forward_orders")!=1 || n("select count(*) from forward_fills where payload->>'filled_at' like '2026-12-31T09:30%' and (payload->>'fee')::numeric>0")!=1 || n("select count(*) from forward_events where day='2026-12-31'")!=2 || n("select count(*) from (select * from old_daily except all select * from forward_daily) d")!=0 || n("select count(*) from forward_daily")!=4 {t.Fatal("ledger")}
+ t.Log("revision=4 history unchanged, daily=4 orders=1 fills=1 commission once, inventory and frozen digest checked, open+close events=2")
+}

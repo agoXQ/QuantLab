@@ -1,0 +1,16 @@
+go test -v -count=1 ./app/gateway/interfaces/handler -run 'TestForward' >"$EV/gateway.txt" 2>&1; grep -E 'PASS|FAIL|SKIP' "$EV/gateway.txt" |tail -8; 
+mkdir -p /private/tmp/ql-gateway-0b46-7ef9
+git -C /Users/agoxq/.devflow/worktrees/ca68851d7fc93398b7cfb320/QuantLab archive 0b46dae0 -- app/gateway app/user/infrastructure/token |tar xf - -C /private/tmp/ql-gateway-0b46-7ef9
+python3 - <<'PY'
+import json,pathlib,os
+p=pathlib.Path('/private/tmp/ql-gateway-0b46-7ef9')
+files=(pathlib.Path(os.environ["EV"])/"parallel-files.txt").read_text().splitlines()
+dest={str(pathlib.Path.cwd()/rel):str(p/rel) for rel in files if rel.startswith(("app/gateway/","app/user/")) and rel.endswith(".go")}
+print(list(dest))
+(pathlib.Path(os.environ["EV"])/"gateway-overlay.json").write_text(json.dumps({'Replace':dest},indent=2)+'\n')
+PY
+go test -overlay="$EV/gateway-overlay.json" -v -count=1 ./app/gateway ./app/gateway/interfaces/handler ./app/user/infrastructure/token -run 'TestForward|Test.*Auth|Test.*Identity' > "$EV/gateway-cross.txt" 2>&1 || { tail -14 "$EV/gateway-cross.txt";exit 1; }; grep -E 'PASS|FAIL|SKIP|^ok' "$EV/gateway-cross.txt"|tail -14
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -overlay="$EV/gateway-overlay.json" -trimpath -buildvcs=false -ldflags='-s -w' -o /private/tmp/ql-compare-backtest-7ef9 ./app/backtest
+shasum -a 256 /private/tmp/ql-compare-backtest-7ef9|tee "$EV/parallel-sha.txt"
+cmp /private/tmp/ql-compare-backtest-7ef9 /Users/agoxq/.devflow/test-runs/forward-ipo-7ef9b358-02-build/dist/backtest
+go test -overlay="$EV/gateway-overlay.json" -count=1 -v ./app/gateway -run '^TestSQLConsole(Gateway|PrivateFailures|LogScope)$'

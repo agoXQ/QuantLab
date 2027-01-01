@@ -1,0 +1,19 @@
+go version go1.25.0 darwin/arm64
+REGRESSION_OK
+VET_OK
+RACE_OK
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.878s
+--- PASS: TestForwardHTTP (0.04s)
+--- PASS: TestForwardRoutes (0.00s)
+--- PASS: TestForwardOff (0.00s)
+--- PASS: TestForwardPicker (0.00s)
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.555s
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/token	0.764s
+--- PASS: TestSupplement (0.43s)
+PASS
+--- PASS: TestVerifiedHistorySQL (0.08s)
+PASS
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK

@@ -1,0 +1,39 @@
+2027-01-01T15:49:57+08:00
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /opt/quantlab/backups/forward-ipo-e675dc23-01/backtest
+ee01728a63bf1bc084ff314ffbd9fdc327338c1a4f096ae1087419042eb65939  /opt/quantlab/backups/forward-ipo-e675dc23-01/verified.json
+1c4f30d0235adfae3e12c753f5b68dc902e432f4d0d7fb1f4f16279d3b5c64f7  /opt/quantlab/backups/forward-ipo-e675dc23-01/receipt.json
+{"artifact": "e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420", "at": "2027-01-01T15:49:43.376901+08:00", "backup": "ee01728a63bf1bc084ff314ffbd9fdc327338c1a4f096ae1087419042eb65939", "commit": "e675dc23ce49dedb517b32cf23cb884274a108ee", "original": [9, 9, 9, 0, 0, 0, 0], "pid": 2926174, "result": [9, 9, 0, 0, 0, 9, 0], "tag": "forward-ipo-e675dc23-01", "trade_after": [55, 47, 47, 0], "trade_before": [51, 36, 36, 0]}
+MainPID=2926174
+NRestarts=0
+MemoryCurrent=732483584
+MemoryMax=1073741824
+ActiveState=active
+e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420  /proc/2926174/exe
+e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420  /opt/quantlab/bin/backtest
+FORWARD_ENABLED=true
+FORWARD_WORKER_ENABLED=true
+exited none
+ waiting_301698 
+----------------
+              0
+(1 row)
+
+ closes | accounts | daily | clear | released |          first_at          |          last_at           
+--------+----------+-------+-------+----------+----------------------------+----------------------------
+      9 |        9 |     9 |     9 |        9 | 2027-01-01 15:48:52.891195 | 2027-01-01 15:49:12.287767
+(1 row)
+
+ new_fills | distinct_fills | existing_orders | fee_rows | prior_plans 
+-----------+----------------+-----------------+----------+-------------
+        11 |             11 |              11 |       11 |          11
+(1 row)
+
+checks 9 distinct 9 results {'eligible': 9} gaps 1
+worker_errors 0
+200 http://127.0.0.1:8000/healthz
+200 http://127.0.0.1/healthz
+200 http://127.0.0.1/api/v1/forward/seasons
+200 http://127.0.0.1/api/v1/dashboard/metrics
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 50949718016 19778985984  73% /
+/dev/vdb       84358815744 60507095040 19539976192  76% /srv/quantlab-data

@@ -1,0 +1,101 @@
+package svc
+
+import (
+ "context"
+ "database/sql"
+ "fmt"
+ "os"
+ "strings"
+ "testing"
+ "time"
+
+ job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+ "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching"
+ "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy"
+ "github.com/agoXQ/QuantLab/app/backtest/migrations"
+ "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport"
+)
+
+func TestUpgrade301698(t *testing.T) {
+ dsn:=os.Getenv("UPGRADE_DSN")
+ if !strings.HasPrefix(dsn,"postgres://postgres@127.0.0.1:") || !strings.HasSuffix(dsn,"/replay301698?sslmode=disable"){t.Fatal("local replay fixture required")}
+ db,err:=sql.Open("postgres",dsn);if err!=nil{t.Fatal(err)};defer db.Close()
+ run:=func(q string){t.Helper();if _,e:=db.Exec(q);e!=nil{t.Fatal(e)}}
+ n:=func(q string)int{t.Helper();var v int;if e:=db.QueryRow(q).Scan(&v);e!=nil{t.Fatal(e)};return v}
+ run(migrations.Forward)
+ t.Setenv("FORWARD_ENABLED","true"); t.Setenv("FORWARD_WORKER_ENABLED","false")
+ t.Setenv("FORWARD_RPC_SECRET","local-301698-integration-no-real-secret")
+ _,ev:=buildFormulaStackWithDailyFields(false)
+ makeService:=func(rule string)*ServiceContext{
+ sc:=&ServiceContext{DB:db,MarketDataDB:db,Executor:strategy.NewFormulaExecutor(ev,dataport.NewInMemory()),StrategyResolver:&versionFixture{rule}}
+ sc.startForward(matching.NewNextOpenEngine(matching.EngineConfig{}),nil)
+ return sc
+ }
+ ctx:=t.Context()
+ var cn=time.FixedZone("CN",8*3600)
+ if os.Getenv("UPGRADE_PHASE")=="old"{
+ if n("select count(*) from forward_accounts")!=0 {t.Fatal("old phase requires empty accounts")}
+ revs:=0
+ for i,w:=range []int{60,60,61,61,61,61,120,270,61}{
+ s:=makeService(fmt.Sprintf("MA(C,%d)>10000",w)).Forward
+ if i!=8{
+ prepare:=s.Prepare;s.Prepare=func(ctx context.Context,j *job.BacktestJob)error{
+ if e:=prepare(ctx,j); e!=nil{return e};j.Execution=nil;return nil
+ }
+ }
+ start:=28
+ if i==2 {start=30}
+ if i==8 {start=31}
+ revs+=31-start
+ now:=time.Date(2026,12,start,10,0,0,0,cn)
+ s.Now=func()time.Time{return now}
+ p:=map[string]any{"strategy_id":"1","version_id":"2","start_date":now.Format(time.DateOnly),"capital":"100000"}
+ pre,e:=s.Call(ctx,7,"preview","",p);if e!=nil{t.Fatal("preview",w,e)}
+ p["digest"]=pre["digest"]
+ if _,e=s.Call(ctx,7,"create",fmt.Sprint("old-",i),p);e!=nil{t.Fatal("create",e)}
+ }
+ s:=makeService("C>9").Forward
+ s.Resolver=nil
+ s.Now=func()time.Time{return time.Date(2026,12,31,21,0,0,0,cn)}
+ for i:=0;i<revs;i++{if e:=s.Step(ctx);e!=nil{t.Fatal("previous session",i,e)}}
+ if n("select count(*) from forward_daily")!=revs {t.Fatal("prior closes")}
+ for i:=0;i<9;i++{
+ if e:=s.Step(ctx); e==nil{t.Fatal("old adapter failed to reproduce",i)}
+ }
+ run(`create table before_replay as select a.id,a.revision,a.generation,a.due,a.lease_until,a.blocked,a.checkpoint,s.digest,
+ (convert_from(s.payload,'UTF8')::jsonb#>>'{Config,lookback_bars}')::int as width,
+ convert_from(s.payload,'UTF8')::jsonb ? 'Plan' as hasplan from forward_accounts a join forward_snapshots s on a.id=s.account_id;
+ create table prior_closes as select * from forward_daily`)
+ if n("select count(*) from before_replay where blocked like '%窗口行情 301698%' and lease_until>now()")!=9 || n("select count(*) from before_replay where not hasplan")!=8{t.Fatal("old failure not confirmed")}
+ t.Logf("blocked=9 legacy=8 planned=1 old_closes=%d live_leases=9",revs)
+ return
+ }
+ if n("select count(*) from before_replay")!=9{t.Fatal("missing baseline")}
+ s:=makeService("C>9").Forward
+ s.Resolver=nil
+ s.Now=func()time.Time{return time.Date(2027,1,1,14,0,0,0,cn)}
+ begin:=time.Now()
+ t.Log("leases_at_start",n("select count(*) from before_replay where lease_until>now()"))
+ worker,cancel:=context.WithCancel(ctx)
+ done:=make(chan struct{})
+ go func(){defer close(done);s.Run(worker)}()
+ defer func(){cancel();<-done}()
+ count:=-1
+ for {
+ cur:=n("select count(*) from forward_daily where day='2026-12-31'")
+ if cur!=count{t.Logf("elapsed=%v completed=%d",time.Since(begin),cur);count=cur}
+ if cur==9{break}
+ if time.Since(begin)>155*time.Second || n("select count(*) from forward_accounts a join before_replay b using(id) where a.generation>b.generation and a.blocked is not null and a.lease_until<clock_timestamp()+interval '61 seconds'")>0 {t.Fatal("retry blocked",count)}
+ time.Sleep(500*time.Millisecond)
+ }
+ time.Sleep(17*time.Second)
+ if n(`select count(*) from forward_accounts a join before_replay b using(id) join forward_snapshots s on s.account_id=a.id
+ where a.revision=b.revision+1 and a.generation=b.generation+1 and b.digest=s.digest and a.due>b.due and a.blocked is null and a.lease_until is null and a.checked_at is not null`)!=9{t.Fatal("account state")}
+ if n("select count(*) from ((select * from forward_daily where day<'2026-12-31') except all select * from prior_closes) x")!=0 || n("select count(*) from forward_daily")!=n("select count(*) from prior_closes")+9 || n("select count(*) from forward_events where day='2026-12-31' and phase='close' and evidence like '%finite-v1%'")!=9 {t.Fatal("ledger changed")}
+ if n("select (select count(*) from forward_orders)+(select count(*) from forward_fills)")!=0{t.Fatal("unexpected orders")}
+ for id:=1;id<=9;id++ {
+ d,e:=s.Call(ctx,7,"detail","",map[string]any{"account_id":fmt.Sprint(id)})
+ if e!=nil || d["stale"]!=false || d["blocked_reason"]!=nil || strings.Contains(fmt.Sprint(d),"301698"){t.Fatal("detail",id,e)}
+ }
+ t.Log("9 recovered once, no residual waiting, no replacement, prior closes and digests unchanged, no orders/fills, all 9 detail views fresh")
+}

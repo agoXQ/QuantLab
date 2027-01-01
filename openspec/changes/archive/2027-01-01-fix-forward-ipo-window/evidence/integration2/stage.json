@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "base": "f9259212356fda297275a5130b7f457748ba07a5",
+    "main": "f9259212356fda297275a5130b7f457748ba07a5",
+    "revision": "stock-directory-c436ac7a-6be5dbe3-01",
+    "mainProof": "evidence/integration2/observed3.txt 最新远端 dev 及进程复核",
+    "baseProof": "evidence/integration/baseline.md 线上组件实测 c436ac7a，至 f9259212 仅 OpenSpec 归档，应用树等价"
+  },
+  "source": {
+    "change": "fix-forward-ipo-window",
+    "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+    "commit": "7ef9b358f1bc8cf8bda91d5baad36edc2b28d6e9",
+    "diff": "afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 7ef9b358f1bc8cf8bda91d5baad36edc2b28d6e9 afb4d6a4ceae36d9881919f6351ad3457cb862edf8d889eba8ac6012caba3677 对照 2582ccb1 完整二进制差异与 candidate inspect 一致。原 3198b034 加 7ef9b358 两笔，仅原 14 个文件，新增修复只处理缺行后的停牌"
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "a49c69d0d709558f46a14059b570f160af73584f6786f9de223fb43232e02567"
+}

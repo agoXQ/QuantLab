@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "e675dc23ce49dedb517b32cf23cb884274a108ee",
+    "base": "908bab73387871a15959639c89672a67305393ed",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/production01/merge-result.txt 与 post-sync.txt",
+    "baseProof": "evidence/production01/post.txt 与 before.txt 版本一致"
+  }
+}
