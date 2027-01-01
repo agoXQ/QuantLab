@@ -34,7 +34,7 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 	for _, code := range out.MissingCodes {
 		excluded[code] = true
 	}
-	tally := &openingTally{Opening: o, excluded: excluded, removed: &out.excludedOpening}
+	tally := &openingTally{Opening: o, bseFirstDays: out.bseFirstDays, excluded: excluded, removed: &out.excludedOpening}
 	var err error
 	if sink == nil {
 		replaymetrics.Add(ctx, "source_scans", 1)
@@ -54,8 +54,9 @@ func opening(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *Covera
 
 type openingTally struct {
 	*replaydata.Opening
-	excluded map[string]bool
-	removed  *replaydata.OpeningCounts
+	bseFirstDays map[string]string
+	excluded     map[string]bool
+	removed      *replaydata.OpeningCounts
 }
 
 // Only the source differs. Keep limit visibility and numeric comparison in PostgreSQL.
@@ -94,12 +95,15 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *openingTally, source string
  bounds AS (
  SELECT trade_date,stock_code,open_price,id,(payload->>'up_limit')::numeric hi,(payload->>'down_limit')::numeric lo FROM evidence),
  hits AS (
- SELECT trade_date,stock_code,id,case when hi>lo AND lo>0 AND open_price BETWEEN lo AND hi
+ SELECT trade_date,stock_code,id,case
+ WHEN hi=99999.99 AND lo=0 AND open_price>0 AND open_price<=hi THEN 2
+ WHEN hi>lo AND lo>0 AND open_price BETWEEN lo AND hi
  THEN case when open_price=hi then 1 when open_price=lo then -1 else 0 end end hit FROM bounds)
  SELECT to_char(trade_date,'YYYY-MM-DD'),coalesce(id,0),count(hit),count(*)-count(hit),
  array_agg(stock_code ORDER BY stock_code) filter(where hit=1),
  array_agg(stock_code ORDER BY stock_code) filter(where hit=-1),
- array_agg(stock_code) filter(where hit is not null), array_agg(stock_code) filter(where hit is null)
+ array_agg(stock_code) filter(where hit between -1 and 1), array_agg(stock_code) filter(where hit is null),
+ array_agg(stock_code) filter(where hit=2)
  FROM hits GROUP BY trade_date,id ORDER BY trade_date`, args...)
 	if err != nil {
 		return err
@@ -110,8 +114,8 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *openingTally, source string
 		var date string
 		var id int64
 		var checked, unknown int
-		var up, down, valid, invalid []string
-		if err = rows.Scan(&date, &id, &checked, &unknown, pq.Array(&up), pq.Array(&down), pq.Array(&valid), pq.Array(&invalid)); err != nil {
+		var up, down, valid, invalid, markers []string
+		if err = rows.Scan(&date, &id, &checked, &unknown, pq.Array(&up), pq.Array(&down), pq.Array(&valid), pq.Array(&invalid), pq.Array(&markers)); err != nil {
 			return err
 		}
 		if id > 0 {
@@ -119,6 +123,16 @@ func readOpening(ctx context.Context, tx *sql.Tx, o *openingTally, source string
 				o.Revisions = map[string]int64{}
 			}
 			o.Revisions[date] = id
+		}
+		// The SQL marker is a candidate, never a price hit.
+		for _, code := range markers {
+			if o.bseFirstDays[code] == date {
+				valid = append(valid, code)
+			} else {
+				checked--
+				unknown++
+				invalid = append(invalid, code)
+			}
 		}
 		for _, code := range valid {
 			if o.excluded[code] {

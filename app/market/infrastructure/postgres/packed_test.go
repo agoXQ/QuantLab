@@ -10,10 +10,10 @@ func TestPackedLimit(t *testing.T) {
 	d := &dailyLimits{revision: -20200102, packed: raw, allowed: map[string]bool{"600000": true}}
 	b := limitBook{"2020-01-02": d}
 	o := &replaydata.Opening{}
-	b.observe(o, "2020-01-02", "600000", "12.3500")
-	b.observe(o, "2020-01-02", "600000", "8.00")
-	b.observe(o, "2020-01-02", "600001", "9")
-	b.observe(o, "2020-01-02", "600000", "13")
+	b.observe(o, "2020-01-02", "600000", "12.3500", "")
+	b.observe(o, "2020-01-02", "600000", "8.00", "")
+	b.observe(o, "2020-01-02", "600001", "9", "")
+	b.observe(o, "2020-01-02", "600000", "13", "")
 	if o.Up != 1 || o.Down != 1 || o.Unknown != 2 {
 		t.Fatalf("%+v", o)
 	}

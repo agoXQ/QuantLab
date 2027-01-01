@@ -115,7 +115,7 @@ func readLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, preview 
 			continue
 		}
 		hi, lo, _ := strings.Cut(raw, "|")
-		d.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+		d.levels[code] = dailyPair(hi, lo)
 	}
 	return book, rows.Err()
 }
@@ -134,7 +134,25 @@ func priceKey(s string) string {
 	}
 	return "000000000000"[len(a):] + a + "." + b
 }
-func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
+
+// BSE XXZTJG/XXDTJG encode no daily price limits as 99999.99/0.
+// Preserve the pair separately from missing data. It is not a tradable
+// boundary and still requires verified listing evidence at observation.
+const noDailyLimit = "BSE_NO_LIMIT"
+
+func bseMarker(hi, lo string) bool {
+	if lo != "0" && !(len(lo) > 2 && strings.HasPrefix(lo, "0.") && strings.TrimRight(lo[2:], "0") == "") {
+		return false
+	}
+	return strings.TrimRight(hi, "0") == "99999.99"
+}
+func dailyPair(hi, lo string) [2]string {
+	if bseMarker(hi, lo) {
+		return [2]string{noDailyLimit, noDailyLimit}
+	}
+	return [2]string{priceKey(hi), priceKey(lo)}
+}
+func (book limitBook) observe(o *replaydata.Opening, day, code, raw, bseFirstDay string) {
 	d := book[day]
 	if d == nil {
 		o.Unknown++
@@ -147,6 +165,14 @@ func (book limitBook) observe(o *replaydata.Opening, day, code, raw string) {
 	limits := d.pair(code)
 	hi, lo := limits[0], limits[1]
 	v := priceKey(raw)
+	if lo == noDailyLimit {
+		if day == bseFirstDay && v != "" && v <= priceKey("99999.99") {
+			o.Checked++
+		} else {
+			o.Unknown++
+		}
+		return
+	}
 	if lo == "" || hi <= lo || v < lo || v > hi {
 		o.Unknown++
 		return
@@ -322,10 +348,15 @@ func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limi
 			continue
 		}
 		hi, lo, ok := strings.Cut(raw, "|")
-		if !ok || priceKey(lo) == "" || priceKey(hi) <= priceKey(lo) {
+		pair := dailyPair(hi, lo)
+		valid := pair[1] != "" && pair[0] > pair[1]
+		if pair[1] == noDailyLimit {
+			valid = venueVersion(ctx) == firstDayVersion
+		}
+		if !ok || !valid {
 			return nil, errors.New("invalid limit revision")
 		}
-		d.levels[code] = [2]string{priceKey(hi), priceKey(lo)}
+		d.levels[code] = pair
 	}
 	return book, rows.Err()
 }

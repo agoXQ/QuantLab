@@ -1,13 +1,20 @@
 package postgres
 
 import (
+	"context"
 	"database/sql"
 	"testing"
+	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 func threeVenuePreview(t *testing.T, n int, change string, strict bool) *CoverageDetails {
+	t.Helper()
+	return venuePreview(t, t.Context(), n, change, strict, nil, 1)
+}
+func venuePreview(t *testing.T, ctx context.Context, n int, change string, strict bool, sink CoverageRows, warmup int32) *CoverageDetails {
 	t.Helper()
 	db := coverageDB(t)
 	tx, err := db.BeginTx(t.Context(), &sql.TxOptions{Isolation: sql.LevelRepeatableRead})
@@ -33,8 +40,8 @@ func threeVenuePreview(t *testing.T, n int, change string, strict bool) *Coverag
 		codes = append(coverageCodes(n-3), codes...)
 		codes[0] = "400001"
 	}
-	q := &pb.CoverageRequest{Codes: codes, DataVersion: "tushare-daily-raw-v1", Start: "2025-11-07", End: "2025-11-07", Warmup: 1}
-	c, err := PreviewInView(t.Context(), db, tx, q, strict)
+	q := &pb.CoverageRequest{Codes: codes, DataVersion: "tushare-daily-raw-v1", Start: "2025-11-07", End: "2025-11-07", Warmup: warmup}
+	c, err := PreviewWithRows(ctx, db, tx, q, strict, sink)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -109,5 +116,70 @@ func TestVenueListingWarmupExamples(t *testing.T) {
 	}
 	if c.Unlisted != 3 || c.Missing != 0 || c.Reason != "NO_TRADABLE_SAMPLE" || c.SessionsProof.ListingRevision != 1 {
 		t.Fatalf("bad pre-IPO coverage: %+v", c)
+	}
+}
+
+type ipoRows struct{ observedRows }
+
+func (*ipoRows) OpeningPrices(_ context.Context, visit func([]string, []int64, []string) error) error {
+	day := time.Date(2025, 11, 7, 0, 0, 0, 0, time.UTC).Unix()/86400 - 10957
+	return visit([]string{"000001", "600001", "920003"}, []int64{day, day, day}, []string{"11", "11", "11"})
+}
+func TestBSEFirstDay(t *testing.T) {
+	const ipo = `delete from market_bar where stock_code='920003' and trade_date='2025-11-06';
+ update market_ingest.daily_revision_row set payload=payload||'{"down_limit":0.000,"up_limit":99999.990}'::jsonb where revision_id=1 and object_code='920003.BJ';`
+	for _, tc := range []struct {
+		name   string
+		n      int
+		extra  string
+		ctx    context.Context
+		sink   CoverageRows
+		warmup int32
+	}{
+		{"direct", 999, "", t.Context(), nil, 1},
+		{"strict staged", 3, "", t.Context(), &ipoRows{}, 1},
+		{"wide", 1000, "", t.Context(), nil, 1},
+		{"partial", 1000, "update market_ingest.daily_revision set revision_scope='partial' where id=1", t.Context(), nil, 1},
+		{"warm", 1000, "", context.WithValue(t.Context(), warmKey{}, true), nil, 1},
+		{"first session", 3, "update security set listing_date='2025-11-07' where stock_code='920003'", t.Context(), nil, 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			c := venuePreview(t, tc.ctx, tc.n, ipo+tc.extra, tc.sink != nil, tc.sink, tc.warmup)
+			s := c.SessionsProof
+			o := s.Opening
+			if s.VenueVersion != 2 || o.Unknown != 0 || o.Checked != 3 || o.Hits["920003"]["2025-11-07"] != 0 || o.Up != 2 || o.Down != 0 || s.ListingRevision != 2 || o.Revisions["2025-11-07"] != 1 {
+				t.Errorf("expected verified first day without hit, got %+v listing revision %d", o, s.ListingRevision)
+			}
+		})
+	}
+	for _, n := range []int{3, 1000} {
+		for _, extra := range []string{
+			`update market_ingest.daily_revision_row set payload=payload||'{"list_date":"2025-11-06"}' where revision_id=2`,
+			"delete from market_ingest.daily_revision_row where revision_id=2",
+			"update market_ingest.daily_revision set withdrawn=true where id=2",
+			`update market_ingest.daily_revision_row set payload=payload||'{"up_limit":11}' where revision_id=1 and object_code='920003.BJ'`,
+			`update market_ingest.daily_revision_row set payload=payload||'{"ts_code":"920004.BJ"}' where revision_id=1 and object_code='920003.BJ'`,
+			"update market_bar set open_price=0 where stock_code='920003'",
+			"insert into market_ingest.daily_revision_row select * from market_ingest.daily_revision_row where revision_id=1 and object_code='920003.BJ'",
+			`update market_ingest.daily_revision_row set payload=payload||'{"down_limit":0,"up_limit":99999.99}' where object_code='600001.SH'`,
+		} {
+			c := threeVenuePreview(t, n, ipo+extra, false)
+			if c.SessionsProof.Opening.Unknown != 1 {
+				t.Errorf("pool=%d expected exactly one unverified: %s, got %+v", n, extra, c.SessionsProof.Opening)
+			}
+		}
+		fresh := threeVenuePreview(t, n, ipo, false)
+		frozen := WithFrozenVenues(t.Context(), fresh.SessionsProof)
+		if rebuilt := venuePreview(t, frozen, n, ipo, false, nil, 1); rebuilt.Fingerprint != fresh.Fingerprint || rebuilt.SessionsProof.Opening.Unknown != 0 {
+			t.Error("new first-day evidence not reproducible")
+		}
+		revised := venuePreview(t, frozen, n, ipo+"update market_ingest.daily_revision set id=3 where id=2;update market_ingest.daily_revision_row set revision_id=3 where revision_id=2", false, nil, 1)
+		if revised.Fingerprint == fresh.Fingerprint {
+			t.Error("listing revision not bound")
+		}
+		legacy := venuePreview(t, WithFrozenVenues(t.Context(), &replaydata.Sessions{VenueVersion: 1}), n, ipo, false, nil, 1)
+		if legacy.SessionsProof.Opening.Unknown != 1 || legacy.SessionsProof.VenueVersion != 1 {
+			t.Error("old frozen proof changed")
+		}
 	}
 }

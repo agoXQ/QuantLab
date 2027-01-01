@@ -25,7 +25,7 @@ func bindOpening(ctx context.Context, c *CoverageDetails, strict bool) {
 	if s == nil || s.Opening == nil || !currentVenues(ctx) {
 		return
 	}
-	s.VenueVersion = 1
+	s.VenueVersion = venueVersion(ctx)
 	if strict || len(c.MissingCodes) == 0 || c.excludedOpening == (replaydata.OpeningCounts{}) {
 		return
 	}

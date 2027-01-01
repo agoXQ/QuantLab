@@ -6,21 +6,32 @@ import (
 	"errors"
 	"time"
 
+	"github.com/agoXQ/QuantLab/app/market/pb"
 	"github.com/agoXQ/QuantLab/pkg/replaydata"
 	"github.com/lib/pq"
 )
 
 // Old frozen inputs must not acquire new exchange or listing evidence.
-type legacyVenueKey struct{}
+type venueVersionKey struct{}
+
+// v1 added three-venue lookup. v2 recognizes the BSE first-day pair.
+const firstDayVersion = 2
 
 // WithFrozenVenues preserves the market mapping of a signed input.
 func WithFrozenVenues(ctx context.Context, s *replaydata.Sessions) context.Context {
-	return context.WithValue(ctx, legacyVenueKey{}, s == nil || s.VenueVersion == 0)
+	version := 0
+	if s != nil {
+		version = s.VenueVersion
+	}
+	return context.WithValue(ctx, venueVersionKey{}, version)
 }
-func currentVenues(ctx context.Context) bool {
-	legacy, _ := ctx.Value(legacyVenueKey{}).(bool)
-	return !legacy
+func venueVersion(ctx context.Context) int {
+	if version, ok := ctx.Value(venueVersionKey{}).(int); ok {
+		return version
+	}
+	return firstDayVersion
 }
+func currentVenues(ctx context.Context) bool { return venueVersion(ctx) != 0 }
 
 // Only fixed SQL fragments are returned, never input from a request.
 func venueSuffix(ctx context.Context, column string) string {
@@ -35,7 +46,8 @@ var errVenueConflict = errors.New("conflicting listing identity")
 
 // This catalogue is retrospective session evidence, not as-of strategy data.
 // Read the latest publication first so withdrawals cannot revive stale data.
-func addVenueListings(ctx context.Context, tx *sql.Tx, codes []string, start string, s *replaydata.Sessions) error {
+func addVenueListings(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, out *CoverageDetails) error {
+	s := out.SessionsProof
 	var ready bool
 	if err := tx.QueryRowContext(ctx, "select to_regclass('market_ingest.daily_revision') is not null and to_regclass('market_ingest.daily_revision_row') is not null").Scan(&ready); err != nil || !ready {
 		return err
@@ -50,7 +62,7 @@ func addVenueListings(ctx context.Context, tx *sql.Tx, codes []string, start str
  coalesce(x.payload->>'exchange','BSE'),coalesce(x.payload->>'delist_date','')
  FROM publication p JOIN market_ingest.daily_revision_row x ON x.revision_id=p.id
  JOIN security a ON x.object_code=a.stock_code||'.BJ'
- WHERE NOT p.withdrawn AND p.scope='full' AND a.exchange='BSE' AND to_jsonb(a)->>'asset_type'='STOCK' AND a.stock_code=any($1)`, pq.Array(codes))
+ WHERE NOT p.withdrawn AND p.scope='full' AND a.exchange='BSE' AND to_jsonb(a)->>'asset_type'='STOCK' AND a.stock_code=any($1)`, pq.Array(q.Codes))
 	if err != nil {
 		return err
 	}
@@ -78,7 +90,16 @@ func addVenueListings(ctx context.Context, tx *sql.Tx, codes []string, start str
 		if s.Listing[code] != "" && s.Listing[code] != listed {
 			return errVenueConflict
 		}
-		if first == "" && listed > start {
+		// Only an independently matched BSE catalogue row can establish a
+		// first day. Bind its revision even if security already has the date.
+		firstDay := s.VenueVersion == firstDayVersion && listed >= q.Start && listed <= q.End && rev > 0
+		if firstDay {
+			if out.bseFirstDays == nil {
+				out.bseFirstDays = make(map[string]string)
+			}
+			out.bseFirstDays[code] = listed
+		}
+		if firstDay || first == "" && listed > out.WarmupStart {
 			if s.Listing == nil {
 				s.Listing = map[string]string{}
 			}

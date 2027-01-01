@@ -37,6 +37,7 @@ type GapExample struct {
 
 type CoverageDetails struct {
 	excludedOpening replaydata.OpeningCounts
+	bseFirstDays    map[string]string
 	TradingDigest   string `json:"-"`
 	*pb.CoverageResult
 	SessionsProof *replaydata.Sessions `json:"-"`
@@ -149,8 +150,8 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		if out.SessionsProof == nil {
 			out.SessionsProof = &replaydata.Sessions{}
 		}
-		out.SessionsProof.VenueVersion = 1
-		if err = addVenueListings(ctx, tx, q.Codes, out.WarmupStart, out.SessionsProof); err == errVenueConflict {
+		out.SessionsProof.VenueVersion = venueVersion(ctx)
+		if err = addVenueListings(ctx, tx, q, out); err == errVenueConflict {
 			out.Reason = "IDENTITY_CONFLICT"
 			return out, nil
 		} else if err != nil {
@@ -557,6 +558,7 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 	if f.book != nil {
 		before = counts(out.SessionsProof.Opening)
 	}
+	bseFirstDay := out.bseFirstDays[code]
 	hasGap, tradable := false, false
 	for i := range days {
 		d := &days[i]
@@ -575,7 +577,7 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 			}
 			if f.book != nil && dates[i] >= q.Start {
 				price, _, _ := strings.Cut(flags[2:], ",")
-				f.book.observe(out.SessionsProof.Opening, dates[i], code, price)
+				f.book.observe(out.SessionsProof.Opening, dates[i], code, price, bseFirstDay)
 			}
 			d.cell = ""
 		}
