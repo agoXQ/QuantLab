@@ -214,7 +214,19 @@ func verifyHalts(ctx context.Context, tx *sql.Tx, first, day string, facts map[s
 		if f == nil || date.Format(time.DateOnly) < f.First || f.Listed > f.First {
 			continue
 		}
-		if symbol != f.Symbol || !complete.Bool || traded || short && (!prior.Valid || prior.Time.Format(time.DateOnly) < f.Listed || !chain || !(price.Float64 > 0)) {
+		// A gap inside this window already requires exclusion or a wait.
+		// Never use the synthetic price across that gap, and never excuse
+		// a broken boundary anchor or contradictory suspension evidence.
+		broken := short && !chain
+		if broken && prior.Valid {
+			for _, gap := range f.Missing {
+				if gap > prior.Time.Format(time.DateOnly) && gap < date.Format(time.DateOnly) {
+					broken = false
+					break
+				}
+			}
+		}
+		if symbol != f.Symbol || !complete.Bool || traded || short && (!prior.Valid || prior.Time.Format(time.DateOnly) < f.Listed || broken || !(price.Float64 > 0)) {
 			return forward.MissingInput{Dependency: "停牌证据或估值前收"}
 		}
 	}

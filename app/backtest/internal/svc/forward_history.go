@@ -349,6 +349,11 @@ func (h *historyExecutor) scan(ctx context.Context, codes []string, audit map[st
 				}
 				px := h.boundaryClose[c]
 				if i > 0 {
+					// A preceding hole already disqualifies this stock. Do not
+					// invent a valuation across it or report the halt as a gap.
+					if audit != nil && bars[i-1].TradeDate.IsZero() && len(audit[c].Missing) > 0 {
+						continue
+					}
 					px = bars[i-1].Close
 				}
 				if px <= 0 {

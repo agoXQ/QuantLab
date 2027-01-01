@@ -88,11 +88,11 @@ func (w *finiteCheck) selectBars(ctx context.Context, tx *sql.Tx, j *job.Backtes
 			return nil, "", err
 		}
 	} else {
-		if err := verifyHalts(ctx, tx, r.First, day, facts, true); err != nil {
-			return nil, "", err
-		}
 		for _, c := range codes {
 			observeBars(bars[c], days, facts[c])
+		}
+		if err := verifyHalts(ctx, tx, r.First, day, facts, true); err != nil {
+			return nil, "", err
 		}
 	}
 	sum := sha256.New()

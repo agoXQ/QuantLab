@@ -347,3 +347,30 @@ func TestFiniteExplicit(t *testing.T) {
 		f.assert("select revision=0 and blocked is not null and blocked not like '%600002%' and not exists(select from forward_orders) from forward_accounts")
 	})
 }
+
+// A real gap followed by confirmed halts disqualifies a candidate before
+// valuation. The halt itself is not another missing daily observation.
+func TestFiniteGapBeforeHalt(t *testing.T) {
+	windowAccount(t, "C>MA(C,150)", func(f *windowFixture) {
+		addTradingPeer(t, f.db)
+		f.exec(`delete from market_ingest.daily_price where ts_code='600999.SH' and trade_date in ('2026-12-25','2026-12-28','2026-12-29');
+ delete from market_bar where stock_code='600999' and trade_date in ('2026-12-25','2026-12-28','2026-12-29');
+ insert into market_ingest.stock_suspension values ('daoshare','600999.SH','2026-12-25','S','09:30-09:30'), ('daoshare','600999.SH','2026-12-28','S','全天'), ('daoshare','600999.SH','2026-12-29','S','全天');`)
+		for _, width := range []int{5, 150} {
+			for _, role := range []fw.Role{0, fw.HeldBefore, fw.PendingAtOpen, fw.HeldAfter, fw.ExplicitEquity} {
+				p := forward.Protected{}
+				if role != 0 {
+					p["600999"] = role
+				}
+				r, calls, err := f.inspect(t.Context(), width, p)
+				if role == 0 && (err != nil || calls != 1 || r.Gaps != 1 || r.Eligible != 1) || role != 0 && (err == nil || calls != 0 || r.Blocked != 1) || len(r.Items) != 1 || r.Items[0].Symbol != "600999.SH" || !slices.Equal(r.Items[0].Dates, []string{"2026-12-25"}) {
+					t.Errorf("width=%d role=%d calls=%d result=%+v err=%v", width, role, calls, r, err)
+				}
+			}
+		}
+		// Starting in the broken chain gives no in-window gap to classify.
+		if _, calls, err := f.inspect(t.Context(), 4, forward.Protected{}); err == nil || calls != 0 {
+			t.Fatal("accepted unproven boundary close")
+		}
+	})
+}
