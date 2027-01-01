@@ -1,0 +1,57 @@
+Change 'streamline-strategy-cards-and-detail' is valid
+index 0180245b27f9feb5064668f871b8ee93dddadd832ff40a632ab2fe9789e3c750 ['QuantLab_logo.jpg', 'assets/index-CnMDNx_C.js', 'assets/antd-DoVcgXoY.js', 'assets/codemirror-BftFOYzJ.js', 'assets/index-CdDqX4ip.css'] same-origin API, static checks passed
+checked 123 1416439 web-399d53e5f10e.tar.gz e21a6065ae2deae489b03c39c014d18daea6bd29b90eea2ba5823921ad557353
+ENTRY /assets/index-Cd38St_t.js
+API 200 /api/v1/research/assets
+SQUARE 6
+READY
+lock /run/quantlab-install.lock 1528
+lock /run/quantlab-release.lock 1527
+lock /run/lock/quantlab-formula-release.lock 6
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED 1798792028.0467165 /var/www/quantlab/releases/sql-0b46dae-da55eb1-04 19788550144
+old=f81848c8e9279cb536160b10862a5287cf430f99 dev=f81848c8e9279cb536160b10862a5287cf430f99 candidate=f81848c8e9279cb536160b10862a5287cf430f99 reviewed=f81848c8e9279cb536160b10862a5287cf430f99
+old=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd dev=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd candidate=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd reviewed=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd
+production-locked.json True None None []
+begin-deploy.json True ready deploy []
+STAGED /var/www/quantlab/releases/web-strategy-399d53e5-0101-01 e21a6065ae2deae489b03c39c014d18daea6bd29b90eea2ba5823921ad557353 123 all legacy assets checked
+old=f81848c8e9279cb536160b10862a5287cf430f99 dev=f81848c8e9279cb536160b10862a5287cf430f99 candidate=f81848c8e9279cb536160b10862a5287cf430f99 reviewed=f81848c8e9279cb536160b10862a5287cf430f99
+old=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd dev=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd candidate=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd reviewed=399d53e5f10e828b2f790f39dfc79b05cc4b0dbd
+link /var/www/quantlab/.current-web-strategy-399d53e5-0101-01 64514 674269 target /var/www/quantlab/releases/web-strategy-399d53e5-0101-01
+ACTIVE 1798792036.1233852 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01 674269
+DETAIL /strategies/95
+API 200 /api/v1/strategies/95
+API 200 /api/v1/strategies/95/versions
+OK old-tab
+ENTRY /assets/index-CnMDNx_C.js
+API 200 /api/v1/research/assets
+SQUARE 6
+DETAIL /strategies/95
+API 200 /api/v1/strategies/95/versions
+API 200 /api/v1/strategies/95
+API 200 /api/v1/strategies/95
+API 200 /api/v1/strategies/95/versions
+TABS 7
+OK fresh
+HTTPS 0180245b27f9feb5064668f871b8ee93dddadd832ff40a632ab2fe9789e3c750
+asset /assets/index-CnMDNx_C.js 215627 4b89643ced66ad6fbed792332249e2cba786cc9a9de37ae8cc022f130b19d4e7
+asset /assets/antd-DoVcgXoY.js 1394956 968af4de2fc18057b2526d0d0d5322877a2b38862aa59a45d557a6d0dbf21938
+asset /assets/codemirror-BftFOYzJ.js 453673 aa5483e62fafcb3dbfd88721fb42bc2f1b7297aa624cbe5a3c852d38c148a1bd
+asset /assets/index-CdDqX4ip.css 17587 59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Chromium 149.0.7827.55
+PASS AC01-03 history edit stays on latest ["?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=20"]
+PASS AC03,05,06,07 links, rule order and old URL ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]
+PASS AC03,05 denied execution and no disclosure ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=53&visible_only=1&summary=1&limit=100"]
+PASS AC01,04 non-owner ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]
+PASS AC01 guest square []
+PASS AC03,07 open the selected backtest ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]
+SUCCESS 1798792077.7785392 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01 0180245b27f9feb5064668f871b8ee93dddadd832ff40a632ab2fe9789e3c750 19737452544
+Released and verified web-strategy-399d53e5-0101-01

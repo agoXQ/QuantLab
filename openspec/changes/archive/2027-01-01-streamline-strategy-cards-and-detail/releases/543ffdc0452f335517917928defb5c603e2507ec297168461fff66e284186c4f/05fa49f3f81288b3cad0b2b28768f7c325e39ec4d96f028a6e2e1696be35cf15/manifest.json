@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "repoId": "github.com/agoXQ/QuantLab-FE",
+  "ref": "refs/heads/dev",
+  "base": "da55eb1bf177328e5d425777e4694ff3604eac66",
+  "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+  "tree": "c42e1e3e4872f037709069ef7418cf3a502f1b84",
+  "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa",
+  "sources": [
+    {
+      "change": "streamline-strategy-cards-and-detail",
+      "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+      "proof": "evidence/test-v1/merge.txt 与 observed-b.txt。P=M=D，复查主干与生产未变，试合无冲突，31 文件暂存差异与已复核开发源逐字节一致，无额外合入或依赖。",
+      "disposition": "included",
+      "source": {
+        "change": "streamline-strategy-cards-and-detail",
+        "base": "da55eb1bf177328e5d425777e4694ff3604eac66",
+        "commit": "147a4f5fd56e66cc850c80089adde965b3b88dc5",
+        "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa",
+        "generation": 1,
+        "review": "reviewed QuantLab-FE 1 147a4f5fd56e66cc850c80089adde965b3b88dc5 672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa 2027-01-01 核对 da55eb1 至 147a4f5 的唯一提交、31 个文件及完整差异，git diff --full-index --binary 摘要与 candidate inspect 一致。仅含策略卡片与详情、入口联动、选股跟踪撤下、共用展示与对应测试。未混入其他需求或构建缓存。"
+      },
+      "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa"
+    }
+  ],
+  "members": [
+    "streamline-strategy-cards-and-detail"
+  ],
+  "designs": {
+    "streamline-strategy-cards-and-detail": "27beaa6bd192ac00075b520e965258558f9391193f7f82d9570a03b1f708ec96"
+  },
+  "dependencies": []
+}

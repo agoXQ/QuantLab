@@ -1,0 +1,7 @@
+Chromium 149.0.7827.55
+PASS AC01-03 history edit stays on latest ["?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=20"]
+PASS AC03,05,06,07 links, rule order and old URL ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]
+PASS AC03,05 denied execution and no disclosure ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=53&visible_only=1&summary=1&limit=100"]
+PASS AC01,04 non-owner ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]
+PASS AC01 guest square []
+PASS AC03,07 open the selected backtest ["?strategy_id=95&visible_only=1&summary=1&limit=100","?strategy_id=95&version_id=86&visible_only=1&summary=1&limit=100"]

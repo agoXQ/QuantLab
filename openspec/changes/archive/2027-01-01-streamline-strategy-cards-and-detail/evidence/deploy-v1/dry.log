@@ -1,0 +1,21 @@
+lock /run/quantlab-install.lock 1528
+lock /run/quantlab-release.lock 1527
+lock /run/lock/quantlab-formula-release.lock 6
+/etc/bash.bashrc: line 7: PS1: unbound variable
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED 1798791972.6134658 /var/www/quantlab/releases/sql-0b46dae-da55eb1-04 19788775424
+NO CHANGE
+HTTPS 8b840c12ca705a6f7ce8bf38bb7d0903e5486c218a6a454c07ccc6e0db90ca7b
+asset /assets/index-Cd38St_t.js 215452 0b3bbda384c3c50417206ef46ed64024fff793318badabf38fb159bd48b21841
+asset /assets/antd-Coip9Zfp.js 1395102 2c6257c72e37700efe0753f8fb4d7297205c803842834c9160f0b8e4e11be3c6
+asset /assets/codemirror-Dt53HCIs.js 453673 b4bcd87967989158091130c2cdf90084c3bad8f3b9cb7e26fe457df7e0bafbf8
+asset /assets/index-CdDqX4ip.css 17587 59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Preflight OK

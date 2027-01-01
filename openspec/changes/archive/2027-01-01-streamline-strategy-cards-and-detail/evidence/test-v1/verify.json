@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "da55eb1bf177328e5d425777e4694ff3604eac66",
+    "base": "da55eb1bf177328e5d425777e4694ff3604eac66",
+    "revision": "sql-0b46dae-da55eb1-05",
+    "mainProof": "evidence/test-v1/observed-c.txt git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-v1/baseline.md 和 observed-c.txt 生产静态目录及摘要复测"
+  },
+  "verification": {
+    "testRun": "769703c453ba4e5c825732571f6f75f8",
+    "buildRun": "b4ef6ac809974ff79315b4ac805fffb0",
+    "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc -b, node --test, 21 scenarios, see evidence/test-v1/commands.md",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-v1/unit.log, regression.log, build.log, sql.log, unified.log, dist-review.log, acceptance.log, dist.sha256",
+    "report": "test-report.md",
+    "checks": {
+      "streamline-strategy-cards-and-detail": {
+        "AC-01": "pass",
+        "AC-02": "pass",
+        "AC-03": "pass",
+        "AC-04": "pass",
+        "AC-05": "pass",
+        "AC-06": "pass",
+        "AC-07": "pass"
+      }
+    }
+  }
+}

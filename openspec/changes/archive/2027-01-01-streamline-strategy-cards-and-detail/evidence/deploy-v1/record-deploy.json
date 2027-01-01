@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "web-strategy-399d53e5-0101-01",
+    "status": "success",
+    "attempt": "web-strategy-399d53e5-0101-01",
+    "targetId": "prod/quantlab.wang/web",
+    "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "artifact": "e21a6065ae2deae489b03c39c014d18daea6bd29b90eea2ba5823921ad557353",
+    "receipt": "2027-01-01 16:27:57 CST /var/www/quantlab/releases/web-strategy-399d53e5-0101-01，current inode 674269，入口 SHA-256 0180245b27f9feb5064668f871b8ee93dddadd832ff40a632ab2fe9789e3c750，evidence/deploy-v1/execute.log SHA-256 57c18fd38e2781939c691f7f7fe973dc205058fcb6e9f53d38331a032adca5c6",
+    "proof": "evidence/deploy-v1/execute.log 和 after.log。互斥锁内双仓复查，123 文件、历史资源、新旧浏览器、公开策略 95、模拟盘和健康通过。作者权限路径使用线上资源与模拟接口。",
+    "smoke": {
+      "streamline-strategy-cards-and-detail": "pass"
+    }
+  }
+}

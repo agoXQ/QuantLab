@@ -1,0 +1,125 @@
+{
+  "intent": {
+    "operationId": "merge-strategy-399d53e5-0101-01",
+    "op": "merge",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "05fa49f3f81288b3cad0b2b28768f7c325e39ec4d96f028a6e2e1696be35cf15",
+    "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "members": [
+      "streamline-strategy-cards-and-detail"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "da55eb1bf177328e5d425777e4694ff3604eac66",
+      "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+      "tree": "c42e1e3e4872f037709069ef7418cf3a502f1b84",
+      "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa",
+      "sources": [
+        {
+          "change": "streamline-strategy-cards-and-detail",
+          "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+          "proof": "evidence/test-v1/merge.txt 与 observed-b.txt。P=M=D，复查主干与生产未变，试合无冲突，31 文件暂存差异与已复核开发源逐字节一致，无额外合入或依赖。",
+          "disposition": "included",
+          "source": {
+            "change": "streamline-strategy-cards-and-detail",
+            "base": "da55eb1bf177328e5d425777e4694ff3604eac66",
+            "commit": "147a4f5fd56e66cc850c80089adde965b3b88dc5",
+            "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa",
+            "generation": 1,
+            "review": "reviewed QuantLab-FE 1 147a4f5fd56e66cc850c80089adde965b3b88dc5 672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa 2027-01-01 核对 da55eb1 至 147a4f5 的唯一提交、31 个文件及完整差异，git diff --full-index --binary 摘要与 candidate inspect 一致。仅含策略卡片与详情、入口联动、选股跟踪撤下、共用展示与对应测试。未混入其他需求或构建缓存。"
+          },
+          "diff": "672a77b8eb8c3f7b1b3d34a7e802f1678e5e5e9d912ae4c715585e55d825befa"
+        }
+      ],
+      "members": [
+        "streamline-strategy-cards-and-detail"
+      ],
+      "designs": {
+        "streamline-strategy-cards-and-detail": "27beaa6bd192ac00075b520e965258558f9391193f7f82d9570a03b1f708ec96"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "merge",
+      "operationId": "merge-strategy-399d53e5-0101-01",
+      "permission": "2027-01-01 用户已验收本清单并要求进入 Deploy。依 FLOW.md manual 流程合入前端 dev，GitHub push=true，protected=false，见 evidence/deploy-v1/baseline.log。不触发生产。"
+    },
+    "decisions": {
+      "streamline-strategy-cards-and-detail": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "reference": "用户原文「可以，本次产品验收通过，进入 Deploy 阶段吧。」唯一成员 streamline-strategy-cards-and-detail，R 05fa49f3f81288b3cad0b2b28768f7c325e39ec4d96f028a6e2e1696be35cf15，H 399d53e5f10e828b2f790f39dfc79b05cc4b0dbd，见 test-report.md",
+          "status": "approved",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "group": "f21c15b593e19d70a6004fa7ff6d1f3ed193cffc4bb7a3107ca60dd0dc9ca040",
+          "scope": "d13200457d3b8a8025471caf92ccbdcd4745fb211f6e2942556aeab71b9b62cb"
+        }
+      }
+    },
+    "scopes": {
+      "streamline-strategy-cards-and-detail": {
+        "prepare-release": "d13200457d3b8a8025471caf92ccbdcd4745fb211f6e2942556aeab71b9b62cb"
+      }
+    },
+    "groups": {
+      "prepare-release": "f21c15b593e19d70a6004fa7ff6d1f3ed193cffc4bb7a3107ca60dd0dc9ca040"
+    },
+    "accepted": {
+      "releaseId": "05fa49f3f81288b3cad0b2b28768f7c325e39ec4d96f028a6e2e1696be35cf15",
+      "test": {
+        "run": "769703c453ba4e5c825732571f6f75f8",
+        "releaseId": "05fa49f3f81288b3cad0b2b28768f7c325e39ec4d96f028a6e2e1696be35cf15",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/worktrees/ql-strategy-cards-0101/validation-1609-test",
+        "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+        "tree": "c42e1e3e4872f037709069ef7418cf3a502f1b84"
+      },
+      "reports": {
+        "streamline-strategy-cards-and-detail": "28bd72f8fff86e5cb3f5af1255762691ddb56df2f86b271ea938d38202a60911"
+      },
+      "facts": {
+        "testRun": "769703c453ba4e5c825732571f6f75f8",
+        "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc -b, node --test, 21 scenarios, see evidence/test-v1/commands.md",
+        "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+        "result": "pass",
+        "log": "evidence/test-v1/unit.log, regression.log, build.log, sql.log, unified.log, dist-review.log, acceptance.log, dist.sha256",
+        "report": "test-report.md",
+        "checks": {
+          "streamline-strategy-cards-and-detail": {
+            "AC-01": "pass",
+            "AC-02": "pass",
+            "AC-03": "pass",
+            "AC-04": "pass",
+            "AC-05": "pass",
+            "AC-06": "pass",
+            "AC-07": "pass"
+          }
+        }
+      }
+    },
+    "production": null,
+    "expectedBase": "da55eb1bf177328e5d425777e4694ff3604eac66",
+    "expectedRevision": "sql-0b46dae-da55eb1-05",
+    "previous": "da55eb1bf177328e5d425777e4694ff3604eac66",
+    "artifact": null
+  },
+  "outcome": {
+    "operationId": "merge-strategy-399d53e5-0101-01",
+    "status": "merged",
+    "commit": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "proof": "evidence/deploy-v1/merge.log，受保护快进条件验证通过，push 后 fetch 和 git ls-remote refs/heads/dev 一致。"
+  }
+}

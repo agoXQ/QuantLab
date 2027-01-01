@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+test "$1" = origin
+test "$2" = https://github.com/agoXQ/QuantLab-FE.git
+read -r src local_sha target remote_sha
+test "$target" = refs/heads/dev
+test "$local_sha" = 399d53e5f10e828b2f790f39dfc79b05cc4b0dbd
+test "$remote_sha" = da55eb1bf177328e5d425777e4694ff3604eac66
+git merge-base --is-ancestor "$remote_sha" "$local_sha"
+if read -r extra; then exit 1; fi
+echo "verified $target $remote_sha -> $local_sha"
