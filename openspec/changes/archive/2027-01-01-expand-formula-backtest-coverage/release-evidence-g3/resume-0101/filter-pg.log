@@ -1,0 +1,116 @@
+=== RUN   TestFilterWindow
+--- PASS: TestFilterWindow (0.03s)
+=== RUN   TestDirectFrozenFilter
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=408.25µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis elapsed=170.875µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=415.666µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=376.125µs result=ok
+    forward_test.go:187: preview warm=false time_us=1396 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=362.208µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=9.708µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.666µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=510.583µs result=ok
+    forward_test.go:187: preview warm=true time_us=894 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=656.375µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=10.792µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.708µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.31275ms result=ok
+    forward_test.go:187: preview warm=true time_us=1989 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=791.083µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=7.917µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.167µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=385.875µs result=ok
+    forward_test.go:187: preview warm=true time_us=1192 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=344.583µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=6.792µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.375µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=340.917µs result=ok
+    forward_test.go:187: preview warm=true time_us=701 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=350.708µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=7.958µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.958µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=384.417µs result=ok
+    forward_test.go:187: preview warm=true time_us=753 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=392.375µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=6.5µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.667µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=404.625µs result=ok
+    forward_test.go:187: preview warm=true time_us=811 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=342.167µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=5.5µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.333µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=369.333µs result=ok
+    forward_test.go:187: preview warm=true time_us=724 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=347.875µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=8.166µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.625µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=368.458µs result=ok
+    forward_test.go:187: preview warm=true time_us=733 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=332.542µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=4.916µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=875ns result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=362.25µs result=ok
+    forward_test.go:187: preview warm=true time_us=706 connections=1
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=380.5µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=analysis_hit elapsed=6.541µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=1.083µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=343.583µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=2.305042ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=2.40225ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=39.833µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.54075ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=7.526083ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.213875ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=7.523083ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=7.605292ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=7.857125ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=910.333µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=887.625µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=13µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=913µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=919.208µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=45.666µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=15.375µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=8.575125ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=729.667µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=20.792µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=791.583µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=analysis_hit elapsed=23.209µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.044459ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.656625ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.494375ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=1.365167ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.825834ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.474083ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=3.515ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.754042ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.201584ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=794.583µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=709.375µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=1.059459ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=1.068209ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=1.131833ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=4.852416ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=1.700792ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=2.284708ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=626.625µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=544.458µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=167ns result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=4.72375ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=439.084µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=587.584µs result=failed
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=6.343792ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=519.625µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=617.334µs result=failed
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=8.654875ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=520.083µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=579.5µs result=failed
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=10.900583ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=467.958µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=576.917µs result=failed
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=10.468917ms result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=620.917µs result=ok
+2027/01/01 14:36:22 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=589.708µs result=failed
+--- PASS: TestDirectFrozenFilter (0.36s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.810s

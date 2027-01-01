@@ -1,0 +1,483 @@
+{
+  "version": 1,
+  "change": "expand-formula-backtest-coverage",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「PRD v2 确认，进入 TD 阶段，按这三期拆解技术方案和开发任务，重点明确已有数据怎么打通、缺失数据从哪里采集、历史数据怎么补齐。」",
+      "scope": "c2108dc7817b7f440779a1f541d1a44de882a13f825ef397edee3f763368d7ec"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-28",
+      "reference": "用户原文「TD v1 技术方案和任务清单确认，进入 Coding 阶段，先实施第一期 92 个函数。」",
+      "status": "approved",
+      "scope": "4a21b0d37b57847692ceeec82533a796bcc53e338719404e69c055c62822fb2a"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "PRD v2.1 仅五项取值方式的本次明确决定，其他既有要求沿用 v2。用户原文「这 5 个函数就按第一种固定股票池模式实现吧，直接使用用户当前的自定义板块、股票组合和标记进行历史回测，不需要历史快照。」",
+      "scope": "f3eeccbe927f734de82ec69ee7c84ddc20eb62480b5bfd996bdaf484255cb81f"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「确认 TD v1.1，进入编码」",
+      "scope": "33e08084f4e1bc7d64ef9d340061e8a7224616c2dcb7ef3c6354fd39b44385df"
+    },
+    {
+      "action": "td",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "用户原文「就按这个简化方案来，先评估一下现有的 visible_at 能不能直接复用，尽量不新增字段。更新 PRD 和 TD，明确各类数据的可用时间规则。」",
+      "scope": "fb507ae61074c5e2386083291afe4a7f68328b3863ce7aa584a90a97ec7b9ffb"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「PRD v2.2 和 TD v1.2 确认，进入 Coding 阶段，实施 3.9、3.10、3.11，复用现有 visible_at，补齐历史数据，继续完成 3.8 全链路验收。」",
+      "scope": "fb507ae61074c5e2386083291afe4a7f68328b3863ce7aa584a90a97ec7b9ffb"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「PRD v2.2 和 TD v1.2 确认，进入 Coding 阶段，实施 3.9、3.10、3.11，复用现有 visible_at，补齐历史数据，继续完成 3.8 全链路验收。」",
+      "scope": "f41223f55ae647238646149c78c2b9644e6b9ac8da935c046e369dede9657929"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「PRD v2.3 确认，资金不足时按最大可支付整手数自动缩量。进入 TD 阶段，明确可用资金、持仓约束和成交顺序的技术方案及开发任务，继续推进 3.8 全链路验收。」",
+      "scope": "27b069e9981db805898744b80da5a3aad1dd3b91b26bfeb3396ed21ee1eb2c46"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "用户原文「TD v1.3 技术方案和任务清单确认，进入 Coding 阶段，实施 3.12–3.18，解决负现金和超持仓问题，继续完成 3.8 全链路验收，重点补齐剩余 26 个函数的历史数据和发布证据，完成全部 168 个函数的全市场多年真实数据回测和逐日独立复算。」",
+      "scope": "aedf101b35ec06c2757afcb53d38b95913293d58ee3b684383a5bf2990aa81f4"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户原文「就按这个简化方案来，更新 PRD 和 TD，复用现有 visible_at，明确三类数据的历史回测准入规则。」仅确认三类简化方案并要求技术设计，清单为评估，未授权新版编码。",
+      "scope": "4ba80485b3c5959785e51da966d2c33657ce3e8eb2fea245b9c6f45a809c0cc6"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-28",
+      "reference": "用户确认「PRD v2.4 和 TD v1.4 确认，进入 Coding 阶段，实施 3.19–3.23」及继续 3.18 和 3.8。",
+      "scope": "1ae1b63020edb71b6c8144fbc1f6020a7c8eb94e26f5504faddd5f86bdfe0fb3"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-29",
+      "reference": "用户原文「PRD v2.5 确认，进入 TD 阶段，重点明确板块数据来源解耦、历史名称和股本补齐、权益分派归并、主营业务和指数数据处理，以及暂缓支持的公式如何限制回测。技术方案尽量简洁高效、易于维护，列出开发任务清单。」",
+      "scope": "edf5c892a483efd92dd838a03dae3b40f71f7a8116a276d15c3be6e157a75c4c"
+    },
+    {
+      "action": "coding",
+      "scope": "7fa79895f6c8605e1a07d69ffe28b80db07b06cda3df636b2b55910088aba5c8",
+      "status": "approved",
+      "reference": "用户原文「TD v1.5 技术方案和任务清单确认，进入 Coding 阶段，实施 3.24–3.34，补齐可获取的历史数据，限制暂缓支持的公式用于回测，继续完成 3.22、3.23、3.18 和 3.8 全链路验收。」",
+      "date": "2026-12-29"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-29",
+      "reference": "仅适用本次用户确认的验收范围收缩和沿用原实现进入测试，无新增技术决策。用户原文「确认，按这个方案调整验收范围，取消 168 个函数全部通过全市场多年回测的上线前置条件，更新 PRD、TD 和任务清单，按实际可交付范围收口，进入测试阶段。」",
+      "scope": "112b6f535c1570b8f262d7e98554484dbd3498069f3580af0b362b4e2d902845"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-29",
+      "reference": "仅适用本次用户确认的验收范围收缩和沿用原实现进入测试，无新增技术决策。用户原文「确认，按这个方案调整验收范围，取消 168 个函数全部通过全市场多年回测的上线前置条件，更新 PRD、TD 和任务清单，按实际可交付范围收口，进入测试阶段。」",
+      "scope": "0e0bca3e16767defcd24f6c6bb41d24e78ade1b4fa3ef1e305f521c364b9f2b4"
+    },
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2026-12-29",
+      "reference": "仅限已确认的退市两模式及安全提示。用户原文「确认，按这两种模式处理，普通回测遇到退市持仓时停止并明确提示原因，研究模式保留零回收假设。修复错误提示，继续完成测试验收。」",
+      "scope": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2026-12-29",
+      "reference": "仅限已确认的退市两模式及安全提示。用户原文「确认，按这两种模式处理，普通回测遇到退市持仓时停止并明确提示原因，研究模式保留零回收假设。修复错误提示，继续完成测试验收。」",
+      "scope": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户原文「确认通过本次验收，进入 Deploy 发布准备阶段，明确发布步骤、生产数据迁移、上线验证和回滚方案。」",
+      "scope": "4c5b8274b9d4b7c25bc148d2959b1b2d3b41d6ae3d43b3345b3aa5cb2e77e975"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "date": "2026-12-29",
+      "status": "approved",
+      "reference": "用户原文「确认通过本次验收，进入 Deploy 发布准备阶段，明确发布步骤、生产数据迁移、上线验证和回滚方案。」",
+      "scope": "02e566cb03b192aed4cfb4e7cfef30e7396576c10ffd60b7c6ae22c663460851"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab",
+      "status": "approved",
+      "scope": "859a7401e2ec9021651303d53259146857da9d7928d948bbe6beb9f656adda9d",
+      "date": "2026-12-30",
+      "reference": "用户原文「确认通过本次整合后的候选版本验收，继续完成发布门禁、生产备份恢复及切换方案核验，满足上线条件后提交生产发布确认。」"
+    },
+    {
+      "action": "prepare-release",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "scope": "1a09587588a752c3999b3e2090a45944f8a24b86a5021a1d4f55f1d28743fdd5",
+      "date": "2026-12-30",
+      "reference": "用户原文「确认通过本次整合后的候选版本验收，继续完成发布门禁、生产备份恢复及切换方案核验，满足上线条件后提交生产发布确认。」"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab",
+      "status": "approved",
+      "date": "2026-12-30",
+      "reference": "用户原文「确认，授权上述版本正式发布至生产环境，按发布方案执行备份、数据库迁移、服务切换、上线验证及失败回滚，完成后反馈发布结果。」",
+      "scope": "79bb9031b34618bde141218ef5a111c902e24d61ae4afa120e1ccd718b6edfcd"
+    },
+    {
+      "action": "production",
+      "repo": "QuantLab-FE",
+      "status": "approved",
+      "date": "2026-12-30",
+      "reference": "用户原文「确认，授权上述版本正式发布至生产环境，按发布方案执行备份、数据库迁移、服务切换、上线验证及失败回滚，完成后反馈发布结果。」",
+      "scope": "00fdb1ef23480b668b1d0a0be8982e9e167cbbd3b4dc694c844b461d368b7fa3"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项及复现结果"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项及复现结果"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项及复现结果"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项及复现结果"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项及复现结果"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.6 项及复现结果"
+    },
+    "1.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.7 项及复现结果"
+    },
+    "1.8": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.8 项及复现结果"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项及 phase-two-verification.md"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项及 phase-two-verification.md"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项及 phase-two-verification.md"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项及 phase-two-verification.md"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.5 项及 phase-two-verification.md"
+    },
+    "2.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.6 项及 phase-two-verification.md"
+    },
+    "2.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.7 项及 phase-two-verification.md"
+    },
+    "2.8": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.8 项及 phase-two-verification.md"
+    },
+    "2.9": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.9 项及 phase-two-verification.md"
+    },
+    "2.10": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.10 项及 phase-two-verification.md"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项及 phase-three-verification.md"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项及 phase-three-verification.md"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项及 phase-three-verification.md"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项及 phase-three-verification.md"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项及 phase-three-verification.md"
+    },
+    "3.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.6 项及 phase-three-verification.md"
+    },
+    "3.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.7 项及 phase-three-verification.md，TD v1.1 见 coding.md 3.7 固定账户条件"
+    },
+    "3.12": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.12 项与 cash-evidence.md，限编码专项，联合验收另见 3.8"
+    },
+    "3.13": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.13 项与 cash-evidence.md，限编码专项，联合验收另见 3.8"
+    },
+    "3.14": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.14 项与 cash-evidence.md，限编码专项，联合验收另见 3.8"
+    },
+    "3.15": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.15 项与 cash-evidence.md，限编码专项，联合验收另见 3.8"
+    },
+    "3.16": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.16 项与 cash-evidence.md，限编码专项，联合验收另见 3.8"
+    },
+    "3.17": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.17 与 replay-evidence.md，限已完成的前端及报告读侧回归，研究签发联调仍列 3.8"
+    },
+    "3.19": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.19 与 admission-evidence.md，仅限编码回归。全窗数据和交易验收另列 3.22、3.23、3.18、3.8"
+    },
+    "3.20": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.20 与 admission-evidence.md，仅限编码回归。全窗数据和交易验收另列 3.22、3.23、3.18、3.8"
+    },
+    "3.21": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.21 与 admission-evidence.md，仅限编码回归。全窗数据和交易验收另列 3.22、3.23、3.18、3.8"
+    },
+    "3.24": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.24，TestAdmissionMatrix、TestRestrictedAdmission、TestNoUnfrozenSectionData。168 个静态分支及 MCP、网关回归。动态放行另验。"
+    },
+    "3.35": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v1.6 切片对应 3.25 TestWithdrawnPreview、TestThreeDayWithdrawal"
+    },
+    "3.36": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md TD v1.6 切片对应 3.26 TestCatalogueAdmission、Chrome 和 test:formula"
+    },
+    "3.9": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.9 历史编码证据 ab2c3d2，TestPublicationGuard、TestEvidenceBatch，仅对应当时实现"
+    },
+    "3.10": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.10 历史编码证据 ab2c3d2，TestUnifiedTime、TestCombinedChartWindow，仅对应当时实现"
+    },
+    "3.11": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 3.11 历史编码证据 ab2c3d2，TestUnifiedTime、TestPhaseThree、TestOriginalVersionRetry，仅对应当时实现"
+    },
+    "3.37": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md D15 3.37"
+    },
+    "3.38": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md D15 3.38"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "AC-07": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-10": "pass",
+    "AC-11": "pass",
+    "AC-12": "pass",
+    "AC-13": "pass",
+    "AC-14": "pass",
+    "AC-15": "pass",
+    "AC-16": "pass",
+    "AC-17": "pass",
+    "AC-18": "pass",
+    "AC-19": "pass",
+    "AC-20": "pass",
+    "AC-21": "pass",
+    "AC-22": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "2c78b479aaa4f19661dda2593d0f913de95d8d8a",
+      "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+      "environment": "production",
+      "testRun": 9,
+      "buildRun": 10,
+      "testCommand": "见 test-report.md 第二代复验 QuantLab",
+      "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 3 -trimpath -ldflags='-s -w' -o bin/ ./app/backtest ./app/formula ./app/market ./app/mcp ./app/gateway ./cmd/market-backfill ./cmd/market-sync",
+      "dependencyLock": "cc68314b4994246eb114b0c12e273391fff17b650f2135f6d81d163e7c5b0e4b",
+      "result": "pass",
+      "file": "formula-linux-amd64.tgz",
+      "artifact": "529486a34266b2213c0fbe9a48a6946285465db490e94f4bf0d87765e0c36a6d",
+      "attempt": "formula-2c78b479-8e681d52-01",
+      "guard": "mutex"
+    },
+    "QuantLab-FE": {
+      "commit": "8e681d520fb7eb67683b49efe21cedf486a86bfd",
+      "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+      "environment": "production",
+      "testRun": 5,
+      "buildRun": 6,
+      "testCommand": "见 test-report.md 第二代复验 QuantLab-FE",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && npm run build",
+      "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+      "result": "pass",
+      "file": "formula-web.tgz",
+      "artifact": "1a03a90fc32e3b570546489c03d237cf1c213683e084d883c212b20d9e4d4fcf",
+      "attempt": "formula-2c78b479-8e681d52-01",
+      "guard": "mutex"
+    }
+  }
+}

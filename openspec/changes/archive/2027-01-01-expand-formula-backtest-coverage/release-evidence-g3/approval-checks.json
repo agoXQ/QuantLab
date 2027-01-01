@@ -1,0 +1,70 @@
+{
+  "QuantLab": {
+    "test": {
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e"
+      }
+    },
+    "prepare-release": {
+      "allowed": false,
+      "missing": [
+        "prepare-release"
+      ],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e",
+        "prepare-release": "bf7595a83a32dca02384693736be9f880f9293a7ccb2993d0f48ebf30287c89f"
+      }
+    },
+    "production": {
+      "allowed": false,
+      "missing": [
+        "prepare-release",
+        "production"
+      ],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e",
+        "prepare-release": "bf7595a83a32dca02384693736be9f880f9293a7ccb2993d0f48ebf30287c89f",
+        "production": "5375a9d15c532cb18f38e2cd96247b720f95d9bd6a7ef48e1a9cd66543f2d617"
+      }
+    }
+  },
+  "QuantLab-FE": {
+    "test": {
+      "allowed": true,
+      "missing": [],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e"
+      }
+    },
+    "prepare-release": {
+      "allowed": false,
+      "missing": [
+        "prepare-release"
+      ],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e",
+        "prepare-release": "7deb76694044450df17f92818e7ff3f4fad47b453d59355c827f07f4e8fbecae"
+      }
+    },
+    "production": {
+      "allowed": false,
+      "missing": [
+        "prepare-release",
+        "production"
+      ],
+      "scopes": {
+        "td": "e2c3645211af06b66394cd0b5e10d741e2e32b78d614edcd6176da07de945838",
+        "coding": "a34b1aa908db5d4a69363b3f16bfcc6aac3a5ae95f21319062c86a161d86225e",
+        "prepare-release": "7deb76694044450df17f92818e7ff3f4fad47b453d59355c827f07f4e8fbecae",
+        "production": "af29ed5b213d87a8dab1e892cdd8893583672d608f4380f7e1b1542a7fe59024"
+      }
+    }
+  }
+}

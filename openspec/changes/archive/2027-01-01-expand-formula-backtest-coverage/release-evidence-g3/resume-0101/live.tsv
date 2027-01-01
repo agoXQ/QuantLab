@@ -1,0 +1,169 @@
+function	call_admission	supports_backtest	hint	requires	version
+ABS	keep	True	False		daily-dependencies-v8
+ACOS	keep	True	False		daily-dependencies-v8
+AMO	keep	True	False		daily-dependencies-v8
+ASIN	keep	True	False		daily-dependencies-v8
+ATAN	keep	True	False		daily-dependencies-v8
+BETWEEN	keep	True	False		daily-dependencies-v8
+CEILING	keep	True	False		daily-dependencies-v8
+CODE	keep	True	False		daily-dependencies-v8
+CODELIKE	keep	True	False		daily-dependencies-v8
+CON2STR	keep	True	False		daily-dependencies-v8
+COS	keep	True	False		daily-dependencies-v8
+DATE	keep	True	False		daily-dependencies-v8
+DTPRICE	keep	True	False		daily-dependencies-v8
+EXP	keep	True	False		daily-dependencies-v8
+FINDSTR	keep	True	False		daily-dependencies-v8
+FLOOR	keep	True	False		daily-dependencies-v8
+FRACPART	keep	True	False		daily-dependencies-v8
+IFC	keep	True	False		daily-dependencies-v8
+IFN	keep	True	False		daily-dependencies-v8
+INTPART	keep	True	False		daily-dependencies-v8
+ISVALID	keep	True	False		daily-dependencies-v8
+LN	keep	True	False		daily-dependencies-v8
+LOG	keep	True	False		daily-dependencies-v8
+MAX	keep	True	False		daily-dependencies-v8
+MAX6	keep	True	False		daily-dependencies-v8
+MIN	keep	True	False		daily-dependencies-v8
+MIN6	keep	True	False		daily-dependencies-v8
+POW	keep	True	False		daily-dependencies-v8
+RANGE	keep	True	False		daily-dependencies-v8
+REVERSE	keep	True	False		daily-dependencies-v8
+ROUND	keep	True	False		daily-dependencies-v8
+ROUND2	keep	True	False		daily-dependencies-v8
+SIN	keep	True	False		daily-dependencies-v8
+SQRT	keep	True	False		daily-dependencies-v8
+STR2CON	keep	True	False		daily-dependencies-v8
+STRCAT	keep	True	False		daily-dependencies-v8
+STRCAT6	keep	True	False		daily-dependencies-v8
+STRCMP	keep	True	False		daily-dependencies-v8
+STRLEN	keep	True	False		daily-dependencies-v8
+STRSPACE	keep	True	False		daily-dependencies-v8
+SUBSTR	keep	True	False		daily-dependencies-v8
+TAN	keep	True	False		daily-dependencies-v8
+TESTSKIP	keep	True	False		daily-dependencies-v8
+VAR2STR	keep	True	False		daily-dependencies-v8
+VARCAT	keep	True	False		daily-dependencies-v8
+VARCAT6	keep	True	False		daily-dependencies-v8
+ZTPRICE	keep	True	False		daily-dependencies-v8
+AVG	keep	True	False	bounded_window	daily-dependencies-v8
+BARSSINCEN	keep	True	False	bounded_window	daily-dependencies-v8
+BOLL	keep	True	False	bounded_window	daily-dependencies-v8
+BOLL_DOWN	keep	True	False	bounded_window	daily-dependencies-v8
+BOLL_MID	keep	True	False	bounded_window	daily-dependencies-v8
+BOLL_UP	keep	True	False	bounded_window	daily-dependencies-v8
+CCI	keep	True	False	bounded_window	daily-dependencies-v8
+COUNT	keep	True	False	bounded_window	daily-dependencies-v8
+CROSS	keep	True	False	bounded_window	daily-dependencies-v8
+CROSSDOWN	keep	True	False	bounded_window	daily-dependencies-v8
+DOWNNDAY	keep	True	False	bounded_window	daily-dependencies-v8
+EVERY	keep	True	False	bounded_window	daily-dependencies-v8
+EXIST	keep	True	False	bounded_window	daily-dependencies-v8
+FINDHIGH	keep	True	False	bounded_window	daily-dependencies-v8
+FINDHIGHBARS	keep	True	False	bounded_window	daily-dependencies-v8
+FINDLOW	keep	True	False	bounded_window	daily-dependencies-v8
+FINDLOWBARS	keep	True	False	bounded_window	daily-dependencies-v8
+HHV	keep	True	False	bounded_window	daily-dependencies-v8
+HHVBARS	keep	True	False	bounded_window	daily-dependencies-v8
+HHVLLV	keep	True	False	bounded_window	daily-dependencies-v8
+HOD	keep	True	False	bounded_window	daily-dependencies-v8
+LLV	keep	True	False	bounded_window	daily-dependencies-v8
+LLVBARS	keep	True	False	bounded_window	daily-dependencies-v8
+LOD	keep	True	False	bounded_window	daily-dependencies-v8
+LONGCROSS	keep	True	False	bounded_window	daily-dependencies-v8
+MA	keep	True	False	bounded_window	daily-dependencies-v8
+MULAR	keep	True	False	bounded_window	daily-dependencies-v8
+NDAY	keep	True	False	bounded_window	daily-dependencies-v8
+REF	keep	True	False	bounded_window	daily-dependencies-v8
+REFDATE	keep	True	False	fixed_date_and_range	daily-dependencies-v8
+REFV	keep	True	False	bounded_window	daily-dependencies-v8
+ROC	keep	True	False	bounded_window	daily-dependencies-v8
+STD	keep	True	False	bounded_window	daily-dependencies-v8
+SUM	keep	True	False	bounded_window	daily-dependencies-v8
+TFILT	keep	True	False	bounded_window	daily-dependencies-v8
+TR	keep	True	False	bounded_window	daily-dependencies-v8
+UPDOWN	keep	True	False	bounded_window	daily-dependencies-v8
+UPNDAY	keep	True	False	bounded_window	daily-dependencies-v8
+WMA	keep	True	False	bounded_window	daily-dependencies-v8
+WR	keep	True	False	bounded_window	daily-dependencies-v8
+AMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+ATR	keep	True	False	verified_listing_history	daily-dependencies-v8
+BARSLAST	keep	True	False	verified_listing_history	daily-dependencies-v8
+BARSLASTCOUNT	keep	True	False	verified_listing_history	daily-dependencies-v8
+BARSLASTS	keep	True	False	verified_listing_history	daily-dependencies-v8
+BARSSINCE	keep	True	False	verified_listing_history	daily-dependencies-v8
+DMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+EMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+EXISTR	keep	True	False	bounded_window	daily-dependencies-v8
+EXPMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+EXPMEMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+FILTER	keep	True	False	run_start_v1	daily-dependencies-v8
+LAST	keep	True	False	bounded_window	daily-dependencies-v8
+LOWRANGE	keep	True	False	verified_listing_history	daily-dependencies-v8
+MACD	keep	True	False	verified_listing_history	daily-dependencies-v8
+MACD_DEA	keep	True	False	verified_listing_history	daily-dependencies-v8
+MACD_DIF	keep	True	False	verified_listing_history	daily-dependencies-v8
+MACD_HIST	keep	True	False	verified_listing_history	daily-dependencies-v8
+MEMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+RSI	keep	True	False	verified_listing_history	daily-dependencies-v8
+SAR	keep	True	False	verified_listing_history	daily-dependencies-v8
+SARTURN	keep	True	False	verified_listing_history	daily-dependencies-v8
+SMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+SUMBARS	keep	True	False	verified_listing_history	daily-dependencies-v8
+SUMBARSX	keep	True	False	verified_listing_history	daily-dependencies-v8
+TFILTER	keep	True	False	verified_listing_history	daily-dependencies-v8
+TMA	keep	True	False	verified_listing_history	daily-dependencies-v8
+TOPRANGE	keep	True	False	verified_listing_history	daily-dependencies-v8
+TTFILTER	keep	True	False	verified_listing_history	daily-dependencies-v8
+VALUEWHEN	keep	True	False	verified_listing_history	daily-dependencies-v8
+ADVANCE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+ADVANCE_RATIO	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+BLOCKSETNUM	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+CALCSTOCKINDEX	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+DECLINE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+DYBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+FGBKZSCODE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+FGBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+FGBLOCKNUM	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+GNBKZSCODE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+GNBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+GNBLOCKNUM	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+HORCALC	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+HYBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+HYZSCODE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+INBLOCK	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+INDEXA	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+INDEXADV	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+INDEX_CLOSE	keep	True	False		daily-dependencies-v8
+INDUSTRY_AVG	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+INDUSTRY_RANK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+INSORT	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+INSUM	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+LEVEL1HYBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+LIMIT_UP_COUNT	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+MAINZSHQ	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+MOREHYBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+PERCENT_RANK	keep	True	False		daily-dependencies-v8
+RANK	keep	True	False		daily-dependencies-v8
+SECURITY	keep	True	False		daily-dependencies-v8
+TOTALHQINFO	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+UNIVERSE_AVG	keep	True	False		daily-dependencies-v8
+ZSBLOCK	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+ZSBLOCKNUM	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+DIVFACTOR	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+DYNAINFO	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+FINANCE	defer	True	True	verified_daily_inputs	daily-dependencies-v8
+GETNAMEOFCODE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+HYSJL	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+HYSYL	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+MAINBUSINESS	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+NAMEINCLUDE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+NAMELIKE	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+SPLIT	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+SPLITBARS	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+STKNAME	defer	False	True	verified_daily_inputs	daily-dependencies-v8
+TOKENWORD	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+ZDBLOCK	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+ZDBLOCKNUM	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+ZHBLOCK	keep	True	False	verified_daily_inputs	daily-dependencies-v8
+ZHBLOCKNUM	keep	True	False	verified_daily_inputs	daily-dependencies-v8

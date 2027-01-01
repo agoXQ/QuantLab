@@ -1,0 +1,757 @@
+{
+  "race.jsonl": {
+    "github.com/agoXQ/QuantLab/app/backtest/internal/svc": {
+      "test_skip": 68,
+      "test_pass": 128,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/server": {
+      "test_skip": 24,
+      "test_pass": 26,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen": {
+      "test_pass": 53,
+      "test_skip": 33,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/mcp/interfaces/transport": {
+      "test_pass": 48,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/pkg/replaymetrics": {
+      "test_pass": 8,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres": {
+      "test_pass": 16,
+      "test_skip": 35,
+      "package_pass": 1
+    }
+  },
+  "racepg.jsonl": {
+    "github.com/agoXQ/QuantLab/app/backtest/internal/svc": {
+      "test_skip": 58,
+      "test_pass": 221,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/server": {
+      "test_pass": 50,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen": {
+      "test_pass": 54,
+      "test_skip": 32,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/mcp/interfaces/transport": {
+      "test_pass": 48,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/pkg/replaymetrics": {
+      "test_pass": 8,
+      "package_pass": 1
+    }
+  },
+  "preflight.jsonl": {
+    "github.com/agoXQ/QuantLab/app/mcp/interfaces/transport": {
+      "test_pass": 1,
+      "package_pass": 1
+    }
+  },
+  "go.jsonl": {
+    "github.com/agoXQ/QuantLab/app/backtest/application/backtest": {
+      "test_pass": 44,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest": {
+      "test_pass": 8,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/application/forward": {
+      "test_skip": 23,
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/application/strategysync": {
+      "test_pass": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/backtestservice": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/analysis": {
+      "test_pass": 11,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob": {
+      "test_pass": 16,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/decision": {
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/errors": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/executor": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/explain": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/matching": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/order": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/portfolio": {
+      "test_pass": 6,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/queue": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/report": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/security": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/trade": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/valueobject": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen": {
+      "test_pass": 53,
+      "test_skip": 33,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata": {
+      "test_pass": 38,
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory": {
+      "test_pass": 4,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory": {
+      "test_pass": 4,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres": {
+      "test_skip": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/security": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy": {
+      "test_pass": 6,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker": {
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/interfaces/http": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/config": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync": {
+      "test_pass": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/reportview": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/logic": {
+      "test_pass": 12,
+      "test_skip": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/server": {
+      "test_skip": 24,
+      "test_pass": 26,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/svc": {
+      "test_skip": 68,
+      "test_pass": 128,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/pb": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/migrations": {
+      "test_skip": 4,
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/tests": {
+      "test_pass": 212,
+      "test_skip": 12,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/application/formula": {
+      "test_pass": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/application/tradingrules": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/ast": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/cache": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/compilelog": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/compiler": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/errors": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/evaluator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/function": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/indicators": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/lexer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/library": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/optimizer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/parser": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/trading": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/validator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/variable": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/formulaservice": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/cache": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/compilelog": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/series": {
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport": {
+      "test_skip": 3,
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/function": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator": {
+      "test_pass": 17,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators": {
+      "test_pass": 17,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/memory": {
+      "test_pass": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/metrics": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/parser": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/planner": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/validator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/variable": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/postgres": {
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/config": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/logic": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/server": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/svc": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/pb": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/interfaces/http": {
+      "test_pass": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/research": {
+      "test_pass": 50,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/gateway/interfaces/handler": {
+      "test_pass": 58,
+      "test_skip": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/tests": {
+      "test_pass": 673,
+      "test_skip": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/mcp/interfaces/transport": {
+      "test_pass": 48,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres": {
+      "test_pass": 16,
+      "test_skip": 35,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/cmd/market-backfill": {
+      "test_pass": 34,
+      "test_skip": 14,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/cmd/market-sync": {
+      "test_pass": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest": {
+      "test_skip": 27,
+      "test_pass": 15,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/internal/server": {
+      "test_skip": 17,
+      "test_pass": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/adjustment": {
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare": {
+      "test_pass": 18,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/tests": {
+      "test_pass": 39,
+      "package_pass": 1
+    }
+  },
+  "pg.jsonl": {
+    "github.com/agoXQ/QuantLab/app/backtest": {
+      "test_pass": 8,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/application/backtest": {
+      "test_pass": 44,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/application/forward": {
+      "test_skip": 23,
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/application/strategysync": {
+      "test_pass": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/backtestservice": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/analysis": {
+      "test_pass": 11,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob": {
+      "test_pass": 16,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/decision": {
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/errors": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/executor": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/explain": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/marketdata": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/matching": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/order": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/portfolio": {
+      "test_pass": 6,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/queue": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/report": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/security": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/trade": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/domain/valueobject": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen": {
+      "test_pass": 54,
+      "test_skip": 32,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata": {
+      "test_pass": 38,
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory": {
+      "test_pass": 4,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory": {
+      "test_pass": 4,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres": {
+      "test_pass": 4,
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/security": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy": {
+      "test_pass": 6,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync": {
+      "test_pass": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker": {
+      "test_pass": 3,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/interfaces/http": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/config": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/logic": {
+      "test_pass": 14,
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/reportview": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/server": {
+      "test_pass": 50,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/internal/svc": {
+      "test_skip": 58,
+      "test_pass": 221,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/migrations": {
+      "test_pass": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/pb": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/backtest/tests": {
+      "test_pass": 212,
+      "test_skip": 12,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/application/formula": {
+      "test_pass": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/application/tradingrules": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/ast": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/cache": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/compilelog": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/compiler": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/errors": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/evaluator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/function": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/indicators": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/lexer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/library": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/optimizer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/parser": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/series": {
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/trading": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/validator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/domain/variable": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/formulaservice": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/cache": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/compilelog": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport": {
+      "test_skip": 3,
+      "test_pass": 2,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator": {
+      "test_pass": 17,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/event": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/function": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators": {
+      "test_pass": 17,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/memory": {
+      "test_pass": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/library/postgres": {
+      "test_skip": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/metrics": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/parser": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/planner": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/validator": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/infrastructure/variable": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/interfaces/http": {
+      "test_pass": 1,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/config": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/logic": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/server": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/internal/svc": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/pb": {
+      "package_skip": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/research": {
+      "test_pass": 50,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/formula/tests": {
+      "test_pass": 673,
+      "test_skip": 7,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/gateway/interfaces/handler": {
+      "test_pass": 58,
+      "test_skip": 5,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/mcp/interfaces/transport": {
+      "test_pass": 48,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/cmd/market-backfill": {
+      "test_pass": 34,
+      "test_skip": 14,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/cmd/market-sync": {
+      "test_pass": 7,
+      "package_pass": 1
+    }
+  },
+  "market.jsonl": {
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres": {
+      "test_pass": 18,
+      "test_skip": 33,
+      "package_pass": 1
+    },
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest": {
+      "test_skip": 26,
+      "test_pass": 29,
+      "package_pass": 1
+    }
+  },
+  "racemarket.jsonl": {
+    "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres": {
+      "test_pass": 17,
+      "test_skip": 34,
+      "package_pass": 1
+    }
+  }
+}

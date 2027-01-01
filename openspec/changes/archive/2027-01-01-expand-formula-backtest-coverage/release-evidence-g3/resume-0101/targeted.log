@@ -1,0 +1,200 @@
+=== RUN   TestAdmissionMatrix
+    matrix_test.go:43: matrix ABS ready
+    matrix_test.go:43: matrix ACOS ready
+    matrix_test.go:43: matrix AMO ready
+    matrix_test.go:43: matrix ASIN ready
+    matrix_test.go:43: matrix ATAN ready
+    matrix_test.go:43: matrix BETWEEN ready
+    matrix_test.go:43: matrix CEILING ready
+    matrix_test.go:43: matrix CODE ready
+    matrix_test.go:43: matrix CODELIKE ready
+    matrix_test.go:43: matrix CON2STR ready
+    matrix_test.go:43: matrix COS ready
+    matrix_test.go:43: matrix DATE ready
+    matrix_test.go:43: matrix DTPRICE ready
+    matrix_test.go:43: matrix EXP ready
+    matrix_test.go:43: matrix FINDSTR ready
+    matrix_test.go:43: matrix FLOOR ready
+    matrix_test.go:43: matrix FRACPART ready
+    matrix_test.go:43: matrix IFC ready
+    matrix_test.go:43: matrix IFN ready
+    matrix_test.go:43: matrix INTPART ready
+    matrix_test.go:43: matrix ISVALID ready
+    matrix_test.go:43: matrix LN ready
+    matrix_test.go:43: matrix LOG ready
+    matrix_test.go:43: matrix MAX ready
+    matrix_test.go:43: matrix MAX6 ready
+    matrix_test.go:43: matrix MIN ready
+    matrix_test.go:43: matrix MIN6 ready
+    matrix_test.go:43: matrix POW ready
+    matrix_test.go:43: matrix RANGE ready
+    matrix_test.go:43: matrix REVERSE ready
+    matrix_test.go:43: matrix ROUND ready
+    matrix_test.go:43: matrix ROUND2 ready
+    matrix_test.go:43: matrix SIN ready
+    matrix_test.go:43: matrix SQRT ready
+    matrix_test.go:43: matrix STR2CON ready
+    matrix_test.go:43: matrix STRCAT ready
+    matrix_test.go:43: matrix STRCAT6 ready
+    matrix_test.go:43: matrix STRCMP ready
+    matrix_test.go:43: matrix STRLEN ready
+    matrix_test.go:43: matrix STRSPACE ready
+    matrix_test.go:43: matrix SUBSTR ready
+    matrix_test.go:43: matrix TAN ready
+    matrix_test.go:43: matrix TESTSKIP ready
+    matrix_test.go:43: matrix VAR2STR ready
+    matrix_test.go:43: matrix VARCAT ready
+    matrix_test.go:43: matrix VARCAT6 ready
+    matrix_test.go:43: matrix ZTPRICE ready
+    matrix_test.go:43: matrix AVG ready
+    matrix_test.go:43: matrix BARSSINCEN ready
+    matrix_test.go:43: matrix BOLL ready
+    matrix_test.go:43: matrix BOLL_DOWN ready
+    matrix_test.go:43: matrix BOLL_MID ready
+    matrix_test.go:43: matrix BOLL_UP ready
+    matrix_test.go:43: matrix CCI ready
+    matrix_test.go:43: matrix COUNT ready
+    matrix_test.go:43: matrix CROSS ready
+    matrix_test.go:43: matrix CROSSDOWN ready
+    matrix_test.go:43: matrix DOWNNDAY ready
+    matrix_test.go:43: matrix EVERY ready
+    matrix_test.go:43: matrix EXIST ready
+    matrix_test.go:43: matrix FINDHIGH ready
+    matrix_test.go:43: matrix FINDHIGHBARS ready
+    matrix_test.go:43: matrix FINDLOW ready
+    matrix_test.go:43: matrix FINDLOWBARS ready
+    matrix_test.go:43: matrix HHV ready
+    matrix_test.go:43: matrix HHVBARS ready
+    matrix_test.go:43: matrix HHVLLV ready
+    matrix_test.go:43: matrix HOD ready
+    matrix_test.go:43: matrix LLV ready
+    matrix_test.go:43: matrix LLVBARS ready
+    matrix_test.go:43: matrix LOD ready
+    matrix_test.go:43: matrix LONGCROSS ready
+    matrix_test.go:43: matrix MA ready
+    matrix_test.go:43: matrix MULAR ready
+    matrix_test.go:43: matrix NDAY ready
+    matrix_test.go:43: matrix REF ready
+    matrix_test.go:43: matrix REFDATE ready
+    matrix_test.go:43: matrix REFV ready
+    matrix_test.go:43: matrix ROC ready
+    matrix_test.go:43: matrix STD ready
+    matrix_test.go:43: matrix SUM ready
+    matrix_test.go:43: matrix TFILT ready
+    matrix_test.go:43: matrix TR ready
+    matrix_test.go:43: matrix UPDOWN ready
+    matrix_test.go:43: matrix UPNDAY ready
+    matrix_test.go:43: matrix WMA ready
+    matrix_test.go:43: matrix WR ready
+    matrix_test.go:43: matrix AMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix ATR STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix BARSLAST STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix BARSLASTCOUNT STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix BARSLASTS STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix BARSSINCE STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix DMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix EMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix EXISTR ready
+    matrix_test.go:43: matrix EXPMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix EXPMEMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix FILTER ready
+    matrix_test.go:43: matrix LAST ready
+    matrix_test.go:43: matrix LOWRANGE STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix MACD STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix MACD_DEA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix MACD_DIF STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix MACD_HIST STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix MEMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix RSI STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix SAR STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix SARTURN STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix SMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix SUMBARS STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix SUMBARSX STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix TFILTER STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix TMA STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix TOPRANGE STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix TTFILTER STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix VALUEWHEN STATE_HISTORY_REQUIRED
+    matrix_test.go:43: matrix ADVANCE deferred
+    matrix_test.go:43: matrix ADVANCE_RATIO deferred
+    matrix_test.go:43: matrix BLOCKSETNUM deferred
+    matrix_test.go:43: matrix CALCSTOCKINDEX DEPENDENCY_UNVERIFIED
+    matrix_test.go:43: matrix DECLINE deferred
+    matrix_test.go:43: matrix DYBLOCK deferred
+    matrix_test.go:43: matrix FGBKZSCODE deferred
+    matrix_test.go:43: matrix FGBLOCK deferred
+    matrix_test.go:43: matrix FGBLOCKNUM deferred
+    matrix_test.go:43: matrix GNBKZSCODE deferred
+    matrix_test.go:43: matrix GNBLOCK deferred
+    matrix_test.go:43: matrix GNBLOCKNUM deferred
+    matrix_test.go:43: matrix HORCALC deferred
+    matrix_test.go:43: matrix HYBLOCK deferred
+    matrix_test.go:43: matrix HYZSCODE deferred
+    matrix_test.go:43: matrix INBLOCK deferred
+    matrix_test.go:43: matrix INDEXA deferred
+    matrix_test.go:43: matrix INDEXADV deferred
+    matrix_test.go:43: matrix INDEX_CLOSE ready
+    matrix_test.go:43: matrix INDUSTRY_AVG deferred
+    matrix_test.go:43: matrix INDUSTRY_RANK deferred
+    matrix_test.go:43: matrix INSORT deferred
+    matrix_test.go:43: matrix INSUM deferred
+    matrix_test.go:43: matrix LEVEL1HYBLOCK deferred
+    matrix_test.go:43: matrix LIMIT_UP_COUNT deferred
+    matrix_test.go:43: matrix MAINZSHQ deferred
+    matrix_test.go:43: matrix MOREHYBLOCK deferred
+    matrix_test.go:43: matrix PERCENT_RANK ready
+    matrix_test.go:43: matrix RANK ready
+    matrix_test.go:43: matrix SECURITY ready
+    matrix_test.go:43: matrix TOTALHQINFO deferred
+    matrix_test.go:43: matrix UNIVERSE_AVG ready
+    matrix_test.go:43: matrix ZSBLOCK deferred
+    matrix_test.go:43: matrix ZSBLOCKNUM deferred
+    matrix_test.go:43: matrix DIVFACTOR deferred
+    matrix_test.go:43: matrix DYNAINFO ready
+    matrix_test.go:43: matrix FINANCE deferred
+    matrix_test.go:43: matrix GETNAMEOFCODE deferred
+    matrix_test.go:43: matrix HYSJL deferred
+    matrix_test.go:43: matrix HYSYL deferred
+    matrix_test.go:43: matrix MAINBUSINESS deferred
+    matrix_test.go:43: matrix NAMEINCLUDE deferred
+    matrix_test.go:43: matrix NAMELIKE deferred
+    matrix_test.go:43: matrix SPLIT deferred
+    matrix_test.go:43: matrix SPLITBARS deferred
+    matrix_test.go:43: matrix STKNAME deferred
+    matrix_test.go:43: matrix TOKENWORD DEPENDENCY_UNVERIFIED
+    matrix_test.go:43: matrix ZDBLOCK DEPENDENCY_UNVERIFIED
+    matrix_test.go:43: matrix ZDBLOCKNUM DEPENDENCY_UNVERIFIED
+    matrix_test.go:43: matrix ZHBLOCK DEPENDENCY_UNVERIFIED
+    matrix_test.go:43: matrix ZHBLOCKNUM DEPENDENCY_UNVERIFIED
+--- PASS: TestAdmissionMatrix (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/formula/research	0.758s
+=== RUN   TestOpeningSequence
+--- PASS: TestOpeningSequence (0.00s)
+=== RUN   TestOpeningRollback
+--- PASS: TestOpeningRollback (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/portfolio	0.368s
+=== RUN   TestClosingAfterDelisting
+--- PASS: TestClosingAfterDelisting (0.00s)
+=== RUN   TestOpeningRestrictions
+--- PASS: TestOpeningRestrictions (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.420s
+=== RUN   TestDelistingModes
+=== RUN   TestDelistingModes/strict
+2027/01/01 14:35:11 [backtest] diagnostic_id=b29a12ad-67af-4851-888e-127d619c9483 stage=MATCHING error_code=DELISTED_HOLDING
+=== RUN   TestDelistingModes/strictSell
+2027/01/01 14:35:11 [backtest] diagnostic_id=35be2c8e-4154-40fe-a7e8-b407d10960d3 stage=MATCHING error_code=DELISTED_HOLDING
+=== RUN   TestDelistingModes/research
+=== RUN   TestDelistingModes/researchSell
+=== RUN   TestDelistingModes/empty
+--- PASS: TestDelistingModes (0.00s)
+    --- PASS: TestDelistingModes/strict (0.00s)
+    --- PASS: TestDelistingModes/strictSell (0.00s)
+    --- PASS: TestDelistingModes/research (0.00s)
+    --- PASS: TestDelistingModes/researchSell (0.00s)
+    --- PASS: TestDelistingModes/empty (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	0.593s

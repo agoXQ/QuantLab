@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "change": "expand-formula-backtest-coverage",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 1,
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "path": "/Users/agoxq/.codex/worktrees/ql-formula-92-1228/QuantLab",
+          "branch": "codex/expand-formula-backtest-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 2,
+          "base": "f0a2f09dd72f2a81de79eb29b2b5648e5d5a41c1",
+          "path": "/private/tmp/ql1230-int/QuantLab",
+          "branch": "codex/expand-formula-backtest-coverage-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage",
+          "reason": "2026-12-30 用户要求整合前后端最新 dev，保留第一代，按 f0a2f09 和 558b844 建立第二代工作树并复验。"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 3,
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "path": "/private/tmp/ql1230-g3/QuantLab",
+          "branch": "codex/expand-formula-backtest-coverage-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage",
+          "reason": "2026-12-30 按用户要求整合最新行情和双仓 dev，基于 b8af50d1 和 bef2999a 建立第三代，保留第二代并重新验收授权。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "abb3be74d5ac9816a390a647a6496fb7bcacec88",
+          "tree": "a53b302bbccb2bccd93b51946c6a15a0d3099dd3",
+          "digest": "fb5dfd724f32b4367d871050bf3b744ef11b7096fa5c064c1d8b758beb096ef9",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v16-1229/QuantLab-abb3be7-test",
+          "run": 1
+        },
+        {
+          "commit": "abb3be74d5ac9816a390a647a6496fb7bcacec88",
+          "tree": "a53b302bbccb2bccd93b51946c6a15a0d3099dd3",
+          "digest": "fb5dfd724f32b4367d871050bf3b744ef11b7096fa5c064c1d8b758beb096ef9",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v16-1229/QuantLab-abb3be7-build",
+          "run": 2
+        },
+        {
+          "commit": "09b9238c6ab72fd573b83b140f93e7976551efa1",
+          "tree": "981789c811ee9326ab413875247c3ffdb8bdd742",
+          "digest": "5b3c21ce46c27cb31782df659c196d702bdea431ea44279a1d2f17924e3711c2",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-09b9238-test",
+          "run": 3
+        },
+        {
+          "commit": "09b9238c6ab72fd573b83b140f93e7976551efa1",
+          "tree": "981789c811ee9326ab413875247c3ffdb8bdd742",
+          "digest": "5b3c21ce46c27cb31782df659c196d702bdea431ea44279a1d2f17924e3711c2",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-09b9238-build",
+          "run": 4
+        },
+        {
+          "commit": "19982265b1be3783f5c9cc7e25e47e81e5cf0ebf",
+          "tree": "1669d2d3880d86d814017b5cb7ad2b184dcbb33c",
+          "digest": "871772bf60eb962a632a16b3fbc063c9aaf4b804da3f5eb9384b056309747aff",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-1998226-test",
+          "run": 5
+        },
+        {
+          "commit": "19982265b1be3783f5c9cc7e25e47e81e5cf0ebf",
+          "tree": "1669d2d3880d86d814017b5cb7ad2b184dcbb33c",
+          "digest": "871772bf60eb962a632a16b3fbc063c9aaf4b804da3f5eb9384b056309747aff",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-1998226-build",
+          "run": 6
+        },
+        {
+          "commit": "daa2eabede26325aa61808ec8fa34e76e87440d3",
+          "tree": "f59ef649ce9b61a7e3e4608fcacf60cbe5e454e2",
+          "digest": "ed8fc0a072afa054da0030fa4ac963ae7fa4408e47c63713de2a9afc3b2c0ac2",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-daa2eabe-test",
+          "run": 7
+        },
+        {
+          "commit": "daa2eabede26325aa61808ec8fa34e76e87440d3",
+          "tree": "f59ef649ce9b61a7e3e4608fcacf60cbe5e454e2",
+          "digest": "ed8fc0a072afa054da0030fa4ac963ae7fa4408e47c63713de2a9afc3b2c0ac2",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-daa2eabe-build",
+          "run": 8
+        },
+        {
+          "commit": "2c78b479aaa4f19661dda2593d0f913de95d8d8a",
+          "tree": "860876c10608abccb6c2a3b7e968e6f249e8102d",
+          "digest": "23a542d99918508a3bff17d1708cfc275dcd99c14fb2d501a0c29af3f5e9e59e",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-2c78b479-test",
+          "run": 9
+        },
+        {
+          "commit": "2c78b479aaa4f19661dda2593d0f913de95d8d8a",
+          "tree": "860876c10608abccb6c2a3b7e968e6f249e8102d",
+          "digest": "23a542d99918508a3bff17d1708cfc275dcd99c14fb2d501a0c29af3f5e9e59e",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-2c78b479-build",
+          "run": 10
+        },
+        {
+          "commit": "c2bede8285bbd1ef538a7337f784c34a7bd524ba",
+          "tree": "28ba786fcfe118154a3691a25daa5668ffd8f56a",
+          "digest": "23a542d99918508a3bff17d1708cfc275dcd99c14fb2d501a0c29af3f5e9e59e",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-c2bede82-test",
+          "run": 11
+        },
+        {
+          "commit": "c2bede8285bbd1ef538a7337f784c34a7bd524ba",
+          "tree": "28ba786fcfe118154a3691a25daa5668ffd8f56a",
+          "digest": "23a542d99918508a3bff17d1708cfc275dcd99c14fb2d501a0c29af3f5e9e59e",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-c2bede82-build",
+          "run": 12
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "c2bede8285bbd1ef538a7337f784c34a7bd524ba",
+          "base": "b8af50d192fc98d56ace75e11f5aaf3951988ad0",
+          "environment": "production",
+          "testRun": 11,
+          "buildRun": 12,
+          "testCommand": "见 test-report.md 第三代复验 QuantLab",
+          "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 3 -trimpath -ldflags='-s -w' -o bin/ ./app/backtest ./app/formula ./app/market ./app/mcp ./app/gateway ./cmd/market-backfill ./cmd/market-sync",
+          "dependencyLock": "a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+          "result": "pass",
+          "file": "formula-linux-amd64.tgz",
+          "artifact": "17f34189330cb5ff6416239b74bfdc0affd1d42b8d0e6c7ae11727b88bf54cbe",
+          "attempt": "formula-c2bede82-3a15b44d-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "statusScope": "integrated feature delivery verified 2027-01-01",
+          "originalAttemptStatus": "closed_without_execution",
+          "originalArtifactDeployed": false,
+          "receipt": "integrated-delivery.md",
+          "reason": "用户原文「确认，结束第三代原发布批次，按已整合上线的实际结果收口，完成归档。」",
+          "deliveredBy": [
+            {
+              "batch": "filter-6a7984ba-9109c653-04",
+              "commit": "6a7984bae9a56a0b7970b8e7a9040eac5a837ff4",
+              "productionReceipt": "openspec/changes/archive/2026-12-31-scope-filter-to-strategy-run/evidence/production04/deployed.json",
+              "sha256": "d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792"
+            },
+            {
+              "batch": "stock-directory-c436ac7a-6be5dbe3-01",
+              "commit": "c436ac7a2aee4032302f171c712d6422327e797c",
+              "productionReceipt": "openspec/changes/archive/2026-12-31-align-stock-directory/evidence/gen3-release/deployed.json",
+              "sha256": "23d12940bcfdf6ecd07c887b5289be066661c538599a57b0ec232efddb97f9ac"
+            }
+          ]
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 1,
+          "base": "c2ff96974273a7ff95c1f28d95ba154c59ae2bb0",
+          "path": "/Users/agoxq/.codex/worktrees/ql-cash-1228/QuantLab-FE",
+          "branch": "codex/expand-formula-backtest-coverage-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 2,
+          "base": "558b8443d1810e6655c8e32cad8d31e96229b074",
+          "path": "/private/tmp/ql1230-int/QuantLab-FE",
+          "branch": "codex/expand-formula-backtest-coverage-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage",
+          "reason": "2026-12-30 用户要求整合前后端最新 dev，保留第一代，按 f0a2f09 和 558b844 建立第二代工作树并复验。"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "expand-formula-backtest-coverage",
+          "generation": 3,
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE",
+          "branch": "codex/expand-formula-backtest-coverage-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/expand-formula-backtest-coverage",
+          "reason": "2026-12-30 按用户要求整合最新行情和双仓 dev，基于 b8af50d1 和 bef2999a 建立第三代，保留第二代并重新验收授权。"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "14e1b7b909364fd8943270bb46f89cc0481c4dea",
+          "tree": "410b3a42be98a704998178098e9620855b624e2b",
+          "digest": "2e85ed0f23208832b1e3fa2ac12a46f4c7e6d0930562f66df3dc3af34d115657",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v16-1229/QuantLab-FE-14e1b7b-test",
+          "run": 1
+        },
+        {
+          "commit": "14e1b7b909364fd8943270bb46f89cc0481c4dea",
+          "tree": "410b3a42be98a704998178098e9620855b624e2b",
+          "digest": "2e85ed0f23208832b1e3fa2ac12a46f4c7e6d0930562f66df3dc3af34d115657",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v16-1229/QuantLab-FE-14e1b7b-build",
+          "run": 2
+        },
+        {
+          "commit": "274a60fe57a50914f6d76009d6f17f1d3e127d3d",
+          "tree": "ed782ee66b68501c612877532b9271b52ab10044",
+          "digest": "36b13520738b37779be83f262d88e9166e607a6d191bffb73080b52e2c16558f",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-FE-274a60f-test",
+          "run": 3
+        },
+        {
+          "commit": "274a60fe57a50914f6d76009d6f17f1d3e127d3d",
+          "tree": "ed782ee66b68501c612877532b9271b52ab10044",
+          "digest": "36b13520738b37779be83f262d88e9166e607a6d191bffb73080b52e2c16558f",
+          "generation": 1,
+          "path": "/private/tmp/ql-test-v17-1229/QuantLab-FE-274a60f-build",
+          "run": 4
+        },
+        {
+          "commit": "8e681d520fb7eb67683b49efe21cedf486a86bfd",
+          "tree": "0d090f7e5573e6bbe1913afadf3a4967907477e1",
+          "digest": "ed99d2b6fa1859ab1b9c197c57bcbb756839be8879df757b19d5f3c54a5d092f",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-FE-8e681d52-test",
+          "run": 5
+        },
+        {
+          "commit": "8e681d520fb7eb67683b49efe21cedf486a86bfd",
+          "tree": "0d090f7e5573e6bbe1913afadf3a4967907477e1",
+          "digest": "ed99d2b6fa1859ab1b9c197c57bcbb756839be8879df757b19d5f3c54a5d092f",
+          "generation": 2,
+          "path": "/private/tmp/ql1230-int/QuantLab-FE-8e681d52-build",
+          "run": 6
+        },
+        {
+          "commit": "2d4e6edb840fb3deb94b708d4f0e3fb96ad6ebd6",
+          "tree": "eafe9941c708d3f298f33e45fe2e3250fcfcaa14",
+          "digest": "ed99d2b6fa1859ab1b9c197c57bcbb756839be8879df757b19d5f3c54a5d092f",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-2d4e6edb-test",
+          "run": 7
+        },
+        {
+          "commit": "2d4e6edb840fb3deb94b708d4f0e3fb96ad6ebd6",
+          "tree": "eafe9941c708d3f298f33e45fe2e3250fcfcaa14",
+          "digest": "ed99d2b6fa1859ab1b9c197c57bcbb756839be8879df757b19d5f3c54a5d092f",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-2d4e6edb-build",
+          "run": 8
+        },
+        {
+          "commit": "2d4e6edb840fb3deb94b708d4f0e3fb96ad6ebd6",
+          "tree": "eafe9941c708d3f298f33e45fe2e3250fcfcaa14",
+          "digest": "ed99d2b6fa1859ab1b9c197c57bcbb756839be8879df757b19d5f3c54a5d092f",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-2d4e6edb-build-breadth",
+          "run": 9
+        },
+        {
+          "commit": "2987877d2f46519a466831cd68d327eff285530e",
+          "tree": "818330c174e19f05dc7fe6031a49d7d5d08d48a0",
+          "digest": "201fe16208a73259676b721577f4239ee54d06ddff13be1218b756d3bf1cc602",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-2987877d-test",
+          "run": 10
+        },
+        {
+          "commit": "2987877d2f46519a466831cd68d327eff285530e",
+          "tree": "818330c174e19f05dc7fe6031a49d7d5d08d48a0",
+          "digest": "201fe16208a73259676b721577f4239ee54d06ddff13be1218b756d3bf1cc602",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-2987877d-build",
+          "run": 11
+        },
+        {
+          "commit": "3a15b44d8a417d314b14a9dd8e56529032da5f4c",
+          "tree": "50718f6813856df63cd7a4b173853d2c4626a4cb",
+          "digest": "aa9b4ac3a46822dc78507fd47e466db56ef21b9e1d5adb8a3332c3428537b847",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-3a15b44d-test",
+          "run": 12
+        },
+        {
+          "commit": "3a15b44d8a417d314b14a9dd8e56529032da5f4c",
+          "tree": "50718f6813856df63cd7a4b173853d2c4626a4cb",
+          "digest": "aa9b4ac3a46822dc78507fd47e466db56ef21b9e1d5adb8a3332c3428537b847",
+          "generation": 3,
+          "path": "/private/tmp/ql1230-g3/QuantLab-FE-3a15b44d-build",
+          "run": 13
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "3a15b44d8a417d314b14a9dd8e56529032da5f4c",
+          "base": "bef2999a20b5646ee35e5cf50785052e6db23e89",
+          "environment": "production",
+          "testRun": 12,
+          "buildRun": 13,
+          "testCommand": "见 test-report.md 第三代复验 QuantLab-FE",
+          "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_MARKET_BREADTH=true npm run build",
+          "dependencyLock": "5dd20627e415b9f4afd6d4607321c54995f281bb6ff84400a1e5a67a2f7b831c",
+          "result": "pass",
+          "file": "formula-web.tgz",
+          "artifact": "177a6b9616369b7fdb9d38a9e2d1a6614aea5a8ad2e231ec52246da6e0f56d27",
+          "attempt": "formula-c2bede82-3a15b44d-01",
+          "guard": "mutex",
+          "status": "success",
+          "smoke": "pass",
+          "statusScope": "integrated feature delivery verified 2027-01-01",
+          "originalAttemptStatus": "closed_without_execution",
+          "originalArtifactDeployed": false,
+          "receipt": "integrated-delivery.md",
+          "reason": "用户原文「确认，结束第三代原发布批次，按已整合上线的实际结果收口，完成归档。」",
+          "deliveredBy": [
+            {
+              "batch": "filter-6a7984ba-9109c653-04",
+              "commit": "9109c653d279317d33b3bbbf22878471ad173993",
+              "productionReceipt": "openspec/changes/archive/2026-12-31-scope-filter-to-strategy-run/evidence/production04/deployed.json",
+              "sha256": "d26d822be4c01bbe7422367ac280933e57d4bda42f53c333e7c06e58d704c792"
+            },
+            {
+              "batch": "stock-directory-c436ac7a-6be5dbe3-01",
+              "commit": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+              "productionReceipt": "openspec/changes/archive/2026-12-31-align-stock-directory/evidence/gen3-release/deployed.json",
+              "sha256": "23d12940bcfdf6ecd07c887b5289be066661c538599a57b0ec232efddb97f9ac"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

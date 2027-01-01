@@ -1,0 +1,30 @@
+=== RUN   TestRunFilterProof
+--- PASS: TestRunFilterProof (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.440s
+=== RUN   TestFrozenFilterFormats
+--- PASS: TestFrozenFilterFormats (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	0.854s
+=== RUN   TestFrozenFilter
+--- PASS: TestFrozenFilter (0.00s)
+=== RUN   TestRunFilterSignals
+--- PASS: TestRunFilterSignals (0.00s)
+=== RUN   TestRunFilterPlan
+--- PASS: TestRunFilterPlan (0.00s)
+=== RUN   TestFilterWindow
+    run_filter_test.go:52: requires empty disposable QL41_PG
+--- SKIP: TestFilterWindow (0.00s)
+=== RUN   TestDirectFrozenFilter
+    forward_test.go:100: requires dedicated PostgreSQL
+--- SKIP: TestDirectFrozenFilter (0.00s)
+=== RUN   TestFilterResultWindows
+--- PASS: TestFilterResultWindows (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.974s
+=== RUN   TestImpossibleQuote
+--- PASS: TestImpossibleQuote (0.00s)
+=== RUN   TestReservedSlot
+--- PASS: TestReservedSlot (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/portfolio	0.330s
