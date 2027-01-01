@@ -13,9 +13,10 @@ type Sessions struct {
 	Halts           map[string]map[string]Halt `json:"halts,omitempty"`
 }
 type Halt struct {
-	Archive bool    `json:"archive,omitempty"`
-	ID      int64   `json:"id"`
-	Close   float64 `json:"close"`
+	ChainProof string  `json:"chain_proof,omitempty"`
+	Archive    bool    `json:"archive,omitempty"`
+	ID         int64   `json:"id"`
+	Close      float64 `json:"close"`
 }
 
 func (s *Sessions) Count() int {

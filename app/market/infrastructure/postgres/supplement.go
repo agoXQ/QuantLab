@@ -99,6 +99,11 @@ func supplement(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, start st
 				return nil, err
 			}
 		}
+		if withOpening && venueVersion(ctx) >= chainVersion && timeline(ctx) == nil {
+			if err := extendHaltChains(ctx, tx, q, start, s); err != nil {
+				return nil, err
+			}
+		}
 	}
 	if len(s.Halts)+len(s.Listing) == 0 {
 		return nil, nil

@@ -20,6 +20,9 @@ const firstDayVersion = 2
 // v3 binds confirmed delistings and independently corroborated halts.
 const sessionVersion = 3
 
+// v4 rechecks unresolved halt chains against the last real trade.
+const chainVersion = 4
+
 // WithFrozenVenues preserves the market mapping of a signed input.
 func WithFrozenVenues(ctx context.Context, s *replaydata.Sessions) context.Context {
 	version := 0
@@ -32,7 +35,7 @@ func venueVersion(ctx context.Context) int {
 	if version, ok := ctx.Value(venueVersionKey{}).(int); ok {
 		return version
 	}
-	return sessionVersion
+	return chainVersion
 }
 func currentVenues(ctx context.Context) bool { return venueVersion(ctx) != 0 }
 

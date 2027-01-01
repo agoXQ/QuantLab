@@ -147,7 +147,7 @@ func TestBSEFirstDay(t *testing.T) {
 			c := venuePreview(t, tc.ctx, tc.n, ipo+tc.extra, tc.sink != nil, tc.sink, tc.warmup)
 			s := c.SessionsProof
 			o := s.Opening
-			if s.VenueVersion != sessionVersion || o.Unknown != 0 || o.Checked != 3 || o.Hits["920003"]["2025-11-07"] != 0 || o.Up != 2 || o.Down != 0 || s.ListingRevision != 2 || o.Revisions["2025-11-07"] != 1 {
+			if s.VenueVersion != chainVersion || o.Unknown != 0 || o.Checked != 3 || o.Hits["920003"]["2025-11-07"] != 0 || o.Up != 2 || o.Down != 0 || s.ListingRevision != 2 || o.Revisions["2025-11-07"] != 1 {
 				t.Errorf("expected verified first day without hit, got %+v listing revision %d", o, s.ListingRevision)
 			}
 		})
@@ -218,15 +218,7 @@ func TestSessionArchive(t *testing.T) {
 		"2025-11-06": {Status: "dual", Close: 10}, "2025-11-07": {Status: "dual", Close: 10},
 	}}}
 	loadHaltBook = func(string) (replaydata.RetiredBook, error) { return book, nil }
-	const base = `create schema bao_history_v1;
- create table bao_history_v1.listings(symbol text,ipo date);
- insert into bao_history_v1.listings values ('sz.000001','2001-01-01');
- create table bao_history_v1.latest(symbol text,trade_date date,id bigint,bar jsonb,is_index bool,verdict text,gap bool,trading bool,evidence jsonb);
- delete from market_bar where stock_code='000001';
- insert into trading_calendar values('2025-11-05',true);
- insert into market_bar values('000001','2025-11-05','day',10,10,10,10,120,1200,1,'tushare-daily-raw-v1');
- insert into market_ingest.daily_revision(id,dataset,trade_date) values(3,'suspend_d','2025-11-06'),(4,'suspend_d','2025-11-07');
- insert into market_ingest.daily_revision_row select id,'000001.SZ',jsonb_build_object('ts_code','000001.SZ','trade_date',to_char(trade_date,'YYYYMMDD'),'suspend_type','S') from market_ingest.daily_revision where dataset='suspend_d';`
+	const base = haltFixture
 	c := threeVenuePreview(t, 3, base, true)
 	if c.Missing != 0 || c.Suspended != 2 || c.SessionsProof.Halts["000001"]["2025-11-07"].ID != 4 {
 		t.Errorf("continuous dual halts: suspended=%d missing=%d", c.Suspended, c.Missing)
@@ -260,5 +252,90 @@ func TestSessionArchive(t *testing.T) {
 	book["000001"].Bars["2025-11-06"] = replaydata.RetiredQuote{Status: "single", Close: 10}
 	if threeVenuePreview(t, 3, base, true).Missing != 2 {
 		t.Fatal("single source accepted")
+	}
+}
+
+const haltFixture = `create schema bao_history_v1;
+ create table bao_history_v1.listings(symbol text,ipo date);
+ insert into bao_history_v1.listings values ('sz.000001','2001-01-01');
+ create table bao_history_v1.latest(symbol text,trade_date date,id bigint,bar jsonb,is_index bool,verdict text,gap bool,trading bool,evidence jsonb);
+ delete from market_bar where stock_code='000001';
+ insert into trading_calendar values('2025-11-05',true);
+ insert into market_bar values('000001','2025-11-05','day',10,10,10,10,120,1200,1,'tushare-daily-raw-v1');
+ insert into market_ingest.daily_revision(id,dataset,trade_date) values(3,'suspend_d','2025-11-06'),(4,'suspend_d','2025-11-07');
+ insert into market_ingest.daily_revision_row select id,'000001.SZ',jsonb_build_object('ts_code','000001.SZ','trade_date',to_char(trade_date,'YYYYMMDD'),'suspend_type','S') from market_ingest.daily_revision where dataset='suspend_d';`
+
+func TestSessionChain(t *testing.T) {
+	t.Setenv("QL_RETIRED_SHA", "fixture")
+	original := loadHaltBook
+	t.Cleanup(func() { loadHaltBook = original })
+	bars := map[string]replaydata.RetiredQuote{}
+	loadHaltBook = func(string) (replaydata.RetiredBook, error) {
+		return replaydata.RetiredBook{"000001": {First: "2001-01-01", Bars: bars}}, nil
+	}
+	const factors = `
+ insert into trading_calendar values('2025-11-04',true);
+ insert into market_ingest.daily_revision(id,dataset,trade_date) values(5,'suspend_d','2025-11-05');
+ insert into market_ingest.daily_revision_row values(5,'000001.SZ','{"ts_code":"000001.SZ","trade_date":"20251105","suspend_type":"S"}');
+ insert into market_ingest.daily_revision(id,dataset,trade_date) select 200+extract(day from trade_date),'daily',trade_date from trading_calendar;
+ insert into market_ingest.daily_revision(id,dataset,trade_date) select 100+extract(day from trade_date),'adj_factor',trade_date from trading_calendar;
+ insert into market_ingest.daily_revision_row select id,'000001.SZ',jsonb_build_object('ts_code','000001.SZ','trade_date',to_char(trade_date,'YYYYMMDD'),'adj_factor',1) from market_ingest.daily_revision where dataset='adj_factor';`
+	const before = haltFixture + factors + `update market_bar set trade_date='2025-11-04' where stock_code='000001';`
+	const observed = haltFixture + factors + `
+ insert into bao_history_v1.latest select 'sz.000001',trade_date,id+10,'["10","10","10","10",null,null]',false,
+ case id when 3 then 'HALT_MATCH' else 'HALT_OBSERVED' end,true,false,
+ jsonb_build_object('source','baostock','adjustflag','3','previous_close',case id when 3 then '10' end,
+ 'reference',jsonb_build_object('suspend_d',jsonb_build_object('suspend_type','S'),'revision_ids',jsonb_build_object('suspend_d',id)))
+ from market_ingest.daily_revision where id in(3,4);`
+	for _, d := range []string{"2025-11-05", "2025-11-06", "2025-11-07"} {
+		bars[d] = replaydata.RetiredQuote{Status: "dual", Close: 10}
+	}
+	x := threeVenuePreview(t, 3, before, true)
+	if x.Missing != 0 || x.Suspended != 2 || x.SessionsProof.Count() != 2 || x.WarmupStart != "2025-11-06" {
+		t.Errorf("cross-boundary coverage missing=%d halted=%d frozen=%d", x.Missing, x.Suspended, x.SessionsProof.Count())
+	}
+	recheck := venuePreview(t, WithFrozenVenues(t.Context(), x.SessionsProof), 3, before, true, nil, 1)
+	revised := threeVenuePreview(t, 3, before+"update market_ingest.daily_revision set id=500 where id=5;update market_ingest.daily_revision_row set revision_id=500 where revision_id=5", true)
+	if x.SessionsProof.Halts["000001"]["2025-11-06"].ChainProof == "" || x.Fingerprint != recheck.Fingerprint || revised.Missing != 0 || revised.Fingerprint == x.Fingerprint {
+		t.Fatal("pre-warmup evidence was not bound")
+	}
+	for _, change := range []string{
+		"delete from market_ingest.daily_revision_row where revision_id=5",
+		"insert into market_ingest.daily_revision_row values(5,'000001.SZ','{\"suspend_type\":\"R\"}')",
+		"update market_ingest.daily_revision set withdrawn=true where id=105",
+		"update market_ingest.daily_revision_row set payload=payload||'{\"adj_factor\":1.00001}' where revision_id=105",
+	} {
+		if threeVenuePreview(t, 3, before+change, true).Missing != 2 {
+			t.Fatal("invalid prior evidence", change)
+		}
+	}
+	old := WithFrozenVenues(t.Context(), &replaydata.Sessions{VenueVersion: 3})
+	if venuePreview(t, old, 3, before, true, nil, 1).Missing != 2 {
+		t.Fatal("changed v3")
+	}
+	clear(bars)
+	t.Setenv("QL_RETIRED_SHA", "")
+	y := threeVenuePreview(t, 3, observed, true)
+	if y.Missing != 0 || y.Suspended != 2 || y.SessionsProof.Halts["000001"]["2025-11-07"].ID != 14 {
+		t.Errorf("observed chain missing=%d halted=%d", y.Missing, y.Suspended)
+	}
+	if venuePreview(t, old, 3, observed, true, nil, 1).Missing != 1 {
+		t.Fatal("changed v3 observations")
+	}
+	for _, change := range []string{
+		"update market_ingest.daily_revision set revision_scope='partial' where id=107",
+		"insert into market_ingest.daily_revision_row values(207,'000001.SZ','{}')",
+		"update bao_history_v1.latest set trading=true where id=14",
+		"update bao_history_v1.latest set bar='[10,10,10,10,1,0]' where id=14",
+		"update bao_history_v1.latest set verdict='CONFLICT' where id=14",
+		"update market_ingest.daily_revision_row set payload=payload||'{\"adj_factor\":0.99999}' where revision_id=107",
+		"insert into market_ingest.daily_revision_row values(4,'000001.SZ','{\"suspend_type\":\"R\"}')",
+		"update market_ingest.daily_revision set withdrawn=true where id=4",
+		"update market_ingest.daily_revision_row set payload=payload||'{\"suspend_type\":\"R\"}' where revision_id=3",
+		"update bao_history_v1.latest set evidence=jsonb_set(evidence,'{reference,revision_ids,suspend_d}','9') where id=14",
+	} {
+		if threeVenuePreview(t, 3, observed+change, true).Missing == 0 {
+			t.Fatal("unsupported chain", change)
+		}
 	}
 }
