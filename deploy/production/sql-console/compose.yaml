@@ -1,0 +1,25 @@
+name: quantlab-sql-console
+services:
+  sql-console:
+    image: quantlab-sql-console:${SQL_CONSOLE_VERSION:?set a reviewed version}
+    build:
+      context: ../../../app/sqlconsole
+      dockerfile: ../../deploy/production/sql-console/Dockerfile
+    user: "10003:10010"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /run/quantlab-sql:/run/quantlab-sql
+      - /etc/quantlab/sql-console/config.json:/etc/ql-sql/config.json:ro
+      - /etc/quantlab/sql-console/secrets:/run/secrets:ro
+    networks: [sql-pg]
+    mem_limit: 256m
+    pids_limit: 64
+    cpus: 1
+    restart: unless-stopped
+    stop_grace_period: 15s
+networks:
+  sql-pg:
+    name: quantlab-sql-pg
+    internal: true

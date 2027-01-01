@@ -1,0 +1,33 @@
+{
+  "enabled": false,
+  "origin": "https://sql.invalid",
+  "gatewayUid": 10001,
+  "controlFile": "/run/secrets/ctl",
+  "keyFile": "/run/secrets/hmac",
+  "revision": 1,
+  "targets": [
+    {
+      "targetId": "demo",
+      "env": "prod",
+      "database": "demo",
+      "generation": 1,
+      "writeEnabled": false,
+      "readFile": "/run/secrets/read",
+      "writeFile": "/run/secrets/write",
+      "readers": [],
+      "admins": [],
+      "tables": [
+        {
+          "schema": "public",
+          "table": "demo_note",
+          "read": ["id", "note"],
+          "insert": ["id", "note"],
+          "update": ["note"],
+          "delete": false,
+          "primaryKey": ["id"],
+          "structureVersion": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}
