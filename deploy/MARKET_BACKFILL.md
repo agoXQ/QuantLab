@@ -150,3 +150,9 @@ go run ./cmd/market-backfill --mode backfill --datasets trade_cal
 自选管理使用 `GET /api/v1/watchlist`、`POST /api/v1/watchlist/items` 和 `DELETE /api/v1/watchlist/items/{code}`，均需登录。公式选股保存跟踪批次使用 `POST /api/v1/strategies/{id}/signals`，列表及统计分别读取 `GET /api/v1/strategies/{id}/signals` 和 `GET /api/v1/strategies/{id}/signals/results`。策略跟踪只对所有者开放。
 
 自选以加入后第一个可用收盘为基准。信号以信号日之后第一根有行情日线的开盘价为基准，观察 1、5、10、20 个市场交易日。跨日收益通过除权昨收衔接。未满观察期、缺数据和有结果的样本分别显示；统计随已入库行情更新。策略批次目前由公式选股结果页手动保存。
+
+## 沪深 300 基线核验
+
+在行情库以只读用户执行 [index-coverage.sql](production/index-coverage.sql)。沿用上海时间 19 时截止和 DaoShare 开市日历，从 2020 年起统计 000300.SH。保留原有 market-coverage.sql 的输出。此项只检查已加载的日历，先核实日历已更新。verified 应等于 expected。gaps 按交易日列出原因，no_batch 表示无批次，missing_code 表示完整批次缺码。missing 汇总这两类缺价格行，invalid 包括批次未完成、价格异常、最新修订撤销或非全量、同码重复、收盘不符。first_gap 和 last_gap 只表示边界，并非连续缺失。
+
+先对照历史和盘后任务中 index_daily 的日志、交易日、请求额度及最近提交。让已有作业在共享写锁、冷却期和预算内追补，再重新核验。已完成但缺码不能靠普通历史扫描自动识别。若仍有差异，先在隔离副本核实原批次全部指数、日历和修订。专项补录须核准生产范围与备份，使用原有日批次事务，禁止单码覆盖整天、回拨可见时间或重新写入已补齐的数据。历史展示的最新价格不能作为往日已知信息。

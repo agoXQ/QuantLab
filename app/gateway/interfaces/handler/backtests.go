@@ -35,6 +35,7 @@ func (h *Handler) registerBacktests(rg *gin.RouterGroup) {
 	b.POST("/:id/retry", h.backtestRetry)
 	b.GET("/:id/compare/:candidate", h.backtestComparison)
 	b.GET("/:id/report", h.backtestReport)
+	b.GET("/:id/benchmark", h.backtestBenchmark)
 	b.GET("/:id/orders", h.backtestOrders)
 	b.GET("/:id/trades", h.backtestTrades)
 	b.GET("/:id/positions", h.backtestPositions)

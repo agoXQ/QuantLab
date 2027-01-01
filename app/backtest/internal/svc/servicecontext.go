@@ -69,6 +69,7 @@ type ServiceContext struct {
 	forwardDone      chan struct{}
 	Config           config.Config
 	BacktestSvc      appBacktest.Service
+	BenchmarkPrices  appBacktest.BenchmarkPrices
 	DashboardMetrics backtestjob.DashboardMetricsRepository
 	// MarketProvider is the in-memory market provider. It is non-nil only
 	// when the service falls back to the in-memory adapters (CI smoke
@@ -270,6 +271,9 @@ func NewServiceContext(c config.Config) *ServiceContext {
 		strategySyncCloser: syncCloser,
 		strategyClient:     strategyClient,
 		StrategyResolver:   strategyResolver,
+	}
+	if stack.db != nil {
+		sc.BenchmarkPrices = infraMarketData.BenchmarkReader{DB: stack.db}
 	}
 	sc.startForward(matching, indicatorVersions)
 	sc.startWarm()
