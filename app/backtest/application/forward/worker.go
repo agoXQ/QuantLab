@@ -15,6 +15,7 @@ import (
 	bt "github.com/agoXQ/QuantLab/app/backtest/application/backtest"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	fw "github.com/agoXQ/QuantLab/app/backtest/domain/forwardwindow"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/matching"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/order"
@@ -35,15 +36,16 @@ const MaxCachedBars = 128
 type ConsumeClose func(map[string][]marketdata.Bar, executor.StrategyExecutor) error
 type Inputs func(context.Context, *backtestjob.BacktestJob, time.Time, ConsumeClose) (string, error)
 type Runtime struct {
-	Inputs    Inputs
-	Ready     func(context.Context, time.Time) error
-	Benchmark func(context.Context, time.Time, time.Time) (float64, error)
-	Prepare   func(context.Context, *backtestjob.BacktestJob) error
-	Executor  executor.StrategyExecutor
-	Matcher   matching.Engine
-	Revision  func(context.Context) (string, error)
-	Bars      func(context.Context, time.Time, int) (map[string][]marketdata.Bar, string, error)
-	Opening   func(context.Context, time.Time, []string) (map[string]matching.BarSnapshot, string, error)
+	FiniteInputs FiniteInputs
+	Inputs       Inputs
+	Ready        func(context.Context, time.Time) error
+	Benchmark    func(context.Context, time.Time, time.Time) (float64, error)
+	Prepare      func(context.Context, *backtestjob.BacktestJob) error
+	Executor     executor.StrategyExecutor
+	Matcher      matching.Engine
+	Revision     func(context.Context) (string, error)
+	Bars         func(context.Context, time.Time, int) (map[string][]marketdata.Bar, string, error)
+	Opening      func(context.Context, time.Time, []string) (map[string]matching.BarSnapshot, string, error)
 }
 type account struct {
 	AsOf   time.Time
@@ -185,6 +187,7 @@ func (s *Service) process(ctx context.Context, v event) error {
 	final := date(day) == f.End
 	var executed []*order.Order
 	var openEvidence string
+	protected := a.protected(f.Plan)
 	// Only orders committed by the previous session may use today's open.
 	if len(a.Pending) > 0 {
 		executed = a.Pending
@@ -256,7 +259,17 @@ func (s *Service) process(ctx context.Context, v event) error {
 			}
 		}
 	}
-	if f.Plan != nil && (needsSnapshot || (j.Config.FilterMode != "" && j.Config.LookbackBars > 1) || j.Config.LookbackBars > MaxCachedBars || f.Plan.History || len(f.Plan.References) > 0 || f.Plan.Sessions) {
+	if s.FiniteInputs != nil && j.Execution == nil {
+		j.Execution = s.legacyWindow(ctx, j)
+	}
+	if s.FiniteInputs != nil && j.Execution != nil && !j.Execution.History {
+		for c := range a.Port.Positions {
+			protected[c] |= fw.HeldAfter
+		}
+		var report WindowReport
+		evidence, report, err = s.FiniteInputs(ctx, j, day.Add(15*time.Hour), protected, consume)
+		report.write(v.A, v.Gen)
+	} else if f.Plan != nil && (needsSnapshot || (j.Config.FilterMode != "" && j.Config.LookbackBars > 1) || j.Config.LookbackBars > MaxCachedBars || f.Plan.History || len(f.Plan.References) > 0 || f.Plan.Sessions) {
 		if s.Inputs == nil {
 			return Unavailable
 		}

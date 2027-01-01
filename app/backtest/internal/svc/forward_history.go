@@ -10,11 +10,13 @@ import (
 	"maps"
 	"math"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/backtest/application/forward"
 	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/executor"
+	fw "github.com/agoXQ/QuantLab/app/backtest/domain/forwardwindow"
 	"github.com/agoXQ/QuantLab/app/backtest/domain/marketdata"
 	"github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator"
 	market "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
@@ -63,6 +65,10 @@ func eligibleWindow(ctx context.Context, tx *sql.Tx, current historyBars, last s
 }
 
 func newHistoryExecutor(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, base executor.StrategyExecutor, current historyBars) (*historyExecutor, error) {
+	return buildHistory(ctx, tx, j, base, current, nil, nil, j.Config.LookbackBars)
+}
+
+func buildHistory(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, base executor.StrategyExecutor, current historyBars, facts map[string]*fw.Facts, extra map[string]int, required int) (*historyExecutor, error) {
 	last := j.Range.End.Format(time.DateOnly)
 	if len(current) == 0 || len(j.Universe) != len(current) {
 		return nil, forward.Unavailable
@@ -126,19 +132,26 @@ func newHistoryExecutor(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, bas
 			start = starts[code]
 		}
 		i, ok := pos[start]
-		if !ok || len(current[code]) == 0 {
+		if facts != nil {
+			i = len(dates) - required - extra[code]
+			if i < 0 || i >= len(dates) {
+				return nil, forward.Unavailable
+			}
+			facts[code].First = dates[i]
+		}
+		if !ok || facts == nil && len(current[code]) == 0 {
 			return nil, forward.Unavailable
 		}
 		h.offsets[code] = i
 	}
 	// A missing bar may be bridged only by confirmed full-day suspension
 	// evidence. A partial session or an uncommitted report is not a halt.
-	rows, err := tx.QueryContext(ctx, `select s.stock_code,x.trade_date from market_ingest.stock_suspension x
+	rows, err := tx.QueryContext(ctx, `select x.ts_code,x.trade_date from market_ingest.stock_suspension x
  join market_ingest.batch b on b.source=x.source and b.trade_date=x.trade_date and b.dataset='suspend_d' and b.status='complete'
- join security s on x.ts_code=s.stock_code||case s.exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' when 'BSE' then '.BJ' end
- where x.source='daoshare' and x.suspend_type='S' and x.suspend_timing in ('','全天','09:30-15:00') and x.trade_date between $1 and $2
+ left join security s on x.ts_code=s.stock_code||case s.exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' when 'BSE' then '.BJ' end
+ where ($3 or s.stock_code is not null) and x.source='daoshare' and x.suspend_type='S' and x.suspend_timing in ('','全天','09:30-15:00') and x.trade_date between $1 and $2
  and not exists(select 1 from market_ingest.daily_price p where p.source=x.source and p.dataset='daily'
- and p.ts_code=x.ts_code and p.trade_date=x.trade_date)`, h.first, last)
+ and p.ts_code=x.ts_code and p.trade_date=x.trade_date)`, h.first, last, facts != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -149,6 +162,11 @@ func newHistoryExecutor(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, bas
 		if err = rows.Scan(&c, &d); err != nil {
 			return nil, err
 		}
+		symbol := c
+		c, _, _ = strings.Cut(symbol, ".")
+		if facts != nil && (facts[c] == nil || facts[c].Symbol != symbol) {
+			continue
+		}
 		if h.stops[c] == nil {
 			h.stops[c] = map[time.Time]bool{}
 		}
@@ -158,7 +176,7 @@ func newHistoryExecutor(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, bas
 		return nil, err
 	}
 	if !j.Execution.History {
-		if err := h.loadBoundaryCloses(ctx); err != nil {
+		if err := h.loadBoundaryCloses(ctx, facts); err != nil {
 			return nil, err
 		}
 	}
@@ -167,40 +185,57 @@ func newHistoryExecutor(ctx context.Context, tx *sql.Tx, j *job.BacktestJob, bas
 
 // A finite window can start during a suspension. Resolve only the
 // valuation anchor, never expose earlier sessions to the formula.
-func (h *historyExecutor) loadBoundaryCloses(ctx context.Context) error {
+func (h *historyExecutor) loadBoundaryCloses(ctx context.Context, facts map[string]*fw.Facts) error {
 	var codes []string
 	for _, code := range h.codes {
-		if h.stops[code][h.dates[0]] {
+		if h.stops[code][h.dates[h.offsets[code]]] {
 			codes = append(codes, code)
 		}
 	}
 	if len(codes) == 0 {
 		return nil
 	}
-	listing, err := listingCTE(ctx, h.tx)
-	if err != nil {
-		return err
+	args := []any{pq.Array(codes), h.version, h.first}
+	var listing string
+	if facts == nil {
+		cte, err := listingCTE(ctx, h.tx)
+		if err != nil {
+			return err
+		}
+		listing = cte + `, anchors as (select stock_code,listing_date,$3::date start_day,
+ stock_code||case exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' when 'BSE' then '.BJ' end symbol
+ from listed where stock_code=any($1)) `
+	} else {
+		var symbols, listed, starts []string
+		for _, c := range codes {
+			symbols = append(symbols, facts[c].Symbol)
+			listed = append(listed, facts[c].Listed)
+			starts = append(starts, facts[c].First)
+		}
+		listing = "with anchors as (select stock_code,symbol,nullif(listed,'')::date listing_date,start_day from unnest($1::text[],$4::text[],$5::text[],$6::date[]) s(stock_code,symbol,listed,start_day)) "
+		args = append(args, pq.Array(symbols), pq.Array(listed), pq.Array(starts))
 	}
-	rows, err := h.tx.QueryContext(ctx, listing+`
+	query := listing + `
  select s.stock_code,p.trade_date,p.close_price
- from listed s cross join lateral (
+ from anchors s cross join lateral (
   select trade_date,close_price,volume from market_bar
   where stock_code=s.stock_code and period='day' and data_version=$2
-   and trade_date>=s.listing_date and trade_date<$3
+   and trade_date>=s.listing_date and trade_date<s.start_day
   order by trade_date desc limit 1
  ) p join trading_calendar cal on cal.trade_date=p.trade_date and cal.is_open
- where s.stock_code=any($1) and p.close_price>0 and p.volume>=0
+ where s.start_day >= $3::date and p.close_price>0 and p.volume>=0
  and not exists (
-  select 1 from trading_calendar c where c.is_open and c.trade_date>p.trade_date and c.trade_date<$3
+  select 1 from trading_calendar c where c.is_open and c.trade_date>p.trade_date and c.trade_date<s.start_day
   and not exists (
    select 1 from market_ingest.stock_suspension x
    join market_ingest.batch b on b.trade_date=x.trade_date and b.source=x.source and b.dataset='suspend_d' and b.status='complete'
    where x.trade_date=c.trade_date and x.source='daoshare' and x.suspend_type='S'
    and x.suspend_timing in ('','全天','09:30-15:00')
-   and x.ts_code=s.stock_code||case s.exchange when 'SSE' then '.SH' when 'SZSE' then '.SZ' when 'BSE' then '.BJ' end
+   and x.ts_code=s.symbol
    and not exists(select 1 from market_ingest.daily_price d where d.source=x.source and d.dataset='daily' and d.ts_code=x.ts_code and d.trade_date=x.trade_date)
   )
- )`, pq.Array(codes), h.version, h.first)
+ )`
+	rows, err := h.tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return err
 	}
@@ -247,6 +282,9 @@ func historyDate(d time.Time) time.Time {
 type historyBars = map[string][]marketdata.Bar
 
 func (h *historyExecutor) load(ctx context.Context, codes []string) (historyBars, error) {
+	return h.scan(ctx, codes, nil)
+}
+func (h *historyExecutor) scan(ctx context.Context, codes []string, audit map[string]*fw.Facts) (historyBars, error) {
 	out := make(historyBars, len(codes))
 	for _, c := range codes {
 		out[c] = make([]marketdata.Bar, len(h.dates)-h.offsets[c])
@@ -266,6 +304,9 @@ func (h *historyExecutor) load(ctx context.Context, codes []string) (historyBars
 		b.TradeDate = historyDate(b.TradeDate)
 		// The batch starts at the earliest IPO across the pool. Rows
 		// belonging to a previous listing of this symbol are out of scope.
+		if audit != nil && audit[b.StockCode].Listed > audit[b.StockCode].First {
+			continue
+		}
 		if b.TradeDate.Before(h.dates[h.offsets[b.StockCode]]) {
 			continue
 		}
@@ -289,14 +330,30 @@ func (h *historyExecutor) load(ctx context.Context, codes []string) (historyBars
 	}
 	for _, c := range codes {
 		bars := out[c]
+		if audit != nil {
+			f := audit[c]
+			if f.Listed > f.First {
+				continue
+			}
+			f.Missing = nil
+		}
 		for i := range bars {
 			d := h.dates[h.offsets[c]+i]
 			if bars[i].TradeDate.IsZero() {
 				if !h.stops[c][d] {
+					if audit != nil {
+						audit[c].Missing = append(audit[c].Missing, d.Format(time.DateOnly))
+						continue
+					}
 					return nil, historyGap(c, d)
 				}
 				px := h.boundaryClose[c]
 				if i > 0 {
+					// A preceding hole already disqualifies this stock. Do not
+					// invent a valuation across it or report the halt as a gap.
+					if audit != nil && bars[i-1].TradeDate.IsZero() && len(audit[c].Missing) > 0 {
+						continue
+					}
 					px = bars[i-1].Close
 				}
 				if px <= 0 {
@@ -306,6 +363,17 @@ func (h *historyExecutor) load(ctx context.Context, codes []string) (historyBars
 			}
 			if i > 0 {
 				bars[i].PreClose = bars[i-1].Close
+			}
+		}
+		if audit != nil {
+			if len(h.current[c]) == 0 {
+				if !bars[len(bars)-1].TradeDate.IsZero() {
+					audit[c].Missing = append(audit[c].Missing, h.last)
+				}
+				continue
+			}
+			if bars[len(bars)-1].TradeDate.IsZero() {
+				continue
 			}
 		}
 		now := h.current[c][len(h.current[c])-1]

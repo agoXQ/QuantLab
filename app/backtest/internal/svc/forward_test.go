@@ -91,6 +91,18 @@ func TestForwardDependencyWindow(t *testing.T) {
 	})
 }
 
+// Keep one tradable, non-signalling stock on the session where 600001
+// halts. An entirely unavailable universe has its own wait-state test.
+func addTradingPeer(t *testing.T, db *sql.DB) {
+	t.Helper()
+	if _, err := db.Exec(`insert into security select '600999',exchange,asset_type,delisting_date,listing_date from security where stock_code='600001';
+ insert into market_ingest.daily_price select 'daoshare',trade_date,'daily','600999.SH',9,9,9,9,9,10,1 from trading_calendar where is_open;
+ insert into market_bar select '600999',trade_date,'day','fixture-daily',9,9,9,1,9,100,1 from trading_calendar where is_open;
+ update market_ingest.batch set last_success_at=last_success_at+interval '1 second' where dataset='daily'`); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func testExchange(t *testing.T, formula string, check bool, setup func(*sql.DB, *forward.Service)) {
 	withExchange(t, formula, check, setup, true)
 }
@@ -161,6 +173,7 @@ func withExchange(t *testing.T, formula string, check bool, setup func(*sql.DB, 
 		if _, err := db.Exec(`
  insert into trading_calendar select d::date,extract(isodow from d)<6 from generate_series(date '2026-04-01',date '2026-07-31',interval '1 day')d;
  insert into market_bar select '600001',trade_date,'day','fixture-daily',10,12,9,200,9,100,1 from trading_calendar where trade_date<'2026-08-01' and is_open;
+ update security set listing_date='2026-04-01';
  update market_ingest.security_reference set list_date='2026-04-01'`); err != nil {
 			t.Fatal(err)
 		}
@@ -302,6 +315,9 @@ func withExchange(t *testing.T, formula string, check bool, setup func(*sql.DB, 
 		if _, e = db.Exec("update market_ingest.daily_revision set withdrawn=false;delete from market_ingest.daily_revision where trade_date='2026-12-17';update forward_accounts set lease_until=null"); e != nil {
 			t.Fatal(e)
 		}
+	}
+	if !strings.Contains(formula, "RANK") {
+		addTradingPeer(t, db)
 	}
 	for _, d := range [][2]int{{18, 16}, {21, 16}, {22, 16}, {23, 16}} {
 		now = time.Date(2026, 12, d[0], d[1], 0, 0, 0, zone)
@@ -473,6 +489,7 @@ func TestForwardLongWindowStartsHalted(t *testing.T) {
 
 func TestForwardFilterResume(t *testing.T) {
 	withExchange(t, "FILTER(C>10,2)", true, func(db *sql.DB, s *forward.Service) {
+		addTradingPeer(t, db)
 		// Use a separate owner fixture so this case cannot share state with another account.
 		now := time.Date(2026, 12, 18, 10, 0, 0, 0, time.FixedZone("CN", 28800))
 		s.Now = func() time.Time { return now }
@@ -515,7 +532,7 @@ func TestForwardFilterResume(t *testing.T) {
 			}
 			var rev, remaining, value int
 			var last string
-			if e = db.QueryRow(`select revision,(s.value->>'Remaining')::int,s.value->>'Last',(s.value#>>'{Outputs,-1,Value}')::int from forward_accounts a cross join lateral jsonb_each(a.checkpoint#>'{Filters,States}') s`).Scan(&rev, &remaining, &last, &value); e != nil || rev != i+1 || remaining != []int{2, 1, 1, 0, 2}[i] || value != []int{1, 0, 0, 0, 1}[i] {
+			if e = db.QueryRow(`select revision,(s.value->>'Remaining')::int,s.value->>'Last',(s.value#>>'{Outputs,-1,Value}')::int from forward_accounts a cross join lateral jsonb_each(a.checkpoint#>'{Filters,States}') s where s.key like '600001:%'`).Scan(&rev, &remaining, &last, &value); e != nil || rev != i+1 || remaining != []int{2, 1, 1, 0, 2}[i] || value != []int{1, 0, 0, 0, 1}[i] {
 				t.Fatal(i, e, rev, remaining, last, value)
 			}
 		}
