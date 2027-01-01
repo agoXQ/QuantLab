@@ -1,0 +1,100 @@
+unlocked-prod b PASS
+unlocked-prod f PASS
+LOCKED 2027-01-01T12:51:02.410735+00:00 18685071360
+uploaded 4194304 120111395
+uploaded 8388608 120111395
+uploaded 12582912 120111395
+uploaded 16777216 120111395
+uploaded 20971520 120111395
+uploaded 25165824 120111395
+uploaded 29360128 120111395
+uploaded 33554432 120111395
+uploaded 37748736 120111395
+uploaded 41943040 120111395
+uploaded 46137344 120111395
+uploaded 50331648 120111395
+uploaded 54525952 120111395
+uploaded 58720256 120111395
+uploaded 62914560 120111395
+uploaded 67108864 120111395
+uploaded 71303168 120111395
+uploaded 75497472 120111395
+uploaded 79691776 120111395
+uploaded 83886080 120111395
+uploaded 88080384 120111395
+uploaded 92274688 120111395
+uploaded 96468992 120111395
+uploaded 100663296 120111395
+uploaded 104857600 120111395
+uploaded 109051904 120111395
+uploaded 113246208 120111395
+uploaded 117440512 120111395
+uploaded 120111395 120111395
+uploaded 1467307 1467307
+CHECKED 2027-01-01T12:51:50.803008+00:00 c00c318ec34c1810ab31be22783cee1d0f9895bb7a4bf96c271eade1cb452874 4840d231e466251b32a3a8772bfa136dd43b3b2be73e91d08fafe6aa0b29f13b
+OLD_READY
+locked-prod b PASS
+locked-prod f PASS
+deploy-begin b PASS
+deploy-begin f PASS
+staged assets 2219 new manifest 133
+schema PASS 2027-01-01T12:52:11.395601+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-c2dogneo 64514 142081 to /opt/quantlab/bin/user
+service user PASS 2027-01-01T12:52:11.882466+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-disvi60_ 64514 137813 to /opt/quantlab/bin/market
+service market PASS 2027-01-01T12:52:14.435261+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-juexwn3_ 64514 136938 to /opt/quantlab/bin/formula
+service formula PASS 2027-01-01T12:52:15.914205+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-qi5bxyvc 64514 134100 to /opt/quantlab/bin/training
+service training PASS 2027-01-01T12:52:16.352411+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-aju0or1i 64514 141750 to /opt/quantlab/bin/community
+service community PASS 2027-01-01T12:52:17.742592+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-cr9h4sg8 64514 134992 to /opt/quantlab/bin/gateway
+service gateway PASS 2027-01-01T12:52:18.138564+00:00
+BACKEND 2027-01-01T12:52:19.551067+00:00
+HTTPS health, all six boards, ratio-only, guest access PASS
+link /var/www/quantlab/.current-web-boards-7d624ab0-0101-02 64514 674241 to /var/www/quantlab/releases/web-boards-7d624ab0-0101-02
+ACTIVE 2027-01-01T12:52:20.676116+00:00
+Old tab lazy route PASS
+Confirmed stock board and ratio 1280
+Chart 1280 canvas
+Confirmed stock board and ratio 1280
+Chart 1280 canvas
+Board deep link, author, proportion, modal, formula navigation 1280 PASS
+Confirmed stock board and ratio 360
+Chart 360 canvas
+Confirmed stock board and ratio 360
+Chart 360 canvas
+Board deep link, author, proportion, modal, formula navigation 360 PASS
+Community browser PASS
+link /var/www/quantlab/.current-web-boards-7d624ab0-0101-02 64514 656005 to /var/www/quantlab/releases/web-reset-7259c8c1-0101-01
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-ckc7j125 64514 141789 to /opt/quantlab/bin/user
+service user PASS 2027-01-01T12:52:46.381515+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-qa973bob 64514 142895 to /opt/quantlab/bin/market
+service market PASS 2027-01-01T12:52:49.125905+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-skhiz7lx 64514 142960 to /opt/quantlab/bin/formula
+service formula PASS 2027-01-01T12:52:50.771227+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-cqsclshi 64514 146223 to /opt/quantlab/bin/training
+service training PASS 2027-01-01T12:52:51.326941+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-inmgrdey 64514 146241 to /opt/quantlab/bin/community
+service community PASS 2027-01-01T12:52:52.803705+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-7sqsogky 64514 146217 to /opt/quantlab/bin/gateway
+service gateway PASS 2027-01-01T12:52:53.401434+00:00
+ROLLED_BACK 2027-01-01T12:52:54.602755+00:00
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "host", line 250, in <module>
+  File "host", line 230, in deploy
+  File "host", line 80, in expect_line
+  File "host", line 6, in require
+RuntimeError: no VERIFIED
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-02/driver.py", line 119, in <module>
+    if __name__=='__main__':execute()
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-02/driver.py", line 108, in execute
+    need(browser.wait(timeout=15)==0,'browser')
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1189, in wait
+    return self._wait(timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1909, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['node', '/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-02/site.mjs']' timed out after 15 seconds

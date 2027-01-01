@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "boards-c4e49443-0101-01",
+    "status": "failed",
+    "proof": "evidence/deploy-01/execute2.log 联合验证在公式页刷新后等待预测比例超时，整组回切，未出成功回执。",
+    "recovery": {
+      "authorization": "验收通过，继续部署上线吧。按本次生产计划验证未通过时恢复旧版。",
+      "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+      "result": "pass",
+      "proof": "evidence/deploy-01/rolled.log 回执 ab4eca460369c9aabd0c6023ae8d458abe1f0bd2a7f62986bb0cd7985e3c920b 与原进程、Web、策略、API、健康一致，兼容增量列保留。"
+    }
+  }
+}

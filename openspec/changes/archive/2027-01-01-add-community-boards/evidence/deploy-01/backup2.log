@@ -1,0 +1,9 @@
+2027-01-01T12:37:14.642345+00:00 backup /opt/quantlab/backups/boards-c4e49443-0101-01
+archive bytes 21146 sha256 f88774e172a4dfdf8cee259a014adc47489ccbdac29886ecd1191def8e2d5a02
+['pg_restore: error: could not execute query: ERROR:  role "sql_ro_community" does not exist']
+Traceback (most recent call last):
+  File "<stdin>", line 174, in <module>
+  File "<stdin>", line 4, in run
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '('docker', 'exec', '-i', '73e67ed58aa6b5615ffccb54b6efe9ae3f31ce65e5bcad7690b28d2cf388e60e', 'pg_restore', '--exit-on-error', '-U', 'quantlab', '-d', 'quantlab_community')' returned non-zero exit status 1.

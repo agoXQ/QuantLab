@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "web-boards-7d624ab0-0101-02",
+    "status": "failed",
+    "proof": "evidence/deploy-02/execute.log 浏览器用例全部通过，但子进程等待输入未退出导致验证超时，整组回切。",
+    "recovery": {
+      "authorization": "授权重试同一版本。按既定失败回切方案恢复。",
+      "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+      "result": "pass",
+      "proof": "evidence/deploy-02/rolled.log 回执 fd4627bd3102130767e5a0e17a144a951ce2da556da16dc22d409742cc6c0372 与原进程、Web、策略、API、健康一致。"
+    }
+  }
+}

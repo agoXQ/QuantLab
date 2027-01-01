@@ -1,0 +1,46 @@
+2027-01-01T20:33:15+08:00
+total 36
+-rw------- 1 root root  433 Jan  1 20:08 activation.json
+-rw------- 1 root root 2029 Jan  1 20:06 gateway.unit
+-rw------- 1 root root  618 Jan  1 20:06 intent.json
+-rw------- 1 root root  337 Jan  1 20:07 maintenance.json
+-rw------- 1 root root  106 Jan  1 20:06 policy-before.txt
+-rw------- 1 root root  361 Jan  1 20:07 prepared.json
+-rw------- 1 root root  378 Jan  1 20:08 receipt.json
+-rw------- 1 root root  774 Jan  1 20:06 user.unit
+-rw------- 1 root root 1138 Jan  1 20:06 user.yaml
+187d7e77b4841d95260c79901d42ec901ee5be4fe9154ea666e54a1f316f21a4  /opt/quantlab/backups/reset-d31ecca2-0101-01/receipt.json
+b4dd723020e751ecbe8b8fb682c0c554f11b585f2245cecc7d4fee2472cc128c  /opt/quantlab/backups/reset-enable-d31ecca2-0101-02/receipt.json
+/opt/quantlab/backups/reset-d31ecca2-0101-01/receipt.json ['artifact', 'at', 'attempt', 'backup', 'commit', 'policy', 'services', 'smoke', 'web'] {'attempt': 'reset-d31ecca2-0101-01', 'commit': 'd31ecca24af1397c0425de6a2261efa48165fc79', 'at': '2027-01-01T11:55:28.330947+00:00', 'smoke': 'pass'}
+/opt/quantlab/backups/reset-enable-d31ecca2-0101-02/receipt.json ['actorId', 'audit', 'auth', 'enabled', 'health', 'operation', 'policyDigest', 'protectedCount', 'release', 'retentionDays', 'revision', 'stage', 'time'] {'revision': 1}
+  UNIT                          LOAD   ACTIVE SUB     DESCRIPTION
+  quantlab@backtest.service     loaded active running QuantLab production service backtest
+  quantlab@billing.service      loaded active running QuantLab production service billing
+  quantlab@community.service    loaded active running QuantLab production service community
+  quantlab@formula.service      loaded active running QuantLab production service formula
+  quantlab@gateway.service      loaded active running QuantLab production service gateway
+  quantlab@market.service       loaded active running QuantLab production service market
+  quantlab@notification.service loaded active running QuantLab production service notification
+  quantlab@portfolio.service    loaded active running QuantLab production service portfolio
+  quantlab@ranking.service      loaded active running QuantLab production service ranking
+  quantlab@strategy.service     loaded active running QuantLab production service strategy
+  quantlab@training.service     loaded active running QuantLab production service training
+  quantlab@user.service         loaded active running QuantLab production service user
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+12 loaded units listed. Pass --all to see loaded but inactive units, too.
+LISTEN 0      4096       127.0.0.1:9091       0.0.0.0:*    users:(("formula",pid=197943,fd=7))                                                                                                              
+LISTEN 0      4096       127.0.0.1:18081      0.0.0.0:*    users:(("gateway",pid=3258965,fd=18))                                                                                                            
+LISTEN 0      4096       127.0.0.1:8104       0.0.0.0:*    users:(("training",pid=2071857,fd=9))                                                                                                            
+LISTEN 0      4096       127.0.0.1:8098       0.0.0.0:*    users:(("formula",pid=197943,fd=10))                                                                                                             
+LISTEN 0      4096       127.0.0.1:8096       0.0.0.0:*    users:(("community",pid=3668212,fd=7))                                                                                                           
+LISTEN 0      4096       127.0.0.1:8086       0.0.0.0:*    users:(("user",pid=3258949,fd=9))                                                                                                                
+LISTEN 0      4096       127.0.0.1:8087       0.0.0.0:*    users:(("user",pid=3258949,fd=7))                                                                                                                
+LISTEN 0      4096       127.0.0.1:8082       0.0.0.0:*    users:(("market",pid=1125326,fd=9))                                                                                                              
+LISTEN 0      4096       127.0.0.1:8083       0.0.0.0:*    users:(("market",pid=1125326,fd=7))                                                                                                              
+LISTEN 0      4096       127.0.0.1:8081       0.0.0.0:*    users:(("formula",pid=197943,fd=8))                                                                                                              
+LISTEN 0      4096       127.0.0.1:8000       0.0.0.0:*    users:(("gateway",pid=3258965,fd=16))                                                                                                            
+8166423|community_content|f
+t|1

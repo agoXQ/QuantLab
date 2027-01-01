@@ -1,0 +1,25 @@
+✔ 1.1 original examples, modified examples and equal entries stay distinct (6.463667ms)
+✔ 1.2 corrupt or inaccessible keys never cause initialization (1.292375ms)
+✔ 3.1 stale, ambiguous, cancelled or unsafe deletion cannot write (0.6215ms)
+✔ 3.2 only remove the requested ID, keep newer siblings and unknown fields (0.125042ms)
+✔ MA diagnostic keeps lexer byte offsets, editor offsets and visible columns distinct (0.4715ms)
+✔ untrusted or missing positions do not produce line numbers or an editor highlight (0.194917ms)
+✔ only the current user, source and latest run or history entry can restore (0.617167ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (0.52375ms)
+✔ 3.2 only effective conditions are compared (0.227334ms)
+✔ derive progress from the server stage, including last day and missing start (0.345333ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.07525ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (0.326542ms)
+✔ both numeric and string terminal statuses finish training (0.065792ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (0.608ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.089875ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.086666ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.093042ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.914875

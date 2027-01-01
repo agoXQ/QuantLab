@@ -1,0 +1,50 @@
+invalid URL, slow old board, narrow long labels, next-page error and retry OK
+http://127.0.0.1:5217/community 社区
+ 社区
+我的发布
+刷新
+发布内容
+全部
+个股预测
+公式讨论
+策略研究
+训练复盘
+综合交流
+动态
+量化小张量化小张量化小张量化小张量化小张量化小张量化小张量化小张1
+2027-01-01 08:00
+热度 0
+观点1 条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证
+MA(CLOSE,5)>1
+AND VOL>50
+AND CLOSE>OPEN
+0
+0
+0
+帖子详情
+工作台
+行情
+策略中心
+训练
+社区
+排行
+教程
+请稍后再试
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+null !== 'page'
+
+    at file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/test/edges.mjs:71:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: 'page',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

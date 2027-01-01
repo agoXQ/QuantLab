@@ -1,0 +1,40 @@
+invalid URL, slow old board, narrow long labels, next-page error and retry OK
+21 personal posts, account switch cancels deletion, explicit rejection, empty state, public origin OK
+keyboard and publish presets OK
+http://127.0.0.1:5217/community/1?board=formula#comments 社区
+返回社区
+公式
+量化小张量化小张量化小张量化小张量化小张量化小张量化小张量化小张1
+2027-01-01 08:00
+观点1 条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证
+MA(CLOSE,5)>1
+AND VOL>50
+AND CLOSE>OPEN
+点赞 0
+收藏 0
+评论 0
+评论区
+4 / 1000
+发布评论
+暂无评论
+工作台
+行情
+策略中心
+训练
+社区
+排行
+教程
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByText('评论已发布') to be visible[22m
+
+    at /Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/test/edges.mjs:88:72 {
+  log: [ "  - waiting for getByText('评论已发布') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "revision": "reset-d31ecca2-0101-01",
+    "mainProof": "evidence/test/b-remote.log git ls-remote origin refs/heads/dev",
+    "baseProof": "openspec/changes/archive/2027-01-01-add-admin-password-reset-link/evidence/deploy-01/b-delivered.json 和同目录 confirmed.log 的实测生产回执、运行进程与 current 读回，部署提交 d31ecca24af1397c0425de6a2261efa48165fc79。与远端主干对比排除 openspec 后无差异。采用应用等价提交，未访问生产业务数据。"
+  }
+}

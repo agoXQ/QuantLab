@@ -1,0 +1,11 @@
+=== RUN   TestBoardShared
+three-account shared vote OK
+--- PASS: TestBoardShared (2.37s)
+=== RUN   TestCommunityReactionsBrowser
+favorite 1→2→1 and reload
+two viewers, next page, double click, keyboard, likes 0→1→0, draft and position
+reject, lost request, lost response, failed read-back, missing item, safe retry
+account switched during token refresh, inaccessible post, anonymous login targets
+--- PASS: TestCommunityReactionsBrowser (7.87s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	12.584s

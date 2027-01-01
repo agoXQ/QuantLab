@@ -1,0 +1,7 @@
+OLD_READY
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-03/dry.py", line 32, in <module>
+    until(browser,'Community browser PASS')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-03/dry.py", line 14, in until
+    if not line:raise RuntimeError('stopped before '+label)
+RuntimeError: stopped before Community browser PASS

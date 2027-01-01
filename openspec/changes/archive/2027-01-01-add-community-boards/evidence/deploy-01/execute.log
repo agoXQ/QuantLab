@@ -1,0 +1,48 @@
+unlocked-prod b PASS
+unlocked-prod f PASS
+LOCKED 2027-01-01T12:39:31.457576+00:00 19021197312
+uploaded 4194304 120111395
+uploaded 8388608 120111395
+uploaded 12582912 120111395
+uploaded 16777216 120111395
+uploaded 20971520 120111395
+uploaded 25165824 120111395
+uploaded 29360128 120111395
+uploaded 33554432 120111395
+uploaded 37748736 120111395
+uploaded 41943040 120111395
+uploaded 46137344 120111395
+uploaded 50331648 120111395
+uploaded 54525952 120111395
+uploaded 58720256 120111395
+uploaded 62914560 120111395
+uploaded 67108864 120111395
+uploaded 71303168 120111395
+uploaded 75497472 120111395
+uploaded 79691776 120111395
+uploaded 83886080 120111395
+uploaded 88080384 120111395
+uploaded 92274688 120111395
+uploaded 96468992 120111395
+uploaded 100663296 120111395
+uploaded 104857600 120111395
+uploaded 109051904 120111395
+uploaded 113246208 120111395
+uploaded 117440512 120111395
+uploaded 120111395 120111395
+uploaded 1467307 1467307
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "host", line 247, in <module>
+  File "host", line 204, in deploy
+  File "host", line 89, in archive
+  File "host", line 6, in require
+RuntimeError: member
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-01/driver.py", line 119, in <module>
+    if __name__=='__main__':execute()
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-01/driver.py", line 90, in execute
+    until(p,'CHECKED')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/deploy-01/driver.py", line 40, in until
+    if not line:raise RuntimeError('stopped before '+label)
+RuntimeError: stopped before CHECKED

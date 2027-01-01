@@ -1,0 +1,30 @@
+--- FAIL: TestBoardHTTP (0.03s)
+    --- FAIL: TestBoardHTTP/feed (0.00s)
+        boards_test.go:23: boards/feed?board=o got 404 want 400: 404 page not found
+    --- FAIL: TestBoardHTTP/author (0.00s)
+        boards_test.go:32: missing fallback
+    --- FAIL: TestBoardHTTP/tags (0.00s)
+        boards_test.go:33: contents got 201 want 400: {"code":0,"message":"success","data":{"content_id":100}}
+    --- FAIL: TestBoardHTTP/delete (0.00s)
+        boards_test.go:34: contents/1 got 404 want 401: 404 page not found
+    --- FAIL: TestBoardHTTP/poll (0.00s)
+        boards_test.go:35: prediction-polls?ids=1 got 404 want 200: 404 page not found
+    --- FAIL: TestBoardHTTP/source (0.00s)
+        boards_test.go:36: contents/1/formula-source got 404 want 401: 404 page not found
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.505s
+--- FAIL: TestBoardDailyRPC (0.00s)
+    boards_test.go:7: missing BatchStockPolls
+    boards_test.go:7: missing CastDailyVote
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/internal/server	0.717s
+--- FAIL: TestBoardProfile (0.00s)
+    community_test.go:11: lost profile: map[as_of_date:0001-01-01 formula:CLOSE>1 limit:0 lookback_bars:120 universe_filter:map[asset_type:STOCK exchange: market: status:LISTED]]
+    community_test.go:11: lost profile: map[as_of_date:0001-01-01 formula:CLOSE>1 limit:0 lookback_bars:120 universe_filter:map[asset_type:STOCK exchange: market: status:LISTED]]
+    community_test.go:17: accepted profile change
+    community_test.go:11: lost profile: map[as_of_date:0001-01-01 formula:CLOSE>1 limit:0 lookback_bars:120 universe_filter:map[asset_type:STOCK exchange: market: status:LISTED]]
+    community_test.go:11: lost profile: map[as_of_date:0001-01-01 formula:CLOSE>1 limit:0 lookback_bars:120 universe_filter:map[asset_type:STOCK exchange: market: status:LISTED]]
+    community_test.go:17: accepted profile change
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/training/infrastructure/formula	1.841s
+FAIL

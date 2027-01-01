@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-web-boards-7d624ab0-0101-01",
+    "status": "merged",
+    "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "proof": "evidence/deploy-01/f-push.log 普通快进，pre-push 校验旧值；f-readback.log 和 fetch 验证远端"
+  }
+}

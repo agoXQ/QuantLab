@@ -1,0 +1,273 @@
+{
+  "intent": {
+    "operationId": "web-boards-7d624ab0-0101-02",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "ac087458172b1d8ea821b19de003bfc91a4d9b31fab699ac7692ea0d33ae19e6",
+    "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "members": [
+      "add-community-boards"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+      "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+      "tree": "86f8344e83653618a419751f3e583b86fac4cec2",
+      "diff": "3dbc742612f3476ac9b0533a61377028364314972826bdd217fae98b0ca50206",
+      "sources": [
+        {
+          "change": "add-community-boards",
+          "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+          "proof": "前端 22 个文件的暂存差异与来源逐字节相同，保留主干账号重置改动，隔离安装及 tsc --noEmit 通过。",
+          "disposition": "included",
+          "source": {
+            "change": "add-community-boards",
+            "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+            "commit": "959bd13fd177749569f600c682b39343dff82ccb",
+            "diff": "3dbc742612f3476ac9b0533a61377028364314972826bdd217fae98b0ca50206",
+            "review": "reviewed QuantLab-FE 1 959bd13fd177749569f600c682b39343dff82ccb 3dbc742612f3476ac9b0533a61377028364314972826bdd217fae98b0ca50206 22 个文件。复核首轮 21 文件及增量的主题渲染、换行、选满提示和独立浏览器回归。",
+            "generation": 1
+          },
+          "diff": "3dbc742612f3476ac9b0533a61377028364314972826bdd217fae98b0ca50206"
+        }
+      ],
+      "members": [
+        "add-community-boards"
+      ],
+      "designs": {
+        "add-community-boards": "bff5ac4ca809b0f2de3c0b1eb904f18ace42658d8d26b0973d3600e4b296932e"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "web-boards-7d624ab0-0101-02",
+      "attempt": "web-boards-7d624ab0-0101-02",
+      "permission": "授权重试同一版本",
+      "expectedBase": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+      "expectedRevision": "web-boards-7d624ab0-0101-01-rollback-674300",
+      "guard": "mutex",
+      "file": "community-web.tar.gz",
+      "artifact": "4840d231e466251b32a3a8772bfa136dd43b3b2be73e91d08fafe6aa0b29f13b",
+      "backup": "/opt/quantlab/backups/boards-c4e49443-0101-01/verified.json 6b25085ad1d133f600eef46a7d8a19f45094aa8baf3416d0df3580dac17bd383，27 个程序及配置等文件和 2134 个旧版 Web 文件清单，社区库隔离恢复与两次迁移、读写成功，见 evidence/deploy-01/restore.log",
+      "rollback": "锁内异常停止。如目标仍是本次切换则原子恢复旧链接及本次替换的备份程序，保留兼容增量列、重置策略和用户数据，重验运行摘要、RPC、网关、页面。"
+    },
+    "decisions": {
+      "add-community-boards": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "status": "approved",
+          "date": "2027-01-01",
+          "reference": "用户回复“验收通过，继续部署上线吧”，对应报告中的 c4e49443 与 7d624ab0 和本次联合发布，见 review.md 和 release.md",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "group": "8b73cff7ba89a803f8524c93390818b5e9cb13a93580f6e207d0d189ded06625",
+          "scope": "71861b3b625ebf9f4ca199956d82725ccec776951f412bc795583a3e6c653c3c"
+        },
+        "production": {
+          "action": "production",
+          "status": "approved",
+          "date": "2027-01-01",
+          "reference": "用户回复“授权重试同一版本”",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "group": "78c042084fd68884bc083b2e93d738c1b126d5459210402df30bb4b14f5beec9",
+          "scope": "91fda319bf87f4488c751508e0e620d52d91067b9077a7dcf7c25a2b563280f6"
+        }
+      }
+    },
+    "scopes": {
+      "add-community-boards": {
+        "prepare-release": "71861b3b625ebf9f4ca199956d82725ccec776951f412bc795583a3e6c653c3c",
+        "production": "91fda319bf87f4488c751508e0e620d52d91067b9077a7dcf7c25a2b563280f6"
+      }
+    },
+    "groups": {
+      "prepare-release": "8b73cff7ba89a803f8524c93390818b5e9cb13a93580f6e207d0d189ded06625",
+      "production": "78c042084fd68884bc083b2e93d738c1b126d5459210402df30bb4b14f5beec9"
+    },
+    "accepted": {
+      "releaseId": "ac087458172b1d8ea821b19de003bfc91a4d9b31fab699ac7692ea0d33ae19e6",
+      "test": {
+        "run": "afb874cba15c471aa88b5d77559e2368",
+        "releaseId": "ac087458172b1d8ea821b19de003bfc91a4d9b31fab699ac7692ea0d33ae19e6",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/test-runs/boards-0101-g1-fix-f-test",
+        "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+        "tree": "86f8344e83653618a419751f3e583b86fac4cec2"
+      },
+      "reports": {
+        "add-community-boards": "b556dc6d4da83b7c91b8d838de7ac238a597af3d8b13855229b204c70ae33f15"
+      },
+      "facts": {
+        "testRun": "afb874cba15c471aa88b5d77559e2368",
+        "testCommand": "npm ci --offline --ignore-scripts，node scripts/boards.browser.mjs 等，见 test-report.md 复现命令",
+        "dependencyLock": "evidence/test2/f-lock-test.log 与构建一致\n0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json",
+        "result": "pass",
+        "log": "evidence/test2/f-build.log、f-boards.log、f-tools.log、f-tags.log、cross.log、edges.log 及报告所列复验日志",
+        "report": "test-report.md",
+        "checks": {
+          "add-community-boards": {
+            "AC-1.1": "pass",
+            "AC-1.1#01": "pass",
+            "AC-1.1#02": "pass",
+            "AC-1.1#03": "pass",
+            "AC-1.1#04": "pass",
+            "AC-1.2": "pass",
+            "AC-1.2#05": "pass",
+            "AC-1.2#06": "pass",
+            "AC-1.2#07": "pass",
+            "AC-1.2#08": "pass",
+            "AC-1.2#09": "pass",
+            "AC-1.3": "pass",
+            "AC-1.3#10": "pass",
+            "AC-1.3#11": "pass",
+            "AC-1.3#12": "pass",
+            "AC-1.3#13": "pass",
+            "AC-1.4": "pass",
+            "AC-1.4#14": "pass",
+            "AC-1.4#15": "pass",
+            "AC-1.4#16": "pass",
+            "AC-1.4#17": "pass",
+            "AC-1.4#18": "pass",
+            "AC-1.5": "pass",
+            "AC-1.5#19": "pass",
+            "AC-1.5#20": "pass",
+            "AC-1.5#21": "pass",
+            "AC-1.5#22": "pass",
+            "AC-1.6": "pass",
+            "AC-1.6#23": "pass",
+            "AC-1.6#24": "pass",
+            "AC-1.6#25": "pass",
+            "AC-1.6#26": "pass",
+            "AC-1.6#27": "pass",
+            "AC-1.6#28": "pass",
+            "AC-1.6#29": "pass",
+            "AC-1.6#30": "pass",
+            "AC-1.6#31": "pass",
+            "AC-1.7": "pass",
+            "AC-1.7#32": "pass",
+            "AC-1.7#33": "pass",
+            "AC-1.7#34": "pass",
+            "AC-1.7#35": "pass",
+            "AC-1.7#36": "pass",
+            "AC-1.8": "pass",
+            "AC-1.8#37": "pass",
+            "AC-1.8#38": "pass",
+            "AC-1.8#39": "pass",
+            "AC-1.8#40": "pass",
+            "AC-1.9": "pass",
+            "AC-1.9#41": "pass",
+            "AC-1.9#42": "pass",
+            "AC-1.9#43": "pass",
+            "AC-1.9#44": "pass",
+            "AC-1.9#45": "pass",
+            "AC-1.9#46": "pass",
+            "AC-1.10": "pass",
+            "AC-1.10#47": "pass",
+            "AC-1.10#48": "pass",
+            "AC-1.11": "pass",
+            "AC-1.11#49": "pass",
+            "AC-1.11#50": "pass",
+            "AC-1.11#51": "pass",
+            "AC-1.11#52": "pass",
+            "AC-1.12": "pass",
+            "AC-1.12#53": "pass",
+            "AC-1.12#54": "pass",
+            "AC-1.12#55": "pass",
+            "AC-1.12#56": "pass",
+            "AC-1.12#57": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "8b73cff7ba89a803f8524c93390818b5e9cb13a93580f6e207d0d189ded06625",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab-FE",
+        "repo": "QuantLab-FE",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/web",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "add-community-boards": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          },
+          "prod/quantlab.wang/web": {
+            "repoId": "github.com/agoXQ/QuantLab-FE",
+            "repo": "QuantLab-FE",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/web",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "16ba0ae7f5604a7986bd77e72436efd0",
+        "releaseId": "ac087458172b1d8ea821b19de003bfc91a4d9b31fab699ac7692ea0d33ae19e6",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/test-runs/boards-0101-g1-fix-f-build",
+        "commit": "7d624ab0169e95398eae6de1acb94d8124d05836",
+        "tree": "86f8344e83653618a419751f3e583b86fac4cec2"
+      },
+      "guides": {
+        "add-community-boards": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "e72c205b372f93cdbb29bd5fb87cb293ad9d7ecbec209e1543e8437cf2441172"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "web-boards-7d624ab0-0101-02",
+        "attempt": "web-boards-7d624ab0-0101-02",
+        "permission": "授权重试同一版本",
+        "expectedBase": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+        "expectedRevision": "web-boards-7d624ab0-0101-01-rollback-674300",
+        "guard": "mutex",
+        "file": "community-web.tar.gz",
+        "artifact": "4840d231e466251b32a3a8772bfa136dd43b3b2be73e91d08fafe6aa0b29f13b",
+        "backup": "/opt/quantlab/backups/boards-c4e49443-0101-01/verified.json 6b25085ad1d133f600eef46a7d8a19f45094aa8baf3416d0df3580dac17bd383，27 个程序及配置等文件和 2134 个旧版 Web 文件清单，社区库隔离恢复与两次迁移、读写成功，见 evidence/deploy-01/restore.log",
+        "rollback": "锁内异常停止。如目标仍是本次切换则原子恢复旧链接及本次替换的备份程序，保留兼容增量列、重置策略和用户数据，重验运行摘要、RPC、网关、页面。"
+      },
+      "command": "npm ci --offline --no-audit --no-fund\nVITE_FORWARD_ENABLED=true npm run build\ntar czf community-web.tar.gz dist; shasum -a 256 community-web.tar.gz|tee $E/f.sha256"
+    },
+    "expectedBase": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "expectedRevision": "web-boards-7d624ab0-0101-01-rollback-674300",
+    "previous": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "artifact": "4840d231e466251b32a3a8772bfa136dd43b3b2be73e91d08fafe6aa0b29f13b"
+  },
+  "outcome": {
+    "operationId": "web-boards-7d624ab0-0101-02",
+    "status": "failed",
+    "proof": "evidence/deploy-02/execute.log 浏览器用例全部通过，但子进程等待输入未退出导致验证超时，整组回切。",
+    "recovery": {
+      "authorization": "授权重试同一版本。按既定失败回切方案恢复。",
+      "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+      "result": "pass",
+      "proof": "evidence/deploy-02/rolled.log 回执 fd4627bd3102130767e5a0e17a144a951ce2da556da16dc22d409742cc6c0372 与原进程、Web、策略、API、健康一致。"
+    }
+  }
+}

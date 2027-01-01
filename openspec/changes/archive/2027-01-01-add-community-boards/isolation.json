@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "change": "add-community-boards",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-community-boards",
+          "generation": 1,
+          "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+          "path": "/Users/agoxq/.devflow/worktrees/a7adb9e1677e12e768ce536f/QuantLab",
+          "branch": "codex/add-community-boards-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-community-boards",
+          "generation": 1,
+          "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+          "path": "/Users/agoxq/.devflow/worktrees/7d19cd62cc4ac83536560a3e/QuantLab-FE",
+          "branch": "codex/add-community-boards-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    }
+  }
+}

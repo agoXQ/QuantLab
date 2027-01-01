@@ -1,0 +1,37 @@
+=== RUN   TestBoardShared
+three-account shared vote OK
+--- PASS: TestBoardShared (2.68s)
+=== RUN   TestBoardSources
+--- PASS: TestBoardSources (0.00s)
+=== RUN   TestBoardLegacyPrediction
+--- PASS: TestBoardLegacyPrediction (0.00s)
+=== RUN   TestBoardVerifyExecution
+--- PASS: TestBoardVerifyExecution (0.00s)
+=== RUN   TestBoardHTTP
+=== RUN   TestBoardHTTP/feed
+=== RUN   TestBoardHTTP/author
+=== RUN   TestBoardHTTP/tags
+=== RUN   TestBoardHTTP/tag_roundtrip
+=== RUN   TestBoardHTTP/delete
+=== RUN   TestBoardHTTP/poll
+=== RUN   TestBoardHTTP/source
+--- PASS: TestBoardHTTP (0.06s)
+    --- PASS: TestBoardHTTP/feed (0.01s)
+    --- PASS: TestBoardHTTP/author (0.00s)
+    --- PASS: TestBoardHTTP/tags (0.00s)
+    --- PASS: TestBoardHTTP/tag_roundtrip (0.00s)
+    --- PASS: TestBoardHTTP/delete (0.00s)
+    --- PASS: TestBoardHTTP/poll (0.00s)
+    --- PASS: TestBoardHTTP/source (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestCommunityReactionsHTTP
+--- PASS: TestCommunityReactionsHTTP (0.06s)
+=== RUN   TestCommunityReactionsBrowser
+favorite 1→2→1 and reload
+two viewers, next page, double click, keyboard, likes 0→1→0, draft and position
+reject, lost request, lost response, failed read-back, missing item, safe retry
+account switched during token refresh, inaccessible post, anonymous login targets
+--- PASS: TestCommunityReactionsBrowser (8.78s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	12.608s

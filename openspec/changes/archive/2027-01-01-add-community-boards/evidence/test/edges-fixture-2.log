@@ -1,0 +1,66 @@
+invalid URL, slow old board, narrow long labels, next-page error and retry OK
+21 personal posts, account switch cancels deletion, explicit rejection, empty state, public origin OK
+http://127.0.0.1:5217/community?board=formula 社区
+ 社区
+我的发布
+刷新
+发布内容
+全部
+个股预测
+公式讨论
+策略研究
+训练复盘
+综合交流
+公式
+量化小张量化小张量化小张量化小张量化小张量化小张量化小张量化小张1
+2027-01-01 08:00
+选股
+趋势
+均线
+回调
+热度 0
+观点1 条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证
+MA(CLOSE,5)>1
+AND VOL>50
+AND CLOSE>OPEN
+0
+0
+0
+公式选股
+K 线训练
+帖子详情
+公式
+量化小张量化小张量化小张量化小张量化小张量化小张量化小张量化小张1
+2027-01-01 08:00
+选股
+趋势
+均线
+回调
+热度 0
+观点2 条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证条件验证
+MA(CLOSE,5)>1
+AND VOL>50
+AND CLOSE>OPEN
+0
+0
+0
+公式选股
+K 线训练
+帖子详情
+公式
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '发布内容', exact: true }).first()[22m
+
+    at /Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/test/edges.mjs:81:51 {
+  log: [
+    "  - waiting for getByRole('button', { name: '发布内容', exact: true }).first()"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.9.0

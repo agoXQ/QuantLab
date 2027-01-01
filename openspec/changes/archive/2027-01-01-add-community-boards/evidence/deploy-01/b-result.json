@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-boards-c4e49443-0101-01",
+    "status": "merged",
+    "commit": "c4e49443290cf80222bcc446f8daaf26d8737269",
+    "proof": "evidence/deploy-01/b-push.log 普通快进，pre-push 校验旧值；b-readback.log 和 fetch 验证远端"
+  }
+}

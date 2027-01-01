@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+    "revision": "web-reset-7259c8c1-0101-01",
+    "mainProof": "evidence/test/f-remote.log git ls-remote origin refs/heads/dev",
+    "baseProof": "openspec/changes/archive/2027-01-01-add-admin-password-reset-link/evidence/deploy-01/f-delivered.json 和同目录 confirmed.log 的实测生产回执、运行进程与 current 读回，部署提交 7259c8c1469c9649bce7efe3b765df0f7748489b。与远端主干对比排除 openspec 后无差异。采用应用等价提交，未访问生产业务数据。"
+  },
+  "source": {
+    "change": "add-community-boards",
+    "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "commit": "178c0c317c79cafdfa5b06817a8a6d713d0ff7dd",
+    "diff": "f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7",
+    "review": "reviewed QuantLab-FE 1 178c0c317c79cafdfa5b06817a8a6d713d0ff7dd f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7 21 个文件，单提交。复核社区、行情、选股和训练路径、样式、请求契约与浏览器测试。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": []
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "revision": "reset-d31ecca2-0101-01",
+    "mainProof": "evidence/test/b-remote.log git ls-remote origin refs/heads/dev",
+    "baseProof": "openspec/changes/archive/2027-01-01-add-admin-password-reset-link/evidence/deploy-01/b-delivered.json 和同目录 confirmed.log 的实测生产回执、运行进程与 current 读回，部署提交 d31ecca24af1397c0425de6a2261efa48165fc79。与远端主干对比排除 openspec 后无差异。采用应用等价提交，未访问生产业务数据。"
+  },
+  "source": {
+    "change": "add-community-boards",
+    "base": "6cb652c93dddaa8dc10d6587426e2d5a6fa9976a",
+    "commit": "9f602f235bb48d5be9b2e8e34afd2d13eeed544e",
+    "diff": "bbcefdb0b0d52f2701202987f76670cec2baad0de88acd46f44d82b63fa5b9a6",
+    "review": "reviewed QuantLab 1 9f602f235bb48d5be9b2e8e34afd2d13eeed544e bbcefdb0b0d52f2701202987f76670cec2baad0de88acd46f44d82b63fa5b9a6 59 个文件，单提交。复核五份协议和生成文件、存储迁移、事务、网关投影、公式和训练链路及隔离测试。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "c550c3f18cf9475e1477f18da1475fc7b988a6d0a2a91f3dd0a84449b5f4fee3"
+}

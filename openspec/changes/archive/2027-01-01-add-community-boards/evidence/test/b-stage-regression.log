@@ -1,0 +1,52 @@
+?   	github.com/agoXQ/QuantLab/app/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/passwordreset	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/strategysync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/follow	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/domain/passwordreset	0.362s
+?   	github.com/agoXQ/QuantLab/app/user/domain/strategysync	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/domain/user	0.694s
+?   	github.com/agoXQ/QuantLab/app/user/domain/valueobject	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/password	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/memory	1.041s
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/postgres	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/strategysync	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/token	1.330s
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/reset	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/interfaces/rpcprivacy	0.681s
+?   	github.com/agoXQ/QuantLab/app/user/internal/config	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/internal/logic	1.232s
+ok  	github.com/agoXQ/QuantLab/app/user/internal/server	1.982s
+?   	github.com/agoXQ/QuantLab/app/user/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/pb	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/user/tests	2.438s
+?   	github.com/agoXQ/QuantLab/app/user/userservice	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.818s
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.073s
+?   	github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/application/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/communityservice	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/comment	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/content	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/reaction	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/memory	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/postgres	1.051s [no tests to run]
+?   	github.com/agoXQ/QuantLab/app/community/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/logic	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/pb	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/testfixture	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/community/tests	0.951s

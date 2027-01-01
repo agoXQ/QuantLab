@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+test "$1" = origin
+read -r src new dst old
+test "$dst" = refs/heads/dev && test "$new" = "$QL_NEW" && test "$old" = "$QL_OLD" || exit 1
+git merge-base --is-ancestor "$old" "$new"
+if read -r other; then exit 1; fi

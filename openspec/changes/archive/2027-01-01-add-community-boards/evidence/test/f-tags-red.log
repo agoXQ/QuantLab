@@ -1,0 +1,26 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    '公式',
+-   '趋势',
+-   '均线',
+-   '回调'
+  ]
+
+    at file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-community-boards/evidence/test/tags.mjs:20:9
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:541:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ '公式' ],
+  expected: [ '公式', '趋势', '均线', '回调' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

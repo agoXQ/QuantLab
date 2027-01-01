@@ -1,0 +1,77 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: QuantLab
+工作台
+行情中心
+策略中心
+K 线训练
+社区
+排行榜
+入门教程
+社区
+浏览公开策略、公式和训练复盘。
+刷新
+发布内容
+个股预测
+热度 0
+个股预测
+用户 #1
+2027-01-01 08:00
+博思软件（300525）· 未来 5 个交易日看涨
+我在 2027-01-01 的走势投票中选择了看涨。
+0
+0
+|
+0
+个股预测
+热度 0
+个股预测
+用户 #2
+2027-01-01 08:00
+博思软件（300525）· 未来 5 个交易日看涨
+我在 2027-01-01 的走势投票中选择了看涨。
+0
+0
+|
+0
+公式讨论
+热度 0
+公式
+用户 #1
+2027-01-01 08:00
+趋势研判
+CLOSE>MA(CLOSE,5)
+0
+0
+|
+0 missing 2.1,2.2,2.3,2.4,2.5,2.6,3.1
++ actual - expected
+
++ [
++   '2.1',
++   '2.2',
++   '2.3',
++   '2.4',
++   '2.5',
++   '2.6',
++   '3.1'
++ ]
+- []
+
+    at file:///Users/agoxq/.devflow/worktrees/7d19cd62cc4ac83536560a3e/QuantLab-FE/scripts/boards.browser.mjs:32:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '2.1', '2.2',
+    '2.3', '2.4',
+    '2.5', '2.6',
+    '3.1'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

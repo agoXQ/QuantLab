@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "repoId": "github.com/agoXQ/QuantLab-FE",
+  "ref": "refs/heads/dev",
+  "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+  "commit": "73695d430e0147aeb9a7db5db6ec3e2a14fc8f36",
+  "tree": "53474c33311d671ecdae3d531a218511520fcd50",
+  "diff": "f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7",
+  "sources": [
+    {
+      "change": "add-community-boards",
+      "commit": "73695d430e0147aeb9a7db5db6ec3e2a14fc8f36",
+      "proof": "前端 21 个文件的暂存差异与来源逐字节相同，保留主干账号重置改动，隔离安装及 tsc --noEmit 通过。",
+      "disposition": "included",
+      "source": {
+        "change": "add-community-boards",
+        "base": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+        "commit": "178c0c317c79cafdfa5b06817a8a6d713d0ff7dd",
+        "diff": "f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7",
+        "review": "reviewed QuantLab-FE 1 178c0c317c79cafdfa5b06817a8a6d713d0ff7dd f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7 21 个文件，单提交。复核社区、行情、选股和训练路径、样式、请求契约与浏览器测试。",
+        "generation": 1
+      },
+      "diff": "f2775250959825274accd808e2aef32e3cc53668eab8ed7312715f372306d3b7"
+    }
+  ],
+  "members": [
+    "add-community-boards"
+  ],
+  "designs": {
+    "add-community-boards": "bff5ac4ca809b0f2de3c0b1eb904f18ace42658d8d26b0973d3600e4b296932e"
+  },
+  "dependencies": []
+}

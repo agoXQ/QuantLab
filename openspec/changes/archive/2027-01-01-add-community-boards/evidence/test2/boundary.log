@@ -1,0 +1,5 @@
+=== RUN   TestBoardDailyBoundaryEvidence
+    boundary_test.go:28: past/future writes rejected, today empty then 0.0% then 50.0%, old result and renamed stock stable
+--- PASS: TestBoardDailyBoundaryEvidence (0.10s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.041s

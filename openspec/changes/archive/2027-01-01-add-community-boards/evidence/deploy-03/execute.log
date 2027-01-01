@@ -1,0 +1,79 @@
+unlocked-prod b PASS
+unlocked-prod f PASS
+LOCKED 2027-01-01T12:55:58.959117+00:00 18757447680
+uploaded 4194304 120111395
+uploaded 8388608 120111395
+uploaded 12582912 120111395
+uploaded 16777216 120111395
+uploaded 20971520 120111395
+uploaded 25165824 120111395
+uploaded 29360128 120111395
+uploaded 33554432 120111395
+uploaded 37748736 120111395
+uploaded 41943040 120111395
+uploaded 46137344 120111395
+uploaded 50331648 120111395
+uploaded 54525952 120111395
+uploaded 58720256 120111395
+uploaded 62914560 120111395
+uploaded 67108864 120111395
+uploaded 71303168 120111395
+uploaded 75497472 120111395
+uploaded 79691776 120111395
+uploaded 83886080 120111395
+uploaded 88080384 120111395
+uploaded 92274688 120111395
+uploaded 96468992 120111395
+uploaded 100663296 120111395
+uploaded 104857600 120111395
+uploaded 109051904 120111395
+uploaded 113246208 120111395
+uploaded 117440512 120111395
+uploaded 120111395 120111395
+uploaded 1467307 1467307
+CHECKED 2027-01-01T12:56:48.790485+00:00 c00c318ec34c1810ab31be22783cee1d0f9895bb7a4bf96c271eade1cb452874 4840d231e466251b32a3a8772bfa136dd43b3b2be73e91d08fafe6aa0b29f13b
+OLD_READY
+locked-prod b PASS
+locked-prod f PASS
+deploy-begin b PASS
+deploy-begin f PASS
+staged assets 2219 new manifest 133
+schema PASS 2027-01-01T12:57:11.445422+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-m0ahg4cp 64514 146277 to /opt/quantlab/bin/user
+service user PASS 2027-01-01T12:57:13.424117+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-0fr_po4h 64514 142080 to /opt/quantlab/bin/market
+service market PASS 2027-01-01T12:57:45.304258+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-02_gzo1v 64514 141788 to /opt/quantlab/bin/formula
+service formula PASS 2027-01-01T12:57:49.486360+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-b5ishcqs 64514 136938 to /opt/quantlab/bin/training
+service training PASS 2027-01-01T12:57:52.129675+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-v0dxsfc1 64514 134100 to /opt/quantlab/bin/community
+service community PASS 2027-01-01T12:57:53.761571+00:00
+atomic /opt/quantlab/bin/.ql-boards-c4e49443-twqbeaod 64514 141750 to /opt/quantlab/bin/gateway
+service gateway PASS 2027-01-01T12:57:54.483025+00:00
+BACKEND 2027-01-01T12:57:56.071633+00:00
+HTTPS health, all six boards, ratio-only, guest access PASS
+link /var/www/quantlab/.current-web-boards-7d624ab0-0101-03 64514 674254 to /var/www/quantlab/releases/web-boards-7d624ab0-0101-03
+ACTIVE 2027-01-01T12:57:57.848994+00:00
+Old tab lazy route PASS
+Confirmed stock board and ratio 1280
+Chart 1280 canvas
+Confirmed stock board and ratio 1280
+Chart 1280 canvas
+Board deep link, author, proportion, modal, formula navigation 1280 PASS
+Confirmed stock board and ratio 360
+Chart 360 canvas
+Confirmed stock board and ratio 360
+Chart 360 canvas
+Board deep link, author, proportion, modal, formula navigation 360 PASS
+Community browser PASS
+JS CSS hashes and MIME PASS
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+HTTPS health, all six boards, ratio-only, guest access PASS
+SUCCESS 466a180914ee037f177273e6592b6f03221d053920ca669c5db2ee28e4800c23 2027-01-01T12:58:15.463825+00:00 18695811072

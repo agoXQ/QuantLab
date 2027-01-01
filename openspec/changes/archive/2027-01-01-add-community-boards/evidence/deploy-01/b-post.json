@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "c4e49443290cf80222bcc446f8daaf26d8737269",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "revision": "reset-d31ecca2-0101-01+reset-enable-d31ecca2-0101-02",
+    "mainProof": "evidence/deploy-01/post-sync.log 和两仓 readback 复读已验收提交",
+    "baseProof": "openspec/changes/archive/2027-01-01-add-admin-password-reset-link/evidence/deploy-01/b-delivered.json 和同目录 confirmed.log 的实测生产回执、运行进程与 current 读回，部署提交 d31ecca24af1397c0425de6a2261efa48165fc79。与远端主干对比排除 openspec 后无差异。采用应用等价提交，未访问生产业务数据。 见 evidence/deploy-01/base.log 与 observed.log。进程与前端及原发布回执确认。密码重置已单独启用，配置修订 1 保留。"
+  }
+}

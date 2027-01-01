@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "change": "add-community-boards",
+  "approvals": [
+    {
+      "action": "td",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户在 PRD v5 和每日投票预览后明确回复“确认这版需求，继续技术设计吧”",
+      "scope": "52a988590240494c58d127ac893381c12d32e26bf1ba597a0d2ef0a7ba9e6be6"
+    },
+    {
+      "action": "coding",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "确认技术方案、任务和开发基线，继续编码和测试吧",
+      "scope": "bff5ac4ca809b0f2de3c0b1eb904f18ace42658d8d26b0973d3600e4b296932e"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“验收通过，继续部署上线吧”，对应报告中的 c4e49443 与 7d624ab0 和本次联合发布，见 review.md 和 release.md",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "96ff554923b9a5f303cd1774f5aa5eca7cc78857c617ef59d65f3ad5be4ad797",
+      "scope": "6a69fe1a21b57ab0a4d211ba829b26e89970748a6f1ec45be76c38653240f0b0"
+    },
+    {
+      "action": "prepare-release",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“验收通过，继续部署上线吧”，对应报告中的 c4e49443 与 7d624ab0 和本次联合发布，见 review.md 和 release.md",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "8b73cff7ba89a803f8524c93390818b5e9cb13a93580f6e207d0d189ded06625",
+      "scope": "71861b3b625ebf9f4ca199956d82725ccec776951f412bc795583a3e6c653c3c"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“验收通过，继续部署上线吧”，对应报告中的 c4e49443 与 7d624ab0 和本次联合发布，见 review.md 和 release.md",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "3eeb1964ebb6e07a41cb3ddb3aab3f5fc5a40a55726150d6215cb8ad0d78d6b8",
+      "scope": "e1958bd4c87d55c51173e500cd507cb107db7e6d266b0c891599986e379b28e2"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“验收通过，继续部署上线吧”，对应报告中的 c4e49443 与 7d624ab0 和本次联合发布，见 review.md 和 release.md",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "0bd62a9dd5db73c3b4935fa5a5ff2dd9b114df18da315dc19ff5052aab0e4b8f",
+      "scope": "b3d27cd9e3815f331e934df537b96f310390aea606f236891e6946a59d636ed8"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“授权重试同一版本”",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "bb3f2d44e2a265e9b22f13fd64fb5bc498a6e7db3292d54adc78f26232d4c7cf",
+      "scope": "368ac3695837016759bab69d4f7086bb9c54999611b7c3111093a58016a5302c"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“授权重试同一版本”",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "78c042084fd68884bc083b2e93d738c1b126d5459210402df30bb4b14f5beec9",
+      "scope": "91fda319bf87f4488c751508e0e620d52d91067b9077a7dcf7c25a2b563280f6"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“授权按上述方案重试”",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "abcea11b5d528d7944ae80c2c929d015c930065e11d74128a03ed9b2780ae383",
+      "scope": "d0105c940517f5d2d594f6d5140681c2eb92293512afbcbee5debb579190962d"
+    },
+    {
+      "action": "production",
+      "status": "approved",
+      "date": "2027-01-01",
+      "reference": "用户回复“授权按上述方案重试”",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "46e1739865fa9b796c6b328313521873ab61239e3f68dc53523bedf46827bfb0",
+      "scope": "437f44351ba5cb11210a20a71653916412d13f69285caf14e0c2e6497232d0b2"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项，evidence/coding"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项，evidence/coding"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项，evidence/coding"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项，evidence/coding"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项，evidence/coding"
+    },
+    "1.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.6 项，evidence/coding"
+    },
+    "1.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.7 项，evidence/coding"
+    },
+    "1.8": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.8 项，evidence/coding"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项，evidence/coding"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项，evidence/coding"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项，evidence/coding"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项，evidence/coding"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.5 项，evidence/coding"
+    },
+    "2.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.6 项，evidence/coding"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项，evidence/coding"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.1#01": "pass",
+    "AC-1.1#02": "pass",
+    "AC-1.1#03": "pass",
+    "AC-1.1#04": "pass",
+    "AC-1.2": "pass",
+    "AC-1.2#05": "pass",
+    "AC-1.2#06": "pass",
+    "AC-1.2#07": "pass",
+    "AC-1.2#08": "pass",
+    "AC-1.2#09": "pass",
+    "AC-1.3": "pass",
+    "AC-1.3#10": "pass",
+    "AC-1.3#11": "pass",
+    "AC-1.3#12": "pass",
+    "AC-1.3#13": "pass",
+    "AC-1.4": "pass",
+    "AC-1.4#14": "pass",
+    "AC-1.4#15": "pass",
+    "AC-1.4#16": "pass",
+    "AC-1.4#17": "pass",
+    "AC-1.4#18": "pass",
+    "AC-1.5": "pass",
+    "AC-1.5#19": "pass",
+    "AC-1.5#20": "pass",
+    "AC-1.5#21": "pass",
+    "AC-1.5#22": "pass",
+    "AC-1.6": "pass",
+    "AC-1.6#23": "pass",
+    "AC-1.6#24": "pass",
+    "AC-1.6#25": "pass",
+    "AC-1.6#26": "pass",
+    "AC-1.6#27": "pass",
+    "AC-1.6#28": "pass",
+    "AC-1.6#29": "pass",
+    "AC-1.6#30": "pass",
+    "AC-1.6#31": "pass",
+    "AC-1.7": "pass",
+    "AC-1.7#32": "pass",
+    "AC-1.7#33": "pass",
+    "AC-1.7#34": "pass",
+    "AC-1.7#35": "pass",
+    "AC-1.7#36": "pass",
+    "AC-1.8": "pass",
+    "AC-1.8#37": "pass",
+    "AC-1.8#38": "pass",
+    "AC-1.8#39": "pass",
+    "AC-1.8#40": "pass",
+    "AC-1.9": "pass",
+    "AC-1.9#41": "pass",
+    "AC-1.9#42": "pass",
+    "AC-1.9#43": "pass",
+    "AC-1.9#44": "pass",
+    "AC-1.9#45": "pass",
+    "AC-1.9#46": "pass",
+    "AC-1.10": "pass",
+    "AC-1.10#47": "pass",
+    "AC-1.10#48": "pass",
+    "AC-1.11": "pass",
+    "AC-1.11#49": "pass",
+    "AC-1.11#50": "pass",
+    "AC-1.11#51": "pass",
+    "AC-1.11#52": "pass",
+    "AC-1.12": "pass",
+    "AC-1.12#53": "pass",
+    "AC-1.12#54": "pass",
+    "AC-1.12#55": "pass",
+    "AC-1.12#56": "pass",
+    "AC-1.12#57": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "targets": {
+        "prod/quantlab.wang/backend": {
+          "releaseId": "9c060cd28840b9aad15cd1ded306d7f49a5e9a450ec9cfd90045ede63886c73c",
+          "operationId": "boards-c4e49443-0101-03",
+          "digest": "e1f933dd8bc4180acf8d06369543b82c04e0641fa7097cec96a5ddffe2daf42c"
+        }
+      }
+    },
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "ac087458172b1d8ea821b19de003bfc91a4d9b31fab699ac7692ea0d33ae19e6",
+          "operationId": "web-boards-7d624ab0-0101-03",
+          "digest": "ffef852a900ca161be42e8c7054e1893319cd9f8fa96b55b5ab94d47d08fc170"
+        }
+      }
+    }
+  }
+}

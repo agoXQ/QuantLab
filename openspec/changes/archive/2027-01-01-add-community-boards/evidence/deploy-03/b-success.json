@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "boards-c4e49443-0101-03",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "boards-c4e49443-0101-03",
+    "commit": "c4e49443290cf80222bcc446f8daaf26d8737269",
+    "artifact": "c00c318ec34c1810ab31be22783cee1d0f9895bb7a4bf96c271eade1cb452874",
+    "receipt": "/opt/quantlab/backups/boards-c4e49443-0101-03/receipt.json SHA256 466a180914ee037f177273e6592b6f03221d053920ca669c5db2ee28e4800c23",
+    "proof": "evidence/deploy-03/execute.log 联合锁下进程、端口、公开板块、匿名保护、比例、浏览器与资源验证，confirmed.log 独立复读原回执与实际进程",
+    "smoke": {
+      "add-community-boards": "pass"
+    }
+  }
+}

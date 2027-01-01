@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "boards-c4e49443-0101-02",
+    "status": "failed",
+    "proof": "evidence/deploy-02/execute.log 浏览器用例全部通过，但子进程等待输入未退出导致验证超时，整组回切。"
+  }
+}
