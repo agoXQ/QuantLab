@@ -1,0 +1,28 @@
+lock /run/quantlab-install.lock 1528
+lock /run/quantlab-release.lock 1527
+lock /run/lock/quantlab-formula-release.lock 6
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED 1798798694.4153214 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01 19723776000
+NO CHANGE
+HTTPS 0180245b27f9feb5064668f871b8ee93dddadd832ff40a632ab2fe9789e3c750
+asset /assets/index-CnMDNx_C.js 215627 4b89643ced66ad6fbed792332249e2cba786cc9a9de37ae8cc022f130b19d4e7
+asset /assets/antd-DoVcgXoY.js 1394956 968af4de2fc18057b2526d0d0d5322877a2b38862aa59a45d557a6d0dbf21938
+asset /assets/codemirror-BftFOYzJ.js 453673 aa5483e62fafcb3dbfd88721fb42bc2f1b7297aa624cbe5a3c852d38c148a1bd
+asset /assets/index-CdDqX4ip.css 17587 59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Preflight OK
+ENTRY /assets/index-CnMDNx_C.js
+API 200 /api/v1/research/assets
+SQUARE 6
+DETAIL /strategies/95
+API 200 /api/v1/strategies/95
+API 200 /api/v1/strategies/95/versions
+OK baseline
+200

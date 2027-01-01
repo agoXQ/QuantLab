@@ -1,0 +1,29 @@
+
+added 291 packages in 10s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (1.223833ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.328708ms)
+✔ formula editors expose the one supported execution profile without a selector (1.915125ms)
+✔ backtest completion excludes disabled entries and keeps historical clients compatible (1.381083ms)
+✔ restricted numbered completions have no implicit backtest parameter (0.381708ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 524.775083

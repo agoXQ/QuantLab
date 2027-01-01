@@ -1,0 +1,18 @@
+ scripts/panel-alignment.browser.mjs                | 183 +++++++++++++++++++++
+ .../research/workspace/PersonalResearch.tsx        |   2 +-
+ src/mobile.css                                     |   4 +
+ src/pages/BacktestCreate.tsx                       |   2 +-
+ src/pages/Dashboard.tsx                            |   5 +-
+ src/pages/FormulaSandbox.tsx                       |   2 +-
+ src/pages/FormulaScreener.tsx                      |   2 +-
+ src/pages/Rankings.tsx                             |   4 +-
+ 8 files changed, 196 insertions(+), 8 deletions(-)
+df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a  -
+A  scripts/panel-alignment.browser.mjs
+M  src/features/research/workspace/PersonalResearch.tsx
+M  src/mobile.css
+M  src/pages/BacktestCreate.tsx
+M  src/pages/Dashboard.tsx
+M  src/pages/FormulaSandbox.tsx
+M  src/pages/FormulaScreener.tsx
+M  src/pages/Rankings.tsx

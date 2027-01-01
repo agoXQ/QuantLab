@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "change": "align-responsive-workspace-panels",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "确认一并修复工作台上方、公式试算、公式选股、新建回测的双栏对齐和独立排行榜标题换行",
+      "scope": "7cccc267f3c22838ad338dc81b74a444280e9fa1cfaa6478ca143657f4645bcd"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "确认方案和四项任务，继续实现并验证",
+      "scope": "04f62ac757f4e2c4f55ca1210a7b77ddea73202e44713b1dd33f503b1e79f3a8"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "确认验收候选版本 1977399，继续合入 dev 并发布到生产环境。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "scope": "bfb6612b9a621c0948aa5d1582f5855278489c6d70f07c072aa3a36fe61c6654",
+      "group": "23d650dc8215244d86b064ca5c1d6c9a1c7a3d54239b6631ed09156bbcf3bfb0"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-01",
+      "reference": "确认验收候选版本 1977399，继续合入 dev 并发布到生产环境。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "scope": "af1a856ffc155ee7330b04a038230efa190c3b5d241c636fbb9733f0b3d9c742",
+      "group": "7b26228e603ca4023d82a29b63c1054e667aea0d44ffba403f5a45e8d098d45e"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    }
+  },
+  "checks": {
+    "AC-1.1": "pass",
+    "AC-1.2": "pass",
+    "AC-2.1": "pass",
+    "AC-2.2": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "4951d10bc53cfab0e630edf00f9077010f9559a9ee2185160e59991e7e042167",
+          "operationId": "web-panels-19773991-0101-01",
+          "digest": "52c5f31be05926659805fc29f8294b101afcc9d8b6062d9511e6ce8c7ab973c2"
+        }
+      }
+    }
+  }
+}

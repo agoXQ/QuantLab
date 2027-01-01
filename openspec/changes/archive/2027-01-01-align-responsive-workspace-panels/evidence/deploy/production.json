@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "revision": "web-strategy-399d53e5-0101-01",
+    "mainProof": "evidence/deploy/merge.log 和 post-merge.log，远端 dev 实测",
+    "baseProof": "evidence/deploy/post-merge.log、preflight.log 和上次发布回执，生产目录、入口摘要和链接一致"
+  },
+  "verification": {
+    "testRun": "e55ffa88cb6d4535a5aa0030e16d83e0",
+    "buildRun": "ebd203db58e9411b92417054ea0d3e90",
+    "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc --noEmit, npm run test:formula, panel-alignment.browser.mjs, metric-display.browser.mjs",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/static.log, browser.log, build.log, verified.log, dist.sha256",
+    "report": "test-report.md",
+    "checks": {
+      "align-responsive-workspace-panels": {
+        "AC-1.1": "pass",
+        "AC-1.2": "pass",
+        "AC-2.1": "pass",
+        "AC-2.2": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "web-panels-19773991-0101-01",
+    "attempt": "web-panels-19773991-0101-01",
+    "permission": "用户明确授权发布已验收的 1977399 至生产，见 review.md。仅限前端静态文件切换与切换失败时恢复原链接。",
+    "expectedBase": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "expectedRevision": "web-strategy-399d53e5-0101-01",
+    "guard": "mutex",
+    "file": "web-1977399120d4.tar.gz",
+    "artifact": "fdf2e5c8499f53a8b5838e3469bb95ef951355130baca3c8942d18a9f84063d6",
+    "backup": "保留 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01，1908 文件摘要 5c7efb62e9e226aa4c1c6de12b349ce1ae7b8e7d9db17e315a2834056ae99e81，见 evidence/deploy/preflight.log",
+    "rollback": "持锁检查当前链接仍为本次新版本，验证旧目录及清单后原子恢复前版链接并复查路由及健康。禁止覆盖第三方版本。"
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "operationId": "web-panels-19773991-0101-01",
+  "op": "deploy",
+  "targetId": "prod/quantlab.wang/web",
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "releaseId": "4951d10bc53cfab0e630edf00f9077010f9559a9ee2185160e59991e7e042167",
+  "commit": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+  "members": [
+    "align-responsive-workspace-panels"
+  ],
+  "manifest": {
+    "version": 1,
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "commit": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "tree": "a961622c48d9907f518d8e101e8b036c99cf28a2",
+    "diff": "df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a",
+    "sources": [
+      {
+        "change": "align-responsive-workspace-panels",
+        "commit": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+        "proof": "evidence/merge.log 及 recheck.log，生产与远端 dev 仍为 399d53e，试合无冲突，八个文件完整差异摘要与已核对的开发源完全相同，无其他成员。",
+        "disposition": "included",
+        "source": {
+          "change": "align-responsive-workspace-panels",
+          "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+          "commit": "23d327b3954f00a56c32c6406fb3cd54d60f325b",
+          "diff": "df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a",
+          "generation": 1,
+          "review": "reviewed QuantLab-FE 1 23d327b3954f00a56c32c6406fb3cd54d60f325b df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a 2027-01-01 逐项核对 399d53e 至 23d327b 的单提交与完整差异，7 个界面文件和 1 个测试脚本，原始差异摘要与 candidate inspect 一致。无其他变更。"
+        },
+        "diff": "df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a"
+      }
+    ],
+    "members": [
+      "align-responsive-workspace-panels"
+    ],
+    "designs": {
+      "align-responsive-workspace-panels": "04f62ac757f4e2c4f55ca1210a7b77ddea73202e44713b1dd33f503b1e79f3a8"
+    },
+    "dependencies": []
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "web-panels-19773991-0101-01",
+    "attempt": "web-panels-19773991-0101-01",
+    "permission": "用户明确授权发布已验收的 1977399 至生产，见 review.md。仅限前端静态文件切换与切换失败时恢复原链接。",
+    "expectedBase": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "expectedRevision": "web-strategy-399d53e5-0101-01",
+    "guard": "mutex",
+    "file": "web-1977399120d4.tar.gz",
+    "artifact": "fdf2e5c8499f53a8b5838e3469bb95ef951355130baca3c8942d18a9f84063d6",
+    "backup": "保留 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01，1908 文件摘要 5c7efb62e9e226aa4c1c6de12b349ce1ae7b8e7d9db17e315a2834056ae99e81，见 evidence/deploy/preflight.log",
+    "rollback": "持锁检查当前链接仍为本次新版本，验证旧目录及清单后原子恢复前版链接并复查路由及健康。禁止覆盖第三方版本。"
+  },
+  "decisions": {
+    "align-responsive-workspace-panels": {
+      "prepare-release": {
+        "action": "prepare-release",
+        "date": "2027-01-01",
+        "reference": "确认验收候选版本 1977399，继续合入 dev 并发布到生产环境。",
+        "status": "approved",
+        "repo": "QuantLab-FE",
+        "targetId": "prod/quantlab.wang/web",
+        "scope": "bfb6612b9a621c0948aa5d1582f5855278489c6d70f07c072aa3a36fe61c6654",
+        "group": "23d650dc8215244d86b064ca5c1d6c9a1c7a3d54239b6631ed09156bbcf3bfb0"
+      },
+      "production": {
+        "action": "production",
+        "date": "2027-01-01",
+        "reference": "确认验收候选版本 1977399，继续合入 dev 并发布到生产环境。",
+        "status": "approved",
+        "repo": "QuantLab-FE",
+        "targetId": "prod/quantlab.wang/web",
+        "scope": "af1a856ffc155ee7330b04a038230efa190c3b5d241c636fbb9733f0b3d9c742",
+        "group": "7b26228e603ca4023d82a29b63c1054e667aea0d44ffba403f5a45e8d098d45e"
+      }
+    }
+  },
+  "scopes": {
+    "align-responsive-workspace-panels": {
+      "prepare-release": "bfb6612b9a621c0948aa5d1582f5855278489c6d70f07c072aa3a36fe61c6654",
+      "production": "af1a856ffc155ee7330b04a038230efa190c3b5d241c636fbb9733f0b3d9c742"
+    }
+  },
+  "groups": {
+    "prepare-release": "23d650dc8215244d86b064ca5c1d6c9a1c7a3d54239b6631ed09156bbcf3bfb0",
+    "production": "7b26228e603ca4023d82a29b63c1054e667aea0d44ffba403f5a45e8d098d45e"
+  },
+  "accepted": {
+    "releaseId": "4951d10bc53cfab0e630edf00f9077010f9559a9ee2185160e59991e7e042167",
+    "test": {
+      "run": "e55ffa88cb6d4535a5aa0030e16d83e0",
+      "releaseId": "4951d10bc53cfab0e630edf00f9077010f9559a9ee2185160e59991e7e042167",
+      "targetId": "prod/quantlab.wang/web",
+      "purpose": "test",
+      "path": "/Users/agoxq/.devflow/test-runs/align-panels-23d327b-01-test",
+      "commit": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+      "tree": "a961622c48d9907f518d8e101e8b036c99cf28a2"
+    },
+    "reports": {
+      "align-responsive-workspace-panels": "3b416c3014fb7d5d732e06d1bb9161da3940131630303992521e38717beea30b"
+    },
+    "facts": {
+      "testRun": "e55ffa88cb6d4535a5aa0030e16d83e0",
+      "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc --noEmit, npm run test:formula, panel-alignment.browser.mjs, metric-display.browser.mjs",
+      "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+      "result": "pass",
+      "log": "evidence/static.log, browser.log, build.log, verified.log, dist.sha256",
+      "report": "test-report.md",
+      "checks": {
+        "align-responsive-workspace-panels": {
+          "AC-1.1": "pass",
+          "AC-1.2": "pass",
+          "AC-2.1": "pass",
+          "AC-2.2": "pass"
+        }
+      }
+    }
+  },
+  "production": {
+    "accept": "23d650dc8215244d86b064ca5c1d6c9a1c7a3d54239b6631ed09156bbcf3bfb0",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "declarations": {
+      "align-responsive-workspace-panels": {
+        "prod/quantlab.wang/web": {
+          "repoId": "github.com/agoXQ/QuantLab-FE",
+          "repo": "QuantLab-FE",
+          "ref": "refs/heads/dev",
+          "environment": "prod",
+          "targetId": "prod/quantlab.wang/web",
+          "trigger": "manual"
+        }
+      }
+    },
+    "build": {
+      "run": "ebd203db58e9411b92417054ea0d3e90",
+      "releaseId": "4951d10bc53cfab0e630edf00f9077010f9559a9ee2185160e59991e7e042167",
+      "targetId": "prod/quantlab.wang/web",
+      "purpose": "build",
+      "path": "/Users/agoxq/.devflow/test-runs/align-panels-23d327b-01-build",
+      "commit": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+      "tree": "a961622c48d9907f518d8e101e8b036c99cf28a2"
+    },
+    "guides": {
+      "align-responsive-workspace-panels": [
+        [
+          ".devflow/skills/deploy/SKILL.md",
+          "e72c205b372f93cdbb29bd5fb87cb293ad9d7ecbec209e1543e8437cf2441172"
+        ]
+      ]
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "web-panels-19773991-0101-01",
+      "attempt": "web-panels-19773991-0101-01",
+      "permission": "用户明确授权发布已验收的 1977399 至生产，见 review.md。仅限前端静态文件切换与切换失败时恢复原链接。",
+      "expectedBase": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+      "expectedRevision": "web-strategy-399d53e5-0101-01",
+      "guard": "mutex",
+      "file": "web-1977399120d4.tar.gz",
+      "artifact": "fdf2e5c8499f53a8b5838e3469bb95ef951355130baca3c8942d18a9f84063d6",
+      "backup": "保留 /var/www/quantlab/releases/web-strategy-399d53e5-0101-01，1908 文件摘要 5c7efb62e9e226aa4c1c6de12b349ce1ae7b8e7d9db17e315a2834056ae99e81，见 evidence/deploy/preflight.log",
+      "rollback": "持锁检查当前链接仍为本次新版本，验证旧目录及清单后原子恢复前版链接并复查路由及健康。禁止覆盖第三方版本。"
+    },
+    "command": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build"
+  },
+  "expectedBase": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+  "expectedRevision": "web-strategy-399d53e5-0101-01",
+  "previous": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+  "artifact": "fdf2e5c8499f53a8b5838e3469bb95ef951355130baca3c8942d18a9f84063d6"
+}
