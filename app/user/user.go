@@ -14,6 +14,7 @@ import (
 
 	httpHandler "github.com/agoXQ/QuantLab/app/user/interfaces/http"
 	authmiddleware "github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
+	"github.com/agoXQ/QuantLab/app/user/interfaces/rpcprivacy"
 	"github.com/agoXQ/QuantLab/app/user/internal/config"
 	"github.com/agoXQ/QuantLab/app/user/internal/server"
 	"github.com/agoXQ/QuantLab/app/user/internal/svc"
@@ -33,6 +34,7 @@ func main() {
 
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
+	rpcprivacy.ProtectServer(&c.RpcServerConf)
 	ctx := svc.NewServiceContext(c)
 	if resets := startReset(ctx); resets != nil {
 		defer resets.Close()

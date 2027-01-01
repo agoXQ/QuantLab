@@ -23,6 +23,7 @@ import (
 	strategypb "github.com/agoXQ/QuantLab/app/strategy/pb"
 	trainingpb "github.com/agoXQ/QuantLab/app/training/pb"
 	"github.com/agoXQ/QuantLab/app/user/infrastructure/token"
+	"github.com/agoXQ/QuantLab/app/user/interfaces/rpcprivacy"
 	userpb "github.com/agoXQ/QuantLab/app/user/pb"
 )
 
@@ -61,6 +62,7 @@ type ServiceContext struct {
 // is running.
 func NewServiceContext(c config.Config) *ServiceContext {
 	sc := &ServiceContext{TokenVerifier: buildVerifier(c.Token)}
+	rpcprivacy.ProtectClient()
 	sc.User = dial(c.User, userpb.NewUserServiceClient)
 	sc.Strategy = dial(c.Strategy, strategypb.NewStrategyServiceClient)
 	sc.Formula = dial(c.Formula, formulapb.NewFormulaServiceClient)
