@@ -1,0 +1,17 @@
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (0.377375ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (0.079458ms)
+✔ formula editors expose the one supported execution profile without a selector (1.209167ms)
+✔ backtest completion excludes disabled entries and keeps historical clients compatible (0.618ms)
+✔ restricted numbered completions have no implicit backtest parameter (0.088ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.542833

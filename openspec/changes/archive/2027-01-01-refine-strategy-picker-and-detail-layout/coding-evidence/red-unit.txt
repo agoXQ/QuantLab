@@ -1,0 +1,36 @@
+✔ 1.3 reject ambiguous or invalid deep links (0.424542ms)
+✔ 1.2 completed jobs first, then time and task, report matches all IDs (0.099417ms)
+✔ 3.1 all slots follow editor order, legacy conditions never split or augmented (0.576458ms)
+✔ 3.1 preserves staged amounts, direct entry, independent sell and risk (0.212834ms)
+✖ per-job report: gateway zero, mismatch and ambiguous rows (0.365291ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86.33175
+
+✖ failing tests:
+
+test at scripts/strategy-review.test.mjs:84:1
+✖ per-job report: gateway zero, mismatch and ambiguous rows (0.365291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.test.mjs:87:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

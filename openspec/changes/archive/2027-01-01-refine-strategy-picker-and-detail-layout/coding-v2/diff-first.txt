@@ -1,0 +1,37 @@
+✔ diff-entry (2171.02825ms)
+✔ diff-pair (874.561458ms)
+✔ diff-summary (825.450333ms)
+✔ diff-plan (1299.757875ms)
+✔ diff-text (1480.853125ms)
+✔ diff-refresh (927.206292ms)
+✖ diff-layout (836.241958ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8453.432542
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-layout (836.241958ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(width >= 1280 ? a.y === b.y && a.x < b.x : a.y < b.y && a.x === b.x)
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1142:5
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

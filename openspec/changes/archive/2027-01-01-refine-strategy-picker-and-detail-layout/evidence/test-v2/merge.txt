@@ -1,0 +1,22 @@
+ scripts/deletion.browser.mjs                  |   3 +
+ scripts/strategy-review.browser.mjs           | 575 +++++++++++++++++++++++++-
+ scripts/strategy-review.test.mjs              | 186 ++++++++-
+ src/features/research/Metrics.tsx             |  54 ++-
+ src/features/research/StrategyCard.tsx        |  80 +++-
+ src/features/research/StrategyComparison.tsx  | 143 +++++--
+ src/features/research/StrategyFormulaDiff.tsx | 169 ++++++++
+ src/features/research/StrategyTrend.tsx       |  56 +++
+ src/features/research/formulaDiff.ts          | 109 +++++
+ src/features/research/hub.css                 |   5 +-
+ src/features/research/strategyDetail.css      | 319 +++++++++++++-
+ src/features/research/strategyDiff.ts         | 219 ++++++++++
+ src/features/research/strategyReview.ts       |  83 +++-
+ src/features/research/useStrategyVersions.ts  |  15 +-
+ src/pages/StrategyDetail.tsx                  |  44 +-
+ 15 files changed, 1944 insertions(+), 116 deletions(-)
+P to staged, D to S, S to staged, D to P
+4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3 4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3
+df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a df489bb4b69970d881692d3f5e2f518a0ac65635ff3b530bc4115ed9e78a9b1a
+v26.9.0
+11.19.1
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json

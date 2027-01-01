@@ -1,0 +1,34 @@
+✔ 1.1 (2796.467583ms)
+✔ 1.2 (2041.902042ms)
+✔ directory-limit (1578.766ms)
+✔ account-change (1940.8565ms)
+✔ list-state (1136.43525ms)
+✖ picker-lifecycle (881.931ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10406.420041
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ picker-lifecycle (881.931ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:714:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

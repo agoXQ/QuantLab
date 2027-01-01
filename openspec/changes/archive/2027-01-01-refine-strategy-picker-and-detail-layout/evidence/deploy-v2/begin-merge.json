@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "base": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "revision": "web-panels-19773991-0101-01",
+    "mainProof": "evidence/deploy-v2/baseline.log 和 branch.json 远端 dev 复查",
+    "baseProof": "evidence/deploy-v2/preflight.log 生产目录、链接身份、源站和公网摘要与 19773991 归档回执一致"
+  },
+  "verification": {
+    "testRun": "d19a3de5a554447b829a0046d01f5ed5",
+    "buildRun": "46185c027ffd4274ab7ab07c4942d42d",
+    "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc -b, node --test, Chromium. See evidence/test-v2/commands.md",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-v2/unit-retest.log, regression.log, isolated.log, research-final.log, acceptance-a.log, history-verified.log, draft-final.log, dist-review.log, dist-panel.log, build.log, dist.sha256",
+    "report": "test-report.md",
+    "checks": {
+      "refine-strategy-picker-and-detail-layout": {
+        "AC-02": "pass",
+        "AC-08": "pass",
+        "AC-09": "pass",
+        "AC-10": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-picker-a7b5752c-0101-01",
+    "permission": "用户已验收本版本并要求进入 Deploy。按 FLOW.md manual 流程仅快进前端 dev 从 19773991 至 a7b5752c。GitHub push=true，条件快进预演通过，见 release.md。"
+  }
+}

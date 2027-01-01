@@ -1,0 +1,59 @@
+before [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ]
+]
+v6 [ '-3.00%', '-5.05%', '-0.20' ]
+v6 → v1 → v9, other card unchanged, no stray spark
+after cards [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ]
+]
+v1 final row and bottom nav 375 [ 533.6875, 616, '/backtests/231', true ]
+v1 final row and bottom nav 550 [ 534.0625, 616, '/backtests/231', true ]
+v1 final row and bottom nav 618 [ 525.75, 616, '/backtests/231', true ]
+v1 final row and bottom nav 768 [ 526.25, 616, '/backtests/231', true ]
+requests [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/strategies/95', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ]
+]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+2 !== 0
+
+    at file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/refine-strategy-picker-and-detail-layout/evidence/test-v2/trace.mjs:101:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

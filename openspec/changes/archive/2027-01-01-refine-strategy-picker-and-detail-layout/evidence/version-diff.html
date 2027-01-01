@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>策略详情 · 公式对比原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f13;color:#e2eaf3;font:14px/1.6 system-ui,"PingFang SC",sans-serif;color-scheme:dark;--mint:#53e1b9;--soft:#a6bad0;--line:#2a3949}
+main{max-width:1172px;margin:0 auto;padding:20px 22px 48px}
+header,nav,.bar,.controls,.stats,.caption,.side{display:flex;align-items:center;gap:12px}
+header{font-size:18px;font-weight:650;margin-bottom:15px;flex-wrap:wrap}header span:last-child,.push{margin-left:auto}
+small,.soft,.side,footer,label{font-size:13px;color:var(--soft);font-weight:400}
+nav{margin-bottom:14px;color:var(--mint);font-weight:600}nav em{width:23px;height:23px;border-radius:7px;background:var(--mint);color:#0a2b2a;display:grid;place-items:center;font-style:normal}
+section{background:#131c26;border-radius:10px;border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.bar,.controls,.stats{padding:11px 15px;flex-wrap:wrap}.bar{background:#111a24}.bar b{font-size:16px}
+button,select{font:inherit;background:#182635;color:#dbe7f4;border:1px solid #34495f;border-radius:6px;padding:6px 12px;cursor:pointer;min-height:34px}
+button:hover,select:hover{border-color:var(--mint)}button[aria-expanded=true],.on{color:var(--mint);background:#11382f;border-color:#266656}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint)}.chip{background:#193931;color:var(--mint);border-radius:5px;font-size:12px;padding:3px 7px;font-weight:600}
+.row{display:grid;grid-template-columns:1.1fr 1.1fr 1fr 1fr 1fr;align-items:center;padding:8px 15px;gap:6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;text-align:right}
+.row>*:first-child,.row>*:nth-child(2){text-align:left}.current{background:#103431;box-shadow:inset 3px 0 var(--mint)}.mint,.plus{color:var(--mint)}.red,.minus{color:#ff9399}
+.controls{border-top:1px solid var(--line);background:#101820}.controls label{display:flex;align-items:center;gap:9px}.controls select{min-width:106px;font-weight:600}.controls button{font-size:18px;line-height:1;padding:5px 10px}.controls input{accent-color:#37d4aa;width:16px;height:16px;margin:0}
+.stats{padding-block:13px;gap:14px;font-weight:600}.stats small{margin-left:auto}.group{margin:0 14px 12px;border:1px solid var(--line);border-radius:7px;overflow:hidden}.caption{padding:7px 11px;background:#182431;gap:9px}.caption small{font-size:12px}.tag{font-size:12px;font-weight:500}.edit{color:#ffc37b}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:#0c141d}.pair>div{min-width:0;padding:9px 12px 12px}.pair>div+div{border-left:1px solid var(--line)}
+.side{gap:7px;font-size:12px;margin-bottom:4px}.side b{font-size:15px;line-height:1}.side i{font-style:normal;color:var(--soft)}code{font:13px/1.85 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#dbe6f5}mark{background:#733842;color:#ffe4e7;padding:2px 1px;border-radius:3px;font-weight:bold}.after mark{color:#adffe2;background:#155446}footer{padding:0 15px 13px}.empty{padding:14px;margin:0 14px 12px;border:1px dashed var(--line);border-radius:7px;color:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:760px){main{padding:12px}header{font-size:16px;gap:7px}nav{margin-bottom:9px}button,select{padding:6px 9px}.pair{grid-template-columns:1fr}.pair>div+div{border-left:none;border-top:1px solid var(--line)}.row{font-size:12px;padding:7px 11px;grid-template-columns:1fr 1fr 1fr .65fr}.row>*:nth-child(2){display:none}.stats,.bar,.controls{gap:8px;padding:10px 11px}.bar b{font-size:15px}.controls select{min-width:74px}.controls label{gap:6px}.stats small{margin:0}.group{margin:0 10px 10px}code{font-size:12px}.controls button{min-width:36px}.caption{padding:6px 10px}.chip{padding:2px 5px}.bar .soft{display:none}}
+@media(max-width:540px){.controls .push{margin:4px 0 0;width:100%}.controls label:not(.push){flex:1;flex-wrap:wrap}.controls select{flex:1}.stats small{width:100%}header span:last-child{display:none}}
+</style><main>
+<nav><em>Q</em> 策略研究 <small> /　策略详情</small><small class="push">交互原型 · 示例数据</small></nav>
+<header>缩量回调 · 日收益波动筛选 <span class="chip">已发布</span><span class="soft">当前预览 v3</span></header>
+<section><div class="bar"><b>版本表现对比</b><span class="soft">各版最近完成的回测</span><button class="push" id="toggle" aria-expanded="true" aria-controls="diff">公式对比　⌃</button></div>
+<div class="row soft"><span>版本</span><span>创建日期</span><span>累计收益</span><span>最大回撤</span><span>夏普</span></div>
+<div class="row current"><strong class="mint">◉ v3 <span class="chip">最新</span></strong><span>2026-12-27</span><span class="mint">27.88%</span><span class="red">-28.85%</span><span>0.93</span></div>
+<div class="row"><span>○ v2</span><span>2026-12-20</span><span class="mint">21.06%</span><span class="red">-24.09%</span><span>0.88</span></div>
+<div class="row"><span>○ v1</span><span>2026-12-08</span><span class="mint">18.32%</span><span class="red">-29.02%</span><span>0.76</span></div>
+<div id="diff">
+<div class="controls"><label>基准版<select id="from"></select></label><button id="swap" aria-label="交换版本" title="交换版本">⇄</button><label>对比版<select id="to"></select></label><label class="push"><input id="only" type="checkbox" checked>只看差异</label></div>
+<div class="stats" id="stats" aria-live="polite"></div><div id="list"></div>
+<footer>按保存内容对比。公式变化与回测收益的因果关系需另行验证。</footer></div></section>
+<section><div class="bar"><b>公式预览</b><span class="chip">v3</span><small>通达信日线兼容</small></div><div class="controls"><code>MA(AMOUNT,20) &gt; 30000000 AND CLOSE &gt; MA(CLOSE,10) AND STD(CLOSE/REF(CLOSE,1)-1,20) &gt;= 0.02</code></div></section></main>
+<script>
+const $=id=>document.getElementById(id),from=$('from'),to=$('to'),only=$('only'),swap=$('swap'),toggle=$('toggle')
+const categories=['选股','排序','买入','卖出','仓位','调仓','风险','公式口径']
+const screen=n=>'MA(AMOUNT,20) > 30000000 AND CLOSE > MA(CLOSE,'+n+') AND STD(CLOSE/REF(CLOSE,1)-1,20) >= 0.02'
+const data={v1:[screen(5),'','CROSS(CLOSE,MA(CLOSE,5))','CLOSE < MA(CLOSE,20)','等权 · 最多 5 只','每周轮换','','通达信日线兼容'],v2:[screen(5),'','CROSS(CLOSE,MA(CLOSE,10))','CLOSE < MA(CLOSE,20)','等权 · 最多 8 只','每周轮换','CLOSE < REF(CLOSE,1) * 0.93','通达信日线兼容'],v3:[screen(10),'CLOSE / REF(CLOSE,20)','CROSS(CLOSE,MA(CLOSE,10))','CLOSE < MA(CLOSE,20)','等权 · 最多 5 只','每周轮换','','通达信日线兼容']}
+for(const el of [from,to])for(const key of Object.keys(data).reverse())el.add(new Option(key,key))
+from.value='v2';to.value='v3'
+function draw(){
+for(const [el,other] of [[from,to],[to,from]])for(const opt of el.options)opt.disabled=opt.value===other.value
+const a=data[from.value],b=data[to.value],counts=[0,0,0,0],list=$('list')
+list.replaceChildren()
+categories.forEach((name,i)=>{
+const x=a[i],y=b[i],type=x===y?0:!x?1:!y?2:3;counts[type]++
+if(!type&&only.checked)return
+const group=document.createElement('div');group.className='group'
+group.innerHTML='<div class="caption"><b>'+name+'</b><span class="tag '+['soft','plus','minus','edit'][type]+'">'+['未变化','＋ 新增','− 移除','修改'][type]+'</span><small class="push">'+(i===4||i===5?'交易参数':i===7?'设置':'公式')+'</small></div><div class="pair"></div>'
+const tokenize=s=>s.match(/[A-Z_]+|\d+(?:\.\d+)?|./g)||[]
+const l=tokenize(x),r=tokenize(y)
+let start=0,end=0
+while(start<Math.min(l.length,r.length)&&l[start]===r[start])start++
+while(end<Math.min(l.length,r.length)-start&&l.at(-end-1)===r.at(-end-1))end++
+for(const [idx,tokens] of [l,r].entries()){
+const cell=document.createElement('div');if(idx)cell.className='after'
+cell.innerHTML='<div class="side"><b class="'+(idx?'plus':'minus')+'">'+(type&&tokens.length?(idx?'＋':'−'):'·')+'</b>'+ (idx?to.value+' 对比版':from.value+' 基准版')+'</div>'
+const code=document.createElement('code')
+if(!tokens.length){code.textContent='未设置';code.className='soft'}
+else{code.append(tokens.slice(0,start).join(''));if(type){const mark=document.createElement('mark');mark.textContent=tokens.slice(start,tokens.length-end).join('');code.append(mark,tokens.slice(tokens.length-end).join(''))}}
+cell.append(code);group.lastChild.append(cell)
+}
+list.append(group)
+})
+const [same,added,removed,edited]=counts
+$('stats').innerHTML='<b>'+from.value+' → '+to.value+'</b><span>共 '+(8-same)+' 项变化</span><span class="edit">修改 '+edited+'</span><span class="plus">新增 '+added+'</span><span class="minus">移除 '+removed+'</span><small>未变化 '+same+' 项</small>'
+}
+swap.onclick=()=>{const v=from.value;from.value=to.value;to.value=v;draw()}
+from.onchange=to.onchange=only.onchange=draw
+toggle.onclick=()=>{const d=$('diff');d.hidden=!d.hidden;toggle.setAttribute('aria-expanded',!d.hidden);toggle.textContent=d.hidden?'公式对比　⌄':'公式对比　⌃'}
+draw()
+</script></html>

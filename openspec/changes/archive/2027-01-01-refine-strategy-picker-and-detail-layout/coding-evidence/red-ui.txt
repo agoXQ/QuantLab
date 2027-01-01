@@ -1,0 +1,143 @@
+✖ 1.1 (7465.657708ms)
+✖ picker-lifecycle (586.591417ms)
+✖ layout-grid (635.376875ms)
+✖ layout-stress (747.106166ms)
+✖ row-returns (619.580709ms)
+✖ trend-view (578.296417ms)
+✖ trend-retry (578.082958ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11235.675833
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ 1.1 (7465.657708ms)
+  locator.waitFor: Timeout 5500ms exceeded.
+  Call log:
+  [2m  - waiting for getByText('暂无历史版本').first() to be visible[22m
+  
+      at Object.see (/Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:24:53)
+      at /Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:118:13
+      at async TestContext.<anonymous> (/Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7) {
+    log: [ "  - waiting for getByText('暂无历史版本').first() to be visible" ],
+    name: 'TimeoutError'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ picker-lifecycle (586.591417ms)
+  AssertionError [ERR_ASSERTION]: no chevron until multiple versions are known
+  
+  1 !== 0
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:703:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ layout-grid (635.376875ms)
+  AssertionError [ERR_ASSERTION]: 375 alignment: -4,0,0,0,0
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:751:5
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ layout-stress (747.106166ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /-1201\.23%/. Input:
+  
+  '关联回测\n全部版本\n共 6 次 已完成 6 次\n任务\t版本\t状态\t操作\n#123456789005\tv3\t已完成\t详情\n1\n2'
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:772:12
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '关联回测\n全部版本\n共 6 次 已完成 6 次\n任务\t版本\t状态\t操作\n#123456789005\tv3\t已完成\t详情\n1\n2',
+    expected: /-1201\.23%/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ row-returns (619.580709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '27.88%',
+  -   '—',
+  -   '0.00%',
+  -   '-5.00%',
+  -   '—'
+  - ]
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:791:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ trend-view (578.296417ms)
+  AssertionError [ERR_ASSERTION]: desktop trend panel
+  
+  0 !== 1
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:805:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ trend-retry (578.082958ms)
+  AssertionError [ERR_ASSERTION]: failed comparison has an independent retry
+  
+  0 !== 1
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:835:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

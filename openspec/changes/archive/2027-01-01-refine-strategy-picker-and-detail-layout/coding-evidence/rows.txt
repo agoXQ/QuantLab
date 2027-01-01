@@ -1,0 +1,29 @@
+✔ partial-counts (1165.101375ms)
+✔ compare-report (1197.896208ms)
+✖ layout-stress (942.127042ms)
+✔ row-returns (763.064875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4111.792
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ layout-stress (942.127042ms)
+  locator.click: Error: strict mode violation: locator('.records').locator('a') resolved to 3 elements:
+      1) <a class="link" data-discover="true" href="/backtests/123456789005">详情</a> aka getByRole('link', { name: '详情' })
+      2) <a rel="nofollow">1</a> aka getByRole('list').getByText('1', { exact: true })
+      3) <a rel="nofollow">2</a> aka getByRole('list').getByText('2', { exact: true })
+  
+  Call log:
+  [2m  - waiting for locator('.records').locator('a')[22m
+  
+      at /Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:777:28
+      at async TestContext.<anonymous> (/Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7) {
+    log: [ "  - waiting for locator('.records').locator('a')" ]
+  }

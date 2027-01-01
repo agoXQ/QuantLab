@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "a7b5752cbf8bdbe68dd1aa161491dacf356ace7f",
+    "base": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "revision": "web-panels-19773991-0101-01",
+    "mainProof": "evidence/deploy-v2/merge.log 条件快进及远端 fetch / ls-remote 读回",
+    "baseProof": "evidence/deploy-v2/post-merge.log 源站与生产旧目录仍为 web-panels-19773991-0101-01"
+  },
+  "verification": {
+    "testRun": "d19a3de5a554447b829a0046d01f5ed5",
+    "buildRun": "46185c027ffd4274ab7ab07c4942d42d",
+    "testCommand": "npm ci --offline --no-audit --no-fund, npm run lint, tsc -b, node --test, Chromium. See evidence/test-v2/commands.md",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-v2/unit-retest.log, regression.log, isolated.log, research-final.log, acceptance-a.log, history-verified.log, draft-final.log, dist-review.log, dist-panel.log, build.log, dist.sha256",
+    "report": "test-report.md",
+    "checks": {
+      "refine-strategy-picker-and-detail-layout": {
+        "AC-02": "pass",
+        "AC-08": "pass",
+        "AC-09": "pass",
+        "AC-10": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "web-picker-a7b5752c-0101-01",
+    "attempt": "web-picker-a7b5752c-0101-01",
+    "permission": "本次仅限 quantlab.wang 前端静态目录切换及验证失败时回切，实际授权以 review.md 与 gates.json 本次 production 决定为准。",
+    "expectedBase": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "expectedRevision": "web-panels-19773991-0101-01",
+    "guard": "mutex",
+    "file": "web-a7b5752cbf8b.tar.gz",
+    "artifact": "bba19ec29e4c43e722659b9f389fb7dcd6de4029112ec31866f433dafb87d2ea",
+    "backup": "保留 /var/www/quantlab/releases/web-panels-19773991-0101-01，1972 文件完整摘要 412a2b95b3dd5040f5577b0edf254e239821e946d236593153de4b0f4e0d522b，见 evidence/deploy-v2/backup.log。",
+    "rollback": "持锁确认 current 仍为本次版本，重验旧目录和清单后原子恢复原链接。复核路由、资源和健康，不覆盖第三方版本。"
+  }
+}

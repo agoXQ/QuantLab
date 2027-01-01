@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "change": "refine-strategy-picker-and-detail-layout",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "PRD v1，AC-02、AC-08、AC-09，用户原文「可以，就按这个方案来，PRD 确认，进入技术设计阶段吧。」",
+      "scope": "d9e24947a70e78b7e8eac18512a24c132d390b637deb8b42c2acc8a6700f6a0b"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "TD v1 D1～D4、8 项任务，用户原文「可以，技术方案和任务清单确认，进入 Coding 阶段吧。」",
+      "scope": "b37acf329b9b3043d46265e6c86a527a22e01b27c4d71490d0d40c993ff61c43"
+    },
+    {
+      "action": "td",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "PRD v2（G1～G4，含 AC-10 八个场景）及公式对比原型，用户原文「可以，就按这个原型来，PRD v2 确认，进入技术设计阶段吧。」",
+      "scope": "959af0703bad6cd37d76f6d7589e020b2202dedc291c310baf76ee20874932aa"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-01",
+      "reference": "TD v2 与任务清单 v2（D5～D8、4.1～4.7 及原功能回归），用户原文「可以，技术方案和任务清单 v2 确认，进入 Coding 阶段吧。」",
+      "status": "approved",
+      "scope": "df85227e3efbbc1710004b1f4ff53452d56520602a41d4de866c0d71675a0cf2"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "可以，前端版本 a7b5752c 产品验收通过，进入 Deploy 阶段吧。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "scope": "d025beb5427b78330811f71662f3b2d56a2af8a36acf417fbfd443d1c22b726c",
+      "group": "25035afa7533c4db7cca84113dfb21d7b61c6c638ab436329545719cd80d70c6"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-01",
+      "reference": "可以，授权将本次前端版本 a7b5752c 发布到 quantlab.wang 生产环境，上线验证失败时回切至原版本 19773991。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "f9094a1e3bc6536dff4a951b535f8f1b8f89c86d404e818340af22443557fae3",
+      "scope": "b231b1e7c2a87c6ede00ff622f753d32d29ecf7f5d3cbe26dac9f0abc5a10a71"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.1 · AC-02 · 1.1。coding-evidence/red-ui.txt、regression-final.txt"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 1.2 · AC-02 · picker-lifecycle、1.2、1.3、directory-limit、list-state。coding-evidence/red-ui.txt、regression-final.txt"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.1 · AC-08 · layout-grid、layout。coding-evidence/red-ui.txt、regression-final.txt"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 2.2 · AC-08 · layout-stress。coding-evidence/red-boundary.txt、regression-final.txt"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.1 · AC-09 · per-job report、latest completed task、trend requires。coding-evidence/red-unit.txt、unit.txt"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.2 · AC-09 · row-returns、partial-counts、compare-report。coding-evidence/red-ui.txt、regression-final.txt"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.3 · AC-09 · trend-view、trend-scope。coding-evidence/red-ui.txt、regression-final.txt"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 3.4 · AC-09 · trend-retry、trend-scope、trend-denied、trend-user、deep-link。coding-evidence/privacy.txt、regression-final.txt"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.1 · AC-10 · diff-entry。coding-v2/red-entry.txt、diff-all.txt、regression.txt"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.2 · AC-10 · diff-pair。coding-v2/red-entry.txt、diff-all.txt、regression.txt"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.3 · AC-10 · diff-summary。coding-v2/red-diff.txt、diff-all.txt、regression.txt"
+    },
+    "4.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.4 · AC-10 · diff-plan。coding-v2/red-diff.txt、diff-all.txt、regression.txt"
+    },
+    "4.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.5 · AC-10 · diff-text。coding-v2/red-diff.txt、diff-all.txt、regression.txt"
+    },
+    "4.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.6 · AC-10 · diff-refresh、diff-session、diff-retry。coding-v2/red-diff.txt、diff-all.txt、regression.txt"
+    },
+    "4.7": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 任务 4.7 · AC-10 · diff-layout、diff-touch、partial-counts。coding-v2/diff-first.txt、diff-all.txt、regression.txt"
+    }
+  },
+  "checks": {
+    "AC-02": "pass",
+    "AC-08": "pass",
+    "AC-09": "pass",
+    "AC-10": "pass"
+  },
+  "deliveries": {
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "d030ec9cf42afab182202f96df83cb7dfb139ded31cedb1d434888cad6822c70",
+          "operationId": "web-picker-a7b5752c-0101-01",
+          "digest": "42e999ec8fbffa5f010f0b9a847a54acc4090a4cf932eb0819b124d58c90108f"
+        }
+      }
+    }
+  }
+}

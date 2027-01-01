@@ -1,0 +1,28 @@
+149.0.7827.55
+{
+  stress: false,
+  openMs: 16,
+  swapMs: [ 7, 25, 27, 17 ],
+  reopenMs: 8,
+  nodes: 94,
+  requests: 0,
+  longTasks: []
+}
+width, horizontal overflow, panel, columns 375 0 349 327px
+width, horizontal overflow, panel, columns 550 0 524 502px
+width, horizontal overflow, panel, columns 618 0 592 564px
+width, horizontal overflow, panel, columns 768 0 742 714px
+width, horizontal overflow, panel, columns 1024 0 766 369px 369px
+width, horizontal overflow, panel, columns 1100 0 842 407px 407px
+width, horizontal overflow, panel, columns 1280 0 1022 497px 497px
+width, horizontal overflow, panel, columns 1440 0 1182 577px 577px
+width, horizontal overflow, panel, columns 1920 0 1218 595px 595px
+{
+  stress: true,
+  openMs: 34,
+  swapMs: [ 16, 15, 28, 31 ],
+  reopenMs: 31,
+  nodes: 95,
+  requests: 0,
+  longTasks: []
+}

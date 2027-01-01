@@ -1,0 +1,133 @@
+Change 'refine-strategy-picker-and-detail-layout' is valid
+index 98a1977377a51b708d911b2196c2010d37ea4369ee718147a5beba451bb9ae34 ['QuantLab_logo.jpg', 'assets/index-BoNxwGPV.js', 'assets/antd-BPL2tBs6.js', 'assets/codemirror-DrPenvt-.js', 'assets/index-CSLEKSPu.css'] same-origin API, static checks passed
+checked 123 1423841 web-a7b5752cbf8b.tar.gz bba19ec29e4c43e722659b9f389fb7dcd6de4029112ec31866f433dafb87d2ea
+ENTRY /assets/index-DQ34sDau.js
+API 200 /api/v1/research/assets
+SQUARE 6
+READY
+lock /run/quantlab-install.lock 1528
+lock /run/quantlab-release.lock 1527
+lock /run/lock/quantlab-formula-release.lock 6
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+LOCKED 1798802730.7646205 /var/www/quantlab/releases/web-panels-19773991-0101-01 19669594112
+old=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a dev=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a candidate=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a reviewed=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a
+old=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f dev=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f candidate=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f reviewed=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f
+production-locked.json True None None []
+begin-deploy.json True ready deploy []
+STAGED /var/www/quantlab/releases/web-picker-a7b5752c-0101-01 bba19ec29e4c43e722659b9f389fb7dcd6de4029112ec31866f433dafb87d2ea 123 all legacy assets checked
+old=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a dev=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a candidate=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a reviewed=6cb652c93dddaa8dc10d6587426e2d5a6fa9976a
+old=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f dev=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f candidate=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f reviewed=a7b5752cbf8bdbe68dd1aa161491dacf356ace7f
+link /var/www/quantlab/.current-web-picker-a7b5752c-0101-01 64514 655892 target /var/www/quantlab/releases/web-picker-a7b5752c-0101-01
+ACTIVE 1798802738.9911547 /var/www/quantlab/releases/web-picker-a7b5752c-0101-01 655892
+DETAIL /strategies/95
+API 200 /api/v1/strategies/95/versions
+API 200 /api/v1/strategies/95
+OK old-tab
+ENTRY /assets/index-BoNxwGPV.js
+API 200 /api/v1/research/assets
+SQUARE 6
+DETAIL /strategies/95
+API 200 /api/v1/strategies/95/versions
+API 200 /api/v1/strategies/95
+API 200 /api/v1/strategies/95/versions
+API 200 /api/v1/strategies/95
+TABS 7
+OK fresh
+HTTPS 98a1977377a51b708d911b2196c2010d37ea4369ee718147a5beba451bb9ae34
+asset /assets/index-BoNxwGPV.js 215627 7f0e435469cf55bb785f4d9c9ea97f3d4e5856c249695f5c32e8ad26f3d680c7
+asset /assets/antd-BPL2tBs6.js 1395888 3672899bf9852614bfb804d8b1f501e93eb45bf4502e436c203977a3570dfbf5
+asset /assets/codemirror-DrPenvt-.js 453673 8346264a0def38373aa4de09f58e10ea357e4e6ec627013bdec4e1aade6f7744
+asset /assets/index-CSLEKSPu.css 17683 097077f13cb77b5859bcdc238d22ec58890ca987684fada04b4b53e03eb1afd4
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+Chromium 149.0.7827.55
+AC-02 [ 175, 754, 30 ] [ 175, 754, 30 ] [ [ '/strategies/96/versions', 'GET' ] ]
+AC-09 [
+  '#269\tv9\t2025-01-01 至 2025-12-31\t27.88%\t已完成\t详情',
+  '#255\tv9\t2024-01-01 至 2024-12-31\t—\t失败\t详情',
+  '#243\tv9\t2023-01-01 至 2023-12-31\t0.00%\t已完成\t详情',
+  '#231\tv9\t2022-01-01 至 2022-12-31\t-10.54%\t已完成\t详情'
+]
+AC-08 375 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 550 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 618 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 768 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 977 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 1280 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-08 1440 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-08 1920 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-10 default [ '74', '109' ] 基准版
+v9
+v6
+v1
+对比版
+v9
+v6
+v1
+只看差异
+v6 → v9
+共 4 项变化
+修改 2
+新增 1
+移除 1
+未变化 4 项
+选股
+修改
+公式
+−v6 基准版
+MA(AMOUNT,20)>3000
+AC-10 sides 1280 [ [ 247, 476, 497 ], [ 744, 476, 497 ] ]
+AC-10 sides 618 [ [ 27, 482, 564 ], [ 27, 634, 564 ] ]
+AC-10 sides 375 [ [ 24, 525, 327 ], [ 24, 765, 327 ] ]
+AC-10 end [ '35', '74' ] https://quantlab.wang/strategies/95?version_id=109 new API [] errors []
+PASS
+before [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ]
+]
+v6 [ '-3.00%', '-5.05%', '-0.20' ]
+v6 → v1 → v9, other card unchanged, no stray spark
+after cards [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ]
+]
+v1 final row and bottom nav 375 [ 533.6875, 616, '/backtests/231', true ]
+v1 final row and bottom nav 550 [ 534.0625, 616, '/backtests/231', true ]
+v1 final row and bottom nav 618 [ 525.75, 616, '/backtests/231', true ]
+v1 final row and bottom nav 768 [ 526.25, 616, '/backtests/231', true ]
+requests [
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/research/assets', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/admin/sql/access', 'POST' ],
+  [ '/users/41', 'GET' ],
+  [ '/mcp/quota-admin', 'GET' ],
+  [ '/admin/observability/access', 'GET' ],
+  [ '/strategies/95', 'GET' ],
+  [ '/strategies/95/versions', 'GET' ],
+  [ '/backtests', 'GET' ],
+  [ '/backtests', 'GET' ]
+]
+PASS
+SUCCESS 1798802779.5324075 /var/www/quantlab/releases/web-picker-a7b5752c-0101-01 98a1977377a51b708d911b2196c2010d37ea4369ee718147a5beba451bb9ae34 19614449664
+Released and verified web-picker-a7b5752c-0101-01

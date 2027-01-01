@@ -1,0 +1,31 @@
+✔ trend-scope (895.825666ms)
+✖ trend-denied (548.924791ms)
+✔ trend-user (1155.837583ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2619.771458
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ trend-denied (548.924791ms)
+  AssertionError [ERR_ASSERTION]: revoked access must not retain chart
+  
+  1 !== 0
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:889:10
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

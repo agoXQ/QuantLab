@@ -1,0 +1,113 @@
+✔ diff-entry (2238.425291ms)
+✔ diff-pair (886.861041ms)
+✖ diff-summary (738.672584ms)
+✖ diff-plan (730.617708ms)
+✖ diff-text (734.449209ms)
+✖ diff-refresh (718.872083ms)
+✖ diff-layout (643.300166ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6716.336625
+
+✖ failing tests:
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-summary (738.672584ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /共 4 项变化/. Input:
+  
+  '基准版\nv3\nv2\nv1\n对比版\nv3\nv2\nv1\n只看差异'
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1019:9
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '基准版\nv3\nv2\nv1\n对比版\nv3\nv2\nv1\n只看差异',
+    expected: /共 4 项变化/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-plan (730.617708ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /加仓 1/. Input:
+  
+  '基准版\nv3\nv2\n对比版\nv3\nv2\n只看差异'
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1038:9
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '基准版\nv3\nv2\n对比版\nv3\nv2\n只看差异',
+    expected: /加仓 1/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-text (734.449209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   '5',
+  -   '20',
+  -   '10',
+  -   '30'
+  - ]
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1050:9
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-refresh (718.872083ms)
+  AssertionError [ERR_ASSERTION]: old diff must disappear during permission refresh
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1069:6
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at scripts/research-fixture.browser.mjs:13:3
+✖ diff-layout (643.300166ms)
+  AssertionError [ERR_ASSERTION]: per-category comparison sides
+  
+  false !== true
+  
+      at file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/strategy-review.browser.mjs:1080:9
+      at async TestContext.<anonymous> (file:///Users/agoxq/.devflow/worktrees/ql-picker-0101/QuantLab-FE/scripts/research-fixture.browser.mjs:88:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

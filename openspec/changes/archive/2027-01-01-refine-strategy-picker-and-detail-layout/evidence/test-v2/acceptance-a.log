@@ -1,0 +1,41 @@
+Chromium 149.0.7827.55
+AC-02 [ 175, 754, 30 ] [ 175, 754, 30 ] [ [ '/strategies/96/versions', 'GET' ] ]
+AC-09 [
+  '#269\tv9\t2025-01-01 至 2025-12-31\t27.88%\t已完成\t详情',
+  '#255\tv9\t2024-01-01 至 2024-12-31\t—\t失败\t详情',
+  '#243\tv9\t2023-01-01 至 2023-12-31\t0.00%\t已完成\t详情',
+  '#231\tv9\t2022-01-01 至 2022-12-31\t-10.54%\t已完成\t详情'
+]
+AC-08 375 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 550 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 618 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 768 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 977 { side: false, overflow: 0, errors: [ 0, 0, 0 ] }
+AC-08 1280 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-08 1440 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-08 1920 { side: true, overflow: 0, errors: [ 0, 0, 0, 0.5 ] }
+AC-10 default [ '74', '109' ] 基准版
+v9
+v6
+v1
+对比版
+v9
+v6
+v1
+只看差异
+v6 → v9
+共 4 项变化
+修改 2
+新增 1
+移除 1
+未变化 4 项
+选股
+修改
+公式
+−v6 基准版
+MA(AMOUNT,20)>3000
+AC-10 sides 1280 [ [ 247, 476, 497 ], [ 744, 476, 497 ] ]
+AC-10 sides 618 [ [ 27, 482, 564 ], [ 27, 634, 564 ] ]
+AC-10 sides 375 [ [ 24, 525, 327 ], [ 24, 765, 327 ] ]
+AC-10 end [ '35', '74' ] http://127.0.0.1:5319/strategies/95?version_id=109 new API [] errors []
+PASS

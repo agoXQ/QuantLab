@@ -1,0 +1,28 @@
+149.0.7827.55
+20 cards, no directory requests
+2 { height: 30, button: true, text: 'v2 已发布' } { height: 30, button: true, text: 'v2 已发布' } 2
+20 cards, no directory requests
+1 { height: 30, button: true, text: 'v1 已发布' } { height: 30, button: true, text: 'v1 已发布' } 2
+backtest calls before and after expanding 2 2
+linked to #269
+large 375 351,1130,351,351,455,232,11,11,0
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at measure (file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/refine-strategy-picker-and-detail-layout/coding-evidence/extra.mjs:82:10)
+    at async sample (file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/refine-strategy-picker-and-detail-layout/coding-evidence/extra.mjs:105:2)
+    at async file:///Users/agoxq/Documents/Project/QuantLab/openspec/changes/refine-strategy-picker-and-detail-layout/coding-evidence/extra.mjs:109:21 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.9.0

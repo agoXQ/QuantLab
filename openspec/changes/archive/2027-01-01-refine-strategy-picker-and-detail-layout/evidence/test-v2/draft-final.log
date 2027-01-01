@@ -1,0 +1,18 @@
+- button "edit 编辑":
+  - img "edit"
+  - text: 编辑
+- button "play-circle 回测" [disabled]:
+  - img "play-circle"
+  - text: 回测
+- button "file-text 详情":
+  - img "file-text"
+  - text: 详情
+- button "分享" [disabled]:
+  - img "share-alt"
+  - text: 分享
+- button "更多操作 低波动策略"
+详情 enabled true
+编辑 enabled true
+回测 enabled false
+分享 enabled false
+PASS

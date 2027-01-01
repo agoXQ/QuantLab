@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "base": "1977399120d4c0d9ac67a53a9546f9cdfd2c8c24",
+    "revision": "web-panels-19773991-0101-01",
+    "mainProof": "evidence/test-v2/observed-a.txt GitHub origin refs/heads/dev 实测",
+    "baseProof": "evidence/test-v2/observed-a.txt 线上链接及入口摘要与归档 2027-01-01-align-responsive-workspace-panels/evidence/deploy/after.log 一致"
+  },
+  "source": {
+    "change": "refine-strategy-picker-and-detail-layout",
+    "base": "399d53e5f10e828b2f790f39dfc79b05cc4b0dbd",
+    "commit": "c10044d9aeeca266b3ebf71a53992cda880c4157",
+    "diff": "4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3",
+    "generation": 1,
+    "review": "reviewed QuantLab-FE 1 c10044d9aeeca266b3ebf71a53992cda880c4157 4f6a82d2561c4ba1b88a4f3223c9a106cc5b9655eab53c64d7f52352a5e8d3a3 已复核从 399d53e5 起的两个开发提交、15 个文件及本轮 9 个文件的增量。核对公式对齐、交易参数、可见性、界面及回归测试，完整差异与 coding-v2/candidate.json 逐字节一致。"
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "3fff3894afee18d9009034bb886dd90f047a74d32e26fdbbeaa931c6d3fc8477",
+  "resolution": {
+    "status": "compatible",
+    "proof": "evidence/test-v2/merge.txt 试合前后双向完整差异摘要相同，开发 15 文件和生产布局 8 文件互不覆盖。stage-panel.log 4/4 和 stage-strategy.log 6/6 均通过。observed-b.txt 主干和线上修订无变化。"
+  }
+}
