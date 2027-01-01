@@ -15,6 +15,11 @@ service ForwardService {
  rpc Detail(ForwardRequest) returns(ForwardResult);
  rpc Orders(ForwardRequest) returns(ForwardResult);
  rpc Daily(ForwardRequest) returns(ForwardResult);
+ rpc Remove(ForwardRequest) returns(ForwardResult);
+ rpc AdminSeasons(ForwardRequest) returns(ForwardResult);
+ rpc PreviewSeason(ForwardRequest) returns(ForwardResult);
+ rpc CreateSeason(ForwardRequest) returns(ForwardResult);
+ rpc SeasonRequest(ForwardRequest) returns(ForwardResult);
  rpc Stop(ForwardRequest) returns(ForwardResult);
  rpc Seasons(ForwardRequest) returns(ForwardResult);
  rpc Board(ForwardRequest) returns(ForwardResult);

@@ -20,7 +20,7 @@ func decode(r *sql.Row) (M, error) {
 }
 
 func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
-	m, e := decode(tx.QueryRowContext(ctx, `select row_to_json(v) from (select id::text account_id,title,mode,version_no,version_id::text,status,capital::text,first_close,blocked blocked_reason,checked_at,(select outcome from forward_events where account_id=$2 order by day desc,phase asc limit 1) last_outcome from forward_accounts where owner_id=$1 and id=$2)v`, owner, a))
+	m, e := decode(tx.QueryRowContext(ctx, `select row_to_json(v) from (select id::text account_id,title,mode,version_no,version_id::text,status,capital::text,first_close,blocked blocked_reason,checked_at,(select outcome from forward_events where account_id=$2 order by day desc,phase asc limit 1) last_outcome, `+settlementSQL+` settlement from forward_accounts a where owner_id=$1 and id=$2 and removed_at is null)v`, owner, a))
 	if e != nil {
 		return nil, e
 	}
@@ -69,11 +69,13 @@ func detail(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 
 func history(ctx context.Context, tx *sql.Tx, owner int64, op string, p M) (M, error) {
 	if op == "list" {
-		return decode(tx.QueryRowContext(ctx, `select json_build_object('items',coalesce(json_agg(v),'[]')) from (select id::text account_id,title,mode,status,version_id::text,version_no,first_close,capital::text from forward_accounts where owner_id=$1 order by id desc)v`, owner))
+		if str(p, "group") != "" || str(p, "limit") != "" || str(p, "cursor") != "" {
+			return accountPage(ctx, tx, owner, p)
+		}
+		return decode(tx.QueryRowContext(ctx, `select json_build_object('items',coalesce(json_agg(v),'[]')) from (select id::text account_id,title,mode,status,version_id::text,version_no,first_close,capital::text from forward_accounts where owner_id=$1 and removed_at is null order by id desc)v`, owner))
 	}
 	a := id(p, "account_id")
-	var ok bool
-	if e := tx.QueryRowContext(ctx, "select true from forward_accounts where id=$1 and owner_id=$2", a, owner).Scan(&ok); e != nil {
+	if e := visible(ctx, tx, owner, a); e != nil {
 		return nil, e
 	}
 	cur := id(p, "cursor")

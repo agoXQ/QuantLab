@@ -35,7 +35,7 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		return
 	}
 	source := forwardMarket{db: sc.MarketDataDB}
-	f := &forward.Service{AnalysisVersion: research.Version, DB: sc.DB, Resolver: sc.StrategyResolver, Days: source.days, PublishedDays: source.loadDays, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Ready: source.ready, Benchmark: source.benchmark}}
+	f := &forward.Service{AnalysisVersion: research.Version, DB: sc.DB, Resolver: sc.StrategyResolver, CalendarRange: calendarRange(sc.MarketDataDB), Days: source.days, PublishedDays: source.loadDays, Runtime: forward.Runtime{Matcher: m, Executor: sc.Executor, Bars: source.cachedBars(), Opening: source.open, Ready: source.ready, Benchmark: source.benchmark}}
 	if versions != nil {
 		f.Revision = versions.LatestIndicatorRevision
 	}
@@ -83,12 +83,61 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		ctx, cancel := context.WithCancel(context.Background())
 		sc.forwardCancel = cancel
 		sc.forwardDone = make(chan struct{})
-		go func() { defer close(sc.forwardDone); f.Run(ctx) }()
+		monthly := os.Getenv("FORWARD_MONTHLY_ENABLED") == "true"
+		go func() {
+			defer close(sc.forwardDone)
+			var wg sync.WaitGroup
+			if monthly {
+				wg.Go(func() { f.RunSchedule(ctx) })
+			}
+			f.Run(ctx)
+			wg.Wait()
+		}()
 	}
 }
 
 type forwardMarket struct {
 	db snapshotReader
+}
+
+// calendarRange returns actual observations first, followed only by future SSE plans.
+// Missing natural days stay missing so the caller can identify the exact gap.
+func calendarRange(db *sql.DB) func(context.Context, time.Time, time.Time) (map[string]bool, error) {
+	return func(ctx context.Context, from, to time.Time) (map[string]bool, error) {
+		tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+		if err != nil {
+			return nil, err
+		}
+		defer tx.Rollback()
+		var plans bool
+		if err = tx.QueryRowContext(ctx, "select to_regclass('market_ingest.forward_calendar') is not null").Scan(&plans); err != nil {
+			return nil, err
+		}
+		query := `select trade_date::text,is_open from market_ingest.session where source='daoshare' and trade_date between $1 and $2`
+		if plans {
+			query += ` union all select trade_date::text,is_open from market_ingest.forward_calendar
+ where source='daoshare' and exchange='SSE' and trade_date between $1 and $2
+ and trade_date>(select coalesce(max(trade_date),'-infinity'::date) from market_ingest.session where source='daoshare')`
+		}
+		rows, err := tx.QueryContext(ctx, query, from.Format(time.DateOnly), to.Format(time.DateOnly))
+		if err != nil {
+			return nil, err
+		}
+		defer rows.Close()
+		days := map[string]bool{}
+		for rows.Next() {
+			var d string
+			var open bool
+			if err = rows.Scan(&d, &open); err != nil {
+				return nil, err
+			}
+			if _, ok := days[d]; ok {
+				return nil, fmt.Errorf("duplicate calendar day %s", d)
+			}
+			days[d] = open
+		}
+		return days, rows.Err()
+	}
 }
 
 func (f forwardMarket) days(ctx context.Context, start time.Time) ([]time.Time, error) {

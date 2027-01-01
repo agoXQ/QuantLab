@@ -409,6 +409,10 @@ func TestForwardCalendarTail(t *testing.T) {
 	if _, e = market.Exec("create table market_ingest.forward_calendar as select 'daoshare'::text source,'SSE'::text exchange,d::date trade_date,extract(isodow from d)<6 and d::date<>'2027-01-01' is_open from generate_series(date '2026-12-20',date '2027-01-05',interval '1 day')d"); e != nil {
 		t.Fatal(e)
 	}
+	rangeDays, e := calendarRange(market)(t.Context(), day, day.AddDate(0, 0, 17))
+	if e != nil || len(rangeDays) != 18 || rangeDays["2027-01-01"] || !rangeDays["2027-01-04"] {
+		t.Fatal("incorrect interval", rangeDays, e)
+	}
 	tail, e := f.days(t.Context(), time.Date(2026, 12, 31, 0, 0, 0, 0, time.UTC))
 	if e != nil || len(tail) != 3 || tail[1].Format(time.DateOnly) != "2027-01-04" {
 		t.Errorf("cross year calendar: %v %v", tail, e)
@@ -428,6 +432,10 @@ func TestForwardCalendarTail(t *testing.T) {
 	}
 	if _, e = f.days(context.Background(), day); e == nil {
 		t.Fatal("bridged internal calendar gap")
+	}
+	rangeDays, e = calendarRange(market)(t.Context(), day, day.AddDate(0, 0, 17))
+	if _, filled := rangeDays["2026-12-20"]; e != nil || filled {
+		t.Fatal("observation gap hidden", rangeDays, e)
 	}
 }
 

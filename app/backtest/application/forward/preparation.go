@@ -149,5 +149,5 @@ func (s *Service) replay(ctx context.Context, owner int64, key, digest string) (
 	if e = json.Unmarshal(raw, &out); e != nil {
 		return nil, e
 	}
-	return out, nil
+	return replayAccount(ctx, s.DB, owner, out)
 }

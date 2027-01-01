@@ -48,6 +48,23 @@ func Lookup(code int, slot string) *Problem {
 		p.message = "策略已删除或不可用，请重新选择"
 	case 46012:
 		p.message = "请检查赛季、昵称、参赛名称及公开授权"
+	case 46014:
+		p.HTTP = 409
+		p.message = "跟踪名额已满，请先停止跟踪或退出比赛"
+	case 46015:
+		p.HTTP = 409
+		p.message = "账户状态已变化，请刷新后操作"
+	case 46016:
+		p.HTTP = 409
+		p.message = "同名同赛期赛事已存在，请查看排期"
+	case 46017:
+		p.message = "请填写赛事名称"
+	case 46018:
+		p.message = "请选择两个不同的未来日期，结束日须晚于开始日"
+	case 46019:
+		p.message = "起止日期必须为交易日"
+	case 46020:
+		p.message = "开赛前须预留至少 48 小时报名"
 	case 46013:
 		p.HTTP = 409
 		p.message = "提交内容已变化，请重新预览"
