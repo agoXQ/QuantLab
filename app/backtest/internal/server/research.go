@@ -225,7 +225,8 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 	if cov.TradingDigest != "" {
 		j.Config.ComparisonProof = comparisonProof(j, cov.TradingDigest, q.Start)
 	}
-	if reason == "" && j.Config.SettlementVersion == "cash_v1" && !hasOpeningProof(j.Config.Sessions) {
+	sampled := mode == "research" && j.Config.Sample != nil
+	if reason == "" && j.Config.SettlementVersion == "cash_v1" && !hasOpeningProof(j.Config.Sessions, sampled) {
 		reason = "OPENING_EVIDENCE_MISSING"
 	}
 	if reason == "CALENDAR_GAP" && j.Config.RequiredBars > 0 && j.Config.LookbackBars > j.Config.RequiredBars {
@@ -285,12 +286,8 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		}
 		if o := s.Opening; o != nil {
 			summary["opening_limits"] = openingSummary(o)
-			if mode == "research" && j.Config.Sample != nil {
-				if o.Effective != nil {
-					summary["effective_opening_limits"] = o.Effective
-				} else {
-					summary["effective_opening_limits"] = replaydata.OpeningCounts{Checked: o.Checked, Unknown: o.Unknown, Up: o.Up, Down: o.Down}
-				}
+			if sampled {
+				summary["effective_opening_limits"] = openingCounts(o, sampled)
 			}
 		}
 		summary["verified_halt_days"] = s.Count()
@@ -301,7 +298,7 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		summary["index_warning"] = svc.IndexWarning
 		summary["index_reconstruction"] = job.IndexSummary(r.IndexEvidence)
 	}
-	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment)
+	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment, sampled)
 	publicConfig.Sample = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig

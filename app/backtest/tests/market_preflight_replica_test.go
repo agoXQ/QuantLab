@@ -25,6 +25,7 @@ func TestMarketPreflightReplica(t *testing.T) {
 	t.Setenv("MCP_SAVE_SECRET", strings.Repeat("m", 32))
 	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("s", 32))
 	t.Setenv("QL_HISTORY_SHA", "")
+	t.Setenv("QL_RETIRED_SHA", "")
 	t.Setenv("REPLAY_WORKLOAD", "synthetic")
 	db, err := sql.Open("postgres", os.Getenv("MCP_TEST_DSN"))
 	check(t, err)
@@ -81,7 +82,12 @@ func TestMarketPreflightReplica(t *testing.T) {
 		}
 		cov, _ := r["coverage"].(benchJSON)
 		t.Log(mode, time.Since(start), r["reason"], r["can_submit"], r["universe_count"], r["excluded_count"], cov["warmup_start"], cov["sessions"], cov["missing"], cov["unlisted"], cov["suspended"], r["opening_limits"], r["effective_opening_limits"])
-		if cov["suspended"] != float64(2308) || cov["missing"] != float64(3061) || cov["unlisted"] != float64(165166) || cov["warmup_start"] != "2023-10-09" || cov["sessions"] != float64(716) {
+		wantMissing, wantUnlisted := 3061, 165166
+		if mode == "strict" {
+			// The research rollout leaves the prior strict listing boundaries in place.
+			wantMissing, wantUnlisted = 68720, 99507
+		}
+		if cov["suspended"] != float64(2308) || cov["missing"] != float64(wantMissing) || cov["unlisted"] != float64(wantUnlisted) || cov["warmup_start"] != "2023-10-09" || cov["sessions"] != float64(716) {
 			t.Error("unexpected coverage totals", cov)
 		}
 		if mode == "strict" {

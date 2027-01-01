@@ -2,15 +2,20 @@ package server
 
 import "github.com/agoXQ/QuantLab/pkg/replaydata"
 
-// An absent proof or a retained bar without limits must block settlement.
-func hasOpeningProof(s *replaydata.Sessions) bool {
+// Only a filtered research sample may rely on the retained counts.
+func openingCounts(o *replaydata.Opening, sampled bool) replaydata.OpeningCounts {
+	if sampled && o.Effective != nil {
+		return *o.Effective
+	}
+	return replaydata.OpeningCounts{Checked: o.Checked, Unknown: o.Unknown, Up: o.Up, Down: o.Down}
+}
+
+func hasOpeningProof(s *replaydata.Sessions, sampled bool) bool {
 	if s == nil || s.Opening == nil {
 		return false
 	}
-	if e := s.Opening.Effective; e != nil {
-		return e.Checked > 0 && e.Unknown == 0
-	}
-	return s.Opening.Checked > 0 && s.Opening.Unknown == 0
+	counts := openingCounts(s.Opening, sampled)
+	return counts.Checked > 0 && counts.Unknown == 0
 }
 
 func openingSummary(o *replaydata.Opening) fields {
@@ -25,11 +30,11 @@ func openingFields(o *replaydata.Opening, digest string) fields {
 }
 
 // Describe evidence available for this snapshot, including older runs without limits.
-func marketWarnings(s *replaydata.Sessions, adjustment string) []string {
+func marketWarnings(s *replaydata.Sessions, adjustment string, sampled bool) []string {
 	warnings := []string{"停牌仅按已核实记录处理，未核实的行情缺口不能推定为停牌。"}
 	if s == nil || s.Opening == nil || s.Opening.Checked == 0 {
 		warnings = append(warnings, "未记录有效的历史开盘限价证据，无法确认涨跌停限制覆盖。")
-	} else if !hasOpeningProof(s) {
+	} else if !hasOpeningProof(s, sampled) {
 		warnings = append(warnings, "部分证券日没有可靠限价，未核实日不推定涨跌停，可能高估成交。")
 	}
 	if adjustment == "none" {

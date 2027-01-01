@@ -46,6 +46,12 @@ func Prepare(ctx context.Context, db *sql.DB, view *sql.Tx, q *mp.CoverageReques
 		return nil, e
 	}
 	p := &Prepared{raw: raw, staging: replaymetrics.Staging(ctx), view: view, start: q.Start, end: q.End, version: q.DataVersion, strict: strict}
+	// Roll out the new session evidence to research only. Strict MCP,
+	// web and automatic jobs keep the pre-rollout mapping. Rechecks use
+	// the version signed with the original input, outside Prepare.
+	if strict {
+		ctx = market.WithFrozenVenues(ctx, nil)
+	}
 	p.Coverage, e = market.PreviewWithRows(ctx, db, view, q, strict, raw)
 	if e == nil {
 		e = raw.finish()

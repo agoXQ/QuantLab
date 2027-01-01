@@ -4,7 +4,10 @@ import (
 	"encoding/json"
 	"testing"
 
+	job "github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/report"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/pkg/replaydata"
 )
 
 func TestEffectiveLimits(t *testing.T) {
@@ -67,5 +70,57 @@ func TestEffectiveLimits(t *testing.T) {
 	seed("delete from market_bar where trade_date='2024-03-01'")
 	if r = preview(); r.Reason != "NO_COMPLETE_SAMPLE" {
 		t.Fatal("empty sample", r.Reason)
+	}
+}
+
+// New strict and research requests can share a batch, but only research
+// should use the new three-exchange evidence during the first rollout.
+func TestResearchRollout(t *testing.T) {
+	s, _, seed, q := newBatchFixture(t)
+	seed(`update security set exchange='BSE',stock_code='920001';
+ update market_bar set stock_code='920001';
+ create or replace view market_ingest.daily_revision_row as select r.id revision_id,s.stock_code||'.BJ' object_code,
+ jsonb_build_object('ts_code',s.stock_code||'.BJ','trade_date',to_char(r.trade_date,'YYYYMMDD'),'up_limit',12,'down_limit',8) payload
+ from market_ingest.daily_revision r cross join security s`)
+	strict, research := "strict", "research"
+	items := q.Items[:3]
+	for _, item := range items {
+		item.Preview.Universe = []string{"920001"}
+	}
+	items[1].Preview.RunOptions = &pb.ResearchRunOptions{Version: 1, DataQualityMode: &research}
+	items[2].Preview.RunOptions = &pb.ResearchRunOptions{Version: 1, DataQualityMode: &strict}
+	for _, order := range [][]*pb.PreflightItem{items, {items[1], items[2], items[0]}} {
+		results, _ := collectBatch(t, s, order)
+		for _, item := range order {
+			r := results[item.Slot]
+			if item == items[1] {
+				if r.Reason != "" || r.PreviewId == "" {
+					t.Fatal("research failed", r.Reason)
+				}
+			} else if r.Reason != "OPENING_EVIDENCE_MISSING" || r.PreviewId != "" {
+				t.Errorf("strict unexpectedly used research evidence, slot=%d reason=%q", item.Slot, r.Reason)
+			}
+		}
+	}
+}
+
+// Older reports contain only the original pool aggregate. Do not relabel
+// it as a measurement of the retained sample.
+func TestReportOpeningScope(t *testing.T) {
+	cfg := job.DefaultConfig()
+	cfg.Sample = &job.SampleSelection{RequestedCount: 2, Excluded: []string{"000002"}}
+	o := &replaydata.Opening{Checked: 20}
+	cfg.Sessions = &replaydata.Sessions{Opening: o}
+	e := &evidence{j: &job.BacktestJob{Config: cfg}, report: &report.PerformanceReport{}, complete: true, engine: engine}
+	if c := e.summary()["config"].(fields); c["effective_opening_limits"] != nil {
+		t.Fatal("legacy report invented effective counts")
+	}
+	o.Effective = &replaydata.OpeningCounts{Checked: 12}
+	if c := e.summary()["config"].(fields); c["effective_opening_limits"] == nil {
+		t.Fatal("missing retained counts")
+	}
+	e.j.Config.Sample = nil
+	if c := e.summary()["config"].(fields); c["effective_opening_limits"] != nil {
+		t.Fatal("strict report included sample evidence")
 	}
 }
