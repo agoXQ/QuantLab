@@ -1,0 +1,128 @@
+package forward
+
+import (
+	"database/sql"
+	"errors"
+	"fmt"
+	"maps"
+	"sync"
+	"testing"
+	"time"
+)
+
+func TestAcceptancePublish(t *testing.T) {
+	s, _ := fixture(t)
+	setCalendar(t, s, nil)
+	execSQL(t, s, "insert into forward_contest_admins values(7,true),(8,true)")
+	p := M{"title": "合规挑战赛", "start_date": "2026-12-21", "end_date": "2026-12-31"}
+	gap := "2026-12-23"
+	setCalendar(t, s, &gap)
+	if _, e := s.Call(ctx, 7, "preview_season", "", p); e == nil {
+		t.Fatal("calendar hole")
+	}
+	gap = ""
+	v := mustCall(t, s, "preview_season", "", p)
+	q := maps.Clone(p)
+	q["digest"] = v["digest"]
+	for _, d := range []M{{"start_date": "2026-12-31"}, {"end_date": "2026-12-18"}, {"capital": "1000000"}, {"end_date": "2026-12-26"}, {"title": "  "}, {"start_date": "2026-12-19"}} {
+		test := maps.Clone(p)
+		maps.Copy(test, d)
+		if _, e := s.Call(ctx, 7, "preview_season", "", test); e == nil {
+			t.Fatal("bad preview", d)
+		}
+		test["digest"] = v["digest"]
+		if _, e := s.Call(ctx, 7, "create_season", "reject", test); e == nil {
+			t.Fatal("bad confirmation", d)
+		}
+	}
+	execSQL(t, s, "alter table forward_season_audit add constraint rollback_probe check (false)")
+	if _, e := s.Call(ctx, 7, "create_season", "manual", q); e == nil {
+		t.Fatal("audit rollback")
+	}
+	if mustCall(t, s, "season_request", "manual", nil)["committed"] != false || len(mustCall(t, s, "admin_seasons", "", nil)["items"].([]any)) != 0 {
+		t.Fatal("partial publication")
+	}
+	execSQL(t, s, "alter table forward_season_audit drop constraint rollback_probe")
+	var wg sync.WaitGroup
+	for i := range 12 {
+		wg.Go(func() {
+			if i%2 == 0 {
+				if e := s.Schedule(ctx); e != nil {
+					t.Error(e)
+				}
+			} else {
+				if a, e := s.Call(ctx, 7, "create_season", "manual", q); e != nil || a["capital"] != "1000000.00" {
+					t.Error(e, a)
+				}
+			}
+		})
+	}
+	wg.Wait()
+	// Workers that lose SKIP LOCKED yield until the next tick (TD runtime cadence).
+	var first int
+	if e := s.DB.QueryRow("select count(*) from forward_seasons").Scan(&first); e != nil || first > 3 {
+		t.Fatal(first, e)
+	}
+	t.Log("seasons before retry", first)
+	at := s.Now().Add(time.Minute)
+	s.Now = func() time.Time { return at }
+	if e := s.Schedule(ctx); e != nil {
+		t.Fatal(e)
+	}
+	var n, a int
+	if e := s.DB.QueryRow("select count(*),(select count(*) from forward_season_audit) from forward_seasons").Scan(&n, &a); e != nil || n != 3 || a != 1 {
+		t.Fatal(n, a, e)
+	}
+	if _, e := s.Call(ctx, 7, "preview_season", "", p); !errors.Is(e, Conflict) {
+		t.Fatal("duplicate", e)
+	}
+	ack, e := s.Call(ctx, 8, "season_request", "manual", nil)
+	if e != nil || ack["committed"] != false {
+		t.Fatal("foreign publication", ack, e)
+	}
+	execSQL(t, s, "update forward_contest_admins set enabled=false")
+	for _, op := range []string{"admin_seasons", "preview_season", "create_season", "season_request"} {
+		if _, e := s.Call(ctx, 7, op, "manual", q); !errors.Is(e, Forbidden) {
+			t.Fatal(op, e)
+		}
+	}
+}
+func TestAcceptanceDeadline(t *testing.T) {
+	s, _ := fixture(t)
+	setCalendar(t, s, nil)
+	if e := s.Schedule(ctx); e != nil {
+		t.Fatal(e)
+	}
+	event := mustCall(t, s, "seasons", "", nil)["items"].([]any)[1].(M)
+	closeAt := deadline(event["start_date"].(string))
+	s.Now = func() time.Time { return closeAt.Add(-time.Second) }
+	p := M{"mode": "contest", "season_id": event["season_id"], "strategy_id": "1", "version_id": "2", "nickname": "n", "display_name": "d", "public_consent": true}
+	p["digest"] = mustCall(t, s, "preview", "", p)["digest"]
+	s.Now = func() time.Time { return closeAt }
+	if _, e := s.Call(ctx, 7, "create", "late", p); e == nil {
+		t.Fatal("signed at deadline")
+	}
+	if len(mustCall(t, s, "list", "", nil)["items"].([]any)) != 0 {
+		t.Fatal("late account")
+	}
+}
+func TestAcceptanceOwner(t *testing.T) {
+	s, _ := fixture(t)
+	seedAccounts(t, s, 11)
+	execSQL(t, s, "update forward_accounts set status='scheduled' where id<4;update forward_accounts set blocked='pending' where id=9")
+	for _, op := range []string{"detail", "orders", "daily", "stop", "remove"} {
+		for i := 1; i <= 11; i++ {
+			if _, e := s.Call(ctx, 8, op, fmt.Sprint(i), M{"account_id": fmt.Sprint(i)}); !errors.Is(e, sql.ErrNoRows) {
+				t.Fatal("authorization", op, e)
+			}
+		}
+	}
+	if v := mustCall(t, s, "list", "", M{"group": "tracking", "limit": "1"}); v["quota"].(M)["used"] != 11 || len(v["items"].([]any)) != 1 {
+		t.Fatal(v)
+	}
+	for _, q := range []M{{"group": "other"}, {"group": "stopped", "cursor": "-1"}, {"group": "tracking", "limit": "101"}} {
+		if _, e := s.Call(ctx, 7, "list", "", q); e == nil {
+			t.Fatal("bad page", q)
+		}
+	}
+}

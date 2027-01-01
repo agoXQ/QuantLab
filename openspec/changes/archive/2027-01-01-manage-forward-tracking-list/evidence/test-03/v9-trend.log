@@ -1,0 +1,126 @@
+Fri Jan  1 21:38:54 CST 2027
+=== RUN   TestIndexCoverageBySymbol
+--- PASS: TestIndexCoverageBySymbol (0.33s)
+=== RUN   TestBenchmarkRejectsUntrustedCloses
+--- PASS: TestBenchmarkRejectsUntrustedCloses (0.26s)
+=== RUN   TestBenchmarkRange
+    benchmark_test.go:124: 0 2.753416ms
+    benchmark_test.go:124: 1 1.549625ms
+    benchmark_test.go:124: 242 2.906292ms
+    benchmark_test.go:135: Nested Loop  (cost=8.88..2017.51 rows=1 width=41) (actual time=0.101..1.293 rows=242 loops=1)
+    benchmark_test.go:135:   Buffers: shared hit=1458
+    benchmark_test.go:135:   ->  Nested Loop  (cost=0.56..1995.03 rows=233 width=17) (actual time=0.078..0.649 rows=242 loops=1)
+    benchmark_test.go:135:         Buffers: shared hit=732
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..54.73 rows=233 width=9) (actual time=0.064..0.129 rows=242 loops=1)
+    benchmark_test.go:135:               Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date >= '2021-01-01'::date) AND (trade_date <= '2021-08-30'::date) AND (ts_code = '000300.SH'::text))
+    benchmark_test.go:135:               Filter: ((close >= 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584124654) AND (close <= '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'::numeric))
+    benchmark_test.go:135:               Buffers: shared hit=6
+    benchmark_test.go:135:         ->  Subquery Scan on r  (cost=0.28..8.32 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:               Filter: ((NOT r.withdrawn) AND (r.revision_scope = 'full'::text))
+    benchmark_test.go:135:               Buffers: shared hit=726
+    benchmark_test.go:135:               ->  Limit  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:                     Buffers: shared hit=726
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:                           Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date = p.trade_date) AND (visible_at <= statement_timestamp()))
+    benchmark_test.go:135:                           Buffers: shared hit=726
+    benchmark_test.go:135:   ->  Memoize  (cost=8.33..8.35 rows=1 width=32) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:         Cache Key: p.close, r.id
+    benchmark_test.go:135:         Cache Mode: binary
+    benchmark_test.go:135:         Hits: 0  Misses: 242  Evictions: 0  Overflows: 0  Memory Usage: 28kB
+    benchmark_test.go:135:         Buffers: shared hit=726
+    benchmark_test.go:135:         ->  Subquery Scan on o  (cost=8.32..8.34 rows=1 width=32) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:               Filter: (p.close = o.price)
+    benchmark_test.go:135:               Buffers: shared hit=726
+    benchmark_test.go:135:               ->  Aggregate  (cost=8.32..8.33 rows=1 width=40) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:                     Filter: (count(*) = 1)
+    benchmark_test.go:135:                     Buffers: shared hit=726
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:                           Index Cond: ((revision_id = r.id) AND (object_code = '000300.SH'::text))
+    benchmark_test.go:135:                           Buffers: shared hit=726
+    benchmark_test.go:135: Planning:
+    benchmark_test.go:135:   Buffers: shared hit=1
+    benchmark_test.go:135: Planning Time: 0.222 ms
+    benchmark_test.go:135: Execution Time: 1.406 ms
+    benchmark_test.go:124: 1697 10.136125ms
+    benchmark_test.go:135: Nested Loop  (cost=8.88..14265.82 rows=8 width=41) (actual time=0.047..10.173 rows=1697 loops=1)
+    benchmark_test.go:135:   Buffers: shared hit=10214
+    benchmark_test.go:135:   ->  Nested Loop  (cost=0.56..14206.93 rows=1687 width=17) (actual time=0.033..4.833 rows=1697 loops=1)
+    benchmark_test.go:135:         Buffers: shared hit=5123
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..158.44 rows=1687 width=9) (actual time=0.023..0.693 rows=1697 loops=1)
+    benchmark_test.go:135:               Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date >= '2021-01-01'::date) AND (trade_date <= '2025-08-24'::date) AND (ts_code = '000300.SH'::text))
+    benchmark_test.go:135:               Filter: ((close >= 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584124654) AND (close <= '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'::numeric))
+    benchmark_test.go:135:               Buffers: shared hit=32
+    benchmark_test.go:135:         ->  Subquery Scan on r  (cost=0.28..8.32 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:               Filter: ((NOT r.withdrawn) AND (r.revision_scope = 'full'::text))
+    benchmark_test.go:135:               Buffers: shared hit=5091
+    benchmark_test.go:135:               ->  Limit  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:                     Buffers: shared hit=5091
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:                           Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date = p.trade_date) AND (visible_at <= statement_timestamp()))
+    benchmark_test.go:135:                           Buffers: shared hit=5091
+    benchmark_test.go:135:   ->  Memoize  (cost=8.33..8.35 rows=1 width=32) (actual time=0.003..0.003 rows=1 loops=1697)
+    benchmark_test.go:135:         Cache Key: p.close, r.id
+    benchmark_test.go:135:         Cache Mode: binary
+    benchmark_test.go:135:         Hits: 0  Misses: 1697  Evictions: 0  Overflows: 0  Memory Usage: 194kB
+    benchmark_test.go:135:         Buffers: shared hit=5091
+    benchmark_test.go:135:         ->  Subquery Scan on o  (cost=8.32..8.34 rows=1 width=32) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:               Filter: (p.close = o.price)
+    benchmark_test.go:135:               Buffers: shared hit=5091
+    benchmark_test.go:135:               ->  Aggregate  (cost=8.32..8.33 rows=1 width=40) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:                     Filter: (count(*) = 1)
+    benchmark_test.go:135:                     Buffers: shared hit=5091
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:                           Index Cond: ((revision_id = r.id) AND (object_code = '000300.SH'::text))
+    benchmark_test.go:135:                           Buffers: shared hit=5091
+    benchmark_test.go:135: Planning:
+    benchmark_test.go:135:   Buffers: shared hit=1
+    benchmark_test.go:135: Planning Time: 0.217 ms
+    benchmark_test.go:135: Execution Time: 10.376 ms
+--- PASS: TestBenchmarkRange (0.26s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	1.497s
+=== RUN   TestTrendService
+--- PASS: TestTrendService (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/logic	1.112s
+=== RUN   TestTrendRouteAuth
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestGet-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCancel-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/hide --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestHide-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/retry --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestRetry-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/compare/:candidate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestComparison-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/report --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestReport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/benchmark --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestBenchmark-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestOrders-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/trades --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestTrades-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/positions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestPositions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/explanations --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestExplanations-fm (2 handlers)
+--- PASS: TestTrendRouteAuth (0.00s)
+=== RUN   TestTrendGatewayContract
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests         --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestGet-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/backtests/:id     --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestCancel-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/hide --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestHide-fm (2 handlers)
+[GIN-debug] POST   /api/v1/backtests/:id/retry --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestRetry-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/compare/:candidate --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestComparison-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/report --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestReport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/benchmark --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestBenchmark-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestOrders-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/trades --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestTrades-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/positions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestPositions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/backtests/:id/explanations --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).backtestExplanations-fm (2 handlers)
+--- PASS: TestTrendGatewayContract (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.840s
+Fri Jan  1 21:39:06 CST 2027

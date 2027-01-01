@@ -1,0 +1,197 @@
+package handler
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"sort"
+	"strconv"
+	"sync"
+	"testing"
+	"time"
+
+	st "github.com/agoXQ/QuantLab/app/strategy/pb"
+	"github.com/gin-gonic/gin"
+	_ "github.com/lib/pq"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/test/bufconn"
+
+	"github.com/agoXQ/QuantLab/app/backtest/application/forward"
+	"github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc"
+	"github.com/agoXQ/QuantLab/app/backtest/migrations"
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
+)
+
+func TestHTTPDistribution(t *testing.T) {
+	dsn := os.Getenv("FORWARD_TEST_DSN")
+	if dsn == "" {
+		t.Skip("dedicated PostgreSQL required")
+	}
+	u, e := url.Parse(dsn)
+	if e != nil || u.Hostname() != "127.0.0.1" {
+		t.Fatal("expected local test DB")
+	}
+	db, e := sql.Open("postgres", dsn)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	name := fmt.Sprintf("test_http_%d", time.Now().UnixNano())
+	if _, e = db.Exec("create schema " + name); e != nil {
+		t.Fatal(e)
+	}
+	defer db.Exec("drop schema " + name + " cascade")
+	query := u.Query()
+	query.Set("search_path", name)
+	u.RawQuery = query.Encode()
+	pool, e := sql.Open("postgres", u.String())
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer pool.Close()
+	if _, e = pool.Exec(migrations.Forward); e != nil {
+		t.Fatal(e)
+	}
+	t.Setenv("FORWARD_ENABLED", "true")
+	t.Setenv("FORWARD_RPC_SECRET", "forward-only-test-012345678901234567890")
+	s := &forward.Service{DB: pool, Resolver: versionSource{}, Days: func(_ context.Context, t time.Time) ([]time.Time, error) {
+		return []time.Time{t, t.AddDate(0, 0, 1), t.AddDate(0, 0, 2)}, nil
+	}}
+	s.CalendarRange = func(_ context.Context, from, to time.Time) (map[string]bool, error) {
+		days := map[string]bool{}
+		for d := from; !d.After(to); d = d.AddDate(0, 0, 1) {
+			days[d.Format(time.DateOnly)] = true
+		}
+		return days, nil
+	}
+	if _, e = pool.Exec("insert into forward_contest_admins values(71,true)"); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Schedule(context.Background()); e != nil {
+		t.Fatal(e)
+	}
+	l := bufconn.Listen(1 << 20)
+	defer l.Close()
+	rpc := grpc.NewServer()
+	defer rpc.Stop()
+	pb.RegisterForwardServiceServer(rpc, &forwardrpc.ForwardServer{Backend: s})
+	go rpc.Serve(l)
+	conn, e := grpc.NewClient("passthrough:///forward", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithContextDialer(func(context.Context, string) (net.Conn, error) { return l.Dial() }))
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer conn.Close()
+	client := pb.NewForwardServiceClient(conn)
+	if _, e = client.List(context.Background(), &pb.ForwardRequest{Operation: "list", Body: []byte("{}")}); e == nil {
+		t.Fatal("unsigned request")
+	}
+	r := gin.New()
+	r.Use(func(c *gin.Context) {
+		id, _ := strconv.ParseInt(c.GetHeader("X-Probe"), 10, 64)
+		c.Set("gateway_caller_id", id)
+	})
+	h := NewHandler(&svc.ServiceContext{User: contestUser{}, Forward: client, Strategy: &livePicker{strategyViewClient{strategy: &st.Strategy{Id: 1, AuthorId: 71, Title: "低估值趋势策略"}}}})
+	h.registerForward(r.Group("/api/v1"))
+	h.registerStrategies(r.Group("/api/v1"))
+
+	_, e = pool.Exec(`insert into forward_accounts(owner_id,strategy_id,version_id,version_no,title,mode,status,capital,first_close)
+ select uid,1,2,'v1','回归','private',case when uid=44 then 'stopped' else 'active' end,100000,now()
+ from (values (42,10),(43,11),(44,10000)) v(uid,n) cross join lateral generate_series(1,n) k;
+ insert into forward_daily select id,'2026-12-01'::date+i,100000,1,0,0 from forward_accounts cross join generate_series(0,2)i;
+ analyze forward_accounts; analyze forward_daily`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	srv := httptest.NewServer(r)
+	defer srv.Close()
+	hc := srv.Client()
+	hc.Timeout = 10 * time.Second
+	var mu sync.Mutex
+	for round := 1; round <= 3; round++ {
+		data := map[string][]int64{}
+		sample := func(uid int, mode string, legacy bool) {
+			url := srv.URL + "/api/v1/forward/accounts"
+			if !legacy {
+				if uid == 44 {
+					url += "?group=stopped"
+				} else {
+					url += "?group=tracking"
+				}
+			}
+			req, _ := http.NewRequest("GET", url, nil)
+			req.Header.Set("X-Probe", fmt.Sprint(uid))
+			start := time.Now()
+			resp, e := hc.Do(req)
+			if e != nil {
+				t.Error(e)
+				return
+			}
+			defer resp.Body.Close()
+			b, e := io.ReadAll(resp.Body)
+			us := time.Since(start).Microseconds()
+			if e != nil || resp.StatusCode != 200 {
+				t.Error(resp.StatusCode, e)
+				return
+			}
+			var got struct {
+				Data struct{ Items []struct{ Title string } }
+			}
+			n := []int{0, 10, 11, 10000}[uid-41]
+			if !legacy && uid == 44 {
+				n = 20
+			}
+			if e = json.Unmarshal(b, &got); e != nil || len(got.Data.Items) != n {
+				t.Error(uid, n, len(got.Data.Items), e)
+				return
+			}
+			for _, item := range got.Data.Items {
+				if item.Title != "回归" {
+					t.Error("foreign title")
+				}
+			}
+			key := fmt.Sprintf("%s/%d/legacy=%t", mode, uid, legacy)
+			if mode == "warm" {
+				fmt.Println(key, len(b), us)
+				return
+			}
+			mu.Lock()
+			data[key] = append(data[key], us)
+			mu.Unlock()
+		}
+		for uid := 41; uid <= 44; uid++ {
+			sample(uid, "warm", false)
+			sample(uid, "warm", true)
+		}
+		if t.Failed() {
+			return
+		}
+		start := time.Now()
+		for i := range 60 {
+			for _, legacy := range []bool{i%2 == 0, i%2 == 1} {
+				for uid := 41; uid <= 44; uid++ {
+					sample(uid, "single", legacy)
+				}
+				var wg sync.WaitGroup
+				for uid := 41; uid <= 44; uid++ {
+					wg.Go(func() { sample(uid, "multi", legacy) })
+				}
+				wg.Wait()
+			}
+			time.Sleep(time.Until(start.Add(time.Duration(i+1) * 5 * time.Second)))
+		}
+		fmt.Println("round", round, time.Since(start))
+		for k, v := range data {
+			sort.Slice(v, func(i, j int) bool { return v[i] < v[j] })
+			fmt.Printf("r%d %s n=%d p50us=%d p95us=%d maxus=%d\n", round, k, len(v), v[(len(v)-1)/2], v[(len(v)*95-1)/100], v[len(v)-1])
+		}
+	}
+}

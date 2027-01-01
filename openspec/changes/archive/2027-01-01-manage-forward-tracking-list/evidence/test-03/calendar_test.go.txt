@@ -1,0 +1,52 @@
+package forward
+
+import (
+	"context"
+	"os"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestAcceptanceCalendarReplay(t *testing.T) {
+	raw, err := os.ReadFile(os.Getenv("E") + "/calendar-days.tsv")
+	if err != nil {
+		t.Fatal(err)
+	}
+	days := map[string]bool{}
+	for i, line := range strings.Split(strings.TrimSpace(string(raw)), "\n") {
+		f := strings.Fields(line)
+		if len(f) != 2 || (f[1] != "t" && f[1] != "f") || f[0] != date(parseDay("2027-01-01").AddDate(0, 0, i)) {
+			t.Fatal(line)
+		}
+		days[f[0]] = f[1] == "t"
+	}
+	if len(days) != 90 {
+		t.Fatal(len(days))
+	}
+	for _, c := range [][2]string{{"01 21:30:00", "04"}, {"02 09:30:00", "04"}, {"02 09:30:01", "05"}} {
+		s, _ := fixture(t)
+		at, err := time.ParseInLocation("2006-01-02 15:04:05", "2027-01-"+c[0], zone)
+		if err != nil {
+			t.Fatal(err)
+		}
+		s.Now = func() time.Time { return at }
+		s.CalendarRange = func(context.Context, time.Time, time.Time) (map[string]bool, error) { return days, nil }
+		for range 2 {
+			if err := s.Schedule(ctx); err != nil {
+				t.Fatal(err)
+			}
+		}
+		items := mustCall(t, s, "seasons", "", nil)["items"].([]any)
+		if len(items) != 2 {
+			t.Fatal(len(items))
+		}
+		for i, exp := range [][2]string{{"2027-02-01", "2027-02-26"}, {"2027-01-" + c[1], "2027-01-29"}} {
+			r := items[i].(M)
+			if r["start_date"] != exp[0] || r["end_date"] != exp[1] || r["can_register"] != true || r["capital"] != "1000000.00" {
+				t.Fatal(r)
+			}
+			t.Log(at, exp, r["capital"], r["can_register"])
+		}
+	}
+}

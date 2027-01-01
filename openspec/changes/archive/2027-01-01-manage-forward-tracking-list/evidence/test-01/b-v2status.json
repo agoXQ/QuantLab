@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "c4e49443290cf80222bcc446f8daaf26d8737269",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "revision": "reset-d31ecca2-0101-01",
+    "mainProof": "evidence/test-01/freeze-observed.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/observed.log 对照 archive/2027-01-01-add-admin-password-reset-link/evidence/deploy-01/confirmed.log 和交付回执。线上进程及入口哈希相符，后端实装 d31ecca24af1397c0425de6a2261efa48165fc79 至 dev 只有 openspec 归档，按应用等价基线核算。"
+  }
+}

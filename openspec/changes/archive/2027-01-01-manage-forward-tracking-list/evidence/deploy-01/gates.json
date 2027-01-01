@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "change": "manage-forward-tracking-list",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "就用列表的形式吧，其他的保持不变，确认 PRD，进入 TD 阶段，完善一下技术方案和任务拆分。",
+      "scope": "67285ec33719142c6187344d09c8aa2ff01dab9afab27b227fc7ad850e700835"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-01",
+      "status": "approved",
+      "reference": "确认 TD 技术方案和任务拆分，进入 Coding 阶段，开始开发吧。",
+      "scope": "98669c11c0c9dc7b07385c6006b400a046daada7bb57ae0eadad0d500aa55a19"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "验收通过，进入 Deploy 阶段，开始部署上线吧。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "scope": "5972388c11e303604bd21e773246473cef24678a4b38087cfd30a942f2237c38",
+      "group": "d7c3ca6b5544e8de8fe712a320359c783d431bcacc06de72c3ea000a0b0b8bc1"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "验收通过，进入 Deploy 阶段，开始部署上线吧。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "scope": "405bb18868090c4641500b2b66e0ef3f5cdb19d9e16bc2f24f2b2b4640c9afb3",
+      "group": "149c5a8e4cd47af6675153926792c16536ababe0fa27057248ee2504dea444d2"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "1.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.4 项"
+    },
+    "1.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.5 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "2.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.4 项"
+    },
+    "2.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.5 项"
+    },
+    "2.6": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.6 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项"
+    },
+    "3.5": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.5 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.2 项"
+    }
+  },
+  "checks": {
+    "AC-10": "pass",
+    "AC-11": "pass",
+    "AC-12": "pass",
+    "AC-13": "pass",
+    "AC-14": "pass",
+    "AC-15": "pass",
+    "AC-16": "pass",
+    "AC-17": "pass",
+    "AC-18": "pass",
+    "AC-19": "pass"
+  },
+  "deliveries": {}
+}

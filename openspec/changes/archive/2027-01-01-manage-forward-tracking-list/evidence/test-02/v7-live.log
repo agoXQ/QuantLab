@@ -1,0 +1,186 @@
+Fri Jan  1 21:07:34 CST 2027
+=== RUN   TestForwardHTTP
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/remove --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func2 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/admin/seasons --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func3 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/admin/seasons/request --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func4 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/admin/seasons/preview --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func5 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/admin/seasons --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func6 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/preview   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func7 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func8 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func9 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func10 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/stop --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func11 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func12 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/daily --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func13 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func14 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/board --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func15 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/entries/:entry_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func16 (2 handlers)
+[GIN-debug] POST   /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/plan-support --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).planSupport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGet-fm (2 handlers)
+[GIN-debug] PUT    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyUpdate-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyDelete-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreateVersion-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyListVersions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyPublish-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/archive --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyArchive-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/fork --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyFork-fm (2 handlers)
+2027/01/01 21:07:51 forward manual actor=72 request=f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d result=forbidden
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=80.5µs result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=9.375µs result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=6.959µs result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=268.541µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=37.541µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=3.980417ms result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=20.584µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.833µs result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=17.75µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=9.417µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=5.3695ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=23.125µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=8.667µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.668ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=18.625µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.791µs result=failed
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=9.958µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=5.916µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=1.319416ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=5.901458ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=36.292µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=9.709µs result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=4.007916ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=4.344208ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=75.193209ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=23.376625ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=33.451ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=33.342375ms result=ok
+2027/01/01 21:07:51 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=333ns result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=2.713792ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=62.084µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=12.208µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=13.124ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=6.26125ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=105.1215ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=85.92325ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=22.453458ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=28.0715ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=375ns result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=54.33375ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=89.958µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=86.875µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=42.746917ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=9.506083ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=225.0605ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=18.218584ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=60.707416ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=127.411417ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=416ns result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=29.402667ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=687.25µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=176.041µs result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=14.566291ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=14.501625ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=41.701833ms result=ok
+2027/01/01 21:07:52 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=10.99375ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=12.436833ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=6.876333ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=417ns result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=12.961958ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=20.875µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=11.625µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=21.72525ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=46.431666ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=286.997959ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=10.164625ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=22.511458ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=20.824458ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=334ns result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=49.734291ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=25.375µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=11.125µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=25.631042ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=14.699625ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=189.369667ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=19.188209ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=15.629292ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=9.348208ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=416ns result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=4.353042ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=31.458µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=15.875µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=4.369375ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=19.690042ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=101.1505ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=5.451125ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=17.964666ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=3.792125ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=458ns result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=8.265208ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=21.375µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=34.5µs result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=15.378291ms result=ok
+2027/01/01 21:07:53 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=9.82725ms result=ok
+2027/01/01 21:07:54 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=194.542875ms result=ok
+2027/01/01 21:07:54 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=13.2835ms result=ok
+2027/01/01 21:07:54 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=8.933208ms result=ok
+2027/01/01 21:07:54 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=6.102042ms result=ok
+2027/01/01 21:07:54 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=375ns result=ok
+2027/01/01 21:08:00 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=16.384375ms result=ok
+2027/01/01 21:08:00 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=5.765584ms result=ok
+2027/01/01 21:08:00 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=58.971375ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=61.282791ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=399.708µs result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=20.625µs result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=90.967417ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=58.66875ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=146.331333ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=13.400375ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=16.402708ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=41.475125ms result=ok
+2027/01/01 21:08:01 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=583ns result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=7.417625ms result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=19.166µs result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=3.248583ms result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=44.385459ms result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=36.101292ms result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=13.959µs result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=33.612875ms result=ok
+2027/01/01 21:08:09 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=31.863875ms result=ok
+2027/01/01 21:08:10 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=199.087167ms result=ok
+2027/01/01 21:08:10 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=57.356166ms result=ok
+2027/01/01 21:08:10 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=86.186833ms result=ok
+2027/01/01 21:08:10 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=34.652667ms result=ok
+2027/01/01 21:08:10 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=917ns result=ok
+2027/01/01 21:08:11 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=10.434708ms result=ok
+2027/01/01 21:08:11 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=46.791µs result=ok
+2027/01/01 21:08:11 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=2.166625ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=28.449625ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=16.258625ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=18.917µs result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=11.103ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=4.948875ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=52.990916ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=10.167875ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=41.55575ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=7.967625ms result=ok
+2027/01/01 21:08:12 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=875ns result=ok
+    forward_integration_test.go:204: ✔ 浏览器经网关与 gRPC 在隔离数据库创建、读取及停止账户 (24497.23625ms)
+        ℹ tests 1
+        ℹ suites 0
+        ℹ pass 1
+        ℹ fail 0
+        ℹ cancelled 0
+        ℹ skipped 0
+        ℹ todo 0
+        ℹ duration_ms 24759.238375
+        
+--- PASS: TestForwardHTTP (29.07s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	30.469s
+Fri Jan  1 21:08:19 CST 2027

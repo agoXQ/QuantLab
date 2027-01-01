@@ -1,0 +1,128 @@
+{
+  "intent": {
+    "operationId": "merge-web-tracking-5861ea01-0101-02",
+    "op": "merge",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "c9283eb2e43114d67487d95575b071c947d0cf3568d548d3052ea3df17090e91",
+    "commit": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+    "members": [
+      "manage-forward-tracking-list"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "7269807aa4487def04df58217e592728908dcd11",
+      "commit": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+      "tree": "a7465455331c3ee5345062b2fcce894b9ae6ebb5",
+      "diff": "2c3755de46eab577d36d97ec2b07f546cddcbb935f74a4e43f4adfc145d9c2a3",
+      "sources": [
+        {
+          "change": "manage-forward-tracking-list",
+          "commit": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+          "proof": "evidence/test-03/f-v9diff.log 核对完整差异与评审摘要一致。复核主干走势功能及本项对回测服务初始化、网关、策略详情等共用路径的影响，复验管理入口、网关认证及原有行为，见 v9-regression.log。",
+          "disposition": "included",
+          "source": {
+            "change": "manage-forward-tracking-list",
+            "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+            "commit": "35279d8552c447a24ee7ea234f5dcdbbe405e79d",
+            "diff": "2c3755de46eab577d36d97ec2b07f546cddcbb935f74a4e43f4adfc145d9c2a3",
+            "generation": 1,
+            "review": "reviewed QuantLab-FE 1 35279d8552c447a24ee7ea234f5dcdbbe405e79d 2c3755de46eab577d36d97ec2b07f546cddcbb935f74a4e43f4adfc145d9c2a3 核对从 7259c8c1469c9649bce7efe3b765df0f7748489b 起的唯一提交和 11 个文件，完整差异与独立工作树 git diff --full-index --binary 一致，变更限定模拟盘、赛事管理入口和浏览器用例。"
+          },
+          "diff": "2c3755de46eab577d36d97ec2b07f546cddcbb935f74a4e43f4adfc145d9c2a3"
+        }
+      ],
+      "members": [
+        "manage-forward-tracking-list"
+      ],
+      "designs": {
+        "manage-forward-tracking-list": "98669c11c0c9dc7b07385c6006b400a046daada7bb57ae0eadad0d500aa55a19"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "merge",
+      "operationId": "merge-web-tracking-5861ea01-0101-02",
+      "permission": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。 仅允许按 M 快进 H，见 evidence/deploy-02/rights.log。"
+    },
+    "decisions": {
+      "manage-forward-tracking-list": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "reference": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。",
+          "status": "approved",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "scope": "968150ea51de57d4226363905ee533421e130ee7ca366b48349d2540f899f89d",
+          "group": "a20e9e5e50b23ad80633fa05bf92a107874138b7aa4bc7fd01644f53895f2fec"
+        }
+      }
+    },
+    "scopes": {
+      "manage-forward-tracking-list": {
+        "prepare-release": "968150ea51de57d4226363905ee533421e130ee7ca366b48349d2540f899f89d"
+      }
+    },
+    "groups": {
+      "prepare-release": "a20e9e5e50b23ad80633fa05bf92a107874138b7aa4bc7fd01644f53895f2fec"
+    },
+    "accepted": {
+      "releaseId": "c9283eb2e43114d67487d95575b071c947d0cf3568d548d3052ea3df17090e91",
+      "test": {
+        "run": "07d3ab93bd0242bb8b4fd80e243081ed",
+        "releaseId": "c9283eb2e43114d67487d95575b071c947d0cf3568d548d3052ea3df17090e91",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/validation/forward-0101-2130/f-test",
+        "commit": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+        "tree": "a7465455331c3ee5345062b2fcce894b9ae6ebb5"
+      },
+      "reports": {
+        "manage-forward-tracking-list": "d388454dcc5722fa9f691f62b7332386e7d6d627813871be57062578bf9573c1"
+      },
+      "facts": {
+        "testRun": "07d3ab93bd0242bb8b4fd80e243081ed",
+        "testCommand": "evidence/test-03/commands.md 前端测试 browser、viewport、boundary、frontend、boards、web-test、strategy 和后端联测 live",
+        "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+        "result": "pass",
+        "log": "evidence/test-03/v9-browser.log、v9-viewport.log、v9-boundary.log、v9-live.log、v9-build-web.log 和 test-report.md 其余日志",
+        "report": "test-report.md",
+        "checks": {
+          "manage-forward-tracking-list": {
+            "AC-10": "pass",
+            "AC-11": "pass",
+            "AC-12": "pass",
+            "AC-13": "pass",
+            "AC-14": "pass",
+            "AC-15": "pass",
+            "AC-16": "pass",
+            "AC-17": "pass",
+            "AC-18": "pass",
+            "AC-19": "pass"
+          }
+        }
+      }
+    },
+    "production": null,
+    "expectedBase": "7269807aa4487def04df58217e592728908dcd11",
+    "expectedRevision": "web-trend-7269807a-0101-01",
+    "previous": "7269807aa4487def04df58217e592728908dcd11",
+    "artifact": null
+  },
+  "outcome": {
+    "operationId": "merge-web-tracking-5861ea01-0101-02",
+    "status": "merged",
+    "commit": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+    "proof": "evidence/deploy-02/f-push.log 和 f-readback.log 已复核 dev 精确落点"
+  }
+}

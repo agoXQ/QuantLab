@@ -1,0 +1,55 @@
+Fri Jan  1 21:40:08 CST 2027
+three tags match detail, selection limit and notice OK
+quantlab_v1 screen and training OK
+tdx_daily_v1 screen and training OK
+invalid URL, slow old board, narrow long labels, next-page error and retry OK
+21 personal posts, account switch cancels deletion, explicit rejection, empty state, public origin OK
+keyboard and publish presets OK
+comment failure preserves draft, successful retry, board return OK
+pre-vote 5:3, lost response and failed read locked, 100% after recovery, K-line unavailable isolates vote OK
+anonymous voting and comments preserve origin and intent without posting OK
+quote zero state, dated vote, one-sided result, share and no raw counts OK
+Title opens chart, focus restored, 360px down vote 33.3% vs 66.7%, both cards updated, historical chart closed, no repeat
+
+> quantlab-fe@0.1.0 test:formula
+> node --test scripts/formula-availability.test.mjs
+
+✔ cached and locally saved retired expressions are not offered (2.666541ms)
+✔ OHLCV examples and outer Boolean combinations remain usable (2.802875ms)
+✔ formula editors expose the one supported execution profile without a selector (2.17625ms)
+✔ backtest completion excludes disabled entries and keeps historical clients compatible (0.930792ms)
+✔ restricted numbered completions have no implicit backtest parameter (0.31075ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 529.400167
+✔ 1.1 original examples, modified examples and equal entries stay distinct (33.431167ms)
+✔ 1.2 corrupt or inaccessible keys never cause initialization (3.918541ms)
+✔ 3.1 stale, ambiguous, cancelled or unsafe deletion cannot write (0.899708ms)
+✔ 3.2 only remove the requested ID, keep newer siblings and unknown fields (0.275709ms)
+✔ MA diagnostic keeps lexer byte offsets, editor offsets and visible columns distinct (1.123542ms)
+✔ untrusted or missing positions do not produce line numbers or an editor highlight (0.465541ms)
+✔ only the current user, source and latest run or history entry can restore (0.952167ms)
+✔ 3.2 editing clears execution errors, retains the read-only batch, and requires success to promote (7.109959ms)
+✔ 3.2 only effective conditions are compared (3.742792ms)
+✔ derive progress from the server stage, including last day and missing start (1.167208ms)
+✔ fee-inclusive lot limits respect minimum commission and cash boundary (0.24275ms)
+✔ late history cannot overwrite current bars or revive a cancelled order (2.330959ms)
+✔ both numeric and string terminal statuses finish training (0.40675ms)
+✔ current opening and historical closes use the preceding revealed bar, not pct_change (16.933ms)
+✔ zero index, gaps, invalid and missing closes never fabricate a change (0.309167ms)
+✔ temporary movement, pinned board and stage reset stay distinct (0.252875ms)
+✔ historical reads leave the current quote and fee-inclusive buy limits unchanged (0.234375ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 394.349
+Fri Jan  1 21:40:45 CST 2027

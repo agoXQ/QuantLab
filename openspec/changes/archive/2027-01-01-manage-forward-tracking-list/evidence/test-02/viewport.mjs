@@ -1,0 +1,33 @@
+// Run after the existing browser fixture, before the first scenario in forward-tracking.browser.mjs
+test("列表真实视口、保持上下文、停止取消与失败",async t=>{
+ const p=await fixture(t,'/forward')
+ const row=p.locator('.fw-row').first()
+ await row.waitFor()
+ let calls=0
+ await p.route('**/forward/accounts/*/stop',r=>{calls++;return r.fulfill({status:409,json:{code:46015,message:'状态冲突'}})})
+ for(const width of [320,360,375,390,414,540,768,820,945,1095,1366,1600]){
+ await p.setViewportSize({width,height:840})
+ await p.waitForTimeout(260)
+ const metrics=await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('.fw').clientWidth,...Array.from(document.querySelectorAll('.fw-row'),e=>e.scrollWidth-e.clientWidth)])
+ console.log(width,metrics.join(' '))
+ assert(metrics[0]<=width+1&&Math.max(...metrics.slice(2))<=1)
+ if([375,1095,1366].includes(width)) await p.screenshot({path:process.env.EVIDENCE+'/list-'+width+'.png'})
+ }
+ await row.getByRole("button",{name:"展开"}).click()
+ await p.setViewportSize({width:360,height:720})
+ await row.getByRole("button",{name:"停止跟踪"}).click()
+ const dialog=p.getByRole('dialog')
+ await dialog.getByRole('button',{name:/取\s*消/}).click()
+ assert.equal(calls,0)
+ await row.getByRole("button",{name:"停止跟踪"}).click()
+ await dialog.getByRole('button',{name:"确认停止"}).click()
+ await p.waitForTimeout(550)
+ assert.equal(calls,1)
+ assert.equal(await p.locator('.fw-row').count(),6)
+ await p.keyboard.press('Escape')
+ await p.getByRole('button',{name:/已停止/}).first().click()
+ await p.locator('#fw-row-6 .fw-row-main').click()
+ await p.getByRole('link',{name:'返回列表'}).click()
+ await p.locator('#fw-row-6').waitFor()
+ assert.match(p.url(),/group=stopped/)
+})

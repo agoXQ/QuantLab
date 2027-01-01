@@ -1,0 +1,74 @@
+2027-01-01T22:07:44+08:00 x86_64 Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 52738072576 17990631424  75% /
+/dev/vda2      73859022848 52738072576 17990631424  75% /
+64514 656005 1798810332 '/var/www/quantlab/current' -> '/var/www/quantlab/releases/web-trend-7269807a-0101-01'
+09c0992261c1cec5291194661d1cfa0954ae5eec983c0422f1ec446d22bcad1d  /var/www/quantlab/current/index.html
+466a180914ee037f177273e6592b6f03221d053920ca669c5db2ee28e4800c23  /opt/quantlab/backups/boards-c4e49443-0101-03/receipt.json
+backtest 3375231 NRestarts=0
+EnvironmentFiles=/opt/quantlab/.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-forward/common.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-forward/worker.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-mcp/backtest.env (ignore_errors=no)
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@backtest.service.d/forward.conf /etc/systemd/system/quantlab@backtest.service.d/mcp.conf /etc/systemd/system/quantlab@backtest.service.d/resources.conf /etc/systemd/system/quantlab@backtest.service.d/retired.conf /etc/systemd/system/quantlab@backtest.service.d/sustain.conf /etc/systemd/system/quantlab@backtest.service.d/zz-retired-v2.conf /etc/systemd/system/quantlab@backtest.service.d/zzz-retired-v3.conf /etc/systemd/system/quantlab@backtest.service.d/zzzz-retired-v4.conf
+a44c0786bceaa3876fbce8bf18eee607ce427992aba423e71a72d8e1b0e9c42d  /opt/quantlab/bin/backtest
+a44c0786bceaa3876fbce8bf18eee607ce427992aba423e71a72d8e1b0e9c42d  /proc/3375231/exe
+[b'FORWARD_ENABLED=true', b'FORWARD_WORKER_ENABLED=true']
+gateway 3375247 NRestarts=0
+EnvironmentFiles=/etc/quantlab/gateway.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab/sql-console/gateway.env (ignore_errors=no)
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf /etc/systemd/system/quantlab@gateway.service.d/zz-reset.conf /etc/systemd/system/quantlab@gateway.service.d/zz-sql.conf
+b96da092e2998280f8b4e6698f6e4ee225bbb540f730825f76becec5355beaa5  /opt/quantlab/bin/gateway
+b96da092e2998280f8b4e6698f6e4ee225bbb540f730825f76becec5355beaa5  /proc/3375247/exe
+[b'FORWARD_ENABLED=true']
+quantlab@backtest.service     loaded active running QuantLab production service backtest
+  quantlab@billing.service      loaded active running QuantLab production service billing
+  quantlab@community.service    loaded active running QuantLab production service community
+  quantlab@formula.service      loaded active running QuantLab production service formula
+  quantlab@gateway.service      loaded active running QuantLab production service gateway
+  quantlab@market.service       loaded active running QuantLab production service market
+  quantlab@notification.service loaded active running QuantLab production service notification
+  quantlab@portfolio.service    loaded active running QuantLab production service portfolio
+  quantlab@ranking.service      loaded active running QuantLab production service ranking
+  quantlab@strategy.service     loaded active running QuantLab production service strategy
+  quantlab@training.service     loaded active running QuantLab production service training
+  quantlab@user.service         loaded active running QuantLab production service user
+NEXT                        LEFT           LAST                        PASSED       UNIT                                  ACTIVATES
+Fri 2027-01-01 22:07:52 CST 6s left        Fri 2027-01-01 22:07:37 CST 8s ago       quantlab-backtests.timer              quantlab-backtests.service
+Fri 2027-01-01 22:08:00 CST 13s left       Fri 2027-01-01 22:06:01 CST 1min 44s ago quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Fri 2027-01-01 22:10:00 CST 2min 13s left  Fri 2027-01-01 22:05:01 CST 2min 44s ago quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Fri 2027-01-01 22:15:00 CST 7min left      Fri 2027-01-01 22:00:00 CST 7min ago     quantlab-market-breadth.timer         quantlab-market-breadth.service
+Fri 2027-01-01 23:00:42 CST 52min left     Thu 2026-12-31 23:00:36 CST 23h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Fri 2027-01-01 23:15:00 CST 1h 7min left   Thu 2026-12-31 23:15:01 CST 22h ago      quantlab-chart-daily.timer            quantlab-chart-daily.service
+Sat 2027-01-02 00:10:00 CST 2h 2min left   Fri 2027-01-01 00:10:01 CST 21h ago      quantlab-chart-history.timer          quantlab-chart-history.service
+Sat 2027-01-02 01:15:00 CST 3h 7min left   Fri 2027-01-01 01:15:01 CST 20h ago      quantlab-market-history.timer         quantlab-market-history.service
+Sat 2027-01-02 03:38:42 CST 5h 30min left  n/a                         n/a          quantlab-reset-maintenance.timer      quantlab-reset-maintenance.service
+Sat 2027-01-02 06:20:00 CST 8h left        Fri 2027-01-01 06:20:01 CST 15h ago      quantlab-forward-calendar.timer       quantlab-forward-calendar.service
+Sat 2027-01-02 15:00:00 CST 16h left       Fri 2027-01-01 15:00:01 CST 7h ago       quantlab-chart-repair.timer           quantlab-chart-repair.service
+Sat 2027-01-02 20:30:04 CST 22h left       Fri 2027-01-01 20:31:41 CST 1h 36min ago quantlab-market-sync.timer            quantlab-market-sync.service
+Sat 2027-01-02 21:40:31 CST 23h left       Fri 2027-01-01 21:40:50 CST 26min ago    quantlab-verified.timer               quantlab-verified.service
+Sun 2027-01-03 20:00:06 CST 1 day 21h left Sun 2026-12-27 20:01:56 CST 5 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+Mon 2027-01-04 20:45:00 CST 2 days left    Fri 2027-01-01 20:45:01 CST 1h 22min ago quantlab-market-backfill.timer        quantlab-market-backfill.service
+
+15 timers listed.
+
+database bytes 823393303
+accounts, in flight, contests, jobs, dispatch 11|0|0|0|0
+forward data forward_accounts|204800
+forward_boards|16384
+forward_daily|24576
+forward_entries|32768
+forward_events|65536
+forward_fills|65536
+forward_orders|73728
+forward_requests|32768
+forward_seasons|16384
+forward_snapshots|73728
+pending migration t|t
+health {"status":"ok"} {"status":"ok"}
+dashboard True
+nginx ['location ^~ /api/v1/admin/sql {', 'location ~ ^/api/v1/(admin/)?password-reset/ {', 'location /api/ {']
+market 59|34

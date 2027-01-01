@@ -1,0 +1,8 @@
++zsh:4> date
+Fri Jan  1 20:47:59 CST 2027
++zsh:5> go test '-count=1' '-overlay=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-01/http.json' '-vet=off' -timeout 22m -v ./app/gateway/interfaces/handler -run '^TestHTTPDistribution$'
+# github.com/agoXQ/QuantLab/app/gateway/interfaces/handler [github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.test]
+../../../../Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-01/http_test.go.txt:21:2: "github.com/agoXQ/QuantLab/app/user/pb" imported as user and not used
+../../../../Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-01/http_test.go.txt:29:2: "github.com/agoXQ/QuantLab/app/backtest/domain/strategysync" imported and not used
+FAIL	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler [build failed]
+FAIL

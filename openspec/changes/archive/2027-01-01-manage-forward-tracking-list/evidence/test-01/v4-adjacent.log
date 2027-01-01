@@ -1,0 +1,34 @@
+Fri Jan  1 20:49:26 CST 2027
+=== RUN   TestBoardShared
+    boards_integration_test.go:34: requires isolated boards_test database
+--- SKIP: TestBoardShared (0.00s)
+=== RUN   TestBoardSources
+--- PASS: TestBoardSources (0.00s)
+=== RUN   TestBoardLegacyPrediction
+--- PASS: TestBoardLegacyPrediction (0.00s)
+=== RUN   TestBoardVerifyExecution
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /screen                   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.TestBoardVerifyExecution.func1 (2 handlers)
+--- PASS: TestBoardVerifyExecution (0.00s)
+=== RUN   TestBoardHTTP
+    boards_test.go:13: set COMMUNITY_TEST_DSN for isolated PostgreSQL tests
+--- SKIP: TestBoardHTTP (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestCommunityReactionsHTTP
+    community_reactions_test.go:76: set COMMUNITY_TEST_DSN for isolated PostgreSQL tests
+--- SKIP: TestCommunityReactionsHTTP (0.00s)
+=== RUN   TestCommunityReactionsBrowser
+    community_reactions_test.go:149: set COMMUNITY_TEST_FE to the frontend directory with Vite running
+--- SKIP: TestCommunityReactionsBrowser (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	0.736s
+=== RUN   TestBoardNames
+    authors_test.go:12: set COMMUNITY_TEST_DSN for isolated PostgreSQL tests
+--- SKIP: TestBoardNames (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/internal/server	1.501s
+Fri Jan  1 20:49:41 CST 2027

@@ -1,0 +1,169 @@
+package forward
+
+import (
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"os"
+	"sort"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+)
+
+const beforeSQL = `select json_build_object('items',coalesce(json_agg(v),'[]')) from (select id::text account_id,title,mode,status,version_id::text,version_no,first_close,capital::text from forward_accounts where owner_id=$1 order by id desc)v`
+
+func TestAcceptanceLoad(t *testing.T) {
+	s, _ := fixture(t)
+	s.DB.SetMaxIdleConns(12)
+	setCalendar(t, s, nil)
+	execSQL(t, s, `insert into forward_accounts(owner_id,strategy_id,version_id,version_no,title,mode,status,capital,first_close)
+ select uid,1,2,'v1','回归','private',case when uid=44 then 'stopped' else 'active' end,100000,now()
+ from (values (42,10),(43,11),(44,10000)) v(uid,n) cross join lateral generate_series(1,n) k;
+ insert into forward_daily select id,'2026-12-01'::date+i,100000,1,0,0 from forward_accounts cross join generate_series(0,2)i;
+ analyze forward_accounts; analyze forward_daily`)
+	const pageSQL = `select json_build_object('items',coalesce(json_agg(v order by v.account_id::bigint desc),'[]')) from
+(select a.id::text account_id,a.title,a.mode,a.status,a.version_id::text,a.version_no,a.first_close,a.capital::text,a.blocked blocked_reason,
+s.id::text season_id,s.title season_title,` + settlementSQL + ` settlement from
+(select * from forward_accounts where owner_id=$1 and removed_at is null and ` + stoppedStatus + ` and ($2::bigint=0 or id<$2) order by id desc limit $3)a
+left join forward_entries e on e.account_id=a.id left join forward_seasons s on s.id=e.season_id)v`
+	for _, q := range []string{beforeSQL, `select count(*) filter(where ` + trackingStatus + `),count(*) filter(where ` + stoppedStatus + `) from forward_accounts where owner_id=$1 and removed_at is null`, pageSQL} {
+		args := []any{44}
+		if q == pageSQL {
+			args = append(args, 0, 21)
+		}
+		r, e := s.DB.Query("explain (analyze,buffers) "+q, args...)
+		if e != nil {
+			t.Fatal(e)
+		}
+		for r.Next() {
+			var l string
+			if e = r.Scan(&l); e != nil {
+				t.Fatal(e)
+			}
+			fmt.Println(l)
+		}
+		r.Close()
+	}
+	sample := func(uid int64, old bool) (int64, int) {
+		now := time.Now()
+		if uid == 0 {
+			if e := s.Schedule(ctx); e != nil {
+				t.Error(e)
+			}
+			return time.Since(now).Microseconds(), 0
+		}
+		var m M
+		var err error
+		if old {
+			tx, e := s.DB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+			if e != nil {
+				t.Error(e)
+				return -1, 0
+			}
+			m, err = decode(tx.QueryRowContext(ctx, beforeSQL, uid))
+			if e := tx.Commit(); e != nil {
+				t.Error(e)
+			}
+		} else {
+			group := "tracking"
+			if uid == 44 {
+				group = "stopped"
+			}
+			m, err = s.Call(ctx, uid, "list", "", M{"group": group})
+		}
+		if err != nil {
+			t.Error(err)
+			return -1, 0
+		}
+		expected := []int{0, 10, 11, 10000}[uid-41]
+		if !old && uid == 44 {
+			expected = 20
+		}
+		if len(m["items"].([]any)) != expected {
+			t.Error("rows", uid)
+		}
+		b, e := json.Marshal(m)
+		if e != nil {
+			t.Error(e)
+		}
+		return time.Since(now).Microseconds(), len(b)
+	}
+	for u := int64(41); u <= 44; u++ {
+		for _, old := range []bool{true, false} {
+			us, b := sample(u, old)
+			fmt.Println("cold", u, old, us, b)
+			sample(u, old)
+		}
+	}
+	for _, u := range []int64{41, 42, 43, 44} {
+		execSQL(t, s, "select public.pg_stat_statements_reset()")
+		sample(u, false)
+		rows, e := s.DB.Query("select calls,query from public.pg_stat_statements where query like '%forward_accounts%' and query not like '%pg_stat_statements%'")
+		if e != nil {
+			t.Fatal(e)
+		}
+		n := 0
+		for rows.Next() {
+			var c int
+			var q string
+			if e := rows.Scan(&c, &q); e != nil {
+				t.Fatal(e)
+			}
+			n += c
+			fmt.Println("sql", u, c, strings.Fields(q)[0])
+		}
+		rows.Close()
+		if n != 2 {
+			t.Fatal("sql count", n)
+		}
+	}
+	loops := 60
+	rounds := 3
+	if os.Getenv("SMALL") != "" {
+		loops = 1
+		rounds = 1
+	}
+	for round := 1; round <= rounds; round++ {
+		start := time.Now()
+		data := map[string][]int64{}
+		var mu sync.Mutex
+		for i := 0; i < loops; i++ {
+			run := func(group string, u int64, old bool) {
+				us, _ := sample(u, old)
+				key := fmt.Sprintf("%s/%d/baseline=%t", group, u, old)
+				mu.Lock()
+				data[key] = append(data[key], us)
+				mu.Unlock()
+			}
+			for _, old := range []bool{i%2 == 0, i%2 != 0} {
+				for u := int64(41); u <= 44; u++ {
+					run("single", u, old)
+				}
+				var wg sync.WaitGroup
+				for u := int64(41); u <= 44; u++ {
+					wg.Go(func() { run("multi", u, old) })
+				}
+				if !old {
+					for range 3 {
+						wg.Go(func() { run("schedule", 0, false) })
+					}
+				}
+				wg.Wait()
+			}
+			var n int
+			if err := s.DB.QueryRow("select count(*) from forward_seasons").Scan(&n); err != nil || n != 2 {
+				t.Error("seasons", n, err)
+			}
+			if loops > 1 {
+				time.Sleep(time.Until(start.Add(time.Duration(i+1) * 5 * time.Second)))
+			}
+		}
+		fmt.Println("round", round, time.Since(start))
+		for k, v := range data {
+			sort.Slice(v, func(i, j int) bool { return v[i] < v[j] })
+			fmt.Printf("r%d %s n=%d p50us=%d p95us=%d maxus=%d\n", round, k, len(v), v[(len(v)-1)/2], v[(len(v)*95-1)/100], v[len(v)-1])
+		}
+	}
+}

@@ -1,0 +1,70 @@
+Fri Jan  1 21:05:13 CST 2027
+=== RUN   TestAcceptancePublish
+2027/01/01 21:05:24 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:25 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:25 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=invalid
+2027/01/01 21:05:25 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46019
+2027/01/01 21:05:25 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46017
+2027/01/01 21:05:25 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46020
+2027/01/01 21:05:25 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=unavailable
+    extra_acceptance_test.go:66: seasons before retry 2
+2027/01/01 21:05:25 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=forbidden
+--- PASS: TestAcceptancePublish (3.41s)
+=== RUN   TestAcceptanceDeadline
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=2.476375ms result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=16.333µs result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=596µs result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=6.055ms result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=2.529125ms result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=10.584µs result=ok
+2027/01/01 21:05:26 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=20.417µs result=failed
+--- PASS: TestAcceptanceDeadline (0.68s)
+=== RUN   TestAcceptanceOwner
+--- PASS: TestAcceptanceOwner (1.51s)
+=== RUN   TestAcceptancePublish
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=invalid
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46019
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46017
+2027/01/01 21:05:28 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46020
+2027/01/01 21:05:28 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=unavailable
+    extra_acceptance_test.go:66: seasons before retry 1
+2027/01/01 21:05:28 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=forbidden
+--- PASS: TestAcceptancePublish (0.87s)
+=== RUN   TestAcceptanceDeadline
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=3.828334ms result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=14.625µs result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=491.083µs result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=6.754208ms result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=6.221666ms result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=13.625µs result=ok
+2027/01/01 21:05:29 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=15µs result=failed
+--- PASS: TestAcceptanceDeadline (0.47s)
+=== RUN   TestAcceptanceOwner
+--- PASS: TestAcceptanceOwner (1.10s)
+=== RUN   TestAcceptancePublish
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=invalid
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46019
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46017
+2027/01/01 21:05:30 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46020
+2027/01/01 21:05:31 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=unavailable
+    extra_acceptance_test.go:66: seasons before retry 2
+2027/01/01 21:05:31 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=forbidden
+--- PASS: TestAcceptancePublish (1.33s)
+=== RUN   TestAcceptanceDeadline
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=1.311584ms result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=10.542µs result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=46.792µs result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=4.853375ms result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=2.065042ms result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=12.791µs result=ok
+2027/01/01 21:05:32 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=13.291µs result=failed
+--- PASS: TestAcceptanceDeadline (0.95s)
+=== RUN   TestAcceptanceOwner
+--- PASS: TestAcceptanceOwner (1.19s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	12.211s
+Fri Jan  1 21:05:33 CST 2027

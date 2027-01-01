@@ -1,0 +1,18 @@
+Fri Jan  1 20:48:48 CST 2027
+=== RUN   TestAttemptJournal
+--- PASS: TestAttemptJournal (0.17s)
+=== RUN   TestCombinedStoredConfig
+--- PASS: TestCombinedStoredConfig (0.00s)
+=== RUN   TestBacktestTelemetry
+--- PASS: TestBacktestTelemetry (0.43s)
+=== RUN   TestOrderedMigrationFiles
+--- PASS: TestOrderedMigrationFiles (0.00s)
+=== RUN   TestLargeSettlementReport
+--- PASS: TestLargeSettlementReport (0.46s)
+=== RUN   TestSettlementOutbox
+--- PASS: TestSettlementOutbox (0.48s)
+=== RUN   TestSettlementRoute
+--- PASS: TestSettlementRoute (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/migrations	1.781s
+Fri Jan  1 20:48:50 CST 2027

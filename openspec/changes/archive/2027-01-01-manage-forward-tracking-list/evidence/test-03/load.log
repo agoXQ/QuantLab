@@ -1,0 +1,135 @@
++zsh:4> date
+Fri Jan  1 21:38:11 CST 2027
++zsh:5> go test '-count=1' '-overlay=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-03/load.json' '-vet=off' -timeout 22m -v ./app/backtest/application/forward -run '^TestAcceptanceLoad$'
+=== RUN   TestAcceptanceLoad
+Aggregate  (cost=746.66..746.67 rows=1 width=32) (actual time=35.369..35.371 rows=1 loops=1)
+  Buffers: shared hit=230
+  ->  Subquery Scan on v  (cost=0.29..721.65 rows=10000 width=57) (actual time=0.031..9.089 rows=10000 loops=1)
+        Buffers: shared hit=230
+        ->  Index Scan Backward using forward_accounts_pkey on forward_accounts  (cost=0.29..621.65 rows=10000 width=137) (actual time=0.020..5.589 rows=10000 loops=1)
+              Filter: (owner_id = '44'::bigint)
+              Rows Removed by Filter: 21
+              Buffers: shared hit=230
+Planning:
+  Buffers: shared hit=86
+Planning Time: 0.794 ms
+Execution Time: 35.723 ms
+Aggregate  (cost=410.76..410.77 rows=1 width=16) (actual time=2.767..2.767 rows=1 loops=1)
+  Buffers: shared hit=173
+  ->  Seq Scan on forward_accounts  (cost=0.00..298.26 rows=10000 width=7) (actual time=0.009..1.498 rows=10000 loops=1)
+        Filter: ((removed_at IS NULL) AND (owner_id = '44'::bigint))
+        Rows Removed by Filter: 21
+        Buffers: shared hit=173
+Planning:
+  Buffers: shared hit=18
+Planning Time: 0.220 ms
+Execution Time: 2.791 ms
+Aggregate  (cost=142.04..142.05 rows=1 width=32) (actual time=0.630..0.635 rows=1 loops=1)
+  Buffers: shared hit=66
+  ->  Sort  (cost=25.87..25.92 rows=21 width=126) (actual time=0.150..0.157 rows=21 loops=1)
+        Sort Key: (((a.id)::text)::bigint) DESC
+        Sort Method: quicksort  Memory: 27kB
+        Buffers: shared hit=3
+        ->  Nested Loop Left Join  (cost=1.98..25.41 rows=21 width=126) (actual time=0.098..0.118 rows=21 loops=1)
+              Buffers: shared hit=3
+              ->  Hash Right Join  (cost=1.83..20.43 rows=21 width=94) (actual time=0.084..0.092 rows=21 loops=1)
+                    Hash Cond: (e.account_id = a.id)
+                    Buffers: shared hit=3
+                    ->  Seq Scan on forward_entries e  (cost=0.00..16.10 rows=610 width=16) (actual time=0.004..0.005 rows=0 loops=1)
+                    ->  Hash  (cost=1.57..1.57 rows=21 width=86) (actual time=0.045..0.047 rows=21 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                          Buffers: shared hit=3
+                          ->  Subquery Scan on a  (cost=0.29..1.57 rows=21 width=86) (actual time=0.020..0.034 rows=21 loops=1)
+                                Buffers: shared hit=3
+                                ->  Limit  (cost=0.29..1.36 rows=21 width=246) (actual time=0.019..0.029 rows=21 loops=1)
+                                      Buffers: shared hit=3
+                                      ->  Index Scan Backward using forward_accounts_pkey on forward_accounts  (cost=0.29..509.23 rows=9979 width=246) (actual time=0.018..0.026 rows=21 loops=1)
+                                            Filter: ((removed_at IS NULL) AND (owner_id = '44'::bigint) AND (status = ANY ('{stopped,withdrawn,finished}'::text[])))
+                                            Buffers: shared hit=3
+              ->  Index Scan using forward_seasons_pkey on forward_seasons s  (cost=0.15..0.24 rows=1 width=40) (actual time=0.000..0.000 rows=0 loops=21)
+                    Index Cond: (id = e.season_id)
+  SubPlan 1
+    ->  Limit  (cost=0.29..5.50 rows=1 width=36) (actual time=0.016..0.016 rows=1 loops=21)
+          Buffers: shared hit=63
+          ->  Index Scan Backward using forward_daily_pkey on forward_daily d  (cost=0.29..15.92 rows=3 width=36) (actual time=0.016..0.016 rows=1 loops=21)
+                Index Cond: (account_id = a.id)
+                Buffers: shared hit=63
+Planning:
+  Buffers: shared hit=141 read=5
+Planning Time: 2.017 ms
+Execution Time: 0.771 ms
+cold 41 true 6820 12
+cold 41 false 26787 97
+cold 42 true 7476 1772
+cold 42 false 8522 3789
+cold 43 true 10353 1958
+cold 43 false 10657 4168
+cold 44 true 154523 1798977
+cold 44 false 15196 7583
+sql 41 1 select
+sql 41 1 select
+sql 42 1 select
+sql 42 1 select
+sql 43 1 select
+sql 43 1 select
+sql 44 1 select
+sql 44 1 select
+round 1 5m0.002043958s
+r1 multi/41/baseline=false n=60 p50us=8517 p95us=79358 maxus=421401
+r1 multi/42/baseline=false n=60 p50us=9669 p95us=79779 maxus=421039
+r1 single/43/baseline=true n=60 p50us=3267 p95us=40430 maxus=51049
+r1 multi/41/baseline=true n=60 p50us=4244 p95us=58664 maxus=99807
+r1 single/41/baseline=false n=60 p50us=7398 p95us=69864 maxus=176136
+r1 multi/43/baseline=false n=60 p50us=8483 p95us=74055 maxus=412518
+r1 multi/44/baseline=false n=60 p50us=13056 p95us=74324 maxus=412621
+r1 single/42/baseline=true n=60 p50us=2972 p95us=36143 maxus=101593
+r1 multi/43/baseline=true n=60 p50us=4670 p95us=56247 maxus=99783
+r1 multi/42/baseline=true n=60 p50us=4717 p95us=57002 maxus=103882
+r1 single/42/baseline=false n=60 p50us=5930 p95us=59243 maxus=127416
+r1 single/44/baseline=false n=60 p50us=7735 p95us=46007 maxus=127716
+r1 schedule/0/baseline=false n=180 p50us=9222 p95us=101610 maxus=541954
+r1 single/41/baseline=true n=60 p50us=3802 p95us=38495 maxus=187881
+r1 single/44/baseline=true n=60 p50us=113022 p95us=364866 maxus=423708
+r1 multi/44/baseline=true n=60 p50us=90686 p95us=317841 maxus=474212
+r1 single/43/baseline=false n=60 p50us=5011 p95us=65480 maxus=118735
+round 2 5m0.001695167s
+r2 single/42/baseline=false n=60 p50us=1768 p95us=3557 maxus=4144
+r2 single/43/baseline=false n=60 p50us=1685 p95us=3027 maxus=3666
+r2 schedule/0/baseline=false n=180 p50us=2092 p95us=7136 maxus=13753
+r2 single/43/baseline=true n=60 p50us=979 p95us=2751 maxus=3472
+r2 multi/43/baseline=true n=60 p50us=2005 p95us=4528 maxus=5680
+r2 multi/41/baseline=false n=60 p50us=3362 p95us=5468 maxus=9661
+r2 multi/43/baseline=false n=60 p50us=3557 p95us=5736 maxus=9986
+r2 single/41/baseline=true n=60 p50us=1364 p95us=4608 maxus=6036
+r2 single/44/baseline=true n=60 p50us=50325 p95us=70419 maxus=78153
+r2 multi/41/baseline=true n=60 p50us=1911 p95us=4529 maxus=5687
+r2 multi/44/baseline=true n=60 p50us=39764 p95us=51530 maxus=55773
+r2 multi/42/baseline=false n=60 p50us=3677 p95us=5534 maxus=9795
+r2 single/42/baseline=true n=60 p50us=1027 p95us=2416 maxus=2774
+r2 multi/42/baseline=true n=60 p50us=1932 p95us=4518 maxus=5738
+r2 single/41/baseline=false n=60 p50us=2276 p95us=6252 maxus=7031
+r2 single/44/baseline=false n=60 p50us=2799 p95us=6535 maxus=10179
+r2 multi/44/baseline=false n=60 p50us=4629 p95us=7718 maxus=11011
+round 3 5m0.001051583s
+r3 multi/42/baseline=true n=60 p50us=2520 p95us=4837 maxus=262437
+r3 multi/41/baseline=true n=60 p50us=2394 p95us=4796 maxus=263329
+r3 multi/43/baseline=true n=60 p50us=2487 p95us=4800 maxus=265840
+r3 multi/43/baseline=false n=60 p50us=4394 p95us=6932 maxus=20337
+r3 single/42/baseline=false n=60 p50us=1867 p95us=3367 maxus=9366
+r3 single/44/baseline=false n=60 p50us=3242 p95us=6336 maxus=40248
+r3 single/41/baseline=true n=60 p50us=1253 p95us=4075 maxus=14773
+r3 single/42/baseline=true n=60 p50us=1070 p95us=3222 maxus=5393
+r3 single/43/baseline=true n=60 p50us=1028 p95us=2702 maxus=3684
+r3 single/41/baseline=false n=60 p50us=2721 p95us=5557 maxus=80461
+r3 single/43/baseline=false n=60 p50us=1905 p95us=3785 maxus=11444
+r3 multi/42/baseline=false n=60 p50us=4430 p95us=6458 maxus=19216
+r3 multi/41/baseline=false n=60 p50us=4125 p95us=6097 maxus=20007
+r3 multi/44/baseline=true n=60 p50us=41679 p95us=64451 maxus=378083
+r3 schedule/0/baseline=false n=180 p50us=2632 p95us=8832 maxus=28545
+r3 multi/44/baseline=false n=60 p50us=5456 p95us=8392 maxus=20816
+r3 single/44/baseline=true n=60 p50us=51432 p95us=70330 maxus=142805
+--- PASS: TestAcceptanceLoad (901.62s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	902.092s
++zsh:6> date
+Fri Jan  1 21:53:15 CST 2027

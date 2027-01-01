@@ -1,0 +1,26 @@
+84a352908d3a7437745ba2ed6a74434a02cc881a
+8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e  -
+ .env.example                                       |   4 +
+ api/backtest/v1/forward.proto                      |   5 +
+ .../application/forward/integration_test.go        |  12 +-
+ app/backtest/application/forward/preparation.go    |   2 +-
+ app/backtest/application/forward/read.go           |  10 +-
+ app/backtest/application/forward/schedule.go       | 421 +++++++++++++++++++++
+ app/backtest/application/forward/schedule_test.go  | 148 ++++++++
+ app/backtest/application/forward/season.go         | 113 +++++-
+ app/backtest/application/forward/service.go        |  51 ++-
+ app/backtest/application/forward/tracking.go       | 102 +++++
+ .../application/forward/tracking_recovery_test.go  |  93 +++++
+ app/backtest/application/forward/tracking_test.go  | 179 +++++++++
+ app/backtest/interfaces/forwardrpc/server.go       |  20 +-
+ app/backtest/internal/svc/forward.go               |  53 ++-
+ app/backtest/internal/svc/forward_test.go          |   8 +
+ app/backtest/migrations/0009_forward_tracking.sql  |  41 ++
+ app/backtest/migrations/embed.go                   |   7 +-
+ app/backtest/pb/forward.pb.go                      |  55 ++-
+ app/backtest/pb/forward_grpc.pb.go                 | 192 +++++++++-
+ app/gateway/interfaces/handler/forward.go          |  46 ++-
+ .../interfaces/handler/forward_integration_test.go |  52 ++-
+ app/gateway/interfaces/handler/forward_test.go     |   2 +-
+ pkg/forwardissue/issue.go                          |  17 +
+ 23 files changed, 1575 insertions(+), 58 deletions(-)

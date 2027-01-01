@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "base": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "revision": "web-boards-7d624ab0-0101-03",
+    "mainProof": "evidence/test-02/final.log 实测 origin dev",
+    "baseProof": "evidence/test-02/baseline.log 复核 466a1809 回执、运行文件与进程哈希、入口与 Web 链接。对照 archive/2027-01-01-add-community-boards/evidence/deploy-03/confirmed.log。后端实装 c4e49443，前端 7d624ab0。排除 openspec 后与主干应用完全相同。 交接复查见 evidence/test-02/final.log"
+  },
+  "verification": {
+    "testRun": "ee65f2a80eaa4805b2450eb04ef3b02d",
+    "buildRun": "3203ba2eb52b4480943a2b1d4b045ff0",
+    "testCommand": "evidence/test-02/commands.md 前端测试 browser、viewport、boundary、frontend、boards 和后端联测 live",
+    "buildCommand": "VITE_FORWARD_ENABLED=true npm run build\nnode --test scripts/forward-config.test.mjs scripts/forward-history.test.mjs scripts/forward-web.test.mjs\nfind dist -type f -print0|LC_ALL=C sort -z|xargs -0 shasum -a 256 >\"$E/dist.sha256\"\nshasum -a 256 \"$E/dist.sha256\" package-lock.json",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-02/v7-browser.log、v7-viewport.log、v7-boundary.log、v7-live.log、v7-build-web.log 和 test-report.md 其余日志",
+    "report": "test-report.md",
+    "checks": {
+      "manage-forward-tracking-list": {
+        "AC-10": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass",
+        "AC-15": "pass",
+        "AC-16": "pass",
+        "AC-17": "pass",
+        "AC-18": "pass",
+        "AC-19": "pass"
+      }
+    }
+  }
+}

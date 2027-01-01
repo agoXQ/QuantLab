@@ -1,0 +1,8 @@
+Fri Jan  1 20:49:48 CST 2027
+=== RUN   TestForwardHistoryMarketScale
+    forward_scale_test.go:121: symbols=5577 bars=1 elapsed=91.5135ms checkpoint=1015089
+    forward_scale_test.go:121: symbols=5577 bars=250 elapsed=4.281909625s checkpoint=1015089
+--- PASS: TestForwardHistoryMarketScale (31.61s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	32.368s
+Fri Jan  1 20:50:24 CST 2027

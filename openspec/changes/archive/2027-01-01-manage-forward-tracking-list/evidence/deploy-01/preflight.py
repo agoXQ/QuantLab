@@ -1,0 +1,23 @@
+import pathlib,subprocess as sp,os,datetime,hashlib,json
+def run(*a):return sp.check_output(a,text=True).strip()
+def sql(q,db='quantlab_backtest'):return run('docker','exec','-e','PGOPTIONS=-c default_transaction_read_only=on -c statement_timeout=6000 -c lock_timeout=1500','quantlab-production-postgresql-1','psql','-XqAt','-v','ON_ERROR_STOP=1','-U','quantlab','-d',db,'-c',q)
+print(run('date','-Iseconds'),run('uname','-m'),run('df','-B1','/opt/quantlab','/var/www/quantlab'))
+print(run('stat','-c','%d %i %Z %N','/var/www/quantlab/current'))
+print(run('sha256sum','/var/www/quantlab/current/index.html','/opt/quantlab/backups/boards-c4e49443-0101-03/receipt.json'))
+for s in ['backtest','gateway']:
+ u='quantlab@'+s
+ pid=run('systemctl','show','-p','MainPID','--value',u)
+ print(s,pid,run('systemctl','show','-p','DropInPaths,ActiveState,NRestarts,EnvironmentFiles,FragmentPath',u))
+ print(run('sha256sum','/opt/quantlab/bin/'+s,'/proc/'+pid+'/exe'))
+ print([v for v in pathlib.Path('/proc/'+pid+'/environ').read_bytes().split(b'\0') if v.split(b'=')[0] in [b'FORWARD_ENABLED',b'FORWARD_WORKER_ENABLED',b'FORWARD_MONTHLY_ENABLED']])
+print(run('systemctl','list-units','quantlab@*','--no-pager','--no-legend'))
+print(run('systemctl','list-timers','quantlab-*','--all','--no-pager'))
+print(run('nginx','-t'))
+print('database bytes',sql("select pg_database_size(current_database())"))
+print('accounts, in flight, contests, jobs, dispatch',sql("select count(*),count(*) filter(where lease_until>now()),(select count(*) from forward_seasons),(select count(*) from backtest_job where status in ('RUNNING','QUEUED','CREATED')),(select count(*) from backtest_dispatch where due is not null or lease_until>now()) from forward_accounts"))
+print('forward data',sql("select relname,pg_total_relation_size(oid) from pg_class where relnamespace='public'::regnamespace and relkind='r' and relname like 'forward_%' order by 1"))
+print('pending migration',sql("select to_regclass('forward_schedule_state') is null, to_regclass('forward_contest_admins') is null"))
+print('health',run('curl','-fsS','http://127.0.0.1:8000/healthz')[:75],run('curl','-fsS','http://127.0.0.1/healthz')[:75])
+print('dashboard', 'today_backtests' in json.loads(run('curl','-fsS','http://127.0.0.1/api/v1/dashboard/metrics'))['data'])
+print('nginx', [s.strip()[:120] for s in pathlib.Path('/etc/nginx/conf.d/quantlab.conf').read_text().splitlines() if 'location ' in s and any(x in s for x in ['api','forward','backtest','grpc'])][:18])
+print('market',sql("select count(distinct trade_date),count(*) filter(where is_open) from market_ingest.forward_calendar where source='daoshare' and exchange='SSE' and trade_date between '2027-01-01' and '2027-02-28'","quantlab_market_data"))

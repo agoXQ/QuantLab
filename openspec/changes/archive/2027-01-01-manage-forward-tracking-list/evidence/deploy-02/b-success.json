@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "tracking-715083be-0101-02",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "tracking-715083be-0101-02",
+    "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+    "artifact": "5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6",
+    "receipt": "/opt/quantlab/backups/tracking-715083be-0101-02/receipt.json SHA256 8eaeebe6140b3e2ce30ba2c725154bba565726c8d24b6cbf3851325a695f6b7f",
+    "proof": "evidence/deploy-02/execute.log 联合锁内备份恢复、迁移和部署验证，live-ui.md 已登录列表、详情、赛事与管理员只读核对，confirmed.log 独立核对两期、心跳、权限、运行摘要和临时路径。",
+    "smoke": {
+      "manage-forward-tracking-list": "pass"
+    }
+  }
+}

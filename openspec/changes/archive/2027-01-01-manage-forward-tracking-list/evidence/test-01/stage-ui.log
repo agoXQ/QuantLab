@@ -1,0 +1,49 @@
++zsh:4> date
+Fri Jan  1 20:44:53 CST 2027
++zsh:5> node '--input-type=module'
++zsh:5> sed '/^test(/,$d' scripts/forward-tracking.browser.mjs
++zsh:5> cat /Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-01/viewport.mjs
+320 320 296 0 0 0 0 0 0
+360 360 336 0 0 0 0 0 0
+375 375 351 0 0 0 0 0 0
+390 390 366 0 0 0 0 0 0
+414 414 390 0 0 0 0 0 0
+540 540 516 0 0 0 0 0 0
+768 768 744 0 0 0 0 0 0
+820 820 796 0 0 0 0 0 0
+945 945 689 0 0 0 0 0 0
+1095 1095 839 0 0 0 0 0 0
+1366 1366 1110 0 0 0 0 0 0
+1600 1600 1344 0 0 0 0 0 0
+✔ 列表真实视口、保持上下文、停止取消与失败 (5413.876083ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5437.497666
++zsh:6> node scripts/boards.browser.mjs
+fourth title bottom 665.421875
+boards interactions OK
++zsh:7> node scripts/password-reset.browser.mjs
+✔ 管理员精确查询，改输入立即清除目标 (1406.260667ms)
+✔ 复制失败可以重试一次，成功后收起 (1163.048166ms)
+✔ 手机预览不消费，输入纠错，响应丢失不重放 (234.582459ms)
+✔ 普通用户不能通过直达路由查询，页面不请求签发权限 (925.799917ms)
+✔ 其他账号打开链接不能看到目标，客户端没有提交入口 (130.799708ms)
+✔ 签发结果未知时清空目标，禁止自动补发 (1092.986459ms)
+✔ 查询无结果和服务失败均保留输入，反馈不同 (1077.502583ms)
+✔ 公开页换账号后丢弃旧表单，同页重开使用当前登录 (180.45775ms)
+✔ 关闭交付弹窗不能取回链接，取消撤销不提交 (1172.29ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7407.369209
++zsh:8> date
+Fri Jan  1 20:45:13 CST 2027

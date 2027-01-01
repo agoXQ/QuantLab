@@ -1,0 +1,89 @@
+package forward
+
+import (
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestAcceptanceSeasonReplay(t *testing.T) {
+	s, _ := fixture(t)
+	setCalendar(t, s, nil)
+	if e := s.Schedule(ctx); e != nil {
+		t.Fatal(e)
+	}
+	v := mustCall(t, s, "seasons", "", nil)["items"].([]any)
+	if len(v) != 2 || v[1].(M)["start_date"] != "2026-12-21" || v[1].(M)["end_date"] != "2026-12-31" {
+		t.Fatal(v)
+	}
+	execSQL(t, s, "insert into forward_contest_admins values(7,true)")
+	p := M{"title": "同期开赛", "start_date": "2026-12-21", "end_date": "2026-12-31"}
+	p["digest"] = mustCall(t, s, "preview_season", "", p)["digest"]
+	a := mustCall(t, s, "create_season", "parallel", p)
+	ids := []any{v[1].(M)["season_id"], a["season_id"]}
+	var records []M
+	for i, sid := range ids {
+		r := M{"mode": "contest", "season_id": sid, "strategy_id": "1", "version_id": "2", "nickname": "n", "display_name": fmt.Sprint("公开名", i), "public_consent": true}
+		account := create(t, s, r)
+		records = append(records, account)
+		item := mustCall(t, s, "detail", "", account)
+		if len(item["positions"].([]M)) != 0 || item["capital"] != "1000000.00" {
+			t.Fatal(item)
+		}
+	}
+	execSQL(t, s, "insert into forward_daily select id,'2026-12-21',1000000,1,0,0 from forward_accounts")
+	s.Now = func() time.Time { return time.Date(2026, 12, 21, 15, 0, 0, 0, zone) }
+	if e := s.publish(ctx); e != nil {
+		t.Fatal(e)
+	}
+	mustCall(t, s, "stop", "quit", records[0])
+	execSQL(t, s, "insert into forward_daily select id,'2026-12-31',1100000,1.1,100000,0 from forward_accounts where id=2; update forward_accounts set status='finished' where id=2")
+	s.Now = func() time.Time { return time.Date(2026, 12, 31, 15, 0, 0, 0, zone) }
+	if e := s.publish(ctx); e != nil {
+		t.Fatal(e)
+	}
+	for i, sid := range ids {
+		q := M{"season_id": sid}
+		b := mustCall(t, s, "board", "", q)
+		items := b["items"].([]any)
+		if len(items) != 1 || items[0].(M)["display_name"] != fmt.Sprint("公开名", i) {
+			t.Fatal("independent board", b)
+		}
+		q["entry_id"] = items[0].(M)["entry_id"]
+		entry := mustCall(t, s, "entry", "", q)
+		raw, _ := json.Marshal(entry)
+		for _, field := range []string{"strategy_id", "account_id", "owner_id", "version_id", "positions", "formula"} {
+			if strings.Contains(string(raw), field) {
+				t.Fatal(field)
+			}
+		}
+		if len(entry["curve"].([]any)) != i+1 {
+			t.Fatal(entry)
+		}
+		mustCall(t, s, "remove", fmt.Sprint(i), records[i])
+		if !reflect.DeepEqual(b, mustCall(t, s, "board", "", q)) || !reflect.DeepEqual(entry, mustCall(t, s, "entry", "", q)) {
+			t.Fatal("public data changed")
+		}
+		if _, e := s.Call(ctx, 7, "detail", "", records[i]); !errors.Is(e, sql.ErrNoRows) {
+			t.Fatal(e)
+		}
+	}
+	if len(mustCall(t, s, "list", "", nil)["items"].([]any)) != 0 {
+		t.Fatal("history")
+	}
+	s.Now = func() time.Time { return time.Date(2027, 5, 10, 9, 31, 0, 0, zone) }
+	for range 3 {
+		if e := s.Schedule(ctx); e != nil {
+			t.Fatal(e)
+		}
+	}
+	v = mustCall(t, s, "seasons", "", nil)["items"].([]any)
+	if len(v) != 5 || v[1].(M)["start_date"] != "2027-05-13" || v[0].(M)["start_date"] != "2027-06-01" {
+		t.Fatal("restart", v)
+	}
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+    "base": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+    "revision": "trend-c85d8002-0101-01",
+    "mainProof": "evidence/test-03/final.log 实测 origin dev",
+    "baseProof": "evidence/test-03/baseline.log 复核走势交付回执 03641967、运行文件与进程哈希、入口与 Web 链接。对照 archive/2027-01-01-link-strategy-trend-to-backtests/evidence/deploy-01/confirmed.log。后端实装 c85d8002，前端 7269807a。排除 openspec 后与主干应用完全相同。 交接复查见 evidence/test-03/final.log"
+  },
+  "verification": {
+    "testRun": "5c810ecfbc634522955ae2e5c78e34fa",
+    "buildRun": "a6697fc3c3e8405496690bd9d06cb961",
+    "testCommand": "evidence/test-03/commands.md 后端测试 unit、migrate、extra、flow、tick、live、race、scale、vet、load、http、community、neighbors、calendar、trend",
+    "buildCommand": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0\nfor svc in gateway backtest; do\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o \"../$svc\" \"./app/$svc\"\nfile \"../$svc\"\nshasum -a 256 \"../$svc\"\ndone\nshasum -a 256 go.mod go.sum\npython3 \"$E/pack.py\" b",
+    "dependencyLock": "go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110 go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+    "result": "pass",
+    "log": "evidence/test-03/v9-unit.log、v9-live.log、v9-build-go.log、load.log、http.log 和 test-report.md 其余日志",
+    "report": "test-report.md",
+    "checks": {
+      "manage-forward-tracking-list": {
+        "AC-10": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass",
+        "AC-15": "pass",
+        "AC-16": "pass",
+        "AC-17": "pass",
+        "AC-18": "pass",
+        "AC-19": "pass"
+      }
+    }
+  }
+}

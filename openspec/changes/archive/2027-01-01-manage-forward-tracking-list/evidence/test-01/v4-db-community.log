@@ -1,0 +1,80 @@
+Fri Jan  1 20:49:41 CST 2027
+=== RUN   TestBoardShared
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/community/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateContent-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityGetContent-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/feed    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFeed-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/boards/feed --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).boardFeed-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/deletion-state --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).managePost-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).managePost-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/formula-source --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaSource-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/prediction-polls --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).predictionPolls-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/vote --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).postVote-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/reactions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityReactions-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityLike-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnlike-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFavorite-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnfavorite-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateComment-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityListComments-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/comments/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityDeleteComment-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/profile --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserProfile-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserContents-fm (2 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/prediction/daily-poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).dailyPoll-fm (2 handlers)
+[GIN-debug] POST   /api/v1/markets/quotes/:code/prediction/daily-poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).dailyPoll-fm (2 handlers)
+[GIN-debug] GET    /api/v1/markets/quotes/:code/prediction/poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).stockPredictionPoll-fm (2 handlers)
+[GIN-debug] POST   /api/v1/markets/quotes/:code/prediction/poll --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).stockPredictionPoll-fm (2 handlers)
+[GIN-debug] POST   /api/v1/markets/quotes/:code/prediction/share --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).publishStockPrediction-fm (2 handlers)
+three-account shared vote OK
+--- PASS: TestBoardShared (3.01s)
+=== RUN   TestCommunityReactionsBrowser
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/community/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateContent-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityGetContent-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/feed    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFeed-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/boards/feed --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).boardFeed-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/deletion-state --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).managePost-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).managePost-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/formula-source --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).formulaSource-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/prediction-polls --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).predictionPolls-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/vote --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).postVote-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/reactions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityReactions-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityLike-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/likes --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnlike-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityFavorite-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/contents/:id/favorites --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUnfavorite-fm (2 handlers)
+[GIN-debug] POST   /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityCreateComment-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/contents/:id/comments --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityListComments-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/community/comments/:id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityDeleteComment-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/profile --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserProfile-fm (2 handlers)
+[GIN-debug] GET    /api/v1/community/users/:id/contents --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).communityUserContents-fm (2 handlers)
+favorite 1→2→1 and reload
+two viewers, next page, double click, keyboard, likes 0→1→0, draft and position
+reject, lost request, lost response, failed read-back, missing item, safe retry
+account switched during token refresh, inaccessible post, anonymous login targets
+--- PASS: TestCommunityReactionsBrowser (9.79s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	13.618s
+?   	github.com/agoXQ/QuantLab/app/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/application/community	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/communityservice	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/comment	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/content	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/domain/reaction	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/memory	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/community/infrastructure/repository/postgres	0.459s [no tests to run]
+?   	github.com/agoXQ/QuantLab/app/community/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/logic	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/pb	[no test files]
+?   	github.com/agoXQ/QuantLab/app/community/testfixture	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/community/tests	1.723s
+Fri Jan  1 20:50:05 CST 2027

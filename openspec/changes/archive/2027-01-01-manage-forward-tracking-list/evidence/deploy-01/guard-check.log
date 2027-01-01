@@ -1,0 +1,19 @@
+status active|9
+stopped|2
+over|0
+orphans|0
+dups|0
+boards|0
+entries|0
+seasons|0
+image sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5
+
+plpgsql
+               total        used        free      shared  buff/cache   available
+Mem:            3719        1370         137         137        2210        1933
+Swap:           4095         491        3604
+
+600 0 0 '/etc/quantlab-forward/worker.env'
+755 0 0 '/opt/quantlab/bin/gateway'
+755 0 0 '/opt/quantlab/bin/backtest'
+

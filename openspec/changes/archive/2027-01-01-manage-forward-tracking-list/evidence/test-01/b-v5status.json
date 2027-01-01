@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "c4e49443290cf80222bcc446f8daaf26d8737269",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "revision": "boards-c4e49443-0101-02-rollback-fd4627bd",
+    "mainProof": "evidence/test-01/recovered.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/recovered.log 复核回滚回执 fd4627bd、运行文件、进程和 Web 链接 656005。后端实装 d31ecca24af1397c0425de6a2261efa48165fc79 与 fe798b2f 仅相差 OpenSpec。兼容增量列保留。"
+  }
+}

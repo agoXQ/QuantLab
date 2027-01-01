@@ -1,0 +1,130 @@
++zsh:4> date
+Fri Jan  1 20:48:22 CST 2027
++zsh:5> go test '-count=1' '-overlay=/Users/agoxq/Documents/Project/QuantLab/openspec/changes/manage-forward-tracking-list/evidence/test-01/http.json' '-vet=off' -timeout 22m -v ./app/gateway/interfaces/handler -run '^TestHTTPDistribution$'
+=== RUN   TestHTTPDistribution
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/remove --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func2 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/admin/seasons --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func3 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/admin/seasons/request --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func4 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/admin/seasons/preview --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func5 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/admin/seasons --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func6 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/preview   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func7 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func8 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts  --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func9 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func10 (2 handlers)
+[GIN-debug] POST   /api/v1/forward/accounts/:account_id/stop --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func11 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/orders --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func12 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/accounts/:account_id/daily --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func13 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons   --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func14 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/board --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func15 (2 handlers)
+[GIN-debug] GET    /api/v1/forward/seasons/:season_id/entries/:entry_id --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerForward.(*Handler).registerForward.func1.func16 (2 handlers)
+[GIN-debug] POST   /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreate-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies        --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyList-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/plan-support --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).planSupport-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGet-fm (2 handlers)
+[GIN-debug] PUT    /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyUpdate-fm (2 handlers)
+[GIN-debug] DELETE /api/v1/strategies/:id    --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyDelete-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyCreateVersion-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/:id/versions --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyListVersions-fm (2 handlers)
+[GIN-debug] GET    /api/v1/strategies/versions/:vid --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyGetVersion-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/publish --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyPublish-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/archive --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyArchive-fm (2 handlers)
+[GIN-debug] POST   /api/v1/strategies/:id/fork --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).strategyFork-fm (2 handlers)
+warm/41/legacy=false 135 22701
+warm/41/legacy=true 50 8280
+warm/42/legacy=false 3837 6928
+warm/42/legacy=true 1820 5470
+warm/43/legacy=false 4217 14990
+warm/43/legacy=true 2007 3248
+warm/44/legacy=false 7641 14648
+warm/44/legacy=true 1809015 204642
+{"@timestamp":"2027-01-01T20:49:39.120+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=19.5Mi, TotalAlloc=1045.5Mi, Sys=55.3Mi, NumGC=89","level":"stat"}
+{"@timestamp":"2027-01-01T20:50:39.107+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=24.6Mi, TotalAlloc=2045.7Mi, Sys=55.8Mi, NumGC=169","level":"stat"}
+{"@timestamp":"2027-01-01T20:51:39.108+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=21.3Mi, TotalAlloc=3059.0Mi, Sys=55.8Mi, NumGC=250","level":"stat"}
+{"@timestamp":"2027-01-01T20:52:39.107+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=23.5Mi, TotalAlloc=4065.7Mi, Sys=55.8Mi, NumGC=332","level":"stat"}
+{"@timestamp":"2027-01-01T20:53:39.108+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=26.1Mi, TotalAlloc=5071.6Mi, Sys=55.8Mi, NumGC=421","level":"stat"}
+round 1 5m0.0013155s
+r1 multi/44/legacy=true n=60 p50us=115729 p95us=530273 maxus=582914
+r1 single/41/legacy=false n=60 p50us=12497 p95us=86702 maxus=275194
+r1 single/44/legacy=false n=60 p50us=10525 p95us=72894 maxus=175062
+r1 multi/43/legacy=false n=60 p50us=24109 p95us=146220 maxus=241616
+r1 multi/42/legacy=true n=60 p50us=16637 p95us=84772 maxus=167979
+r1 multi/42/legacy=false n=60 p50us=16926 p95us=99961 maxus=218874
+r1 multi/41/legacy=false n=60 p50us=25026 p95us=110695 maxus=238287
+r1 single/42/legacy=true n=60 p50us=5022 p95us=39027 maxus=76188
+r1 single/43/legacy=true n=60 p50us=3978 p95us=17727 maxus=49321
+r1 multi/43/legacy=true n=60 p50us=20629 p95us=104439 maxus=349598
+r1 multi/41/legacy=true n=60 p50us=17465 p95us=104529 maxus=349451
+r1 single/43/legacy=false n=60 p50us=6676 p95us=48360 maxus=96626
+r1 multi/44/legacy=false n=60 p50us=13790 p95us=119715 maxus=225981
+r1 single/41/legacy=true n=60 p50us=7423 p95us=56288 maxus=180477
+r1 single/44/legacy=true n=60 p50us=139040 p95us=443510 maxus=625701
+r1 single/42/legacy=false n=60 p50us=5776 p95us=31466 maxus=84689
+warm/41/legacy=false 135 24037
+warm/41/legacy=true 50 3986
+warm/42/legacy=false 3837 5752
+warm/42/legacy=true 1820 3066
+warm/43/legacy=false 4217 11101
+warm/43/legacy=true 2007 12590
+warm/44/legacy=false 7641 24747
+warm/44/legacy=true 1809015 330518
+{"@timestamp":"2027-01-01T20:54:39.110+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=14.9Mi, TotalAlloc=6109.7Mi, Sys=55.8Mi, NumGC=509","level":"stat"}
+{"@timestamp":"2027-01-01T20:55:39.108+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=18.3Mi, TotalAlloc=7124.1Mi, Sys=55.8Mi, NumGC=597","level":"stat"}
+{"@timestamp":"2027-01-01T20:56:39.108+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=29.9Mi, TotalAlloc=8140.4Mi, Sys=55.8Mi, NumGC=684","level":"stat"}
+{"@timestamp":"2027-01-01T20:57:39.110+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=17.9Mi, TotalAlloc=9147.8Mi, Sys=55.8Mi, NumGC=764","level":"stat"}
+{"@timestamp":"2027-01-01T20:58:39.109+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=19.5Mi, TotalAlloc=10156.3Mi, Sys=55.8Mi, NumGC=849","level":"stat"}
+round 2 5m0.001019458s
+r2 single/44/legacy=true n=60 p50us=104857 p95us=187015 maxus=456028
+r2 multi/44/legacy=true n=60 p50us=102996 p95us=193731 maxus=335299
+r2 multi/44/legacy=false n=60 p50us=12018 p95us=44540 maxus=69535
+r2 single/41/legacy=false n=60 p50us=9025 p95us=22205 maxus=43423
+r2 single/42/legacy=false n=60 p50us=5020 p95us=12393 maxus=16416
+r2 multi/41/legacy=false n=60 p50us=17346 p95us=51239 maxus=108970
+r2 single/41/legacy=true n=60 p50us=4535 p95us=23778 maxus=94972
+r2 multi/43/legacy=true n=60 p50us=12732 p95us=39024 maxus=45724
+r2 single/44/legacy=false n=60 p50us=8399 p95us=18098 maxus=25762
+r2 multi/43/legacy=false n=60 p50us=19228 p95us=48558 maxus=107443
+r2 multi/42/legacy=false n=60 p50us=13404 p95us=31646 maxus=49662
+r2 single/43/legacy=true n=60 p50us=2950 p95us=9155 maxus=15037
+r2 multi/42/legacy=true n=60 p50us=11343 p95us=27601 maxus=39515
+r2 multi/41/legacy=true n=60 p50us=10333 p95us=37457 maxus=47248
+r2 single/43/legacy=false n=60 p50us=4852 p95us=9093 maxus=34992
+r2 single/42/legacy=true n=60 p50us=3316 p95us=8287 maxus=27795
+warm/41/legacy=false 135 5641
+warm/41/legacy=true 50 2546
+warm/42/legacy=false 3837 3176
+warm/42/legacy=true 1820 1748
+warm/43/legacy=false 4217 2664
+warm/43/legacy=true 2007 1519
+warm/44/legacy=false 7641 4851
+warm/44/legacy=true 1809015 71826
+{"@timestamp":"2027-01-01T20:59:39.108+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=16.2Mi, TotalAlloc=11204.4Mi, Sys=55.8Mi, NumGC=940","level":"stat"}
+{"@timestamp":"2027-01-01T21:00:39.109+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=18.6Mi, TotalAlloc=12232.4Mi, Sys=55.8Mi, NumGC=1028","level":"stat"}
+{"@timestamp":"2027-01-01T21:01:39.109+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=20.4Mi, TotalAlloc=13249.1Mi, Sys=55.8Mi, NumGC=1115","level":"stat"}
+{"@timestamp":"2027-01-01T21:02:39.117+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=26.3Mi, TotalAlloc=14253.1Mi, Sys=55.8Mi, NumGC=1195","level":"stat"}
+{"@timestamp":"2027-01-01T21:03:39.112+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=21.4Mi, TotalAlloc=15245.4Mi, Sys=55.8Mi, NumGC=1276","level":"stat"}
+round 3 5m0.00050625s
+r3 single/44/legacy=true n=60 p50us=125028 p95us=347167 maxus=676059
+r3 multi/43/legacy=true n=60 p50us=12151 p95us=45894 maxus=214029
+r3 single/43/legacy=false n=60 p50us=5520 p95us=26295 maxus=50585
+r3 multi/43/legacy=false n=60 p50us=18596 p95us=61582 maxus=220316
+r3 multi/41/legacy=false n=60 p50us=15812 p95us=101160 maxus=228989
+r3 single/43/legacy=true n=60 p50us=3488 p95us=24358 maxus=47672
+r3 multi/42/legacy=true n=60 p50us=10219 p95us=56282 maxus=115815
+r3 multi/41/legacy=true n=60 p50us=11897 p95us=39800 maxus=123972
+r3 multi/44/legacy=false n=60 p50us=11430 p95us=53203 maxus=92357
+r3 single/41/legacy=true n=60 p50us=5103 p95us=57281 maxus=149979
+r3 single/42/legacy=true n=60 p50us=3803 p95us=24517 maxus=95918
+r3 multi/44/legacy=true n=60 p50us=104759 p95us=385720 maxus=445631
+r3 single/44/legacy=false n=60 p50us=8732 p95us=41618 maxus=97508
+r3 multi/42/legacy=false n=60 p50us=14938 p95us=71741 maxus=103930
+r3 single/41/legacy=false n=60 p50us=9717 p95us=55084 maxus=77126
+r3 single/42/legacy=false n=60 p50us=5715 p95us=28991 maxus=60246
+--- PASS: TestHTTPDistribution (902.48s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	903.787s
++zsh:6> date
+Fri Jan  1 21:03:41 CST 2027

@@ -1,0 +1,32 @@
+Fri Jan  1 21:39:21 CST 2027
+=== RUN   TestAcceptanceSeasonReplay
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=2.339792ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=36.917µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=362.583µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=1.679166ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=1.255583ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=8.709µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=783.584µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=1.234417ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=12.598833ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=2.619334ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=4.30425ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=1.218292ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=417ns result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=1.124583ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=9.417µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=37µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=1.124958ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=1.06325ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=8.667µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=776.083µs result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=1.592875ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=8.03125ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=1.242833ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=2.854ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=1.384375ms result=ok
+2027/01/01 21:39:24 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=416ns result=ok
+--- PASS: TestAcceptanceSeasonReplay (0.53s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	1.139s
+Fri Jan  1 21:39:24 CST 2027

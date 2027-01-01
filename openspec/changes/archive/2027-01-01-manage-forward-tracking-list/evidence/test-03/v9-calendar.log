@@ -1,0 +1,12 @@
+Fri Jan  1 21:39:06 CST 2027
+=== RUN   TestAcceptanceCalendarReplay
+    calendar_acceptance_test.go:49: 2027-01-01 21:30:00 +0800 Asia/Shanghai [2027-02-01 2027-02-26] 1000000.00 true
+    calendar_acceptance_test.go:49: 2027-01-01 21:30:00 +0800 Asia/Shanghai [2027-01-04 2027-01-29] 1000000.00 true
+    calendar_acceptance_test.go:49: 2027-01-02 09:30:00 +0800 Asia/Shanghai [2027-02-01 2027-02-26] 1000000.00 true
+    calendar_acceptance_test.go:49: 2027-01-02 09:30:00 +0800 Asia/Shanghai [2027-01-04 2027-01-29] 1000000.00 true
+    calendar_acceptance_test.go:49: 2027-01-02 09:30:01 +0800 Asia/Shanghai [2027-02-01 2027-02-26] 1000000.00 true
+    calendar_acceptance_test.go:49: 2027-01-02 09:30:01 +0800 Asia/Shanghai [2027-01-05 2027-01-29] 1000000.00 true
+--- PASS: TestAcceptanceCalendarReplay (2.11s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	2.674s
+Fri Jan  1 21:39:11 CST 2027

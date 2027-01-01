@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+    "base": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+    "revision": "trend-c85d8002-0101-01",
+    "mainProof": "evidence/test-03/baseline.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-03/baseline.log 复核走势交付回执 03641967、运行文件与进程哈希、入口与 Web 链接。对照 archive/2027-01-01-link-strategy-trend-to-backtests/evidence/deploy-01/confirmed.log。后端实装 c85d8002，前端 7269807a。排除 openspec 后与主干应用完全相同。"
+  },
+  "source": {
+    "change": "manage-forward-tracking-list",
+    "base": "d31ecca24af1397c0425de6a2261efa48165fc79",
+    "commit": "3a38943ed5d4612360c683fb9d0d4b5c5a3c5851",
+    "diff": "8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 3a38943ed5d4612360c683fb9d0d4b5c5a3c5851 8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e 核对从 d31ecca24af1397c0425de6a2261efa48165fc79 起的唯一提交和 23 个文件，完整差异与独立工作树 git diff --full-index --binary 一致，变更限定模拟盘、排期、接口生成和测试。"
+  },
+  "associations": [],
+  "dependencies": []
+}

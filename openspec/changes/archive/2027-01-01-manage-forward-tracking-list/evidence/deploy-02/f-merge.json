@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "7269807aa4487def04df58217e592728908dcd11",
+    "base": "7269807aa4487def04df58217e592728908dcd11",
+    "revision": "web-trend-7269807a-0101-01",
+    "mainProof": "evidence/test-03/final.log 实测 origin dev",
+    "baseProof": "evidence/test-03/baseline.log 复核走势交付回执 03641967、运行文件与进程哈希、入口与 Web 链接。对照 archive/2027-01-01-link-strategy-trend-to-backtests/evidence/deploy-01/confirmed.log。后端实装 c85d8002，前端 7269807a。排除 openspec 后与主干应用完全相同。 交接复查见 evidence/test-03/final.log"
+  },
+  "verification": {
+    "testRun": "07d3ab93bd0242bb8b4fd80e243081ed",
+    "buildRun": "2605b2c7fdd24ef9954f981fc0c5ab41",
+    "testCommand": "evidence/test-03/commands.md 前端测试 browser、viewport、boundary、frontend、boards、web-test、strategy 和后端联测 live",
+    "buildCommand": "VITE_FORWARD_ENABLED=true npm run build\nnode --test scripts/forward-config.test.mjs scripts/forward-history.test.mjs scripts/forward-web.test.mjs\nfind dist -type f -print0|LC_ALL=C sort -z|xargs -0 shasum -a 256 >\"$E/dist.sha256\"\nshasum -a 256 \"$E/dist.sha256\" package-lock.json\npython3 \"$E/pack.py\" f",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-03/v9-browser.log、v9-viewport.log、v9-boundary.log、v9-live.log、v9-build-web.log 和 test-report.md 其余日志",
+    "report": "test-report.md",
+    "checks": {
+      "manage-forward-tracking-list": {
+        "AC-10": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass",
+        "AC-15": "pass",
+        "AC-16": "pass",
+        "AC-17": "pass",
+        "AC-18": "pass",
+        "AC-19": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-web-tracking-5861ea01-0101-02",
+    "permission": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。 仅允许按 M 快进 H，见 evidence/deploy-02/rights.log。"
+  }
+}

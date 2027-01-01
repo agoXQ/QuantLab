@@ -1,0 +1,24 @@
+=== RUN   TestAcceptancePublish
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46018
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=invalid
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46019
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46017
+2027/01/01 20:42:40 forward manual actor=7 request=084e990a49ba65e622926853785e0ed05c63fc7fbf798a26e8242b5ee3d7ce9f result=46020
+2027/01/01 20:42:40 forward manual actor=7 request=36bde66f289a35683683b041c6d8f418a5f36607b547da25d00ad55891e80b88 result=unavailable
+    extra_acceptance_test.go:63: 2 1 <nil>
+--- FAIL: TestAcceptancePublish (0.32s)
+=== RUN   TestAcceptanceDeadline
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=838.292µs result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=11.375µs result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=382.708µs result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=1.099083ms result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=856.834µs result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=8.167µs result=ok
+2027/01/01 20:42:41 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=11.417µs result=failed
+--- PASS: TestAcceptanceDeadline (0.25s)
+=== RUN   TestAcceptanceOwner
+--- PASS: TestAcceptanceOwner (0.30s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/application/forward	1.301s
+FAIL

@@ -1,0 +1,216 @@
+{
+  "intent": {
+    "operationId": "tracking-715083be-0101-02",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/backend",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab",
+      "repo": "QuantLab",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/backend",
+      "trigger": "manual"
+    },
+    "releaseId": "d4342ee4e7b3a502b3a30a75e29709b8b8e853774fe874c437379477d8aa126c",
+    "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+    "members": [
+      "manage-forward-tracking-list"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab",
+      "ref": "refs/heads/dev",
+      "base": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+      "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+      "tree": "8c970a5b28b09a332634a03265c4ebbe9f3c499f",
+      "diff": "8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e",
+      "sources": [
+        {
+          "change": "manage-forward-tracking-list",
+          "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+          "proof": "evidence/test-03/b-v9diff.log 核对完整差异与评审摘要一致。复核主干走势功能及本项对回测服务初始化、网关、策略详情等共用路径的影响，复验管理入口、网关认证及原有行为，见 v9-regression.log。",
+          "disposition": "included",
+          "source": {
+            "change": "manage-forward-tracking-list",
+            "base": "d31ecca24af1397c0425de6a2261efa48165fc79",
+            "commit": "3a38943ed5d4612360c683fb9d0d4b5c5a3c5851",
+            "diff": "8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e",
+            "generation": 1,
+            "review": "reviewed QuantLab 1 3a38943ed5d4612360c683fb9d0d4b5c5a3c5851 8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e 核对从 d31ecca24af1397c0425de6a2261efa48165fc79 起的唯一提交和 23 个文件，完整差异与独立工作树 git diff --full-index --binary 一致，变更限定模拟盘、排期、接口生成和测试。"
+          },
+          "diff": "8008e13f8a66207df4a2e37eb21b62bc7cbec16f0ca261dd6295bc0b4e14087e"
+        }
+      ],
+      "members": [
+        "manage-forward-tracking-list"
+      ],
+      "designs": {
+        "manage-forward-tracking-list": "98669c11c0c9dc7b07385c6006b400a046daada7bb57ae0eadad0d500aa55a19"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "tracking-715083be-0101-02",
+      "attempt": "tracking-715083be-0101-02",
+      "expectedBase": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+      "expectedRevision": "trend-c85d8002-0101-01",
+      "guard": "mutex",
+      "file": "tracking.tar.gz",
+      "artifact": "5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6",
+      "permission": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。 见 release.md 第二轮执行，含月赛、用户 1 独立建赛权限及安全回切。",
+      "backup": "联合锁内在 /opt/quantlab/backups/tracking-715083be-0101-02 备份当前程序、配置、单元、Web 清单和 backtest 库，恢复到隔离容器并重复迁移核对。失败不切换。",
+      "rollback": "仅当目标仍属本次、无新业务数据时，在锁内恢复旧链接 web-trend-7269807a-0101-01、配置、权限和 trend-c85d8002-0101-01 程序并复测。否则停相关写入且保留标记、赛季和审计，不还原生产库。"
+    },
+    "decisions": {
+      "manage-forward-tracking-list": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "reference": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。",
+          "status": "approved",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "scope": "969825fa7c464fe8c6ecbf6826f18cd55e674ee703f01a98bccaa0499f35a66c",
+          "group": "b88190dfd4240d21c1d7a41888b5296280844cc19111f4b11f328897f9e538db"
+        },
+        "production": {
+          "action": "production",
+          "date": "2027-01-01",
+          "reference": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。",
+          "status": "approved",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "scope": "4b62f9290b2a5e3446035293867fd2e68e7f87f62f3a9d2c54cef8dfee6fb179",
+          "group": "dd26d8c27a5767f2a0f8ba482a577af8e11c265a1341a7de2396f6d8e9d9c4f0"
+        }
+      }
+    },
+    "scopes": {
+      "manage-forward-tracking-list": {
+        "prepare-release": "969825fa7c464fe8c6ecbf6826f18cd55e674ee703f01a98bccaa0499f35a66c",
+        "production": "4b62f9290b2a5e3446035293867fd2e68e7f87f62f3a9d2c54cef8dfee6fb179"
+      }
+    },
+    "groups": {
+      "prepare-release": "b88190dfd4240d21c1d7a41888b5296280844cc19111f4b11f328897f9e538db",
+      "production": "dd26d8c27a5767f2a0f8ba482a577af8e11c265a1341a7de2396f6d8e9d9c4f0"
+    },
+    "accepted": {
+      "releaseId": "d4342ee4e7b3a502b3a30a75e29709b8b8e853774fe874c437379477d8aa126c",
+      "test": {
+        "run": "5c810ecfbc634522955ae2e5c78e34fa",
+        "releaseId": "d4342ee4e7b3a502b3a30a75e29709b8b8e853774fe874c437379477d8aa126c",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/validation/forward-0101-2130/b-test",
+        "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+        "tree": "8c970a5b28b09a332634a03265c4ebbe9f3c499f"
+      },
+      "reports": {
+        "manage-forward-tracking-list": "d388454dcc5722fa9f691f62b7332386e7d6d627813871be57062578bf9573c1"
+      },
+      "facts": {
+        "testRun": "5c810ecfbc634522955ae2e5c78e34fa",
+        "testCommand": "evidence/test-03/commands.md 后端测试 unit、migrate、extra、flow、tick、live、race、scale、vet、load、http、community、neighbors、calendar、trend",
+        "dependencyLock": "go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110 go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+        "result": "pass",
+        "log": "evidence/test-03/v9-unit.log、v9-live.log、v9-build-go.log、load.log、http.log 和 test-report.md 其余日志",
+        "report": "test-report.md",
+        "checks": {
+          "manage-forward-tracking-list": {
+            "AC-10": "pass",
+            "AC-11": "pass",
+            "AC-12": "pass",
+            "AC-13": "pass",
+            "AC-14": "pass",
+            "AC-15": "pass",
+            "AC-16": "pass",
+            "AC-17": "pass",
+            "AC-18": "pass",
+            "AC-19": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "b88190dfd4240d21c1d7a41888b5296280844cc19111f4b11f328897f9e538db",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab",
+        "repo": "QuantLab",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/backend",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "manage-forward-tracking-list": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          },
+          "prod/quantlab.wang/web": {
+            "repoId": "github.com/agoXQ/QuantLab-FE",
+            "repo": "QuantLab-FE",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/web",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "a6697fc3c3e8405496690bd9d06cb961",
+        "releaseId": "d4342ee4e7b3a502b3a30a75e29709b8b8e853774fe874c437379477d8aa126c",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/validation/forward-0101-2130/b-build",
+        "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+        "tree": "8c970a5b28b09a332634a03265c4ebbe9f3c499f"
+      },
+      "guides": {
+        "manage-forward-tracking-list": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "f3f31e6d944f1d25d0e7d1d1ae691c9815a0fba0a99cfefb1666d122d5d04d82"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "tracking-715083be-0101-02",
+        "attempt": "tracking-715083be-0101-02",
+        "expectedBase": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+        "expectedRevision": "trend-c85d8002-0101-01",
+        "guard": "mutex",
+        "file": "tracking.tar.gz",
+        "artifact": "5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6",
+        "permission": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。 见 release.md 第二轮执行，含月赛、用户 1 独立建赛权限及安全回切。",
+        "backup": "联合锁内在 /opt/quantlab/backups/tracking-715083be-0101-02 备份当前程序、配置、单元、Web 清单和 backtest 库，恢复到隔离容器并重复迁移核对。失败不切换。",
+        "rollback": "仅当目标仍属本次、无新业务数据时，在锁内恢复旧链接 web-trend-7269807a-0101-01、配置、权限和 trend-c85d8002-0101-01 程序并复测。否则停相关写入且保留标记、赛季和审计，不还原生产库。"
+      },
+      "command": "export GOOS=linux GOARCH=amd64 CGO_ENABLED=0\nfor svc in gateway backtest; do\ngo build -trimpath -buildvcs=false -ldflags='-s -w' -o \"../$svc\" \"./app/$svc\"\nfile \"../$svc\"\nshasum -a 256 \"../$svc\"\ndone\nshasum -a 256 go.mod go.sum\npython3 \"$E/pack.py\" b"
+    },
+    "expectedBase": "84a352908d3a7437745ba2ed6a74434a02cc881a",
+    "expectedRevision": "trend-c85d8002-0101-01",
+    "previous": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+    "artifact": "5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6"
+  },
+  "outcome": {
+    "operationId": "tracking-715083be-0101-02",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "attempt": "tracking-715083be-0101-02",
+    "commit": "715083bed3a89bfcd1b4749dfe269f10043966bf",
+    "artifact": "5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6",
+    "receipt": "/opt/quantlab/backups/tracking-715083be-0101-02/receipt.json SHA256 8eaeebe6140b3e2ce30ba2c725154bba565726c8d24b6cbf3851325a695f6b7f",
+    "proof": "evidence/deploy-02/execute.log 联合锁内备份恢复、迁移和部署验证，live-ui.md 已登录列表、详情、赛事与管理员只读核对，confirmed.log 独立核对两期、心跳、权限、运行摘要和临时路径。",
+    "smoke": {
+      "manage-forward-tracking-list": "pass"
+    }
+  }
+}

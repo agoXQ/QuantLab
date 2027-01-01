@@ -1,0 +1,79 @@
+unlocked-prod b PASS
+unlocked-prod f PASS
+UPLOAD 2027-01-01T14:12:35.930469+00:00
+uploaded 4194304 41962198
+uploaded 8388608 41962198
+uploaded 12582912 41962198
+uploaded 16777216 41962198
+uploaded 20971520 41962198
+uploaded 25165824 41962198
+uploaded 29360128 41962198
+uploaded 33554432 41962198
+uploaded 37748736 41962198
+uploaded 41943040 41962198
+uploaded 41962198 41962198
+uploaded 1448928 1448928
+TRANSFERRED 2027-01-01T14:12:50.207638+00:00 5805a18af32b040ed4aecbb65be5b34178cc470b8c9de3296e49e3be6831c8e6 71cf21f31e86a6a60ec90738f0e5f06294a2c8e383a9ce4de5c15e9d8646d8d9
+LOCKED 2027-01-01T14:12:52.752464+00:00 17989652480
+locked-prod b PASS
+locked-prod f PASS
+2027-01-01T14:12:59.483850+00:00 backup /opt/quantlab/backups/tracking-715083be-0101-02
+dump d56d2eddd33888a5c16e1483b3c0cd5618a68f377c76663e9607e18487c52f07 368590679
+before active|9
+stopped|2
+over|0
+orphans|0
+dups|0
+boards|0
+entries|0
+seasons|0
+restored active|9
+stopped|2
+over|0
+orphans|0
+dups|0
+boards|0
+entries|0
+seasons|0
+migration 1 0.15996772423386574
+migration 2 0.0731564937159419
+2027-01-01T14:14:29.573041+00:00 verified ab8e9587eba47b2bbb597cf304364d90d15b4579bead585ca18a3ec7ab72b0ae files 22 web 2288
+CHECKED 2027-01-01T14:14:29.575389+00:00
+deploy-begin b PASS
+deploy-begin f PASS
+staged assets 2356 new manifest 133
+migration and administrator 1 verified 2027-01-01T14:14:44.055145+00:00
+atomic /opt/quantlab/bin/.ql-tracking-715083be-u5_cmhxg 64514 137874 to /opt/quantlab/bin/backtest
+service backtest PASS 2027-01-01T14:14:46.716494+00:00
+atomic /opt/quantlab/bin/.ql-tracking-715083be-dvggtf6h 64514 146225 to /opt/quantlab/bin/gateway
+service gateway PASS 2027-01-01T14:14:47.601295+00:00
+BACKEND 2027-01-01T14:14:48.234578+00:00
+public health and 401 report/benchmark PASS
+link /var/www/quantlab/.current-web-tracking-5861ea01-0101-02 64514 674330 to /var/www/quantlab/releases/web-tracking-5861ea01-0101-02
+ACTIVE 2027-01-01T14:14:49.295614+00:00
+public strategy entry and JS/CSS digest MIME PASS
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+public health and 401 report/benchmark PASS
+atomic /etc/quantlab-forward/.ql-tracking-715083be-9x4uqode 64514 146270 to /etc/quantlab-forward/worker.env
+seasons [('2027-02-01', '2027-02-26', '1000000.00', True), ('2027-01-04', '2027-01-29', '1000000.00', True)]
+SCHEDULED 2027-01-01T14:15:00.051436+00:00
+public health and 401 report/benchmark PASS
+public strategy entry and JS/CSS digest MIME PASS
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+AWAIT_VERIFIED_UI
+seasons [('2027-02-01', '2027-02-26', '1000000.00', True), ('2027-01-04', '2027-01-29', '1000000.00', True)]
+journal backtest 35 fatal 0
+journal gateway 108 fatal 0
+SUCCESS 8eaeebe6140b3e2ce30ba2c725154bba565726c8d24b6cbf3851325a695f6b7f 2027-01-01T14:16:29.880380+00:00 17420148736

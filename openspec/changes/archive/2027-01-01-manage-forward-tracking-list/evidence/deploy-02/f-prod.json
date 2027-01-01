@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "5861ea01db05fdfa9d4bd283f2c9fda5e1c8b608",
+    "base": "7269807aa4487def04df58217e592728908dcd11",
+    "revision": "web-trend-7269807a-0101-01",
+    "mainProof": "evidence/deploy-02/f-readback.log 和 postmerge.log，dev 落点复核",
+    "baseProof": "evidence/test-03/baseline.log 复核走势交付回执 03641967、运行文件与进程哈希、入口与 Web 链接。对照 archive/2027-01-01-link-strategy-trend-to-backtests/evidence/deploy-01/confirmed.log。后端实装 c85d8002，前端 7269807a。排除 openspec 后与主干应用完全相同。 交接复查见 evidence/test-03/final.log 复核 evidence/deploy-02/preflight.log 和 rights.log。"
+  },
+  "verification": {
+    "testRun": "07d3ab93bd0242bb8b4fd80e243081ed",
+    "buildRun": "2605b2c7fdd24ef9954f981fc0c5ab41",
+    "testCommand": "evidence/test-03/commands.md 前端测试 browser、viewport、boundary、frontend、boards、web-test、strategy 和后端联测 live",
+    "buildCommand": "VITE_FORWARD_ENABLED=true npm run build\nnode --test scripts/forward-config.test.mjs scripts/forward-history.test.mjs scripts/forward-web.test.mjs\nfind dist -type f -print0|LC_ALL=C sort -z|xargs -0 shasum -a 256 >\"$E/dist.sha256\"\nshasum -a 256 \"$E/dist.sha256\" package-lock.json\npython3 \"$E/pack.py\" f",
+    "dependencyLock": "package-lock.json SHA256 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-03/v9-browser.log、v9-viewport.log、v9-boundary.log、v9-live.log、v9-build-web.log 和 test-report.md 其余日志",
+    "report": "test-report.md",
+    "checks": {
+      "manage-forward-tracking-list": {
+        "AC-10": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass",
+        "AC-15": "pass",
+        "AC-16": "pass",
+        "AC-17": "pass",
+        "AC-18": "pass",
+        "AC-19": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "web-tracking-5861ea01-0101-02",
+    "attempt": "web-tracking-5861ea01-0101-02",
+    "expectedBase": "7269807aa4487def04df58217e592728908dcd11",
+    "expectedRevision": "web-trend-7269807a-0101-01",
+    "guard": "mutex",
+    "file": "tracking.tar.gz",
+    "artifact": "71cf21f31e86a6a60ec90738f0e5f06294a2c8e383a9ce4de5c15e9d8646d8d9",
+    "permission": "新版验收通过，授权后端 715083be、前端 5861ea01 合入并部署上线，按发布方案执行，必要时安全回切。 见 release.md 第二轮执行，含月赛、用户 1 独立建赛权限及安全回切。",
+    "backup": "联合锁内在 /opt/quantlab/backups/tracking-715083be-0101-02 备份当前程序、配置、单元、Web 清单和 backtest 库，恢复到隔离容器并重复迁移核对。失败不切换。",
+    "rollback": "仅当目标仍属本次、无新业务数据时，在锁内恢复旧链接 web-trend-7269807a-0101-01、配置、权限和 trend-c85d8002-0101-01 程序并复测。否则停相关写入且保留标记、赛季和审计，不还原生产库。"
+  }
+}

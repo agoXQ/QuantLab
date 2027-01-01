@@ -1,0 +1,53 @@
+package forward
+
+import (
+	"context"
+	"testing"
+	"time"
+)
+
+func TestTickAcceptance(t *testing.T) {
+	s, _ := fixture(t)
+	setCalendar(t, s, nil)
+	tx, e := s.DB.Begin()
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer tx.Rollback()
+	if _, e = tx.Exec("select singleton from forward_schedule_state for update"); e != nil {
+		t.Fatal(e)
+	}
+	c, stop := context.WithCancel(ctx)
+	defer stop()
+	start := time.Now()
+	done := make(chan struct{})
+	go func() { s.RunSchedule(c); close(done) }()
+	time.Sleep(2 * time.Second)
+	var n int
+	if e = s.DB.QueryRow("select count(*) from forward_seasons").Scan(&n); e != nil || n != 0 {
+		t.Fatal(n, e)
+	}
+	if e = tx.Commit(); e != nil {
+		t.Fatal(e)
+	}
+	for time.Since(start) < 95*time.Second {
+		if e = s.DB.QueryRow("select count(*) from forward_seasons").Scan(&n); e != nil {
+			t.Fatal(e)
+		}
+		if n == 2 {
+			break
+		}
+		time.Sleep(200 * time.Millisecond)
+	}
+	elapsed := time.Since(start)
+	if n != 2 || elapsed < 59*time.Second {
+		t.Fatal("expected next tick", n, elapsed)
+	}
+	t.Logf("worker publications=%d elapsed=%s lag from 60s tick=%s polling=200ms", n, elapsed, elapsed-time.Minute)
+	stop()
+	select {
+	case <-done:
+	case <-time.After(3 * time.Second):
+		t.Fatal("worker did not stop")
+	}
+}
