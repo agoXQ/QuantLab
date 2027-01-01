@@ -147,7 +147,7 @@ func TestBSEFirstDay(t *testing.T) {
 			c := venuePreview(t, tc.ctx, tc.n, ipo+tc.extra, tc.sink != nil, tc.sink, tc.warmup)
 			s := c.SessionsProof
 			o := s.Opening
-			if s.VenueVersion != 2 || o.Unknown != 0 || o.Checked != 3 || o.Hits["920003"]["2025-11-07"] != 0 || o.Up != 2 || o.Down != 0 || s.ListingRevision != 2 || o.Revisions["2025-11-07"] != 1 {
+			if s.VenueVersion != sessionVersion || o.Unknown != 0 || o.Checked != 3 || o.Hits["920003"]["2025-11-07"] != 0 || o.Up != 2 || o.Down != 0 || s.ListingRevision != 2 || o.Revisions["2025-11-07"] != 1 {
 				t.Errorf("expected verified first day without hit, got %+v listing revision %d", o, s.ListingRevision)
 			}
 		})
@@ -181,5 +181,84 @@ func TestBSEFirstDay(t *testing.T) {
 		if legacy.SessionsProof.Opening.Unknown != 1 || legacy.SessionsProof.VenueVersion != 1 {
 			t.Error("old frozen proof changed")
 		}
+	}
+}
+
+func TestSessionEnd(t *testing.T) {
+	const retired = `delete from market_bar where stock_code='600001' and trade_date='2025-11-07';
+ insert into market_ingest.daily_revision_row values(2,'600001.SH','{"ts_code":"600001.SH","list_date":"2001-01-01","exchange":"SSE","list_status":"D","delist_date":"2025-11-07"}');`
+	c := threeVenuePreview(t, 3, retired, true)
+	if !c.Ready || c.Missing != 0 || c.Unlisted != 2 || c.SessionsProof.Delisting["600001"] != "2025-11-07" || c.SessionsProof.ListingRevision != 2 {
+		t.Errorf("expected a bound delisting day: missing=%d unlisted=%d reason=%s", c.Missing, c.Unlisted, c.Reason)
+	}
+	for _, change := range []string{
+		"insert into market_ingest.daily_revision_row select revision_id,object_code,payload||'{\"list_status\":\"L\"}' from market_ingest.daily_revision_row where object_code='600001.SH'",
+		"insert into market_bar values('600001','2025-11-07','day',10,10,10,10,100,1000,1,'tushare-daily-raw-v1')",
+		"update market_ingest.daily_revision set withdrawn=true where id=2",
+		"update market_ingest.daily_revision set revision_scope='partial' where id=2",
+		"update market_ingest.daily_revision_row set payload=payload||'{\"list_status\":\"L\"}' where object_code='600001.SH'",
+		"update security set listing_date='2003-01-02' where stock_code='600001'",
+		"insert into market_ingest.daily_revision_row select * from market_ingest.daily_revision_row where revision_id=2 and object_code='600001.SH'",
+	} {
+		if threeVenuePreview(t, 3, retired+change, true).Ready {
+			t.Fatal("ambiguous delisting", change)
+		}
+	}
+	old := venuePreview(t, WithFrozenVenues(t.Context(), &replaydata.Sessions{VenueVersion: 2}), 3, retired, true, nil, 1)
+	if old.Missing != 1 {
+		t.Fatal("changed v2 delisting")
+	}
+}
+
+func TestSessionArchive(t *testing.T) {
+	t.Setenv("QL_RETIRED_SHA", "fixture")
+	original := loadHaltBook
+	t.Cleanup(func() { loadHaltBook = original })
+	book := replaydata.RetiredBook{"000001": {First: "2001-01-01", Bars: map[string]replaydata.RetiredQuote{
+		"2025-11-06": {Status: "dual", Close: 10}, "2025-11-07": {Status: "dual", Close: 10},
+	}}}
+	loadHaltBook = func(string) (replaydata.RetiredBook, error) { return book, nil }
+	const base = `create schema bao_history_v1;
+ create table bao_history_v1.listings(symbol text,ipo date);
+ insert into bao_history_v1.listings values ('sz.000001','2001-01-01');
+ create table bao_history_v1.latest(symbol text,trade_date date,id bigint,bar jsonb,is_index bool,verdict text,gap bool,trading bool,evidence jsonb);
+ delete from market_bar where stock_code='000001';
+ insert into trading_calendar values('2025-11-05',true);
+ insert into market_bar values('000001','2025-11-05','day',10,10,10,10,120,1200,1,'tushare-daily-raw-v1');
+ insert into market_ingest.daily_revision(id,dataset,trade_date) values(3,'suspend_d','2025-11-06'),(4,'suspend_d','2025-11-07');
+ insert into market_ingest.daily_revision_row select id,'000001.SZ',jsonb_build_object('ts_code','000001.SZ','trade_date',to_char(trade_date,'YYYYMMDD'),'suspend_type','S') from market_ingest.daily_revision where dataset='suspend_d';`
+	c := threeVenuePreview(t, 3, base, true)
+	if c.Missing != 0 || c.Suspended != 2 || c.SessionsProof.Halts["000001"]["2025-11-07"].ID != 4 {
+		t.Errorf("continuous dual halts: suspended=%d missing=%d", c.Suspended, c.Missing)
+	}
+	if c.SessionsProof.HaltArchiveSHA != "fixture" || !c.SessionsProof.Halts["000001"]["2025-11-06"].Archive {
+		t.Fatal("missing archive binding")
+	}
+	rebuilt := venuePreview(t, WithFrozenVenues(t.Context(), c.SessionsProof), 3, base, true, nil, 1)
+	revised := threeVenuePreview(t, 3, base+"update market_ingest.daily_revision set id=8 where id=3;update market_ingest.daily_revision_row set revision_id=8 where revision_id=3", true)
+	if rebuilt.Fingerprint != c.Fingerprint || revised.Fingerprint == c.Fingerprint || revised.Missing != 0 {
+		t.Fatal("unexpected frozen evidence digest")
+	}
+	for _, change := range []string{
+		"insert into market_ingest.daily_revision(id,dataset,trade_date) values(8,'daily','2025-11-06');insert into market_ingest.daily_revision_row values(8,'000001.SZ','{}')",
+		"delete from market_ingest.daily_revision_row where revision_id=3",
+		"insert into market_ingest.daily_revision_row values(3,'000001.SZ','{\"suspend_type\":\"R\"}')",
+		"update market_ingest.daily_revision_row set payload=payload||'{\"suspend_timing\":\"10:00\"}' where revision_id=3",
+		"insert into market_ingest.daily_revision(id,dataset,trade_date,withdrawn) values(5,'suspend_d','2025-11-06',true)",
+		"update market_ingest.daily_revision set revision_scope='partial' where id=3",
+		"update market_bar set close_price=9 where stock_code='000001'",
+		"insert into bao_history_v1.latest values('sz.000001','2025-11-06',1,null,false,'CONFLICT',true,true,'{}')",
+	} {
+		if x := threeVenuePreview(t, 3, base+change, true); x.Missing != 2 || x.Suspended != 0 {
+			t.Fatal("broken chain accepted", change, x.Missing, x.Suspended)
+		}
+	}
+	old := venuePreview(t, WithFrozenVenues(t.Context(), &replaydata.Sessions{VenueVersion: 2}), 3, base, true, nil, 1)
+	if old.Missing != 2 {
+		t.Fatal("changed v2 halts")
+	}
+	book["000001"].Bars["2025-11-06"] = replaydata.RetiredQuote{Status: "single", Close: 10}
+	if threeVenuePreview(t, 3, base, true).Missing != 2 {
+		t.Fatal("single source accepted")
 	}
 }

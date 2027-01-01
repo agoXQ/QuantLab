@@ -17,6 +17,9 @@ type venueVersionKey struct{}
 // v1 added three-venue lookup. v2 recognizes the BSE first-day pair.
 const firstDayVersion = 2
 
+// v3 binds confirmed delistings and independently corroborated halts.
+const sessionVersion = 3
+
 // WithFrozenVenues preserves the market mapping of a signed input.
 func WithFrozenVenues(ctx context.Context, s *replaydata.Sessions) context.Context {
 	version := 0
@@ -29,7 +32,7 @@ func venueVersion(ctx context.Context) int {
 	if version, ok := ctx.Value(venueVersionKey{}).(int); ok {
 		return version
 	}
-	return firstDayVersion
+	return sessionVersion
 }
 func currentVenues(ctx context.Context) bool { return venueVersion(ctx) != 0 }
 
@@ -59,40 +62,62 @@ func addVenueListings(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, ou
  ORDER BY trade_date DESC,visible_at DESC,id DESC LIMIT 1)
  SELECT a.stock_code,p.id,coalesce(to_char(a.listing_date,'YYYY-MM-DD'),''),coalesce(to_char(a.delisting_date,'YYYY-MM-DD'),''),
  coalesce(x.payload->>'list_date',''),coalesce(x.payload->>'ts_code',x.object_code),
- coalesce(x.payload->>'exchange','BSE'),coalesce(x.payload->>'delist_date','')
+ coalesce(x.payload->>'exchange','BSE'),coalesce(x.payload->>'delist_date',''),
+ a.exchange,x.object_code,x.payload->>'ts_code' IS NOT NULL,
+ CASE WHEN a.exchange<>'BSE' THEN
+ (SELECT count(*) FROM market_ingest.daily_revision_row y WHERE y.revision_id=p.id AND y.object_code=x.object_code)<>1
+ OR EXISTS(SELECT FROM market_bar b WHERE b.stock_code=a.stock_code AND b.period='day'
+ AND b.trade_date BETWEEN nullif(x.payload->>'delist_date','')::date AND $3)
+ ELSE false END
  FROM publication p JOIN market_ingest.daily_revision_row x ON x.revision_id=p.id
- JOIN security a ON x.object_code=a.stock_code||'.BJ'
- WHERE NOT p.withdrawn AND p.scope='full' AND a.exchange='BSE' AND to_jsonb(a)->>'asset_type'='STOCK' AND a.stock_code=any($1)`, pq.Array(q.Codes))
+ JOIN security a ON x.object_code=a.stock_code||`+venueSuffix(ctx, "a.exchange")+`
+ WHERE NOT p.withdrawn AND p.scope='full' AND to_jsonb(a)->>'asset_type'='STOCK' AND a.stock_code=any($1)
+ AND (a.exchange='BSE' OR ($2 AND x.payload->>'list_status'='D'))`, pq.Array(q.Codes), s.VenueVersion >= sessionVersion && timeline(ctx) == nil, q.End)
 	if err != nil {
 		return err
 	}
 	defer rows.Close()
 	seen := map[string]bool{}
 	for rows.Next() {
-		var code, first, last, listed, symbol, exchange, retired string
+		var code, first, last, listed, symbol, exchange, retired, venue, object string
+		var hasSymbol, conflict bool
 		var rev int64
-		if err := rows.Scan(&code, &rev, &first, &last, &listed, &symbol, &exchange, &retired); err != nil {
+		if err := rows.Scan(&code, &rev, &first, &last, &listed, &symbol, &exchange, &retired, &venue, &object, &hasSymbol, &conflict); err != nil {
 			return err
 		}
-		if seen[code] || symbol != code+".BJ" || exchange != "BSE" {
+		if conflict || seen[code] || symbol != object || exchange != venue {
 			return errVenueConflict
 		}
 		seen[code] = true
+		if venue != "BSE" && (!hasSymbol || listed == "" || retired == "" || rev <= 0) {
+			continue
+		}
 		if listed == "" {
 			continue
 		}
 		if !validVenueDate(listed) || first != "" && first != listed || last != "" && last <= listed {
 			return errVenueConflict
 		}
-		if retired != "" && (!validVenueDate(retired) || retired <= listed || last != retired) {
+		if retired != "" && (!validVenueDate(retired) || retired <= listed || (venue == "BSE" || last != "") && last != retired) {
 			return errVenueConflict
 		}
 		if s.Listing[code] != "" && s.Listing[code] != listed {
 			return errVenueConflict
 		}
+		if venue != "BSE" {
+			// The delisting date itself is outside the trading interval.
+			if retired <= q.End {
+				if s.Delisting == nil {
+					s.Delisting = map[string]string{}
+				}
+				s.Delisting[code] = retired
+				s.ListingRevision = rev
+			}
+			continue
+		}
 		// Only an independently matched BSE catalogue row can establish a
 		// first day. Bind its revision even if security already has the date.
-		firstDay := s.VenueVersion == firstDayVersion && listed >= q.Start && listed <= q.End && rev > 0
+		firstDay := s.VenueVersion >= firstDayVersion && listed >= q.Start && listed <= q.End && rev > 0
 		if firstDay {
 			if out.bseFirstDays == nil {
 				out.bseFirstDays = make(map[string]string)

@@ -3,6 +3,7 @@ package replaydata
 // Sessions contains only restrictions relevant to the requested date range.
 type Sessions struct {
 	VenueVersion    int                        `json:"venue_version,omitempty"`
+	HaltArchiveSHA  string                     `json:"halt_archive_sha,omitempty"`
 	ListingRevision int64                      `json:"listing_revision,omitempty"`
 	Retired         *Retirement                `json:"retirement,omitempty"`
 	History         *History                   `json:"history,omitempty"`
@@ -12,8 +13,9 @@ type Sessions struct {
 	Halts           map[string]map[string]Halt `json:"halts,omitempty"`
 }
 type Halt struct {
-	ID    int64   `json:"id"`
-	Close float64 `json:"close"`
+	Archive bool    `json:"archive,omitempty"`
+	ID      int64   `json:"id"`
+	Close   float64 `json:"close"`
 }
 
 func (s *Sessions) Count() int {

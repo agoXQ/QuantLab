@@ -351,7 +351,7 @@ func overlayLimits(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest) (limi
 		pair := dailyPair(hi, lo)
 		valid := pair[1] != "" && pair[0] > pair[1]
 		if pair[1] == noDailyLimit {
-			valid = venueVersion(ctx) == firstDayVersion
+			valid = venueVersion(ctx) >= firstDayVersion
 		}
 		if !ok || !valid {
 			return nil, errors.New("invalid limit revision")

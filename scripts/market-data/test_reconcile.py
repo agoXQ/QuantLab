@@ -79,3 +79,9 @@ class GapBreakdown(unittest.TestCase):
         counts = Counter(r.gap_reason(r.classify(None,None,events.get(i,{}),None),
                                       events.get(i,{})) for i in range(3061))
         self.assertEqual(counts, {'HALT_UNCONFIRMED':2994, 'NO_OBSERVATION':67})
+
+class HaltChain(unittest.TestCase):
+    def test_daily_conflict(self):
+        b = r.parse(halt,'sz.000070')[1]
+        ref = {'suspend_d':{'suspend_type':'S'}, 'daily':{'vol':1}}
+        self.assertEqual(r.check(b,None,ref,D('8.03')), 'CONFLICT')

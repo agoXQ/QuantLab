@@ -141,7 +141,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 		}
 	}
 	if verified && len(dates) > 0 {
-		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart)
+		out.SessionsProof, err = supplement(ctx, tx, q, out.WarmupStart, withOpening)
 		if err != nil {
 			return nil, err
 		}
@@ -206,7 +206,7 @@ func scanWithView(ctx context.Context, db *sql.DB, q *pb.CoverageRequest, verifi
 			return nil, err
 		}
 		if stamp != "" {
-			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx))
+			stamp = fmt.Sprintf("%p/%s/%s", db, stamp, historyDigest(ctx)) + sessionScope(ctx)
 			if v != nil {
 				stamp += "/timeline-v1/" + seriesSHA(ctx)
 			}
@@ -518,6 +518,9 @@ func (f *coverageFold) consume(ctx context.Context, p coverageMeta, packed strin
 	if s := out.SessionsProof; s != nil {
 		if first == "" {
 			first = s.Listing[code]
+		}
+		if last == "" && s.VenueVersion >= sessionVersion {
+			last = s.Delisting[code]
 		}
 		halts = s.Halts[code]
 	}

@@ -94,7 +94,7 @@ def check(b,local,ref,previous):
     evt=ref.get('suspend_d',{})
     full=evt.get('suspend_type')=='S' and not evt.get('suspend_timing')
     if not b[6]:
-        if (evt and not full) or (previous is not None and previous!=b[3]):
+        if 'daily' in ref or (evt and not full) or (previous is not None and previous!=b[3]):
             return 'CONFLICT'
         return 'HALT_MATCH' if full and previous is not None else 'HALT_OBSERVED'
     if full:
@@ -214,8 +214,9 @@ def plan(db,start,end,scope,listings,stats):
 
 def revisions(db,start,end,index):
     names=['index_daily','index_daily_major'] if index else ['suspend_d','stock_st','daily']
-    return db.execute("""SELECT DISTINCT ON(dataset,trade_date) dataset,trade_date,id,withdrawn
-          FROM market_ingest.daily_revision
+    return db.execute("""SELECT DISTINCT ON(dataset,trade_date) dataset,trade_date,id,
+          withdrawn OR coalesce(to_jsonb(r)->>'revision_scope','full')!='full'
+          FROM market_ingest.daily_revision r
           WHERE source='daoshare' AND dataset=ANY(%s) AND trade_date BETWEEN %s AND %s
           AND visible_at<=now() ORDER BY dataset,trade_date,visible_at DESC,id DESC""",
           (names,start,end)).fetchall()
@@ -253,7 +254,7 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None,details=None):
                     raise ValueError('ambiguous base')
                 local[row[0]]=row[1:]
             prev=db.execute("""SELECT b.close_price FROM public.market_bar b
-                WHERE b.stock_code=%s AND b.period='day' AND b.trade_date=(
+                WHERE b.stock_code=%s AND b.period='day' AND b.close_price>0 AND b.volume>0 AND b.trade_date=(
                 SELECT max(trade_date) FROM public.trading_calendar WHERE is_open AND trade_date<%s)""",
                 (symbol[3:],days[0])).fetchone()
             previous=prev[0] if prev else None
@@ -290,7 +291,9 @@ def reconcile(db,symbol,days,bars,versions,write,listing=None,details=None):
                 evidence['base_digest']=hashlib.sha256(str(base).encode()).hexdigest()
             if bar and bar[6] is False:
                 evidence['previous_close']=str(previous) if previous is not None else None
-            previous=base[3] if base else (bar[3] if bar and verdict!='CONFLICT' else None)
+            # A missing or unconfirmed day breaks the valuation chain.
+            previous=base[3] if base and base[3] and base[3]>0 and (base[4] or 0)>0 else (
+                bar[3] if verdict=='HALT_MATCH' else None)
             digest=hashlib.sha256(json.dumps([symbol,str(day),prices,status,evidence,verdict],
                                              sort_keys=True,allow_nan=False).encode()).hexdigest()
             if not write or existing.get(day)==digest:
