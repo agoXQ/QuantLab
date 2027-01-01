@@ -45,6 +45,9 @@ func (h *BcryptHasher) Hash(plain string) (string, error) {
 // the application service can decide whether to log them.
 func (h *BcryptHasher) Verify(hash, plain string) error {
 	if err := bcrypt.CompareHashAndPassword([]byte(hash), []byte(plain)); err != nil {
+		if err != bcrypt.ErrMismatchedHashAndPassword {
+			return fmt.Errorf("credential verification unavailable")
+		}
 		return userErr.ErrInvalidCredentials
 	}
 	return nil

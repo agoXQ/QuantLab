@@ -5,6 +5,8 @@
 package token
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"time"
@@ -56,9 +58,30 @@ type Config struct {
 }
 
 // JWTIssuer implements TokenIssuer with HS256 JWTs.
+type sessionClaims struct {
+	jwt.RegisteredClaims
+	Version json.RawMessage `json:"sv,omitempty"`
+}
+
+func (c *sessionClaims) version() int64 {
+	if c.Version == nil {
+		return 0
+	}
+	v, e := strconv.ParseInt(string(c.Version), 10, 64)
+	if e != nil || v < 0 {
+		return -1
+	}
+	return v
+}
+
+var ErrSessionUnavailable = errors.New("session authority unavailable")
+var ErrSessionRevoked = errors.New("session revoked")
+
 type JWTIssuer struct {
-	cfg  Config
-	keys *KeySet
+	// Installed by the composition root before serving requests.
+	CheckSession func(id, version int64) (bool, error)
+	cfg          Config
+	keys         *KeySet
 }
 
 // NewJWTIssuer wires the issuer; defaults are filled in for missing
@@ -98,16 +121,20 @@ func MustNewJWTIssuer(cfg Config) *JWTIssuer {
 }
 
 // Issue mints a fresh access + refresh token pair.
-func (i *JWTIssuer) Issue(userID int64) (appUser.TokenPair, error) {
+func (i *JWTIssuer) Issue(userID int64) (appUser.TokenPair, error) { return i.IssueVersion(userID, 0) }
+func (i *JWTIssuer) IssueVersion(userID, version int64) (appUser.TokenPair, error) {
+	if version < 0 {
+		return appUser.TokenPair{}, userErr.ErrTokenInvalid
+	}
 	if i == nil || i.keys == nil {
 		return appUser.TokenPair{}, fmt.Errorf("token: issuer not initialised")
 	}
 	now := i.cfg.Clock()
-	access, err := i.signClaims(now, userID, audienceAccess, i.cfg.AccessTTL)
+	access, err := i.signClaims(now, userID, version, audienceAccess, i.cfg.AccessTTL)
 	if err != nil {
 		return appUser.TokenPair{}, err
 	}
-	refresh, err := i.signClaims(now, userID, audienceRefresh, i.cfg.RefreshTTL)
+	refresh, err := i.signClaims(now, userID, version, audienceRefresh, i.cfg.RefreshTTL)
 	if err != nil {
 		return appUser.TokenPair{}, err
 	}
@@ -131,6 +158,7 @@ func (i *JWTIssuer) Verify(token string, kind TokenKind) (int64, error) {
 // AccessIdentity is derived from the authenticated claims of one access
 // token. Callers may bind short-lived grants to its ID without storing a bearer.
 type AccessIdentity struct {
+	Version   int64
 	UserID    int64
 	TokenID   string
 	ExpiresAt time.Time
@@ -147,11 +175,11 @@ func (i *JWTIssuer) VerifyAccessIdentity(raw string) (AccessIdentity, error) {
 	if claims.Issuer != i.cfg.Issuer || claims.ID == "" || claims.ExpiresAt == nil {
 		return AccessIdentity{}, userErr.ErrTokenInvalid
 	}
-	return AccessIdentity{UserID: id, TokenID: claims.ID, ExpiresAt: claims.ExpiresAt.Time, Issuer: claims.Issuer}, nil
+	return AccessIdentity{Version: claims.version(), UserID: id, TokenID: claims.ID, ExpiresAt: claims.ExpiresAt.Time, Issuer: claims.Issuer}, nil
 }
 
-func (i *JWTIssuer) verifyClaims(token string, kind TokenKind) (int64, *jwt.RegisteredClaims, error) {
-	parsed, err := jwt.ParseWithClaims(token, &jwt.RegisteredClaims{}, func(t *jwt.Token) (any, error) {
+func (i *JWTIssuer) verifyClaims(token string, kind TokenKind) (int64, *sessionClaims, error) {
+	parsed, err := jwt.ParseWithClaims(token, &sessionClaims{}, func(t *jwt.Token) (any, error) {
 		if _, ok := t.Method.(*jwt.SigningMethodHMAC); !ok {
 			return nil, userErr.ErrTokenInvalid
 		}
@@ -168,7 +196,7 @@ func (i *JWTIssuer) verifyClaims(token string, kind TokenKind) (int64, *jwt.Regi
 		}
 		return 0, nil, userErr.ErrTokenInvalid
 	}
-	claims, ok := parsed.Claims.(*jwt.RegisteredClaims)
+	claims, ok := parsed.Claims.(*sessionClaims)
 	if !ok || !parsed.Valid {
 		return 0, nil, userErr.ErrTokenInvalid
 	}
@@ -179,18 +207,31 @@ func (i *JWTIssuer) verifyClaims(token string, kind TokenKind) (int64, *jwt.Regi
 	if err != nil || id <= 0 {
 		return 0, nil, userErr.ErrTokenInvalid
 	}
+	if claims.version() < 0 {
+		return 0, nil, userErr.ErrTokenInvalid
+	}
+	if kind == KindAccess && i.CheckSession != nil {
+		ok, err := i.CheckSession(id, claims.version())
+		if err != nil {
+			return 0, nil, ErrSessionUnavailable
+		}
+		if !ok {
+			return 0, nil, ErrSessionRevoked
+		}
+	}
 	return id, claims, nil
 }
 
-func (i *JWTIssuer) signClaims(now time.Time, userID int64, kind string, ttl time.Duration) (string, error) {
+func (i *JWTIssuer) signClaims(now time.Time, userID, version int64, kind string, ttl time.Duration) (string, error) {
 	active := i.keys.Active()
-	claims := jwt.RegisteredClaims{
+	claims := sessionClaims{Version: json.RawMessage(strconv.FormatInt(version, 10)), RegisteredClaims: jwt.RegisteredClaims{
 		Issuer:    i.cfg.Issuer,
 		Subject:   strconv.FormatInt(userID, 10),
 		Audience:  jwt.ClaimStrings{kind},
 		IssuedAt:  jwt.NewNumericDate(now),
 		ExpiresAt: jwt.NewNumericDate(now.Add(ttl)),
 		ID:        uuid.NewString(),
+	},
 	}
 	tok := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	tok.Header["kid"] = active.ID

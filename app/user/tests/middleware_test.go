@@ -12,9 +12,9 @@ import (
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc/metadata"
 
+	"github.com/agoXQ/QuantLab/app/user/infrastructure/token"
 	httpHandler "github.com/agoXQ/QuantLab/app/user/interfaces/http"
 	authmiddleware "github.com/agoXQ/QuantLab/app/user/interfaces/middleware"
-	"github.com/agoXQ/QuantLab/app/user/infrastructure/token"
 )
 
 // TestAuthMiddleware_BearerHappy / 401 / ForbiddenSelfEdit confirm the
@@ -136,4 +136,28 @@ func TestGRPCAuthInterceptor_StampsUserID(t *testing.T) {
 		}
 		return nil, nil
 	})
+}
+func TestRevokedBearerCannotFallBack(t *testing.T) {
+	issuer := token.MustNewJWTIssuer(token.Config{Secret: strings.Repeat("m", 48)})
+	pair, _ := issuer.Issue(42)
+	issuer.CheckSession = func(id, v int64) (bool, error) { return false, nil }
+	g := gin.New()
+	g.Use(authmiddleware.GinAuth(issuer, false))
+	g.GET("/", func(c *gin.Context) { t.Error("reached direct endpoint") })
+	req := httptest.NewRequest("GET", "/", nil)
+	req.Header.Set("Authorization", "Bearer "+pair.AccessToken)
+	req.Header.Set("X-User-ID", "1")
+	w := httptest.NewRecorder()
+	g.ServeHTTP(w, req)
+	if w.Code != 401 {
+		t.Error(w.Code)
+	}
+	md := metadata.Pairs("authorization", "Bearer "+pair.AccessToken, "x-user-id", "1")
+	_, e := authmiddleware.GRPCAuth(issuer)(metadata.NewIncomingContext(context.Background(), md), nil, nil, func(ctx context.Context, _ any) (any, error) {
+		t.Errorf("revoked gRPC reached handler as %d", authmiddleware.UserIDFromContext(ctx))
+		return nil, nil
+	})
+	if e == nil {
+		t.Error("expected unauthenticated")
+	}
 }

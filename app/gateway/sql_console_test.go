@@ -300,3 +300,8 @@ func TestSQLConsoleLogScope(t *testing.T) {
 		t.Error("known actor missing from early rejection audit")
 	}
 }
+
+func (u *sqlUsers) CheckSession(_ context.Context, _ *user.CheckSessionRequest, _ ...grpc.CallOption) (*user.CheckSessionResponse, error) {
+	ok := u.state != "revoked"
+	return &user.CheckSessionResponse{Valid: &ok}, nil
+}

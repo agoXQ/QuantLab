@@ -68,7 +68,7 @@ func (fakeHasher) Verify(hash, plain string) error {
 // verifier can decode it back without sharing state.
 type fakeIssuer struct{}
 
-func (fakeIssuer) Issue(userID int64) (appUser.TokenPair, error) {
+func (fakeIssuer) IssueVersion(userID, version int64) (appUser.TokenPair, error) {
 	tag := strconv.FormatInt(userID, 10)
 	return appUser.TokenPair{
 		AccessToken:  "access-" + tag,
@@ -83,16 +83,16 @@ func (fakeIssuer) Issue(userID int64) (appUser.TokenPair, error) {
 // production sees.
 type fakeRefreshVerifier struct{}
 
-func (fakeRefreshVerifier) VerifyRefresh(token string) (int64, error) {
+func (fakeRefreshVerifier) VerifyRefreshVersion(token string) (int64, int64, error) {
 	const prefix = "refresh-"
 	if !strings.HasPrefix(token, prefix) {
-		return 0, userInvalidToken()
+		return 0, 0, userInvalidToken()
 	}
 	id, err := strconv.ParseInt(token[len(prefix):], 10, 64)
 	if err != nil || id <= 0 {
-		return 0, userInvalidToken()
+		return 0, 0, userInvalidToken()
 	}
-	return id, nil
+	return id, 0, nil
 }
 
 // fixture wires the application service against the in-memory

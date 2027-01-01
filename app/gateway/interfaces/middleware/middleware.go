@@ -82,7 +82,15 @@ func CORS() gin.HandlerFunc {
 // anonymous traffic.
 func Auth(verifier *token.JWTIssuer, required bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
+		switch c.Request.URL.Path {
+		case "/api/v1/users/login", "/api/v1/users/register", "/api/v1/users/token/refresh":
+			c.Next()
+			return
+		}
 		userID := resolveCaller(c, verifier)
+		if c.IsAborted() {
+			return
+		}
 		if userID > 0 {
 			c.Set(ctxKeyCaller, userID)
 		} else if required {
@@ -134,6 +142,15 @@ func resolveCaller(c *gin.Context, verifier *token.JWTIssuer) int64 {
 		return 0
 	}
 	id, err := verifier.Verify(tok, token.KindAccess)
+	if err == token.ErrSessionUnavailable {
+		c.AbortWithStatusJSON(503, gin.H{"code": 503, "message": "会话服务暂不可用"})
+		return 0
+	}
+	if err == token.ErrSessionRevoked {
+		response.Error(c, 401, errors.ErrUnauthorized)
+		c.Abort()
+		return 0
+	}
 	if err != nil {
 		return 0
 	}

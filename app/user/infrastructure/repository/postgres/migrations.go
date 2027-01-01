@@ -8,8 +8,12 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	_ "embed"
 	"fmt"
 )
+
+//go:embed reset.sql
+var resetSQL string
 
 const schemaSQL = `
 CREATE TABLE IF NOT EXISTS app_user (
@@ -58,7 +62,7 @@ CREATE INDEX IF NOT EXISTS idx_user_follow_follower
 // EnsureSchema creates the User schema if missing. Safe to call
 // repeatedly; every statement is idempotent across boots.
 func EnsureSchema(ctx context.Context, db *sql.DB) error {
-	if _, err := db.ExecContext(ctx, schemaSQL); err != nil {
+	if _, err := db.ExecContext(ctx, schemaSQL+resetSQL); err != nil {
 		return fmt.Errorf("apply user schema: %w", err)
 	}
 	return nil

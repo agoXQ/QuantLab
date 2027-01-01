@@ -15,6 +15,7 @@ import (
 
 // Service is the application-level interface for the User Service.
 type Service interface {
+	NotifyReset(context.Context, int64)
 	Register(ctx context.Context, req RegisterRequest) (*RegisterResult, error)
 	Login(ctx context.Context, req LoginRequest) (*LoginResult, error)
 	RefreshToken(ctx context.Context, req RefreshTokenRequest) (*LoginResult, error)
@@ -44,7 +45,7 @@ type PasswordHasher interface {
 
 // TokenIssuer mints access / refresh tokens for an authenticated user.
 type TokenIssuer interface {
-	Issue(userID int64) (TokenPair, error)
+	IssueVersion(userID, version int64) (TokenPair, error)
 }
 
 // RefreshTokenVerifier validates a refresh token and returns the user
@@ -52,7 +53,7 @@ type TokenIssuer interface {
 // dependency narrow so a future revocation backend lands here without
 // pulling in the full TokenIssuer surface.
 type RefreshTokenVerifier interface {
-	VerifyRefresh(token string) (int64, error)
+	VerifyRefreshVersion(token string) (int64, int64, error)
 }
 
 // TokenPair carries the freshly minted token strings + expiry hint

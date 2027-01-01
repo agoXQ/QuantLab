@@ -21,6 +21,14 @@ service UserService {
   rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
   rpc UpdateAccount(UpdateAccountRequest) returns (UpdateAccountResponse);
   rpc CountCreators(CountCreatorsRequest) returns (CountCreatorsResponse);
+  rpc CheckSession(CheckSessionRequest) returns (CheckSessionResponse);
+}
+message CheckSessionRequest {
+  optional int64 user_id = 1;
+  optional int64 session_version = 2;
+}
+message CheckSessionResponse {
+  optional bool valid = 1;
 }
 
 message CountCreatorsRequest {}

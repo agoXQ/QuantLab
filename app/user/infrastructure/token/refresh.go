@@ -20,3 +20,11 @@ func (v *RefreshVerifier) VerifyRefresh(token string) (int64, error) {
 	}
 	return v.issuer.Verify(token, KindRefresh)
 }
+
+func (v *RefreshVerifier) VerifyRefreshVersion(raw string) (int64, int64, error) {
+	id, c, e := v.issuer.verifyClaims(raw, KindRefresh)
+	if e != nil {
+		return 0, 0, e
+	}
+	return id, c.version(), nil
+}
