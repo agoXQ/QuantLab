@@ -1,0 +1,143 @@
+          checked_at           |   current_database   | current_setting
+-------------------------------+----------------------+-----------------
+ 2027-01-01 20:01:27.793323+08 | quantlab_market_data | on
+(1 row)
+
+    min     |    max     | open_count
+------------+------------+------------
+ 2015-01-05 | 2026-12-31 |       2916
+(1 row)
+
+    min     |    max     | open_count
+------------+------------+------------
+ 2020-01-02 | 2026-12-31 |       1697
+(1 row)
+
+    min     |    max     | rows | days
+------------+------------+------+------
+ 2020-01-07 | 2026-12-31 | 1694 | 1694
+(1 row)
+
+  yr  | expected | valid | complete | calendar_diff | first_gap  |  last_gap  |   latest
+------+----------+-------+----------+---------------+------------+------------+------------
+ 2020 |      243 |   240 |      240 |             0 | 2020-01-02 | 2020-01-06 | 2020-12-31
+ 2021 |      243 |   243 |      243 |             0 |            |            | 2021-12-31
+ 2022 |      242 |   242 |      242 |             0 |            |            | 2022-12-30
+ 2023 |      242 |   242 |      242 |             0 |            |            | 2023-12-29
+ 2024 |      242 |   242 |      242 |             0 |            |            | 2024-12-31
+ 2025 |      243 |   243 |      243 |             0 |            |            | 2025-12-31
+ 2026 |      242 |   242 |      242 |             0 |            |            | 2026-12-31
+(7 rows)
+
+
+LastTriggerUSec=Thu 2026-12-31 20:45:01 CST
+Result=success
+Id=quantlab-market-backfill.timer
+ActiveState=active
+UnitFileState=enabled
+
+LastTriggerUSec=Fri 2027-01-01 01:15:01 CST
+Result=success
+Id=quantlab-market-history.timer
+ActiveState=active
+UnitFileState=enabled
+
+Result=exit-code
+Id=quantlab-market-backfill.service
+ActiveState=failed
+UnitFileState=static
+
+Result=exit-code
+Id=quantlab-market-history.service
+ActiveState=failed
+UnitFileState=static
+              now              | current_setting
+-------------------------------+-----------------
+ 2027-01-01 20:01:53.572055+08 | on
+(1 row)
+
+ trade_date |  status  | attempts |        last_attempt_at        | row_count |                  present
+------------+----------+----------+-------------------------------+-----------+-------------------------------------------
+ 2020-01-02 |          |          |                               |           |
+ 2020-01-03 |          |          |                               |           |
+ 2020-01-06 |          |          |                               |           |
+ 2020-01-07 | complete |        1 | 2027-01-01 01:15:07.259271+08 |         4 | {000001.SH,000300.SH,399001.SZ,399006.SZ}
+(4 rows)
+
+   dataset   |  ts_code  | count |    min     |    max
+-------------+-----------+-------+------------+------------
+ index_daily | 000001.SH |  1694 | 2020-01-07 | 2026-12-31
+ index_daily | 000300.SH |  1694 | 2020-01-07 | 2026-12-31
+ index_daily | 399001.SZ |  1694 | 2020-01-07 | 2026-12-31
+ index_daily | 399006.SZ |  1694 | 2020-01-07 | 2026-12-31
+(4 rows)
+
+ dataset | trade_date | revision_scope | withdrawn | count
+---------+------------+----------------+-----------+-------
+(0 rows)
+
+ budget_date | calls
+-------------+-------
+ 2027-01-01  |   660
+ 2026-12-31  |  1783
+(2 rows)
+
+    min     |    max     | count
+------------+------------+-------
+ 2025-12-26 | 2026-12-25 |   242
+(1 row)
+
+
+NextElapseUSecRealtime=Sat 2027-01-02 01:15:00 CST
+Id=quantlab-market-history.timer
+
+NextElapseUSecRealtime=Fri 2027-01-01 20:45:00 CST
+Id=quantlab-market-backfill.timer
+--mode backfill
+--start 2020-01-01
+--max-sessions 120
+--daily-request-budget 6500
+--mode incremental
+--breadth-indices
+2026/12/31 20:45:27 dataset=index_daily complete=5 pending=0 failed=0
+2026/12/31 21:06:26 dataset=index_daily complete=5 pending=0 failed=0
+2026/12/31 21:27:20 dataset=index_daily complete=5 pending=0 failed=0
+2027/01/01 01:15:08 dataset=index_daily complete=120 pending=0 failed=0
+              now              | current_setting
+-------------------------------+-----------------
+ 2027-01-01 20:03:20.515959+08 | on
+(1 row)
+
+  state   | count |    min     |    max     | attempted_today
+----------+-------+------------+------------+-----------------
+ complete |  1694 | 2020-01-07 | 2026-12-31 |             120
+ untried  |     3 | 2020-01-02 | 2020-01-06 |               0
+(2 rows)
+
+    min     |    max     | count
+------------+------------+-------
+ 2020-01-01 | 2026-12-31 |  2557
+(1 row)
+
+ expected | with_revision | withdrawn | full_days | verified_close
+----------+---------------+-----------+-----------+----------------
+     1697 |          1694 |         0 |      1694 |           1694
+(1 row)
+
+
+ExecMainExitTimestamp=Thu 2026-12-31 21:33:42 CST
+ExecMainStatus=1
+Id=quantlab-market-backfill.service
+2026/12/31 21:33:42 etf_share_size: 1 recent trading dates are still pending
+ExecMainExitTimestamp=Fri 2027-01-01 01:48:30 CST
+ExecMainStatus=1
+Id=quantlab-market-history.service
+2027/01/01 01:48:30 daily_basic: aborted after 3 consecutive source errors: 2020-04-02: read tushare response: context deadline exceeded (Client.Timeout or context cancellatio
+/dev/vda2        69G   48G   19G  73% /
+
+2027-01-01T20:02:34.546512+08:00 DaoShare index_daily 20200102..20200106
+000300.SH 3 validated records ['20200102', '20200103', '20200106']
+000001.SH 3 validated records ['20200102', '20200103', '20200106']
+399001.SZ 3 validated records ['20200102', '20200103', '20200106']
+399006.SZ 3 validated records ['20200102', '20200103', '20200106']
+

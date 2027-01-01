@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "web-trend-7269807a-0101-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/web",
+    "attempt": "web-trend-7269807a-0101-01",
+    "commit": "7269807aa4487def04df58217e592728908dcd11",
+    "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3",
+    "receipt": "/opt/quantlab/backups/trend-c85d8002-0101-01/receipt.json SHA256 0364196703ffa7e21449993a5f880199591c5103b8b7f5e3bf9cc048dad8fcba",
+    "proof": "evidence/deploy-01/execute.log 联合锁内发布、日志、健康及权限，live-ui.md 旧页与新版联动，confirmed.log 复读二进制、静态文件、原备份和回执。",
+    "smoke": {
+      "link-strategy-trend-to-backtests": "pass"
+    }
+  }
+}

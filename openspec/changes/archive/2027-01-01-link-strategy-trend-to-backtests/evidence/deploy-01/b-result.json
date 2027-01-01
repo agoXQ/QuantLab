@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-trend-c85d8002-0101-01",
+    "status": "merged",
+    "commit": "c85d80021914a745384a5e5783bf53e70b70c6b0",
+    "proof": "evidence/deploy-01/b-push.log and b-readback.log, refs/heads/dev verified c85d80021914a745384a5e5783bf53e70b70c6b0"
+  }
+}

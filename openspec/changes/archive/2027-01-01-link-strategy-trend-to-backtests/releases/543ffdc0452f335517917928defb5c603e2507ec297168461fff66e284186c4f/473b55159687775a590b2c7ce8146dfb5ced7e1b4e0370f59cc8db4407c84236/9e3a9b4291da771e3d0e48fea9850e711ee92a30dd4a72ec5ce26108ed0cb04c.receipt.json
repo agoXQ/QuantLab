@@ -1,0 +1,211 @@
+{
+  "intent": {
+    "operationId": "web-trend-7269807a-0101-01",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/web",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "repo": "QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/web",
+      "trigger": "manual"
+    },
+    "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+    "commit": "7269807aa4487def04df58217e592728908dcd11",
+    "members": [
+      "link-strategy-trend-to-backtests"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab-FE",
+      "ref": "refs/heads/dev",
+      "base": "7d624ab0169e95398eae6de1acb94d8124d05836",
+      "commit": "7269807aa4487def04df58217e592728908dcd11",
+      "tree": "d3f618a94da0896fd957aedffbe7f1d72427792c",
+      "diff": "659207acbf805b231f0a6c0a3e6c37ac8aed2781bfac6a5c3ff9bd57afd53c79",
+      "sources": [
+        {
+          "change": "link-strategy-trend-to-backtests",
+          "commit": "7269807aa4487def04df58217e592728908dcd11",
+          "proof": "前端 14 文件补丁标识与来源一致。唯一共用 src/types/index.ts 无重叠，保留社区类型，仅增加 Benchmark 与 EquityPoint 字段。18 项单元通过，见 evidence/test-01/f-compat.log。",
+          "disposition": "included",
+          "source": {
+            "change": "link-strategy-trend-to-backtests",
+            "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+            "commit": "c6dca93f01e372acbb5678b89335202e47cd1202",
+            "diff": "7cfdf229bc0f9e40236c25a223a76c254bf95331a9c56f61952a83cfd1f2eb6e",
+            "review": "reviewed QuantLab-FE 1 c6dca93f01e372acbb5678b89335202e47cd1202 7cfdf229bc0f9e40236c25a223a76c254bf95331a9c56f61952a83cfd1f2eb6e 从 7259c8c1 单提交，核对 14 文件完整差异、走势及跨版本联动、按需读取、三态基线和回归脚本，无其他来源。",
+            "generation": 1
+          },
+          "diff": "659207acbf805b231f0a6c0a3e6c37ac8aed2781bfac6a5c3ff9bd57afd53c79"
+        }
+      ],
+      "members": [
+        "link-strategy-trend-to-backtests"
+      ],
+      "designs": {
+        "link-strategy-trend-to-backtests": "f19ded3f63fd9c5b14cea3937197460786fb55cc1cc97e3b4a28eee4ef3a8c6e"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "web-trend-7269807a-0101-01",
+      "attempt": "web-trend-7269807a-0101-01",
+      "expectedBase": "7d624ab0169e95398eae6de1acb94d8124d05836",
+      "expectedRevision": "web-boards-7d624ab0-0101-03",
+      "guard": "mutex",
+      "file": "trend-7269807a.tar.gz",
+      "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3",
+      "permission": "仅限本次 quantlab.wang 联合发布，执行前须以 review.md 原文及对应 gates.json 的 production 审批为准，源站锁内再核。",
+      "backup": "原样保留 /var/www/quantlab/releases/web-boards-7d624ab0-0101-03 及旧分包，锁内核验链接和摘要。",
+      "rollback": "验证失败时仅在 current 仍为本次版本时原子回切至 web-boards-7d624ab0-0101-03，复验路由与分包。"
+    },
+    "decisions": {
+      "link-strategy-trend-to-backtests": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-01",
+          "reference": "可以，后端版本 c85d8002、前端版本 7269807a 产品验收通过，进入 Deploy 阶段吧。",
+          "status": "approved",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "group": "3d339e0d76234c61481d1656fc9f14b24503f3867968fa81b47afbe297023564",
+          "scope": "5c6609bcb6e0d94afcfc93e04d7a3e5c6a869583f8e6b9f02344cad5e626158a"
+        },
+        "production": {
+          "action": "production",
+          "date": "2027-01-01",
+          "reference": "可以，授权将本次后端版本 c85d8002、前端版本 7269807a 发布到 quantlab.wang 生产环境，上线验证失败时回切至原后端版本 c4e49443、前端版本 7d624ab0。",
+          "status": "approved",
+          "repo": "QuantLab-FE",
+          "targetId": "prod/quantlab.wang/web",
+          "group": "78923e42ea817e755ed446b298f985f3182d7c18fff1848cc4dbad06b105ed3b",
+          "scope": "c88477b74ca707ced62e446eb568741412098657583144ece3da19fdfec7b165"
+        }
+      }
+    },
+    "scopes": {
+      "link-strategy-trend-to-backtests": {
+        "prepare-release": "5c6609bcb6e0d94afcfc93e04d7a3e5c6a869583f8e6b9f02344cad5e626158a",
+        "production": "c88477b74ca707ced62e446eb568741412098657583144ece3da19fdfec7b165"
+      }
+    },
+    "groups": {
+      "prepare-release": "3d339e0d76234c61481d1656fc9f14b24503f3867968fa81b47afbe297023564",
+      "production": "78923e42ea817e755ed446b298f985f3182d7c18fff1848cc4dbad06b105ed3b"
+    },
+    "accepted": {
+      "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+      "test": {
+        "run": "62244f27b986447b8e071fc89fdd2218",
+        "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/worktrees/ql-trend-0101/test-01/f-7269807a-test-02",
+        "commit": "7269807aa4487def04df58217e592728908dcd11",
+        "tree": "d3f618a94da0896fd957aedffbe7f1d72427792c"
+      },
+      "reports": {
+        "link-strategy-trend-to-backtests": "fc8f5f056a3b4baa31613c555f0897234eca1edccf9b6cc9e04851abfc383a16"
+      },
+      "facts": {
+        "testRun": "62244f27b986447b8e071fc89fdd2218",
+        "testCommand": "npm ci --offline --no-audit --no-fund && npm run build && node --test scripts/*.test.mjs && npm run lint + Playwright, oracle, joined, legacy, perf (evidence/test-01/commands.md)",
+        "dependencyLock": "package-lock.json 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+        "result": "pass",
+        "log": "evidence/test-01/f-unit.log, evidence/test-01/commands.md, evidence/test-01/joined-dist.log, evidence/test-01/verify.log",
+        "report": "test-report.md",
+        "checks": {
+          "link-strategy-trend-to-backtests": {
+            "AC-09": "pass",
+            "AC-11": "pass",
+            "AC-12": "pass",
+            "AC-13": "pass",
+            "AC-14": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "3d339e0d76234c61481d1656fc9f14b24503f3867968fa81b47afbe297023564",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab-FE",
+        "repo": "QuantLab-FE",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/web",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "link-strategy-trend-to-backtests": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          },
+          "prod/quantlab.wang/web": {
+            "repoId": "github.com/agoXQ/QuantLab-FE",
+            "repo": "QuantLab-FE",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/web",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "d5e1623015a94281a5682f6e1ce0aa5c",
+        "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+        "targetId": "prod/quantlab.wang/web",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/worktrees/ql-trend-0101/test-01/f-7269807a-build",
+        "commit": "7269807aa4487def04df58217e592728908dcd11",
+        "tree": "d3f618a94da0896fd957aedffbe7f1d72427792c"
+      },
+      "guides": {
+        "link-strategy-trend-to-backtests": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "e72c205b372f93cdbb29bd5fb87cb293ad9d7ecbec209e1543e8437cf2441172"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "web-trend-7269807a-0101-01",
+        "attempt": "web-trend-7269807a-0101-01",
+        "expectedBase": "7d624ab0169e95398eae6de1acb94d8124d05836",
+        "expectedRevision": "web-boards-7d624ab0-0101-03",
+        "guard": "mutex",
+        "file": "trend-7269807a.tar.gz",
+        "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3",
+        "permission": "仅限本次 quantlab.wang 联合发布，执行前须以 review.md 原文及对应 gates.json 的 production 审批为准，源站锁内再核。",
+        "backup": "原样保留 /var/www/quantlab/releases/web-boards-7d624ab0-0101-03 及旧分包，锁内核验链接和摘要。",
+        "rollback": "验证失败时仅在 current 仍为本次版本时原子回切至 web-boards-7d624ab0-0101-03，复验路由与分包。"
+      },
+      "command": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build"
+    },
+    "expectedBase": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "expectedRevision": "web-boards-7d624ab0-0101-03",
+    "previous": "7269807aa4487def04df58217e592728908dcd11",
+    "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3"
+  },
+  "outcome": {
+    "operationId": "web-trend-7269807a-0101-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/web",
+    "attempt": "web-trend-7269807a-0101-01",
+    "commit": "7269807aa4487def04df58217e592728908dcd11",
+    "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3",
+    "receipt": "/opt/quantlab/backups/trend-c85d8002-0101-01/receipt.json SHA256 0364196703ffa7e21449993a5f880199591c5103b8b7f5e3bf9cc048dad8fcba",
+    "proof": "evidence/deploy-01/execute.log 联合锁内发布、日志、健康及权限，live-ui.md 旧页与新版联动，confirmed.log 复读二进制、静态文件、原备份和回执。",
+    "smoke": {
+      "link-strategy-trend-to-backtests": "pass"
+    }
+  }
+}

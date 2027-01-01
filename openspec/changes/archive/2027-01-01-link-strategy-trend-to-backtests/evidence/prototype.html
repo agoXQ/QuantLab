@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantLab · 关联回测与资产走势 | 交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f14;color:#e6eef7;font:14px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--green:#48dfbd;--red:#ff8792;--soft:#a5b7ca;--border:#29394b;color-scheme:dark}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:none;padding:0}button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid #73baff;outline-offset:2px}button:hover{color:white}button:disabled{cursor:default;color:#8193a8}main{width:min(1130px,100%);padding:18px 22px;margin:auto}
+nav,.head,.right,.top,.footer,.legend{display:flex;align-items:center;gap:10px}nav{color:var(--soft);font-size:13px;margin-bottom:10px}.logo{font-weight:750;color:var(--green);letter-spacing:.2px}nav small{margin-left:auto;font-size:12px}h1{font-size:19px;margin:0;font-weight:650}h2{font-size:16px;margin:0}small,.dim{color:var(--soft);font-size:13px;font-weight:400}.right{margin-left:auto}.top{margin-bottom:15px}
+section{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#141c26;margin-bottom:12px}.head{min-height:49px;padding:9px 15px;border-bottom:1px solid var(--border);flex-wrap:wrap}.tag{font-size:12px;border-radius:5px;background:#163a35;color:#61eccb;padding:2px 7px}.link,.pos{color:var(--green)}.neg{color:var(--red)}.right button+button{border-left:1px solid #394758;padding-left:12px}.head button{font-size:13px;min-height:28px}.head button:disabled{color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:14px}th{background:#101720;color:var(--soft);font-weight:400;font-size:13px}td,th{text-align:left;padding:7px 14px;white-space:nowrap}tr+tr,tbody tr:first-child{border-top:1px solid #253446}td:last-child,th:last-child,td:nth-child(4),th:nth-child(4){text-align:right}td:last-child button+button{margin-left:18px}td:last-child button{font-size:13px;padding:4px 0}tr[data-ok]{cursor:pointer}tr[data-ok]:hover{background:#1a2c38}tr.chosen,tr.chosen:hover{background:#103631;box-shadow:inset 3px 0 var(--green)}
+.flag{padding:3px 6px;border-radius:5px;font-size:12px;background:#193222;color:#98d66b}.fail{background:#341e26;color:var(--red)}.dot{display:inline-block;width:14px;height:14px;border:1.5px solid #60758a;border-radius:100%;margin-right:9px;vertical-align:-2px}.chosen .dot{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 3px #103631}td:first-child{font-weight:560}.blank{display:inline-block;width:23px}.flash{animation:flash 1.5s ease-out}@keyframes flash{0%,35%{box-shadow:inset 0 0 0 2px var(--green)}}
+.job{border:1px solid #3b4c61;border-radius:6px;padding:3px 9px;background:#192635;color:#e1ecfa;font-size:13px}.job:hover{border-color:var(--green)}.head .fold{font-size:16px;font-weight:650}.fold span{color:#92aabe;font-size:12px;margin-left:4px}
+
+.legend{font-size:12px;margin:13px 18px 0;color:var(--soft);flex-wrap:wrap;gap:14px}.swatch{display:inline-block;width:16px;height:3px;margin:0 6px 3px 0;background:var(--green);border-radius:6px}
+#plot{position:relative;outline-offset:-2px;touch-action:pan-y;margin:3px 12px 0}svg{display:block;width:100%;height:334px;cursor:crosshair;overflow:visible}svg text{font-size:12px;fill:#9aaec2}#tip{font-size:12px;position:absolute;pointer-events:none;display:none;min-width:158px;background:#202d3bfa;border:1px solid #42586f;box-shadow:0 4px 16px #02050a55;padding:9px 12px;border-radius:6px;line-height:1.8}#tip b{display:block;font-size:14px}
+.footer{justify-content:space-between;flex-wrap:wrap;color:var(--soft);font-size:12px;gap:5px}.footer summary{cursor:pointer}.footer details[open]{width:100%;line-height:1.8}.footer p{margin:6px 0}dialog{background:#15212e;color:#e2eef7;border:1px solid #38506a;border-radius:10px;max-width:min(92vw,440px)}dialog::backdrop{background:#06090dbb}dialog button{padding:6px 14px;border-radius:6px;background:#146b57}#body[hidden]{display:none}.smallDate{display:none}
+@media(max-width:850px){main{padding:12px}.head{gap:7px;padding:8px 11px}.head .right{gap:7px}.dates{order:4;flex-basis:100%;font-size:12px}td,th{padding:7px 9px}.wide{display:none}}
+@media(max-width:720px){td,th{font-size:13px;padding:6px 7px}td:last-child button+button{margin-left:10px}.dateCol{display:none}.smallDate{display:block;color:var(--soft);font-size:10px;font-weight:400;margin:2px 0 0 22px}.legend{margin:9px 12px 2px;gap:8px}.legend .right{display:none}h1{font-size:16px}.top{gap:5px}.top .tag{display:none}svg{height:316px}#plot{margin:0 6px}.footer{font-size:11px}.head .fold,h2{font-size:15px}}
+@media(max-width:510px){main{padding:9px}.verCol,.optional,.top .right{display:none}.smallDate{margin-left:0;font-size:10px}td,th{font-size:12px;padding:7px 5px}.dot{margin-right:5px;width:11px;height:11px}.blank{width:16px}td:last-child button{font-size:12px;min-height:31px}td:last-child button+button{margin-left:8px}.flag{font-size:11px;padding:2px 4px}.head{gap:6px}.head small,.head button,.job{font-size:12px}.right button+button{padding-left:7px}.head .right{gap:5px}.job{padding:3px 6px}.tag{padding:2px 5px}nav small{font-size:11px}svg text{font-size:11px}}
+@media(max-width:360px){.smallDate{font-size:9px}.head .right{font-size:11px}.head .right button{font-size:11px}td,th{padding:6px 3px}.flag{padding:2px}.job{padding:3px}}
+#totals{display:flex;align-items:baseline;gap:6px;font-size:13px}#totals b{font-weight:600;color:#e2efff;font-size:14px}#totals strong{font-size:13px}.enddd{border-left:1px solid #344353;padding-left:16px;margin-left:10px}.enddd b{margin-left:4px}.legend{margin-bottom:4px}.legend .right{font-size:12px}#chart [data-note],#chart [data-idx]{cursor:help}
+@media(max-width:850px){.legend .right{display:none}}@media(max-width:570px){.enddd{display:none}#totals,#totals b,#totals strong{font-size:12px}#totals{margin-left:auto;gap:4px}.legend{font-size:11px;gap:3px}}@media(max-width:355px){.swatch{display:none}#totals,#totals b,#totals strong{font-size:11px}}
+.endval{display:none}@media(max-width:570px){.endval{display:inline}.retlabel{display:none}}.compare{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#eebd77;font-size:13px}.compare:before{content:'';width:21px;border-top:2px dashed currentColor}.compare.off{color:#98a9bc}.compare.off:before{border-color:transparent}#baseline{appearance:none;padding:4px 16px 4px 0;position:relative;font-weight:600;color:inherit;max-width:86px;text-align:left}.compare label{position:relative;display:inline-flex;align-items:center}.compare label:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);position:absolute;right:3px;top:38%;pointer-events:none}.compare option{background:#141c26;color:#eaf4ff}.compare b{font-weight:600}.compare .gap{display:inline-flex;gap:6px;margin-left:6px;color:#a5b7ca}.compare .gap b{color:#e2efff}.legend{column-gap:14px;row-gap:4px}.legend .right{font-size:11px}.compare{margin-left:6px}#tip{white-space:nowrap}#tip .ref{display:block;color:#f4ca86;border-top:1px solid #475264;padding-top:4px;margin-top:4px}
+@media(max-width:980px){.legend .right{display:none}}@media(max-width:785px){.compare{flex-basis:100%;margin-left:0;gap:6px;font-size:12px}.legend{column-gap:5px}.compare .gap{margin-left:6px}.compare:before{width:16px}}@media(max-width:420px){.compare .gap{margin-left:auto}.compare{font-size:11.5px;gap:4px}}@media(max-width:355px){.compare{font-size:11px}.compare:before{width:11px}.compare .gap{gap:3px}}
+</style>
+<main>
+<nav><span class="logo">QuantLab</span> / 策略详情 <small>交互原型 · 模拟数据</small></nav>
+<div class="top"><h1>缩量减亏 V04 · 日收益波动至少2%</h1><span class="tag">v1</span><small class="right">通达信日线兼容</small></div>
+<section>
+<header class="head"><h2>关联回测</h2><span class="tag">v1</span><small class="right">共 4 次　已完成 3 次</small></header>
+<table><thead><tr><th>任务</th><th class="verCol">版本</th><th class="dateCol">回测区间</th><th>累计收益</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section id="trend">
+<header class="head"><button id="fold" class="fold" aria-controls="body" aria-expanded="true">资产走势<span>⌃</span></button><span class="tag">v1</span><button class="job" id="locate" title="定位到关联回测"></button><small class="dates" id="dates"></small><div class="right"><button class="link" id="latest">回到最新</button><button class="link" id="report">查看报告 ↗</button></div></header>
+<div id="body">
+<div class="legend"><span><i class="swatch"></i>总资产（万元）</span><span id="totals"></span><span id="compare" class="compare"><label><select id="baseline" aria-label="叠加基线"><option value="market">沪深300</option><option value="cash">初始资金</option><option value="off">不叠加</option></select></label><b id="baseval"></b><span id="gap" class="gap"></span></span><span class="right">可切换基线</span></div>
+<div id="plot" role="group" aria-label="总资产明细，使用左右键查看相邻日期，Esc 关闭" tabindex="0"><svg id="chart" role="img"></svg><div id="tip" role="status"></div></div>
+</div>
+</section>
+<div class="footer"><details><summary>基线和指标怎么算？</summary><p>沪深300 虚线用本次回测初始资金 × 当日指数收盘价 ÷ 回测首个交易日指数收盘价绘制，单位与策略一致。超额为策略累计收益率减指数同期涨幅，单位为百分点。初始资金是固定的盈亏平衡线。原型的指数与资产数据均为模拟。<br>其余指标按所选回测报告中的总资产逐点计算。最大回撤从前峰算至后续低谷，最大涨幅从前低算至后续高点。两者都要求起点早于终点，不代表单日涨跌。相同结果优先显示最早结束的区间。收复用时从最大回撤谷底算到首次恢复至前峰，按自然日计算。期末回撤按期末资产相对本次回测最高资产计算。</p></details><span>选择回测切换曲线 · 点击图表上方任务号定位记录</span></div>
+</main>
+<dialog id="modal"><h2 id="dialogTitle"></h2><p id="dialogText"></p><form method="dialog"><button>返回原型</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const defs=[
+[269,'2025-12-26','2026-12-25',[100,104,106,98,93.42,101,113,119,116,135,147.6,138,141,123,125,105.0174,115,122,138,134,153,163,149,153,144,141,125,127.88]],
+[255,'2025-01-01','2025-12-31',null],
+[243,'2023-01-01','2024-12-31',[100,115,103,93,98,90,68,75,81,72,59,65,83,79,56,45,52,38,44,35,33,26.33]],
+[231,'2021-01-01','2022-12-31',[100,97,95,102,103,99,94,92,107,109,112,129,121,138,128,121,114,104,91,89,98,90.21]]]
+const pct=x=>(x>0?'+':'')+(100*x).toFixed(2)+'%'
+const money=x=>x.toFixed(2)
+function build([id,start,end,k]){
+ const r={id,start,end}; if(!k)return r
+ const days=[]
+ for(let d=Date.parse(start);d<=Date.parse(end);d+=86400000){const t=new Date(d); if(t.getUTCDay()%6)days.push(t.toISOString().slice(0,10))}
+ const anchors=k.map((_,i)=>Math.round(i*(days.length-1)/(k.length-1)))
+ const a=days.map((_,i)=>{let j=anchors.findIndex(n=>n>=i);if(!j)return k[0];let t=(i-anchors[j-1])/(anchors[j]-anchors[j-1]);const h=t+.19*Math.sin(i*2.04)*Math.sin(Math.PI*t)+.08*Math.sin(i*.5)*Math.sin(Math.PI*t);return +(k[j-1]+(k[j]-k[j-1])*h).toFixed(6)})
+ let lo=0,hi=0,fall=[0,0,0],rise=[0,0,0]
+ a.forEach((v,i)=>{if(v/a[hi]-1<fall[2])fall=[hi,i,v/a[hi]-1];if(v/a[lo]-1>rise[2])rise=[lo,i,v/a[lo]-1];if(v>a[hi])hi=i;if(v<a[lo])lo=i})
+ const recovered=a.findIndex((v,i)=>i>fall[1]&&v>=a[fall[0]])
+ const elapsed=(i,j)=>(Date.parse(days[j])-Date.parse(days[i]))/86400000
+ const capital=100
+ const anchorsB={269:[100,101.5,98,99,97,101,103,101,105,109,106,103,102,98,101,100,103,105,104,107,111,114,112,110,113,111,108,109.36],231:[100,104,97,94,96,98,100,95,98,95,91,94,92,89,82,85,78,87,84,80,81,83.2],243:[100,103,101,99,94,96,90,88,86,81,90,88,92,89,84,91,86,90,98,105,102,104.2]}[id]
+ const market=days.map((_,i)=>{
+  const pos=i*(anchorsB.length-1)/(a.length-1),j=Math.min(Math.floor(pos),anchorsB.length-2),t=pos-j
+  return anchorsB[j]*(1-t)+anchorsB[j+1]*t+(.5*Math.sin(i*1.33)+.78*Math.cos(i*.63))*Math.sin(t*Math.PI)
+ })
+ return {...r,a,days,recovered,elapsed,capital,market,ret:a.at(-1)/100-1,hi,lo,fall,rise}
+}
+const jobs=defs.map(build)
+const spread=r=>pct(r).slice(0,-1)+' 个百分点'
+$('baseline').onchange=()=>draw()
+let job=jobs[0],opened=true,geometry,index=-1
+function jump(id){
+ const j=jobs.find(r=>r.id===id);if(!j.a)return
+ job=j;opened=true;render()
+ if($('trend').getBoundingClientRect().bottom>innerHeight)$('trend').scrollIntoView({block:'nearest'})
+}
+function details(id){
+ $('dialogTitle').textContent='回测 #'+id
+ $('dialogText').textContent='正式页面将打开 /backtests/'+id+'。原型不访问实际账号或回测数据。'
+ $('modal').showModal()
+}
+function render(){
+ $('rows').innerHTML=jobs.map(({id,start,end,a,ret})=>'<tr id="r'+id+'" '+(a?'data-ok':'')+' class="'+(job.id===id?'chosen':'')+'"><td><span class="'+(a?'dot':'blank')+'"></span>#'+id+'<span class="smallDate">'+start.slice(2).replaceAll('-','/')+'–'+end.slice(2).replaceAll('-','/')+'</span></td><td class="verCol">v1</td><td class="dateCol">'+start+' 至 '+end+'</td><td class="'+(ret>0?'pos':'neg')+'">'+(a?pct(ret):'—')+'</td><td><span class="flag '+(a?'':'fail')+'">'+(a?'已完成':'失败')+'</span></td><td>'+(a?'<button class="link" data-job="'+id+'" aria-label="查看回测 #'+id+' 走势" aria-pressed="'+(job.id===id)+'">'+(job.id===id?'已选中':'看走势')+'</button>':'<button disabled title="回测失败，无资产曲线">无走势</button>')+'<button class="link" data-detail="'+id+'">详情</button></td></tr>').join('')
+ $('locate').textContent='#'+job.id+' ↑'
+ $('locate').setAttribute('aria-label','定位回测 #'+job.id)
+ $('dates').textContent=(job===jobs[0]?'最近完成':'已选回测')+' · '+job.start+' 至 '+job.end
+ $('latest').hidden=job===jobs[0]
+ $('body').hidden=!opened;$('fold').setAttribute('aria-expanded',opened);$('fold').querySelector('span').textContent=opened?'⌃':'⌄'
+ if(opened)draw()
+}
+function draw(){
+ if(!opened)return
+ const {a,days,lo,hi,rise,fall}=job
+ const w=$('plot').clientWidth,h=$('chart').clientHeight,tiny=w<520
+ const x0=tiny?34:50,x1=w-(tiny?10:22),y0=64,y1=h-(fall[1]===lo?112:88)
+ const mode=$('baseline').value,market=mode==='market',enabled=mode!=='off'
+ const ref=market?job.market:enabled?a.map(()=>job.capital):[]
+ const ret=market?ref.at(-1)/job.capital-1:0
+ $('compare').classList.toggle('off',!enabled)
+ $('baseval').textContent=market?pct(ret):enabled?money(job.capital)+' 万':''
+ $('gap').innerHTML=market?'超额 <b>'+spread(job.ret-ret)+'</b>':enabled?'盈亏 <b>'+(a.at(-1)>job.capital?'+':'')+money(a.at(-1)-job.capital)+' 万</b>':''
+ const min=Math.floor(Math.min(a[lo],...ref)/5)*5,step=Math.max(1,Math.ceil((Math.max(a[hi],...ref)-min)/20))*5,max=min+step*4
+ const x=i=>x0+i*(x1-x0)/(a.length-1),y=v=>y1-(v-min)/(max-min)*(y1-y0)
+ const path=(j,k)=>a.slice(j,k+1).map((v,i)=>(i?'L':'M')+x(j+i).toFixed(2)+','+y(v).toFixed(2)).join('')
+ const text=(xx,yy,label,align='middle')=>'<text x="'+xx+'" y="'+yy+'" text-anchor="'+align+'">'+label+'</text>'
+ const line=(xx,yy,X,Y,c,extra='')=>'<line x1="'+xx+'" y1="'+yy+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" '+extra+'/>'
+ const circle=(xx,yy,c)=>'<circle cx="'+xx+'" cy="'+yy+'" r="4.5" fill="'+c+'" stroke="#101820" stroke-width="2"/>'
+ const all=path(0,a.length-1)
+ let svg='<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#39dabb" stop-opacity=".23"/><stop offset="100%" stop-color="#39dabb" stop-opacity=".015"/></linearGradient></defs>'
+ for(let n=0;n<=4;n++){
+  const v=min+n*step
+  svg+=line(x0,y(v),x1,y(v),'#304254','stroke-dasharray="5 5"')+text(x0-8,y(v)+4,(+v.toFixed(1)).toString(),'end')
+ }
+ let count=tiny?3:w<760?5:7
+ for(let k=0;k<count;k++){const i=Math.round(k*(a.length-1)/(count-1));svg+=text(x(i),h-12,days[i].slice(0,7),k===0?'start':k===count-1?'end':'middle')}
+ svg+='<path d="'+all+' L'+x1+','+y1+' L'+x0+','+y1+'Z" fill="url(#shade)"/>'
+ const [peak,dip]=fall,[base,crest]=rise,last=a.length-1
+ const {recovered,elapsed}=job
+ const drop='#ff8797',mint='#53e4bf',white='#e8f0f9',dim='#b6c8da'
+ const recoveredLabel=recovered<0?'截至期末未收复':elapsed(dip,recovered)+' 天收复前高'
+ const endDD=a[last]/a[hi]-1
+ $('totals').innerHTML='<span class="endval">期末 <b>'+money(a[last])+' 万</b></span><span class="retlabel">累计收益</span> <strong class="'+(job.ret>=0?'pos':'neg')+'">'+pct(job.ret)+'</strong><span class="enddd">期末回撤 <b>'+pct(endDD)+'</b></span>'
+ const notes=['期末 '+money(a[last])+' 万，累计收益 '+pct(job.ret)+'，回撤 '+pct(endDD)]
+ const stroke=(i,j,c,width)=>'<path d="'+path(i,j)+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+width+'"/>'
+ const Y=i=>y(a[i])
+ svg+='<defs><linearGradient id="risk" x2="0" y2="1"><stop stop-color="#f97988" stop-opacity="0.02"/><stop offset="1" stop-color="#ff6d86" stop-opacity=".23"/></linearGradient></defs>'
+ const back=recovered<0?last:recovered
+ svg+='<path d="'+path(peak,back)+' L'+x(back)+','+Y(peak)+'Z" fill="url(#risk)"/>'
+ svg+=line(x(peak),Y(peak),x(back),Y(peak),'#ffa0ab','opacity=".46" stroke-dasharray="3 4"')
+ if(enabled){
+  const refpath=ref.map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+','+y(v).toFixed(2)).join('')
+  svg+='<path id="reference" d="'+refpath+'" stroke="#edba71" opacity=".94" stroke-width="'+(tiny?1.45:1.7)+'" fill="none" stroke-dasharray="5 4" stroke-linecap="round"/>'+circle(x1,y(ref[last]),'#efc281')
+  notes.push(market?'沪深300 '+pct(ret)+'，超额 '+spread(job.ret-ret):'初始资金 '+money(job.capital)+' 万')
+ }
+ svg+=stroke(0,last,'#64a9b0',1.8)+stroke(base,crest,mint,2.35)
+ const middle=base>peak&&crest<dip
+ svg+=stroke(peak,dip,drop,2.3)
+ if(middle)svg+=stroke(base,crest,mint,2.35)
+ const marker=(i,c,sz=4)=>'<g data-idx="'+i+'"><circle cx="'+x(i)+'" cy="'+Y(i)+'" r="'+(sz+4)+'" fill="'+c+'" opacity=".14"/><circle cx="'+x(i)+'" cy="'+Y(i)+'" r="'+sz+'" fill="#141c26" stroke="'+c+'" stroke-width="2.3"/></g>'
+ const marks=new Map([[last,'#a9d3fa'],[peak,drop],[base,mint],[dip,drop],[crest,mint]])
+ for(const i of [hi,lo])if(!marks.has(i))marks.set(i,white)
+ const groups=new Map()
+ const add=(i,up,label,color,primary=false,note='')=>{
+  if(!groups.has(i))groups.set(i,{i,up,rows:[]})
+  groups.get(i).rows.push({label,color,primary,note})
+  notes.push(label+'，'+days[i])
+ }
+ add(crest,true,'最大涨幅 '+pct(rise[2]),mint,true,'rise')
+ add(dip,false,'最大回撤 '+pct(fall[2]),drop,true,'fall')
+ add(hi,true,'最高 '+money(a[hi])+' 万',white)
+ add(lo,false,'最低 '+money(a[lo])+' 万',white)
+ add(dip,false,recoveredLabel,dim,false,'fall')
+ if(recovered>=0)notes.push('收复前高 '+days[recovered])
+ if(!tiny&&recovered>=0&&x(hi)-x(recovered)>100)add(recovered,true,'收复前高','#b4d3fa')
+ if(!tiny){const group=groups.get(last),same=group?.rows.find(row=>row.label.includes('最低')||row.label.includes('最高'))
+ if(same)same.label='期末 · '+same.label;else add(last,Y(last)<h/2,'期末 '+money(a[last])+' 万','#c0dcff')}
+ const used=[],ctx=document.createElement('canvas').getContext('2d')
+ let overlay=''
+ for(const {i,up,rows} of groups.values()){
+  const xx=x(i),yy=Y(i),lh=tiny?16:20,bh=rows.length*lh+3
+  let bw=0
+  for(const row of rows){
+   row.size=row.primary?(tiny?12:14):(tiny?11:12.5)
+   row.weight=row.primary?680:550
+   ctx.font=row.weight+' '+row.size+'px '+getComputedStyle(document.body).fontFamily
+   bw=Math.max(bw,Math.ceil(ctx.measureText(row.label).width)+10)
+  }
+  let best=null
+  for(const above of [up,!up])for(let dist=14;dist<h-20;dist+=10)for(const offset of [0,-.25,.25,-.5,.5,-.75,.75,-1,1]){
+   const cx=Math.max(x0+bw/2-4,Math.min(w-bw/2-3,xx+bw*offset))
+   const l=cx-bw/2,r=cx+bw/2,top=above?yy-dist-bh:yy+dist,bottom=top+bh
+   if(top<2||bottom>h-33||used.some(b=>b.l<r+3&&b.r>l-3&&b.top<bottom+4&&b.bottom>top-4))continue
+   let score=dist+Math.abs(cx-xx)*.75+(above===up?0:44)
+   if(best&&best.score<=score)continue
+   if(a.some((v,j)=>x(j)>l-3&&x(j)<r+3&&y(v)>top-6&&y(v)<bottom+6))score+=500
+   if(ref.some((v,j)=>x(j)>l-3&&x(j)<r+3&&y(v)>top-3&&y(v)<bottom+3))score+=55
+   if(!best||score<best.score)best={cx,l,r,top,bottom,above,score}
+  }
+  if(!best)throw Error('无法放置标注')
+  used.push(best)
+  const {cx,top,bottom,above,l,r}=best
+  const anchor=Math.max(l+10,Math.min(r-10,xx))
+  svg+=line(xx,yy,anchor,above?bottom:top,rows[0].color,'opacity=".65" stroke-width="1.15"')
+  overlay+='<g data-idx="'+i+'">'
+  rows.forEach(({label,color,weight,size,note},n)=>{
+   const cy=top+(n+.5)*lh+1
+   overlay+='<g '+(note?'data-note="'+note+'"':'')+'><rect x="'+l+'" y="'+(cy-lh/2)+'" width="'+bw+'" height="'+lh+'" fill="transparent"/><text class="annotation" x="'+cx+'" y="'+(cy+size*.34)+'" text-anchor="middle" style="fill:'+color+';font-size:'+size+'px;font-weight:'+weight+';paint-order:stroke;stroke:#141c26;stroke-width:4px;stroke-linejoin:round">'+label+'</text></g>'
+  })
+  overlay+='</g>'
+ }
+ for(const [i,c] of marks)svg+=marker(i,c,i===last?3:3.7)
+ if(recovered>=0)svg+='<g data-idx="'+recovered+'"><path d="M0,-5L5,0L0,5L-5,0Z" transform="translate('+x(recovered)+','+Y(recovered)+')" stroke="#141c26" stroke-width="1.6" fill="#b4d3fa"/></g>'
+ $('chart').setAttribute('viewBox','0 0 '+w+' '+h)
+ $('chart').setAttribute('aria-label','回测 #'+job.id+' 总资产走势，'+notes.join('，'))
+ $('chart').innerHTML=svg+overlay+'<g id="cursor" pointer-events="none"></g>'
+ $('tip').style.display='none'
+ geometry={x,x0,x1,y,w,line,circle,stroke,marker,ref,market};index=-1
+}
+function inspect(i){
+ const {a,days}=job,{x,y,line,circle,w}=geometry
+ index=Math.max(0,Math.min(a.length-1,i))
+ const xx=x(index),yy=y(a[index])
+ $('cursor').innerHTML=line(xx,39,xx,$('chart').clientHeight-65,'#d6e7fb','stroke-dasharray="3 3"')+circle(xx,yy,'#eff6ff')
+ const val=a[index],dd=val/Math.max(...a.slice(0,index+1))-1
+ $('tip').innerHTML=days[index]+'<b>总资产　'+money(val)+' 万</b>累计收益　'+pct(val/100-1)+'<br>当前回撤　'+pct(dd)+(index===job.recovered?'<br>首次收复回撤前高':'')+(index===a.length-1?'<br>期末资产':'')
+ if(geometry.ref.length){
+  const value=geometry.ref[index],mr=value/job.capital-1
+  $('cursor').innerHTML+=circle(xx,y(value),'#edba71')
+  $('tip').innerHTML+='<span class="ref">'+(geometry.market?'沪深300　'+pct(mr)+'<br>折算资产　'+money(value)+' 万<br>超额　'+spread(val/job.capital-1-mr):'初始资金　'+money(value)+' 万<br>盈亏　'+money(val-value)+' 万')+'</span>'
+ }
+ Object.assign($('tip').style,{display:'block',transform:'none',bottom:'auto'})
+ const tw=$('tip').offsetWidth,th=$('tip').offsetHeight
+ Object.assign($('tip').style,{left:Math.max(0,Math.min(w-tw,xx>w/2?xx-tw-12:xx+12))+'px',top:Math.max(0,Math.min(yy-44,$('chart').clientHeight-th-6))+'px'})
+}
+function clearTip(){$('cursor').innerHTML='';$('tip').style.display='none';index=-1}
+$('chart').onpointermove=e=>{if(e.pointerType==='mouse')point(e)}
+$('chart').onpointerdown=point
+function point(e){
+ const note=e.target.closest('[data-note]')?.dataset.note,idx=e.target.closest('[data-idx]')?.dataset.idx
+ if(note){
+  clearTip()
+  const [s,t,r]=job[note],up=note==='rise'
+  const c=up?'#53e4bf':'#ff8797'
+  $('cursor').innerHTML=geometry.stroke(s,t,c,3.2)+geometry.marker(s,c)+geometry.marker(t,c)
+  $('tip').innerHTML='<b style="color:'+c+'">'+(up?'最大涨幅':'最大回撤')+' '+pct(r)+'</b>'+job.days[s]+'　'+money(job.a[s])+' 万<br>'+job.days[t]+'　'+money(job.a[t])+' 万<br>历时 '+job.elapsed(s,t)+' 天 · '+(up?'增加':'减少')+' '+money(Math.abs(job.a[t]-job.a[s]))+' 万元'+(up?'':job.recovered<0?'<br>截至期末未收复':'<br>'+job.days[job.recovered]+' 收复前高')
+  const mid=geometry.x((s+t)/2),wide=geometry.w>690
+  Object.assign($('tip').style,{display:'block',left:wide?(mid>geometry.w*.44?'6%':'69%'):'50%',transform:wide?'none':'translateX(-50%)',top:wide?'20%':e.clientY-$('chart').getBoundingClientRect().top<145?'auto':'4px',bottom:wide?'auto':e.clientY-$('chart').getBoundingClientRect().top<145?'26px':'auto',whiteSpace:'nowrap'})
+  return
+ }
+ inspect(idx!==undefined?Number(idx):Math.round((e.clientX-$('chart').getBoundingClientRect().x-geometry.x0)*(job.a.length-1)/(geometry.x1-geometry.x0)))
+}
+$('chart').onpointerleave=e=>{if(e.pointerType==='mouse')clearTip()}
+$('plot').onkeydown=e=>{if(e.key==='Escape')clearTip();if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();inspect(index<0?0:index+(e.key==='ArrowRight'?1:-1))}}
+$('plot').onblur=clearTip
+$('rows').onclick=e=>{
+ const b=e.target.closest('button')
+ if(b?.dataset.detail){details(+b.dataset.detail);return}
+ const tr=e.target.closest('tr[data-ok]')
+ if(tr){jump(+tr.id.slice(1));$('fold').focus({preventScroll:true})}
+}
+$('latest').onclick=()=>jump(269)
+$('report').onclick=()=>details(job.id)
+$('fold').onclick=()=>{opened=!opened;render()}
+$('locate').onclick=()=>{const row=$('r'+job.id);row.scrollIntoView({block:'nearest'});row.querySelector('button').focus({preventScroll:true});row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash')}
+render();new ResizeObserver(draw).observe($('plot'))
+</script></html>

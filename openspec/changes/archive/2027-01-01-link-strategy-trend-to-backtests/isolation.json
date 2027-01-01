@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "change": "link-strategy-trend-to-backtests",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "link-strategy-trend-to-backtests",
+          "generation": 1,
+          "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-trend-0101/QuantLab",
+          "branch": "codex/link-strategy-trend-to-backtests-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/link-strategy-trend-to-backtests",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "link-strategy-trend-to-backtests",
+          "generation": 1,
+          "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-trend-0101/QuantLab-FE",
+          "branch": "codex/link-strategy-trend-to-backtests-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/link-strategy-trend-to-backtests",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    }
+  }
+}

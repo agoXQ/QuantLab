@@ -1,0 +1,45 @@
+unlocked-prod b PASS
+unlocked-prod f PASS
+UPLOAD 2027-01-01T13:31:36.104188+00:00
+uploaded 4194304 42249359
+uploaded 8388608 42249359
+uploaded 12582912 42249359
+uploaded 16777216 42249359
+uploaded 20971520 42249359
+uploaded 25165824 42249359
+uploaded 29360128 42249359
+uploaded 33554432 42249359
+uploaded 37748736 42249359
+uploaded 41943040 42249359
+uploaded 42249359 42249359
+uploaded 1467593 1467593
+TRANSFERRED 2027-01-01T13:31:51.977623+00:00 29626872789f718bde4c15da241f76a36d0f3630d449a31693dd62ed5554d68e cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3
+LOCKED 2027-01-01T13:31:53.151644+00:00 18194575360
+locked-prod b PASS
+locked-prod f PASS
+backup verified /opt/quantlab/backups/trend-c85d8002-0101-01 5 2219
+CHECKED 2027-01-01T13:31:59.758154+00:00
+deploy-begin b PASS
+deploy-begin f PASS
+staged assets 2288 new manifest 133
+atomic /opt/quantlab/bin/.ql-trend-c85d8002-pfn461z2 64514 146270 to /opt/quantlab/bin/backtest
+service backtest PASS 2027-01-01T13:32:10.965765+00:00
+atomic /opt/quantlab/bin/.ql-trend-c85d8002-4vc1mijy 64514 134987 to /opt/quantlab/bin/gateway
+service gateway PASS 2027-01-01T13:32:11.409277+00:00
+BACKEND 2027-01-01T13:32:11.869108+00:00
+public health and 401 report/benchmark PASS
+link /var/www/quantlab/.current-web-trend-7269807a-0101-01 64514 656005 to /var/www/quantlab/releases/web-trend-7269807a-0101-01
+ACTIVE 2027-01-01T13:32:12.700521+00:00
+public strategy entry and JS/CSS digest MIME PASS
+Checking https://quantlab.wang/
+Checking https://quantlab.wang/trainings
+Checking https://quantlab.wang/strategies
+Checking https://quantlab.wang/backtests
+Checking https://quantlab.wang/healthz
+Guest redirects and public arena verified
+Frontend routes and gateway health passed.
+public health and 401 report/benchmark PASS
+AWAIT_VERIFIED_UI
+journal backtest 21 fatal 0
+journal gateway 71 fatal 0
+SUCCESS 0364196703ffa7e21449993a5f880199591c5103b8b7f5e3bf9cc048dad8fcba 2027-01-01T13:33:37.050941+00:00 18001199104

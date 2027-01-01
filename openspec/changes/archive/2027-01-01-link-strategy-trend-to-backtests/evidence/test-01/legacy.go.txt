@@ -1,0 +1,42 @@
+package handler
+
+import (
+	"context"
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
+	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc"
+	"net/http/httptest"
+	"os"
+	"os/exec"
+	"testing"
+)
+
+type controlRPC struct{pb.BacktestServiceClient}
+var sample=&pb.BacktestJob{Id:269,UserId:71,StrategyId:7,VersionId:24,Status:"COMPLETED",FinishedAt:1000,StartDate:"2020-01-02",EndDate:"2020-01-08",InitialCapital:1e6,Benchmark:"000300"}
+func(controlRPC)ListBacktests(_ context.Context,q *pb.ListBacktestsRequest, _ ...grpc.CallOption)(*pb.ListBacktestsResponse,error){
+return &pb.ListBacktestsResponse{Jobs:[]*pb.BacktestJob{sample},Summaries:[]*pb.RunSummary{{JobId:269,StrategyId:7,VersionId:24,FinishedAt:1000,TotalReturn:.17,Spark:[]float64{1e6,9e5,1.17e6},Status:"COMPLETED",HasReport:true}}},nil}
+func(controlRPC)GetBacktest(_ context.Context,q *pb.GetBacktestRequest,_ ...grpc.CallOption)(*pb.GetBacktestResponse,error){
+if q.JobId==255{return &pb.GetBacktestResponse{Job:&pb.BacktestJob{Id:255,UserId:72}},nil}
+return &pb.GetBacktestResponse{Job:sample},nil}
+func(controlRPC)GetReport(_ context.Context,q *pb.GetReportRequest,_ ...grpc.CallOption)(*pb.GetReportResponse,error){
+return &pb.GetReportResponse{Report:&pb.PerformanceReport{JobId:269,TotalReturn:.17,MaxDrawdown:.1,EquityCurve:[]*pb.EquityPoint{{TradeDate:"2020-01-02",TotalAsset:1e6},{TradeDate:"2020-01-08",TotalAsset:1.17e6}}}},nil}
+func TestControlClient(t *testing.T){
+r := gin.New()
+	r.Use(func(c *gin.Context) {
+		if c.GetHeader("Authorization") == "Bearer fixture" {
+			c.Set("gateway_caller_id", int64(71))
+		}
+	})
+	NewHandler(&svc.ServiceContext{Backtest: controlRPC{}}).registerBacktests(r.Group("/api/v1"))
+	h := httptest.NewServer(r)
+	defer h.Close()
+	cmd := exec.Command("node", os.Getenv("LIVE_JS"))
+	cmd.Env = append(os.Environ(), "TREND_HTTP="+h.URL)
+	out, err := cmd.CombinedOutput()
+	t.Log(string(out))
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+

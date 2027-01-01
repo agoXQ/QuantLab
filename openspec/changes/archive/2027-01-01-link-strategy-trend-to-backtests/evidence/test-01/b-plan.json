@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+    "base": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+    "revision": "boards-c4e49443-0101-03",
+    "mainProof": "evidence/test-01/after-archive.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/after-archive.log 生产链接、首页、回执 466a1809 及进程与磁盘摘要，对照社区板块第三次成功发布记录。 实装 c4e49443290cf80222bcc446f8daaf26d8737269 与 981c99bf 仅差社区已发布规格归档，非 openspec 差集为空，见 evidence/test-01/archive-diff.log。生产应用等价基线取 981c99bf，真实修订未变。"
+  },
+  "source": {
+    "change": "link-strategy-trend-to-backtests",
+    "base": "fe798b2f9f40417e8a89e82c29a6ac4cbb86e54e",
+    "commit": "eb059e1318f014ccf0c21a932ec2c7c118359252",
+    "diff": "95017297f22c90790a9973977cac204fcf94b7bf6f3bd1c21c171bc0001ba7b6",
+    "review": "reviewed QuantLab 1 eb059e1318f014ccf0c21a932ec2c7c118359252 95017297f22c90790a9973977cac204fcf94b7bf6f3bd1c21c171bc0001ba7b6 从 fe798b2f 单提交，核对 16 文件完整差异、协议再生成一致、行情读路径、双重归属和采集回归，无其他来源。",
+    "generation": 1
+  },
+  "associations": [],
+  "dependencies": []
+}

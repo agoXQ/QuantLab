@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab-FE",
+    "repo": "QuantLab-FE",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/web",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "7269807aa4487def04df58217e592728908dcd11",
+    "base": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "revision": "web-boards-7d624ab0-0101-03",
+    "mainProof": "evidence/deploy-01/f-readback.log and post-observed.log",
+    "baseProof": "evidence/test-01/after-archive.log 生产链接、首页、回执 466a1809 及进程与磁盘摘要，对照社区板块第三次成功发布记录。 再核 evidence/deploy-01/post-observed.log"
+  },
+  "verification": {
+    "testRun": "62244f27b986447b8e071fc89fdd2218",
+    "buildRun": "d5e1623015a94281a5682f6e1ce0aa5c",
+    "testCommand": "npm ci --offline --no-audit --no-fund && npm run build && node --test scripts/*.test.mjs && npm run lint + Playwright, oracle, joined, legacy, perf (evidence/test-01/commands.md)",
+    "buildCommand": "npm ci --offline --no-audit --no-fund && VITE_FORWARD_ENABLED=true npm run build",
+    "dependencyLock": "package-lock.json 0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "result": "pass",
+    "log": "evidence/test-01/f-unit.log, evidence/test-01/commands.md, evidence/test-01/joined-dist.log, evidence/test-01/verify.log",
+    "report": "test-report.md",
+    "checks": {
+      "link-strategy-trend-to-backtests": {
+        "AC-09": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "web-trend-7269807a-0101-01",
+    "attempt": "web-trend-7269807a-0101-01",
+    "expectedBase": "7d624ab0169e95398eae6de1acb94d8124d05836",
+    "expectedRevision": "web-boards-7d624ab0-0101-03",
+    "guard": "mutex",
+    "file": "trend-7269807a.tar.gz",
+    "artifact": "cf54abb6cfae96a068f38b9d33914af1ab73f810b07197f2f761563307b35be3",
+    "permission": "仅限本次 quantlab.wang 联合发布，执行前须以 review.md 原文及对应 gates.json 的 production 审批为准，源站锁内再核。",
+    "backup": "原样保留 /var/www/quantlab/releases/web-boards-7d624ab0-0101-03 及旧分包，锁内核验链接和摘要。",
+    "rollback": "验证失败时仅在 current 仍为本次版本时原子回切至 web-boards-7d624ab0-0101-03，复验路由与分包。"
+  }
+}

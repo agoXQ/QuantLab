@@ -1,0 +1,10 @@
+=== RUN   TestHistoricalDayReplacementIsAtomic
+--- PASS: TestHistoricalDayReplacementIsAtomic (0.41s)
+=== RUN   TestExpandedDailyFieldsReplaceOldCheckpoints
+--- PASS: TestExpandedDailyFieldsReplaceOldCheckpoints (0.29s)
+=== RUN   TestDailyPublicationKeepsCommittedRevisions
+--- PASS: TestDailyPublicationKeepsCommittedRevisions (1.28s)
+=== RUN   TestDailyPublicationVisibilityCoverageAndRollback
+--- PASS: TestDailyPublicationVisibilityCoverageAndRollback (1.82s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	5.034s

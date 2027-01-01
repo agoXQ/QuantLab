@@ -1,0 +1,51 @@
+package backtestservice
+
+import (
+	"context"
+	"database/sql"
+	"time"
+
+	"github.com/agoXQ/QuantLab/app/backtest/application/backtest"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/report"
+	"github.com/agoXQ/QuantLab/app/backtest/domain/valueobject"
+	"github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/server"
+	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
+	"github.com/agoXQ/QuantLab/app/backtest/pb"
+)
+
+type jobs struct{ backtest.Service }
+
+var start = time.Date(2020, 1, 2, 0, 0, 0, 0, time.UTC)
+
+func (jobs) Get(ctx context.Context, id int64) (*backtestjob.BacktestJob, error) {
+	owner, vid, capital := int64(71), int64(24), 1000000.
+	if id == 243 {
+		vid = 12
+		capital = 2000000
+	}
+	if id == 255 {
+		owner = 72
+	}
+	return &backtestjob.BacktestJob{ID: id, UserID: owner, StrategyID: 7, VersionID: vid, Status: valueobject.JobStatusCompleted, InitialCapital: capital, Benchmark: "000300", Range: valueobject.DateRange{Start: start, End: start.AddDate(0, 0, 6)}}, nil
+}
+func (j jobs) GetReport(ctx context.Context, id int64) (*report.PerformanceReport, error) {
+	job, _ := j.Get(ctx, id)
+	amounts := []float64{1, 1.2, .9, 1.17}
+	if id == 243 {
+		amounts = []float64{1.2, .9, 1.19, 1.2}
+	}
+	r := &report.PerformanceReport{JobID: id, InitialCapital: job.InitialCapital, FinalAsset: job.InitialCapital * amounts[3], TotalReturn: amounts[3] - 1, MaxDrawdown: .25}
+	peak := 0.
+	for i, n := range []int{0, 3, 4, 6} {
+		if amounts[i] > peak {
+			peak = amounts[i]
+		}
+		r.EquityCurve = append(r.EquityCurve, report.EquityPoint{TradeDate: start.AddDate(0, 0, n), TotalAsset: job.InitialCapital * amounts[i], Return: amounts[i] - 1, Drawdown: 1 - amounts[i]/peak})
+	}
+	return r, nil
+}
+func New(tx *sql.Tx) pb.BacktestServiceServer {
+	return server.NewBacktestServiceServer(&svc.ServiceContext{BacktestSvc: jobs{}, BenchmarkPrices: marketdata.BenchmarkReader{DB: tx}})
+}

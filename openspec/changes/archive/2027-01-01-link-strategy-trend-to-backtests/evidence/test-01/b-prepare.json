@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+    "base": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+    "revision": "boards-c4e49443-0101-03",
+    "mainProof": "evidence/test-01/after-archive.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/after-archive.log 生产链接、首页、回执 466a1809 及进程与磁盘摘要，对照社区板块第三次成功发布记录。 实装 c4e49443290cf80222bcc446f8daaf26d8737269 与 981c99bf 仅差社区已发布规格归档，非 openspec 差集为空，见 evidence/test-01/archive-diff.log。生产应用等价基线取 981c99bf，真实修订未变。"
+  },
+  "verification": {
+    "testRun": "7340de46253d4ba691491e3062bdebdc",
+    "buildRun": "b9b27367f2824c888addd53a5325b3d2",
+    "testCommand": "go test -p 4 -count=1 ./app/backtest/... ./app/gateway/... ./cmd/market-backfill/... + PostgreSQL, vet, race, TestTrendJoined, TestControlClient (evidence/test-01/commands.md)",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 2 -trimpath -ldflags=\"-s -w\" (backtest, gateway, evidence/test-01/commands.md)",
+    "dependencyLock": "go.mod a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110 go.sum a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44",
+    "result": "pass",
+    "log": "evidence/test-01/b-unit.log, evidence/test-01/commands.md, evidence/test-01/joined-dist.log, evidence/test-01/verify.log",
+    "report": "test-report.md",
+    "checks": {
+      "link-strategy-trend-to-backtests": {
+        "AC-09": "pass",
+        "AC-11": "pass",
+        "AC-12": "pass",
+        "AC-13": "pass",
+        "AC-14": "pass"
+      }
+    }
+  }
+}

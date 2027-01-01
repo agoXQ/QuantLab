@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "allowed": true,
+  "state": "merged",
+  "next": "plan",
+  "missing": [],
+  "main": "7269807aa4487def04df58217e592728908dcd11",
+  "base": "7d624ab0169e95398eae6de1acb94d8124d05836",
+  "members": [
+    "link-strategy-trend-to-backtests"
+  ],
+  "associations": [
+    {
+      "change": "link-strategy-trend-to-backtests",
+      "commit": "7269807aa4487def04df58217e592728908dcd11",
+      "proof": "前端 14 文件补丁标识与来源一致。唯一共用 src/types/index.ts 无重叠，保留社区类型，仅增加 Benchmark 与 EquityPoint 字段。18 项单元通过，见 evidence/test-01/f-compat.log。",
+      "disposition": "included",
+      "source": {
+        "change": "link-strategy-trend-to-backtests",
+        "base": "7259c8c1469c9649bce7efe3b765df0f7748489b",
+        "commit": "c6dca93f01e372acbb5678b89335202e47cd1202",
+        "diff": "7cfdf229bc0f9e40236c25a223a76c254bf95331a9c56f61952a83cfd1f2eb6e",
+        "review": "reviewed QuantLab-FE 1 c6dca93f01e372acbb5678b89335202e47cd1202 7cfdf229bc0f9e40236c25a223a76c254bf95331a9c56f61952a83cfd1f2eb6e 从 7259c8c1 单提交，核对 14 文件完整差异、走势及跨版本联动、按需读取、三态基线和回归脚本，无其他来源。",
+        "generation": 1
+      },
+      "diff": "659207acbf805b231f0a6c0a3e6c37ac8aed2781bfac6a5c3ff9bd57afd53c79"
+    }
+  ]
+}

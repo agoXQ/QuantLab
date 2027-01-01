@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "allowed": true,
+  "state": "merged",
+  "next": "production",
+  "missing": [],
+  "main": null,
+  "base": null,
+  "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+  "members": [
+    "link-strategy-trend-to-backtests"
+  ],
+  "operationId": "merge-web-trend-7269807a-0101-01",
+  "outcome": {
+    "operationId": "merge-web-trend-7269807a-0101-01",
+    "status": "merged",
+    "commit": "7269807aa4487def04df58217e592728908dcd11",
+    "proof": "evidence/deploy-01/f-push.log and f-readback.log, refs/heads/dev verified 7269807aa4487def04df58217e592728908dcd11"
+  }
+}

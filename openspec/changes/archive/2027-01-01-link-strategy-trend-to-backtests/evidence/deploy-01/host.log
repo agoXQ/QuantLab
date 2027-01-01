@@ -1,0 +1,40 @@
+2027-01-01T21:24:24+08:00
+x86_64
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 52021592064 18707111936  74% /
+/dev/vda2      73859022848 52021592064 18707111936  74% /
+/var/www/quantlab/releases/web-boards-7d624ab0-0101-03
+NRestarts=0
+Id=quantlab@backtest.service
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+
+NRestarts=0
+Id=quantlab@gateway.service
+ActiveState=active
+FragmentPath=/etc/systemd/system/quantlab@.service
+e6967c799ceb20496a5e45265c15cf938958b1f925acb2c15095fb4989f5f420  /opt/quantlab/bin/backtest
+0d809796538256852698135491ca100bb7fa8d1c80069ef3c5951e5a6367566a  /opt/quantlab/bin/gateway
+42427d37f14d02791b0a9eccba699a7730afc9a1a73bee9b2e9593d24231af92  /var/www/quantlab/current/index.html
+159e2e548946c495626fead705a2693b393642a7b9dc34fe2d3a17fc583d2afe  /opt/quantlab/backups/stock-directory-c436ac7a-6be5dbe3-01/gateway
+b24f3ce4847f86b12839f1103689d1a78353fa47bcaa69a4d255d71f05daf247  /opt/quantlab/backups/forward-ipo-e675dc23-01/backtest
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/filter-6a7984ba-9109c653-04/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/filter-6a7984ba-9109c653-03/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/filter-6a7984ba-9109c653-02/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/filter-6a7984ba-9109c653-01/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-03/gateway
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/backups/stock-directory-921a0dd1-2958332f-02/gateway
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /opt/quantlab/backups/core-web-d6fe46c-926455a-02/gateway
+368a85af7e6a5d85406121559cf4f5a2df3f66a2ca623f5284d8efd609cb3225  /opt/quantlab/backups/core-web-d6fe46c-926455a-01/gateway
+config-readable
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+200 http://127.0.0.1:8000/healthz
+200 http://127.0.0.1/healthz
+200 http://127.0.0.1/api/v1/dashboard/metrics
+404 http://127.0.0.1/api/v1/backtests/269/benchmark
+zsh:9: command not found: curl
+zsh:9: command not found: curl
+zsh:9: command not found: curl
+zsh:9: command not found: curl
+

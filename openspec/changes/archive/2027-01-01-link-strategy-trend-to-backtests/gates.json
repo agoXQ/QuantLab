@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "change": "link-strategy-trend-to-backtests",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2027-01-01",
+      "status": "approved",
+      "scope": "c3c857ed7276e6b7f016a34fa25d84b2e34035c4aaf16720638f9775a018e6de",
+      "reference": "可以，就按这个原型来，PRD v4 确认，进入技术设计阶段吧。注意看一下指数行情是否缺少，如果缺少的话，看看daoshare能不能拿到历史的指数行情。然后维护一下"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-01",
+      "reference": "可以，技术方案和任务清单确认，进入 Coding 阶段吧。",
+      "status": "approved",
+      "scope": "f19ded3f63fd9c5b14cea3937197460786fb55cc1cc97e3b4a28eee4ef3a8c6e"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "可以，后端版本 c85d8002、前端版本 7269807a 产品验收通过，进入 Deploy 阶段吧。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "e4ac406f130a20d6bf44c89341f25b85919f512b91237dd5509841e16b60966d",
+      "scope": "6995c3b2d64fb676786b13457904f278ffe8ee5828290a262c623691fe059192"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-01",
+      "reference": "可以，后端版本 c85d8002、前端版本 7269807a 产品验收通过，进入 Deploy 阶段吧。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "3d339e0d76234c61481d1656fc9f14b24503f3867968fa81b47afbe297023564",
+      "scope": "5c6609bcb6e0d94afcfc93e04d7a3e5c6a869583f8e6b9f02344cad5e626158a"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-01",
+      "reference": "可以，授权将本次后端版本 c85d8002、前端版本 7269807a 发布到 quantlab.wang 生产环境，上线验证失败时回切至原后端版本 c4e49443、前端版本 7d624ab0。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "41f785eecba6e332754c0d0c0aeba9225b0afd9917dd1610ee2ac0084536380a",
+      "scope": "2ed1f1bb85c37e100182632bd04f4ccb66a7dcd5b325e82a63633756250003d3"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-01",
+      "reference": "可以，授权将本次后端版本 c85d8002、前端版本 7269807a 发布到 quantlab.wang 生产环境，上线验证失败时回切至原后端版本 c4e49443、前端版本 7d624ab0。",
+      "status": "approved",
+      "repo": "QuantLab-FE",
+      "targetId": "prod/quantlab.wang/web",
+      "group": "78923e42ea817e755ed446b298f985f3182d7c18fff1848cc4dbad06b105ed3b",
+      "scope": "c88477b74ca707ced62e446eb568741412098657583144ece3da19fdfec7b165"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    }
+  },
+  "checks": {
+    "AC-09": "pass",
+    "AC-11": "pass",
+    "AC-12": "pass",
+    "AC-13": "pass",
+    "AC-14": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "targets": {
+        "prod/quantlab.wang/backend": {
+          "releaseId": "0a4f09d290bb51c57fcf8a473a77f9fd4e3df5b1e67f2fd14da7cc66a59417ec",
+          "operationId": "trend-c85d8002-0101-01",
+          "digest": "c3d71f19b05762c14c7284340ba4b661470422b08fa56259988cadd1decdfbbe"
+        }
+      }
+    },
+    "QuantLab-FE": {
+      "targets": {
+        "prod/quantlab.wang/web": {
+          "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+          "operationId": "web-trend-7269807a-0101-01",
+          "digest": "58c650ab5b316e0406ea2e9e882a28e7fa39e9493ed6946cdefc4384686357c6"
+        }
+      }
+    }
+  }
+}

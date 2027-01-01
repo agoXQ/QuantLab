@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "stages": {
+    "prd": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab-FE/.agents/skills/devflow-prd/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "td": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab-FE/.agents/skills/devflow-td/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "coding": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab-FE/.agents/skills/devflow-coding/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "test": {
+      "mode": "inherit",
+      "sources": [
+        "/Users/agoxq/Documents/Project/QuantLab-FE/.agents/skills/devflow-test/SKILL.md"
+      ],
+      "reason": [
+        "default"
+      ]
+    },
+    "deploy": {
+      "mode": "override",
+      "sources": [
+        ".devflow/skills/deploy/SKILL.md"
+      ],
+      "reason": [
+        "project"
+      ]
+    }
+  },
+  "item": {
+    "change": "link-strategy-trend-to-backtests",
+    "repo": "QuantLab-FE",
+    "generation": 1,
+    "workspace": "ready",
+    "progress": {
+      "state": "clean",
+      "head": "c6dca93f01e372acbb5678b89335202e47cd1202",
+      "reviewed": "c6dca93f01e372acbb5678b89335202e47cd1202",
+      "checkpoint": null,
+      "savedAt": null,
+      "staged": 0,
+      "unstaged": 0,
+      "untracked": 0,
+      "uncovered": []
+    },
+    "effective": {
+      "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+      "profile": "retained-v2",
+      "release": null
+    },
+    "risk": "persistent",
+    "basis": [
+      "default"
+    ],
+    "disposition": "retain",
+    "next": "inspect"
+  },
+  "effectiveRoot": "/Users/agoxq/Documents/Project/QuantLab-FE",
+  "commit": "7269807aa4487def04df58217e592728908dcd11",
+  "release": null,
+  "effective": {
+    "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+    "profile": "retained-v2",
+    "release": null
+  },
+  "schema": "openspec/schemas/devflow",
+  "guide": "FLOW.md",
+  "reviewTemplate": "review-template.md",
+  "allowed": true,
+  "missing": [],
+  "memberScopes": {
+    "link-strategy-trend-to-backtests": {
+      "prepare-release": "5c6609bcb6e0d94afcfc93e04d7a3e5c6a869583f8e6b9f02344cad5e626158a",
+      "production": "c88477b74ca707ced62e446eb568741412098657583144ece3da19fdfec7b165"
+    }
+  },
+  "groups": {
+    "prepare-release": "3d339e0d76234c61481d1656fc9f14b24503f3867968fa81b47afbe297023564",
+    "production": "78923e42ea817e755ed446b298f985f3182d7c18fff1848cc4dbad06b105ed3b"
+  },
+  "scopes": {
+    "prepare-release": "5c6609bcb6e0d94afcfc93e04d7a3e5c6a869583f8e6b9f02344cad5e626158a",
+    "production": "c88477b74ca707ced62e446eb568741412098657583144ece3da19fdfec7b165"
+  },
+  "releaseId": "473b55159687775a590b2c7ce8146dfb5ced7e1b4e0370f59cc8db4407c84236",
+  "members": [
+    "link-strategy-trend-to-backtests"
+  ]
+}

@@ -1,0 +1,164 @@
+2027-01-01 | development worktrees | isolated fixtures
+Sequential performance samples (milliseconds, incremental payload bytes, report and benchmark requests)
+{"title":"原版采样","n":242,"times":[1159.385917,832.9430839999998,822.3681670000001,828.247417,825.2871670000004],"switches":[],"bytes":0,"requests":0}
+{"title":"原版采样","n":1697,"times":[923.1484170000003,855.6497920000002,891.9649159999999,861.4997909999993,843.1310420000009],"switches":[],"bytes":0,"requests":0}
+{"title":"仅策略","n":242,"times":[1027.5480000000002,900.1791250000001,856.249667,889.285042,848.8489169999993],"switches":[113.86454200000026,81.5029999999997,80.00545799999963,92.57183299999997,78.70920900000056,82.97545799999989],"bytes":306768,"requests":11}
+{"title":"仅策略","n":1697,"times":[983.4725829999998,862.3975410000003,893.5599160000002,953.5851669999993,911.618708],"switches":[134.71641700000146,88.88941599999998,81.2962920000009,93.25479099999939,70.0642910000006,81.09637500000099],"bytes":2085897,"requests":11}
+{"title":"策略与指数","n":242,"times":[1164.270666,893.497417,904.705375,890.4307079999999,960.5595829999993],"switches":[155.4955,131.7607910000006,157.87424999999985,107.12654099999963,90.71983300000011,90.74662500000068],"bytes":417186,"requests":22}
+{"title":"策略与指数","n":1697,"times":[1241.5662080000002,1021.7873749999999,961.0477500000015,951.7351660000004,979.9161249999997],"switches":[157.8548750000009,112.35841700000128,69.29887500000041,88.57341700000143,69.52924999999959,98.52516699999978],"bytes":2852520,"requests":22}
+Regression runs (separate timing, not used for percentile table)
+✔ 1.1 (2703.275083ms)
+✔ 1.2 (1938.610167ms)
+✔ 1.3 (4221.865625ms)
+✔ 2.1 (2120.99225ms)
+✔ 2.2 (3397.750167ms)
+✔ 2.3 (2581.700208ms)
+✔ 3.1 (1101.866375ms)
+✔ 3.2 (1383.490166ms)
+✔ 3.3 (1066.844834ms)
+✔ 3.4 (1162.869916ms)
+✔ layout (1154.880916ms)
+✔ directory-limit (2535.947417ms)
+✔ report-error (1605.445958ms)
+✔ historical-run (3843.377375ms)
+✔ deep-link (3225.03175ms)
+✔ share-conflicts (3657.238792ms)
+✔ double-submit (1303.298708ms)
+✔ partial-counts (1056.70225ms)
+✔ old-version-backtest (1394.277542ms)
+✔ scroll-and-legacy (3203.203292ms)
+✔ account-change (2526.4015ms)
+✔ no-version-and-retry (2027.961375ms)
+✔ community-sharing (2986.296375ms)
+✔ list-state (1583.619209ms)
+✔ verified-share (1950.41575ms)
+✔ compare-report (1554.633917ms)
+✔ picker-lifecycle (4266.849666ms)
+✔ layout-grid (1307.810666ms)
+✔ layout-stress (1658.722834ms)
+✔ row-returns (1223.593584ms)
+✔ trend-view (1557.612959ms)
+✔ trend-retry (1201.784625ms)
+✔ trend-scope (1450.951666ms)
+✔ trend-denied (1270.672333ms)
+✔ trend-user (1154.454834ms)
+✔ diff-entry (2927.571083ms)
+✔ diff-pair (1260.965875ms)
+✔ diff-summary (1239.635625ms)
+✔ diff-plan (2017.318583ms)
+✔ diff-text (2024.501667ms)
+✔ diff-refresh (1163.894375ms)
+✔ diff-layout (1136.042167ms)
+✔ diff-session (1201.988875ms)
+✔ diff-retry (2121.098917ms)
+✔ diff-touch (1456.28925ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88985.189041
+✔ 2.1 (1270.825458ms)
+✔ 2.2 (1101.210875ms)
+✔ 2.3 (1323.654958ms)
+✔ 3.1 (1099.186541ms)
+✔ 3.2 (1145.81025ms)
+✔ 3.3 (1042.377625ms)
+✔ 4.1 (1156.193708ms)
+✔ 4.2 (1052.914333ms)
+{"n":242,"times":[1026.7111670000013,892.0071250000001,837.3615000000009,901.9229589999995,869.674833000001],"switches":[108.14666700000089,83.07579199999964,75.91395899999952,83.47400000000016,87.5420839999988,82.1268340000006],"bytes":417186,"requests":22}
+✔ 5.1-242 (5097.656875ms)
+{"n":1697,"times":[1051.8435410000002,897.1718329999985,855.624832999998,880.3405419999981,849.3990830000002],"switches":[84.0491669999974,78.71025000000009,79.25108399999954,68.45687499999985,76.87624999999753,73.31983400000172],"bytes":2852520,"requests":22}
+✔ 5.1-1697 (5054.240917ms)
+✔ gateway (1050.097709ms)
+✔ report-switch (1209.256042ms)
+✔ benchmark-retry (1101.288958ms)
+✔ close-market (1164.271209ms)
+✔ denial-403 (1006.885625ms)
+✔ denial-404 (991.549166ms)
+✔ denial-mismatch (1035.454084ms)
+✔ denial-report-id (1096.816167ms)
+✔ gap-range (1117.6765ms)
+✔ gap-invalid (1077.773417ms)
+✔ gap-unsupported (1113.441542ms)
+✔ gap-mismatch (1040.847875ms)
+✔ gap-bad (1070.018666ms)
+✔ responsive-normal (1748.604375ms)
+✔ responsive-flat (1492.316083ms)
+✔ responsive-coincident (1320.324958ms)
+✔ cancel-in-flight (1295.575709ms)
+✔ truncated-manual (1095.832084ms)
+✔ first-and-last (1056.67225ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41461.796083
+--- PASS: TestIndexCoverageBySymbol (0.19s)
+--- PASS: TestBenchmarkRejectsUntrustedCloses (0.11s)
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..54.73 rows=233 width=9) (actual time=0.026..0.115 rows=242 loops=1)
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=242)
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135: Planning Time: 0.141 ms
+    benchmark_test.go:135: Execution Time: 1.611 ms
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..158.44 rows=1687 width=9) (actual time=0.026..0.869 rows=1697 loops=1)
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.002..0.002 rows=1 loops=1697)
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135: Planning Time: 0.197 ms
+    benchmark_test.go:135: Execution Time: 12.649 ms
+--- PASS: TestBenchmarkRange (0.22s)
+ok  	github.com/agoXQ/QuantLab/app/backtest	11.196s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	2.255s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	0.576s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/strategysync	0.515s
+?   	github.com/agoXQ/QuantLab/app/backtest/backtestservice	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/analysis	1.066s
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob	1.636s
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/decision	2.129s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/executor	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/explain	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/forwardwindow	2.653s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/marketdata	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/matching	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/order	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/portfolio	2.842s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/queue	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/report	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/security	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/strategysync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/trade	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/valueobject	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/event	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	1.416s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	5.162s
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory	1.721s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory	2.140s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres	2.704s
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/security	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy	3.158s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync	1.138s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker	1.735s
+?   	github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/internal/config	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/logic	1.190s
+?   	github.com/agoXQ/QuantLab/app/backtest/internal/reportview	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	1.207s
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	2.226s
+ok  	github.com/agoXQ/QuantLab/app/backtest/migrations	0.932s
+?   	github.com/agoXQ/QuantLab/app/backtest/pb	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	4.041s
+ok  	github.com/agoXQ/QuantLab/app/gateway	2.538s
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.596s
+?   	github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/svc	[no test files]
+ok  	github.com/agoXQ/QuantLab/cmd/market-backfill	4.324s

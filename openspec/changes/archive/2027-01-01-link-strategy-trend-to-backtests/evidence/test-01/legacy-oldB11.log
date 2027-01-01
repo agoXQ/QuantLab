@@ -1,0 +1,6 @@
+=== RUN   TestControlClient
+    legacy_test.go:37: PASS old client, summary, spark, report, 401, 403, 403, zero benchmark [ '/backtests', '/backtests/269/report' ] [{"items":[{"id":269,"strategy_id":7,"version_id":24,"user_id":71,"status":"COMPLETED","start_date":"2020-01-02","end_date":"2020-01-08","benchmark":"000300","initial_capital":1000000,"finished_at":1000}],"next_cursor":"","summaries":[{"job_id":269,"strategy_id":7,"version_id":24,"finished_at":1000,"total_return":0.17,"spark":[1000000,900000,1170000],"status":"COMPLETED","has_report":true}]},{"has_report":true,"report":{"alpha":0,"annual_return":0,"beta":0,"cagr":null,"cagr_reason":"","cycle_metrics":null,"equity_curve":[{"drawdown":0,"nav":1,"return_rate":0,"total_asset":1000000,"trade_date":"2020-01-02"},{"drawdown":0,"nav":1,"return_rate":0,"total_asset":1170000,"trade_date":"2020-01-08"}],"job_id":269,"max_drawdown":0.1,"sharpe_ratio":0,"total_return":0.17,"volatility":0,"win_rate":0,"years":0}}]
+        
+--- PASS: TestControlClient (3.37s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	4.745s
