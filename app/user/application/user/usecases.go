@@ -68,7 +68,7 @@ func (s *service) Register(ctx context.Context, req RegisterRequest) (*RegisterR
 	if err := s.deps.Users.Create(ctx, u); err != nil {
 		return nil, err
 	}
-	tokens, err := s.deps.Tokens.Issue(u.ID)
+	tokens, err := s.deps.Tokens.IssueVersion(u.ID, u.SessionVersion)
 	if err != nil {
 		return nil, fmt.Errorf("issue tokens: %w", err)
 	}
@@ -112,10 +112,10 @@ func (s *service) Login(ctx context.Context, req LoginRequest) (*LoginResult, er
 	}
 	now := s.deps.Clock()
 	u.MarkLoggedIn(now)
-	if err := s.deps.Users.Update(ctx, u); err != nil {
+	if err := s.deps.Users.RecordLogin(ctx, u); err != nil {
 		return nil, err
 	}
-	tokens, err := s.deps.Tokens.Issue(u.ID)
+	tokens, err := s.deps.Tokens.IssueVersion(u.ID, u.SessionVersion)
 	if err != nil {
 		return nil, fmt.Errorf("issue tokens: %w", err)
 	}

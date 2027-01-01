@@ -19,7 +19,7 @@ func (s *service) RefreshToken(ctx context.Context, req RefreshTokenRequest) (*L
 	if req.RefreshToken == "" {
 		return nil, userErr.ErrTokenInvalid
 	}
-	userID, err := s.deps.RefreshVerifier.VerifyRefresh(req.RefreshToken)
+	userID, version, err := s.deps.RefreshVerifier.VerifyRefreshVersion(req.RefreshToken)
 	if err != nil {
 		return nil, err
 	}
@@ -27,10 +27,13 @@ func (s *service) RefreshToken(ctx context.Context, req RefreshTokenRequest) (*L
 	if err != nil {
 		return nil, err
 	}
+	if version != u.SessionVersion {
+		return nil, userErr.ErrTokenInvalid
+	}
 	if err := u.EnsureLoginable(); err != nil {
 		return nil, err
 	}
-	tokens, err := s.deps.Tokens.Issue(u.ID)
+	tokens, err := s.deps.Tokens.IssueVersion(u.ID, u.SessionVersion)
 	if err != nil {
 		return nil, fmt.Errorf("issue tokens: %w", err)
 	}
@@ -68,7 +71,7 @@ func (s *service) ChangePassword(ctx context.Context, req ChangePasswordRequest)
 	}
 	u.PasswordHash = hash
 	u.UpdatedAt = s.deps.Clock()
-	if err := s.deps.Users.Update(ctx, u); err != nil {
+	if err := s.deps.Users.SavePassword(ctx, u); err != nil {
 		return err
 	}
 	s.publish(ctx, domevent.EventUserUpdated, u.ID, domevent.UserUpdatedPayload{UserID: u.ID})
@@ -104,7 +107,7 @@ func (s *service) UpdateAccount(ctx context.Context, req UpdateAccountRequest) (
 		return nil, err
 	}
 	u.UpdatedAt = s.deps.Clock()
-	if err := s.deps.Users.Update(ctx, u); err != nil {
+	if err := s.deps.Users.SaveAccount(ctx, u); err != nil {
 		return nil, err
 	}
 	s.publish(ctx, domevent.EventUserUpdated, u.ID, domevent.UserUpdatedPayload{UserID: u.ID})
@@ -128,4 +131,8 @@ func (s *service) IncrementBacktestCount(ctx context.Context, userID int64, delt
 		return nil
 	}
 	return s.deps.Users.IncrementBacktestCount(ctx, userID, delta)
+}
+
+func (s *service) NotifyReset(ctx context.Context, id int64) {
+	s.publish(ctx, domevent.EventUserUpdated, id, domevent.UserUpdatedPayload{UserID: id})
 }

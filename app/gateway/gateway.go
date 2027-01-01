@@ -5,7 +5,10 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"flag"
+	user "github.com/agoXQ/QuantLab/app/user/pb"
 	"log"
 	"net/http"
 	"os"
@@ -60,6 +63,22 @@ func main() {
 }
 
 func gatewayHTTP(sc *svc.ServiceContext) (http.Handler, *handler.Handler) {
+	if sc.TokenVerifier != nil {
+		verifier := *sc.TokenVerifier
+		verifier.CheckSession = func(id, v int64) (bool, error) {
+			if sc.User == nil {
+				return false, errors.New("no user service")
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			res, err := sc.User.CheckSession(ctx, &user.CheckSessionRequest{UserId: &id, SessionVersion: &v})
+			if err != nil || res == nil || res.Valid == nil {
+				return false, errors.New("no session result")
+			}
+			return res.GetValid(), nil
+		}
+		sc.TokenVerifier = &verifier
+	}
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.Use(middleware.Recovery())
@@ -78,5 +97,5 @@ func gatewayHTTP(sc *svc.ServiceContext) (http.Handler, *handler.Handler) {
 	router.GET("/healthz", func(ctx *gin.Context) {
 		ctx.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
-	return newSQLGateway(sc, router), h
+	return newResetGateway(sc, newSQLGateway(sc, router)), h
 }

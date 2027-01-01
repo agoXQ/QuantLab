@@ -177,6 +177,10 @@ func (g *sqlGateway) serve(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	identity, err := g.svc.TokenVerifier.VerifyAccessIdentity(raw)
+	if err == token.ErrSessionUnavailable {
+		fail(503, "AUTH_UNAVAILABLE")
+		return
+	}
 	if err != nil {
 		fail(401, "LOGIN_REQUIRED")
 		return

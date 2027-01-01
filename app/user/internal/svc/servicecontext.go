@@ -29,6 +29,7 @@ import (
 type ServiceContext struct {
 	Config         config.Config
 	UserSvc        appUser.Service
+	NotifyReset    func(context.Context, int64)
 	CreatorCounter domuser.CreatorCounter
 	DB             *sql.DB
 
@@ -40,6 +41,9 @@ type ServiceContext struct {
 // NewServiceContext wires the dependency graph.
 func NewServiceContext(c config.Config) *ServiceContext {
 	users, follows, db := buildRepositories(c)
+	if db == nil && (c.Mode == "pro" || c.Postgres.DSN != "") {
+		log.Fatal("[user] persistent session store unavailable")
+	}
 	creatorCounter, _ := users.(domuser.CreatorCounter)
 	hasher := password.NewBcryptHasher(c.Password.BcryptCost)
 	issuer, err := buildIssuer(c)
@@ -61,6 +65,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	sc := &ServiceContext{
 		Config:         c,
 		UserSvc:        svc,
+		NotifyReset:    svc.NotifyReset,
 		CreatorCounter: creatorCounter,
 		DB:             db,
 		tokenIssuer:    issuer,
@@ -72,6 +77,11 @@ func NewServiceContext(c config.Config) *ServiceContext {
 	}
 	if sc.backtestSync != nil {
 		sc.backtestSync.start()
+	}
+	issuer.CheckSession = func(id, v int64) (bool, error) {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+		defer cancel()
+		return sc.SessionValid(ctx, id, v)
 	}
 	return sc
 }
@@ -197,4 +207,14 @@ func buildIssuer(c config.Config) (*token.JWTIssuer, error) {
 		cfg.Secret = c.Token.Secret
 	}
 	return token.NewJWTIssuer(cfg)
+}
+
+func (sc *ServiceContext) SessionValid(ctx context.Context, id, v int64) (bool, error) {
+	if sc.DB == nil {
+		u, err := sc.UserSvc.Get(ctx, id)
+		return err == nil && u.SessionVersion == v, err
+	}
+	var valid bool
+	err := sc.DB.QueryRowContext(ctx, "SELECT EXISTS(SELECT FROM app_user WHERE id=$1 AND session_version=$2 AND NOT pg_is_in_recovery())", id, v).Scan(&valid)
+	return valid, err
 }

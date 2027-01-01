@@ -55,42 +55,30 @@ func (r *UserRepository) Create(ctx context.Context, u *domuser.User) error {
 	return nil
 }
 
-// Update writes back the mutable columns. CreatedAt is pinned at insert
-// time and never updated.
+// Update applies profile fields only. A stale profile never writes credentials.
 func (r *UserRepository) Update(ctx context.Context, u *domuser.User) error {
-	if u == nil || u.ID == 0 {
+	if u == nil {
 		return userErr.ErrInvalidUser
 	}
-	const stmt = `
-		UPDATE app_user SET
-			username        = $2,
-			email           = $3,
-			password_hash   = $4,
-			avatar          = $5,
-			bio             = $6,
-			nickname        = $7,
-			location        = $8,
-			status          = $9,
-			creator_status  = $10,
-			verified_status = $11,
-			membership_tier = $12,
-			updated_at      = $13,
-			last_login_at   = $14
-		WHERE id = $1`
-	res, err := r.db.ExecContext(ctx, stmt,
-		u.ID,
-		u.Username, u.Email, u.PasswordHash,
-		nullableString(u.Avatar), nullableString(u.Bio),
-		nullableString(u.Nickname), nullableString(u.Location),
-		int32(u.Status), int32(u.CreatorStatus), int32(u.VerifiedStatus),
-		string(u.MembershipTier),
-		u.UpdatedAt, u.LastLoginAt,
-	)
+	return r.change(ctx, `UPDATE app_user SET avatar=$2,bio=$3,nickname=$4,location=$5,updated_at=$6 WHERE id=$1`, u.ID, nullableString(u.Avatar), nullableString(u.Bio), nullableString(u.Nickname), nullableString(u.Location), u.UpdatedAt)
+}
+func (r *UserRepository) RecordLogin(ctx context.Context, u *domuser.User) error {
+	return r.change(ctx, `UPDATE app_user SET last_login_at=$3,updated_at=$4 WHERE id=$1 AND eligibility_version=$2`, u.ID, u.EligibilityVersion, u.LastLoginAt, u.UpdatedAt)
+}
+func (r *UserRepository) SavePassword(ctx context.Context, u *domuser.User) error {
+	return r.change(ctx, `UPDATE app_user SET password_hash=$3,updated_at=$4 WHERE id=$1 AND eligibility_version=$2`, u.ID, u.EligibilityVersion, u.PasswordHash, u.UpdatedAt)
+}
+func (r *UserRepository) SaveAccount(ctx context.Context, u *domuser.User) error {
+	return r.change(ctx, `UPDATE app_user SET status=$3,creator_status=$4,verified_status=$5,membership_tier=$6,updated_at=$7 WHERE id=$1 AND eligibility_version=$2`, u.ID, u.EligibilityVersion, u.Status, u.CreatorStatus, u.VerifiedStatus, u.MembershipTier, u.UpdatedAt)
+}
+func (r *UserRepository) change(ctx context.Context, q string, args ...any) error {
+	res, err := r.db.ExecContext(ctx, q, args...)
 	if err != nil {
-		return mapUniqueViolation(err)
+		return err
 	}
-	n, _ := res.RowsAffected()
-	if n == 0 {
+	if n, err := res.RowsAffected(); err != nil {
+		return err
+	} else if n != 1 {
 		return userErr.ErrUserNotFound
 	}
 	return nil
@@ -104,7 +92,7 @@ func (r *UserRepository) Get(ctx context.Context, id int64) (*domuser.User, erro
 		       COALESCE(nickname, ''), COALESCE(location, ''),
 		       status, creator_status, verified_status, membership_tier,
 		       created_at, updated_at, last_login_at,
-		       strategy_count, backtest_count
+		       strategy_count, backtest_count,session_version,eligibility_version
 		FROM app_user WHERE id = $1`
 	row := r.db.QueryRowContext(ctx, q, id)
 	u, err := scanUser(row)
@@ -122,7 +110,7 @@ func (r *UserRepository) GetByEmail(ctx context.Context, email string) (*domuser
 		       COALESCE(nickname, ''), COALESCE(location, ''),
 		       status, creator_status, verified_status, membership_tier,
 		       created_at, updated_at, last_login_at,
-		       strategy_count, backtest_count
+		       strategy_count, backtest_count,session_version,eligibility_version
 		FROM app_user WHERE LOWER(email) = LOWER($1)`
 	row := r.db.QueryRowContext(ctx, q, email)
 	u, err := scanUser(row)
@@ -140,7 +128,7 @@ func (r *UserRepository) GetByUsername(ctx context.Context, username string) (*d
 		       COALESCE(nickname, ''), COALESCE(location, ''),
 		       status, creator_status, verified_status, membership_tier,
 		       created_at, updated_at, last_login_at,
-		       strategy_count, backtest_count
+		       strategy_count, backtest_count,session_version,eligibility_version
 		FROM app_user WHERE LOWER(username) = LOWER($1)`
 	row := r.db.QueryRowContext(ctx, q, username)
 	u, err := scanUser(row)
@@ -168,7 +156,7 @@ func scanUser(row scannable) (*domuser.User, error) {
 		&u.Avatar, &u.Bio, &u.Nickname, &u.Location,
 		&statusInt, &creatorInt, &verifiedInt, &tierStr,
 		&u.CreatedAt, &u.UpdatedAt, &lastLoginAt,
-		&u.StrategyCount, &u.BacktestCount,
+		&u.StrategyCount, &u.BacktestCount, &u.SessionVersion, &u.EligibilityVersion,
 	); err != nil {
 		return nil, err
 	}

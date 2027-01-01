@@ -34,6 +34,9 @@ func main() {
 	var c config.Config
 	conf.MustLoad(*configFile, &c)
 	ctx := svc.NewServiceContext(c)
+	if resets := startReset(ctx); resets != nil {
+		defer resets.Close()
+	}
 
 	authInterceptor := authmiddleware.GRPCAuth(ctx.TokenIssuer())
 

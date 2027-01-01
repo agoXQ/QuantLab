@@ -11,7 +11,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
 
 	userErr "github.com/agoXQ/QuantLab/app/user/domain/errors"
 	"github.com/agoXQ/QuantLab/app/user/infrastructure/token"
@@ -49,7 +51,11 @@ func GinAuth(verifier TokenVerifier, required bool) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		userID, err := resolveUserIDFromGin(c, verifier)
 		if err != nil {
-			if required {
+			if err == token.ErrSessionUnavailable {
+				c.AbortWithStatus(503)
+				return
+			}
+			if required || err == token.ErrSessionRevoked {
 				response.Error(c, http.StatusUnauthorized, errors.New(errors.ErrUnauthorized.Code, err.Error()))
 				c.Abort()
 				return
@@ -70,13 +76,17 @@ func GinAuth(verifier TokenVerifier, required bool) gin.HandlerFunc {
 
 // GRPCAuth returns a unary interceptor that resolves the caller id
 // from gRPC metadata and stamps it onto the context so logic adapters
-// can read it via UserIDFromContext. The interceptor never short-
-// circuits a call: gRPC handlers decide which methods require auth by
-// inspecting the resolved id, mirroring the looser shape today's
-// proto contracts already imply.
+// can read it via UserIDFromContext. Invalid explicit credentials stop the request.
 func GRPCAuth(verifier TokenVerifier) grpc.UnaryServerInterceptor {
 	return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (any, error) {
-		if userID, err := resolveUserIDFromMetadata(ctx, verifier); err == nil && userID > 0 {
+		userID, err := resolveUserIDFromMetadata(ctx, verifier)
+		if err == token.ErrSessionUnavailable {
+			return nil, status.Error(codes.Unavailable, "session authority unavailable")
+		}
+		if err != nil && len(metadata.ValueFromIncomingContext(ctx, "authorization")) > 0 {
+			return nil, status.Error(codes.Unauthenticated, "invalid session")
+		}
+		if err == nil && userID > 0 {
 			ctx = context.WithValue(ctx, ctxKeyUserID, userID)
 		}
 		return handler(ctx, req)
@@ -126,9 +136,7 @@ func resolveUserIDFromMetadata(ctx context.Context, verifier TokenVerifier) (int
 		return 0, nil
 	}
 	if values := md.Get("authorization"); len(values) > 0 {
-		if userID, err := verifyBearer(verifier, values[0]); err == nil {
-			return userID, nil
-		}
+		return verifyBearer(verifier, values[0])
 	}
 	if values := md.Get(MetadataKeyUserID); len(values) > 0 {
 		return parseUserHeader(values[0])

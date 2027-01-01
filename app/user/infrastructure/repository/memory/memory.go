@@ -63,31 +63,44 @@ func (r *UserRepository) Create(_ context.Context, u *domuser.User) error {
 // Update writes back the mutable fields. The indexes are rebuilt so
 // callers can rename / change email; conflicts surface as the same
 // errors as Create would have raised.
-func (r *UserRepository) Update(_ context.Context, u *domuser.User) error {
+func (r *UserRepository) change(u *domuser.User, guard bool, apply func(*domuser.User)) error {
 	if u == nil || u.ID == 0 {
 		return userErr.ErrInvalidUser
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	prev, ok := r.data[u.ID]
-	if !ok {
+	v := r.data[u.ID]
+	if v == nil || guard && v.EligibilityVersion != u.EligibilityVersion {
 		return userErr.ErrUserNotFound
 	}
-	emailKey := strings.ToLower(strings.TrimSpace(u.Email))
-	nameKey := strings.ToLower(strings.TrimSpace(u.Username))
-	if id, exists := r.byEmail[emailKey]; exists && id != u.ID {
-		return userErr.ErrEmailTaken
-	}
-	if id, exists := r.byName[nameKey]; exists && id != u.ID {
-		return userErr.ErrUsernameTaken
-	}
-	delete(r.byEmail, strings.ToLower(strings.TrimSpace(prev.Email)))
-	delete(r.byName, strings.ToLower(strings.TrimSpace(prev.Username)))
-	cp := *u
-	r.data[u.ID] = &cp
-	r.byEmail[emailKey] = u.ID
-	r.byName[nameKey] = u.ID
+	apply(v)
+	v.UpdatedAt = u.UpdatedAt
 	return nil
+}
+func (r *UserRepository) Update(_ context.Context, u *domuser.User) error {
+	return r.change(u, false, func(v *domuser.User) {
+		v.Avatar = u.Avatar
+		v.Bio = u.Bio
+		v.Nickname = u.Nickname
+		v.Location = u.Location
+	})
+}
+func (r *UserRepository) RecordLogin(_ context.Context, u *domuser.User) error {
+	return r.change(u, true, func(v *domuser.User) { v.LastLoginAt = u.LastLoginAt })
+}
+func (r *UserRepository) SavePassword(_ context.Context, u *domuser.User) error {
+	return r.change(u, true, func(v *domuser.User) { v.PasswordHash = u.PasswordHash; v.EligibilityVersion++ })
+}
+func (r *UserRepository) SaveAccount(_ context.Context, u *domuser.User) error {
+	return r.change(u, true, func(v *domuser.User) {
+		if v.Status != u.Status {
+			v.EligibilityVersion++
+		}
+		v.Status = u.Status
+		v.CreatorStatus = u.CreatorStatus
+		v.VerifiedStatus = u.VerifiedStatus
+		v.MembershipTier = u.MembershipTier
+	})
 }
 
 // Get loads one user.

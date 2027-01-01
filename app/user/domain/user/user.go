@@ -33,23 +33,25 @@ const MaxAvatarURLLength = 2048
 
 // User is the aggregate root.
 type User struct {
-	ID             int64                      `json:"id"`
-	Username       string                     `json:"username"`
-	Email          string                     `json:"email"`
-	PasswordHash   string                     `json:"-"`
-	Avatar         string                     `json:"avatar,omitempty"`
-	Bio            string                     `json:"bio,omitempty"`
-	Nickname       string                     `json:"nickname,omitempty"`
-	Location       string                     `json:"location,omitempty"`
-	Status         valueobject.AccountStatus  `json:"status"`
-	CreatorStatus  valueobject.CreatorStatus  `json:"creator_status"`
-	VerifiedStatus valueobject.VerifiedStatus `json:"verified_status"`
-	MembershipTier valueobject.MembershipTier `json:"membership_tier"`
-	CreatedAt      time.Time                  `json:"created_at"`
-	UpdatedAt      time.Time                  `json:"updated_at"`
-	LastLoginAt    *time.Time                 `json:"last_login_at,omitempty"`
-	StrategyCount  int64                      `json:"strategy_count"`
-	BacktestCount  int64                      `json:"backtest_count"`
+	SessionVersion     int64                      `json:"-"`
+	EligibilityVersion int64                      `json:"-"`
+	ID                 int64                      `json:"id"`
+	Username           string                     `json:"username"`
+	Email              string                     `json:"email"`
+	PasswordHash       string                     `json:"-"`
+	Avatar             string                     `json:"avatar,omitempty"`
+	Bio                string                     `json:"bio,omitempty"`
+	Nickname           string                     `json:"nickname,omitempty"`
+	Location           string                     `json:"location,omitempty"`
+	Status             valueobject.AccountStatus  `json:"status"`
+	CreatorStatus      valueobject.CreatorStatus  `json:"creator_status"`
+	VerifiedStatus     valueobject.VerifiedStatus `json:"verified_status"`
+	MembershipTier     valueobject.MembershipTier `json:"membership_tier"`
+	CreatedAt          time.Time                  `json:"created_at"`
+	UpdatedAt          time.Time                  `json:"updated_at"`
+	LastLoginAt        *time.Time                 `json:"last_login_at,omitempty"`
+	StrategyCount      int64                      `json:"strategy_count"`
+	BacktestCount      int64                      `json:"backtest_count"`
 }
 
 // CreatorCounter counts enabled creator accounts for platform statistics.
@@ -200,6 +202,9 @@ type ProfilePatch struct {
 type Repository interface {
 	Create(ctx context.Context, u *User) error
 	Update(ctx context.Context, u *User) error
+	RecordLogin(context.Context, *User) error
+	SavePassword(context.Context, *User) error
+	SaveAccount(context.Context, *User) error
 	Get(ctx context.Context, id int64) (*User, error)
 	GetByEmail(ctx context.Context, email string) (*User, error)
 	GetByUsername(ctx context.Context, username string) (*User, error)
