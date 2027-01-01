@@ -25,9 +25,7 @@ func (d Dashboard) StockPredictionPoll(ctx context.Context, code, date string, u
 		return nil, err
 	}
 	if direction != "" {
-		_, err = d.DB.ExecContext(ctx, `
-   INSERT INTO market_research.stock_prediction_vote(stock_code,vote_date,user_id,direction)
-   VALUES($1,$2,$3,$4) ON CONFLICT (stock_code,vote_date,user_id) DO NOTHING`, code, date, user, direction)
+		err = d.InsertDailyVote(ctx, code, date, user, direction)
 		if err != nil {
 			return nil, err
 		}

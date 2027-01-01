@@ -56,5 +56,5 @@ type Repository interface {
 	CreateComment(ctx context.Context, c *Comment) error
 	GetComment(ctx context.Context, id int64) (*Comment, error)
 	ListByContent(ctx context.Context, filter ListFilter) ([]*Comment, error)
-	DeleteComment(ctx context.Context, id int64) error
+	DeleteComment(ctx context.Context, id, user int64) error
 }

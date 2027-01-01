@@ -19,20 +19,15 @@ type commentUsers struct {
 	calls map[int64]int
 }
 
-func (u *commentUsers) GetUser(_ context.Context, req *userpb.GetUserRequest, _ ...grpc.CallOption) (*userpb.GetUserResponse, error) {
+func (u *commentUsers) BatchPublicAuthors(_ context.Context, req *userpb.AuthorIDs, _ ...grpc.CallOption) (*userpb.PublicAuthors, error) {
 	u.mu.Lock()
-	u.calls[req.UserId]++
-	u.mu.Unlock()
-	switch req.UserId {
-	case 1:
-		return &userpb.GetUserResponse{User: &userpb.User{Username: "account", Nickname: " 昵称 ", Avatar: "https://example.com/avatar.png", Email: "private@example.test"}}, nil
-	case 2:
-		return &userpb.GetUserResponse{User: &userpb.User{Username: "fallback"}}, nil
-	default:
-		return &userpb.GetUserResponse{}, nil
+	defer u.mu.Unlock()
+	u.calls[0]++
+	for _, id := range req.UserIds {
+		u.calls[id]++
 	}
+	return &userpb.PublicAuthors{Items: []*userpb.PublicAuthor{{UserId: 1, Name: " 昵称 ", Avatar: "https://example.com/avatar.png"}, {UserId: 2, Name: "fallback"}}}, nil
 }
-
 func TestCommunityCommentsIncludeOnlyPublicAuthorFields(t *testing.T) {
 	users := &commentUsers{calls: make(map[int64]int)}
 	h := &Handler{svc: &svc.ServiceContext{User: users}}
@@ -40,7 +35,7 @@ func TestCommunityCommentsIncludeOnlyPublicAuthorFields(t *testing.T) {
 		{Id: 9, UserId: 1, Body: "existing comment"}, {Id: 10, UserId: 1}, {Id: 11, UserId: 2}, {Id: 12, UserId: 3},
 	})
 	if items[0].Author == nil || items[0].Author.Name != "昵称" || items[0].Author.Avatar == "" ||
-		items[1].Author != items[0].Author || items[2].Author == nil || items[2].Author.Name != "fallback" || items[3].Author != nil {
+		items[1].Author != items[0].Author || items[2].Author == nil || items[2].Author.Name != "fallback" || items[3].Author.Name != "社区用户" || users.calls[0] != 1 {
 		t.Fatalf("unexpected comment author resolution: %+v", items)
 	}
 	encoded, err := json.Marshal(items[0])

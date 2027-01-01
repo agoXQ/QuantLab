@@ -1554,6 +1554,154 @@ func (x *QuotaTarget) GetId() int64 {
 	return 0
 }
 
+type AuthorIDs struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserIds       []int64                `protobuf:"varint,1,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AuthorIDs) Reset() {
+	*x = AuthorIDs{}
+	mi := &file_api_user_v1_user_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AuthorIDs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AuthorIDs) ProtoMessage() {}
+
+func (x *AuthorIDs) ProtoReflect() protoreflect.Message {
+	mi := &file_api_user_v1_user_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AuthorIDs.ProtoReflect.Descriptor instead.
+func (*AuthorIDs) Descriptor() ([]byte, []int) {
+	return file_api_user_v1_user_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *AuthorIDs) GetUserIds() []int64 {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
+type PublicAuthor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int64                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Avatar        string                 `protobuf:"bytes,3,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicAuthor) Reset() {
+	*x = PublicAuthor{}
+	mi := &file_api_user_v1_user_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicAuthor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicAuthor) ProtoMessage() {}
+
+func (x *PublicAuthor) ProtoReflect() protoreflect.Message {
+	mi := &file_api_user_v1_user_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicAuthor.ProtoReflect.Descriptor instead.
+func (*PublicAuthor) Descriptor() ([]byte, []int) {
+	return file_api_user_v1_user_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *PublicAuthor) GetUserId() int64 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *PublicAuthor) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PublicAuthor) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
+type PublicAuthors struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*PublicAuthor        `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicAuthors) Reset() {
+	*x = PublicAuthors{}
+	mi := &file_api_user_v1_user_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicAuthors) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicAuthors) ProtoMessage() {}
+
+func (x *PublicAuthors) ProtoReflect() protoreflect.Message {
+	mi := &file_api_user_v1_user_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicAuthors.ProtoReflect.Descriptor instead.
+func (*PublicAuthors) Descriptor() ([]byte, []int) {
+	return file_api_user_v1_user_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *PublicAuthors) GetItems() []*PublicAuthor {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_api_user_v1_user_proto protoreflect.FileDescriptor
 
 const file_api_user_v1_user_proto_rawDesc = "" +
@@ -1659,8 +1807,17 @@ const file_api_user_v1_user_proto_rawDesc = "" +
 	"QuotaEmail\x12\x14\n" +
 	"\x05email\x18\x01 \x01(\tR\x05email\"\x1d\n" +
 	"\vQuotaTarget\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id2\x9e\a\n" +
-	"\vUserService\x129\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"&\n" +
+	"\tAuthorIDs\x12\x19\n" +
+	"\buser_ids\x18\x01 \x03(\x03R\auserIds\"S\n" +
+	"\fPublicAuthor\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x03R\x06userId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06avatar\x18\x03 \x01(\tR\x06avatar\"9\n" +
+	"\rPublicAuthors\x12(\n" +
+	"\x05items\x18\x01 \x03(\v2\x12.user.PublicAuthorR\x05items2\xda\a\n" +
+	"\vUserService\x12:\n" +
+	"\x12BatchPublicAuthors\x12\x0f.user.AuthorIDs\x1a\x13.user.PublicAuthors\x129\n" +
 	"\x12ResolveQuotaTarget\x12\x10.user.QuotaEmail\x1a\x11.user.QuotaTarget\x129\n" +
 	"\bRegister\x12\x15.user.RegisterRequest\x1a\x16.user.RegisterResponse\x120\n" +
 	"\x05Login\x12\x12.user.LoginRequest\x1a\x13.user.LoginResponse\x126\n" +
@@ -1689,7 +1846,7 @@ func file_api_user_v1_user_proto_rawDescGZIP() []byte {
 	return file_api_user_v1_user_proto_rawDescData
 }
 
-var file_api_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_api_user_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
 var file_api_user_v1_user_proto_goTypes = []any{
 	(*CountCreatorsRequest)(nil),   // 0: user.CountCreatorsRequest
 	(*CountCreatorsResponse)(nil),  // 1: user.CountCreatorsResponse
@@ -1720,51 +1877,57 @@ var file_api_user_v1_user_proto_goTypes = []any{
 	(*UpdateAccountResponse)(nil),  // 26: user.UpdateAccountResponse
 	(*QuotaEmail)(nil),             // 27: user.QuotaEmail
 	(*QuotaTarget)(nil),            // 28: user.QuotaTarget
-	(*v1.Cursor)(nil),              // 29: common.Cursor
+	(*AuthorIDs)(nil),              // 29: user.AuthorIDs
+	(*PublicAuthor)(nil),           // 30: user.PublicAuthor
+	(*PublicAuthors)(nil),          // 31: user.PublicAuthors
+	(*v1.Cursor)(nil),              // 32: common.Cursor
 }
 var file_api_user_v1_user_proto_depIdxs = []int32{
 	6,  // 0: user.GetUserResponse.user:type_name -> user.User
 	6,  // 1: user.GetProfileResponse.user:type_name -> user.User
-	29, // 2: user.GetFollowersRequest.cursor:type_name -> common.Cursor
+	32, // 2: user.GetFollowersRequest.cursor:type_name -> common.Cursor
 	6,  // 3: user.GetFollowersResponse.followers:type_name -> user.User
-	29, // 4: user.GetFollowersResponse.cursor:type_name -> common.Cursor
-	29, // 5: user.GetFollowingRequest.cursor:type_name -> common.Cursor
+	32, // 4: user.GetFollowersResponse.cursor:type_name -> common.Cursor
+	32, // 5: user.GetFollowingRequest.cursor:type_name -> common.Cursor
 	6,  // 6: user.GetFollowingResponse.following:type_name -> user.User
-	29, // 7: user.GetFollowingResponse.cursor:type_name -> common.Cursor
+	32, // 7: user.GetFollowingResponse.cursor:type_name -> common.Cursor
 	6,  // 8: user.UpdateAccountResponse.user:type_name -> user.User
-	27, // 9: user.UserService.ResolveQuotaTarget:input_type -> user.QuotaEmail
-	2,  // 10: user.UserService.Register:input_type -> user.RegisterRequest
-	4,  // 11: user.UserService.Login:input_type -> user.LoginRequest
-	7,  // 12: user.UserService.GetUser:input_type -> user.GetUserRequest
-	9,  // 13: user.UserService.GetProfile:input_type -> user.GetProfileRequest
-	11, // 14: user.UserService.UpdateProfile:input_type -> user.UpdateProfileRequest
-	13, // 15: user.UserService.Follow:input_type -> user.FollowRequest
-	15, // 16: user.UserService.Unfollow:input_type -> user.UnfollowRequest
-	17, // 17: user.UserService.GetFollowers:input_type -> user.GetFollowersRequest
-	19, // 18: user.UserService.GetFollowing:input_type -> user.GetFollowingRequest
-	21, // 19: user.UserService.RefreshToken:input_type -> user.RefreshTokenRequest
-	23, // 20: user.UserService.ChangePassword:input_type -> user.ChangePasswordRequest
-	25, // 21: user.UserService.UpdateAccount:input_type -> user.UpdateAccountRequest
-	0,  // 22: user.UserService.CountCreators:input_type -> user.CountCreatorsRequest
-	28, // 23: user.UserService.ResolveQuotaTarget:output_type -> user.QuotaTarget
-	3,  // 24: user.UserService.Register:output_type -> user.RegisterResponse
-	5,  // 25: user.UserService.Login:output_type -> user.LoginResponse
-	8,  // 26: user.UserService.GetUser:output_type -> user.GetUserResponse
-	10, // 27: user.UserService.GetProfile:output_type -> user.GetProfileResponse
-	12, // 28: user.UserService.UpdateProfile:output_type -> user.UpdateProfileResponse
-	14, // 29: user.UserService.Follow:output_type -> user.FollowResponse
-	16, // 30: user.UserService.Unfollow:output_type -> user.UnfollowResponse
-	18, // 31: user.UserService.GetFollowers:output_type -> user.GetFollowersResponse
-	20, // 32: user.UserService.GetFollowing:output_type -> user.GetFollowingResponse
-	22, // 33: user.UserService.RefreshToken:output_type -> user.RefreshTokenResponse
-	24, // 34: user.UserService.ChangePassword:output_type -> user.ChangePasswordResponse
-	26, // 35: user.UserService.UpdateAccount:output_type -> user.UpdateAccountResponse
-	1,  // 36: user.UserService.CountCreators:output_type -> user.CountCreatorsResponse
-	23, // [23:37] is the sub-list for method output_type
-	9,  // [9:23] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	30, // 9: user.PublicAuthors.items:type_name -> user.PublicAuthor
+	29, // 10: user.UserService.BatchPublicAuthors:input_type -> user.AuthorIDs
+	27, // 11: user.UserService.ResolveQuotaTarget:input_type -> user.QuotaEmail
+	2,  // 12: user.UserService.Register:input_type -> user.RegisterRequest
+	4,  // 13: user.UserService.Login:input_type -> user.LoginRequest
+	7,  // 14: user.UserService.GetUser:input_type -> user.GetUserRequest
+	9,  // 15: user.UserService.GetProfile:input_type -> user.GetProfileRequest
+	11, // 16: user.UserService.UpdateProfile:input_type -> user.UpdateProfileRequest
+	13, // 17: user.UserService.Follow:input_type -> user.FollowRequest
+	15, // 18: user.UserService.Unfollow:input_type -> user.UnfollowRequest
+	17, // 19: user.UserService.GetFollowers:input_type -> user.GetFollowersRequest
+	19, // 20: user.UserService.GetFollowing:input_type -> user.GetFollowingRequest
+	21, // 21: user.UserService.RefreshToken:input_type -> user.RefreshTokenRequest
+	23, // 22: user.UserService.ChangePassword:input_type -> user.ChangePasswordRequest
+	25, // 23: user.UserService.UpdateAccount:input_type -> user.UpdateAccountRequest
+	0,  // 24: user.UserService.CountCreators:input_type -> user.CountCreatorsRequest
+	31, // 25: user.UserService.BatchPublicAuthors:output_type -> user.PublicAuthors
+	28, // 26: user.UserService.ResolveQuotaTarget:output_type -> user.QuotaTarget
+	3,  // 27: user.UserService.Register:output_type -> user.RegisterResponse
+	5,  // 28: user.UserService.Login:output_type -> user.LoginResponse
+	8,  // 29: user.UserService.GetUser:output_type -> user.GetUserResponse
+	10, // 30: user.UserService.GetProfile:output_type -> user.GetProfileResponse
+	12, // 31: user.UserService.UpdateProfile:output_type -> user.UpdateProfileResponse
+	14, // 32: user.UserService.Follow:output_type -> user.FollowResponse
+	16, // 33: user.UserService.Unfollow:output_type -> user.UnfollowResponse
+	18, // 34: user.UserService.GetFollowers:output_type -> user.GetFollowersResponse
+	20, // 35: user.UserService.GetFollowing:output_type -> user.GetFollowingResponse
+	22, // 36: user.UserService.RefreshToken:output_type -> user.RefreshTokenResponse
+	24, // 37: user.UserService.ChangePassword:output_type -> user.ChangePasswordResponse
+	26, // 38: user.UserService.UpdateAccount:output_type -> user.UpdateAccountResponse
+	1,  // 39: user.UserService.CountCreators:output_type -> user.CountCreatorsResponse
+	25, // [25:40] is the sub-list for method output_type
+	10, // [10:25] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_api_user_v1_user_proto_init() }
@@ -1778,7 +1941,7 @@ func file_api_user_v1_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_user_v1_user_proto_rawDesc), len(file_api_user_v1_user_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   32,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

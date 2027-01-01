@@ -24,6 +24,7 @@ CREATE TABLE IF NOT EXISTS community_content (
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE community_content ADD COLUMN IF NOT EXISTS extra JSONB NOT NULL DEFAULT '{}';
 CREATE INDEX IF NOT EXISTS idx_community_content_feed
     ON community_content (status, visibility, created_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS idx_community_content_author

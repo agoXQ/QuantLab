@@ -6,6 +6,8 @@ option go_package = "github.com/agoXQ/QuantLab/app/market/pb";
 import "google/protobuf/struct.proto";
 
 service MarketDashboardService {
+  rpc BatchStockPolls(PollBatch) returns (PollResults);
+  rpc CastDailyVote(DailyVote) returns (StockPoll);
   rpc Breadth(BreadthRequest) returns (google.protobuf.Struct);
   rpc BreadthDetails(BreadthRequest) returns (google.protobuf.Struct);
   rpc ChartContext(ChartContextRequest) returns (google.protobuf.Struct);
@@ -98,3 +100,14 @@ message IntradaySessionsRequest {
   string code = 1;
   string to = 2;
 }
+
+message PollKey { string code = 1; string vote_date = 2; repeated int64 authors = 3; }
+message PollBatch { repeated PollKey keys = 1; }
+message DailyVote { PollKey key = 1; string direction = 2; }
+message StockPoll {
+  string code = 1; string name = 2; string vote_date = 3;
+  string mine = 4; optional int32 up_tenths = 5;
+  map<int64,string> authors = 6;
+  string server_time = 7; string closes_at = 8; bool closed = 9;
+}
+message PollResults { repeated StockPoll items = 1; }

@@ -23,7 +23,7 @@ func contentToProto(c *domContent.Content) *pb.Content {
 		return nil
 	}
 	return &pb.Content{
-		Id:            c.ID,
+		Id: c.ID, ExtraJson: c.ExtraJSON,
 		ContentType:   c.ContentType,
 		ObjectId:      c.ObjectID,
 		AuthorId:      c.AuthorID,
@@ -130,6 +130,8 @@ func rpcError(err error) error {
 		return nil
 	}
 	switch {
+	case errors.Is(err, communityErr.ErrRemoved), errors.Is(err, communityErr.ErrClosed):
+		return status.Error(codes.FailedPrecondition, err.Error())
 	case errors.Is(err, communityErr.ErrInvalidUserID):
 		return status.Error(codes.Unauthenticated, err.Error())
 	case errors.Is(err, communityErr.ErrContentNotFound), errors.Is(err, communityErr.ErrCommentNotFound):
@@ -141,4 +143,18 @@ func rpcError(err error) error {
 	default:
 		return status.Error(codes.Internal, err.Error())
 	}
+}
+
+func Caller(ctx context.Context) int64 { return userIDFromContext(ctx) }
+func BoardResponse(o *appCommunity.FeedResult, err error) (*pb.GetFeedResponse, error) {
+	if err != nil {
+		return nil, rpcError(err)
+	}
+	return &pb.GetFeedResponse{Items: feedItemsToProto(o.Items), Cursor: cursorToProto(o.Cursor)}, nil
+}
+func VisibleResponse(rows []*domContent.Content, err error) (*pb.ListUserContentsResponse, error) {
+	return &pb.ListUserContentsResponse{Contents: contentsToProto(rows)}, rpcError(err)
+}
+func StateResponse(s domContent.State, err error) (*pb.ContentState, error) {
+	return &pb.ContentState{ContentId: s.ID, Deleted: s.Deleted}, rpcError(err)
 }

@@ -19,6 +19,8 @@ import (
 var stockPredictionLabels = map[string]string{"up": "看涨", "down": "看跌"}
 
 func (h *Handler) registerStockPredictions(m *gin.RouterGroup) {
+	m.GET("/quotes/:code/prediction/daily-poll", h.dailyPoll)
+	m.POST("/quotes/:code/prediction/daily-poll", h.dailyPoll)
 	m.GET("/quotes/:code/prediction/poll", h.stockPredictionPoll)
 	m.POST("/quotes/:code/prediction/poll", h.stockPredictionPoll)
 	m.POST("/quotes/:code/prediction/share", h.publishStockPrediction)
@@ -46,7 +48,7 @@ func (h *Handler) stockPredictionPoll(c *gin.Context) {
 	}
 	out, err := h.svc.MarketDashboard.StockPredictionPoll(middleware.Outgoing(c), req)
 	if err != nil {
-		grpcErr(c, err)
+		boardError(c, err)
 		return
 	}
 	response.OK(c, out.AsMap())
@@ -76,7 +78,7 @@ func (h *Handler) publishStockPrediction(c *gin.Context) {
 	ctx := middleware.Outgoing(c)
 	stock, err := h.svc.MarketDashboard.StockPredictionPoll(ctx, &pb.StockPredictionPollRequest{Code: c.Param("code")})
 	if err != nil {
-		grpcErr(c, err)
+		boardError(c, err)
 		return
 	}
 	fields := stock.GetFields()
@@ -99,10 +101,10 @@ func (h *Handler) publishStockPrediction(c *gin.Context) {
 	out, err := h.svc.Community.CreateContent(ctx, &communitypb.CreateContentRequest{
 		ContentType: domContent.StockPredictionType, ObjectId: objectID,
 		Title:   fmt.Sprintf("%s（%s）· 未来 5 个交易日%s", name, code, stockPredictionLabels[direction]),
-		Summary: summary,
+		Summary: summary, ExtraJson: domContent.Extra{V: 1, Stock: &domContent.StockShare{Code: code, Date: day, Name: name, Direction: direction, Reason: reason}}.Encode(),
 	})
 	if err != nil {
-		grpcErr(c, err)
+		boardError(c, err)
 		return
 	}
 	response.Created(c, gin.H{"content_id": out.GetContentId()})

@@ -18,6 +18,7 @@ const (
 )
 
 type Content struct {
+	ExtraJSON     string
 	ID            int64
 	ContentType   string
 	ObjectID      int64
@@ -69,10 +70,11 @@ type ListFilter struct {
 }
 
 type Repository interface {
+	ListBoard(context.Context, BoardFilter) ([]*Content, error)
+	ContentState(context.Context, int64, int64, int64, bool) (State, error)
 	Create(ctx context.Context, c *Content) error
 	Get(ctx context.Context, id int64) (*Content, error)
 	ListFeed(ctx context.Context, filter ListFilter) ([]*Content, error)
 	ListByAuthor(ctx context.Context, filter ListFilter) ([]*Content, error)
 	CountByAuthor(ctx context.Context, authorID int64) (int64, error)
-	AddCommentCount(ctx context.Context, id int64, delta int64) error
 }

@@ -37,6 +37,7 @@ type Content struct {
 	CommentCount  int64                  `protobuf:"varint,11,opt,name=comment_count,json=commentCount,proto3" json:"comment_count,omitempty"`
 	ViewCount     int64                  `protobuf:"varint,12,opt,name=view_count,json=viewCount,proto3" json:"view_count,omitempty"`
 	CreatedAt     int64                  `protobuf:"varint,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	ExtraJson     string                 `protobuf:"bytes,14,opt,name=extra_json,json=extraJson,proto3" json:"extra_json,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -160,6 +161,13 @@ func (x *Content) GetCreatedAt() int64 {
 		return x.CreatedAt
 	}
 	return 0
+}
+
+func (x *Content) GetExtraJson() string {
+	if x != nil {
+		return x.ExtraJson
+	}
+	return ""
 }
 
 type Comment struct {
@@ -412,6 +420,7 @@ type CreateContentRequest struct {
 	ObjectId      int64                  `protobuf:"varint,2,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
 	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	Summary       string                 `protobuf:"bytes,4,opt,name=summary,proto3" json:"summary,omitempty"`
+	ExtraJson     string                 `protobuf:"bytes,5,opt,name=extra_json,json=extraJson,proto3" json:"extra_json,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -470,6 +479,13 @@ func (x *CreateContentRequest) GetTitle() string {
 func (x *CreateContentRequest) GetSummary() string {
 	if x != nil {
 		return x.Summary
+	}
+	return ""
+}
+
+func (x *CreateContentRequest) GetExtraJson() string {
+	if x != nil {
+		return x.ExtraJson
 	}
 	return ""
 }
@@ -1699,11 +1715,219 @@ func (x *BatchGetReactionsResponse) GetItems() []*ReactionState {
 	return nil
 }
 
+type BoardRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Board         string                 `protobuf:"bytes,1,opt,name=board,proto3" json:"board,omitempty"`
+	Scope         string                 `protobuf:"bytes,2,opt,name=scope,proto3" json:"scope,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	Limit         int32                  `protobuf:"varint,4,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoardRequest) Reset() {
+	*x = BoardRequest{}
+	mi := &file_api_community_v1_community_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoardRequest) ProtoMessage() {}
+
+func (x *BoardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoardRequest.ProtoReflect.Descriptor instead.
+func (*BoardRequest) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *BoardRequest) GetBoard() string {
+	if x != nil {
+		return x.Board
+	}
+	return ""
+}
+
+func (x *BoardRequest) GetScope() string {
+	if x != nil {
+		return x.Scope
+	}
+	return ""
+}
+
+func (x *BoardRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *BoardRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type BatchContentsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []int64                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchContentsRequest) Reset() {
+	*x = BatchContentsRequest{}
+	mi := &file_api_community_v1_community_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchContentsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchContentsRequest) ProtoMessage() {}
+
+func (x *BatchContentsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchContentsRequest.ProtoReflect.Descriptor instead.
+func (*BatchContentsRequest) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *BatchContentsRequest) GetIds() []int64 {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type ContentState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ContentId     int64                  `protobuf:"varint,1,opt,name=content_id,json=contentId,proto3" json:"content_id,omitempty"`
+	Deleted       bool                   `protobuf:"varint,2,opt,name=deleted,proto3" json:"deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ContentState) Reset() {
+	*x = ContentState{}
+	mi := &file_api_community_v1_community_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContentState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContentState) ProtoMessage() {}
+
+func (x *ContentState) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContentState.ProtoReflect.Descriptor instead.
+func (*ContentState) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ContentState) GetContentId() int64 {
+	if x != nil {
+		return x.ContentId
+	}
+	return 0
+}
+
+func (x *ContentState) GetDeleted() bool {
+	if x != nil {
+		return x.Deleted
+	}
+	return false
+}
+
+type StockShareRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ObjectId      int64                  `protobuf:"varint,1,opt,name=object_id,json=objectId,proto3" json:"object_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockShareRequest) Reset() {
+	*x = StockShareRequest{}
+	mi := &file_api_community_v1_community_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockShareRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockShareRequest) ProtoMessage() {}
+
+func (x *StockShareRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_community_v1_community_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockShareRequest.ProtoReflect.Descriptor instead.
+func (*StockShareRequest) Descriptor() ([]byte, []int) {
+	return file_api_community_v1_community_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *StockShareRequest) GetObjectId() int64 {
+	if x != nil {
+		return x.ObjectId
+	}
+	return 0
+}
+
 var File_api_community_v1_community_proto protoreflect.FileDescriptor
 
 const file_api_community_v1_community_proto_rawDesc = "" +
 	"\n" +
-	" api/community/v1/community.proto\x12\tcommunity\x1a\x1aapi/common/v1/common.proto\"\xab\x03\n" +
+	" api/community/v1/community.proto\x12\tcommunity\x1a\x1aapi/common/v1/common.proto\"\xca\x03\n" +
 	"\aContent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12!\n" +
 	"\fcontent_type\x18\x02 \x01(\tR\vcontentType\x12\x1b\n" +
@@ -1723,7 +1947,9 @@ const file_api_community_v1_community_proto_rawDesc = "" +
 	"\n" +
 	"view_count\x18\f \x01(\x03R\tviewCount\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\r \x01(\x03R\tcreatedAt\"\xb9\x01\n" +
+	"created_at\x18\r \x01(\x03R\tcreatedAt\x12\x1d\n" +
+	"\n" +
+	"extra_json\x18\x0e \x01(\tR\textraJson\"\xb9\x01\n" +
 	"\aComment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1d\n" +
 	"\n" +
@@ -1747,12 +1973,14 @@ const file_api_community_v1_community_proto_rawDesc = "" +
 	"\x03bio\x18\x04 \x01(\tR\x03bio\x12%\n" +
 	"\x0efollower_count\x18\x05 \x01(\x03R\rfollowerCount\x12'\n" +
 	"\x0ffollowing_count\x18\x06 \x01(\x03R\x0efollowingCount\x12#\n" +
-	"\rcontent_count\x18\a \x01(\x03R\fcontentCount\"\x86\x01\n" +
+	"\rcontent_count\x18\a \x01(\x03R\fcontentCount\"\xa5\x01\n" +
 	"\x14CreateContentRequest\x12!\n" +
 	"\fcontent_type\x18\x01 \x01(\tR\vcontentType\x12\x1b\n" +
 	"\tobject_id\x18\x02 \x01(\x03R\bobjectId\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x12\x18\n" +
-	"\asummary\x18\x04 \x01(\tR\asummary\"6\n" +
+	"\asummary\x18\x04 \x01(\tR\asummary\x12\x1d\n" +
+	"\n" +
+	"extra_json\x18\x05 \x01(\tR\textraJson\"6\n" +
 	"\x15CreateContentResponse\x12\x1d\n" +
 	"\n" +
 	"content_id\x18\x01 \x01(\x03R\tcontentId\"2\n" +
@@ -1827,8 +2055,26 @@ const file_api_community_v1_community_proto_rawDesc = "" +
 	"like_count\x18\x05 \x01(\x03R\tlikeCount\x12%\n" +
 	"\x0efavorite_count\x18\x06 \x01(\x03R\rfavoriteCount\"K\n" +
 	"\x19BatchGetReactionsResponse\x12.\n" +
-	"\x05items\x18\x01 \x03(\v2\x18.community.ReactionStateR\x05items2\xd0\b\n" +
-	"\x10CommunityService\x12R\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.community.ReactionStateR\x05items\"h\n" +
+	"\fBoardRequest\x12\x14\n" +
+	"\x05board\x18\x01 \x01(\tR\x05board\x12\x14\n" +
+	"\x05scope\x18\x02 \x01(\tR\x05scope\x12\x16\n" +
+	"\x06cursor\x18\x03 \x01(\tR\x06cursor\x12\x14\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"(\n" +
+	"\x14BatchContentsRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\x03R\x03ids\"G\n" +
+	"\fContentState\x12\x1d\n" +
+	"\n" +
+	"content_id\x18\x01 \x01(\x03R\tcontentId\x12\x18\n" +
+	"\adeleted\x18\x02 \x01(\bR\adeleted\"0\n" +
+	"\x11StockShareRequest\x12\x1b\n" +
+	"\tobject_id\x18\x01 \x01(\x03R\bobjectId2\xda\v\n" +
+	"\x10CommunityService\x12D\n" +
+	"\rListBoardFeed\x12\x17.community.BoardRequest\x1a\x1a.community.GetFeedResponse\x12_\n" +
+	"\x17BatchGetVisibleContents\x12\x1f.community.BatchContentsRequest\x1a#.community.ListUserContentsResponse\x12O\n" +
+	"\rDeleteContent\x12\x1c.community.GetContentRequest\x1a .community.DeleteCommentResponse\x12F\n" +
+	"\rDeletionState\x12\x1c.community.GetContentRequest\x1a\x17.community.ContentState\x12H\n" +
+	"\x0fStockShareState\x12\x1c.community.StockShareRequest\x1a\x17.community.ContentState\x12R\n" +
 	"\rCreateContent\x12\x1f.community.CreateContentRequest\x1a .community.CreateContentResponse\x12I\n" +
 	"\n" +
 	"GetContent\x12\x1c.community.GetContentRequest\x1a\x1d.community.GetContentResponse\x12@\n" +
@@ -1857,7 +2103,7 @@ func file_api_community_v1_community_proto_rawDescGZIP() []byte {
 	return file_api_community_v1_community_proto_rawDescData
 }
 
-var file_api_community_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_api_community_v1_community_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_api_community_v1_community_proto_goTypes = []any{
 	(*Content)(nil),                   // 0: community.Content
 	(*Comment)(nil),                   // 1: community.Comment
@@ -1890,54 +2136,68 @@ var file_api_community_v1_community_proto_goTypes = []any{
 	(*BatchGetReactionsRequest)(nil),  // 28: community.BatchGetReactionsRequest
 	(*ReactionState)(nil),             // 29: community.ReactionState
 	(*BatchGetReactionsResponse)(nil), // 30: community.BatchGetReactionsResponse
-	(v1.Visibility)(0),                // 31: common.Visibility
-	(v1.Status)(0),                    // 32: common.Status
-	(*v1.Cursor)(nil),                 // 33: common.Cursor
+	(*BoardRequest)(nil),              // 31: community.BoardRequest
+	(*BatchContentsRequest)(nil),      // 32: community.BatchContentsRequest
+	(*ContentState)(nil),              // 33: community.ContentState
+	(*StockShareRequest)(nil),         // 34: community.StockShareRequest
+	(v1.Visibility)(0),                // 35: common.Visibility
+	(v1.Status)(0),                    // 36: common.Status
+	(*v1.Cursor)(nil),                 // 37: common.Cursor
 }
 var file_api_community_v1_community_proto_depIdxs = []int32{
-	31, // 0: community.Content.visibility:type_name -> common.Visibility
-	32, // 1: community.Content.status:type_name -> common.Status
+	35, // 0: community.Content.visibility:type_name -> common.Visibility
+	36, // 1: community.Content.status:type_name -> common.Status
 	0,  // 2: community.FeedItem.content:type_name -> community.Content
 	0,  // 3: community.GetContentResponse.content:type_name -> community.Content
-	33, // 4: community.GetFeedRequest.cursor:type_name -> common.Cursor
+	37, // 4: community.GetFeedRequest.cursor:type_name -> common.Cursor
 	2,  // 5: community.GetFeedResponse.items:type_name -> community.FeedItem
-	33, // 6: community.GetFeedResponse.cursor:type_name -> common.Cursor
-	33, // 7: community.ListCommentsRequest.cursor:type_name -> common.Cursor
+	37, // 6: community.GetFeedResponse.cursor:type_name -> common.Cursor
+	37, // 7: community.ListCommentsRequest.cursor:type_name -> common.Cursor
 	1,  // 8: community.ListCommentsResponse.comments:type_name -> community.Comment
-	33, // 9: community.ListCommentsResponse.cursor:type_name -> common.Cursor
+	37, // 9: community.ListCommentsResponse.cursor:type_name -> common.Cursor
 	3,  // 10: community.GetProfileResponse.profile:type_name -> community.UserProfile
-	33, // 11: community.ListUserContentsRequest.cursor:type_name -> common.Cursor
+	37, // 11: community.ListUserContentsRequest.cursor:type_name -> common.Cursor
 	0,  // 12: community.ListUserContentsResponse.contents:type_name -> community.Content
-	33, // 13: community.ListUserContentsResponse.cursor:type_name -> common.Cursor
+	37, // 13: community.ListUserContentsResponse.cursor:type_name -> common.Cursor
 	29, // 14: community.BatchGetReactionsResponse.items:type_name -> community.ReactionState
-	4,  // 15: community.CommunityService.CreateContent:input_type -> community.CreateContentRequest
-	6,  // 16: community.CommunityService.GetContent:input_type -> community.GetContentRequest
-	8,  // 17: community.CommunityService.GetFeed:input_type -> community.GetFeedRequest
-	10, // 18: community.CommunityService.LikeContent:input_type -> community.LikeContentRequest
-	12, // 19: community.CommunityService.UnlikeContent:input_type -> community.UnlikeContentRequest
-	14, // 20: community.CommunityService.FavoriteContent:input_type -> community.FavoriteContentRequest
-	16, // 21: community.CommunityService.UnfavoriteContent:input_type -> community.UnfavoriteContentRequest
-	18, // 22: community.CommunityService.CreateComment:input_type -> community.CreateCommentRequest
-	20, // 23: community.CommunityService.ListComments:input_type -> community.ListCommentsRequest
-	22, // 24: community.CommunityService.DeleteComment:input_type -> community.DeleteCommentRequest
-	24, // 25: community.CommunityService.GetProfile:input_type -> community.GetProfileRequest
-	26, // 26: community.CommunityService.ListUserContents:input_type -> community.ListUserContentsRequest
-	28, // 27: community.CommunityService.BatchGetReactions:input_type -> community.BatchGetReactionsRequest
-	5,  // 28: community.CommunityService.CreateContent:output_type -> community.CreateContentResponse
-	7,  // 29: community.CommunityService.GetContent:output_type -> community.GetContentResponse
-	9,  // 30: community.CommunityService.GetFeed:output_type -> community.GetFeedResponse
-	11, // 31: community.CommunityService.LikeContent:output_type -> community.LikeContentResponse
-	13, // 32: community.CommunityService.UnlikeContent:output_type -> community.UnlikeContentResponse
-	15, // 33: community.CommunityService.FavoriteContent:output_type -> community.FavoriteContentResponse
-	17, // 34: community.CommunityService.UnfavoriteContent:output_type -> community.UnfavoriteContentResponse
-	19, // 35: community.CommunityService.CreateComment:output_type -> community.CreateCommentResponse
-	21, // 36: community.CommunityService.ListComments:output_type -> community.ListCommentsResponse
-	23, // 37: community.CommunityService.DeleteComment:output_type -> community.DeleteCommentResponse
-	25, // 38: community.CommunityService.GetProfile:output_type -> community.GetProfileResponse
-	27, // 39: community.CommunityService.ListUserContents:output_type -> community.ListUserContentsResponse
-	30, // 40: community.CommunityService.BatchGetReactions:output_type -> community.BatchGetReactionsResponse
-	28, // [28:41] is the sub-list for method output_type
-	15, // [15:28] is the sub-list for method input_type
+	31, // 15: community.CommunityService.ListBoardFeed:input_type -> community.BoardRequest
+	32, // 16: community.CommunityService.BatchGetVisibleContents:input_type -> community.BatchContentsRequest
+	6,  // 17: community.CommunityService.DeleteContent:input_type -> community.GetContentRequest
+	6,  // 18: community.CommunityService.DeletionState:input_type -> community.GetContentRequest
+	34, // 19: community.CommunityService.StockShareState:input_type -> community.StockShareRequest
+	4,  // 20: community.CommunityService.CreateContent:input_type -> community.CreateContentRequest
+	6,  // 21: community.CommunityService.GetContent:input_type -> community.GetContentRequest
+	8,  // 22: community.CommunityService.GetFeed:input_type -> community.GetFeedRequest
+	10, // 23: community.CommunityService.LikeContent:input_type -> community.LikeContentRequest
+	12, // 24: community.CommunityService.UnlikeContent:input_type -> community.UnlikeContentRequest
+	14, // 25: community.CommunityService.FavoriteContent:input_type -> community.FavoriteContentRequest
+	16, // 26: community.CommunityService.UnfavoriteContent:input_type -> community.UnfavoriteContentRequest
+	18, // 27: community.CommunityService.CreateComment:input_type -> community.CreateCommentRequest
+	20, // 28: community.CommunityService.ListComments:input_type -> community.ListCommentsRequest
+	22, // 29: community.CommunityService.DeleteComment:input_type -> community.DeleteCommentRequest
+	24, // 30: community.CommunityService.GetProfile:input_type -> community.GetProfileRequest
+	26, // 31: community.CommunityService.ListUserContents:input_type -> community.ListUserContentsRequest
+	28, // 32: community.CommunityService.BatchGetReactions:input_type -> community.BatchGetReactionsRequest
+	9,  // 33: community.CommunityService.ListBoardFeed:output_type -> community.GetFeedResponse
+	27, // 34: community.CommunityService.BatchGetVisibleContents:output_type -> community.ListUserContentsResponse
+	23, // 35: community.CommunityService.DeleteContent:output_type -> community.DeleteCommentResponse
+	33, // 36: community.CommunityService.DeletionState:output_type -> community.ContentState
+	33, // 37: community.CommunityService.StockShareState:output_type -> community.ContentState
+	5,  // 38: community.CommunityService.CreateContent:output_type -> community.CreateContentResponse
+	7,  // 39: community.CommunityService.GetContent:output_type -> community.GetContentResponse
+	9,  // 40: community.CommunityService.GetFeed:output_type -> community.GetFeedResponse
+	11, // 41: community.CommunityService.LikeContent:output_type -> community.LikeContentResponse
+	13, // 42: community.CommunityService.UnlikeContent:output_type -> community.UnlikeContentResponse
+	15, // 43: community.CommunityService.FavoriteContent:output_type -> community.FavoriteContentResponse
+	17, // 44: community.CommunityService.UnfavoriteContent:output_type -> community.UnfavoriteContentResponse
+	19, // 45: community.CommunityService.CreateComment:output_type -> community.CreateCommentResponse
+	21, // 46: community.CommunityService.ListComments:output_type -> community.ListCommentsResponse
+	23, // 47: community.CommunityService.DeleteComment:output_type -> community.DeleteCommentResponse
+	25, // 48: community.CommunityService.GetProfile:output_type -> community.GetProfileResponse
+	27, // 49: community.CommunityService.ListUserContents:output_type -> community.ListUserContentsResponse
+	30, // 50: community.CommunityService.BatchGetReactions:output_type -> community.BatchGetReactionsResponse
+	33, // [33:51] is the sub-list for method output_type
+	15, // [15:33] is the sub-list for method input_type
 	15, // [15:15] is the sub-list for extension type_name
 	15, // [15:15] is the sub-list for extension extendee
 	0,  // [0:15] is the sub-list for field type_name
@@ -1954,7 +2214,7 @@ func file_api_community_v1_community_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_community_v1_community_proto_rawDesc), len(file_api_community_v1_community_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   31,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

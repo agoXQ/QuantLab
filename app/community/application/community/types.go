@@ -7,6 +7,7 @@ import (
 )
 
 type CreateContentRequest struct {
+	ExtraJSON   string
 	AuthorID    int64
 	ContentType string
 	ObjectID    int64

@@ -788,6 +788,7 @@ type CreateTrainingRequest struct {
 	ClientRequestId  string                 `protobuf:"bytes,13,opt,name=client_request_id,json=clientRequestId,proto3" json:"client_request_id,omitempty"`
 	SourceStrategyId int64                  `protobuf:"varint,14,opt,name=source_strategy_id,json=sourceStrategyId,proto3" json:"source_strategy_id,omitempty"`
 	SourceVersionId  int64                  `protobuf:"varint,15,opt,name=source_version_id,json=sourceVersionId,proto3" json:"source_version_id,omitempty"`
+	FormulaProfile   string                 `protobuf:"bytes,16,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -925,6 +926,13 @@ func (x *CreateTrainingRequest) GetSourceVersionId() int64 {
 		return x.SourceVersionId
 	}
 	return 0
+}
+
+func (x *CreateTrainingRequest) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
 }
 
 type CreateTrainingResponse struct {
@@ -4269,7 +4277,7 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\x14margin_interest_rate\x18\x04 \x01(\x01R\x12marginInterestRate\x12$\n" +
 	"\x0eshort_fee_rate\x18\x05 \x01(\x01R\fshortFeeRate\x128\n" +
 	"\x18maintenance_margin_ratio\x18\x06 \x01(\x01R\x16maintenanceMarginRatio\x120\n" +
-	"\x14warning_margin_ratio\x18\a \x01(\x01R\x12warningMarginRatio\"\x92\x05\n" +
+	"\x14warning_margin_ratio\x18\a \x01(\x01R\x12warningMarginRatio\"\xbb\x05\n" +
 	"\x15CreateTrainingRequest\x12*\n" +
 	"\x04mode\x18\x01 \x01(\x0e2\x16.training.TrainingModeR\x04mode\x12\x1d\n" +
 	"\n" +
@@ -4288,7 +4296,8 @@ const file_api_training_v1_training_proto_rawDesc = "" +
 	"\rmargin_config\x18\f \x01(\v2\x16.training.MarginConfigR\fmarginConfig\x12*\n" +
 	"\x11client_request_id\x18\r \x01(\tR\x0fclientRequestId\x12,\n" +
 	"\x12source_strategy_id\x18\x0e \x01(\x03R\x10sourceStrategyId\x12*\n" +
-	"\x11source_version_id\x18\x0f \x01(\x03R\x0fsourceVersionId\"x\n" +
+	"\x11source_version_id\x18\x0f \x01(\x03R\x0fsourceVersionId\x12'\n" +
+	"\x0fformula_profile\x18\x10 \x01(\tR\x0eformulaProfile\"x\n" +
 	"\x16CreateTrainingResponse\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12C\n" +
 	"\ropportunities\x18\x02 \x03(\v2\x1d.training.TrainingOpportunityR\ropportunities\"\xec\x03\n" +

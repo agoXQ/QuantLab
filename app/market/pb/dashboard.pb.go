@@ -822,6 +822,314 @@ func (x *IntradaySessionsRequest) GetTo() string {
 	return ""
 }
 
+type PollKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	VoteDate      string                 `protobuf:"bytes,2,opt,name=vote_date,json=voteDate,proto3" json:"vote_date,omitempty"`
+	Authors       []int64                `protobuf:"varint,3,rep,packed,name=authors,proto3" json:"authors,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollKey) Reset() {
+	*x = PollKey{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollKey) ProtoMessage() {}
+
+func (x *PollKey) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollKey.ProtoReflect.Descriptor instead.
+func (*PollKey) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *PollKey) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *PollKey) GetVoteDate() string {
+	if x != nil {
+		return x.VoteDate
+	}
+	return ""
+}
+
+func (x *PollKey) GetAuthors() []int64 {
+	if x != nil {
+		return x.Authors
+	}
+	return nil
+}
+
+type PollBatch struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Keys          []*PollKey             `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollBatch) Reset() {
+	*x = PollBatch{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollBatch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollBatch) ProtoMessage() {}
+
+func (x *PollBatch) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollBatch.ProtoReflect.Descriptor instead.
+func (*PollBatch) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PollBatch) GetKeys() []*PollKey {
+	if x != nil {
+		return x.Keys
+	}
+	return nil
+}
+
+type DailyVote struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *PollKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Direction     string                 `protobuf:"bytes,2,opt,name=direction,proto3" json:"direction,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DailyVote) Reset() {
+	*x = DailyVote{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DailyVote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DailyVote) ProtoMessage() {}
+
+func (x *DailyVote) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DailyVote.ProtoReflect.Descriptor instead.
+func (*DailyVote) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DailyVote) GetKey() *PollKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *DailyVote) GetDirection() string {
+	if x != nil {
+		return x.Direction
+	}
+	return ""
+}
+
+type StockPoll struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	VoteDate      string                 `protobuf:"bytes,3,opt,name=vote_date,json=voteDate,proto3" json:"vote_date,omitempty"`
+	Mine          string                 `protobuf:"bytes,4,opt,name=mine,proto3" json:"mine,omitempty"`
+	UpTenths      *int32                 `protobuf:"varint,5,opt,name=up_tenths,json=upTenths,proto3,oneof" json:"up_tenths,omitempty"`
+	Authors       map[int64]string       `protobuf:"bytes,6,rep,name=authors,proto3" json:"authors,omitempty" protobuf_key:"varint,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	ServerTime    string                 `protobuf:"bytes,7,opt,name=server_time,json=serverTime,proto3" json:"server_time,omitempty"`
+	ClosesAt      string                 `protobuf:"bytes,8,opt,name=closes_at,json=closesAt,proto3" json:"closes_at,omitempty"`
+	Closed        bool                   `protobuf:"varint,9,opt,name=closed,proto3" json:"closed,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StockPoll) Reset() {
+	*x = StockPoll{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StockPoll) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StockPoll) ProtoMessage() {}
+
+func (x *StockPoll) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StockPoll.ProtoReflect.Descriptor instead.
+func (*StockPoll) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *StockPoll) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *StockPoll) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *StockPoll) GetVoteDate() string {
+	if x != nil {
+		return x.VoteDate
+	}
+	return ""
+}
+
+func (x *StockPoll) GetMine() string {
+	if x != nil {
+		return x.Mine
+	}
+	return ""
+}
+
+func (x *StockPoll) GetUpTenths() int32 {
+	if x != nil && x.UpTenths != nil {
+		return *x.UpTenths
+	}
+	return 0
+}
+
+func (x *StockPoll) GetAuthors() map[int64]string {
+	if x != nil {
+		return x.Authors
+	}
+	return nil
+}
+
+func (x *StockPoll) GetServerTime() string {
+	if x != nil {
+		return x.ServerTime
+	}
+	return ""
+}
+
+func (x *StockPoll) GetClosesAt() string {
+	if x != nil {
+		return x.ClosesAt
+	}
+	return ""
+}
+
+func (x *StockPoll) GetClosed() bool {
+	if x != nil {
+		return x.Closed
+	}
+	return false
+}
+
+type PollResults struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*StockPoll           `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PollResults) Reset() {
+	*x = PollResults{}
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PollResults) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PollResults) ProtoMessage() {}
+
+func (x *PollResults) ProtoReflect() protoreflect.Message {
+	mi := &file_api_market_v1_dashboard_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PollResults.ProtoReflect.Descriptor instead.
+func (*PollResults) Descriptor() ([]byte, []int) {
+	return file_api_market_v1_dashboard_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *PollResults) GetItems() []*StockPoll {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_api_market_v1_dashboard_proto protoreflect.FileDescriptor
 
 const file_api_market_v1_dashboard_proto_rawDesc = "" +
@@ -891,8 +1199,38 @@ const file_api_market_v1_dashboard_proto_rawDesc = "" +
 	"\x06_limit\"=\n" +
 	"\x17IntradaySessionsRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x0e\n" +
-	"\x02to\x18\x02 \x01(\tR\x02to2\xb5\t\n" +
-	"\x16MarketDashboardService\x12:\n" +
+	"\x02to\x18\x02 \x01(\tR\x02to\"T\n" +
+	"\aPollKey\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x1b\n" +
+	"\tvote_date\x18\x02 \x01(\tR\bvoteDate\x12\x18\n" +
+	"\aauthors\x18\x03 \x03(\x03R\aauthors\"0\n" +
+	"\tPollBatch\x12#\n" +
+	"\x04keys\x18\x01 \x03(\v2\x0f.market.PollKeyR\x04keys\"L\n" +
+	"\tDailyVote\x12!\n" +
+	"\x03key\x18\x01 \x01(\v2\x0f.market.PollKeyR\x03key\x12\x1c\n" +
+	"\tdirection\x18\x02 \x01(\tR\tdirection\"\xe0\x02\n" +
+	"\tStockPoll\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
+	"\tvote_date\x18\x03 \x01(\tR\bvoteDate\x12\x12\n" +
+	"\x04mine\x18\x04 \x01(\tR\x04mine\x12 \n" +
+	"\tup_tenths\x18\x05 \x01(\x05H\x00R\bupTenths\x88\x01\x01\x128\n" +
+	"\aauthors\x18\x06 \x03(\v2\x1e.market.StockPoll.AuthorsEntryR\aauthors\x12\x1f\n" +
+	"\vserver_time\x18\a \x01(\tR\n" +
+	"serverTime\x12\x1b\n" +
+	"\tcloses_at\x18\b \x01(\tR\bclosesAt\x12\x16\n" +
+	"\x06closed\x18\t \x01(\bR\x06closed\x1a:\n" +
+	"\fAuthorsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\x03R\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\f\n" +
+	"\n" +
+	"_up_tenths\"6\n" +
+	"\vPollResults\x12'\n" +
+	"\x05items\x18\x01 \x03(\v2\x11.market.StockPollR\x05items2\xa7\n" +
+	"\n" +
+	"\x16MarketDashboardService\x129\n" +
+	"\x0fBatchStockPolls\x12\x11.market.PollBatch\x1a\x13.market.PollResults\x125\n" +
+	"\rCastDailyVote\x12\x11.market.DailyVote\x1a\x11.market.StockPoll\x12:\n" +
 	"\aBreadth\x12\x16.market.BreadthRequest\x1a\x17.google.protobuf.Struct\x12A\n" +
 	"\x0eBreadthDetails\x12\x16.market.BreadthRequest\x1a\x17.google.protobuf.Struct\x12D\n" +
 	"\fChartContext\x12\x1b.market.ChartContextRequest\x1a\x17.google.protobuf.Struct\x12>\n" +
@@ -923,7 +1261,7 @@ func file_api_market_v1_dashboard_proto_rawDescGZIP() []byte {
 	return file_api_market_v1_dashboard_proto_rawDescData
 }
 
-var file_api_market_v1_dashboard_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_api_market_v1_dashboard_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_api_market_v1_dashboard_proto_goTypes = []any{
 	(*DashboardDateRequest)(nil),         // 0: market.DashboardDateRequest
 	(*DashboardTurnoverRequest)(nil),     // 1: market.DashboardTurnoverRequest
@@ -937,48 +1275,62 @@ var file_api_market_v1_dashboard_proto_goTypes = []any{
 	(*DashboardFundRankingsRequest)(nil), // 9: market.DashboardFundRankingsRequest
 	(*StockSeriesRequest)(nil),           // 10: market.StockSeriesRequest
 	(*IntradaySessionsRequest)(nil),      // 11: market.IntradaySessionsRequest
-	(*structpb.Struct)(nil),              // 12: google.protobuf.Struct
+	(*PollKey)(nil),                      // 12: market.PollKey
+	(*PollBatch)(nil),                    // 13: market.PollBatch
+	(*DailyVote)(nil),                    // 14: market.DailyVote
+	(*StockPoll)(nil),                    // 15: market.StockPoll
+	(*PollResults)(nil),                  // 16: market.PollResults
+	nil,                                  // 17: market.StockPoll.AuthorsEntry
+	(*structpb.Struct)(nil),              // 18: google.protobuf.Struct
 }
 var file_api_market_v1_dashboard_proto_depIdxs = []int32{
-	7,  // 0: market.MarketDashboardService.Breadth:input_type -> market.BreadthRequest
-	7,  // 1: market.MarketDashboardService.BreadthDetails:input_type -> market.BreadthRequest
-	8,  // 2: market.MarketDashboardService.ChartContext:input_type -> market.ChartContextRequest
-	0,  // 3: market.MarketDashboardService.Funds:input_type -> market.DashboardDateRequest
-	0,  // 4: market.MarketDashboardService.Overview:input_type -> market.DashboardDateRequest
-	1,  // 5: market.MarketDashboardService.Turnover:input_type -> market.DashboardTurnoverRequest
-	2,  // 6: market.MarketDashboardService.Quotes:input_type -> market.DashboardQuotesRequest
-	0,  // 7: market.MarketDashboardService.Sectors:input_type -> market.DashboardDateRequest
-	4,  // 8: market.MarketDashboardService.Sector:input_type -> market.DashboardSymbolRequest
-	3,  // 9: market.MarketDashboardService.ETFs:input_type -> market.DashboardETFRequest
-	4,  // 10: market.MarketDashboardService.Intraday:input_type -> market.DashboardSymbolRequest
-	4,  // 11: market.MarketDashboardService.History:input_type -> market.DashboardSymbolRequest
-	6,  // 12: market.MarketDashboardService.StockPredictionPoll:input_type -> market.StockPredictionPollRequest
-	10, // 13: market.MarketDashboardService.StockSeries:input_type -> market.StockSeriesRequest
-	11, // 14: market.MarketDashboardService.IntradaySessions:input_type -> market.IntradaySessionsRequest
-	5,  // 15: market.MarketDashboardService.GetForecast:input_type -> market.DashboardForecastRequest
-	9,  // 16: market.MarketDashboardService.FundRankings:input_type -> market.DashboardFundRankingsRequest
-	12, // 17: market.MarketDashboardService.Breadth:output_type -> google.protobuf.Struct
-	12, // 18: market.MarketDashboardService.BreadthDetails:output_type -> google.protobuf.Struct
-	12, // 19: market.MarketDashboardService.ChartContext:output_type -> google.protobuf.Struct
-	12, // 20: market.MarketDashboardService.Funds:output_type -> google.protobuf.Struct
-	12, // 21: market.MarketDashboardService.Overview:output_type -> google.protobuf.Struct
-	12, // 22: market.MarketDashboardService.Turnover:output_type -> google.protobuf.Struct
-	12, // 23: market.MarketDashboardService.Quotes:output_type -> google.protobuf.Struct
-	12, // 24: market.MarketDashboardService.Sectors:output_type -> google.protobuf.Struct
-	12, // 25: market.MarketDashboardService.Sector:output_type -> google.protobuf.Struct
-	12, // 26: market.MarketDashboardService.ETFs:output_type -> google.protobuf.Struct
-	12, // 27: market.MarketDashboardService.Intraday:output_type -> google.protobuf.Struct
-	12, // 28: market.MarketDashboardService.History:output_type -> google.protobuf.Struct
-	12, // 29: market.MarketDashboardService.StockPredictionPoll:output_type -> google.protobuf.Struct
-	12, // 30: market.MarketDashboardService.StockSeries:output_type -> google.protobuf.Struct
-	12, // 31: market.MarketDashboardService.IntradaySessions:output_type -> google.protobuf.Struct
-	12, // 32: market.MarketDashboardService.GetForecast:output_type -> google.protobuf.Struct
-	12, // 33: market.MarketDashboardService.FundRankings:output_type -> google.protobuf.Struct
-	17, // [17:34] is the sub-list for method output_type
-	0,  // [0:17] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	12, // 0: market.PollBatch.keys:type_name -> market.PollKey
+	12, // 1: market.DailyVote.key:type_name -> market.PollKey
+	17, // 2: market.StockPoll.authors:type_name -> market.StockPoll.AuthorsEntry
+	15, // 3: market.PollResults.items:type_name -> market.StockPoll
+	13, // 4: market.MarketDashboardService.BatchStockPolls:input_type -> market.PollBatch
+	14, // 5: market.MarketDashboardService.CastDailyVote:input_type -> market.DailyVote
+	7,  // 6: market.MarketDashboardService.Breadth:input_type -> market.BreadthRequest
+	7,  // 7: market.MarketDashboardService.BreadthDetails:input_type -> market.BreadthRequest
+	8,  // 8: market.MarketDashboardService.ChartContext:input_type -> market.ChartContextRequest
+	0,  // 9: market.MarketDashboardService.Funds:input_type -> market.DashboardDateRequest
+	0,  // 10: market.MarketDashboardService.Overview:input_type -> market.DashboardDateRequest
+	1,  // 11: market.MarketDashboardService.Turnover:input_type -> market.DashboardTurnoverRequest
+	2,  // 12: market.MarketDashboardService.Quotes:input_type -> market.DashboardQuotesRequest
+	0,  // 13: market.MarketDashboardService.Sectors:input_type -> market.DashboardDateRequest
+	4,  // 14: market.MarketDashboardService.Sector:input_type -> market.DashboardSymbolRequest
+	3,  // 15: market.MarketDashboardService.ETFs:input_type -> market.DashboardETFRequest
+	4,  // 16: market.MarketDashboardService.Intraday:input_type -> market.DashboardSymbolRequest
+	4,  // 17: market.MarketDashboardService.History:input_type -> market.DashboardSymbolRequest
+	6,  // 18: market.MarketDashboardService.StockPredictionPoll:input_type -> market.StockPredictionPollRequest
+	10, // 19: market.MarketDashboardService.StockSeries:input_type -> market.StockSeriesRequest
+	11, // 20: market.MarketDashboardService.IntradaySessions:input_type -> market.IntradaySessionsRequest
+	5,  // 21: market.MarketDashboardService.GetForecast:input_type -> market.DashboardForecastRequest
+	9,  // 22: market.MarketDashboardService.FundRankings:input_type -> market.DashboardFundRankingsRequest
+	16, // 23: market.MarketDashboardService.BatchStockPolls:output_type -> market.PollResults
+	15, // 24: market.MarketDashboardService.CastDailyVote:output_type -> market.StockPoll
+	18, // 25: market.MarketDashboardService.Breadth:output_type -> google.protobuf.Struct
+	18, // 26: market.MarketDashboardService.BreadthDetails:output_type -> google.protobuf.Struct
+	18, // 27: market.MarketDashboardService.ChartContext:output_type -> google.protobuf.Struct
+	18, // 28: market.MarketDashboardService.Funds:output_type -> google.protobuf.Struct
+	18, // 29: market.MarketDashboardService.Overview:output_type -> google.protobuf.Struct
+	18, // 30: market.MarketDashboardService.Turnover:output_type -> google.protobuf.Struct
+	18, // 31: market.MarketDashboardService.Quotes:output_type -> google.protobuf.Struct
+	18, // 32: market.MarketDashboardService.Sectors:output_type -> google.protobuf.Struct
+	18, // 33: market.MarketDashboardService.Sector:output_type -> google.protobuf.Struct
+	18, // 34: market.MarketDashboardService.ETFs:output_type -> google.protobuf.Struct
+	18, // 35: market.MarketDashboardService.Intraday:output_type -> google.protobuf.Struct
+	18, // 36: market.MarketDashboardService.History:output_type -> google.protobuf.Struct
+	18, // 37: market.MarketDashboardService.StockPredictionPoll:output_type -> google.protobuf.Struct
+	18, // 38: market.MarketDashboardService.StockSeries:output_type -> google.protobuf.Struct
+	18, // 39: market.MarketDashboardService.IntradaySessions:output_type -> google.protobuf.Struct
+	18, // 40: market.MarketDashboardService.GetForecast:output_type -> google.protobuf.Struct
+	18, // 41: market.MarketDashboardService.FundRankings:output_type -> google.protobuf.Struct
+	23, // [23:42] is the sub-list for method output_type
+	4,  // [4:23] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_api_market_v1_dashboard_proto_init() }
@@ -987,13 +1339,14 @@ func file_api_market_v1_dashboard_proto_init() {
 		return
 	}
 	file_api_market_v1_dashboard_proto_msgTypes[10].OneofWrappers = []any{}
+	file_api_market_v1_dashboard_proto_msgTypes[15].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_market_v1_dashboard_proto_rawDesc), len(file_api_market_v1_dashboard_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

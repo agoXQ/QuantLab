@@ -135,6 +135,7 @@ type CreateTrainingInput struct {
 	Mode             Mode
 	FormulaID        string
 	FormulaText      string
+	FormulaProfile   string
 	Market           string
 	Exchange         string
 	SelectedDate     string

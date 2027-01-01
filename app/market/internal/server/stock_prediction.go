@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"database/sql"
+	marketingest "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest"
 	"time"
 
 	"github.com/agoXQ/QuantLab/app/market/pb"
@@ -27,6 +28,9 @@ func (s *DashboardServer) StockPredictionPoll(ctx context.Context, req *pb.Stock
 	}
 	today := time.Now().In(predictionTimezone).Format(time.DateOnly)
 	raw, err := s.repo.StockPredictionPoll(ctx, code, today, user, direction)
+	if err == marketingest.ErrPollClosed {
+		return nil, status.Error(codes.FailedPrecondition, "POLL_CLOSED")
+	}
 	if err == sql.ErrNoRows {
 		return nil, status.Error(codes.NotFound, "未找到该股票")
 	}

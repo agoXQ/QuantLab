@@ -13,6 +13,9 @@ import (
 )
 
 type Service interface {
+	ListBoardFeed(context.Context, BoardRequest) (*FeedResult, error)
+	Visible(context.Context, []int64) ([]*domContent.Content, error)
+	ContentState(context.Context, int64, int64, int64, bool) (domContent.State, error)
 	BatchGetReactions(ctx context.Context, userID int64, ids []int64) ([]domReaction.State, error)
 	CreateContent(ctx context.Context, req CreateContentRequest) (*domContent.Content, error)
 	GetContent(ctx context.Context, contentID int64) (*domContent.Content, error)
@@ -57,6 +60,17 @@ func (s *service) CreateContent(ctx context.Context, req CreateContentRequest) (
 	}
 	if err := c.Validate(); err != nil {
 		return nil, err
+	}
+	c.CreatedAt = c.CreatedAt.Truncate(time.Microsecond)
+	if req.ExtraJSON != "" {
+		extra := domContent.Decode(req.ExtraJSON)
+		if extra.V != 1 {
+			return nil, communityErr.ErrInvalidContent
+		}
+		if err := extra.Validate(c.ContentType, c.CreatedAt); err != nil {
+			return nil, err
+		}
+		c.ExtraJSON = extra.Encode()
 	}
 	if err := s.deps.Contents.Create(ctx, c); err != nil {
 		return nil, err
@@ -116,7 +130,7 @@ func (s *service) setReaction(ctx context.Context, userID, contentID int64, kind
 }
 
 func (s *service) CreateComment(ctx context.Context, req CreateCommentRequest) (*domComment.Comment, error) {
-	if _, err := s.deps.Contents.Get(ctx, req.ContentID); err != nil {
+	if _, err := s.GetContent(ctx, req.ContentID); err != nil {
 		return nil, err
 	}
 	if req.ParentID > 0 {
@@ -141,9 +155,7 @@ func (s *service) CreateComment(ctx context.Context, req CreateCommentRequest) (
 	if err := s.deps.Comments.CreateComment(ctx, c); err != nil {
 		return nil, err
 	}
-	if err := s.deps.Contents.AddCommentCount(ctx, req.ContentID, 1); err != nil {
-		return nil, err
-	}
+
 	return c, nil
 }
 
@@ -174,10 +186,10 @@ func (s *service) DeleteComment(ctx context.Context, userID, commentID int64) er
 	if c.UserID != userID {
 		return communityErr.ErrForbidden
 	}
-	if err := s.deps.Comments.DeleteComment(ctx, commentID); err != nil {
+	if err := s.deps.Comments.DeleteComment(ctx, commentID, userID); err != nil {
 		return err
 	}
-	return s.deps.Contents.AddCommentCount(ctx, c.ContentID, -1)
+	return nil
 }
 
 func (s *service) GetProfile(ctx context.Context, userID int64) (*UserProfile, error) {

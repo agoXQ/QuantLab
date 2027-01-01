@@ -63,6 +63,7 @@ ALTER SEQUENCE public.community_comment_id_seq OWNED BY public.community_comment
 --
 
 CREATE TABLE public.community_content (
+    extra jsonb DEFAULT '{}'::jsonb NOT NULL,
     id bigint NOT NULL,
     content_type character varying(64) NOT NULL,
     object_id bigint DEFAULT 0 NOT NULL,
