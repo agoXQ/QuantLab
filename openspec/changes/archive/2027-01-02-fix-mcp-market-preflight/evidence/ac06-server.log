@@ -1,0 +1,26 @@
+AC06 binaries_verified
+AC06 isolated_pg_ready tmpfs network_none
+AC06 begin base
+AC06 source=readonly strategy=123/140 isolated=true raw=true daily_revision 32225
+AC06 preview strict
+AC06 strict PRICE_GAP submit false ms 28016 missing 68720 unlisted 99507 suspended 2308 pool 5588 excluded -1 sessions 716 lookback 60 warmup_match true all -1 -1 effective -1 -1
+AC06 preview research
+AC06 research OPENING_EVIDENCE_MISSING submit false ms 58071 missing 68720 unlisted 99507 suspended 2308 pool 4818 excluded 770 sessions 716 lookback 60 warmup_match true all 3653894 199939 effective -1 -1
+AC06 PASS base elapsed_ms 86339
+--- PASS: TestAC06 (86.35s)
+AC06 begin candidate
+AC06 source=readonly strategy=123/140 isolated=true raw=true daily_revision 32225
+AC06 preview strict
+AC06 strict PRICE_GAP submit false ms 28019 missing 68720 unlisted 99507 suspended 2308 pool 5588 excluded -1 sessions 716 lookback 60 warmup_match true all -1 -1 effective -1 -1
+AC06 preview research
+AC06 research READY submit true ms 70093 missing 1824 unlisted 165182 suspended 3529 pool 5164 excluded 424 sessions 716 lookback 60 warmup_match true all 3853833 0 effective 3554541 0
+AC06 dispatch
+AC06 queued_ms 53153 frozen 2 account_input=false
+AC06 executed_ms 447304
+AC06 report completed true scope_full true equity_points 716 trades 1855 read_ms 570645 proof_matches true
+AC06 curve_calendar_match=true initial=1000000.00 final=292375.75 total=-0.707624 max_drawdown=0.712616
+AC06 PASS candidate elapsed_ms 598916
+--- PASS: TestAC06 (598.92s)
+AC06 remaining_containers 0
+AC06 temporary_paths_removed
+AC06 source_sessions_remaining 0

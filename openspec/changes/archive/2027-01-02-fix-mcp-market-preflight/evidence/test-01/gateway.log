@@ -1,0 +1,13 @@
+--- PASS: TestTrendRouteAuth (0.00s)
+--- PASS: TestTrendGatewayContract (0.00s)
+--- PASS: TestForwardHTTP (0.09s)
+--- PASS: TestForwardRoutes (0.00s)
+--- PASS: TestForwardOff (0.00s)
+--- PASS: TestForwardPicker (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	2.050s
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	1.128s [no tests to run]
+--- PASS: TestTrendService (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/logic	0.710s

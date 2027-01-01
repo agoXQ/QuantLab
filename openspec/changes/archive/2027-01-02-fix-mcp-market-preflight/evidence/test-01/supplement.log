@@ -1,0 +1,101 @@
+3.2.13
+...........retry source gaps sz.000070
+gaps 2026-12-17 2026-12-17 1 {'inserted': 1}
+....
+----------------------------------------------------------------------
+Ran 15 tests in 0.004s
+
+OK
+PASS calendar listing revisions append replay idempotence rollback history
+PASS listing idempotence and revision guard
+PASS factor changes and withdrawals
+PASS pair rollback and replay
+reconcile_pass
+=== RUN   TestIndexCoverageBySymbol
+--- PASS: TestIndexCoverageBySymbol (0.04s)
+=== RUN   TestBenchmarkRejectsUntrustedCloses
+--- PASS: TestBenchmarkRejectsUntrustedCloses (0.02s)
+=== RUN   TestBenchmarkRange
+    benchmark_test.go:124: 0 854.5µs
+    benchmark_test.go:124: 1 636.25µs
+    benchmark_test.go:124: 242 1.291166ms
+    benchmark_test.go:135: Nested Loop  (cost=8.88..2017.51 rows=1 width=41) (actual time=0.023..0.655 rows=242 loops=1)
+    benchmark_test.go:135:   Buffers: shared hit=1458
+    benchmark_test.go:135:   ->  Nested Loop  (cost=0.56..1995.03 rows=233 width=17) (actual time=0.014..0.326 rows=242 loops=1)
+    benchmark_test.go:135:         Buffers: shared hit=732
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..54.73 rows=233 width=9) (actual time=0.010..0.045 rows=242 loops=1)
+    benchmark_test.go:135:               Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date >= '2021-01-01'::date) AND (trade_date <= '2021-08-30'::date) AND (ts_code = '000300.SH'::text))
+    benchmark_test.go:135:               Filter: ((close >= 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584124654) AND (close <= '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'::numeric))
+    benchmark_test.go:135:               Buffers: shared hit=6
+    benchmark_test.go:135:         ->  Subquery Scan on r  (cost=0.28..8.32 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:               Filter: ((NOT r.withdrawn) AND (r.revision_scope = 'full'::text))
+    benchmark_test.go:135:               Buffers: shared hit=726
+    benchmark_test.go:135:               ->  Limit  (cost=0.28..8.30 rows=1 width=22) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:                     Buffers: shared hit=726
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:                           Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date = p.trade_date) AND (visible_at <= statement_timestamp()))
+    benchmark_test.go:135:                           Buffers: shared hit=726
+    benchmark_test.go:135:   ->  Memoize  (cost=8.33..8.35 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:         Cache Key: p.close, r.id
+    benchmark_test.go:135:         Cache Mode: binary
+    benchmark_test.go:135:         Hits: 0  Misses: 242  Evictions: 0  Overflows: 0  Memory Usage: 28kB
+    benchmark_test.go:135:         Buffers: shared hit=726
+    benchmark_test.go:135:         ->  Subquery Scan on o  (cost=8.32..8.34 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:               Filter: (p.close = o.price)
+    benchmark_test.go:135:               Buffers: shared hit=726
+    benchmark_test.go:135:               ->  Aggregate  (cost=8.32..8.33 rows=1 width=40) (actual time=0.001..0.001 rows=1 loops=242)
+    benchmark_test.go:135:                     Filter: (count(*) = 1)
+    benchmark_test.go:135:                     Buffers: shared hit=726
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.000..0.000 rows=1 loops=242)
+    benchmark_test.go:135:                           Index Cond: ((revision_id = r.id) AND (object_code = '000300.SH'::text))
+    benchmark_test.go:135:                           Buffers: shared hit=726
+    benchmark_test.go:135: Planning:
+    benchmark_test.go:135:   Buffers: shared hit=1
+    benchmark_test.go:135: Planning Time: 0.084 ms
+    benchmark_test.go:135: Execution Time: 0.677 ms
+    benchmark_test.go:124: 1697 4.571125ms
+    benchmark_test.go:135: Nested Loop  (cost=8.88..14265.82 rows=8 width=41) (actual time=0.016..4.323 rows=1697 loops=1)
+    benchmark_test.go:135:   Buffers: shared hit=10214
+    benchmark_test.go:135:   ->  Nested Loop  (cost=0.56..14206.93 rows=1687 width=17) (actual time=0.012..2.140 rows=1697 loops=1)
+    benchmark_test.go:135:         Buffers: shared hit=5123
+    benchmark_test.go:135:         ->  Index Scan using daily_price_pkey on daily_price p  (cost=0.28..158.44 rows=1687 width=9) (actual time=0.010..0.283 rows=1697 loops=1)
+    benchmark_test.go:135:               Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date >= '2021-01-01'::date) AND (trade_date <= '2025-08-24'::date) AND (ts_code = '000300.SH'::text))
+    benchmark_test.go:135:               Filter: ((close >= 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000049406564584124654) AND (close <= '179769313486231570000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'::numeric))
+    benchmark_test.go:135:               Buffers: shared hit=32
+    benchmark_test.go:135:         ->  Subquery Scan on r  (cost=0.28..8.32 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:               Filter: ((NOT r.withdrawn) AND (r.revision_scope = 'full'::text))
+    benchmark_test.go:135:               Buffers: shared hit=5091
+    benchmark_test.go:135:               ->  Limit  (cost=0.28..8.30 rows=1 width=22) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:                     Buffers: shared hit=5091
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_selection on daily_revision  (cost=0.28..8.30 rows=1 width=22) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:                           Index Cond: ((source = 'daoshare'::text) AND (dataset = 'index_daily'::text) AND (trade_date = p.trade_date) AND (visible_at <= statement_timestamp()))
+    benchmark_test.go:135:                           Buffers: shared hit=5091
+    benchmark_test.go:135:   ->  Memoize  (cost=8.33..8.35 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:         Cache Key: p.close, r.id
+    benchmark_test.go:135:         Cache Mode: binary
+    benchmark_test.go:135:         Hits: 0  Misses: 1697  Evictions: 0  Overflows: 0  Memory Usage: 194kB
+    benchmark_test.go:135:         Buffers: shared hit=5091
+    benchmark_test.go:135:         ->  Subquery Scan on o  (cost=8.32..8.34 rows=1 width=32) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:               Filter: (p.close = o.price)
+    benchmark_test.go:135:               Buffers: shared hit=5091
+    benchmark_test.go:135:               ->  Aggregate  (cost=8.32..8.33 rows=1 width=40) (actual time=0.001..0.001 rows=1 loops=1697)
+    benchmark_test.go:135:                     Filter: (count(*) = 1)
+    benchmark_test.go:135:                     Buffers: shared hit=5091
+    benchmark_test.go:135:                     ->  Index Scan using idx_daily_revision_row_object on daily_revision_row  (cost=0.28..8.30 rows=1 width=29) (actual time=0.000..0.000 rows=1 loops=1697)
+    benchmark_test.go:135:                           Index Cond: ((revision_id = r.id) AND (object_code = '000300.SH'::text))
+    benchmark_test.go:135:                           Buffers: shared hit=5091
+    benchmark_test.go:135: Planning:
+    benchmark_test.go:135:   Buffers: shared hit=1
+    benchmark_test.go:135: Planning Time: 0.065 ms
+    benchmark_test.go:135: Execution Time: 4.374 ms
+--- PASS: TestBenchmarkRange (0.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.335s
+=== RUN   TestDurablePreview
+--- PASS: TestDurablePreview (0.02s)
+=== RUN   TestPackProof
+    pack_test.go:38: pack unavailable
+--- FAIL: TestPackProof (0.01s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.241s
+FAIL

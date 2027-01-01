@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "base": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "revision": "tracking-715083be-0101-02",
+    "mainProof": "evidence/test-02/final-baseline.log 再次核对远端 dev 和 origin/dev，与导出时一致。",
+    "baseProof": "evidence/test-02/baseline.log 线上实装 715083bed3a89bfcd1b4749dfe269f10043966bf，核实 tracking 发布回执 8eaeebe6 及 backtest gateway mcp market 运行进程和文件摘要。与 bb72bc37 之间仅有已发布需求的 OpenSpec 归档，git diff --exit-code 排除 openspec 后一致，按相同应用树映射。 见 evidence/test-02/final-baseline.log 最终复核无变化。"
+  },
+  "verification": {
+    "testRun": "b72af7c49a824cca9e32ffd1897120c3",
+    "buildRun": "4829c0c497fc4f23ac5c1c13497abbde",
+    "testCommand": "evidence/test-02/commands.md。独立 test 导出执行 pg.sh、wide.sh、supplement.sh、scan.sh、race.sh、broad.sh，具体命令及运行条件见对应脚本。",
+    "buildCommand": "evidence/test-02/build.sh 在 build 导出中执行 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 3 -trimpath -buildvcs=false -ldflags '-s -w' 后打包核对 backtest 和 mcp。",
+    "dependencyLock": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod\na4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum\n4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work\n195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum",
+    "result": "pass",
+    "log": "evidence/test-02/commands.md 逐套日志、wide.log、race.log、skip-recheck.log、build.log、package-verify.log、evidence/ac06-server.md",
+    "report": "test-report.md",
+    "checks": {
+      "fix-mcp-market-preflight": {
+        "AC-01": "pass",
+        "AC-02": "pass",
+        "AC-03": "pass",
+        "AC-04": "pass",
+        "AC-05": "pass",
+        "AC-06": "pass"
+      }
+    }
+  }
+}

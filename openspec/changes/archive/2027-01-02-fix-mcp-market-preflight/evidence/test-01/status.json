@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "base": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "revision": "tracking-715083be-0101-02",
+    "mainProof": "evidence/test-01/baseline.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/baseline.log 线上实装 715083bed3a89bfcd1b4749dfe269f10043966bf，核实 tracking 发布回执 8eaeebe6 及 backtest gateway mcp market 运行进程和文件摘要。与 bb72bc37 之间仅有已发布需求的 OpenSpec 归档，git diff --exit-code 排除 openspec 后一致，按相同应用树映射。"
+  }
+}

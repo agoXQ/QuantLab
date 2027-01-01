@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+read -r src sha ref old
+test "$ref" = refs/heads/dev
+test "$old" = "$EXPECTED_MAIN"
+test "$sha" = "$EXPECTED_NEXT"
+git merge-base --is-ancestor "$old" "$sha"
+if read -r extra; then exit 1; fi

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "research-8b3308a9-0102-01",
+    "attempt": "research-8b3308a9-0102-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+    "artifact": "aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd",
+    "receipt": "/opt/quantlab/backups/research-8b3308a9-0102-01/receipt.json SHA256 dc5193b218a2e6882ea77916ba01dce0f41778af4e1d5976468a880d823b2c60",
+    "proof": "evidence/deploy-01/switch.log、after.log、external.log、modes-after.log，联合锁内切换后独立核对运行哈希、健康、授权发现、调度、日志及同版只读双模式探针。",
+    "smoke": {
+      "fix-mcp-market-preflight": "pass"
+    }
+  }
+}

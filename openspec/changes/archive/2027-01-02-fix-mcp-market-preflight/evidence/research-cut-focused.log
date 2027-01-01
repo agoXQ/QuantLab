@@ -1,0 +1,14 @@
+--- PASS: TestBatchedPreviewSourceCommitFailure (2.42s)
+--- PASS: TestSharedBatchData (0.27s)
+--- PASS: TestSharedBatchRevision (0.27s)
+--- PASS: TestOpeningProof (0.00s)
+--- PASS: TestEffectiveLimits (0.29s)
+--- PASS: TestResearchRollout (0.28s)
+--- PASS: TestReportOpeningScope (0.00s)
+--- PASS: TestRetryIntegrity (0.65s)
+--- PASS: TestRetryExpiry (0.12s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	5.013s
+--- PASS: TestDirectFrozenFilter (1.99s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	2.651s

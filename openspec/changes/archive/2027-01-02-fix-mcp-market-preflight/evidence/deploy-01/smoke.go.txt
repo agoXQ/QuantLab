@@ -1,0 +1,46 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen"
+	mp "github.com/agoXQ/QuantLab/app/market/pb"
+	_ "github.com/lib/pq"
+	"time"
+)
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func main() {
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, e := sql.Open("postgres", "host=/proc/self/cwd user=quantlab dbname=quantlab_market_data sslmode=disable default_transaction_read_only=on statement_timeout=15000")
+	must(e)
+	defer db.Close()
+	tx, e := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	must(e)
+	defer tx.Rollback()
+	var code string
+	must(tx.QueryRowContext(ctx, "select s.stock_code from security s join market_bar b using(stock_code) where current_setting('transaction_read_only')='on' and s.exchange='BSE' and s.asset_type='STOCK' and b.period='day' and b.data_version='tushare-daily-raw-v1' and b.trade_date='2026-12-16' and b.volume>0 order by s.stock_code limit 1").Scan(&code))
+	for _, strict := range []bool{true, false} {
+		q := &mp.CoverageRequest{Codes: []string{code}, Start: "2026-12-16", End: "2026-12-16", DataVersion: "tushare-daily-raw-v1"}
+		p, e := frozen.Prepare(ctx, db, tx, q, strict)
+		must(e)
+		defer p.Close()
+		s := p.Coverage.SessionsProof
+		if s == nil || s.Opening == nil {
+			panic("missing evidence")
+		}
+		o := s.Opening
+		fmt.Printf("DIAG strict=%t venue=%d checked=%d unknown=%d gaps=%d\n", strict, s.VenueVersion, o.Checked, o.Unknown, len(p.Coverage.MissingCodes))
+		if len(p.Coverage.MissingCodes) > 0 || strict && (s.VenueVersion != 0 || o.Unknown != 1 || o.Checked != 0) || !strict && (s.VenueVersion != 4 || o.Checked != 1 || o.Unknown != 0) {
+			panic("mode mismatch")
+		}
+	}
+	must(tx.Rollback())
+	fmt.Println("DIAG read_only rollback PASS")
+}

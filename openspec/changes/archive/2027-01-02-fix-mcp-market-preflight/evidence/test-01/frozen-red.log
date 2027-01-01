@@ -1,0 +1,8 @@
+=== RUN   TestPreparedOpening/1000
+    prepared_test.go:101: opening changed: &{Effective:<nil> HistorySHA: Revisions:map[2025-01-01:1 2025-01-02:2 2025-01-04:4] Hits:map[000001:map[2025-01-01:1]] Checked:1 Unknown:3 Up:1 Down:0} vs &{Effective:<nil> HistorySHA: Revisions:map[2025-01-01:1 2025-01-02:2 2025-01-04:4] Hits:map[000001:map[2025-01-01:1]] Checked:1 Unknown:3 Up:1 Down:0}
+--- FAIL: TestPreparedOpening (0.04s)
+    --- FAIL: TestPreparedOpening/1 (0.01s)
+    --- FAIL: TestPreparedOpening/1000 (0.02s)
+=== RUN   TestDaySpoolChecksAndCleanup
+--- PASS: TestDaySpoolChecksAndCleanup (0.00s)
+=== RUN   TestPreparedSourceReplay

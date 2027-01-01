@@ -1,0 +1,15 @@
+=== RUN   TestPreparedOpening
+=== RUN   TestPreparedOpening/strict/1
+    prepared_test.go:104: venue version: prepared=0 reference=4
+=== RUN   TestPreparedOpening/research/1
+=== RUN   TestPreparedOpening/strict/1000
+    prepared_test.go:104: venue version: prepared=0 reference=4
+=== RUN   TestPreparedOpening/research/1000
+--- FAIL: TestPreparedOpening (0.08s)
+    --- FAIL: TestPreparedOpening/strict/1 (0.02s)
+    --- PASS: TestPreparedOpening/research/1 (0.01s)
+    --- FAIL: TestPreparedOpening/strict/1000 (0.02s)
+    --- PASS: TestPreparedOpening/research/1000 (0.02s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.528s
+FAIL

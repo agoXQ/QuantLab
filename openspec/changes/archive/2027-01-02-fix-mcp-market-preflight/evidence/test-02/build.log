@@ -1,0 +1,29 @@
+go version go1.25.0 darwin/arm64
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK
+dist/backtest: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=923da1436e06bc9170d8a9615b830a67447a6fce, stripped
+dist/backtest: go1.25.0
+	path	github.com/agoXQ/QuantLab/app/backtest
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+dist/mcp: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=b6f960458501e499410dca6552f587af43a9013c, stripped
+dist/mcp: go1.25.0
+	path	github.com/agoXQ/QuantLab/app/mcp
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK
+backtest: OK
+mcp: OK
+backtest
+mcp
+SHA256SUMS
+f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9  backtest
+ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48  mcp
+aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd  ../research-preflight.tar.gz

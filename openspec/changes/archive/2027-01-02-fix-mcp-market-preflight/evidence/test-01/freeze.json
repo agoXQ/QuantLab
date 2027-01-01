@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "base": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "revision": "tracking-715083be-0101-02",
+    "mainProof": "evidence/test-01/baseline.log git ls-remote origin refs/heads/dev",
+    "baseProof": "evidence/test-01/baseline.log 线上实装 715083bed3a89bfcd1b4749dfe269f10043966bf，核实 tracking 发布回执 8eaeebe6 及 backtest gateway mcp market 运行进程和文件摘要。与 bb72bc37 之间仅有已发布需求的 OpenSpec 归档，git diff --exit-code 排除 openspec 后一致，按相同应用树映射。"
+  },
+  "source": {
+    "change": "fix-mcp-market-preflight",
+    "base": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+    "commit": "0e588aa4e1a093c619cda859d838f3ba074c9515",
+    "diff": "6c7fcde428486c795bad31869ba9bc4a85bea96a120df2f1675f8a2272945c01",
+    "generation": 1,
+    "review": "reviewed QuantLab 1 0e588aa4e1a093c619cda859d838f3ba074c9515 6c7fcde428486c795bad31869ba9bc4a85bea96a120df2f1675f8a2272945c01 已复核前五个提交和本次 8 文件增量，累计 32 文件。candidate inspect 与 981c99bf 到候选的完整 git diff --binary --full-index 逐字节一致。无生产资料或无关改动，未推送、合并或发布。"
+  },
+  "associations": [],
+  "dependencies": [],
+  "plan": "5fef94c92d749ec14d6aa7b6755a3876132a968a52fe22c2b29413b41efc79f5",
+  "resolution": {
+    "status": "compatible",
+    "proof": "evidence/test-01/stage-review.log 核对 32 文件差异与来源逐字节一致，主干走势、跟踪与月赛完整保留，修改路径无重叠。stage-smoke.log 试合回归及 refreeze.log 实装复查，无附加修复。"
+  }
+}

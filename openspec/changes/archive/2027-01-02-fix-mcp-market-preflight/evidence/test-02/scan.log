@@ -1,0 +1,15 @@
+--- PASS: TestDailySyncPostgresAcceptance (0.07s)
+--- PASS: TestDailySyncImmediateHandoff (0.11s)
+--- PASS: TestSidebarLocate (0.02s)
+--- PASS: TestSidebarLocateSnapshot (0.01s)
+--- PASS: TestSidebarLocateDeepPages (0.32s)
+--- PASS: TestSidebarLocateExchange (0.02s)
+--- PASS: TestSidebarPage (0.02s)
+--- PASS: TestSidebarPageExchange (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.797s
+    coverage_scan_test.go:111: candidate days=242 elapsed=1.266149875s fingerprint=85b2f8c1d1d3a2530374e87d5b09cd57
+    coverage_scan_test.go:111: candidate days=1452 elapsed=17.092835292s fingerprint=ee28b47c5b27bc22fe71c62cdb135ea5
+--- PASS: TestCoverageScanScale (66.70s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	66.908s

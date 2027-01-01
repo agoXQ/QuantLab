@@ -1,0 +1,8 @@
+=== RUN   TestMarketPreflightReplica
+    market_preflight_replica_test.go:84: strict 3.924323458s PRICE_GAP false 5588 <nil> 2023-10-09 716 68720 99507 2308 <nil> <nil>
+    market_preflight_replica_test.go:84: research 18.015981042s  true 4951 637 2023-10-09 716 3061 165166 2308 map[limit_down_opens:0 limit_up_opens:0 mode:historical_open revision_digest:sha256:454635d54781531c79e0612a091b9842f9843820784dcee920cbe3b54294e730 source:daoshare.stk_limit unverified_bars:0 verified_bars:3.853833e+06 warning:按历史限价与开盘报价重建，非开盘时已发布证明。未核实的证券日不推定涨跌停。计数基于原始请求池。] map[limit_down_opens:0 limit_up_opens:0 unverified_bars:0 verified_bars:3.400802e+06]
+{"@timestamp":"2027-01-02T01:18:33.150+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=225.3Mi, TotalAlloc=14765.6Mi, Sys=1143.2Mi, NumGC=206","level":"stat"}
+    market_preflight_replica_test.go:123: synthetic report readable 1 1m1.662069958s
+--- PASS: TestMarketPreflightReplica (84.25s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	85.145s

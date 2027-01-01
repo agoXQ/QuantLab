@@ -1,0 +1,82 @@
+Ran 15 tests in 0.004s
+OK
+PASS calendar listing revisions append replay idempotence rollback history
+PASS listing idempotence and revision guard
+PASS factor changes and withdrawals
+PASS pair rollback and replay
+reconcile_pass
+--- PASS: TestIndexCoverageBySymbol (0.03s)
+--- PASS: TestBenchmarkRejectsUntrustedCloses (0.02s)
+--- PASS: TestBenchmarkRange (0.06s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.549s
+--- PASS: TestDurablePreview (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.458s
+--- PASS: TestPackProof (0.36s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.567s
+LAB_PASS
+--- PASS: TestFrozenCashInputs (0.00s)
+--- PASS: TestClippedOpeningEvidence (0.12s)
+--- PASS: TestPhaseOneFrozenRules (0.00s)
+--- PASS: TestPreparedOpening (0.06s)
+    --- PASS: TestPreparedOpening/strict/1 (0.01s)
+    --- PASS: TestPreparedOpening/research/1 (0.01s)
+    --- PASS: TestPreparedOpening/strict/1000 (0.02s)
+    --- PASS: TestPreparedOpening/research/1000 (0.02s)
+--- PASS: TestDaySpoolChecksAndCleanup (0.00s)
+--- PASS: TestPreparedSourceReplay (0.05s)
+--- PASS: TestPreparedGroupPublication (0.07s)
+--- PASS: TestPreparedRejectsChangedSelection (0.03s)
+--- PASS: TestPreparedRejectsDamagedOutput (0.03s)
+--- PASS: TestPreparedSupplementAndCancellation (0.05s)
+--- PASS: TestOverlappingMarketReads (0.09s)
+--- PASS: TestRunFilterProof (0.00s)
+--- PASS: TestDecodeMovement (0.00s)
+--- PASS: TestFrozenReplayWindowCapability (0.00s)
+--- PASS: TestDecodeStats (0.00s)
+--- PASS: TestSegmentAdmission (0.01s)
+--- PASS: TestSegmentCharge (0.00s)
+--- PASS: TestSegmentMerge (0.00s)
+--- PASS: TestSegmentSparseAndScratch (0.00s)
+--- PASS: TestSegmentCarryAndFallback (0.01s)
+--- PASS: TestSegmentDirectFallback (0.00s)
+--- PASS: TestSegmentFailures (0.00s)
+--- PASS: TestSegmentStreamClose (0.00s)
+--- PASS: TestSegmentConcurrentBudget (0.00s)
+--- PASS: TestSegmentMixedSpare (0.01s)
+--- PASS: TestSegmentDecodeCounters (0.00s)
+--- PASS: TestStagedFileLifetime (0.03s)
+--- PASS: TestFrozenMarket (0.11s)
+--- PASS: TestPublishChecksConflictingWriter (0.04s)
+--- PASS: TestWindowInvalidDigestAndInterruptedRead (0.03s)
+--- PASS: TestWindowCancelBeforeEOF (0.01s)
+--- PASS: TestWindowConcurrentReadersAndLongWarmup (0.13s)
+--- PASS: TestWindowAccounting (0.01s)
+--- PASS: TestPublishChecksActualDigest (0.01s)
+--- PASS: TestVerifyDigestAndFallback (0.02s)
+--- PASS: TestReaderWindowOwnership (0.00s)
+--- PASS: TestWindowReusesOnlyAdjacentSuffix (0.01s)
+--- PASS: TestRecheckCachedWindowFaults (0.02s)
+--- PASS: TestBoundedGobScratch (0.00s)
+--- PASS: TestCacheBudgetConcurrent (0.00s)
+--- PASS: TestWindowFallsBackWhenTailCannotBeReused (0.08s)
+--- PASS: TestWindowDeniesOversizedTailBeforeAllocating (0.01s)
+--- PASS: TestSpareIncludedUntilEndWindow (0.00s)
+--- PASS: TestWindowBoundToVerifiedUniverse (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	1.522s
+--- PASS: TestClosingAfterDelisting (0.00s)
+--- PASS: TestFrozenHalt (0.00s)
+--- PASS: TestHistoryWindows (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.398s
+--- PASS: TestFrozenLevels (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.259s
+CHECKED
+--- PASS: TestForwardHistoryMarketScale (25.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	25.739s
+supplementary_pass

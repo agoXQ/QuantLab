@@ -1,0 +1,142 @@
+ok  	github.com/agoXQ/QuantLab/app/backtest	11.266s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	0.924s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/forward	0.540s
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/strategysync	0.903s
+?   	github.com/agoXQ/QuantLab/app/backtest/backtestservice	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/analysis	0.930s
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob	0.594s
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/decision	0.652s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/executor	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/explain	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/forwardwindow	0.662s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/marketdata	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/matching	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/order	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/domain/portfolio	0.605s
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/queue	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/report	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/security	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/strategysync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/trade	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/domain/valueobject	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/event	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/frozen	0.519s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/marketdata	0.583s
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/matching	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/queue/memory	0.461s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/memory	0.544s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/repository/postgres	0.527s
+?   	github.com/agoXQ/QuantLab/app/backtest/infrastructure/security	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategy	0.592s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync	1.262s
+ok  	github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker	0.830s
+?   	github.com/agoXQ/QuantLab/app/backtest/interfaces/forwardrpc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/backtest/internal/config	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/logic	0.406s
+?   	github.com/agoXQ/QuantLab/app/backtest/internal/reportview	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	0.474s
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/svc	0.524s
+ok  	github.com/agoXQ/QuantLab/app/backtest/migrations	0.788s
+?   	github.com/agoXQ/QuantLab/app/backtest/pb	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	1.128s
+ok  	github.com/agoXQ/QuantLab/app/mcp	0.713s
+ok  	github.com/agoXQ/QuantLab/app/mcp/contracts	1.055s
+?   	github.com/agoXQ/QuantLab/app/mcp/domain/page	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth	0.569s
+?   	github.com/agoXQ/QuantLab/app/mcp/interfaces/control	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/mcp/interfaces/transport	0.576s
+?   	github.com/agoXQ/QuantLab/app/mcp/pb	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market	1.036s
+ok  	github.com/agoXQ/QuantLab/app/market/application/dailysync	0.356s
+?   	github.com/agoXQ/QuantLab/app/market/application/market	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/accountdata	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/adjustment	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/domain/breadth	1.295s
+?   	github.com/agoXQ/QuantLab/app/market/domain/cache	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/calendar	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/dataversion	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/factor	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/financial	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/indexbar	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/marketbar	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/domain/pattern	1.272s
+?   	github.com/agoXQ/QuantLab/app/market/domain/provider	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/security	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/domain/valueobject	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/adjustment	1.062s
+?   	github.com/agoXQ/QuantLab/app/market/infrastructure/cache	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/infrastructure/env	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/infrastructure/event	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	0.813s
+?   	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/accountstore	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/breadth	1.980s
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/market_ingest	0.625s
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres/patternstore	0.877s
+?   	github.com/agoXQ/QuantLab/app/market/infrastructure/provider/faketushare	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/provider/tushare	0.997s
+?   	github.com/agoXQ/QuantLab/app/market/interfaces/grpc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/internal/logic	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/internal/server	0.633s
+?   	github.com/agoXQ/QuantLab/app/market/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/marketdataservice	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/pb	[no test files]
+?   	github.com/agoXQ/QuantLab/app/market/testfixture	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/market/tests	0.818s
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.711s
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	0.537s
+?   	github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/svc	[no test files]
+ok  	github.com/agoXQ/QuantLab/pkg/replaydata	0.757s
+?   	github.com/agoXQ/QuantLab/app/formula	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/application/formula	0.860s
+?   	github.com/agoXQ/QuantLab/app/formula/application/tradingrules	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/ast	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/cache	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/compilelog	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/compiler	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/evaluator	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/function	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/indicators	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/lexer	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/library	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/optimizer	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/parser	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/domain/series	1.026s
+?   	github.com/agoXQ/QuantLab/app/formula/domain/trading	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/validator	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/domain/variable	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/formulaservice	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/cache	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/compilelog	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/dataport	0.924s
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/evaluator	0.881s
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/function	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/indicators	1.087s
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/lexer	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/library/memory	1.119s
+ok  	github.com/agoXQ/QuantLab/app/formula/infrastructure/library/postgres	0.960s
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/metrics	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/optimizer	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/parser	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/planner	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/validator	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/infrastructure/variable	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/interfaces/http	0.827s
+?   	github.com/agoXQ/QuantLab/app/formula/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/internal/logic	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/formula/pb	[no test files]
+ok  	github.com/agoXQ/QuantLab/app/formula/research	1.091s
+ok  	github.com/agoXQ/QuantLab/app/formula/tests	1.027s

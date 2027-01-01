@@ -1,0 +1,204 @@
+{
+  "intent": {
+    "operationId": "research-8b3308a9-0102-01",
+    "op": "deploy",
+    "targetId": "prod/quantlab.wang/backend",
+    "target": {
+      "repoId": "github.com/agoXQ/QuantLab",
+      "repo": "QuantLab",
+      "ref": "refs/heads/dev",
+      "environment": "prod",
+      "targetId": "prod/quantlab.wang/backend",
+      "trigger": "manual"
+    },
+    "releaseId": "cb8fdd79e326312b35d4a5b0dba8a6c2bed8d9de778c5153db0d3695c4cb6bcf",
+    "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+    "members": [
+      "fix-mcp-market-preflight"
+    ],
+    "manifest": {
+      "version": 1,
+      "repoId": "github.com/agoXQ/QuantLab",
+      "ref": "refs/heads/dev",
+      "base": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+      "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+      "tree": "769167dd4cab0b49a96feb732823883e03107765",
+      "diff": "2134fecedb0a9fa4f171e1f79a5db8e90abea9f1f57b92a88596517f97851943",
+      "sources": [
+        {
+          "change": "fix-mcp-market-preflight",
+          "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+          "proof": "evidence/test-02/stage-review.log 33 文件与开发提交完整差异一致，相对首轮只新增双模式对照测试修正。主干走势、跟踪与月赛保留，stage-smoke.log 与 refreeze.log 复核通过。",
+          "disposition": "included",
+          "source": {
+            "change": "fix-mcp-market-preflight",
+            "base": "981c99bf189d4f48ce815e49e3636b642f35dac4",
+            "commit": "5a7964b547b2fb7a66062e161f19b4bd73c40a30",
+            "diff": "2134fecedb0a9fa4f171e1f79a5db8e90abea9f1f57b92a88596517f97851943",
+            "generation": 1,
+            "review": "reviewed QuantLab 1 5a7964b547b2fb7a66062e161f19b4bd73c40a30 2134fecedb0a9fa4f171e1f79a5db8e90abea9f1f57b92a88596517f97851943 已复核前六次提交和单一测试增量，累计 33 个文件。candidate inspect 与 981c99bf 至候选的 git diff --binary --full-index 字节一致。严格和研究分别核对相同版本，生产代码未改动。"
+          },
+          "diff": "2134fecedb0a9fa4f171e1f79a5db8e90abea9f1f57b92a88596517f97851943"
+        }
+      ],
+      "members": [
+        "fix-mcp-market-preflight"
+      ],
+      "designs": {
+        "fix-mcp-market-preflight": "e5cac708b6ad9d69e288c5b881aa4cb1cce40e2b3f92149fda7f5ebbcdaf3154"
+      },
+      "dependencies": []
+    },
+    "execution": {
+      "op": "deploy",
+      "operationId": "research-8b3308a9-0102-01",
+      "attempt": "research-8b3308a9-0102-01",
+      "expectedBase": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+      "expectedRevision": "tracking-715083be-0101-02",
+      "guard": "mutex",
+      "file": "research-preflight.tar.gz",
+      "artifact": "aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd",
+      "permission": "确认验收通过，进入 Deploy 阶段，先把研究模式的改动上线，严格模式保持不变。 仅对 release.md 所列后端版本和生产目标授权。",
+      "backup": "联合锁内在 /opt/quantlab/backups/research-8b3308a9-0102-01 备份原 backtest 与 mcp 二进制及权限并复核摘要。",
+      "rollback": "见 release.md。无新任务和预检时锁内恢复旧程序和服务并复验。有在途写入先核查，禁止还原业务库。"
+    },
+    "decisions": {
+      "fix-mcp-market-preflight": {
+        "prepare-release": {
+          "action": "prepare-release",
+          "date": "2027-01-02",
+          "reference": "确认验收通过，进入 Deploy 阶段，先把研究模式的改动上线，严格模式保持不变。",
+          "status": "approved",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "group": "bb4e4a64c6179f496f534b8bf6ff82a2294f96e21ae95598effa52fc56f27a25",
+          "scope": "3c50f87db13c629c62f4d532fc1f01e5fc1139929cb1314c881899ecfdcd7368"
+        },
+        "production": {
+          "action": "production",
+          "date": "2027-01-02",
+          "reference": "确认验收通过，进入 Deploy 阶段，先把研究模式的改动上线，严格模式保持不变。",
+          "status": "approved",
+          "repo": "QuantLab",
+          "targetId": "prod/quantlab.wang/backend",
+          "group": "7a48f624e747f9fb1df47729352cbcfa75e04db3a77d3231c2684ffcdb5a5599",
+          "scope": "8e82a6e5773ec39e2c2dcada28b73a70d0034618c7b4c1ebd2300ca3eddaee11"
+        }
+      }
+    },
+    "scopes": {
+      "fix-mcp-market-preflight": {
+        "prepare-release": "3c50f87db13c629c62f4d532fc1f01e5fc1139929cb1314c881899ecfdcd7368",
+        "production": "8e82a6e5773ec39e2c2dcada28b73a70d0034618c7b4c1ebd2300ca3eddaee11"
+      }
+    },
+    "groups": {
+      "prepare-release": "bb4e4a64c6179f496f534b8bf6ff82a2294f96e21ae95598effa52fc56f27a25",
+      "production": "7a48f624e747f9fb1df47729352cbcfa75e04db3a77d3231c2684ffcdb5a5599"
+    },
+    "accepted": {
+      "releaseId": "cb8fdd79e326312b35d4a5b0dba8a6c2bed8d9de778c5153db0d3695c4cb6bcf",
+      "test": {
+        "run": "b72af7c49a824cca9e32ffd1897120c3",
+        "releaseId": "cb8fdd79e326312b35d4a5b0dba8a6c2bed8d9de778c5153db0d3695c4cb6bcf",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "test",
+        "path": "/Users/agoxq/.devflow/validation/preflight-0102-0115-02/test",
+        "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+        "tree": "769167dd4cab0b49a96feb732823883e03107765"
+      },
+      "reports": {
+        "fix-mcp-market-preflight": "3285b85cc44066b7a399c819f928e3b8a85fe18354b9af8ef9edb7db873a1f71"
+      },
+      "facts": {
+        "testRun": "b72af7c49a824cca9e32ffd1897120c3",
+        "testCommand": "evidence/test-02/commands.md。独立 test 导出执行 pg.sh、wide.sh、supplement.sh、scan.sh、race.sh、broad.sh，具体命令及运行条件见对应脚本。",
+        "dependencyLock": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod\na4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum\n4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work\n195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum",
+        "result": "pass",
+        "log": "evidence/test-02/commands.md 逐套日志、wide.log、race.log、skip-recheck.log、build.log、package-verify.log、evidence/ac06-server.md",
+        "report": "test-report.md",
+        "checks": {
+          "fix-mcp-market-preflight": {
+            "AC-01": "pass",
+            "AC-02": "pass",
+            "AC-03": "pass",
+            "AC-04": "pass",
+            "AC-05": "pass",
+            "AC-06": "pass"
+          }
+        }
+      }
+    },
+    "production": {
+      "accept": "bb4e4a64c6179f496f534b8bf6ff82a2294f96e21ae95598effa52fc56f27a25",
+      "target": {
+        "repoId": "github.com/agoXQ/QuantLab",
+        "repo": "QuantLab",
+        "ref": "refs/heads/dev",
+        "environment": "prod",
+        "targetId": "prod/quantlab.wang/backend",
+        "trigger": "manual"
+      },
+      "declarations": {
+        "fix-mcp-market-preflight": {
+          "prod/quantlab.wang/backend": {
+            "repoId": "github.com/agoXQ/QuantLab",
+            "repo": "QuantLab",
+            "ref": "refs/heads/dev",
+            "environment": "prod",
+            "targetId": "prod/quantlab.wang/backend",
+            "trigger": "manual"
+          }
+        }
+      },
+      "build": {
+        "run": "4829c0c497fc4f23ac5c1c13497abbde",
+        "releaseId": "cb8fdd79e326312b35d4a5b0dba8a6c2bed8d9de778c5153db0d3695c4cb6bcf",
+        "targetId": "prod/quantlab.wang/backend",
+        "purpose": "build",
+        "path": "/Users/agoxq/.devflow/validation/preflight-0102-0115-02/build",
+        "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+        "tree": "769167dd4cab0b49a96feb732823883e03107765"
+      },
+      "guides": {
+        "fix-mcp-market-preflight": [
+          [
+            ".devflow/skills/deploy/SKILL.md",
+            "f3f31e6d944f1d25d0e7d1d1ae691c9815a0fba0a99cfefb1666d122d5d04d82"
+          ]
+        ]
+      },
+      "execution": {
+        "op": "deploy",
+        "operationId": "research-8b3308a9-0102-01",
+        "attempt": "research-8b3308a9-0102-01",
+        "expectedBase": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+        "expectedRevision": "tracking-715083be-0101-02",
+        "guard": "mutex",
+        "file": "research-preflight.tar.gz",
+        "artifact": "aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd",
+        "permission": "确认验收通过，进入 Deploy 阶段，先把研究模式的改动上线，严格模式保持不变。 仅对 release.md 所列后端版本和生产目标授权。",
+        "backup": "联合锁内在 /opt/quantlab/backups/research-8b3308a9-0102-01 备份原 backtest 与 mcp 二进制及权限并复核摘要。",
+        "rollback": "见 release.md。无新任务和预检时锁内恢复旧程序和服务并复验。有在途写入先核查，禁止还原业务库。"
+      },
+      "command": "evidence/test-02/build.sh 在 build 导出中执行 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -p 3 -trimpath -buildvcs=false -ldflags '-s -w' 后打包核对 backtest 和 mcp。"
+    },
+    "expectedBase": "bb72bc373e5373f03914de6b0c1aff9e78650219",
+    "expectedRevision": "tracking-715083be-0101-02",
+    "previous": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+    "artifact": "aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd"
+  },
+  "outcome": {
+    "operationId": "research-8b3308a9-0102-01",
+    "attempt": "research-8b3308a9-0102-01",
+    "status": "success",
+    "targetId": "prod/quantlab.wang/backend",
+    "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+    "artifact": "aa6da014317a63d932f8cdad689a3a883de97270072efabc310ac70916c59cfd",
+    "receipt": "/opt/quantlab/backups/research-8b3308a9-0102-01/receipt.json SHA256 dc5193b218a2e6882ea77916ba01dce0f41778af4e1d5976468a880d823b2c60",
+    "proof": "evidence/deploy-01/switch.log、after.log、external.log、modes-after.log，联合锁内切换后独立核对运行哈希、健康、授权发现、调度、日志及同版只读双模式探针。",
+    "smoke": {
+      "fix-mcp-market-preflight": "pass"
+    }
+  }
+}

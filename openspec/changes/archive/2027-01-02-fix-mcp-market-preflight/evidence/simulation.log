@@ -1,0 +1,10 @@
+=== RUN   TestMarketPreflightReplica
+    market_preflight_replica_test.go:83: strict 18.022325458s PRICE_GAP false 5588 <nil> 2023-10-09 716 3061 165166 2308 <nil> <nil>
+{"@timestamp":"2027-01-01T21:21:40.456+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=19.5Mi, TotalAlloc=700.7Mi, Sys=39.4Mi, NumGC=65","level":"stat"}
+{"@timestamp":"2027-01-01T21:22:40.371+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=838.5Mi, TotalAlloc=2195.9Mi, Sys=946.6Mi, NumGC=76","level":"stat"}
+    market_preflight_replica_test.go:83: research 1m18.324438792s  true 4951 637 2023-10-09 716 3061 165166 2308 map[limit_down_opens:0 limit_up_opens:0 mode:historical_open revision_digest:sha256:454635d54781531c79e0612a091b9842f9843820784dcee920cbe3b54294e730 source:daoshare.stk_limit unverified_bars:0 verified_bars:3.853833e+06 warning:按历史限价与开盘报价重建，非开盘时已发布证明。未核实的证券日不推定涨跌停。计数基于原始请求池。] map[limit_down_opens:0 limit_up_opens:0 unverified_bars:0 verified_bars:3.400802e+06]
+{"@timestamp":"2027-01-01T21:23:40.368+08:00","caller":"stat/usage.go:61","content":"CPU: 0m, MEMORY: Alloc=642.2Mi, TotalAlloc=4692.4Mi, Sys=1103.8Mi, NumGC=130","level":"stat"}
+    market_preflight_replica_test.go:117: synthetic report readable 1 2m57.273317s
+--- PASS: TestMarketPreflightReplica (234.80s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	235.704s

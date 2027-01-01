@@ -1,0 +1,35 @@
+ActiveState=inactive
+SubState=dead
+0
+succeeded|410
+rejected|10
+run_preview
+LISTEN 0      4096       127.0.0.1:8190       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8092       0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:8093       0.0.0.0:*          
+64514 137874 73756856 /opt/quantlab/bin/backtest
+64514 133963 20471992 /opt/quantlab/bin/mcp
+mcp_guest=401
+app
+backups
+bin
+breadth-5c42fd0-01
+breadth-5fca4fd-03
+chart-51a8b11-5df1e93-01
+chart-refresh.env
+config
+core-1afd8656-20261230-01
+deletion-03f25c8-688a6b4-01.upload
+deploy
+logging
+market-backfill.env
+market-breadth.env
+market-data-venv
+market-sync.env
+pattern-bb71b33-535e575-01.upload
+production-secrets.json
+production.env
+release-versions
+sql-0b46dae-da55eb1-04
+sql-b95e7d9-dd67624-01
+web

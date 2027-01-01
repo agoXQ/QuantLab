@@ -1,0 +1,15 @@
+--- PASS: TestSharedBatchData (0.17s)
+--- PASS: TestSharedBatchRevision (0.13s)
+--- PASS: TestOpeningProof (0.00s)
+--- PASS: TestEffectiveLimits (0.16s)
+--- PASS: TestResearchRollout (0.14s)
+--- PASS: TestReportOpeningScope (0.00s)
+--- PASS: TestRetryIntegrity (0.28s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	3.220s
+--- PASS: TestPreflightPolling (0.00s)
+--- PASS: TestResearchPoolEcho (0.00s)
+--- PASS: TestPreflightReceiptRevision (0.00s)
+--- PASS: TestOpeningRejectionAudit (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/interfaces/transport	1.541s

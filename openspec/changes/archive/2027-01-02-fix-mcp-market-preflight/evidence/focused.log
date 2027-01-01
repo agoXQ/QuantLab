@@ -1,0 +1,33 @@
+=== RUN   TestThreeVenueLimits
+--- PASS: TestThreeVenueLimits (0.15s)
+=== RUN   TestVenueListing
+--- PASS: TestVenueListing (0.04s)
+=== RUN   TestVenueIdentityAndLimitsFailClosed
+--- PASS: TestVenueIdentityAndLimitsFailClosed (0.38s)
+=== RUN   TestLimitOverlay
+--- PASS: TestLimitOverlay (0.03s)
+=== RUN   TestWarmLimitMemory
+    warm_limits_test.go:60: live heap delta 11012864 elapsed 386.257041ms
+--- PASS: TestWarmLimitMemory (0.39s)
+=== RUN   TestWarmSQLParity
+--- PASS: TestWarmSQLParity (0.03s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	1.568s
+=== RUN   TestSharedBatchData
+--- PASS: TestSharedBatchData (0.45s)
+=== RUN   TestSharedBatchRevision
+--- PASS: TestSharedBatchRevision (0.44s)
+=== RUN   TestSharedBatchFaults
+--- PASS: TestSharedBatchFaults (0.29s)
+=== RUN   TestEffectiveLimits
+--- PASS: TestEffectiveLimits (0.32s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/internal/server	2.606s
+=== RUN   TestPreflightPolling
+--- PASS: TestPreflightPolling (0.00s)
+=== RUN   TestOpeningRejectionAudit
+--- PASS: TestOpeningRejectionAudit (0.00s)
+=== RUN   TestWarmupGroups
+--- PASS: TestWarmupGroups (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/interfaces/transport	0.630s

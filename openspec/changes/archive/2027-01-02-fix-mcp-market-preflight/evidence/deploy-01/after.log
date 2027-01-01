@@ -1,0 +1,26 @@
+2027-01-01T17:43:05.940501+00:00 backtest 3704994 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-01T17:43:06.103249+00:00 mcp 3705048 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+2027-01-01T17:43:06.551185+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+journal PASS
+receipt dc5193b218a2e6882ea77916ba01dce0f41778af4e1d5976468a880d823b2c60
+2|succeeded|f|f|f|t|6
+FAILED|6
+CANCELLED|7
+FAILED|33
+COMPLETED|332
+6
+quantlab@backtest.service active running
+quantlab@billing.service active running
+quantlab@community.service active running
+quantlab@formula.service active running
+quantlab@gateway.service active running
+quantlab@market.service active running
+quantlab@notification.service active running
+quantlab@portfolio.service active running
+quantlab@ranking.service active running
+quantlab@strategy.service active running
+quantlab@training.service active running
+quantlab@user.service active running
+15 timers listed.
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful

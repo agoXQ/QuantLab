@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-research-8b3308a9-0102-01-b",
+    "status": "merged",
+    "commit": "8b3308a9941bbb140443e82dfcf1cf44cab67c4e",
+    "proof": "evidence/deploy-01/push-b.log 和 merge-readback.log 单次条件快进成功，核对落点与验收版本相同。"
+  }
+}

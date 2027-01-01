@@ -1,0 +1,28 @@
+=== RUN   TestThreeVenueLimits
+--- PASS: TestThreeVenueLimits (0.08s)
+=== RUN   TestVenueListing
+--- PASS: TestVenueListing (0.02s)
+=== RUN   TestVenueIdentityAndLimitsFailClosed
+--- PASS: TestVenueIdentityAndLimitsFailClosed (0.24s)
+=== RUN   TestVenueListingWarmupExamples
+--- PASS: TestVenueListingWarmupExamples (0.03s)
+=== RUN   TestBSEFirstDay
+=== RUN   TestBSEFirstDay/direct
+=== RUN   TestBSEFirstDay/strict_staged
+=== RUN   TestBSEFirstDay/wide
+=== RUN   TestBSEFirstDay/partial
+=== RUN   TestBSEFirstDay/warm
+=== RUN   TestBSEFirstDay/first_session
+--- PASS: TestBSEFirstDay (0.79s)
+    --- PASS: TestBSEFirstDay/direct (0.03s)
+    --- PASS: TestBSEFirstDay/strict_staged (0.02s)
+    --- PASS: TestBSEFirstDay/wide (0.03s)
+    --- PASS: TestBSEFirstDay/partial (0.02s)
+    --- PASS: TestBSEFirstDay/warm (0.03s)
+    --- PASS: TestBSEFirstDay/first_session (0.03s)
+=== RUN   TestLimitOverlay
+--- PASS: TestLimitOverlay (0.03s)
+=== RUN   TestWarmSQLParity
+--- PASS: TestWarmSQLParity (0.02s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/market/infrastructure/postgres	1.703s
