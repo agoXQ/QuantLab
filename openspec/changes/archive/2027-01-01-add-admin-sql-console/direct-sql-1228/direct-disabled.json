@@ -1,0 +1,164 @@
+{
+  "enabled": false,
+  "origin": "https://quantlab.wang",
+  "gatewayUid": 10001,
+  "revision": 1,
+  "keyFile": "/run/secrets/hmac",
+  "controlFile": "/run/secrets/ctl",
+  "targets": [
+    {
+      "targetId": "quantlab_backtest",
+      "env": "prod",
+      "database": "quantlab_backtest",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_backtest",
+      "writeFile": "/run/secrets/rw_backtest"
+    },
+    {
+      "targetId": "quantlab_community",
+      "env": "prod",
+      "database": "quantlab_community",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_community",
+      "writeFile": "/run/secrets/rw_community"
+    },
+    {
+      "targetId": "quantlab_formula",
+      "env": "prod",
+      "database": "quantlab_formula",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_formula",
+      "writeFile": "/run/secrets/rw_formula"
+    },
+    {
+      "targetId": "quantlab_market_data",
+      "env": "prod",
+      "database": "quantlab_market_data",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_market_data",
+      "writeFile": "/run/secrets/rw_market_data"
+    },
+    {
+      "targetId": "quantlab_mcp",
+      "env": "prod",
+      "database": "quantlab_mcp",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_mcp",
+      "writeFile": "/run/secrets/rw_mcp"
+    },
+    {
+      "targetId": "quantlab_notification",
+      "env": "prod",
+      "database": "quantlab_notification",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_notification",
+      "writeFile": "/run/secrets/rw_notification"
+    },
+    {
+      "targetId": "quantlab_platform",
+      "env": "prod",
+      "database": "quantlab_platform",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_platform",
+      "writeFile": "/run/secrets/rw_platform"
+    },
+    {
+      "targetId": "quantlab_portfolio",
+      "env": "prod",
+      "database": "quantlab_portfolio",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_portfolio",
+      "writeFile": "/run/secrets/rw_portfolio"
+    },
+    {
+      "targetId": "quantlab_strategy",
+      "env": "prod",
+      "database": "quantlab_strategy",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_strategy",
+      "writeFile": "/run/secrets/rw_strategy"
+    },
+    {
+      "targetId": "quantlab_training",
+      "env": "prod",
+      "database": "quantlab_training",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_training",
+      "writeFile": "/run/secrets/rw_training"
+    },
+    {
+      "targetId": "quantlab_user",
+      "env": "prod",
+      "database": "quantlab_user",
+      "generation": 1,
+      "directSql": true,
+      "admins": [
+        "1"
+      ],
+      "readers": [],
+      "writeEnabled": false,
+      "readFile": "/run/secrets/ro_user",
+      "writeFile": "/run/secrets/rw_user"
+    }
+  ]
+}

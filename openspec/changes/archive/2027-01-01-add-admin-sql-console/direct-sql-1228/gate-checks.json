@@ -1,0 +1,40 @@
+[
+  {
+    "repository": "QuantLab",
+    "action": "test",
+    "observedBase": null,
+    "exit": 0,
+    "missing": [],
+    "allowed": true
+  },
+  {
+    "repository": "QuantLab",
+    "action": "prepare-release",
+    "observedBase": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "exit": 3,
+    "missing": [
+      "prepare-release"
+    ],
+    "allowed": false,
+    "scope": "93e8ac2ab2b66588f8260df3016991019cc0fbf22dd4501a6e91f9ba446ff942"
+  },
+  {
+    "repository": "QuantLab-FE",
+    "action": "test",
+    "observedBase": null,
+    "exit": 0,
+    "missing": [],
+    "allowed": true
+  },
+  {
+    "repository": "QuantLab-FE",
+    "action": "prepare-release",
+    "observedBase": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "exit": 3,
+    "missing": [
+      "prepare-release"
+    ],
+    "allowed": false,
+    "scope": "11576d25a336f2a5e6e7279afe331bcd65204394cdc8e3ba686eaea04175c480"
+  }
+]

@@ -1,0 +1,7 @@
+exit 1
+=== RUN   TestReaderDrainReusedConnection
+    checkout_test.go:345: probe mistook its own locks for the cancelled query context deadline exceeded
+--- FAIL: TestReaderDrainReusedConnection (2.73s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	3.375s
+FAIL

@@ -1,0 +1,72 @@
+[
+  {
+    "binding": {
+      "repo": "QuantLab",
+      "change": "add-admin-sql-console",
+      "generation": 4,
+      "base": "fef8283593d897fbf327042850d03415f945a758",
+      "path": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab",
+      "branch": "codex/add-admin-sql-console-4",
+      "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+      "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+      "selection": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0",
+        "source": "retained"
+      },
+      "reason": "SQL-1230-core-integrate"
+    },
+    "commit": "27b86f468086b87ac7679790860e052c96be4487",
+    "tree": "fdd87e01c0d213e9c102459e4d19e891830cbc37",
+    "commits": [
+      "27b86f468086b87ac7679790860e052c96be4487",
+      "0bae0a58f1342f1d67f7e4ea3d10191846da67c6",
+      "c391c8ff80521545d33776ff2283ebc91aea2d73",
+      "e98f809d793a4ac2f0885ae29338601d015c2948",
+      "7e660d90a29708863d1ad89978e65a4cc01d0b02",
+      "79276a9700e4d4360f67bb945f14fb3d336f0f0d",
+      "254d7021265edd970b49faa652f2a12ab9767d94",
+      "6d3e253e6ca1ff9f29dfb1dd3668e8f7c5764d58",
+      "48a3d80fe36faec32c5f7babed52a3b4f9fb7d72",
+      "5c6e8ed297f7b17c900e78ce39ff37f1cef9b235"
+    ],
+    "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "profile": "retained-v1",
+      "release": "v1.0.0"
+    }
+  },
+  {
+    "binding": {
+      "repo": "QuantLab-FE",
+      "change": "add-admin-sql-console",
+      "generation": 3,
+      "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+      "path": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab-FE",
+      "branch": "codex/add-admin-sql-console-3",
+      "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+      "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+      "selection": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0",
+        "source": "retained"
+      },
+      "reason": "SQL-1230-core-integrate"
+    },
+    "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+    "tree": "3251b00989d2652b023286983ed3d923dc436252",
+    "commits": [
+      "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+      "d77eba4f31f82f9862c42a9710be3d2711549fbc"
+    ],
+    "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "profile": "retained-v1",
+      "release": "v1.0.0"
+    }
+  }
+]

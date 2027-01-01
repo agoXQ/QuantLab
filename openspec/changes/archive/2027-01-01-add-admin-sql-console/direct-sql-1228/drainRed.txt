@@ -1,0 +1,13 @@
+exit 1
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 1.06101425s, lock gone by 1.075215917s, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (2.20s)
+=== RUN   TestReaderDrainAfterSlowCancel
+    checkout_test.go:322: cleanup returned while the delayed reader still held the table
+--- FAIL: TestReaderDrainAfterSlowCancel (1.43s)
+=== RUN   TestConfirmHundred
+    window_test.go:48: confirm want 200 got 504 {"code":504,"message":"操作未完成，请核对操作状态","reason":"TIMEOUT","request_id":"e093306c-2e3a-445f-80ed-e7c5ff1e59df"}
+--- FAIL: TestConfirmHundred (1.37s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	5.543s
+FAIL

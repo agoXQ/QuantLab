@@ -1,0 +1,4 @@
+Compose rendered with accepted tag, isolated network, restricted user and no published ports
+PASS cold-start.json 11 targets, no write secret
+PASS read-only.template.json 11 targets, no write secret
+PASS rejected second admin, write without credential, missing write file

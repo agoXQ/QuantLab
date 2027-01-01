@@ -1,0 +1,72 @@
+[
+  {
+    "binding": {
+      "repo": "QuantLab",
+      "change": "add-admin-sql-console",
+      "generation": 6,
+      "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+      "path": "/Users/agoxq/.devflow/worktrees/ql-sql-0101-api/QuantLab",
+      "branch": "codex/add-admin-sql-console-6",
+      "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+      "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+      "selection": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0",
+        "source": "retained"
+      },
+      "reason": "SQL-0101-rebase"
+    },
+    "commit": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+    "tree": "f213bb80719d1fa5a21092f27fa698f8e977eb24",
+    "commits": [
+      "0b46dae025350e5fdd473d9364a44a33961b19ad",
+      "69cf8257f5a96270f9710471aa59050451ca7b0a",
+      "0b6bdf7f01556a53303739bfc070cb6a224a3c1d",
+      "bed2fcc321525d267bb355ec7d7318228d879c32",
+      "4e82b38a9c447b02bf34ffad2a69bbc20cf8df2a",
+      "da9c1defc71264bee5ccfcd812b47df3a422d1fe",
+      "cf7c7f9de4becaa86a43758ccb47841c519dbd4f",
+      "72058d6cb610dda89c69d3bbaff305b93aa6fd01",
+      "f99d3e7e6c856d15390104a2d4d3486b3f74a3f2",
+      "8fda31f9e494e654d66b285b108f9543a06a5533"
+    ],
+    "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "profile": "retained-v1",
+      "release": "v1.0.0"
+    }
+  },
+  {
+    "binding": {
+      "repo": "QuantLab-FE",
+      "change": "add-admin-sql-console",
+      "generation": 4,
+      "base": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+      "path": "/Users/agoxq/.devflow/worktrees/ql-sql-0101-web/QuantLab-FE",
+      "branch": "codex/add-admin-sql-console-4",
+      "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+      "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+      "selection": {
+        "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+        "profile": "retained-v1",
+        "release": "v1.0.0",
+        "source": "retained"
+      },
+      "reason": "SQL-0101-rebase"
+    },
+    "commit": "da55eb1bf177328e5d425777e4694ff3604eac66",
+    "tree": "4eab4b3953aa0b0bc65bd1bb7951fe786aab35d1",
+    "commits": [
+      "da55eb1bf177328e5d425777e4694ff3604eac66",
+      "c3636ab73eaa3c7defcdfbc84a313548fe55e126"
+    ],
+    "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "profile": "retained-v1",
+      "release": "v1.0.0"
+    }
+  }
+]

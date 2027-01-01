@@ -1,0 +1,15 @@
+go test -v -tags browser -count=1 -run ^TestBrowser(Executor|Direct)PG$ ./internal/console
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+FAIL browser test at confirm
+    browser_test.go:74: browser integration failed exit status 1
+--- FAIL: TestBrowserExecutorPG (6.40s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:83: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (3.26s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	10.255s
+FAIL

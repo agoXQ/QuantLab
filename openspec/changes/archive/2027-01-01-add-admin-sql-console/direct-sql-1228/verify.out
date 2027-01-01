@@ -1,0 +1,14 @@
+containerimage.digest sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1
+containerimage.config.digest sha256:03e8890ccab6811867f4670250dbcbc96c6ff4e660c3f9db73ae09ffc01fff73
+prior-manifest sha256:69ac9dfed16569ff91a3b6fced5b6e0de056bd7c2aea71f43ee86f5d98f53693 same? False
+新版本同架构联调镜像与构建镜像一致
+native 7 phases plus receipt and log checks
+amd64 7 phases plus receipt and log checks
+fix-be-gateway.log PASS 71 SKIP 6 FAIL 0
+fix-be-extra-pg.log PASS 3 SKIP 0 FAIL 0
+fix-be-test-dependency-lock.sha256 61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f
+fix-be-gateway.log fd1a9ee44b22d7a56fc9fdbfce4100e628579eafe93e67e00e8be55fccb478c7
+fix-be-stack-native.log c0ead397d24eabf65e17f6f3ee90e288b2818a97ccb4aedf38f86813bd5b7675
+fix-be-stack-amd64.log 9062905fe2303646f69ef1be6541efcb0c6f0b7323b612b427596601729dfbd6
+dual 9 passed
+boundary 14 passed

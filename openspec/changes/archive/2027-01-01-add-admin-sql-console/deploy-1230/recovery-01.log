@@ -1,0 +1,62 @@
+2026-12-30T22:21:41+08:00
+2026-12-30T22:20:07+08:00 preflight
+2026-12-30T22:20:11+08:00 smoke old
+2026-12-30T22:20:12+08:00 web stage
+2026-12-30T22:20:35+08:00 identity
+2026-12-30T22:20:37+08:00 gateway preflight
+2026-12-30T22:20:42+08:00 pg preflight
+2026-12-30T22:20:47+08:00 ready
+2026-12-30T22:20:50+08:00 pg apply
+2026-12-30T22:20:57+08:00 pg check
+2026-12-30T22:21:00+08:00 smoke old
+2026-12-30T22:21:01+08:00 initial
+2026-12-30T22:21:06+08:00 STOP line=11
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+health=200
+active
+active
+active
+PG unsafe inherited PUBLIC rights
+postgres|0|0
+ql_console_control|4|6
+quantlab_backtest|2|200
+quantlab_community|0|26
+quantlab_formula|2|57
+quantlab_market_data|0|0
+quantlab_mcp|0|0
+quantlab_notification|0|0
+quantlab_platform|0|0
+quantlab_portfolio|0|0
+quantlab_strategy|0|0
+quantlab_training|0|0
+quantlab_user|0|0
+role-count/enabled|19|0
+ssl|on|0|off|2026-12-28 06:07:57.951184+00
+control|0|0|0
+true 1
+2026-12-30T22:21:43+08:00
+2026-12-30T22:21:59+08:00
+quantlab_market_data|restricted definer|replay_pack|expire||quantlab|sql_ro_market_data,sql_rw_market_data|t|f
+quantlab_market_data|restricted definer|replay_pack|expire_levels||quantlab|sql_ro_market_data,sql_rw_market_data|t|f
+2026-12-30T22:21:59+08:00
+2026-12-30T22:23:14+08:00
+verified-previous ql_console_control 0
+verified-previous quantlab_backtest 0
+verified-previous quantlab_community 0
+verified-previous quantlab_formula 0
+2|247586816
+sql_ro_market_data|f|f
+sql_rw_market_data|f|f
+0
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+active
+active
+active
+health=200
+2026-12-30T22:23:15+08:00

@@ -1,0 +1,5 @@
+PASS 14 file digests, pinned modules, backup assembly, real backend and web packages, three config epochs
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/driver-05.py", line 80, in <module>
+    assert x.returncode==code,(x.returncode,x.stderr,x.stdout[-400:])
+AssertionError: (1, 'STOP cold Refused busy\nMOCK STOP line=51\n', 'MOCK continuation sql-0b46dae-da55eb1-05 of sql-0b46dae-da55eb1-04\nMOCK smoke old\nMOCK pg check\nMOCK gateway preflight\nMOCK ready\n\nMOCK verify\n\nMOCK ready\n\nMOCK cold\nMOCK STOP line=123\n')

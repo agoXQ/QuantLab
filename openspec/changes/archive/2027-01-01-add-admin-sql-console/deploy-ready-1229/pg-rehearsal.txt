@@ -1,0 +1,7 @@
+PG 16.16 monitor preloaded, ssl initially off
+previous pg_verifybackup and isolated recovery OK; 5000 rows, remapped tablespace
+reload without restart; verified TLS, DNS; refused wrong host, plaintext, business DB, audit UPDATE/DELETE and TEMP
+postchange pg_verifybackup and isolated recovery OK; 5000 rows, remapped tablespace
+control permissions, event COMMITTED, APPLIED receipt and changed row match
+TLS/HBA settings restored; role inactive; no postmaster restart
+PASS disposable lab only; production backup, accounts and TLS not changed

@@ -1,0 +1,115 @@
+ 1:  a654d007 !  1:  5c6e8ed2 Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+    @@ Commit message
+         Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+     
+         (cherry picked from commit 97fb56a88cb0d1461fef9d81b5bc597b73dc3d28)
+    +    (cherry picked from commit a654d007311acd41ea37463303c74fb0bdbbdb70)
+     
+      ## app/gateway/gateway.go ##
+     @@ app/gateway/gateway.go: func main() {
+ 2:  7ee2231a !  2:  48a3d80f Reserve time for rollback within the SQL write lock budget
+    @@ Commit message
+         Reserve time for rollback within the SQL write lock budget
+     
+         (cherry picked from commit 4e53a1adf07a10fc6d19d4cbdb8c7636e1bbb881)
+    +    (cherry picked from commit 7ee2231a9b9ebe96fa6c545bebc4a2fa69fbfed3)
+     
+      ## app/sqlconsole/internal/console/target.go ##
+     @@ app/sqlconsole/internal/console/target.go: func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
+ 3:  5507196d !  3:  6d3e253e Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+    @@ Commit message
+         Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+     
+         (cherry picked from commit f93d07d1af2a196eefd3b302311163255f4aa838)
+    +    (cherry picked from commit 5507196d98d86d13977f495f63e28885ce4abc67)
+     
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+ 4:  cc855414 !  4:  254d7021 Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+    @@ Commit message
+         Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+     
+         (cherry picked from commit 09e5763a546d6229f6bc095b0da680f8cfabeb11)
+    +    (cherry picked from commit cc8554147d1bf23f1668066144b066120f9b871d)
+     
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+ 5:  2b097de3 !  5:  79276a97 Check the full SQL response at the 2 MiB boundary before saving a preview
+    @@ Commit message
+         Check the full SQL response at the 2 MiB boundary before saving a preview
+     
+         (cherry picked from commit a4b37363ee90a7d32d131b4848c95bb69db61c65)
+    +    (cherry picked from commit 2b097de374e3b1ab5a2addb42bc5baf4801909db)
+     
+      ## app/sqlconsole/internal/console/http.go ##
+     @@ app/sqlconsole/internal/console/http.go: func (t *target) public(actor string) object {
+ 6:  15dff84b !  6:  7e660d90 Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+    @@ Commit message
+         Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+     
+         (cherry picked from commit e0f573f997140cdf8bcd7644b3424e1f97f9d486)
+    +    (cherry picked from commit 15dff84b72618de8f84f25f7399dbd1510164832)
+     
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+ 7:  4dda0fbf !  7:  e98f809d Keep the SQL writer deadline armed through rollback and distinguish pressure errors
+    @@ Metadata
+      ## Commit message ##
+         Keep the SQL writer deadline armed through rollback and distinguish pressure errors
+     
+    +    (cherry picked from commit 4dda0fbfeddbdec5a9649ad304122d48c5b3387a)
+    +
+      ## app/sqlconsole/internal/console/pressure_test.go ##
+     @@ app/sqlconsole/internal/console/pressure_test.go: type pressureMetrics struct {
+      	Mode                                                       string
+ 8:  4f11fc81 !  8:  c391c8ff feat(sqlconsole): execute admin SQL with live PostgreSQL access checks and confirmed writes
+    @@ Metadata
+      ## Commit message ##
+         feat(sqlconsole): execute admin SQL with live PostgreSQL access checks and confirmed writes
+     
+    +    (cherry picked from commit 4f11fc8147d4787628fc10ec57f3d1c09e42ee18)
+    +
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+      
+ 9:  107291fa !  9:  0bae0a58 fix(sqlconsole): drain cancelled readers and verify buffered changes in one keyed mutation
+    @@ Metadata
+      ## Commit message ##
+         fix(sqlconsole): drain cancelled readers and verify buffered changes in one keyed mutation
+     
+    +    (cherry picked from commit 107291fa1c62967ca0134b189e5db3361d8bfb6f)
+    +
+      ## app/sqlconsole/internal/console/checkout_test.go ##
+     @@ app/sqlconsole/internal/console/checkout_test.go: func TestReaderDrain(t *testing.T) {
+      	_, _ = hold()
+10:  d4f9c9fb ! 10:  27b86f46 fix(sqlconsole): isolate operation lookups and preserve direct permissions across restarts
+    @@ Metadata
+      ## Commit message ##
+         fix(sqlconsole): isolate operation lookups and preserve direct permissions across restarts
+     
+    +    (cherry picked from commit d4f9c9fb04e15a0bacb4db539bf1b6b84544830f)
+    +
+      ## app/sqlconsole/internal/console/audit.go ##
+     @@ app/sqlconsole/internal/console/audit.go: func (s *Service) scope(actor string, t *target) string {
+      	if t == nil {
+069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a  -
+
+1:  9013b95 ! 1:  d77eba4 feat(admin): add permission-scoped SQL console with preview and receipt checks
+    @@ Commit message
+         feat(admin): add permission-scoped SQL console with preview and receipt checks
+     
+         (cherry picked from commit 89dbd85690eec15aed6691a7d4d544cde573b1f7)
+    +    (cherry picked from commit 9013b9505725345cdd650a09527ca51fbd24d5a3)
+     
+      ## package-lock.json ##
+     @@
+2:  71dcf72 ! 2:  dd67624 fix(admin): keep uncertain SQL writes pending after audit failures
+    @@ Commit message
+         fix(admin): keep uncertain SQL writes pending after audit failures
+     
+         (cherry picked from commit c1922bc8d987130f995939c1caa9bfd0b813d6d3)
+    +    (cherry picked from commit 71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb)
+     
+      ## scripts/sql-console.browser.mjs ##
+     @@ scripts/sql-console.browser.mjs: async function scenario(id, run) {
+4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865  -

@@ -1,0 +1,116 @@
+QuantLab prepare-release f3ab2c28c5dfd3d7acb4776d3aab1275090fff5f4fcef3c81081ce920f631822
+QuantLab production a6744c4a3189d6fd582a6afe063cfa14e5ec51a6fce2f37726ae03cfea37b8be
+QuantLab-FE prepare-release 3ca23de5e0f6ca008c535aa9dfc346a1c5180e6bb40c56a5e5c8a13ff1b6137f
+QuantLab-FE production 005bd15f624d479c341001845fe7c861b9d1749eb0657c801163b3b8f27fde56
+LOCKED
+2026-12-30T22:33:05+08:00
+/opt/quantlab/bin/gateway: OK
+/opt/quantlab/bin/user: OK
+/opt/quantlab/bin/market: OK
+/etc/nginx/conf.d/quantlab.conf: OK
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+live_baseline_verified
+BASE_OK
+/Users/agoxq/Documents/Project/QuantLab old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=b95e7d911dce5a107230235fe517467df36ac81b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+/Users/agoxq/Documents/Project/QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=dd67624d700c62cc665c360f60bd5bc19294ddf5 reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+/Users/agoxq/.devflow/worktrees/ql-sql-1230-market/QuantLab old=0add5fac1b8d53e079023f3e52d281ad8282930b dev=0add5fac1b8d53e079023f3e52d281ad8282930b candidate=b95e7d911dce5a107230235fe517467df36ac81b reviewed=0add5fac1b8d53e079023f3e52d281ad8282930b
+/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab-FE old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=dd67624d700c62cc665c360f60bd5bc19294ddf5 reviewed=926455abf8874c4606466f4b774c7cb6608ce57d
+QuantLab prepare-release f3ab2c28c5dfd3d7acb4776d3aab1275090fff5f4fcef3c81081ce920f631822
+QuantLab production a6744c4a3189d6fd582a6afe063cfa14e5ec51a6fce2f37726ae03cfea37b8be
+QuantLab-FE prepare-release 3ca23de5e0f6ca008c535aa9dfc346a1c5180e6bb40c56a5e5c8a13ff1b6137f
+QuantLab-FE production 005bd15f624d479c341001845fe7c861b9d1749eb0657c801163b3b8f27fde56
+2026-12-30T22:33:06+08:00
+jobs/dispatch/previews|0|0|0
+worker/configured/active|1|2|0
+connections/waits/over60|27|0|0
+mcp|0
+2026-12-30T22:33:24+08:00
+jobs/dispatch/previews|0|0|0
+worker/configured/active|1|2|0
+connections/waits/over60|27|0|0
+mcp|0
+2026-12-30T22:33:43+08:00
+jobs/dispatch/previews|0|0|0
+worker/configured/active|1|2|0
+connections/waits/over60|27|0|0
+mcp|0
+2026-12-30T22:34:01+08:00
+jobs/dispatch/previews|0|0|0
+worker/configured/active|1|2|0
+connections/waits/over60|27|0|0
+mcp|0
+2026-12-30T22:34:19+08:00
+jobs/dispatch/previews|0|0|0
+worker/configured/active|1|2|0
+connections/waits/over60|27|0|0
+mcp|0
+2026-12-30T22:34:19+08:00 idle samples only
+No execution authorization. Verify maintenance, locks and recovery separately.
+2026-12-30T22:34:19+08:00
+LEASE_OK
+/opt/quantlab/bin/gateway: OK
+/opt/quantlab/bin/user: OK
+/opt/quantlab/bin/market: OK
+/etc/nginx/conf.d/quantlab.conf: OK
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+live_baseline_verified
+2026-12-30T22:34:20+08:00
+REVALIDATED
+PREVIOUS
+CHECKPOINT_02
+ORIGINAL_77
+{"action": "verify", "archive_digest": "b47977a991d3998f0d8a3e481176cce8dbe172932f3f1db3aca0e9501bc103fc", "authenticated_readback": true, "baseline_digest": "4f9650ccedf976a642667158738f8d84da2a9c98657d0c05719300f93772b68d", "batch": "sql-b95e7d9-dd67624-01", "business_data": false, "checked_locks": true, "live_comparison": false, "manifest_digest": "a359327ccb46f6b90b04afe286e5af06f65baa1cb3963d995595c6a02f257826", "members": 1528, "restore_performed": false, "source": "904c19f7ebf3915a8f1e44884301476c7650907774c0b51f422c9e1b16d9ee60"}
+VERIFIED_ARCHIVE
+{"batch": "sql-b95e7d9-dd67624-01", "archive": "b47977a991d3998f0d8a3e481176cce8dbe172932f3f1db3aca0e9501bc103fc", "manifest": "a359327ccb46f6b90b04afe286e5af06f65baa1cb3963d995595c6a02f257826", "verified": true, "initialized": ["ql_console_control", "quantlab_backtest", "quantlab_community", "quantlab_formula", "quantlab_market_data", "quantlab_mcp", "quantlab_notification", "quantlab_platform", "quantlab_portfolio", "quantlab_strategy", "quantlab_training", "quantlab_user"], "unchanged_business_databases": 0, "no_login_roles": 19, "separate_edge_and_twelve_grant_checks_required": true}
+RECHECKED
+. dev=64514 inode=145656 owner=0 mode=700
+STAGING
+TRANSFER_VERIFIED
+2026-12-30T22:34:32+08:00 continuation sql-b95e7d9-dd67624-03 of sql-b95e7d9-dd67624-01
+2026-12-30T22:34:32+08:00 smoke old
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS RPC services, MCP, nginx, health, dashboard
+PASS public web and deep links stock-directory-921a0dd1-2958332f-03-rollback 4 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+2026-12-30T22:34:33+08:00 pg check
+{"action": "check", "batch": "sql-b95e7d9-dd67624-01", "scope": "bab26036ccabc69a0ddec817ad1b913d66d5fdebf438d0ca3035da565b9ad8d5", "ok": true, "write_databases": 6, "endpoint": "ql-sql-primary", "executor": "172.31.253.3"}
+2026-12-30T22:34:36+08:00 gateway preflight
+{"action": "preflight", "batch": "sql-b95e7d9-dd67624-01", "result": {"gateway": "7f2a0ac43e85403a02126348347a2457e33b72f23359b4b8b4277d6b5e1532b0", "package": "7862771125f5e0e439d2ca3933248d8ea59342b88e34cf99d9959616ec1990be"}}
+2026-12-30T22:34:40+08:00 ready
+ready
+2026-12-30T22:34:42+08:00 verify
+starting 16-verify-ql_console_control-check.sql
+starting 18-verify-quantlab_backtest-check.sql
+starting 20-verify-quantlab_community-check.sql
+starting 22-verify-quantlab_formula-check.sql
+starting narrow-24-verify-quantlab_market_data-check.sql
+starting 26-verify-quantlab_mcp-check.sql
+starting 28-verify-quantlab_notification-check.sql
+starting 30-verify-quantlab_platform-check.sql
+starting 32-verify-quantlab_portfolio-check.sql
+starting 34-verify-quantlab_strategy-check.sql
+starting 36-verify-quantlab_training-check.sql
+starting 38-verify-quantlab_user-check.sql
+verified verify 12
+2026-12-30T22:34:47+08:00 targets
+capturing and authenticating 5234982912 bytes of relations
+backup complete 34eaf81fb5f4812d4b4a6de974716e0d0a3803209c64545db3f271c02ac825db {'batch': 'targets-sql-b95e7d9-dd67624-03', 'archive_digest': 'a6d2ef039bcf2a067f6108a7f913e9a29a3d3452a3f2102a2ffdc09630436f4c', 'databases': 7, 'business_tables': 38, 'verified': True, 'snapshot': 'per-database', 'restore_performed': False}
+2026-12-30T22:35:57+08:00 ready
+ready
+2026-12-30T22:36:00+08:00 cold
+STOP cold Refused image mismatch
+2026-12-30T22:36:05+08:00 STOP line=11
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/guard-03.py", line 160, in <module>
+    handoff(sys.argv[1])
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/guard-03.py", line 131, in handoff
+    rollout()
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/guard-03.py", line 153, in rollout
+    receive('RELEASE_CHECKED')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/guard-03.py", line 98, in receive
+    require(line,'remote stopped, inspect receipt before any retry')
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/guard-03.py", line 56, in require
+    if not ok:raise RuntimeError(label)
+RuntimeError: remote stopped, inspect receipt before any retry

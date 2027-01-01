@@ -1,0 +1,143 @@
+go test -v -count=10 -run ^Test(PressureRecovery|DelayedCancelReleasesReader|CancelledReaderReleasesTable|TargetCheckout|TargetPoolBudget|ReaderDrain)$ ./internal/console
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.63s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 319.271208ms, lock gone by 323.011875ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.19s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.33s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.27s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.63s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 40.646459ms, lock gone by 41.811084ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.36s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.48s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 324.668625ms, lock gone by 326.136084ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.24s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.39s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.43s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.88s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 64.674125ms, lock gone by 66.698959ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.56s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.43s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 323.649167ms, lock gone by 327.861917ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.25s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.42s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.29s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.87s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 135.830417ms, lock gone by 138.351042ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.69s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.64s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 405.654958ms, lock gone by 410.653375ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.33s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.29s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.49s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.97s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 79.047667ms, lock gone by 81.318792ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.59s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.55s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 331.238667ms, lock gone by 333.649334ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.22s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.55s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.56s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.68s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 86.898417ms, lock gone by 88.181167ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.45s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.61s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 324.191292ms, lock gone by 326.766833ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.28s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.31s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.59s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.93s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 80.866291ms, lock gone by 82.166666ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.52s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.52s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 327.896292ms, lock gone by 330.991417ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.24s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.54s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.45s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.84s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 52.614542ms, lock gone by 55.290542ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.54s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.55s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 335.293375ms, lock gone by 337.043833ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.24s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.34s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.31s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.76s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 96.091ms, lock gone by 98.923667ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.54s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.56s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 328.143458ms, lock gone by 330.401083ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.27s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.38s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.27s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.74s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 78.930667ms, lock gone by 80.318625ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.49s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (0.58s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 365.194667ms, lock gone by 367.258084ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.31s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (0.35s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.29s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.78s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 82.126792ms, lock gone by 83.799834ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.59s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	39.865s

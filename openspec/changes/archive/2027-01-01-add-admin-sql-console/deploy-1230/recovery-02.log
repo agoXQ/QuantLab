@@ -1,0 +1,41 @@
+2026-12-30T22:29:47+08:00
+64514 145656 700 0:0
+2026-12-30T22:28:08+08:00 continuation sql-b95e7d9-dd67624-02 of sql-b95e7d9-dd67624-01
+2026-12-30T22:28:08+08:00 smoke old
+2026-12-30T22:28:08+08:00 pg check
+2026-12-30T22:28:11+08:00 gateway preflight
+2026-12-30T22:28:15+08:00 ready
+2026-12-30T22:28:18+08:00 initial
+2026-12-30T22:28:24+08:00 verify
+2026-12-30T22:28:28+08:00 targets
+2026-12-30T22:29:21+08:00 STOP line=11
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b  /var/www/quantlab/current/index.html
+active
+active
+active
+true 1
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 39931981824 30796722176  57% /
+roles|19|0
+pending|0
+revision|
+on|0|2026-12-28 06:07:57.951184+00
+long or blocked|0
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS RPC services, MCP, nginx, health, dashboard
+PASS public web and deep links stock-directory-921a0dd1-2958332f-03-rollback 4 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+-rw------- 1 root root   32 Dec 30 22:29 /opt/quantlab/backups/targets-sql-b95e7d9-dd67624-01/auth
+-rw------- 1 root root 3712 Dec 30 22:29 /opt/quantlab/backups/targets-sql-b95e7d9-dd67624-01/index.enc
+2026-12-30T22:29:49+08:00
+2026-12-30T22:30:25+08:00
+backup-console.py: OK
+plan.json: OK
+targets-02.py: OK
+authenticated-index b72b039d036d4efe552d7bab953234963d2e2afe55cbb4346f75d59f3b5e77e1 grant-check 5234982912 relations
+reproduced archive table identity changed
+replay_pack excluded: market archive exact tables, rows, OIDs and sequences passed
+2026-12-30T22:30:27+08:00

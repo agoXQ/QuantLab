@@ -1,0 +1,12 @@
+2026-12-30T22:32:28+08:00
+LOCKED
+2026-12-30T22:32:28+08:00
+/opt/quantlab/bin/gateway: OK
+/opt/quantlab/bin/user: OK
+/opt/quantlab/bin/market: OK
+/etc/nginx/conf.d/quantlab.conf: OK
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+live_baseline_verified
+{"batch": "sql-b95e7d9-dd67624-01", "archive": "b47977a991d3998f0d8a3e481176cce8dbe172932f3f1db3aca0e9501bc103fc", "manifest": "a359327ccb46f6b90b04afe286e5af06f65baa1cb3963d995595c6a02f257826", "verified": true, "initialized": ["ql_console_control", "quantlab_backtest", "quantlab_community", "quantlab_formula", "quantlab_market_data", "quantlab_mcp", "quantlab_notification", "quantlab_platform", "quantlab_portfolio", "quantlab_strategy", "quantlab_training", "quantlab_user"], "unchanged_business_databases": 0, "no_login_roles": 19, "separate_edge_and_twelve_grant_checks_required": true}
+2026-12-30T22:32:41+08:00

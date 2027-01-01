@@ -1,0 +1,28 @@
+=== RUN   TestReleaseGuestProbe
+=== RUN   TestReleaseGuestProbe/false
+2027/01/01 14:38:16 [sql-console] request_id=8bf0e07c-be6d-47dc-8121-e09af87b7c83 action=access status=200 elapsed=42.208µs
+2027/01/01 14:38:16 [sql-console] request_id=f09c7089-049d-409c-90ef-93527575d1b4 action=open status=403 elapsed=12.75µs
+2027/01/01 14:38:16 [sql-console] request_id=451c6bd0-f183-4e45-bf8d-b8e2f4500a65 action=query status=403 elapsed=8.417µs
+2027/01/01 14:38:16 [sql-console] request_id=a8e670f2-8c5e-4492-b422-767a2e096749 action=preview status=403 elapsed=4.708µs
+2027/01/01 14:38:16 [sql-console] request_id=714026d9-dae8-48a9-afbc-6ff35358029f action=confirm status=403 elapsed=5.625µs
+    guest_release_test.go:17: PASS HTTP, anonymous, cache, POST, flag False
+        [('access', False, 200), ('open', False, 403), ('query', False, 403), ('preview', False, 403), ('confirm', False, 403)]
+        
+=== RUN   TestReleaseGuestProbe/true
+2027/01/01 14:38:17 [sql-console] request_id=68241ac4-67d8-4737-8fdf-5d39e6b8cef8 action=access status=401 elapsed=35.459µs
+2027/01/01 14:38:17 [sql-console] request_id=e5181429-0315-44c2-8d6a-08cb3103c578 action=open status=401 elapsed=16.917µs
+2027/01/01 14:38:17 [sql-console] request_id=209b9e19-7e31-4a8a-8e1d-4ff8582a5435 action=query status=403 elapsed=5.416µs
+    guest_release_test.go:17: exit status 1 Traceback (most recent call last):
+          File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/loopback.py", line 22, in <module>
+            access(enabled=='true')
+          File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/smoke.py", line 55, in access
+            _,body=get('/api/v1/admin/sql/'+op,401 if enabled else 403,True,True)
+          File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/loopback.py", line 18, in get
+            assert r.code==code,(path,session,r.code,code)
+        AssertionError: ('/api/v1/admin/sql/query', False, 403, 401)
+--- FAIL: TestReleaseGuestProbe (0.37s)
+    --- PASS: TestReleaseGuestProbe/false (0.21s)
+    --- FAIL: TestReleaseGuestProbe/true (0.16s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/gateway	1.075s
+FAIL

@@ -1,0 +1,83 @@
+{
+  "pg": {
+    "pass": 69,
+    "skip": [
+      "TestSQLPressure"
+    ],
+    "subpass": 25
+  },
+  "acceptance": {
+    "pass": 7,
+    "skip": [],
+    "subpass": 33
+  },
+  "race": {
+    "pass": 69,
+    "skip": [
+      "TestSQLPressure"
+    ],
+    "subpass": 25
+  },
+  "recovery": {
+    "pass": 60,
+    "skip": [],
+    "subpass": 0
+  },
+  "d8": {
+    "pass": 5,
+    "skip": [],
+    "subpass": 29
+  },
+  "browser": {
+    "pass": 2,
+    "skip": [],
+    "subpass": 0
+  },
+  "state": {
+    "pass": 5,
+    "skip": [],
+    "subpass": 10
+  },
+  "reply": {
+    "pass": 5,
+    "skip": [],
+    "subpass": 30
+  },
+  "disabled": {
+    "pass": 1,
+    "skip": [],
+    "subpass": 0
+  },
+  "rollback": {
+    "pass": 10,
+    "skip": [],
+    "subpass": 0
+  },
+  "be-gateway": {
+    "pass": 71,
+    "skip": [
+      "TestBreadthBrowser",
+      "TestChartWindowHTTP",
+      "TestForwardHTTP",
+      "TestPatternHTTPFixture",
+      "TestPostgres_UserCRUD",
+      "TestPostgres_FollowFlow"
+    ],
+    "subpass": 41
+  },
+  "be-extra-pg": {
+    "pass": 3,
+    "skip": [],
+    "subpass": 0
+  },
+  "be-dual": {
+    "pass": 1,
+    "skip": [],
+    "subpass": 9
+  },
+  "be-boundary": {
+    "pass": 1,
+    "skip": [],
+    "subpass": 14
+  }
+}

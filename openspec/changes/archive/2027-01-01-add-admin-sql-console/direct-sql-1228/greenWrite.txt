@@ -1,0 +1,23 @@
+exit 0
+=== RUN   TestPreview
+--- PASS: TestPreview (1.26s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.81s)
+=== RUN   TestCatalogWorkQueries
+--- PASS: TestCatalogWorkQueries (0.53s)
+=== RUN   TestCatalogWorkWrite
+--- PASS: TestCatalogWorkWrite (0.78s)
+=== RUN   TestCatalogWorkAmbiguity
+--- PASS: TestCatalogWorkAmbiguity (0.63s)
+=== RUN   TestCatalogWorkRecheck
+--- PASS: TestCatalogWorkRecheck (0.67s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.31s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.54s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (0.99s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.64s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	7.769s

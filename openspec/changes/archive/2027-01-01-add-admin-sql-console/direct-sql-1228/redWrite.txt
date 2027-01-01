@@ -1,0 +1,11 @@
+exit 1
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.71s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.62s)
+=== RUN   TestDirectNativeWrites
+    direct_test.go:121: preview want 200 got 403 {"code":403,"message":"操作未完成，请核对操作状态","reason":"DENIED","request_id":"e093306c-2e3a-445f-80ed-e7c5ff1e59df"}
+--- FAIL: TestDirectNativeWrites (0.63s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	2.532s
+FAIL

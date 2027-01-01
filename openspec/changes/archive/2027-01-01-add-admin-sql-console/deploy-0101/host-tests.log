@@ -1,0 +1,31 @@
+test_archived_manifest_and_candidate (__main__.Package) ... ok
+test_collision_or_missing_non_asset (__main__.Package) ... ok
+test_unsafe_names (__main__.Package) ... ok
+test_foreign_content_blocks_switch (__main__.SimulatedSwitch) ... ok
+test_link_drift_blocks_rollback (__main__.SimulatedSwitch) ... ok
+test_lost_lock_at_commit (__main__.SimulatedSwitch) ... ok
+test_manifest_authentication (__main__.SimulatedSwitch) ... ok
+test_switch_and_restore (__main__.SimulatedSwitch) ... ok
+test_symlink_and_hardlink_refused (__main__.SimulatedSwitch) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.065s
+
+OK
+test_disabled_enable_close_revert (__main__.Controller) ... ok
+test_authentication_before_decryption (__main__.Release) ... ok
+test_journal_uses_same_pair_backup_and_package (__main__.Release) ... ok
+test_only_gateway_site_and_unit (__main__.Release) ... ok
+test_precise_restarts (__main__.Release) ... ok
+test_closed_then_open_then_close (__main__.Rollback) ... ok
+test_foreign_change_including_permissions_stops (__main__.Rollback) ... ok
+test_partial_changes_can_only_revert (__main__.Rollback) ... ok
+test_forward_and_mcp_only (__main__.Settings) ... ok
+test_legacy_setting_or_rpc_rotation_changes_fingerprint (__main__.Settings) ... ok
+test_unsafe_environment (__main__.Settings) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.014s
+
+OK
+PASS source pin, arguments, cipher roundtrip, dry run, disk guard, one-shot creation, verify, compare, tamper

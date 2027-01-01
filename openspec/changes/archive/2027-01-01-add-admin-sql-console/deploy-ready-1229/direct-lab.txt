@@ -1,0 +1,17 @@
+Isolated gateway fixture with accepted executor sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1
+Verified read-only primary witness and restricted grants
+Verified PG16 monitor slow event and timeout log policy
+Verified phase: peer
+Verified phase: closed
+Verified phase: reader
+Read-only cold start: 11 direct targets, no write credential, ID 2 rejected
+Verified phase: reader
+Verified phase: second
+Verified phase: write
+Verified phase: revoked
+Verified phase: closed
+Verified phase: reader
+Verified pending operation resolution with writes disabled
+Verified phase: offline
+Verified phase: disabled
+Verified sanitized proxy, gateway, executor, control DB, PG and monitor outputs

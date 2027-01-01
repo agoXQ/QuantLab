@@ -1,0 +1,58 @@
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 137.32425ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (4.60s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 43.430125ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (2.99s)
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 72.256083ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (2.95s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 39.850417ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (2.68s)
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 37.289084ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (2.92s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 109.826ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (3.67s)
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 54.543792ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (3.43s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 110.544125ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (4.26s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	28.201s

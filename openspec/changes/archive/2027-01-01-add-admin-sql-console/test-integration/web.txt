@@ -1,0 +1,2665 @@
+=== fe-afterbuild-src.log · original SHA-256 6577498c29066570fe30024a0f53cade70b3e426b6518dad97b882fb8de2ca21 ===
+.agents/skills/devflow-coding/SKILL.md: OK
+.agents/skills/devflow-coding/agents/openai.yaml: OK
+.agents/skills/devflow-coding/references/guide.md: OK
+.agents/skills/devflow-coding/scripts/isolation.py: OK
+.agents/skills/devflow-deploy/SKILL.md: OK
+.agents/skills/devflow-deploy/agents/openai.yaml: OK
+.agents/skills/devflow-deploy/references/guide.md: OK
+.agents/skills/devflow-prd/SKILL.md: OK
+.agents/skills/devflow-prd/agents/openai.yaml: OK
+.agents/skills/devflow-prd/references/guide.md: OK
+.agents/skills/devflow-td/SKILL.md: OK
+.agents/skills/devflow-td/agents/openai.yaml: OK
+.agents/skills/devflow-td/references/guide.md: OK
+.agents/skills/devflow-test/SKILL.md: OK
+.agents/skills/devflow-test/agents/openai.yaml: OK
+.agents/skills/devflow-test/references/guide.md: OK
+.devflow/config.yaml: OK
+.devflow/lock.yaml: OK
+.devflow/requirements.txt: OK
+.devflow/skills/deploy/SKILL.md: OK
+.devflow/skills/deploy/agents/openai.yaml: OK
+.devflow/skills/deploy/scripts/check-baseline.sh: OK
+.devflow/skills/deploy/scripts/test-baseline.sh: OK
+.env.production: OK
+.gitignore: OK
+AGENTS.md: OK
+FLOW.md: OK
+api/ai/v1/ai.proto: OK
+api/backtest/v1/backtest.proto: OK
+api/billing/v1/billing.proto: OK
+api/common/v1/common.pb.go: OK
+api/common/v1/common.proto: OK
+api/community/v1/community.proto: OK
+api/formula/v1/formula.pb.go: OK
+api/formula/v1/formula.proto: OK
+api/formula/v1/formula_grpc.pb.go: OK
+api/market/v1/market.proto: OK
+api/notification/v1/notification.proto: OK
+api/portfolio/v1/portfolio.proto: OK
+api/ranking/v1/ranking.proto: OK
+api/strategy/v1/strategy.proto: OK
+api/user/v1/user.proto: OK
+demo/notes/README.md: OK
+demo/notes/favicon.svg: OK
+demo/notes/index.html: OK
+demo/notes/styles.css: OK
+deploy/forward-history.mjs: OK
+deploy/forward-history.sql: OK
+deploy/forward-release.md: OK
+deploy/forward-smoke.mjs: OK
+deploy/sync-web.sh: OK
+deploy/verify-web.sh: OK
+doc/.DS_Store: OK
+doc/API/QuantLab API Specification v1.0.md: OK
+doc/DDD/QuantLab Billing Event Specification v1.0.md: OK
+doc/DDD/QuantLab Domain Model v1.0.md: OK
+doc/DDD/QuantLab Event Specification v1.0.md: OK
+doc/DDD/QuantLab Monetization Model v1.0.md: OK
+doc/DDD/QuantLab 顶层领域划分.md: OK
+doc/Deployment/QuantLab Deployment Architecture v1.0.md: OK
+doc/PRD/QuantLab AI Service PRD.md: OK
+doc/PRD/QuantLab Account & Settings PRD.md: OK
+doc/PRD/QuantLab Backtest Engine PRD.md: OK
+doc/PRD/QuantLab Backtest UI PRD.md: OK
+doc/PRD/QuantLab Billing Service PRD.md: OK
+doc/PRD/QuantLab Community Service PRD.md: OK
+doc/PRD/QuantLab Formula Screener PRD.md: OK
+doc/PRD/QuantLab Formula Workshop PRD.md: OK
+doc/PRD/QuantLab Formula-Engine PRD.md: OK
+doc/PRD/QuantLab Market Data Service PRD.md: OK
+doc/PRD/QuantLab Notification Service PRD.md: OK
+doc/PRD/QuantLab Platform Shell PRD.md: OK
+doc/PRD/QuantLab Portfolio Service PRD.md: OK
+doc/PRD/QuantLab Portfolio UI PRD.md: OK
+doc/PRD/QuantLab Ranking Service PRD.md: OK
+doc/PRD/QuantLab Strategy DSL Specification.md: OK
+doc/PRD/QuantLab Strategy Editor PRD.md: OK
+doc/PRD/QuantLab Strategy-Service PRD.md: OK
+doc/PRD/QuantLab User Service PRD.md: OK
+doc/PRD/QuantLab 平台PRD.md: OK
+doc/Permission Model/QuantLab Permission Model v1.0.md: OK
+doc/RoadMap/QuantLab MVP Roadmap v1.0.md: OK
+doc/Standard/QuantLab API Design Standard v1.0.md: OK
+doc/Standard/QuantLab Architecture Governance Standard v1.0.md: OK
+doc/Standard/QuantLab Database Design Standard v1.0.md: OK
+doc/Standard/QuantLab Engineering Development Standard v1.0.md: OK
+doc/Standard/QuantLab Frontend Development Standard v1.0.md: OK
+doc/TD/QuantLab AI Service TD.md: OK
+doc/TD/QuantLab Account & Settings TD.md: OK
+doc/TD/QuantLab Backtest Engine TD.md: OK
+doc/TD/QuantLab Backtest UI TD.md: OK
+doc/TD/QuantLab Billing Service TD.md: OK
+doc/TD/QuantLab Community Service TD.md: OK
+doc/TD/QuantLab Formula Engine TD.md: OK
+doc/TD/QuantLab Formula Workshop TD.md: OK
+doc/TD/QuantLab Market Data Service TD.md: OK
+doc/TD/QuantLab Notification Service TD.md: OK
+doc/TD/QuantLab Platform Shell TD.md: OK
+doc/TD/QuantLab Portfolio Service TD.md: OK
+doc/TD/QuantLab Portfolio UI TD.md: OK
+doc/TD/QuantLab Ranking Service TD.md: OK
+doc/TD/QuantLab Strategy Editor TD.md: OK
+doc/TD/QuantLab Strategy Service TD.md: OK
+doc/TD/QuantLab User Service TD.md: OK
+eslint.config.mjs: OK
+index.html: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/.openspec.yaml: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/archive-seals.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/coding.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/design.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/gates.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/isolation.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/prd.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/proposal.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/release.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/review.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/specs/screener-navigation/spec.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/tasks.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/test-report.md: OK
+openspec/schemas/devflow/schema.yaml: OK
+openspec/schemas/devflow/templates/coding.md: OK
+openspec/schemas/devflow/templates/deploy.md: OK
+openspec/schemas/devflow/templates/design.md: OK
+openspec/schemas/devflow/templates/prd.md: OK
+openspec/schemas/devflow/templates/proposal.md: OK
+openspec/schemas/devflow/templates/specs.md: OK
+openspec/schemas/devflow/templates/tasks.md: OK
+openspec/schemas/devflow/templates/test.md: OK
+openspec/specs/screener-navigation/spec.md: OK
+package-lock.json: OK
+package.json: OK
+public/QuantLab_logo.jpg: OK
+public/favicon.svg: OK
+public/icons.svg: OK
+public/skills/1.0.0-rc.1/SHA256SUMS: OK
+public/skills/1.0.0-rc.1/manifest.json: OK
+public/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+public/skills/1.0.0-rc.2/SHA256SUMS: OK
+public/skills/1.0.0-rc.2/manifest.json: OK
+public/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+public/skills/releases.json: OK
+review-template.md: OK
+scripts/breadth.browser.mjs: OK
+scripts/chart-fixture.jsx: OK
+scripts/chart-status.browser.mjs: OK
+scripts/chart.browser.mjs: OK
+scripts/chart.test.mjs: OK
+scripts/comparison.test.mjs: OK
+scripts/deletion.browser.mjs: OK
+scripts/devflow.py: OK
+scripts/diagnostics.browser.mjs: OK
+scripts/diagnostics.test.mjs: OK
+scripts/formula-availability.test.mjs: OK
+scripts/formula-dsl.browser.mjs: OK
+scripts/formula-e2e.browser.mjs: OK
+scripts/formula-mixed-profile.browser.mjs: OK
+scripts/formula-profile.browser.mjs: OK
+scripts/formula-replay.browser.mjs: OK
+scripts/forward-config.test.mjs: OK
+scripts/forward-history.test.mjs: OK
+scripts/forward-live.browser.mjs: OK
+scripts/forward-web.test.mjs: OK
+scripts/forward.browser.mjs: OK
+scripts/grafana.browser.mjs: OK
+scripts/http-local.browser.mjs: OK
+scripts/installer.py: OK
+scripts/isolation.py: OK
+scripts/mcp.browser.mjs: OK
+scripts/mcp.save.mjs: OK
+scripts/mcp.test.mjs: OK
+scripts/mobile-pane.test.mjs: OK
+scripts/ops.browser.mjs: OK
+scripts/ops.integration.mjs: OK
+scripts/pattern-browser.mjs: OK
+scripts/pattern-budget.mjs: OK
+scripts/pattern.test.mjs: OK
+scripts/performance.browser.mjs: OK
+scripts/quote-layout.browser.mjs: OK
+scripts/report-metrics.test.mjs: OK
+scripts/research-acceptance.browser.mjs: OK
+scripts/research-fixture.browser.mjs: OK
+scripts/research.browser.mjs: OK
+scripts/research.test.mjs: OK
+scripts/scheduling.browser.mjs: OK
+scripts/scheduling.test.mjs: OK
+scripts/screen-date.browser.mjs: OK
+scripts/screen-navigation.test.mjs: OK
+scripts/screen-return.browser.mjs: OK
+scripts/settlement.test.mjs: OK
+scripts/sql-console.browser.mjs: OK
+scripts/stock-sidebar.browser.mjs: OK
+scripts/stock-sidebar.test.mjs: OK
+scripts/studio.browser.mjs: OK
+scripts/training-model.test.mjs: OK
+scripts/training-workspace.browser.cjs: OK
+scripts/unified.browser.mjs: OK
+scripts/unified.test.mjs: OK
+scripts/workbench.browser.mjs: OK
+scripts/workbench.test.mjs: OK
+src/App.tsx: OK
+src/api/backtest.ts: OK
+src/api/breadth.ts: OK
+src/api/client.ts: OK
+src/api/community.ts: OK
+src/api/dashboard.ts: OK
+src/api/formula.ts: OK
+src/api/market.ts: OK
+src/api/marketDashboard.ts: OK
+src/api/mcp.ts: OK
+src/api/portfolio.ts: OK
+src/api/ranking.ts: OK
+src/api/research.ts: OK
+src/api/researchHub.ts: OK
+src/api/strategy.ts: OK
+src/api/training.ts: OK
+src/api/user.ts: OK
+src/assets/hero.png: OK
+src/assets/vite.svg: OK
+src/components/AppLayout.tsx: OK
+src/components/BrandIcon.tsx: OK
+src/components/BreadthTrend.tsx: OK
+src/components/ChartWorkspace.tsx: OK
+src/components/CommunityPublishModal.tsx: OK
+src/components/DslReferencePanel.tsx: OK
+src/components/EquityChart.tsx: OK
+src/components/ErrorBoundary.tsx: OK
+src/components/FormulaDataNotices.tsx: OK
+src/components/FormulaEditor.tsx: OK
+src/components/FormulaExplainPanel.tsx: OK
+src/components/LessonCards.tsx: OK
+src/components/MarketBreadth.tsx: OK
+src/components/MarketHeatmap.tsx: OK
+src/components/MetricCard.tsx: OK
+src/components/MetricValue.tsx: OK
+src/components/MobileSection.tsx: OK
+src/components/PatternScreen.tsx: OK
+src/components/PublicLayout.tsx: OK
+src/components/ResponsiveStatistic.tsx: OK
+src/components/RouteButton.tsx: OK
+src/components/StockIntradayDialog.tsx: OK
+src/components/StockPrediction.tsx: OK
+src/components/StockQuotePanel.tsx: OK
+src/components/StrategySignals.tsx: OK
+src/components/TrainingIndicatorChart.tsx: OK
+src/components/TrainingKLineChart.tsx: OK
+src/components/chartWorkspace.css: OK
+src/components/marketBreadth.css: OK
+src/components/patternScreen.css: OK
+src/components/public.css: OK
+src/components/singlePane.ts: OK
+src/components/stockQuotePanel.css: OK
+src/components/trainingIndicatorChart.css: OK
+src/components/useChartContext.ts: OK
+src/dsl/availability.ts: OK
+src/dsl/categories.ts: OK
+src/dsl/completion.ts: OK
+src/dsl/language.ts: OK
+src/dsl/numberedFunctions.ts: OK
+src/dsl/profile.ts: OK
+src/dsl/ruleTypes.ts: OK
+src/features/forward/Forward.tsx: OK
+src/features/forward/api.ts: OK
+src/features/forward/forward.css: OK
+src/features/mcp/AccessPage.tsx: OK
+src/features/mcp/Authorize.tsx: OK
+src/features/mcp/Confirm.tsx: OK
+src/features/mcp/DailyQuotaCard.tsx: OK
+src/features/mcp/Guide.tsx: OK
+src/features/mcp/QuotaAdmin.tsx: OK
+src/features/mcp/Settings.tsx: OK
+src/features/mcp/VersionReview.tsx: OK
+src/features/mcp/access.css: OK
+src/features/mcp/accessLabels.ts: OK
+src/features/mcp/contracts.ts: OK
+src/features/mcp/guide.css: OK
+src/features/mcp/settings.css: OK
+src/features/mcp/useAdminAccess.ts: OK
+src/features/ops/Database.tsx: OK
+src/features/ops/Grafana.tsx: OK
+src/features/ops/Logs.tsx: OK
+src/features/ops/Monitor.tsx: OK
+src/features/ops/api.ts: OK
+src/features/ops/database.css: OK
+src/features/ops/useOverview.ts: OK
+src/features/research/DeleteMenu.tsx: OK
+src/features/research/Metrics.tsx: OK
+src/features/research/RunDialog.tsx: OK
+src/features/research/editor/BacktestDialog.tsx: OK
+src/features/research/editor/NewFormula.tsx: OK
+src/features/research/editor/PolicyPanel.tsx: OK
+src/features/research/editor/Results.tsx: OK
+src/features/research/editor/RuleSlot.tsx: OK
+src/features/research/editor/StudioPanel.tsx: OK
+src/features/research/editor/WorkbenchCurve.tsx: OK
+src/features/research/editor/draftDb.ts: OK
+src/features/research/editor/policy.ts: OK
+src/features/research/editor/saveFlow.ts: OK
+src/features/research/editor/studio.css: OK
+src/features/research/editor/studio.ts: OK
+src/features/research/editor/useDraft.tsx: OK
+src/features/research/editor/workbench.css: OK
+src/features/research/hub.css: OK
+src/features/research/hub.ts: OK
+src/features/research/screening/KLineChart.tsx: OK
+src/features/research/screening/navigation.ts: OK
+src/features/research/screening/session.ts: OK
+src/features/research/screening/useScreen.ts: OK
+src/features/research/screening/useScreenDate.ts: OK
+src/features/research/shared/ResearchActions.tsx: OK
+src/features/research/shared/research.css: OK
+src/features/research/workspace/PersonalResearch.tsx: OK
+src/features/research/workspace/project.ts: OK
+src/features/sqlConsole/ConsolePage.tsx: OK
+src/features/sqlConsole/Editor.tsx: OK
+src/features/sqlConsole/Icon.tsx: OK
+src/features/sqlConsole/Operations.tsx: OK
+src/features/sqlConsole/Results.tsx: OK
+src/features/sqlConsole/Tree.tsx: OK
+src/features/sqlConsole/Workspace.tsx: OK
+src/features/sqlConsole/api.ts: OK
+src/features/sqlConsole/console.css: OK
+src/features/sqlConsole/schema.ts: OK
+src/hooks/useFormulaCatalogue.ts: OK
+src/indicators/stockIndicators.ts: OK
+src/main.tsx: OK
+src/mobile.css: OK
+src/pages/Admin.tsx: OK
+src/pages/BacktestCreate.tsx: OK
+src/pages/BacktestDetail.tsx: OK
+src/pages/Backtests.tsx: OK
+src/pages/Community.tsx: OK
+src/pages/CommunityDetail.tsx: OK
+src/pages/Dashboard.tsx: OK
+src/pages/FormulaSandbox.tsx: OK
+src/pages/FormulaScreener.tsx: OK
+src/pages/FormulaWorkshop.tsx: OK
+src/pages/Learn.tsx: OK
+src/pages/Login.tsx: OK
+src/pages/MarketCenter.tsx: OK
+src/pages/MarketFunds.tsx: OK
+src/pages/NotFound.tsx: OK
+src/pages/PortfolioDetail.tsx: OK
+src/pages/PortfolioEditor.tsx: OK
+src/pages/Portfolios.tsx: OK
+src/pages/Profile.tsx: OK
+src/pages/Rankings.tsx: OK
+src/pages/Settings.tsx: OK
+src/pages/StockBoard.tsx: OK
+src/pages/StockPager.tsx: OK
+src/pages/StrategyDetail.tsx: OK
+src/pages/StrategyEditor.tsx: OK
+src/pages/StrategyList.tsx: OK
+src/pages/TrainingRecordDetail.tsx: OK
+src/pages/TrainingWorkspace.tsx: OK
+src/pages/Trainings.tsx: OK
+src/pages/Welcome.tsx: OK
+src/pages/admin.css: OK
+src/pages/lessonData.ts: OK
+src/pages/marketCenter.css: OK
+src/pages/marketNumberFit.css: OK
+src/pages/stockBoard.css: OK
+src/pages/trainingLimits.ts: OK
+src/pages/trainingSession.ts: OK
+src/pages/trainingWorkspace.css: OK
+src/store/auth.ts: OK
+src/store/formula.ts: OK
+src/store/watchlist.ts: OK
+src/theme/index.ts: OK
+src/types/index.ts: OK
+src/utils/avatar.ts: OK
+src/utils/jobDiagnostic.ts: OK
+src/utils/loginRedirect.ts: OK
+src/utils/maExample.ts: OK
+src/utils/pattern.ts: OK
+src/utils/queueText.ts: OK
+src/utils/replayMigration.ts: OK
+src/utils/stocks.ts: OK
+src/vite-env.d.ts: OK
+tsconfig.json: OK
+tsconfig.node.json: OK
+vite.config.ts: OK
+
+=== fe-aftertest-src.log · original SHA-256 72e1a04990f93479edda277315f0787b8e3a7cdce533945f48a255282bddd0a9 ===
+.agents/skills/devflow-coding/SKILL.md: OK
+.agents/skills/devflow-coding/agents/openai.yaml: OK
+.agents/skills/devflow-coding/references/guide.md: OK
+.agents/skills/devflow-coding/scripts/isolation.py: OK
+.agents/skills/devflow-deploy/SKILL.md: OK
+.agents/skills/devflow-deploy/agents/openai.yaml: OK
+.agents/skills/devflow-deploy/references/guide.md: OK
+.agents/skills/devflow-prd/SKILL.md: OK
+.agents/skills/devflow-prd/agents/openai.yaml: OK
+.agents/skills/devflow-prd/references/guide.md: OK
+.agents/skills/devflow-td/SKILL.md: OK
+.agents/skills/devflow-td/agents/openai.yaml: OK
+.agents/skills/devflow-td/references/guide.md: OK
+.agents/skills/devflow-test/SKILL.md: OK
+.agents/skills/devflow-test/agents/openai.yaml: OK
+.agents/skills/devflow-test/references/guide.md: OK
+.devflow/config.yaml: OK
+.devflow/lock.yaml: OK
+.devflow/requirements.txt: OK
+.devflow/skills/deploy/SKILL.md: OK
+.devflow/skills/deploy/agents/openai.yaml: OK
+.devflow/skills/deploy/scripts/check-baseline.sh: OK
+.devflow/skills/deploy/scripts/test-baseline.sh: OK
+.env.production: OK
+.gitignore: OK
+AGENTS.md: OK
+FLOW.md: OK
+api/ai/v1/ai.proto: OK
+api/backtest/v1/backtest.proto: OK
+api/billing/v1/billing.proto: OK
+api/common/v1/common.pb.go: OK
+api/common/v1/common.proto: OK
+api/community/v1/community.proto: OK
+api/formula/v1/formula.pb.go: OK
+api/formula/v1/formula.proto: OK
+api/formula/v1/formula_grpc.pb.go: OK
+api/market/v1/market.proto: OK
+api/notification/v1/notification.proto: OK
+api/portfolio/v1/portfolio.proto: OK
+api/ranking/v1/ranking.proto: OK
+api/strategy/v1/strategy.proto: OK
+api/user/v1/user.proto: OK
+demo/notes/README.md: OK
+demo/notes/favicon.svg: OK
+demo/notes/index.html: OK
+demo/notes/styles.css: OK
+deploy/forward-history.mjs: OK
+deploy/forward-history.sql: OK
+deploy/forward-release.md: OK
+deploy/forward-smoke.mjs: OK
+deploy/sync-web.sh: OK
+deploy/verify-web.sh: OK
+doc/.DS_Store: OK
+doc/API/QuantLab API Specification v1.0.md: OK
+doc/DDD/QuantLab Billing Event Specification v1.0.md: OK
+doc/DDD/QuantLab Domain Model v1.0.md: OK
+doc/DDD/QuantLab Event Specification v1.0.md: OK
+doc/DDD/QuantLab Monetization Model v1.0.md: OK
+doc/DDD/QuantLab 顶层领域划分.md: OK
+doc/Deployment/QuantLab Deployment Architecture v1.0.md: OK
+doc/PRD/QuantLab AI Service PRD.md: OK
+doc/PRD/QuantLab Account & Settings PRD.md: OK
+doc/PRD/QuantLab Backtest Engine PRD.md: OK
+doc/PRD/QuantLab Backtest UI PRD.md: OK
+doc/PRD/QuantLab Billing Service PRD.md: OK
+doc/PRD/QuantLab Community Service PRD.md: OK
+doc/PRD/QuantLab Formula Screener PRD.md: OK
+doc/PRD/QuantLab Formula Workshop PRD.md: OK
+doc/PRD/QuantLab Formula-Engine PRD.md: OK
+doc/PRD/QuantLab Market Data Service PRD.md: OK
+doc/PRD/QuantLab Notification Service PRD.md: OK
+doc/PRD/QuantLab Platform Shell PRD.md: OK
+doc/PRD/QuantLab Portfolio Service PRD.md: OK
+doc/PRD/QuantLab Portfolio UI PRD.md: OK
+doc/PRD/QuantLab Ranking Service PRD.md: OK
+doc/PRD/QuantLab Strategy DSL Specification.md: OK
+doc/PRD/QuantLab Strategy Editor PRD.md: OK
+doc/PRD/QuantLab Strategy-Service PRD.md: OK
+doc/PRD/QuantLab User Service PRD.md: OK
+doc/PRD/QuantLab 平台PRD.md: OK
+doc/Permission Model/QuantLab Permission Model v1.0.md: OK
+doc/RoadMap/QuantLab MVP Roadmap v1.0.md: OK
+doc/Standard/QuantLab API Design Standard v1.0.md: OK
+doc/Standard/QuantLab Architecture Governance Standard v1.0.md: OK
+doc/Standard/QuantLab Database Design Standard v1.0.md: OK
+doc/Standard/QuantLab Engineering Development Standard v1.0.md: OK
+doc/Standard/QuantLab Frontend Development Standard v1.0.md: OK
+doc/TD/QuantLab AI Service TD.md: OK
+doc/TD/QuantLab Account & Settings TD.md: OK
+doc/TD/QuantLab Backtest Engine TD.md: OK
+doc/TD/QuantLab Backtest UI TD.md: OK
+doc/TD/QuantLab Billing Service TD.md: OK
+doc/TD/QuantLab Community Service TD.md: OK
+doc/TD/QuantLab Formula Engine TD.md: OK
+doc/TD/QuantLab Formula Workshop TD.md: OK
+doc/TD/QuantLab Market Data Service TD.md: OK
+doc/TD/QuantLab Notification Service TD.md: OK
+doc/TD/QuantLab Platform Shell TD.md: OK
+doc/TD/QuantLab Portfolio Service TD.md: OK
+doc/TD/QuantLab Portfolio UI TD.md: OK
+doc/TD/QuantLab Ranking Service TD.md: OK
+doc/TD/QuantLab Strategy Editor TD.md: OK
+doc/TD/QuantLab Strategy Service TD.md: OK
+doc/TD/QuantLab User Service TD.md: OK
+eslint.config.mjs: OK
+index.html: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/.openspec.yaml: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/archive-seals.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/coding.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/design.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/gates.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/isolation.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/prd.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/proposal.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/release.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/review.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/specs/screener-navigation/spec.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/tasks.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/test-report.md: OK
+openspec/schemas/devflow/schema.yaml: OK
+openspec/schemas/devflow/templates/coding.md: OK
+openspec/schemas/devflow/templates/deploy.md: OK
+openspec/schemas/devflow/templates/design.md: OK
+openspec/schemas/devflow/templates/prd.md: OK
+openspec/schemas/devflow/templates/proposal.md: OK
+openspec/schemas/devflow/templates/specs.md: OK
+openspec/schemas/devflow/templates/tasks.md: OK
+openspec/schemas/devflow/templates/test.md: OK
+openspec/specs/screener-navigation/spec.md: OK
+package-lock.json: OK
+package.json: OK
+public/QuantLab_logo.jpg: OK
+public/favicon.svg: OK
+public/icons.svg: OK
+public/skills/1.0.0-rc.1/SHA256SUMS: OK
+public/skills/1.0.0-rc.1/manifest.json: OK
+public/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+public/skills/1.0.0-rc.2/SHA256SUMS: OK
+public/skills/1.0.0-rc.2/manifest.json: OK
+public/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+public/skills/releases.json: OK
+review-template.md: OK
+scripts/breadth.browser.mjs: OK
+scripts/chart-fixture.jsx: OK
+scripts/chart-status.browser.mjs: OK
+scripts/chart.browser.mjs: OK
+scripts/chart.test.mjs: OK
+scripts/comparison.test.mjs: OK
+scripts/deletion.browser.mjs: OK
+scripts/devflow.py: OK
+scripts/diagnostics.browser.mjs: OK
+scripts/diagnostics.test.mjs: OK
+scripts/formula-availability.test.mjs: OK
+scripts/formula-dsl.browser.mjs: OK
+scripts/formula-e2e.browser.mjs: OK
+scripts/formula-mixed-profile.browser.mjs: OK
+scripts/formula-profile.browser.mjs: OK
+scripts/formula-replay.browser.mjs: OK
+scripts/forward-config.test.mjs: OK
+scripts/forward-history.test.mjs: OK
+scripts/forward-live.browser.mjs: OK
+scripts/forward-web.test.mjs: OK
+scripts/forward.browser.mjs: OK
+scripts/grafana.browser.mjs: OK
+scripts/http-local.browser.mjs: OK
+scripts/installer.py: OK
+scripts/isolation.py: OK
+scripts/mcp.browser.mjs: OK
+scripts/mcp.save.mjs: OK
+scripts/mcp.test.mjs: OK
+scripts/mobile-pane.test.mjs: OK
+scripts/ops.browser.mjs: OK
+scripts/ops.integration.mjs: OK
+scripts/pattern-browser.mjs: OK
+scripts/pattern-budget.mjs: OK
+scripts/pattern.test.mjs: OK
+scripts/performance.browser.mjs: OK
+scripts/quote-layout.browser.mjs: OK
+scripts/report-metrics.test.mjs: OK
+scripts/research-acceptance.browser.mjs: OK
+scripts/research-fixture.browser.mjs: OK
+scripts/research.browser.mjs: OK
+scripts/research.test.mjs: OK
+scripts/scheduling.browser.mjs: OK
+scripts/scheduling.test.mjs: OK
+scripts/screen-date.browser.mjs: OK
+scripts/screen-navigation.test.mjs: OK
+scripts/screen-return.browser.mjs: OK
+scripts/settlement.test.mjs: OK
+scripts/sql-console.browser.mjs: OK
+scripts/stock-sidebar.browser.mjs: OK
+scripts/stock-sidebar.test.mjs: OK
+scripts/studio.browser.mjs: OK
+scripts/training-model.test.mjs: OK
+scripts/training-workspace.browser.cjs: OK
+scripts/unified.browser.mjs: OK
+scripts/unified.test.mjs: OK
+scripts/workbench.browser.mjs: OK
+scripts/workbench.test.mjs: OK
+src/App.tsx: OK
+src/api/backtest.ts: OK
+src/api/breadth.ts: OK
+src/api/client.ts: OK
+src/api/community.ts: OK
+src/api/dashboard.ts: OK
+src/api/formula.ts: OK
+src/api/market.ts: OK
+src/api/marketDashboard.ts: OK
+src/api/mcp.ts: OK
+src/api/portfolio.ts: OK
+src/api/ranking.ts: OK
+src/api/research.ts: OK
+src/api/researchHub.ts: OK
+src/api/strategy.ts: OK
+src/api/training.ts: OK
+src/api/user.ts: OK
+src/assets/hero.png: OK
+src/assets/vite.svg: OK
+src/components/AppLayout.tsx: OK
+src/components/BrandIcon.tsx: OK
+src/components/BreadthTrend.tsx: OK
+src/components/ChartWorkspace.tsx: OK
+src/components/CommunityPublishModal.tsx: OK
+src/components/DslReferencePanel.tsx: OK
+src/components/EquityChart.tsx: OK
+src/components/ErrorBoundary.tsx: OK
+src/components/FormulaDataNotices.tsx: OK
+src/components/FormulaEditor.tsx: OK
+src/components/FormulaExplainPanel.tsx: OK
+src/components/LessonCards.tsx: OK
+src/components/MarketBreadth.tsx: OK
+src/components/MarketHeatmap.tsx: OK
+src/components/MetricCard.tsx: OK
+src/components/MetricValue.tsx: OK
+src/components/MobileSection.tsx: OK
+src/components/PatternScreen.tsx: OK
+src/components/PublicLayout.tsx: OK
+src/components/ResponsiveStatistic.tsx: OK
+src/components/RouteButton.tsx: OK
+src/components/StockIntradayDialog.tsx: OK
+src/components/StockPrediction.tsx: OK
+src/components/StockQuotePanel.tsx: OK
+src/components/StrategySignals.tsx: OK
+src/components/TrainingIndicatorChart.tsx: OK
+src/components/TrainingKLineChart.tsx: OK
+src/components/chartWorkspace.css: OK
+src/components/marketBreadth.css: OK
+src/components/patternScreen.css: OK
+src/components/public.css: OK
+src/components/singlePane.ts: OK
+src/components/stockQuotePanel.css: OK
+src/components/trainingIndicatorChart.css: OK
+src/components/useChartContext.ts: OK
+src/dsl/availability.ts: OK
+src/dsl/categories.ts: OK
+src/dsl/completion.ts: OK
+src/dsl/language.ts: OK
+src/dsl/numberedFunctions.ts: OK
+src/dsl/profile.ts: OK
+src/dsl/ruleTypes.ts: OK
+src/features/forward/Forward.tsx: OK
+src/features/forward/api.ts: OK
+src/features/forward/forward.css: OK
+src/features/mcp/AccessPage.tsx: OK
+src/features/mcp/Authorize.tsx: OK
+src/features/mcp/Confirm.tsx: OK
+src/features/mcp/DailyQuotaCard.tsx: OK
+src/features/mcp/Guide.tsx: OK
+src/features/mcp/QuotaAdmin.tsx: OK
+src/features/mcp/Settings.tsx: OK
+src/features/mcp/VersionReview.tsx: OK
+src/features/mcp/access.css: OK
+src/features/mcp/accessLabels.ts: OK
+src/features/mcp/contracts.ts: OK
+src/features/mcp/guide.css: OK
+src/features/mcp/settings.css: OK
+src/features/mcp/useAdminAccess.ts: OK
+src/features/ops/Database.tsx: OK
+src/features/ops/Grafana.tsx: OK
+src/features/ops/Logs.tsx: OK
+src/features/ops/Monitor.tsx: OK
+src/features/ops/api.ts: OK
+src/features/ops/database.css: OK
+src/features/ops/useOverview.ts: OK
+src/features/research/DeleteMenu.tsx: OK
+src/features/research/Metrics.tsx: OK
+src/features/research/RunDialog.tsx: OK
+src/features/research/editor/BacktestDialog.tsx: OK
+src/features/research/editor/NewFormula.tsx: OK
+src/features/research/editor/PolicyPanel.tsx: OK
+src/features/research/editor/Results.tsx: OK
+src/features/research/editor/RuleSlot.tsx: OK
+src/features/research/editor/StudioPanel.tsx: OK
+src/features/research/editor/WorkbenchCurve.tsx: OK
+src/features/research/editor/draftDb.ts: OK
+src/features/research/editor/policy.ts: OK
+src/features/research/editor/saveFlow.ts: OK
+src/features/research/editor/studio.css: OK
+src/features/research/editor/studio.ts: OK
+src/features/research/editor/useDraft.tsx: OK
+src/features/research/editor/workbench.css: OK
+src/features/research/hub.css: OK
+src/features/research/hub.ts: OK
+src/features/research/screening/KLineChart.tsx: OK
+src/features/research/screening/navigation.ts: OK
+src/features/research/screening/session.ts: OK
+src/features/research/screening/useScreen.ts: OK
+src/features/research/screening/useScreenDate.ts: OK
+src/features/research/shared/ResearchActions.tsx: OK
+src/features/research/shared/research.css: OK
+src/features/research/workspace/PersonalResearch.tsx: OK
+src/features/research/workspace/project.ts: OK
+src/features/sqlConsole/ConsolePage.tsx: OK
+src/features/sqlConsole/Editor.tsx: OK
+src/features/sqlConsole/Icon.tsx: OK
+src/features/sqlConsole/Operations.tsx: OK
+src/features/sqlConsole/Results.tsx: OK
+src/features/sqlConsole/Tree.tsx: OK
+src/features/sqlConsole/Workspace.tsx: OK
+src/features/sqlConsole/api.ts: OK
+src/features/sqlConsole/console.css: OK
+src/features/sqlConsole/schema.ts: OK
+src/hooks/useFormulaCatalogue.ts: OK
+src/indicators/stockIndicators.ts: OK
+src/main.tsx: OK
+src/mobile.css: OK
+src/pages/Admin.tsx: OK
+src/pages/BacktestCreate.tsx: OK
+src/pages/BacktestDetail.tsx: OK
+src/pages/Backtests.tsx: OK
+src/pages/Community.tsx: OK
+src/pages/CommunityDetail.tsx: OK
+src/pages/Dashboard.tsx: OK
+src/pages/FormulaSandbox.tsx: OK
+src/pages/FormulaScreener.tsx: OK
+src/pages/FormulaWorkshop.tsx: OK
+src/pages/Learn.tsx: OK
+src/pages/Login.tsx: OK
+src/pages/MarketCenter.tsx: OK
+src/pages/MarketFunds.tsx: OK
+src/pages/NotFound.tsx: OK
+src/pages/PortfolioDetail.tsx: OK
+src/pages/PortfolioEditor.tsx: OK
+src/pages/Portfolios.tsx: OK
+src/pages/Profile.tsx: OK
+src/pages/Rankings.tsx: OK
+src/pages/Settings.tsx: OK
+src/pages/StockBoard.tsx: OK
+src/pages/StockPager.tsx: OK
+src/pages/StrategyDetail.tsx: OK
+src/pages/StrategyEditor.tsx: OK
+src/pages/StrategyList.tsx: OK
+src/pages/TrainingRecordDetail.tsx: OK
+src/pages/TrainingWorkspace.tsx: OK
+src/pages/Trainings.tsx: OK
+src/pages/Welcome.tsx: OK
+src/pages/admin.css: OK
+src/pages/lessonData.ts: OK
+src/pages/marketCenter.css: OK
+src/pages/marketNumberFit.css: OK
+src/pages/stockBoard.css: OK
+src/pages/trainingLimits.ts: OK
+src/pages/trainingSession.ts: OK
+src/pages/trainingWorkspace.css: OK
+src/store/auth.ts: OK
+src/store/formula.ts: OK
+src/store/watchlist.ts: OK
+src/theme/index.ts: OK
+src/types/index.ts: OK
+src/utils/avatar.ts: OK
+src/utils/jobDiagnostic.ts: OK
+src/utils/loginRedirect.ts: OK
+src/utils/maExample.ts: OK
+src/utils/pattern.ts: OK
+src/utils/queueText.ts: OK
+src/utils/replayMigration.ts: OK
+src/utils/stocks.ts: OK
+src/vite-env.d.ts: OK
+tsconfig.json: OK
+tsconfig.node.json: OK
+tsconfig.tsbuildinfo: OK
+vite.config.ts: OK
+
+=== fe-browser-cross.log · original SHA-256 a3cd3d3fb87881806ddeafeaf42423cd66d3f198f7a359b176192bf47056a0b4 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> node '--input-type=module' -
+navigation load ms 127 database ready total ms 1074
+PASS static distribution direct monitor navigation with original 3500ms limit
++zsh:6> FE_LOG_DIR=/private/tmp/ql-sql-reconcile-1228-2026/logs node '--input-type=module' -
+PASS neither role
+PASS SQL only, ops false
+PASS ops only, SQL false
+PASS SQL only, ops missing
+PASS ops only, SQL missing
+PASS dual, route cleanup and SQL revocation
+PASS dual, monitor revocation leaves SQL accessible
++zsh:7> shasum -a 256 -c /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
++zsh:8> shasum -a 256 package-lock.json /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+f37a30bd710ca561f7cdd5bfa631dd83500ee73d782394c1d541f46b6a2b3d94  /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz
++zsh:9> set +x
+PASS browser-cross
+
+=== fe-browser-ops.log · original SHA-256 82f18b607370db9cbe7ebb223f2056e6bb16a48d7045f8b231d548b03cdfa12a ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> DB_MONITOR_PREVIEW=/private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview.png node scripts/ops.browser.mjs
+8:32:37 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+FAIL database page.goto: Timeout 3500ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:5173/admin/monitor", waiting until "load"
+ 
+PASS database old backend
+PASS 3.1 roles
+PASS 3.2 panels
+PASS 3.3 keyword
+PASS 3.3 custom time and mobile
+PASS 4.1 drill and revoke
+
+=== fe-browser-ops2.log · original SHA-256 9b6c2c2c739d23a0e8c8266752da85390002c6071abb71174dc7b0f21b4fd7c2 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> test ! -e node_modules/.vite-ops-attempt-1
++zsh:6> mv node_modules/.vite node_modules/.vite-ops-attempt-1
++zsh:7> DB_MONITOR_PREVIEW=/private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview2.png node scripts/ops.browser.mjs
+FAIL database page.goto: Timeout 3500ms exceeded.
+Call log:
+  - navigating to "http://127.0.0.1:5173/admin/monitor", waiting until "load"
+ 
+PASS database old backend
+PASS 3.1 roles
+PASS 3.2 panels
+PASS 3.3 keyword
+PASS 3.3 custom time and mobile
+PASS 4.1 drill and revoke
+
+=== fe-browser-ops3.log · original SHA-256 e37217d8b96dc4997768e5866fd701180c1ea03bf1ab4e8b29320ef48caa4c2c ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> test ! -e node_modules/.vite-ops-attempt-2
++zsh:6> mv node_modules/.vite node_modules/.vite-ops-attempt-2
++zsh:7> node_modules/.bin/vite optimize
+manually calling optimizeDeps is deprecated. This is done automatically and does not need to be called manually.
+Optimizing dependencies:
+  @ant-design/icons, @codemirror/autocomplete, @codemirror/commands, @codemirror/lang-sql, @codemirror/language, @codemirror/lint, @codemirror/state, @codemirror/view, @lezer/highlight, @tanstack/react-query, @uiw/react-codemirror, antd, antd/locale/zh_CN, axios, dayjs, echarts, echarts/charts, echarts/components, echarts/core, echarts/renderers, lightweight-charts, react, react-dom, react-dom/client, react-router-dom, react/jsx-dev-runtime, zustand, zustand/middleware, react/jsx-runtime
+node_modules/.bin/vite optimize  3.36s user 0.95s system 275% cpu 1.564 total
++zsh:8> DB_MONITOR_PREVIEW=/private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview3.png node scripts/ops.browser.mjs
+PASS database
+PASS database old backend
+PASS 3.1 roles
+PASS 3.2 panels
+PASS 3.3 keyword
+PASS 3.3 custom time and mobile
+PASS 4.1 drill and revoke
++zsh:9> node scripts/grafana.browser.mjs
+PASS 1.1 auto
+PASS 1.1 request budget
+PASS 1.2 fixed
+PASS 3.1 grafana
+PASS 3.2 switch
++zsh:10> node --test '--test-name-pattern=admin finds a quota' scripts/mcp.browser.mjs
+✔ admin finds a quota by email and confirms reset on mobile (4079.254583ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4429.574375
++zsh:11> set +x
+PASS browser-ops3
+
+=== fe-browser-ops4.log · original SHA-256 52ac7dec9e8e1c837e73b9fd8991938685063db7aa414074d559226652da75fd ===
++zsh:4> python3 -B -
++zsh:9> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:10> date
+Mon Dec 28 20:35:20 CST 2026
++zsh:11> test ! -e node_modules/.vite-ops-attempt-3
++zsh:12> mv node_modules/.vite node_modules/.vite-ops-attempt-3
++zsh:13> test ! -e node_modules/.vite
++zsh:14> DB_MONITOR_PREVIEW=/private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview4.png node scripts/ops.browser.mjs
+PASS database
+PASS database old backend
+PASS 3.1 roles
+PASS 3.2 panels
+PASS 3.3 keyword
+PASS 3.3 custom time and mobile
+PASS 4.1 drill and revoke
++zsh:15> date
+Mon Dec 28 20:35:35 CST 2026
++zsh:16> shasum -a 256 -c /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-src.sha256
++zsh:17> shasum -a 256 -c /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
++zsh:18> set +x
+PASS browser-ops4
+
+=== fe-browser-packed.log · original SHA-256 ef45e5966a40da14353e7a7391c09697a419769fdb8fbf0c7f4d5027d7311510 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> SQL_TEST_DIST=1 node scripts/sql-console.browser.mjs
+PASS SQL 4.1
+PASS SQL 4.2
+PASS SQL 4.3
+PASS SQL 4.1-account
+PASS SQL 4.1-session
+PASS SQL 4.2-editor
+PASS SQL 4.3-status
+PASS SQL 4.3-uncertain
+PASS SQL 4.3-history
+PASS SQL 5.1
++zsh:6> node scripts/forward.browser.mjs --dist
+✔ 锁定版本 (1960.022875ms)
+✔ 账户明细 (2031.16825ms)
+✔ 历史入口 (2477.141875ms)
+✔ 公开赛 (2952.390334ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9592.823541
++zsh:7> FE_LOG_DIR=/private/tmp/ql-sql-reconcile-1228-2026/logs node '--input-type=module' -
++zsh:8> shasum -a 256 -c /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
++zsh:9> shasum -a 256 package-lock.json /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+f37a30bd710ca561f7cdd5bfa631dd83500ee73d782394c1d541f46b6a2b3d94  /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz
++zsh:10> set +x
+PASS browser-packed
+
+=== fe-browser-sql-dev.log · original SHA-256 dc2490cf0fff1bbd3ebd61ab389639667390e7281c7454effbff042994fa4019 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> node '--input-type=module' -
+Chromium 149.0.7827.55
++zsh:10> node scripts/sql-console.browser.mjs
+PASS SQL 4.1
+PASS SQL 4.2
+PASS SQL 4.3
+PASS SQL 4.1-account
+PASS SQL 4.1-session
+PASS SQL 4.2-editor
+PASS SQL 4.3-status
+PASS SQL 4.3-uncertain
+PASS SQL 4.3-history
+PASS SQL 5.1
++zsh:11> set +x
+PASS browser-sql-dev
+
+=== fe-build-deps.log · original SHA-256 28623cb5a4ad62a600653111813fbf5555c2b8a2e45455da86509e9458e61371 ===
++zsh:4> diff -qr . /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> python3 -
++zsh:13> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6
++zsh:14> test ! -d node_modules
++zsh:15> test ! -e .git
++zsh:16> test ! -e dist
++zsh:17> node --version
+v26.9.0
++zsh:18> npm --version
+11.19.1
++zsh:19> shasum -a 256 package-lock.json tsconfig.tsbuildinfo
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+6ef1e473810d05112d95514e897ceb1d0efb31e8b57961766ee305b24ecdb205  tsconfig.tsbuildinfo
++zsh:20> npm ci --offline --no-audit --no-fund
+
+added 291 packages in 4s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:21> node_modules/.bin/tsc --version
+Version 5.9.3
++zsh:22> node_modules/.bin/vite --version
+vite/7.3.5 darwin-arm64 node-v26.9.0
++zsh:23> node_modules/.bin/eslint --version
+v9.39.1
++zsh:24> node_modules/.bin/playwright --version
+Version 1.61.0
++zsh:25> set +x
+PASS build-deps
+
+=== fe-build-dist.sha256 · original SHA-256 be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b ===
+8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8  dist/QuantLab_logo.jpg
+49e40b453c15ddee1f1a7abf232b4d8c99bb6a3ce29bd6443fc0bd25e6f903bd  dist/assets/AccessPage-yYgxa-Ni.js
+e73f196da05c318648ace95e3eca04121753e290d453fb4107209b8f4190939a  dist/assets/Admin-DL6ZF_UV.js
+cb0faf5aace0c508f5b298f1cf5507c0d82774b8e9d86eeaa76bb7f561c74a14  dist/assets/Authorize-CyFQIu-V.js
+e10c6fef8d60a9bc52c5aa292590a66d0d99b1be3d6fcdf5f312e9599b272db0  dist/assets/BacktestCreate-D4y-h7b7.js
+81a4c73002d7f06d4b6d4b87f2a253a7c8aafbc9cfb07b18721c85d3b93815de  dist/assets/BacktestDetail-Bv1GiUJ2.js
+2891b8b20d5532ce77de9e2b0389b37e9cde8846e79ced60294a14ee4332e3ac  dist/assets/BreadthTrend-ebJ5E9ct.js
+5dc083d7d65cc01391b98df795145483394092e67396f1494a621d503a84f672  dist/assets/ChartWorkspace-C6VHJTcb.js
+4387cc9cbce62f42574400bc7c2a4288bcb6355310fccd23dcf260fc188f0499  dist/assets/ChartWorkspace-Ujjozx_G.css
+5d792cf787a77dcca0ad2ce258981cdc5ba72671f79948f41dd0428282d7f0af  dist/assets/Community-DmEKpcD8.js
+487c94cabab6652cd7c7e6bbff7e3220ee453fe9a97d6e20df642f6d54164140  dist/assets/CommunityDetail-Mh-DRe7F.js
+9fa55f0912a26aa6589a5166dcde593a4bd12b2e094607a6f4b414b6d0963894  dist/assets/CommunityPublishModal-kjjdzqlQ.js
+40a8f031cb879592f7b6988cd856c61d572edd4f0965f415dd369dd01efa7f0d  dist/assets/Confirm-DSNuyeP0.js
+a1bea7483006c121e02ac55aef7f77778fbd1ecbad003e91218a76f2915b64fb  dist/assets/ConsolePage-B7Z6MJOF.css
+1ca005e212870f90ab14d54fe30cf28f000ca8e56492a9ba4bcab02254e13bee  dist/assets/ConsolePage-DRu1b6LO.js
+b5f7b9ed565979f9ef168431d56e4b50a6471827495e39d0b6f3a0caf354fc13  dist/assets/Dashboard-CjsCIvC5.js
+a93dd15dfe1c1f42f20b0a94906d99a7626bf33edf0d495f8f8db731ea2ea9a8  dist/assets/DslReferencePanel-DBb58457.js
+9b5809bdadd767414866fa7b602b25536dd549ecc0cb7988eaed1f6c50df187b  dist/assets/EquityChart-Cszw8jBV.js
+44159ce3f8a9ce45e7f0d93da1ad8e14f88a4e70640e556cb80161e29b1da0ce  dist/assets/FormulaDataNotices-4Jn3HLlN.js
+289c2535366d366c48a2b2db4b1837c52d6ba53b79ae31ffdd1623ebc942347a  dist/assets/FormulaEditor-C5OmLjhm.js
+454914215b5cecce21ef461f35180f2d23abf73144821e8ce45f817cfe0d260a  dist/assets/FormulaSandbox-CP7XF8If.js
+db23485533433c25a36c51b78a84d15bc66f626de43237fde6e6b3ecc96f7961  dist/assets/FormulaScreener-G8Gy_Ds3.js
+8cadf070a18468bbf81972234486544f1cd2ade9346fa8c24d1931119c545149  dist/assets/FormulaWorkshop-C2NYBoPy.js
+7be66c2c54bcf35746ab01f2d9ccf1e53a9f2cbe21b10e18a903103a6f799f36  dist/assets/Forward-6KjTbTu5.js
+fd16721c61ef361a44ab97af39ab1224cb00948be97f758f5d1c66ea4a1c4f00  dist/assets/Forward-BQbrsSUq.css
+6efdb366fe454df32b43f1fb5d767c24e610d46629540fdb7007a09fe6d59852  dist/assets/Grafana-CdNZCT98.js
+610b0ef52affb27f91bd25bf15b0b4fe9131bc8058c745560bd2cd301db74c52  dist/assets/Guide-C0lJj3gf.css
+e9a561cdcef038b9437f42b368ee7cf7f80b94efa1878722e7cd8b9af5697643  dist/assets/Guide-P2wVr9Gf.js
+544d11fbac43c14bb6db92cd9b8178b9dd16e8e79520f40b8ce603347d01a99b  dist/assets/Learn-BeZw-uMk.js
+342f17f02d4eeef4987442151c425eca168267d3c816c7f5e76044abddc98ad1  dist/assets/LessonCards-D-LayfTx.js
+dc485c9f2de9152eb8f378dd01ee04d55f463037c066fcd289bc984a6bb0063e  dist/assets/Logs-CSBQYM3W.js
+44b8ff70286b32b2977d63b1157e296363a463fa209e759cd19f2ce92e497147  dist/assets/MarketCenter-D4F6zfMg.js
+813cd6f413db487a3dd8987a247c5fec5c7ebbde5e042e2fb9cb918ae8168803  dist/assets/MarketCenter-DxKMDCZF.css
+9a850ecf9261bf074e8d6cc33fca7645bec637baaf44e31e5e47f33b2bb14a21  dist/assets/MetricCard-CnhpPVTW.js
+35e50113e57ddb8f464cfb5d50b419832866d8e53e3709a228a01f3b38c37813  dist/assets/MetricValue-1HIJ5M0k.js
+6e88aa5a6f9a613312a67f87f92fbd0179969fbd8ed381c8805f6cc84eb7a045  dist/assets/MobileSection-D7sUsweF.js
+be4ab6a754749bb670fad0290031866c352f679b2bccf81b38845056d6ab14b5  dist/assets/Monitor-Bb6ls2aE.css
+4546bb3657af3df860289350cf884ef06488adbe71141761ae9ef90f0d29f60e  dist/assets/Monitor-D3X_KmT2.js
+7f04acf571b12dc8b96503bb15c3b5d14ee621ba82428ca70b7cdb8b1f01aee2  dist/assets/NotFound-BpzAevkj.js
+e37c74cca135b97113534de5477b7bbca38841e9a498b09228576858a659ab61  dist/assets/PortfolioDetail-DnEiPzJT.js
+043c5cbde05432c3ce1120dc90015487e40d98cedb56b7862b25e9d4f3000b84  dist/assets/PortfolioEditor-DKq31zCL.js
+9958ee80ffdb92c668e7034e99b9de830f217ce17a318de67a6f95c83afcbae5  dist/assets/Profile-BQHwSYG2.js
+82ba5aaa4a059decb8d138eb1dc9ba0e0357c6fef49e49c49077b9d317074ba9  dist/assets/QuotaAdmin-PJlE_BZf.js
+69121b6e14604b0ada900734a98db63b09c9d81d88dd5e8788f1e6599c13e3f7  dist/assets/Rankings-UhSR3Aj2.js
+03227ebc34603a488a4ba81125301553a3b208eb0e62df0f9df60b07cd126ee1  dist/assets/ResearchActions-DyQqbFQK.js
+c52f4777da91e1f1d0633a0f12e80735f396e04517fc92467a9dbd32f75bee79  dist/assets/ResponsiveStatistic-DtRXTitt.js
+7fcc4106acf2be4d2459e74808dca507932816766a89d2a212ae64fcd5973dc4  dist/assets/RouteButton-CM7_S5_f.js
+3058dd6e2f0cf46fb9523bee174904edaefcb25406c4beba705176821bf8521c  dist/assets/Settings-BxZG1r38.js
+9538edd26f5af669455805486e8a93056db36722ccad36b9828d016a37ef5fff  dist/assets/Settings-CMKImr_N.css
+1dff0937851ef54f9129d41ac0e2a2d84ba1fbbeaca80b9f69bbae37f162e1e6  dist/assets/StockBoard-BUeIMWHC.css
+58400d658782cb994e3d60fbc922f5e78daa212abcafcc31ec57cc8807e86eb2  dist/assets/StockBoard-BXdy3x2q.js
+4ba6fbe1b48399fe623398815d54eb658559acf36401cbac5ba813255e317e45  dist/assets/StrategyDetail-BTAd3MP6.js
+ecb101726be4f17541e337ad82cb21dad97e90881b92093e9e248568ce2782ae  dist/assets/StrategyEditor-Bz37JH2X.js
+44d490d576dc8826f99144f4f86e5fbb9f53227dfa45e7733c7be975f88a1dc8  dist/assets/StrategyList-MoTXoVIq.js
+bd937f222dc97611ada4829400a4865205133a1dcff343e32ca79cec2dd0834e  dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js
+209230b8a6540ce2cec855cff9213a0cf5005929bb1c2a56300e47673b6bd8ec  dist/assets/TrainingIndicatorChart-CoIFA1Zh.css
+6564d70268a17b67c7a3fec03cbcfc8627623d4c5e91a3c70eda4c0cc5dd12b2  dist/assets/TrainingKLineChart-QBan_RfG.js
+0b92e23fdf4aeaf59c68af1a2e64922dc24e3dd844bba40ee235289982346396  dist/assets/TrainingRecordDetail-a2S86P_4.js
+8df33a9deb4018ebb51ab22c398cd1f1127ca82119efb0426d30f35941322bcd  dist/assets/Trainings-BFj8iBUi.js
+005cda568b8106e2e5407092486560fe11343c471ed0e2b5cd59589512b839eb  dist/assets/Trainings-DgIl0G3p.css
+a587bea6af6c46aeb690b00b51fdc4299da233af3f7a4a6848577b7ef9b947cb  dist/assets/VersionReview-WgpA1Snj.js
+d53cfe477a024a09e950aa7c363609bbdfb3b29fdcf41c268e96bc652a73d4d0  dist/assets/Welcome-HDDSWtEN.js
+cc74f894b54af3c2b054cdbfcb9c043db7320ca60e5497d2cfdcce4e6fde43b2  dist/assets/WorkbenchCurve-DlCighbl.js
+2b510720de2e56c793c0499491cb37044d22a297eaeff321dffc3fb9cb891a1f  dist/assets/accessLabels-C90G_7vF.js
+6cbf5a5b1b6bc1084b51379c11496a42294c1bd9a300646129371d6beab469ae  dist/assets/accessLabels-DSEzS2lW.css
+876498db1ce3bfddd87613aec72ceead40e3a8c6b768417ff26f156dcd2a97d3  dist/assets/admin-zoRhUiCE.css
+1d67393f28be45c850ec5e99156b8169de2b901b21a598a2051c3f02fec96521  dist/assets/antd-WgdYpwYf.js
+13ef686f79cbc47f9f0e91d3c8a89a6d9469cadb43175b6a1b9e38094fba7b0f  dist/assets/backtest-C9wEGZ0q.js
+b93f2b7a393b628b2b2ead52b9e0a7fed8050a8d9af0be551dcd847cdfed258e  dist/assets/codemirror-sdmnuI_m.js
+593a3a1fb50666920c889ff9497e7aeb77787017d96c52ce1e468106cd8131b8  dist/assets/community-CLrr-z_C.js
+df7eb7b44450a2e8f17d96fb48ef565ec08277e283e6fc99705bb8bcd197f04c  dist/assets/echarts-o7EJltfS.js
+78add037d9ced5a350669f857e0d7460abf0d1397c2aef3961c3d6b52fa35ee6  dist/assets/formula-Bty2ByCV.js
+69ed5b79efb3fdd5296766cf59b52a04a55575ac738ecacce7169b9f620b009a  dist/assets/formula-DaDzXQw3.js
+451ef3e1590c6bbe9734cc05e1fe2b6897ab458b14b0af2b7504021e80b2ee63  dist/assets/hub-Ct8MU2Kd.css
+091bc0a6726c03c77e01d88116febf159b9b66a6fbc94cb59eae1daa2ed4d067  dist/assets/index-Bxl-CQFg.js
+59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20  dist/assets/index-CdDqX4ip.css
+4a171dea9c91d5845581ca64900a1929bf1d272c3448bab63e27ec540e674d2c  dist/assets/lightweight-charts.production-Cyin9Ist.js
+54e787fd2ad1ff0d61203d74d90dca04f2426fb682b1995c497fd8d1b8ed5068  dist/assets/maExample-Cm4nDvKQ.js
+0bfaf5e92ab7ec2261b8a439b08d29a75612755e0a12101aedb80200e22560f0  dist/assets/market-NDdB34yz.js
+d601a10011c5fac8c57d6595f916810e09e3635f32f8016b2d3ad6ad680d9415  dist/assets/marketDashboard-BtM_wSDo.js
+2e4169f7c268c5e88a4ef7761152b3629cd4c7bd5eae3378d0afcf0344a3ff5a  dist/assets/portfolio-B3Jj4gMu.js
+e64250e66650515ef3015467b67988e71c7f8370e0c619a00dc3483f6f6f925d  dist/assets/profile-Cn5BjgIJ.js
+399f637383013d8ee629faf678e1f60262485c643e1dc71d318ad0037cf852d4  dist/assets/ranking-D9J10zBt.js
+23fc1bf7e94430c34300218f0ff31ba7632676609e714372df6db14f26e070f4  dist/assets/replayMigration-oBZIh3Kj.js
+2bb1554b3cc4038a5db593d004f3d84726bff8d1bc30a9c660e1c6828163430d  dist/assets/research-BRZMT_nO.css
+a6688347f0191aa4813ef68f4f0a32330af5305df354312efc2aadc04d8647b2  dist/assets/research-CmTwCQvj.js
+6bf310921408038d4a4d7791eb962af4b6a0abe23fa8da9086dbd95bbf9f976d  dist/assets/researchHub-CDnkx0m8.js
+40169db43ff58ff39a2b7502887343956e3b57ad376b5281991f31b2218cc94f  dist/assets/ruleTypes-c8_52OZQ.js
+cf695a6a05d69e6cd1a80013596202db8440ed51ca08c576f4dec05b6b66d4c6  dist/assets/stocks-oQ3xXkSY.js
+1f67c54227f054622a83aaee105fbe959adfc6d23ebf2b791f3337a1bb191bcd  dist/assets/strategy-B4Dsb1xQ.js
+0dfcce3f344ce5f563261c9b342ac5b4ecec24b075e989747acca6a0b4cd6c9d  dist/assets/useInfiniteQuery-DgLKsNQB.js
+2a34d0890d519ce4dfdc36f90b7726f8a26646b4d6810191307fa059b7106c7c  dist/assets/useMutation-C5YvqHXk.js
+38958de6c937dc83a81fd344c7b636d5afa0585bd6748fcbd793e2a1c38afa5a  dist/assets/watchlist-Cn4M3_sw.js
+28e7e4e80e5ecda2bb33bfbba30fe03d15f4b7ada22b85daae950243bf93268f  dist/assets/workbench-BzGiU0gv.js
+fffd688654e31a71a0cc831ddee6d86f6638edb8341997c824c1f2a34b2e362a  dist/assets/workbench-U5qGTqtT.css
+61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  dist/icons.svg
+0c2c6041905f1c87ff95c7e2923e0a09d264461e86380230178a07f5cb2695ec  dist/index.html
+6fcf7105a580e5cdf7dae7c1a7072d4f99c5bcc196c07308e4b5eccf513a01b2  dist/skills/1.0.0-rc.1/SHA256SUMS
+2e03e69b5ec94172b624616858ad6d1e68f4b780f0a24a78798eeb9b01dc9e2b  dist/skills/1.0.0-rc.1/manifest.json
+e2f88e830d46b18ab69bfb37af98876669e906698f1391fada7a959dfc569f17  dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip
+3aa48f6ba3db7f3bdc55c31a97e3009def69ae1f2ad039054bb3000ab61ce021  dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip
+309383c229b1167c2f469bd892d71877beb1557c2888392045fccd5f770be3cc  dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip
+a89ae89a2ba5dcd95b2a41483352fb99cfa0802e32273f4c79cfd18f0454838a  dist/skills/1.0.0-rc.1/quantlab-skills.zip
+7809cef27e535b0eed9fa286c2c0818a5510835130f009991a4ac1ce667d77bf  dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip
+2b3ffebb5c7d0cd35ebf91bd524dabc6a60c46fe49feed0569338cf71f743f5b  dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip
+ec6c73e1c472b23bf3e03d1edc40a3c31963df209000de2efbeb36be1e32c705  dist/skills/1.0.0-rc.2/SHA256SUMS
+0fcac8f1562ebfe3eb71617ef92efc0470c85c9665b62a79b57dcab46e89529c  dist/skills/1.0.0-rc.2/manifest.json
+f3da4ce2b47ef48ab49c4c3cfccc0c74093e3a60e71da88bbb7fbd777771a04f  dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip
+3cb08eb01923346d14726dd43158d5decf5507703647ecb0be0cc5ed4a02777a  dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip
+b7eca095317b4aadd1381b82519e3beadca3a1d05413eb6440220ad837859421  dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip
+153a17edfdafdb8ac185adad84b2267a9e540c0e8a41712dc8bc9083915937f1  dist/skills/1.0.0-rc.2/quantlab-skills.zip
+347032ed87b531799a2ddf069d98cf7a5cd3a61cd5268ff6d4a61b1ec353a19f  dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip
+f5cba2af669e9153f8e2aa3902628e256cb06213ce0913fdb46cb8f46e71cdee  dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip
+b15b9a4525eb6002fed82564a65bc2610725b83d99e49beac0a4eba39bfaa1d6  dist/skills/releases.json
+
+=== fe-build.log · original SHA-256 69be424f9ce6118823b13cd66f183fb9963802748589b0f36cebb553012814e9 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6
++zsh:5> test ! -d dist
++zsh:6> test ! -e web.tar.gz
++zsh:7> VITE_FORWARD_ENABLED=true npm run build
+
+> quantlab-fe@0.1.0 build
+> tsc -b && vite build && node scripts/forward.browser.mjs --dist
+
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 5644 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.80 kB │ gzip:   0.46 kB
+dist/assets/Settings-CMKImr_N.css                          0.69 kB │ gzip:   0.40 kB
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css            0.77 kB │ gzip:   0.33 kB
+dist/assets/Guide-C0lJj3gf.css                             1.20 kB │ gzip:   0.57 kB
+dist/assets/Monitor-Bb6ls2aE.css                           1.48 kB │ gzip:   0.69 kB
+dist/assets/ChartWorkspace-Ujjozx_G.css                    1.62 kB │ gzip:   0.74 kB
+dist/assets/Forward-BQbrsSUq.css                           2.54 kB │ gzip:   0.98 kB
+dist/assets/research-BRZMT_nO.css                          2.99 kB │ gzip:   1.06 kB
+dist/assets/hub-Ct8MU2Kd.css                               3.64 kB │ gzip:   1.24 kB
+dist/assets/admin-zoRhUiCE.css                             4.00 kB │ gzip:   1.41 kB
+dist/assets/accessLabels-DSEzS2lW.css                      4.30 kB │ gzip:   1.36 kB
+dist/assets/Trainings-DgIl0G3p.css                         8.44 kB │ gzip:   2.47 kB
+dist/assets/workbench-U5qGTqtT.css                        11.37 kB │ gzip:   3.14 kB
+dist/assets/MarketCenter-DxKMDCZF.css                     11.40 kB │ gzip:   2.89 kB
+dist/assets/StockBoard-BUeIMWHC.css                       12.29 kB │ gzip:   3.09 kB
+dist/assets/index-CdDqX4ip.css                            17.59 kB │ gzip:   4.05 kB
+dist/assets/ConsolePage-B7Z6MJOF.css                      24.58 kB │ gzip:   5.86 kB
+dist/assets/maExample-Cm4nDvKQ.js                          0.08 kB │ gzip:   0.10 kB
+dist/assets/RouteButton-CM7_S5_f.js                        0.25 kB │ gzip:   0.20 kB
+dist/assets/ranking-D9J10zBt.js                            0.28 kB │ gzip:   0.16 kB
+dist/assets/profile-Cn5BjgIJ.js                            0.29 kB │ gzip:   0.25 kB
+dist/assets/MetricValue-1HIJ5M0k.js                        0.38 kB │ gzip:   0.31 kB
+dist/assets/MobileSection-D7sUsweF.js                      0.45 kB │ gzip:   0.29 kB
+dist/assets/NotFound-BpzAevkj.js                           0.49 kB │ gzip:   0.36 kB
+dist/assets/ResearchActions-DyQqbFQK.js                    0.51 kB │ gzip:   0.35 kB
+dist/assets/MetricCard-CnhpPVTW.js                         0.52 kB │ gzip:   0.35 kB
+dist/assets/researchHub-CDnkx0m8.js                        0.55 kB │ gzip:   0.31 kB
+dist/assets/research-CmTwCQvj.js                           0.60 kB │ gzip:   0.32 kB
+dist/assets/FormulaDataNotices-4Jn3HLlN.js                 0.63 kB │ gzip:   0.46 kB
+dist/assets/AccessPage-yYgxa-Ni.js                         0.72 kB │ gzip:   0.41 kB
+dist/assets/ResponsiveStatistic-DtRXTitt.js                0.78 kB │ gzip:   0.46 kB
+dist/assets/portfolio-B3Jj4gMu.js                          0.82 kB │ gzip:   0.33 kB
+dist/assets/market-NDdB34yz.js                             0.89 kB │ gzip:   0.47 kB
+dist/assets/marketDashboard-BtM_wSDo.js                    0.96 kB │ gzip:   0.44 kB
+dist/assets/strategy-B4Dsb1xQ.js                           1.04 kB │ gzip:   0.37 kB
+dist/assets/stocks-oQ3xXkSY.js                             1.09 kB │ gzip:   0.65 kB
+dist/assets/useInfiniteQuery-DgLKsNQB.js                   1.12 kB │ gzip:   0.47 kB
+dist/assets/WorkbenchCurve-DlCighbl.js                     1.19 kB │ gzip:   0.80 kB
+dist/assets/Welcome-HDDSWtEN.js                            1.20 kB │ gzip:   0.72 kB
+dist/assets/backtest-C9wEGZ0q.js                           1.20 kB │ gzip:   0.56 kB
+dist/assets/VersionReview-WgpA1Snj.js                      1.20 kB │ gzip:   0.78 kB
+dist/assets/ruleTypes-c8_52OZQ.js                          1.33 kB │ gzip:   0.58 kB
+dist/assets/accessLabels-C90G_7vF.js                       1.38 kB │ gzip:   0.81 kB
+dist/assets/EquityChart-Cszw8jBV.js                        1.41 kB │ gzip:   0.77 kB
+dist/assets/LessonCards-D-LayfTx.js                        1.53 kB │ gzip:   0.97 kB
+dist/assets/formula-Bty2ByCV.js                            1.69 kB │ gzip:   0.81 kB
+dist/assets/community-CLrr-z_C.js                          1.92 kB │ gzip:   0.76 kB
+dist/assets/useMutation-C5YvqHXk.js                        2.24 kB │ gzip:   0.93 kB
+dist/assets/Grafana-CdNZCT98.js                            2.34 kB │ gzip:   1.42 kB
+dist/assets/watchlist-Cn4M3_sw.js                          2.65 kB │ gzip:   1.34 kB
+dist/assets/BreadthTrend-ebJ5E9ct.js                       2.94 kB │ gzip:   1.71 kB
+dist/assets/QuotaAdmin-PJlE_BZf.js                         3.18 kB │ gzip:   1.67 kB
+dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js             3.26 kB │ gzip:   1.69 kB
+dist/assets/formula-DaDzXQw3.js                            3.37 kB │ gzip:   1.50 kB
+dist/assets/replayMigration-oBZIh3Kj.js                    3.39 kB │ gzip:   1.85 kB
+dist/assets/Authorize-CyFQIu-V.js                          3.63 kB │ gzip:   1.98 kB
+dist/assets/Profile-BQHwSYG2.js                            3.64 kB │ gzip:   1.83 kB
+dist/assets/Admin-DL6ZF_UV.js                              3.64 kB │ gzip:   1.79 kB
+dist/assets/Confirm-DSNuyeP0.js                            4.38 kB │ gzip:   2.22 kB
+dist/assets/BacktestCreate-D4y-h7b7.js                     5.33 kB │ gzip:   2.67 kB
+dist/assets/Rankings-UhSR3Aj2.js                           5.53 kB │ gzip:   2.15 kB
+dist/assets/Logs-CSBQYM3W.js                               5.75 kB │ gzip:   2.53 kB
+dist/assets/DslReferencePanel-DBb58457.js                  6.29 kB │ gzip:   2.92 kB
+dist/assets/CommunityDetail-Mh-DRe7F.js                    6.50 kB │ gzip:   2.72 kB
+dist/assets/PortfolioDetail-DnEiPzJT.js                    6.87 kB │ gzip:   3.17 kB
+dist/assets/Community-DmEKpcD8.js                          6.93 kB │ gzip:   2.93 kB
+dist/assets/Learn-BeZw-uMk.js                              6.97 kB │ gzip:   3.08 kB
+dist/assets/Guide-P2wVr9Gf.js                              6.98 kB │ gzip:   3.45 kB
+dist/assets/PortfolioEditor-DKq31zCL.js                    7.05 kB │ gzip:   3.33 kB
+dist/assets/FormulaSandbox-CP7XF8If.js                     8.00 kB │ gzip:   3.41 kB
+dist/assets/TrainingRecordDetail-a2S86P_4.js               8.48 kB │ gzip:   3.23 kB
+dist/assets/CommunityPublishModal-kjjdzqlQ.js              9.79 kB │ gzip:   3.96 kB
+dist/assets/FormulaWorkshop-C2NYBoPy.js                   10.19 kB │ gzip:   4.38 kB
+dist/assets/Dashboard-CjsCIvC5.js                         10.26 kB │ gzip:   4.24 kB
+dist/assets/FormulaEditor-C5OmLjhm.js                     11.87 kB │ gzip:   4.55 kB
+dist/assets/Settings-BxZG1r38.js                          12.80 kB │ gzip:   5.29 kB
+dist/assets/ChartWorkspace-C6VHJTcb.js                    14.22 kB │ gzip:   6.54 kB
+dist/assets/Monitor-D3X_KmT2.js                           15.12 kB │ gzip:   5.53 kB
+dist/assets/Forward-6KjTbTu5.js                           16.14 kB │ gzip:   6.46 kB
+dist/assets/StrategyDetail-BTAd3MP6.js                    16.73 kB │ gzip:   6.19 kB
+dist/assets/StrategyList-MoTXoVIq.js                      16.92 kB │ gzip:   7.19 kB
+dist/assets/BacktestDetail-Bv1GiUJ2.js                    17.71 kB │ gzip:   6.10 kB
+dist/assets/TrainingKLineChart-QBan_RfG.js                19.89 kB │ gzip:   8.30 kB
+dist/assets/workbench-BzGiU0gv.js                         24.75 kB │ gzip:   9.85 kB
+dist/assets/FormulaScreener-G8Gy_Ds3.js                   29.07 kB │ gzip:  11.75 kB
+dist/assets/MarketCenter-D4F6zfMg.js                      33.05 kB │ gzip:  10.64 kB
+dist/assets/ConsolePage-DRu1b6LO.js                       34.04 kB │ gzip:  12.73 kB
+dist/assets/StockBoard-BXdy3x2q.js                        36.14 kB │ gzip:  13.65 kB
+dist/assets/StrategyEditor-Bz37JH2X.js                    38.11 kB │ gzip:  15.12 kB
+dist/assets/Trainings-BFj8iBUi.js                         46.17 kB │ gzip:  15.28 kB
+dist/assets/lightweight-charts.production-Cyin9Ist.js    181.67 kB │ gzip:  58.54 kB
+dist/assets/index-Bxl-CQFg.js                            214.52 kB │ gzip:  75.33 kB
+dist/assets/codemirror-sdmnuI_m.js                       453.67 kB │ gzip: 149.42 kB
+dist/assets/echarts-o7EJltfS.js                        1,135.01 kB │ gzip: 380.52 kB
+dist/assets/antd-WgdYpwYf.js                           1,391.05 kB │ gzip: 427.41 kB
+✓ built in 8.58s
+✔ 锁定版本 (6848.178ms)
+✔ 账户明细 (1440.711583ms)
+✔ 历史入口 (2360.423958ms)
+✔ 公开赛 (2585.656834ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13342.630292
++zsh:8> COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .
++zsh:9> python3 -
++zsh:18> python3 -
+115 files match archive and dist
++zsh:29> shasum -a 256 package-lock.json web.tar.gz /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build-dist.sha256
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+f37a30bd710ca561f7cdd5bfa631dd83500ee73d782394c1d541f46b6a2b3d94  web.tar.gz
+be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build-dist.sha256
++zsh:30> wc -c web.tar.gz
+ 1395050 web.tar.gz
++zsh:31> shasum -a 256 tsconfig.tsbuildinfo
+7a7c8226831a43cdb3f145503f09d984d312badb21e7497f3382ba0a98d283c3  tsconfig.tsbuildinfo
++zsh:32> grep -v '  tsconfig.tsbuildinfo$' /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-src.sha256
++zsh:32> shasum -a 256 -c -
++zsh:33> set +x
+PASS build
+
+=== fe-evidence.sha256 · original SHA-256 7d26f374bd6a01d2997dc2ebe70123ce3cab8eeb6a200b4465caf56983364dac ===
+6577498c29066570fe30024a0f53cade70b3e426b6518dad97b882fb8de2ca21  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-afterbuild-src.log
+72e1a04990f93479edda277315f0787b8e3a7cdce533945f48a255282bddd0a9  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-aftertest-src.log
+a3cd3d3fb87881806ddeafeaf42423cd66d3f198f7a359b176192bf47056a0b4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-cross.log
+82f18b607370db9cbe7ebb223f2056e6bb16a48d7045f8b231d548b03cdfa12a  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-ops.log
+9b6c2c2c739d23a0e8c8266752da85390002c6071abb71174dc7b0f21b4fd7c2  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-ops2.log
+e37217d8b96dc4997768e5866fd701180c1ea03bf1ab4e8b29320ef48caa4c2c  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-ops3.log
+52ac7dec9e8e1c837e73b9fd8991938685063db7aa414074d559226652da75fd  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-ops4.log
+ef45e5966a40da14353e7a7391c09697a419769fdb8fbf0c7f4d5027d7311510  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-packed.log
+dc2490cf0fff1bbd3ebd61ab389639667390e7281c7454effbff042994fa4019  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-browser-sql-dev.log
+28623cb5a4ad62a600653111813fbf5555c2b8a2e45455da86509e9458e61371  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build-deps.log
+be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build-dist.sha256
+69be424f9ce6118823b13cd66f183fb9963802748589b0f36cebb553012814e9  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build.log
+a4278888b98bfcf5c93c26c10408d1f8c0400dfd84306507a5bbf6fce1888a72  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-cross-access.mjs
+ed8f64932b1557d77ba0c9022700bb961a414fef820d57d8253069a68c1eba47  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-desktop.png
+d2a8422470aec6df7b61545fd71ef45915887abeada1c236e8dafbb76f376dd0  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-dist-monitor.mjs
+8f892b99e7ce9902aaf7c03ab6905a7babca0dac25108cd6d40bd84dfe4bd901  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-dual-home.png
+cac0ae95c0ca4f542d60132b6543f2277526cbdba6993db8841c53fa6b97f58d  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-mobile.png
+7ebffacae7069f2f6e033231de3e088f8a8d829eca82a73a29f59bdcb3538e44  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview3.png
+7ebffacae7069f2f6e033231de3e088f8a8d829eca82a73a29f59bdcb3538e44  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-monitor-preview4.png
+08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-post.browser.sha256.log
+08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-post.cross.sha256.log
+08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-post.supplement.sha256.log
+ef7f94ab270f918b662bda89a8bcaceec65ebe95fd9fb2ae08f8169dc752be8f  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-preview.png
+151e0da5f462c78531058028122bb560747c0c955ed404bcdb8da30fd5a9edb1  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-resources.log
+72e1a04990f93479edda277315f0787b8e3a7cdce533945f48a255282bddd0a9  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-src-test.log
+579f66dba40f3839c2100a2c9174a35138c22e7b53ff77a94f756324128720b4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-src.sha256
+ed759975015314b18c037fd9c797a3f4b3631f54eac3417263dad4d49e58c4a4  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-static.log
+830856accbe039cbd118a7fedc5274440950ff4a2f72bd8b8be3acb810103206  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-summary.md
+536f637133ee32b61fa9542b19b36afe4ef5bd43057a9d375b05e2e816093c65  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-supplement2.log
+3c6d6029201380c37188ebdde9ecbb3d529305f8f5f4a18347780ee1faff752f  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-supplement2.mjs
+7200fa85fde8bd6dac724f0003df53715bb7a0278aed118823b5fd8483e92795  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-deps.log
+be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
+
+=== fe-post.browser.sha256.log · original SHA-256 08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4 ===
+dist/QuantLab_logo.jpg: OK
+dist/assets/AccessPage-yYgxa-Ni.js: OK
+dist/assets/Admin-DL6ZF_UV.js: OK
+dist/assets/Authorize-CyFQIu-V.js: OK
+dist/assets/BacktestCreate-D4y-h7b7.js: OK
+dist/assets/BacktestDetail-Bv1GiUJ2.js: OK
+dist/assets/BreadthTrend-ebJ5E9ct.js: OK
+dist/assets/ChartWorkspace-C6VHJTcb.js: OK
+dist/assets/ChartWorkspace-Ujjozx_G.css: OK
+dist/assets/Community-DmEKpcD8.js: OK
+dist/assets/CommunityDetail-Mh-DRe7F.js: OK
+dist/assets/CommunityPublishModal-kjjdzqlQ.js: OK
+dist/assets/Confirm-DSNuyeP0.js: OK
+dist/assets/ConsolePage-B7Z6MJOF.css: OK
+dist/assets/ConsolePage-DRu1b6LO.js: OK
+dist/assets/Dashboard-CjsCIvC5.js: OK
+dist/assets/DslReferencePanel-DBb58457.js: OK
+dist/assets/EquityChart-Cszw8jBV.js: OK
+dist/assets/FormulaDataNotices-4Jn3HLlN.js: OK
+dist/assets/FormulaEditor-C5OmLjhm.js: OK
+dist/assets/FormulaSandbox-CP7XF8If.js: OK
+dist/assets/FormulaScreener-G8Gy_Ds3.js: OK
+dist/assets/FormulaWorkshop-C2NYBoPy.js: OK
+dist/assets/Forward-6KjTbTu5.js: OK
+dist/assets/Forward-BQbrsSUq.css: OK
+dist/assets/Grafana-CdNZCT98.js: OK
+dist/assets/Guide-C0lJj3gf.css: OK
+dist/assets/Guide-P2wVr9Gf.js: OK
+dist/assets/Learn-BeZw-uMk.js: OK
+dist/assets/LessonCards-D-LayfTx.js: OK
+dist/assets/Logs-CSBQYM3W.js: OK
+dist/assets/MarketCenter-D4F6zfMg.js: OK
+dist/assets/MarketCenter-DxKMDCZF.css: OK
+dist/assets/MetricCard-CnhpPVTW.js: OK
+dist/assets/MetricValue-1HIJ5M0k.js: OK
+dist/assets/MobileSection-D7sUsweF.js: OK
+dist/assets/Monitor-Bb6ls2aE.css: OK
+dist/assets/Monitor-D3X_KmT2.js: OK
+dist/assets/NotFound-BpzAevkj.js: OK
+dist/assets/PortfolioDetail-DnEiPzJT.js: OK
+dist/assets/PortfolioEditor-DKq31zCL.js: OK
+dist/assets/Profile-BQHwSYG2.js: OK
+dist/assets/QuotaAdmin-PJlE_BZf.js: OK
+dist/assets/Rankings-UhSR3Aj2.js: OK
+dist/assets/ResearchActions-DyQqbFQK.js: OK
+dist/assets/ResponsiveStatistic-DtRXTitt.js: OK
+dist/assets/RouteButton-CM7_S5_f.js: OK
+dist/assets/Settings-BxZG1r38.js: OK
+dist/assets/Settings-CMKImr_N.css: OK
+dist/assets/StockBoard-BUeIMWHC.css: OK
+dist/assets/StockBoard-BXdy3x2q.js: OK
+dist/assets/StrategyDetail-BTAd3MP6.js: OK
+dist/assets/StrategyEditor-Bz37JH2X.js: OK
+dist/assets/StrategyList-MoTXoVIq.js: OK
+dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js: OK
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css: OK
+dist/assets/TrainingKLineChart-QBan_RfG.js: OK
+dist/assets/TrainingRecordDetail-a2S86P_4.js: OK
+dist/assets/Trainings-BFj8iBUi.js: OK
+dist/assets/Trainings-DgIl0G3p.css: OK
+dist/assets/VersionReview-WgpA1Snj.js: OK
+dist/assets/Welcome-HDDSWtEN.js: OK
+dist/assets/WorkbenchCurve-DlCighbl.js: OK
+dist/assets/accessLabels-C90G_7vF.js: OK
+dist/assets/accessLabels-DSEzS2lW.css: OK
+dist/assets/admin-zoRhUiCE.css: OK
+dist/assets/antd-WgdYpwYf.js: OK
+dist/assets/backtest-C9wEGZ0q.js: OK
+dist/assets/codemirror-sdmnuI_m.js: OK
+dist/assets/community-CLrr-z_C.js: OK
+dist/assets/echarts-o7EJltfS.js: OK
+dist/assets/formula-Bty2ByCV.js: OK
+dist/assets/formula-DaDzXQw3.js: OK
+dist/assets/hub-Ct8MU2Kd.css: OK
+dist/assets/index-Bxl-CQFg.js: OK
+dist/assets/index-CdDqX4ip.css: OK
+dist/assets/lightweight-charts.production-Cyin9Ist.js: OK
+dist/assets/maExample-Cm4nDvKQ.js: OK
+dist/assets/market-NDdB34yz.js: OK
+dist/assets/marketDashboard-BtM_wSDo.js: OK
+dist/assets/portfolio-B3Jj4gMu.js: OK
+dist/assets/profile-Cn5BjgIJ.js: OK
+dist/assets/ranking-D9J10zBt.js: OK
+dist/assets/replayMigration-oBZIh3Kj.js: OK
+dist/assets/research-BRZMT_nO.css: OK
+dist/assets/research-CmTwCQvj.js: OK
+dist/assets/researchHub-CDnkx0m8.js: OK
+dist/assets/ruleTypes-c8_52OZQ.js: OK
+dist/assets/stocks-oQ3xXkSY.js: OK
+dist/assets/strategy-B4Dsb1xQ.js: OK
+dist/assets/useInfiniteQuery-DgLKsNQB.js: OK
+dist/assets/useMutation-C5YvqHXk.js: OK
+dist/assets/watchlist-Cn4M3_sw.js: OK
+dist/assets/workbench-BzGiU0gv.js: OK
+dist/assets/workbench-U5qGTqtT.css: OK
+dist/favicon.svg: OK
+dist/icons.svg: OK
+dist/index.html: OK
+dist/skills/1.0.0-rc.1/SHA256SUMS: OK
+dist/skills/1.0.0-rc.1/manifest.json: OK
+dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+dist/skills/1.0.0-rc.2/SHA256SUMS: OK
+dist/skills/1.0.0-rc.2/manifest.json: OK
+dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+dist/skills/releases.json: OK
+
+=== fe-post.cross.sha256.log · original SHA-256 08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4 ===
+dist/QuantLab_logo.jpg: OK
+dist/assets/AccessPage-yYgxa-Ni.js: OK
+dist/assets/Admin-DL6ZF_UV.js: OK
+dist/assets/Authorize-CyFQIu-V.js: OK
+dist/assets/BacktestCreate-D4y-h7b7.js: OK
+dist/assets/BacktestDetail-Bv1GiUJ2.js: OK
+dist/assets/BreadthTrend-ebJ5E9ct.js: OK
+dist/assets/ChartWorkspace-C6VHJTcb.js: OK
+dist/assets/ChartWorkspace-Ujjozx_G.css: OK
+dist/assets/Community-DmEKpcD8.js: OK
+dist/assets/CommunityDetail-Mh-DRe7F.js: OK
+dist/assets/CommunityPublishModal-kjjdzqlQ.js: OK
+dist/assets/Confirm-DSNuyeP0.js: OK
+dist/assets/ConsolePage-B7Z6MJOF.css: OK
+dist/assets/ConsolePage-DRu1b6LO.js: OK
+dist/assets/Dashboard-CjsCIvC5.js: OK
+dist/assets/DslReferencePanel-DBb58457.js: OK
+dist/assets/EquityChart-Cszw8jBV.js: OK
+dist/assets/FormulaDataNotices-4Jn3HLlN.js: OK
+dist/assets/FormulaEditor-C5OmLjhm.js: OK
+dist/assets/FormulaSandbox-CP7XF8If.js: OK
+dist/assets/FormulaScreener-G8Gy_Ds3.js: OK
+dist/assets/FormulaWorkshop-C2NYBoPy.js: OK
+dist/assets/Forward-6KjTbTu5.js: OK
+dist/assets/Forward-BQbrsSUq.css: OK
+dist/assets/Grafana-CdNZCT98.js: OK
+dist/assets/Guide-C0lJj3gf.css: OK
+dist/assets/Guide-P2wVr9Gf.js: OK
+dist/assets/Learn-BeZw-uMk.js: OK
+dist/assets/LessonCards-D-LayfTx.js: OK
+dist/assets/Logs-CSBQYM3W.js: OK
+dist/assets/MarketCenter-D4F6zfMg.js: OK
+dist/assets/MarketCenter-DxKMDCZF.css: OK
+dist/assets/MetricCard-CnhpPVTW.js: OK
+dist/assets/MetricValue-1HIJ5M0k.js: OK
+dist/assets/MobileSection-D7sUsweF.js: OK
+dist/assets/Monitor-Bb6ls2aE.css: OK
+dist/assets/Monitor-D3X_KmT2.js: OK
+dist/assets/NotFound-BpzAevkj.js: OK
+dist/assets/PortfolioDetail-DnEiPzJT.js: OK
+dist/assets/PortfolioEditor-DKq31zCL.js: OK
+dist/assets/Profile-BQHwSYG2.js: OK
+dist/assets/QuotaAdmin-PJlE_BZf.js: OK
+dist/assets/Rankings-UhSR3Aj2.js: OK
+dist/assets/ResearchActions-DyQqbFQK.js: OK
+dist/assets/ResponsiveStatistic-DtRXTitt.js: OK
+dist/assets/RouteButton-CM7_S5_f.js: OK
+dist/assets/Settings-BxZG1r38.js: OK
+dist/assets/Settings-CMKImr_N.css: OK
+dist/assets/StockBoard-BUeIMWHC.css: OK
+dist/assets/StockBoard-BXdy3x2q.js: OK
+dist/assets/StrategyDetail-BTAd3MP6.js: OK
+dist/assets/StrategyEditor-Bz37JH2X.js: OK
+dist/assets/StrategyList-MoTXoVIq.js: OK
+dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js: OK
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css: OK
+dist/assets/TrainingKLineChart-QBan_RfG.js: OK
+dist/assets/TrainingRecordDetail-a2S86P_4.js: OK
+dist/assets/Trainings-BFj8iBUi.js: OK
+dist/assets/Trainings-DgIl0G3p.css: OK
+dist/assets/VersionReview-WgpA1Snj.js: OK
+dist/assets/Welcome-HDDSWtEN.js: OK
+dist/assets/WorkbenchCurve-DlCighbl.js: OK
+dist/assets/accessLabels-C90G_7vF.js: OK
+dist/assets/accessLabels-DSEzS2lW.css: OK
+dist/assets/admin-zoRhUiCE.css: OK
+dist/assets/antd-WgdYpwYf.js: OK
+dist/assets/backtest-C9wEGZ0q.js: OK
+dist/assets/codemirror-sdmnuI_m.js: OK
+dist/assets/community-CLrr-z_C.js: OK
+dist/assets/echarts-o7EJltfS.js: OK
+dist/assets/formula-Bty2ByCV.js: OK
+dist/assets/formula-DaDzXQw3.js: OK
+dist/assets/hub-Ct8MU2Kd.css: OK
+dist/assets/index-Bxl-CQFg.js: OK
+dist/assets/index-CdDqX4ip.css: OK
+dist/assets/lightweight-charts.production-Cyin9Ist.js: OK
+dist/assets/maExample-Cm4nDvKQ.js: OK
+dist/assets/market-NDdB34yz.js: OK
+dist/assets/marketDashboard-BtM_wSDo.js: OK
+dist/assets/portfolio-B3Jj4gMu.js: OK
+dist/assets/profile-Cn5BjgIJ.js: OK
+dist/assets/ranking-D9J10zBt.js: OK
+dist/assets/replayMigration-oBZIh3Kj.js: OK
+dist/assets/research-BRZMT_nO.css: OK
+dist/assets/research-CmTwCQvj.js: OK
+dist/assets/researchHub-CDnkx0m8.js: OK
+dist/assets/ruleTypes-c8_52OZQ.js: OK
+dist/assets/stocks-oQ3xXkSY.js: OK
+dist/assets/strategy-B4Dsb1xQ.js: OK
+dist/assets/useInfiniteQuery-DgLKsNQB.js: OK
+dist/assets/useMutation-C5YvqHXk.js: OK
+dist/assets/watchlist-Cn4M3_sw.js: OK
+dist/assets/workbench-BzGiU0gv.js: OK
+dist/assets/workbench-U5qGTqtT.css: OK
+dist/favicon.svg: OK
+dist/icons.svg: OK
+dist/index.html: OK
+dist/skills/1.0.0-rc.1/SHA256SUMS: OK
+dist/skills/1.0.0-rc.1/manifest.json: OK
+dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+dist/skills/1.0.0-rc.2/SHA256SUMS: OK
+dist/skills/1.0.0-rc.2/manifest.json: OK
+dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+dist/skills/releases.json: OK
+
+=== fe-post.supplement.sha256.log · original SHA-256 08e2c401460b1749c71b41051411e2e1c06b9c677136d606712cb34255b089b4 ===
+dist/QuantLab_logo.jpg: OK
+dist/assets/AccessPage-yYgxa-Ni.js: OK
+dist/assets/Admin-DL6ZF_UV.js: OK
+dist/assets/Authorize-CyFQIu-V.js: OK
+dist/assets/BacktestCreate-D4y-h7b7.js: OK
+dist/assets/BacktestDetail-Bv1GiUJ2.js: OK
+dist/assets/BreadthTrend-ebJ5E9ct.js: OK
+dist/assets/ChartWorkspace-C6VHJTcb.js: OK
+dist/assets/ChartWorkspace-Ujjozx_G.css: OK
+dist/assets/Community-DmEKpcD8.js: OK
+dist/assets/CommunityDetail-Mh-DRe7F.js: OK
+dist/assets/CommunityPublishModal-kjjdzqlQ.js: OK
+dist/assets/Confirm-DSNuyeP0.js: OK
+dist/assets/ConsolePage-B7Z6MJOF.css: OK
+dist/assets/ConsolePage-DRu1b6LO.js: OK
+dist/assets/Dashboard-CjsCIvC5.js: OK
+dist/assets/DslReferencePanel-DBb58457.js: OK
+dist/assets/EquityChart-Cszw8jBV.js: OK
+dist/assets/FormulaDataNotices-4Jn3HLlN.js: OK
+dist/assets/FormulaEditor-C5OmLjhm.js: OK
+dist/assets/FormulaSandbox-CP7XF8If.js: OK
+dist/assets/FormulaScreener-G8Gy_Ds3.js: OK
+dist/assets/FormulaWorkshop-C2NYBoPy.js: OK
+dist/assets/Forward-6KjTbTu5.js: OK
+dist/assets/Forward-BQbrsSUq.css: OK
+dist/assets/Grafana-CdNZCT98.js: OK
+dist/assets/Guide-C0lJj3gf.css: OK
+dist/assets/Guide-P2wVr9Gf.js: OK
+dist/assets/Learn-BeZw-uMk.js: OK
+dist/assets/LessonCards-D-LayfTx.js: OK
+dist/assets/Logs-CSBQYM3W.js: OK
+dist/assets/MarketCenter-D4F6zfMg.js: OK
+dist/assets/MarketCenter-DxKMDCZF.css: OK
+dist/assets/MetricCard-CnhpPVTW.js: OK
+dist/assets/MetricValue-1HIJ5M0k.js: OK
+dist/assets/MobileSection-D7sUsweF.js: OK
+dist/assets/Monitor-Bb6ls2aE.css: OK
+dist/assets/Monitor-D3X_KmT2.js: OK
+dist/assets/NotFound-BpzAevkj.js: OK
+dist/assets/PortfolioDetail-DnEiPzJT.js: OK
+dist/assets/PortfolioEditor-DKq31zCL.js: OK
+dist/assets/Profile-BQHwSYG2.js: OK
+dist/assets/QuotaAdmin-PJlE_BZf.js: OK
+dist/assets/Rankings-UhSR3Aj2.js: OK
+dist/assets/ResearchActions-DyQqbFQK.js: OK
+dist/assets/ResponsiveStatistic-DtRXTitt.js: OK
+dist/assets/RouteButton-CM7_S5_f.js: OK
+dist/assets/Settings-BxZG1r38.js: OK
+dist/assets/Settings-CMKImr_N.css: OK
+dist/assets/StockBoard-BUeIMWHC.css: OK
+dist/assets/StockBoard-BXdy3x2q.js: OK
+dist/assets/StrategyDetail-BTAd3MP6.js: OK
+dist/assets/StrategyEditor-Bz37JH2X.js: OK
+dist/assets/StrategyList-MoTXoVIq.js: OK
+dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js: OK
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css: OK
+dist/assets/TrainingKLineChart-QBan_RfG.js: OK
+dist/assets/TrainingRecordDetail-a2S86P_4.js: OK
+dist/assets/Trainings-BFj8iBUi.js: OK
+dist/assets/Trainings-DgIl0G3p.css: OK
+dist/assets/VersionReview-WgpA1Snj.js: OK
+dist/assets/Welcome-HDDSWtEN.js: OK
+dist/assets/WorkbenchCurve-DlCighbl.js: OK
+dist/assets/accessLabels-C90G_7vF.js: OK
+dist/assets/accessLabels-DSEzS2lW.css: OK
+dist/assets/admin-zoRhUiCE.css: OK
+dist/assets/antd-WgdYpwYf.js: OK
+dist/assets/backtest-C9wEGZ0q.js: OK
+dist/assets/codemirror-sdmnuI_m.js: OK
+dist/assets/community-CLrr-z_C.js: OK
+dist/assets/echarts-o7EJltfS.js: OK
+dist/assets/formula-Bty2ByCV.js: OK
+dist/assets/formula-DaDzXQw3.js: OK
+dist/assets/hub-Ct8MU2Kd.css: OK
+dist/assets/index-Bxl-CQFg.js: OK
+dist/assets/index-CdDqX4ip.css: OK
+dist/assets/lightweight-charts.production-Cyin9Ist.js: OK
+dist/assets/maExample-Cm4nDvKQ.js: OK
+dist/assets/market-NDdB34yz.js: OK
+dist/assets/marketDashboard-BtM_wSDo.js: OK
+dist/assets/portfolio-B3Jj4gMu.js: OK
+dist/assets/profile-Cn5BjgIJ.js: OK
+dist/assets/ranking-D9J10zBt.js: OK
+dist/assets/replayMigration-oBZIh3Kj.js: OK
+dist/assets/research-BRZMT_nO.css: OK
+dist/assets/research-CmTwCQvj.js: OK
+dist/assets/researchHub-CDnkx0m8.js: OK
+dist/assets/ruleTypes-c8_52OZQ.js: OK
+dist/assets/stocks-oQ3xXkSY.js: OK
+dist/assets/strategy-B4Dsb1xQ.js: OK
+dist/assets/useInfiniteQuery-DgLKsNQB.js: OK
+dist/assets/useMutation-C5YvqHXk.js: OK
+dist/assets/watchlist-Cn4M3_sw.js: OK
+dist/assets/workbench-BzGiU0gv.js: OK
+dist/assets/workbench-U5qGTqtT.css: OK
+dist/favicon.svg: OK
+dist/icons.svg: OK
+dist/index.html: OK
+dist/skills/1.0.0-rc.1/SHA256SUMS: OK
+dist/skills/1.0.0-rc.1/manifest.json: OK
+dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+dist/skills/1.0.0-rc.2/SHA256SUMS: OK
+dist/skills/1.0.0-rc.2/manifest.json: OK
+dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+dist/skills/releases.json: OK
+
+=== fe-resources.log · original SHA-256 151e0da5f462c78531058028122bb560747c0c955ed404bcdb8da30fd5a9edb1 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> test ! -e dist
++zsh:6> mkdir dist
++zsh:7> tar -xzf /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz -C dist
++zsh:8> python3 -
++zsh:17> cmp /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-build-dist.sha256 /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
++zsh:18> diff -qr dist /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/dist
++zsh:19> shasum -a 256 package-lock.json /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+f37a30bd710ca561f7cdd5bfa631dd83500ee73d782394c1d541f46b6a2b3d94  /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6/web.tar.gz
+be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b  /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-test-dist.sha256
++zsh:21> python3 -
+HTML references ['/QuantLab_logo.jpg', '/assets/index-Bxl-CQFg.js', '/assets/antd-WgdYpwYf.js', '/assets/codemirror-sdmnuI_m.js', '/assets/index-CdDqX4ip.css']
+PASS SQL and database monitoring API and labels. No fixture or local server markers.
++zsh:40> set +x
+PASS resources
+
+=== fe-src-test.log · original SHA-256 72e1a04990f93479edda277315f0787b8e3a7cdce533945f48a255282bddd0a9 ===
+.agents/skills/devflow-coding/SKILL.md: OK
+.agents/skills/devflow-coding/agents/openai.yaml: OK
+.agents/skills/devflow-coding/references/guide.md: OK
+.agents/skills/devflow-coding/scripts/isolation.py: OK
+.agents/skills/devflow-deploy/SKILL.md: OK
+.agents/skills/devflow-deploy/agents/openai.yaml: OK
+.agents/skills/devflow-deploy/references/guide.md: OK
+.agents/skills/devflow-prd/SKILL.md: OK
+.agents/skills/devflow-prd/agents/openai.yaml: OK
+.agents/skills/devflow-prd/references/guide.md: OK
+.agents/skills/devflow-td/SKILL.md: OK
+.agents/skills/devflow-td/agents/openai.yaml: OK
+.agents/skills/devflow-td/references/guide.md: OK
+.agents/skills/devflow-test/SKILL.md: OK
+.agents/skills/devflow-test/agents/openai.yaml: OK
+.agents/skills/devflow-test/references/guide.md: OK
+.devflow/config.yaml: OK
+.devflow/lock.yaml: OK
+.devflow/requirements.txt: OK
+.devflow/skills/deploy/SKILL.md: OK
+.devflow/skills/deploy/agents/openai.yaml: OK
+.devflow/skills/deploy/scripts/check-baseline.sh: OK
+.devflow/skills/deploy/scripts/test-baseline.sh: OK
+.env.production: OK
+.gitignore: OK
+AGENTS.md: OK
+FLOW.md: OK
+api/ai/v1/ai.proto: OK
+api/backtest/v1/backtest.proto: OK
+api/billing/v1/billing.proto: OK
+api/common/v1/common.pb.go: OK
+api/common/v1/common.proto: OK
+api/community/v1/community.proto: OK
+api/formula/v1/formula.pb.go: OK
+api/formula/v1/formula.proto: OK
+api/formula/v1/formula_grpc.pb.go: OK
+api/market/v1/market.proto: OK
+api/notification/v1/notification.proto: OK
+api/portfolio/v1/portfolio.proto: OK
+api/ranking/v1/ranking.proto: OK
+api/strategy/v1/strategy.proto: OK
+api/user/v1/user.proto: OK
+demo/notes/README.md: OK
+demo/notes/favicon.svg: OK
+demo/notes/index.html: OK
+demo/notes/styles.css: OK
+deploy/forward-history.mjs: OK
+deploy/forward-history.sql: OK
+deploy/forward-release.md: OK
+deploy/forward-smoke.mjs: OK
+deploy/sync-web.sh: OK
+deploy/verify-web.sh: OK
+doc/.DS_Store: OK
+doc/API/QuantLab API Specification v1.0.md: OK
+doc/DDD/QuantLab Billing Event Specification v1.0.md: OK
+doc/DDD/QuantLab Domain Model v1.0.md: OK
+doc/DDD/QuantLab Event Specification v1.0.md: OK
+doc/DDD/QuantLab Monetization Model v1.0.md: OK
+doc/DDD/QuantLab 顶层领域划分.md: OK
+doc/Deployment/QuantLab Deployment Architecture v1.0.md: OK
+doc/PRD/QuantLab AI Service PRD.md: OK
+doc/PRD/QuantLab Account & Settings PRD.md: OK
+doc/PRD/QuantLab Backtest Engine PRD.md: OK
+doc/PRD/QuantLab Backtest UI PRD.md: OK
+doc/PRD/QuantLab Billing Service PRD.md: OK
+doc/PRD/QuantLab Community Service PRD.md: OK
+doc/PRD/QuantLab Formula Screener PRD.md: OK
+doc/PRD/QuantLab Formula Workshop PRD.md: OK
+doc/PRD/QuantLab Formula-Engine PRD.md: OK
+doc/PRD/QuantLab Market Data Service PRD.md: OK
+doc/PRD/QuantLab Notification Service PRD.md: OK
+doc/PRD/QuantLab Platform Shell PRD.md: OK
+doc/PRD/QuantLab Portfolio Service PRD.md: OK
+doc/PRD/QuantLab Portfolio UI PRD.md: OK
+doc/PRD/QuantLab Ranking Service PRD.md: OK
+doc/PRD/QuantLab Strategy DSL Specification.md: OK
+doc/PRD/QuantLab Strategy Editor PRD.md: OK
+doc/PRD/QuantLab Strategy-Service PRD.md: OK
+doc/PRD/QuantLab User Service PRD.md: OK
+doc/PRD/QuantLab 平台PRD.md: OK
+doc/Permission Model/QuantLab Permission Model v1.0.md: OK
+doc/RoadMap/QuantLab MVP Roadmap v1.0.md: OK
+doc/Standard/QuantLab API Design Standard v1.0.md: OK
+doc/Standard/QuantLab Architecture Governance Standard v1.0.md: OK
+doc/Standard/QuantLab Database Design Standard v1.0.md: OK
+doc/Standard/QuantLab Engineering Development Standard v1.0.md: OK
+doc/Standard/QuantLab Frontend Development Standard v1.0.md: OK
+doc/TD/QuantLab AI Service TD.md: OK
+doc/TD/QuantLab Account & Settings TD.md: OK
+doc/TD/QuantLab Backtest Engine TD.md: OK
+doc/TD/QuantLab Backtest UI TD.md: OK
+doc/TD/QuantLab Billing Service TD.md: OK
+doc/TD/QuantLab Community Service TD.md: OK
+doc/TD/QuantLab Formula Engine TD.md: OK
+doc/TD/QuantLab Formula Workshop TD.md: OK
+doc/TD/QuantLab Market Data Service TD.md: OK
+doc/TD/QuantLab Notification Service TD.md: OK
+doc/TD/QuantLab Platform Shell TD.md: OK
+doc/TD/QuantLab Portfolio Service TD.md: OK
+doc/TD/QuantLab Portfolio UI TD.md: OK
+doc/TD/QuantLab Ranking Service TD.md: OK
+doc/TD/QuantLab Strategy Editor TD.md: OK
+doc/TD/QuantLab Strategy Service TD.md: OK
+doc/TD/QuantLab User Service TD.md: OK
+eslint.config.mjs: OK
+index.html: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/.openspec.yaml: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/archive-seals.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/coding.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/design.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/gates.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/isolation.json: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/prd.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/proposal.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/release.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/review.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/specs/screener-navigation/spec.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/tasks.md: OK
+openspec/changes/archive/2026-12-19-fix-screener-detail-return/test-report.md: OK
+openspec/schemas/devflow/schema.yaml: OK
+openspec/schemas/devflow/templates/coding.md: OK
+openspec/schemas/devflow/templates/deploy.md: OK
+openspec/schemas/devflow/templates/design.md: OK
+openspec/schemas/devflow/templates/prd.md: OK
+openspec/schemas/devflow/templates/proposal.md: OK
+openspec/schemas/devflow/templates/specs.md: OK
+openspec/schemas/devflow/templates/tasks.md: OK
+openspec/schemas/devflow/templates/test.md: OK
+openspec/specs/screener-navigation/spec.md: OK
+package-lock.json: OK
+package.json: OK
+public/QuantLab_logo.jpg: OK
+public/favicon.svg: OK
+public/icons.svg: OK
+public/skills/1.0.0-rc.1/SHA256SUMS: OK
+public/skills/1.0.0-rc.1/manifest.json: OK
+public/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+public/skills/1.0.0-rc.2/SHA256SUMS: OK
+public/skills/1.0.0-rc.2/manifest.json: OK
+public/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+public/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+public/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+public/skills/releases.json: OK
+review-template.md: OK
+scripts/breadth.browser.mjs: OK
+scripts/chart-fixture.jsx: OK
+scripts/chart-status.browser.mjs: OK
+scripts/chart.browser.mjs: OK
+scripts/chart.test.mjs: OK
+scripts/comparison.test.mjs: OK
+scripts/deletion.browser.mjs: OK
+scripts/devflow.py: OK
+scripts/diagnostics.browser.mjs: OK
+scripts/diagnostics.test.mjs: OK
+scripts/formula-availability.test.mjs: OK
+scripts/formula-dsl.browser.mjs: OK
+scripts/formula-e2e.browser.mjs: OK
+scripts/formula-mixed-profile.browser.mjs: OK
+scripts/formula-profile.browser.mjs: OK
+scripts/formula-replay.browser.mjs: OK
+scripts/forward-config.test.mjs: OK
+scripts/forward-history.test.mjs: OK
+scripts/forward-live.browser.mjs: OK
+scripts/forward-web.test.mjs: OK
+scripts/forward.browser.mjs: OK
+scripts/grafana.browser.mjs: OK
+scripts/http-local.browser.mjs: OK
+scripts/installer.py: OK
+scripts/isolation.py: OK
+scripts/mcp.browser.mjs: OK
+scripts/mcp.save.mjs: OK
+scripts/mcp.test.mjs: OK
+scripts/mobile-pane.test.mjs: OK
+scripts/ops.browser.mjs: OK
+scripts/ops.integration.mjs: OK
+scripts/pattern-browser.mjs: OK
+scripts/pattern-budget.mjs: OK
+scripts/pattern.test.mjs: OK
+scripts/performance.browser.mjs: OK
+scripts/quote-layout.browser.mjs: OK
+scripts/report-metrics.test.mjs: OK
+scripts/research-acceptance.browser.mjs: OK
+scripts/research-fixture.browser.mjs: OK
+scripts/research.browser.mjs: OK
+scripts/research.test.mjs: OK
+scripts/scheduling.browser.mjs: OK
+scripts/scheduling.test.mjs: OK
+scripts/screen-date.browser.mjs: OK
+scripts/screen-navigation.test.mjs: OK
+scripts/screen-return.browser.mjs: OK
+scripts/settlement.test.mjs: OK
+scripts/sql-console.browser.mjs: OK
+scripts/stock-sidebar.browser.mjs: OK
+scripts/stock-sidebar.test.mjs: OK
+scripts/studio.browser.mjs: OK
+scripts/training-model.test.mjs: OK
+scripts/training-workspace.browser.cjs: OK
+scripts/unified.browser.mjs: OK
+scripts/unified.test.mjs: OK
+scripts/workbench.browser.mjs: OK
+scripts/workbench.test.mjs: OK
+src/App.tsx: OK
+src/api/backtest.ts: OK
+src/api/breadth.ts: OK
+src/api/client.ts: OK
+src/api/community.ts: OK
+src/api/dashboard.ts: OK
+src/api/formula.ts: OK
+src/api/market.ts: OK
+src/api/marketDashboard.ts: OK
+src/api/mcp.ts: OK
+src/api/portfolio.ts: OK
+src/api/ranking.ts: OK
+src/api/research.ts: OK
+src/api/researchHub.ts: OK
+src/api/strategy.ts: OK
+src/api/training.ts: OK
+src/api/user.ts: OK
+src/assets/hero.png: OK
+src/assets/vite.svg: OK
+src/components/AppLayout.tsx: OK
+src/components/BrandIcon.tsx: OK
+src/components/BreadthTrend.tsx: OK
+src/components/ChartWorkspace.tsx: OK
+src/components/CommunityPublishModal.tsx: OK
+src/components/DslReferencePanel.tsx: OK
+src/components/EquityChart.tsx: OK
+src/components/ErrorBoundary.tsx: OK
+src/components/FormulaDataNotices.tsx: OK
+src/components/FormulaEditor.tsx: OK
+src/components/FormulaExplainPanel.tsx: OK
+src/components/LessonCards.tsx: OK
+src/components/MarketBreadth.tsx: OK
+src/components/MarketHeatmap.tsx: OK
+src/components/MetricCard.tsx: OK
+src/components/MetricValue.tsx: OK
+src/components/MobileSection.tsx: OK
+src/components/PatternScreen.tsx: OK
+src/components/PublicLayout.tsx: OK
+src/components/ResponsiveStatistic.tsx: OK
+src/components/RouteButton.tsx: OK
+src/components/StockIntradayDialog.tsx: OK
+src/components/StockPrediction.tsx: OK
+src/components/StockQuotePanel.tsx: OK
+src/components/StrategySignals.tsx: OK
+src/components/TrainingIndicatorChart.tsx: OK
+src/components/TrainingKLineChart.tsx: OK
+src/components/chartWorkspace.css: OK
+src/components/marketBreadth.css: OK
+src/components/patternScreen.css: OK
+src/components/public.css: OK
+src/components/singlePane.ts: OK
+src/components/stockQuotePanel.css: OK
+src/components/trainingIndicatorChart.css: OK
+src/components/useChartContext.ts: OK
+src/dsl/availability.ts: OK
+src/dsl/categories.ts: OK
+src/dsl/completion.ts: OK
+src/dsl/language.ts: OK
+src/dsl/numberedFunctions.ts: OK
+src/dsl/profile.ts: OK
+src/dsl/ruleTypes.ts: OK
+src/features/forward/Forward.tsx: OK
+src/features/forward/api.ts: OK
+src/features/forward/forward.css: OK
+src/features/mcp/AccessPage.tsx: OK
+src/features/mcp/Authorize.tsx: OK
+src/features/mcp/Confirm.tsx: OK
+src/features/mcp/DailyQuotaCard.tsx: OK
+src/features/mcp/Guide.tsx: OK
+src/features/mcp/QuotaAdmin.tsx: OK
+src/features/mcp/Settings.tsx: OK
+src/features/mcp/VersionReview.tsx: OK
+src/features/mcp/access.css: OK
+src/features/mcp/accessLabels.ts: OK
+src/features/mcp/contracts.ts: OK
+src/features/mcp/guide.css: OK
+src/features/mcp/settings.css: OK
+src/features/mcp/useAdminAccess.ts: OK
+src/features/ops/Database.tsx: OK
+src/features/ops/Grafana.tsx: OK
+src/features/ops/Logs.tsx: OK
+src/features/ops/Monitor.tsx: OK
+src/features/ops/api.ts: OK
+src/features/ops/database.css: OK
+src/features/ops/useOverview.ts: OK
+src/features/research/DeleteMenu.tsx: OK
+src/features/research/Metrics.tsx: OK
+src/features/research/RunDialog.tsx: OK
+src/features/research/editor/BacktestDialog.tsx: OK
+src/features/research/editor/NewFormula.tsx: OK
+src/features/research/editor/PolicyPanel.tsx: OK
+src/features/research/editor/Results.tsx: OK
+src/features/research/editor/RuleSlot.tsx: OK
+src/features/research/editor/StudioPanel.tsx: OK
+src/features/research/editor/WorkbenchCurve.tsx: OK
+src/features/research/editor/draftDb.ts: OK
+src/features/research/editor/policy.ts: OK
+src/features/research/editor/saveFlow.ts: OK
+src/features/research/editor/studio.css: OK
+src/features/research/editor/studio.ts: OK
+src/features/research/editor/useDraft.tsx: OK
+src/features/research/editor/workbench.css: OK
+src/features/research/hub.css: OK
+src/features/research/hub.ts: OK
+src/features/research/screening/KLineChart.tsx: OK
+src/features/research/screening/navigation.ts: OK
+src/features/research/screening/session.ts: OK
+src/features/research/screening/useScreen.ts: OK
+src/features/research/screening/useScreenDate.ts: OK
+src/features/research/shared/ResearchActions.tsx: OK
+src/features/research/shared/research.css: OK
+src/features/research/workspace/PersonalResearch.tsx: OK
+src/features/research/workspace/project.ts: OK
+src/features/sqlConsole/ConsolePage.tsx: OK
+src/features/sqlConsole/Editor.tsx: OK
+src/features/sqlConsole/Icon.tsx: OK
+src/features/sqlConsole/Operations.tsx: OK
+src/features/sqlConsole/Results.tsx: OK
+src/features/sqlConsole/Tree.tsx: OK
+src/features/sqlConsole/Workspace.tsx: OK
+src/features/sqlConsole/api.ts: OK
+src/features/sqlConsole/console.css: OK
+src/features/sqlConsole/schema.ts: OK
+src/hooks/useFormulaCatalogue.ts: OK
+src/indicators/stockIndicators.ts: OK
+src/main.tsx: OK
+src/mobile.css: OK
+src/pages/Admin.tsx: OK
+src/pages/BacktestCreate.tsx: OK
+src/pages/BacktestDetail.tsx: OK
+src/pages/Backtests.tsx: OK
+src/pages/Community.tsx: OK
+src/pages/CommunityDetail.tsx: OK
+src/pages/Dashboard.tsx: OK
+src/pages/FormulaSandbox.tsx: OK
+src/pages/FormulaScreener.tsx: OK
+src/pages/FormulaWorkshop.tsx: OK
+src/pages/Learn.tsx: OK
+src/pages/Login.tsx: OK
+src/pages/MarketCenter.tsx: OK
+src/pages/MarketFunds.tsx: OK
+src/pages/NotFound.tsx: OK
+src/pages/PortfolioDetail.tsx: OK
+src/pages/PortfolioEditor.tsx: OK
+src/pages/Portfolios.tsx: OK
+src/pages/Profile.tsx: OK
+src/pages/Rankings.tsx: OK
+src/pages/Settings.tsx: OK
+src/pages/StockBoard.tsx: OK
+src/pages/StockPager.tsx: OK
+src/pages/StrategyDetail.tsx: OK
+src/pages/StrategyEditor.tsx: OK
+src/pages/StrategyList.tsx: OK
+src/pages/TrainingRecordDetail.tsx: OK
+src/pages/TrainingWorkspace.tsx: OK
+src/pages/Trainings.tsx: OK
+src/pages/Welcome.tsx: OK
+src/pages/admin.css: OK
+src/pages/lessonData.ts: OK
+src/pages/marketCenter.css: OK
+src/pages/marketNumberFit.css: OK
+src/pages/stockBoard.css: OK
+src/pages/trainingLimits.ts: OK
+src/pages/trainingSession.ts: OK
+src/pages/trainingWorkspace.css: OK
+src/store/auth.ts: OK
+src/store/formula.ts: OK
+src/store/watchlist.ts: OK
+src/theme/index.ts: OK
+src/types/index.ts: OK
+src/utils/avatar.ts: OK
+src/utils/jobDiagnostic.ts: OK
+src/utils/loginRedirect.ts: OK
+src/utils/maExample.ts: OK
+src/utils/pattern.ts: OK
+src/utils/queueText.ts: OK
+src/utils/replayMigration.ts: OK
+src/utils/stocks.ts: OK
+src/vite-env.d.ts: OK
+tsconfig.json: OK
+tsconfig.node.json: OK
+tsconfig.tsbuildinfo: OK
+vite.config.ts: OK
+
+=== fe-src.sha256 · original SHA-256 579f66dba40f3839c2100a2c9174a35138c22e7b53ff77a94f756324128720b4 ===
+666a9af6fe66279d7c85567d78b4408213f72b94b2dd5d3a38c92b79173c8ae5  .agents/skills/devflow-coding/SKILL.md
+2c3590fc69970c8c906e754d04faa0a00393a48bc8e3facdcc28342a914b0f2c  .agents/skills/devflow-coding/agents/openai.yaml
+575148e53245ce2c8f9a02e46ce282f453fe2d73a1eb0e1528016d6d88d6665e  .agents/skills/devflow-coding/references/guide.md
+ab4fb803ab4ac85f71cc6f6bf4d3b31c3e9c11e8012c3d64a05142e1d7acd6cc  .agents/skills/devflow-coding/scripts/isolation.py
+26af508da7f9777494bb473797f0d1e5e19a9410f79d0052a4a1f0fe2312c339  .agents/skills/devflow-deploy/SKILL.md
+39b9f5385f5dfc9d9b0460a1e5b49029f328846162cb5ce93043c5eaddaa4534  .agents/skills/devflow-deploy/agents/openai.yaml
+7ea376632dfb6f5687500aba0b35ba0b36096f353156fb5f366db263364196ce  .agents/skills/devflow-deploy/references/guide.md
+67dd9001ee8eee3322ba8d50dc2c28afc83a5ccb474c375e1053eea2e6ded950  .agents/skills/devflow-prd/SKILL.md
+f4fe3488d691be5a092918f1b5b15976b82bf93feefd119302aa0319b2353106  .agents/skills/devflow-prd/agents/openai.yaml
+f739216bf33ab7d9803b41373f07f40c1e2f660878fa8944e75005528585fc40  .agents/skills/devflow-prd/references/guide.md
+32fcd9a19a5efb6fb3e5e2a0de5e1bf282be0132c501e803773c7319021d2ed3  .agents/skills/devflow-td/SKILL.md
+586f723d640ff27d040adcf5e9fb69a753ed863d0884448d228d0e51f8138b4d  .agents/skills/devflow-td/agents/openai.yaml
+b7182c66cf99e235b99e5d4dda0c6c1d858041e2bbed9e301e4211242cef7325  .agents/skills/devflow-td/references/guide.md
+c7579941dff7188dce80c8bd41200c416506a49100644d93d4a9036a13289025  .agents/skills/devflow-test/SKILL.md
+3e5a4c7079565fe27664965f7d27e077f046177438d817ab9306ca266ec87d79  .agents/skills/devflow-test/agents/openai.yaml
+7d5cc00ac56dc9300407c89c3169820c6beff7354c7db6207de314ffe26d71d5  .agents/skills/devflow-test/references/guide.md
+9378d921aa77390e067bb91f22b664c649d73eb28b04d6b08ceac98805766255  .devflow/config.yaml
+73fab639f133f004291dd6cfa444b6d5c6d6c27456c630fcc6933ab7f06e70bd  .devflow/lock.yaml
+865bbefc83398c2d53d4d494e8c0ad2302c93e657b78b860a1eba3ac71044309  .devflow/requirements.txt
+e72c205b372f93cdbb29bd5fb87cb293ad9d7ecbec209e1543e8437cf2441172  .devflow/skills/deploy/SKILL.md
+8cadcb852102f9b8943c96cdaccb33edc951325571b83787a7e1c49e35fdf308  .devflow/skills/deploy/agents/openai.yaml
+dc51fb8da3ea9d615154dc36780f0dd62e74f3eb1ca4c60a076fb926be24aaf8  .devflow/skills/deploy/scripts/check-baseline.sh
+a83ec2aab46b95239bf1728755f54972cdab0999dbb86df10b1171031b8486f9  .devflow/skills/deploy/scripts/test-baseline.sh
+5012c3d80463ea2137a34939d0e7550e50a274a797cd665f943401496b7e0ae5  .env.production
+4b4e1977fdbf643a1bd52b34b32969f04337aa97937496813c04f8e531eee70c  .gitignore
+4c0f8b4c535f476aef7a837b74c4e6ac43fc840b779cff5ead2f01057cd625bc  AGENTS.md
+a719ea1fad37537d0b45df1758f928642ad30775dfba095abe92b31605a4fc61  FLOW.md
+861216d803dea9abf2dced89ce4bf72e744d3300faf5b6156e177e0110cdebd2  api/ai/v1/ai.proto
+d3533c45439968aee33bafeac13de5e5b9b785dff91144ea4321a42eec4844b0  api/backtest/v1/backtest.proto
+b46e156db65e4324ce553684f99f75a2f63aa70962b29ccd6e7933d85a9c1792  api/billing/v1/billing.proto
+25418821ff177001e05aaaf058088aa2b277f6d20e1260df05c5419f6f48a65c  api/common/v1/common.pb.go
+b21b428210be9f40d5cb911ae6f017d34618419f8a6329e91852cc2607137253  api/common/v1/common.proto
+8f5a8a320e86f8d84e417f237c19f788bc636a03ee07c7997064553fb703ab1a  api/community/v1/community.proto
+02d06d9297e9460684c073082bec176c7b0af8d2650eb1d8073f71290e71d825  api/formula/v1/formula.pb.go
+27efc471cbc5be814b9c2e90616cb0d73e23adc2b797415e80d032e4569d7893  api/formula/v1/formula.proto
+14c663c459018cef16ccf6ce78d3a3c3be7084b9a7bd8e2780205b3b279cf32b  api/formula/v1/formula_grpc.pb.go
+29ab4730e4c8ff182de824efc03edd62f72db8dd611dbada505381a1e5ac20de  api/market/v1/market.proto
+ef2fb7689679b83c562d09b3f3589b6e218c38ed8e41590af47cc814aee8afe0  api/notification/v1/notification.proto
+820c949aa6b369cb67025f20adf6210db80273b4f0878327c6697630b6f98dbe  api/portfolio/v1/portfolio.proto
+4f46ce45816ad4a51372542c95695280cee9828150916e3090ef272109c3b114  api/ranking/v1/ranking.proto
+29dcce419d30e409163d3a00817a6aaf3d7d10e2532566870c72e6dec0b86eae  api/strategy/v1/strategy.proto
+49ef9096f6fbd3da5bfb7fedd0b035817610f986c80250f046675f0e385ceb32  api/user/v1/user.proto
+28003167ec5c008414dffb11a2b9fcfcc881ef28062a3637a12e1d213690f2b5  demo/notes/README.md
+3790c57bdba603dc031c049bacf4f5043e8a15d48a4bdababe0311429b15d1f9  demo/notes/favicon.svg
+ff3acfc58cc799c15189a62b374a636d7b99556f05cf44a01c3d7cada70a7ac6  demo/notes/index.html
+d79c02a14734d618d0fbef6949b33ded2f611b8650adc7bad4bafbb309bb232f  demo/notes/styles.css
+1f13110d8e0a21dc9cfd43b3cde01afb88e4a55d761f7d1931ab6cfffb40fc7b  deploy/forward-history.mjs
+8165a80b0e76b67c035f5747a2bf1b9e6fdfec57a0ddeefa0f73c69a3945bb95  deploy/forward-history.sql
+e7a2afc2dfe0188ae5b3db6f30aa761658cd06116f088b23e69ba110de724bb5  deploy/forward-release.md
+0e94385a718ba3f0b756c6e9807828509ba146e5a06d218d68717871df84b335  deploy/forward-smoke.mjs
+cc334e10d53df3e771a513fc2fb0eb97dee95347a8e4dd43ee970ff257213296  deploy/sync-web.sh
+92732cabe7813b8b093aa202da1f282c348fc3615bbf42ee57c58934d941a3c0  deploy/verify-web.sh
+66f241c88a64e4298d13221b7a97fbe94470bc9dc40c77e5d0cec7284147f8f5  doc/.DS_Store
+f1037948fba8d9523f09c3062fca41b7f44bc7a282455aa3f136a0641254c193  doc/API/QuantLab API Specification v1.0.md
+083a8291d830c18fc72740542844dfa98672bca9d816732c6f8c1c001be0e134  doc/DDD/QuantLab Billing Event Specification v1.0.md
+0c4b6085e82ff8c41dbe8a4a902adb87451370b3c89db5dae5cdc68a7e1fbc34  doc/DDD/QuantLab Domain Model v1.0.md
+7824a4b21d818fdf3f8894788a1ad0d1aab54f595ffba93081375e01b9d370a8  doc/DDD/QuantLab Event Specification v1.0.md
+99cd588fa5710ca3756522ebb60a17b901e3fec8df8cdf15e48947ccea24ab56  doc/DDD/QuantLab Monetization Model v1.0.md
+a16f1557aeede450a9c36a953981fe7bc930d49113093dc59bf67a791c16a28b  doc/DDD/QuantLab 顶层领域划分.md
+b06cc8db43ba33a90d7542d9062060f8233aedf1c74b86bcd9d6f5bc8f442dd6  doc/Deployment/QuantLab Deployment Architecture v1.0.md
+7b6c715368939787d9aa34e352d01c1889a606ae82a62ba7a2f35084f1573acc  doc/PRD/QuantLab AI Service PRD.md
+ffcd76b9446b2a02cb81dfa9e98eba02feeb356b623c93a70ee3fa3afa9c2e7d  doc/PRD/QuantLab Account & Settings PRD.md
+cdc7940b920c350885e2476feb6d380822a92bdd160ef9d2bd061818de9f942a  doc/PRD/QuantLab Backtest Engine PRD.md
+5fe736c2491e4cfdb76ee8b78cdb9287228ef897c56025296fdcdc9f705652f5  doc/PRD/QuantLab Backtest UI PRD.md
+7ee7e3badfbc1eb9eb6e09cd8ff40af16410f5f34b694c130a8f7fec85bfef5a  doc/PRD/QuantLab Billing Service PRD.md
+a7a28c802657dcdd607597fac884f51f6bf9d695d9307e0cbebe2a1cb522412b  doc/PRD/QuantLab Community Service PRD.md
+6258ece7e92caddf49d834790a09521f004fdccdf7d1d4803914686fa44a26cf  doc/PRD/QuantLab Formula Screener PRD.md
+4ce8e2bd387d77cf8a6de91660dfa0cef3f75bcc819b9e23ba5bb1ca134154e8  doc/PRD/QuantLab Formula Workshop PRD.md
+8fc9c5df6980b2a03fffa346e584fb0cc96563c154916d822c2a591c455323cc  doc/PRD/QuantLab Formula-Engine PRD.md
+f8cee95be324d288327566195a15e02eec00d9e72e2fe5ad32a5c81f498ff14f  doc/PRD/QuantLab Market Data Service PRD.md
+240957cbee85fe9926e69ab5beff05af1838b49d27fbfa51f77205365f7f48ef  doc/PRD/QuantLab Notification Service PRD.md
+b71006770b32a1b497e27f5ad0195bbb72ebbe5c6d7402a69178212701602c55  doc/PRD/QuantLab Platform Shell PRD.md
+bb01839d2878ac6cc7023926baa5c065c361256d6399956e0806052ea5cbfdf8  doc/PRD/QuantLab Portfolio Service PRD.md
+6f777286d517bde535b87d2da23eb7eb0337dc4ff610befa2912f9225b07dc1d  doc/PRD/QuantLab Portfolio UI PRD.md
+759acdefc8ce1b57fcd1ecf6f2e45e1e52785ff52730e0f2f1295049eb4c7b6a  doc/PRD/QuantLab Ranking Service PRD.md
+272b12f9ef4b93f41060e380e51cb3400350bfa782a1979ee93df6836c5e0dd0  doc/PRD/QuantLab Strategy DSL Specification.md
+14e0f29f9702cf77a4dc2bd372ce5cda768ea904c6a2e3317f485a1db6dcfbea  doc/PRD/QuantLab Strategy Editor PRD.md
+7e0e86a394122f0b05c135ac13cbd4315b2aa1d86b44060016f0173804e434f1  doc/PRD/QuantLab Strategy-Service PRD.md
+e091e3110824239112eec72efd530418fe1f50b2a9f69bbdabf28dd40895f30d  doc/PRD/QuantLab User Service PRD.md
+533b43302a94aec18bf529fa575707f6622483e59d3e71d1ee6bc962312505f9  doc/PRD/QuantLab 平台PRD.md
+35a58818ff2d0a0e0e02c45face76d3345f6e0865a9fa8e9b32ee376f6300c21  doc/Permission Model/QuantLab Permission Model v1.0.md
+f8e57b8ebcc5c1a03084a50316d1fc7ea79e1506e9c29bf1ad6ff5011b184081  doc/RoadMap/QuantLab MVP Roadmap v1.0.md
+ad25e4aa4d74428f43bea2cf4e6971a72e8d523227afdd861ed576e7e9ed43e3  doc/Standard/QuantLab API Design Standard v1.0.md
+c0161eeb1c6c1792c79293d8b8056cf47332add4ff71cfc70ee5a26d22d6a077  doc/Standard/QuantLab Architecture Governance Standard v1.0.md
+3053372f8778abdee7769c0fcf190cfd7fd1c609d762621cb38bcf8cd7704b74  doc/Standard/QuantLab Database Design Standard v1.0.md
+fb2beaf75356de5737047711d2af929de00ac0cde42abb5f8456ce796c06c57e  doc/Standard/QuantLab Engineering Development Standard v1.0.md
+039f83b63d7d90db9d0871dab0f36f6429a14286513909ab1facf349efca58e9  doc/Standard/QuantLab Frontend Development Standard v1.0.md
+44e5b84d1be58dfc0540f2d18ab5a096c5b777de1d84df496f6c81dd4f2b62dd  doc/TD/QuantLab AI Service TD.md
+c52fd0e113df8af2e2c19f739d213aa502be42360e0fb6cab7b5061d7e9e60f7  doc/TD/QuantLab Account & Settings TD.md
+c99a5190476a37119e604899652c2580f743b6e7768582b57e52a55d619dab8d  doc/TD/QuantLab Backtest Engine TD.md
+83fee6748fe2efb1dae28dced4e10661af2f128f4aeb698adaa0c8126ccc8cf9  doc/TD/QuantLab Backtest UI TD.md
+53c3a09b9ce7604522514019fef62a7f55471328d90c15148089efc7371a69d0  doc/TD/QuantLab Billing Service TD.md
+d2bb4a5085399ef043a04a5d23e4794e95b05eb38f11dea4daf03fce7989d903  doc/TD/QuantLab Community Service TD.md
+a79b8ef8c5f65fa35d9799804e2508756a0e7ed4af643e83ce7044e601ee91a4  doc/TD/QuantLab Formula Engine TD.md
+fa3cece9fbb113006f3633af1e711b8ee49c17bc812f55bcb0c99106a563a9da  doc/TD/QuantLab Formula Workshop TD.md
+a782934165111fe6d25c936024d5269d9767060c531fd8b5d9720e6166299805  doc/TD/QuantLab Market Data Service TD.md
+dc012bcbe1f8da37f70d08720b4b082420208fa86301cc2ce4d7cfe9817e25db  doc/TD/QuantLab Notification Service TD.md
+cda9792c7a1adb82024df9fe732dae860545b0f5d56f4d798f5b98b9d3177f17  doc/TD/QuantLab Platform Shell TD.md
+e99fd46053ae174a86587081db36c01f50c394586e355d617672181f9175017c  doc/TD/QuantLab Portfolio Service TD.md
+8d9b054c68e97cd43b820862e2be04983ecd02171ca4b5acfab8f160d7dcf8f3  doc/TD/QuantLab Portfolio UI TD.md
+5ee16c87f312723eb8a8e88d620fdade9448965166a7d546f3951e5988aa1e55  doc/TD/QuantLab Ranking Service TD.md
+9d435b1a72c6b2d3c5ddd9d0633757b844138085abb41487887e2014f64207d2  doc/TD/QuantLab Strategy Editor TD.md
+2c02cf7b191f0462cbb30439684edf047adeee3ebd924418151d9e8c4b269c21  doc/TD/QuantLab Strategy Service TD.md
+5d73a773a816c0dd874a772705740615d9a9f5a241dd7d290a954f2b388aa868  doc/TD/QuantLab User Service TD.md
+1354be5650ab689cceb0b53b1f1fa572a850c989466c9797d96c7818ef28ec4a  eslint.config.mjs
+4f9cd50510e9c9f0051b66327758a592ea05ff0c8e2327fa71fb839f1fd45ba9  index.html
+3ad9486c2d08e16c2e2dacea07dfa8ffd6905e40ed4c2965c678bf22182d35e6  openspec/changes/archive/2026-12-19-fix-screener-detail-return/.openspec.yaml
+50096111859a6e95cd6e6a3b909b4f2e95c46075bac04940cbee7a134516423e  openspec/changes/archive/2026-12-19-fix-screener-detail-return/archive-seals.json
+699046a52b5fe0ad5e2f9bf40f5867a88a2f1153201ff252d6803b99fe2cd72b  openspec/changes/archive/2026-12-19-fix-screener-detail-return/coding.md
+6edc3ec31a085de66e4a75f52071643de2a11775d2fa7b110fdaf2d91437f4a7  openspec/changes/archive/2026-12-19-fix-screener-detail-return/design.md
+a491a969708d006dd56e929d4a007732c75f0039870a0c4c72b159b9f81cb762  openspec/changes/archive/2026-12-19-fix-screener-detail-return/gates.json
+f939e5e9e77cd8a887e1bc7952ebdc78950fa9b19d2c83386e535826e3bd0644  openspec/changes/archive/2026-12-19-fix-screener-detail-return/isolation.json
+14f1e2c46590ce00d9d837e05bd86af61de43d9698698ae8e42a4bb6fa49bc07  openspec/changes/archive/2026-12-19-fix-screener-detail-return/prd.md
+2bbb080c5bc73ffd693e73f3fbe1768fcd24e071d90a74d85b81b6c91ea09936  openspec/changes/archive/2026-12-19-fix-screener-detail-return/proposal.md
+29f389f89f097c402e87e8c04e70ac564862ce27e2d4d2f9a91c26588f6277b1  openspec/changes/archive/2026-12-19-fix-screener-detail-return/release.md
+9325b3660d76ced72d4c51c6e00e885a8d3f5187399e4102fb062d2c08be2321  openspec/changes/archive/2026-12-19-fix-screener-detail-return/review.md
+4dc8edafd384d4eab330abb6078efaecb5681beefd7a5cfcfb5b241d241eaca0  openspec/changes/archive/2026-12-19-fix-screener-detail-return/specs/screener-navigation/spec.md
+70ab4f182b1339f702a35c0f3a086197a62c6f9dfe6251e60db1334115c688a5  openspec/changes/archive/2026-12-19-fix-screener-detail-return/tasks.md
+7296c9127ad67f130a43500702a10dfb465a01c75979867fa7a5cf7f4c010d0d  openspec/changes/archive/2026-12-19-fix-screener-detail-return/test-report.md
+6a047354933ac6097a15125e96afa5dded4e06d5c06f1722e7839dc9d8ca4961  openspec/schemas/devflow/schema.yaml
+baf7755530e43242505598deef2028f674ff6ed3191a36d95cf45632e74ce245  openspec/schemas/devflow/templates/coding.md
+cbe00987058f5f7cb77c90bf402e61827243d10608cecd8e312f43455569b07f  openspec/schemas/devflow/templates/deploy.md
+49bb6427fc57e8d32b80465fdd6aebc12617a294c0b902595535ffc3b7931f19  openspec/schemas/devflow/templates/design.md
+02ec2c292b44cfe482f278d3e5e92df55ddaa49370d87dedad598af4285d4aa4  openspec/schemas/devflow/templates/prd.md
+7fdf9e83092c03aad18fefcb4e934d4421b1917c5adec27f2efa3e2028b07edc  openspec/schemas/devflow/templates/proposal.md
+66197884118f80e31edef15dd5b8b414655a9304ceae07971c904710d749ccb0  openspec/schemas/devflow/templates/specs.md
+85241434fe651a478c131b1d3ccca493c088ab85b07476b8a51c439c984eb268  openspec/schemas/devflow/templates/tasks.md
+38a159a673301d9c8877ddd44bcb79f3eb6fce7c2c9c85223668665ab0484dae  openspec/schemas/devflow/templates/test.md
+17085b9c1f714c27a15b4583b77931abe78fff23bfcf39aec60d3118993911ec  openspec/specs/screener-navigation/spec.md
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+794078dff98bf068f57a7d892dddaf0ae4f1e72e7215cbe403102b805794339f  package.json
+8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8  public/QuantLab_logo.jpg
+61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  public/favicon.svg
+b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  public/icons.svg
+6fcf7105a580e5cdf7dae7c1a7072d4f99c5bcc196c07308e4b5eccf513a01b2  public/skills/1.0.0-rc.1/SHA256SUMS
+2e03e69b5ec94172b624616858ad6d1e68f4b780f0a24a78798eeb9b01dc9e2b  public/skills/1.0.0-rc.1/manifest.json
+e2f88e830d46b18ab69bfb37af98876669e906698f1391fada7a959dfc569f17  public/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip
+3aa48f6ba3db7f3bdc55c31a97e3009def69ae1f2ad039054bb3000ab61ce021  public/skills/1.0.0-rc.1/quantlab-formula-generation.zip
+309383c229b1167c2f469bd892d71877beb1557c2888392045fccd5f770be3cc  public/skills/1.0.0-rc.1/quantlab-formula-optimization.zip
+a89ae89a2ba5dcd95b2a41483352fb99cfa0802e32273f4c79cfd18f0454838a  public/skills/1.0.0-rc.1/quantlab-skills.zip
+7809cef27e535b0eed9fa286c2c0818a5510835130f009991a4ac1ce667d77bf  public/skills/1.0.0-rc.1/quantlab-strategy-generation.zip
+2b3ffebb5c7d0cd35ebf91bd524dabc6a60c46fe49feed0569338cf71f743f5b  public/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip
+ec6c73e1c472b23bf3e03d1edc40a3c31963df209000de2efbeb36be1e32c705  public/skills/1.0.0-rc.2/SHA256SUMS
+0fcac8f1562ebfe3eb71617ef92efc0470c85c9665b62a79b57dcab46e89529c  public/skills/1.0.0-rc.2/manifest.json
+f3da4ce2b47ef48ab49c4c3cfccc0c74093e3a60e71da88bbb7fbd777771a04f  public/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip
+3cb08eb01923346d14726dd43158d5decf5507703647ecb0be0cc5ed4a02777a  public/skills/1.0.0-rc.2/quantlab-formula-generation.zip
+b7eca095317b4aadd1381b82519e3beadca3a1d05413eb6440220ad837859421  public/skills/1.0.0-rc.2/quantlab-formula-optimization.zip
+153a17edfdafdb8ac185adad84b2267a9e540c0e8a41712dc8bc9083915937f1  public/skills/1.0.0-rc.2/quantlab-skills.zip
+347032ed87b531799a2ddf069d98cf7a5cd3a61cd5268ff6d4a61b1ec353a19f  public/skills/1.0.0-rc.2/quantlab-strategy-generation.zip
+f5cba2af669e9153f8e2aa3902628e256cb06213ce0913fdb46cb8f46e71cdee  public/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip
+b15b9a4525eb6002fed82564a65bc2610725b83d99e49beac0a4eba39bfaa1d6  public/skills/releases.json
+b14e28a7f015313231c2e55c244e82a9aa48b9f98f65750dabd6bd4fca0ec38f  review-template.md
+bf87d7f2a88ea0adf4b6428b49f0927cd6052ab6d675ed841310d28d51522aad  scripts/breadth.browser.mjs
+562388dc1699049caddc579b2bce37b4091b03a4bfdd6afb1fb3c1df46a00b7e  scripts/chart-fixture.jsx
+ac85681eb4c718f582aeed8d4e351bf9ce4b0a001ac6b06fc0ecdb66d64291f4  scripts/chart-status.browser.mjs
+524013aadbc088f08803f51c446980cd3a4dc023a47c332f9bdafc0835ec1679  scripts/chart.browser.mjs
+8f99a12ce6c47d45da290ad847b4ee72e3b38308209da34a34b8a3474d4597be  scripts/chart.test.mjs
+649d8c779cf4766429d037157963d32bafbaa837ac7c33e051752147a2646aff  scripts/comparison.test.mjs
+5a09338cd9b41fc0ea0169d9589efc3cc4b2a613ba277c482539a2a3fd003e74  scripts/deletion.browser.mjs
+289ad0ce1a657a608a315b5ee93e7ad6243d81016d6a4c670cb9cc510e0df726  scripts/devflow.py
+1739cf89b2cbccd4eb8fb150390fc160e0a9eb59a5c23edfd3c917d13dd193e7  scripts/diagnostics.browser.mjs
+ae77cfdd0c30d9a73d12dcc7265a725877e6429633fb6f348da52c6744d24065  scripts/diagnostics.test.mjs
+c5aabf978f09c85f5280bfbfbe9817bf56efe5eaeeeb0a3dfd5b61fcf00902fa  scripts/formula-availability.test.mjs
+0147c0f5d82f7aa7fbf3ce404dbf60e177fa49fc288a8281be3d2bbdca2e9b3b  scripts/formula-dsl.browser.mjs
+17108e8b60349c8176f3be1b1662a2a59e5dde2ade56a8fe7d1fa8a3e3ea0284  scripts/formula-e2e.browser.mjs
+1c56fb74493e66f2c5335ed10de30497ada09957563b022ba276459fea89466d  scripts/formula-mixed-profile.browser.mjs
+d93e4810efd985370138f8cf7c2e38bdf534dfd457c6b620a9b2a0123b703d9d  scripts/formula-profile.browser.mjs
+6c1106084e4b2a452df55f6a20d2c4f24acd9e2da15111a5501f35eb523f5db6  scripts/formula-replay.browser.mjs
+379ecf7dbe0182112c61475bc09e0ab4ffaad50ea7a8e57c0e932431ba470726  scripts/forward-config.test.mjs
+c22128cd4e00916aac5c1f31184e9146ed6efb8feae78ffb654237d8f2235100  scripts/forward-history.test.mjs
+d7afa75a6d0d39f0260c0d15a2cbedfa9dd09153137fafd746d845160cadea92  scripts/forward-live.browser.mjs
+96924767a3f73dc76dbaad2e082f366944d6e8fe91e215de2a9637f24f5e6c36  scripts/forward-web.test.mjs
+e912d93fbf6006faf9ac18077e4921d556421877803dd795ca6ed9eafcfa2852  scripts/forward.browser.mjs
+933ea6786cb2066949f37358f327dd8fc4342a93bdede5b3851e32e3d4186423  scripts/grafana.browser.mjs
+5c3f6d5f318b0ccf9bf04eb2fb0e9c4116cf8bb1e3aeaad2eff45506d6d4b1b8  scripts/http-local.browser.mjs
+5055d811f51ffcb202dcc7edda7b80ff1198d4ded750809f52ac35c98f934672  scripts/installer.py
+ab4fb803ab4ac85f71cc6f6bf4d3b31c3e9c11e8012c3d64a05142e1d7acd6cc  scripts/isolation.py
+1528b1923ce31b96b7ca9d9e46b90c8443a700b875f32a2512c091725fc8a771  scripts/mcp.browser.mjs
+78f7d95462516829eea560ea2e3ee77ae124f7fa051606a4476f53314cd393e1  scripts/mcp.save.mjs
+b4bbca2c4e229ded28702f70be2a153e764127eacc78d0a12246846187ab8a1f  scripts/mcp.test.mjs
+75b86cb438e0fa64eb8f6370a81edf20ef57864e49dab9df22d943037cd9aeba  scripts/mobile-pane.test.mjs
+7fdce6741114617bee38cafe5ef09dafa38add4eabe0dbcd246073fdfeed0a26  scripts/ops.browser.mjs
+3c255d7fa5b2fa1c0df8c70928e915dfa65421514d5b630b268a449258a72979  scripts/ops.integration.mjs
+cc4c28c0ccfdc41c544562b0edd2a645fbb8eef306729fba9a9be81eacc4964e  scripts/pattern-browser.mjs
+240adefe69f829db75b9aaa706339dedc436dcdb0ce5e9078c9ac7644921690f  scripts/pattern-budget.mjs
+16e035d8fb88b70f0a3f9ba5b8b1f4773d75edb739adb654206aa94a78f9397c  scripts/pattern.test.mjs
+743483f1cc145ff5b3900867b8a88d1d2265860d96fe8a92a18b453fa66402e2  scripts/performance.browser.mjs
+e0d659a3e8011c141d261b6fca3fa192790200e124bcc986bd6a783be8a1c0dc  scripts/quote-layout.browser.mjs
+cbad8950926316b469014dab2add932df1a417449cb46cff43ef88994449c078  scripts/report-metrics.test.mjs
+9c3c5d53b7dc9f1e6694795e3519bd326a4ab0a478edd97c3856e0bf4d2718c8  scripts/research-acceptance.browser.mjs
+b7b8db25ac57ac7ba8d57998651312e0037c96cd87833346f2039e76d4183c97  scripts/research-fixture.browser.mjs
+ff001b11e9fc198cd666ff8600c7071196d54e91802c25233752776298e3f35b  scripts/research.browser.mjs
+c6b2fe4da0a280fb1ae6cb851a1cbebb64e4a0cde53958fdefbe36386eb45486  scripts/research.test.mjs
+89fccbd8fa4bb297e35e6883d2a5fb7ec1f2e4d9453a666ec3672bdf4928c842  scripts/scheduling.browser.mjs
+625a381e00dec2e2df91285d681494875324e77b5780602acc2dd0d158705f85  scripts/scheduling.test.mjs
+eb8c8d891f9cdbaed0f2c891ffdf5427dd6770633cc42baff4da508042bec899  scripts/screen-date.browser.mjs
+68ec68eea8ef79139f9d1790ba99dd3187ac39f3edd51164c503e7b9e7898aac  scripts/screen-navigation.test.mjs
+07cbfb0d291116bc549665a71f94adfd18a55239ee35108b3669793c0f2e1816  scripts/screen-return.browser.mjs
+c4d4173ebbf8dc0ad4e00d200f4b374e4872301e42890da6d10a60844241a7c8  scripts/settlement.test.mjs
+ed4b6294d1efe72f99bad535296c0e3c3f5f19c4190927cfc8210f7c848cb53d  scripts/sql-console.browser.mjs
+478a32a8df2bf4a23035d43597386e960d9822711b1aca86d035d85676f9e9e7  scripts/stock-sidebar.browser.mjs
+e2bfa5d105f3d747740767627ae47458753d42ae94a7b91fa3176d21007748ff  scripts/stock-sidebar.test.mjs
+dc1fb403c965113e34a6de41cc50e500825e485369430650a6a4dde0223991c4  scripts/studio.browser.mjs
+f2a2b5d79ea0d8b26c1d3cf3265ea6bb47d11a145c326fe4f7874e1c257af3a7  scripts/training-model.test.mjs
+4467e970d2f9c481e6e934bd125aff3c95f1bcdbeea650345e9473c62f576b6e  scripts/training-workspace.browser.cjs
+6752a8e0e5e5115a780b4971653699f6fe1e78dab98a1173fabe96b6636d4639  scripts/unified.browser.mjs
+a7dfe526eff93b4ba698a76552d5178fd3c901dc4432f34ba16f777b5981eb36  scripts/unified.test.mjs
+2e373c66b59ce522f4b5d901e3a7db43e2f4a88c76475d7443b5924f8d6a17b4  scripts/workbench.browser.mjs
+0945467edd07eca48f70deceef91aeeb3250161c40a42eeb8406c7a9d2b0240f  scripts/workbench.test.mjs
+155ea374d98a912764ac7ff1dc772f4683ea608a2f28d846899e34f319f8a382  src/App.tsx
+efe10972ee44125c6625974fd34336dcfeda517c9e23b018d9578cab02ebd3ef  src/api/backtest.ts
+292c418c2e165d6aed857f586c0b9579689d86552e55866f24fd66e4cff7995d  src/api/breadth.ts
+6c9c84b03f9be9572c076d302d8d162c934c438a3e69d583b2602364aa0aa5b9  src/api/client.ts
+6f54d6c68731cdc09e897660622058876e80da3207828dd1cdb38ca4f0f11e4c  src/api/community.ts
+418caa47cfd35d4a53f958ba2237ba72b14adb490496a34ab6ac76b9e87e231a  src/api/dashboard.ts
+16f7a7b144ac127608dd14de475025cbd61418af96069ba14d388c4d3fdd5c2a  src/api/formula.ts
+6569c8af3753c6c5731be32c17e4ff4bbedb54781e2ae2ed8f2af05fcbf7d65c  src/api/market.ts
+22b91b2ff861878e42a1863d6fe83bfc13f09930396f7976a93a4d593689e1af  src/api/marketDashboard.ts
+40123de67718e17831dc6e4729554c2475bbeeec3bf5f0ea5b4d38492678572b  src/api/mcp.ts
+ab37189d809f0c802c1af4fb94a8a26d7e94eab68bb9e4469b27a0f218c4cad7  src/api/portfolio.ts
+aad99894eebc60e9bbe3c84049e0b8e61b880042fe7eb225f36cf6f6d5a46aed  src/api/ranking.ts
+7c81d521d1279fe54efb7a97e1a217004cd78fc532e455eb783a523d4fa81241  src/api/research.ts
+7f4b059152e8f1a545f0a1de4393ba9496be2dde2ca2e07bd91319d25f459151  src/api/researchHub.ts
+675dfe9f2322d67e7e9757e3cedf1a5b16c48c64b85636540f6dafa9564a3166  src/api/strategy.ts
+48b017dc2cf73535763f34a949c4a821825602deb7d5c00afe8c2865a2bdb154  src/api/training.ts
+5b82d8e8627008ea0eca14b4dc2bb4eebb8e1a95a02d3f3f8acc06eca243c0e9  src/api/user.ts
+881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c  src/assets/hero.png
+5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f  src/assets/vite.svg
+ef3a18e888ae0741b0dea2d553d68886e9f50297da9da5418b999e2714e54dfc  src/components/AppLayout.tsx
+379b665bbf15a42409d5e502a550e4a835022b47476627163932c9350f5ddb92  src/components/BrandIcon.tsx
+4a434761d3e0e3e5bd2b3a0ee34e9706fb557ec55bbe58e537ff480309c3eccc  src/components/BreadthTrend.tsx
+329f2d844b85c2815fede3adca85653705612c8e65a9b19b7a6067d3c2e07e0a  src/components/ChartWorkspace.tsx
+0909b93b541cbd47b786f96ef1a92c0adef89603cfc9a32450f8b63e5f9b23b3  src/components/CommunityPublishModal.tsx
+d1263b3a5885bd46d64d47d7b9580f7c7bcf4b1cfa151e9a2ded61a3169fad34  src/components/DslReferencePanel.tsx
+9317a31ab6be8a93255e5c0d9a4847d96ed7840ac4e10432b06285ccbbf531fb  src/components/EquityChart.tsx
+fd0bfa3ea867edf4cc329446a3262c0ce4c782686846ce20becf0509a8c5f7ac  src/components/ErrorBoundary.tsx
+562e97b12a059eaa7cb8da2b075404951687887c41c7bcef815b15fb6f2ec04e  src/components/FormulaDataNotices.tsx
+5cdbb096f90d2de879b2915cffb79c62389dfe34f3859a8d22ac8b7a08fff195  src/components/FormulaEditor.tsx
+a126c86deaf7344b673f0cf1fd270214b2cb1f454ff4458ef08369e608227706  src/components/FormulaExplainPanel.tsx
+74fbe74f948bbd6825fce49e8c518f1b6f01102dbae08c50fa231daf07d8c90d  src/components/LessonCards.tsx
+1cb76d6fe0ba2dd5e3cbb4feef6acc6565a77792ffccd270a28ed3d40e695de5  src/components/MarketBreadth.tsx
+737a7e5fd0469d5185f07e29cac2959cffb5e8cf569cdb0486a04f2b1d1535f6  src/components/MarketHeatmap.tsx
+da91d06621ca630afb4da172fabac835ea555c252c2c1d905932ddd08e9f5038  src/components/MetricCard.tsx
+37afa0e1f8f6f0b73b4635ddf3ffcc338f1cc9ebac05a268a181385d0b51b0c8  src/components/MetricValue.tsx
+eec1c7bc8c14d28deaf9256e0a222d7c6b61b80cec9ad8593e6fbef9f562d50b  src/components/MobileSection.tsx
+2dd8131844432fba395efaa20913bfbc5cf197d26682b483e4a73bc34e9a3cd9  src/components/PatternScreen.tsx
+4653560507bfca0745e8f9bc34aefe2fba701ea8808331b76dfaf35fec287cfd  src/components/PublicLayout.tsx
+2f29d623279df2ff9cef80ceb9775f9cc8eba818777b84f61a2811de1422a722  src/components/ResponsiveStatistic.tsx
+7b4f53c74025fea98fed6c51015a128b065fb2a40ebfbabfc6a6764d8b3dee51  src/components/RouteButton.tsx
+40658bfd7f139e21ef44110b1975ccec0ff128fca5c78966379ca918b6b55c79  src/components/StockIntradayDialog.tsx
+82ec9c0cade065117021055e61e4abb3aa905564612267d8f1f4db0b94dba8b9  src/components/StockPrediction.tsx
+13a3378a00bf6c505f7b77136850ef5fad7d9803c5a906d4131b7df53db5b3b4  src/components/StockQuotePanel.tsx
+e7f319899ac0824e25ffd9c3cc22476b4400a25e84740c4dcc331b6b6b9fc0e7  src/components/StrategySignals.tsx
+d356a713f9ee2f0c444ce811e46c150b78243c7652481a4920e9ce1f6ee9b9c6  src/components/TrainingIndicatorChart.tsx
+12085df21e3112004ebaf4f7b34aec1a71becd0952f4e8a449814c79cd40da4a  src/components/TrainingKLineChart.tsx
+76f454dcc125a7d6413d83a4ea572b6e2fb832dde934340174fa40fa47a6d41e  src/components/chartWorkspace.css
+1a8f6adffa5f664a79de1ee79ed6d87057023b276860cce7784cfe4638843124  src/components/marketBreadth.css
+0ecd72892c7404c82d8b1f2570f10deccf12bb82b7d9488c7a5d0cbeef463f39  src/components/patternScreen.css
+e26dc70ec80ab163cbdd40153e6be7baba11a120d9b8b4afa3ae5e55fabb760a  src/components/public.css
+12a88b1e3550badc286d1cccf9ef3ef19fb3145eb74cbe25135d23b443057cdd  src/components/singlePane.ts
+6f924c7ab63f4b7dc420a718d366767c0b823335dbcfb5ac83277e91966630ed  src/components/stockQuotePanel.css
+d82c5bd7c6b3274eae2452adf0162e85f5a48b6720b8137211b16f7b301e67df  src/components/trainingIndicatorChart.css
+e5ef05c569ec213c48d868bb184c48e8244c7ffb29d600ed5c3ec175910480f1  src/components/useChartContext.ts
+60fd347dc732649b6714bcdfe05f234ff996f6ea29a5f9920ac75d98e0f060b9  src/dsl/availability.ts
+9246df1c179f6c9154c5239cb68a1abb386b460c95878f13652757cdcc20a5f9  src/dsl/categories.ts
+70e4831f9dc8f6189abf2f904fc74f29e7cb2eac9f1588ebb8d09e04e843e376  src/dsl/completion.ts
+664c1e47d626c3e438e47dcb2f35f49d1153c51ce44df2e29042c0356168b064  src/dsl/language.ts
+3689c44930a99be8aeaa1f5712a0db3b569432c6cb486189c60168d19b6af1d3  src/dsl/numberedFunctions.ts
+3f5dec27bd3785bf6b6cb47599ac5958d813221b93aa1d8e6bbe12fbf73f97d3  src/dsl/profile.ts
+cfe68f69158cc654ad237470c94755442c9baf9728c27666c0657a26feba09f3  src/dsl/ruleTypes.ts
+513e0cafa23f29b784033c9edc9439979f7f561e58ac06a4ca8c82ad550df93b  src/features/forward/Forward.tsx
+b955229dbb976c708f77171db6de1042a3b5a7582f11012b5eaad7bf6f68a614  src/features/forward/api.ts
+29f04ea1373895d52976d11206de03c9b086bf0b999aee34f598aa2c285f5065  src/features/forward/forward.css
+bfa7f3d794d84583fc9bb8b448446706054e32f6b3187d503ee706cc0bdf057c  src/features/mcp/AccessPage.tsx
+72413d51cb0e5d11ffcf4dbf31b37215ebb0a4a24db2c702d27a0c80756aa765  src/features/mcp/Authorize.tsx
+dffd21fd3a4430708e6e7f1a7e2bef3bddc49b01f031d3a011d92af88811c91d  src/features/mcp/Confirm.tsx
+00680ef58b44b48e9e5c510ed252d137a5880266c3d9224a3daf21475a8fd5ac  src/features/mcp/DailyQuotaCard.tsx
+ebd81fb743b5409134478c41472deb05e6525d57c407706e427095379029d5cd  src/features/mcp/Guide.tsx
+81682cc7ddc5addda0302675e581205dc557212395969d3d9071eb0d00d70a01  src/features/mcp/QuotaAdmin.tsx
+9d141834e31f86944175c416555249d71cdffa5f1ce86216a90f9731523069cc  src/features/mcp/Settings.tsx
+6591e41a3bd012c4a9d4b1abb54afdbb30fb4a0c8764574fbebdf88788b63067  src/features/mcp/VersionReview.tsx
+5e4ee452e208b5a006370aa32842f423e531f0ce92ac54839bfd321b0e082bcc  src/features/mcp/access.css
+5cf696536f13a1915607e5a9a202cb65649816bbe39ff379239893a322d0a848  src/features/mcp/accessLabels.ts
+e2b5dfe9370224da4114d7e8530fc785d099261d2bbb0669b270012a7f94dcd6  src/features/mcp/contracts.ts
+744f1d04966c4e24094ad7fa7e13765d6899fda5d5682ccc1318948a4aff693f  src/features/mcp/guide.css
+1ea4bb1b904c6e509724464ceac6ec4d69aeda03266992f679102cb9e60e34c9  src/features/mcp/settings.css
+8dae8f928102d31d1d0e2ed2f6504f204d6efe0d45806aa6f9b0f5809d820a61  src/features/mcp/useAdminAccess.ts
+dae88d6a46062d023a428d8218ac592aa554eeb2ef962472f2d37743a730da9b  src/features/ops/Database.tsx
+82c1bb8d57ec2baf94ae7543bb1e857ee8f6bd14733638d1337e9aa2eb3c2fcc  src/features/ops/Grafana.tsx
+8fc2fa0ecea9e0d922443e3e939dbe456c5c5a7351ea910f327f35d064a4b15d  src/features/ops/Logs.tsx
+748c826b01375fde275179fc255a3c177dbf47f5e35c7bb679441648fcb84863  src/features/ops/Monitor.tsx
+2f2ad85a0aa11a1aa23773c6002a4a6f326a6c92f94664b73a01b892d4f64fc4  src/features/ops/api.ts
+437bd822de6d33d4e6b4f2c44239a381e9fa9ad93da98ae83652d7f81c8d3d7b  src/features/ops/database.css
+eca795eb9f1d8f570e6158afb51fc6aca876f5eeaca15f059bec5229fe546953  src/features/ops/useOverview.ts
+599f01648072ced52cb7d0ac24eb6092f5fb383d7c1a53351c4ebaa246341702  src/features/research/DeleteMenu.tsx
+cfa6ce0e8d6d3f6b2ef81645b8405953c80aa38f7497fb147eadf824b4790386  src/features/research/Metrics.tsx
+c2eb9df5174b60ab34b3ec2a44049dc6cb5815fe35b74f72ac5621845e0f7e4e  src/features/research/RunDialog.tsx
+690d8b0c58b202e06dbc537b6025d15acc9965a906b79cc88ab1cd9774806516  src/features/research/editor/BacktestDialog.tsx
+7fc653b9cd4c1673b0d4ebecd4455e17eb9f49bb0053de5861a11d735ff09e2a  src/features/research/editor/NewFormula.tsx
+e4a705dc2624b617543c327c86d9853c7d68ea901edd995d0773c718849e8c6b  src/features/research/editor/PolicyPanel.tsx
+87029eabca2c65389ba6f9422e02c21493a384e14c69fa95ef4eb1e01958bbcd  src/features/research/editor/Results.tsx
+90f284b60577f03226a99c5e58bccad4a18d846334726881935129899d929e2d  src/features/research/editor/RuleSlot.tsx
+e48def09fa1656a4eb3839a83a6c419414a74bd76fb8a05b9000b4587d107b01  src/features/research/editor/StudioPanel.tsx
+45c842c6591a734b568de4259db30c865ce7dce8ebf0acd52c1f782711e918d7  src/features/research/editor/WorkbenchCurve.tsx
+7b1f864906e063bc266c7ec5559d3ace7dc1281d5b1526d0a682b9a18cbd8a5e  src/features/research/editor/draftDb.ts
+9b8e6c5ec5cb3ce3cd1b8ca94d89bec329bfdaec248a40131de1f69f703a9c27  src/features/research/editor/policy.ts
+06125c7f66b34b24f4e30142b9a95b4aa6ba12b68249ae00c7b6b78fdd05cba2  src/features/research/editor/saveFlow.ts
+eb688a0a5d29464f546ee87165befa4e7a909aac7c1fd9d21d6d48cfb1cbca1c  src/features/research/editor/studio.css
+05e12e6f41bd0d77d6b74a468fa241ecc5a11fc4fcbd4aa7c1b60bea2520c5a4  src/features/research/editor/studio.ts
+bcd07dde41c9880f7bc00f5862a0ee0fa708358f6bc46b3e1538cad708056f2d  src/features/research/editor/useDraft.tsx
+aa3ac8e91adb1bc81d287076a870abedcfb650dcdbf726b2e136db5765c58888  src/features/research/editor/workbench.css
+146ed1193338599dbc44617517d634ab36cca7eabfe2b5e3c04608cea6fb4476  src/features/research/hub.css
+88d288d576d5380f5ab4c43764a52288ce180934ba390d57ec160ef4067bf3e0  src/features/research/hub.ts
+3e052c928cb330778707c26ce563df5774a31acf9883b94ab1b074c1913fb77c  src/features/research/screening/KLineChart.tsx
+c3797d86f70162076b0863f1eed3707a2c8163ec3566d3bdd3ec5607b177b223  src/features/research/screening/navigation.ts
+49bacd43406b609d4c458c7988d247ec734dc6a006c49faec2ef2c1c37e07fad  src/features/research/screening/session.ts
+8e0d68bb91f98fe4d6de52235d24473a2f85500d12a7fa6c247efeedc4caf79a  src/features/research/screening/useScreen.ts
+81ac8974ba4ebdb7a23efaa099c2c853efc56df8fd877f0f1049b196141b1b1c  src/features/research/screening/useScreenDate.ts
+6936fcf6c181115958de75c340ef27eb0cec78e0711be3cb9fda21ab63a0242f  src/features/research/shared/ResearchActions.tsx
+1bff61df1b8851110eb83a71fac0ceb23e42d579d41eeb0e35a57df92df58e7d  src/features/research/shared/research.css
+6a5225a60b0bba5dd223e58471c1c075bd1031ff1e81075c95dfc27599805097  src/features/research/workspace/PersonalResearch.tsx
+5bdc3f6427c20c80aab72dae08acc8f24ce84e9e3068039a80d59a9c97e1bdf3  src/features/research/workspace/project.ts
+a31c235d21aa2a0404319d223179fe5539d24b488f0b663e4754c7cfedd97df4  src/features/sqlConsole/ConsolePage.tsx
+76a6d2e3b0abc3c58e25e3a54224336038ce7e592a92be16b30904c12230e3bb  src/features/sqlConsole/Editor.tsx
+3d01fbeff7d73c3616b376148adac23c8d052c0728632bc7c094f00a56cc2afc  src/features/sqlConsole/Icon.tsx
+883c576e251c8fedd43f022e103a80b7d1eb96257d5766728ea9f536462a6899  src/features/sqlConsole/Operations.tsx
+1c8bb87146ed73c3125f43464a74ffa3cdc2e0b7286e1a5dcc997e7f7c496a9a  src/features/sqlConsole/Results.tsx
+ff0d159e638982266de92836936d1b67a3f65b21bf42e910b0d6e9cd58d15fbe  src/features/sqlConsole/Tree.tsx
+8266af54a489e404aba2bdb6714cae8e2838a5fb652d7c8b8e586a539f40a9e4  src/features/sqlConsole/Workspace.tsx
+1f1ec471f298ad3224ba01b8d7f42ad7fb3ca564c4e452835cb350de22f92ed9  src/features/sqlConsole/api.ts
+554c2ae0e21a01e78fd90a119c4c074780207dd4009a2794d837d79744eadce5  src/features/sqlConsole/console.css
+6e3497cfd79bd8999f9ce8c39a29a414636754b8112883133fa692dce10d9593  src/features/sqlConsole/schema.ts
+168f4f668beacddfc7f3a2aedce27bfece77a1aef97b6b456dd3029a9cd75441  src/hooks/useFormulaCatalogue.ts
+2471f541f8294898102fb41e3dfcfb27bd15f8e001167fd7d558c89eb5ec5a68  src/indicators/stockIndicators.ts
+6a09340c8237b76ea54f7ca2887842c6a76785b14857620e7610112e9004fc22  src/main.tsx
+72eb67d9c10e4bfaac1be34774b786a71c16b1d94286a091a326ccd675f75328  src/mobile.css
+10833e825e45eecfb85f052ffefc8f644d0d503ced9569daa7dc28c4ef732a37  src/pages/Admin.tsx
+9033c3f05e7204b9811c827ebd75047113bddbed7945474b9dd9adb55fc53e66  src/pages/BacktestCreate.tsx
+29ffab618f1ed6759a022d5901548768fa4773880fcd0b6568ae78504e7f419a  src/pages/BacktestDetail.tsx
+8857ed60d5539f399465c0125e4b05191820ce15615ab20c68f316300c50ce4b  src/pages/Backtests.tsx
+17226b3d60088688f6ec68537910705990213663bf3388515ecd18f1b6c73675  src/pages/Community.tsx
+24c107cf2b7421e064da3f40fae64840350208f2666dff0279fd3223df3d030a  src/pages/CommunityDetail.tsx
+8900448e92424cdb327e654b4f47fc13dbb31f2a8a7ef6081d34e812a45d520a  src/pages/Dashboard.tsx
+3426e754328b610f7ee7b30a43ee0908ab2b037b3e8d9cf648f5efc1034bce0d  src/pages/FormulaSandbox.tsx
+a694a4ef6908e60d2d786f7f9e3b8cd500dea5c9860d07702d5affccf8391fab  src/pages/FormulaScreener.tsx
+f30328d2614c3ebf3e154820b44ed24e254cc51e4345d5bac481a7b10cf0aeae  src/pages/FormulaWorkshop.tsx
+5a1030ea17e6ba079d45db21932b76f9f7cc80f7baf0566c0be5414e70419b61  src/pages/Learn.tsx
+f5bc88f00bd2d49df0074189b82a40c2395288160db97868ea2689178c526873  src/pages/Login.tsx
+d633088b98e65f0a562606800c6469fa9ccfd21daf576f9e03a7c8079192414b  src/pages/MarketCenter.tsx
+0294c1699a223d71f30db4cd01e9551d5f22a82133865e247e0f4e4e2001738e  src/pages/MarketFunds.tsx
+c3fe97f3630a687e9fdf67b9e320520071c17686655af0e0ae105af1ee1ae61f  src/pages/NotFound.tsx
+eaad0c50c8d6c25fe1f522ef8838870dcfc6c5940ef208e70689bdcf6ba5133b  src/pages/PortfolioDetail.tsx
+f0aaf0a3924795faea368708598ce7f86f420fcd7acddd522e6fe2b2cdc63cc1  src/pages/PortfolioEditor.tsx
+983c05f1df6579e4b84ccd844c0e9f13eea975888d691123d8bed0903023e3f9  src/pages/Portfolios.tsx
+1df4e8453b7757fe74c6e2601138d88f4e54dcc87a1d3bfb0bc9abe9a007f520  src/pages/Profile.tsx
+6fae455b19e37c7be56f4005971c139d711fd7834c5c21f8900fb5ec3ab072a2  src/pages/Rankings.tsx
+552b7e8b9144570d22b0492588a92efecf0359402aa9dfefcf784a330c53f688  src/pages/Settings.tsx
+796d58947a83ad2229fcc312977bf31731992f3560d4c0d3415ddbf018d98685  src/pages/StockBoard.tsx
+747c29ae10c24057c708e51dcce6345ee75d614f93a2fc9daf367f1e3f49232c  src/pages/StockPager.tsx
+2e0214198a0077e9b0bd4630bec5d12f60841f604b31c921dab56e600362f81b  src/pages/StrategyDetail.tsx
+78e47bdf18698c2e5c494f214034ec4e0b45b0e22796d9330ebd65fe93393738  src/pages/StrategyEditor.tsx
+4550994029f55cfa38420d8015f1d75f940c6b069d4653ce2d0fc9762211dbcd  src/pages/StrategyList.tsx
+b34bf8f08b845672fc30f9f1a92d0c5c61ddcbc96f54cd0fffdc72e5f16d2f42  src/pages/TrainingRecordDetail.tsx
+b28a903087dfc2b00f345e61a36fb8d4b83def8ac079228904fbb5a033526788  src/pages/TrainingWorkspace.tsx
+e9f529bbc574808490113b02d39b95e4e7375581245388548975519404a46751  src/pages/Trainings.tsx
+c10d1fd969a56625184715ffc93f2915187463c88917c82210dfb49670cc4f6e  src/pages/Welcome.tsx
+600d17b01cf9ebbd4b1ff03e45cdc6d90e4abe5a270ad987d4dfd8d1e6880bb9  src/pages/admin.css
+eb2ab2e0561c14425f3a48dbcd3f8c0a656aaf7a5d0159f325308ba7b282a5f1  src/pages/lessonData.ts
+4c2683842adf257f4e97b7b12a24a87ad559f17fdc8a1760d982b81b51ebefd1  src/pages/marketCenter.css
+d6f373f83964abdb833a99820901b5052e780b2fe41bdc0b431cb7d9911136a2  src/pages/marketNumberFit.css
+b83edccce5d3e5caa5a1297862f32322d8928123b30145dc45cee85d38cda398  src/pages/stockBoard.css
+29f9319f2d12ef56df473bd54e6ae04c845725046883a1c3a23487b7c8d3e546  src/pages/trainingLimits.ts
+8d228c11ed23fd2fa4b9cc6fca99ef9d3ed100b2c97bd2bd05ec7c11a8e4c251  src/pages/trainingSession.ts
+bd27c870c88b8b509a913d04cb9479fab08a53508af8c6f1ec940caf3d7c4e0b  src/pages/trainingWorkspace.css
+c27e1a38acfe7f85442a6ed6c317fcdd11e5b89bb38234c04478851b37c154eb  src/store/auth.ts
+f454e5ce9bbf918dab5651d9c7a1bda766f79fb7cb6d54517fde683bdb24f352  src/store/formula.ts
+133eda999925e9f7082be0c31d3b388abe5d83cd68ddeb609ae6c00993fb061f  src/store/watchlist.ts
+6d20680cecbd4323a398a2a02837420a4ac993631caa3bd6b2c35a2ad10cd833  src/theme/index.ts
+b7478623e69452cc9ff9ecd1d255c3381ef5406bf35e6c039b7409e04532cc91  src/types/index.ts
+40511bad2379bf5771265e4728a890bca4af14e50562a8143a2bf43f2640aca3  src/utils/avatar.ts
+840b39e4961f4bfcebed6916a845d5f14e15e06612c133408f0cc594737e427b  src/utils/jobDiagnostic.ts
+343f470860269606e5ef836f482752376503a8bcb80add490dea25596664e4c9  src/utils/loginRedirect.ts
+476e0497e93bc2691b15ad46e89c797c60d8833fbfd3eb26318a435607b5a54a  src/utils/maExample.ts
+d0462a49d43335b49f1125ff5cafe04294ab301a677bc35f32fd2c647867f59f  src/utils/pattern.ts
+ec3270e9206bf1669208cd26c6c0cc1c3ec182652eb1b9dd13df598be052bd41  src/utils/queueText.ts
+353834243dcedeb9ebaa85d4ada59e4c8efed8a83c0811ccf89bb7c5539ffa7e  src/utils/replayMigration.ts
+0571def43e4e9101b7c11d2b3fe02449cddab18d7bc2e8ffe75bf0c2611c4b75  src/utils/stocks.ts
+e61d223f89e5905d58376b192da9508f5f43c5859d047bfaef7d5bf10dfc9ece  src/vite-env.d.ts
+cd06ce6921c3988c4a1ea7e92058a6d77566aa8adfeeefd1210d1339b96482fd  tsconfig.json
+158df3cbe8e5762c4d67bd7b286f0a6e02b6a098eca2c2b299e37ca0b9692c43  tsconfig.node.json
+6ef1e473810d05112d95514e897ceb1d0efb31e8b57961766ee305b24ecdb205  tsconfig.tsbuildinfo
+1483ee2486ec9d2454e133e8e20cdf1a63c8c058c8538b13ae97531a9e9b6aea  vite.config.ts
+
+=== fe-static.log · original SHA-256 ed759975015314b18c037fd9c797a3f4b3631f54eac3417263dad4d49e58c4a4 ===
++zsh:4> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:5> node_modules/.bin/tsc --noEmit
++zsh:6> npm run lint
+
+> quantlab-fe@0.1.0 lint
+> eslint .
+
++zsh:7> node --test scripts/pattern.test.mjs
+✔ frame and reverse drag (0.74825ms)
+✔ normalized overlays preserve flat lines and prices of different magnitudes (0.068583ms)
+✔ clamp a captured drag outside either chart edge (0.047167ms)
+✔ superseded and cancelled requests cannot publish data or errors (0.057542ms)
+✔ P95 gate rejects a second slow observation or a partial run (0.063ms)
+✔ formal coverage identifies its scope and never labels samples as verified (0.103792ms)
+✔ Daoshare identifies official adjustments without invented coverage (0.031625ms)
+✔ preview, watchlist and all use separate click-to-paint limits (0.062041ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.776375
++zsh:8> shasum -a 256 package-lock.json
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
++zsh:9> set +x
+PASS static
+
+=== fe-summary.md · original SHA-256 830856accbe039cbd118a7fedc5274440950ff4a2f72bd8b8be3acb810103206 ===
+# QuantLab-FE 监控与 SQL 合并复验，2026-12-28
+
+第 2 代以已交付的 ba9bc15 为基线。默认及按变更 inspect 均为 retained-v1 v1.0.0 aec43e9，绑定目录 check test 通过。先核对 test-integration/plan.md、review.md、isolation.json 及当前提交。新候选 `71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb`，树 `6ffe248c992bc718999b0d2e8fe49827f1b0daec`，补丁 SHA-256 `423f1caf52a2f211432bf9a1977e6559d6817debb567ca942a5cd8674fc0794f`。
+
+## 独立目录与制品
+
+- 正式测试 5 在 `/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5`，正式构建 6 在 `/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6`。两份均不含 .git。初始源码 392 文件逐项一致，见 fe-src.sha256、fe-src-test.log。未改业务源码。测试后 392 项重核通过；构建脚本的 tsc -b 按预期更新导出目录内的 tsconfig.tsbuildinfo 增量缓存，其余 391 项未变，见 fe-aftertest-src.log、fe-afterbuild-src.log。
+- macOS arm64，Node 26.9.0、npm 11.19.1、TypeScript 5.9.3、Vite 7.3.5、ESLint 9.39.1、Playwright 1.61.0、Chromium 149.0.7827.55。两目录各自 `npm ci --offline --no-audit --no-fund` 成功。npm 提示 esbuild 与两版 fsevents 未列入 allowScripts，未改变安装策略。锁文件 SHA-256 `0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9`。见 fe-test-deps.log、fe-build-deps.log。
+- build-6 执行 `VITE_FORWARD_ENABLED=true npm run build`。编译、打包及内置 4 项模拟盘测试通过。按 `COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .` 打包，压缩包相对路径 `web.tar.gz`，1,395,050 字节，SHA-256 `f37a30bd710ca561f7cdd5bfa631dd83500ee73d782394c1d541f46b6a2b3d94`，内含 115 文件，与 dist 逐字节一致。原包和构建目录均保留。见 fe-build.log。
+- test-5 执行 `mkdir dist`、`tar -xzf "$BUILD/web.tar.gz" -C dist`，未重新构建。HTML 中 5 本地引用均存在，非空 JS/CSS，包含监控和 SQL 的 API 与标签，未发现被检查的开发地址与样本标记。检查过的打包版浏览器路径所请求的 JS、CSS 的 HTTP 状态与 MIME 正常。fe-build-dist.sha256 和 fe-test-dist.sha256 一致，清单 SHA-256 `be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b`，补测后、权限交叉测试后及全部浏览器结束后分别重验 115/115。见 fe-resources.log 和 fe-post.*.sha256.log。
+
+## test-5 命令与实测
+
+|范围|命令|实测与证据|
+|---|---|---|
+|静态及选股|`node_modules/.bin/tsc --noEmit`、`npm run lint`、`node --test scripts/pattern.test.mjs`|TS、全量 lint 和 8 项选股通过。fe-static.log。|
+|AC-01、02、03、05、06、07|`node scripts/sql-console.browser.mjs`、`SQL_TEST_DIST=1 node scripts/sql-console.browser.mjs`|开发版及交付包各 10 项通过，覆盖登录与权限、目录与切库、查询、预览与取消、确认防重、结果待核实、停写与敏感标记。两版各自核验 1440、1366、1024、820、390、360、320 七档宽度无页面横向溢出。fe-browser-sql-dev.log 和 fe-browser-packed.log。|
+|监控与日志|`DB_MONITOR_PREVIEW="$LOGS/fe-monitor-preview4.png" node scripts/ops.browser.mjs`|空缓存单独重跑 7/7。含已交付监控的数据库列表、趋势、分页、业务库切换、空及缺口、撤权、移动端和旧后端降级。fe-browser-ops4.log。前两次导航失败见下节。|
+|相邻场景|`node scripts/grafana.browser.mjs`、`node --test --test-name-pattern='admin finds a quota' scripts/mcp.browser.mjs`、`node scripts/forward.browser.mjs --dist`|Grafana 5、移动端额度 1、模拟盘 4 项通过。fe-browser-ops3.log 与 fe-browser-packed.log。|
+|原补测|`FE_LOG_DIR="$LOGS" node --input-type=module - < "$LOGS/fe-supplement2.mjs"`|匿名、读者、管理员 3 组通过。含 499/500/截断、0/1/99/100/101、到期、报错和身份不可用。与上轮确认的脚本摘要相同，见 fe-supplement2.log。|
+|交叉授权|`FE_LOG_DIR="$LOGS" node --input-type=module - < "$LOGS/fe-cross-access.mjs"`|7 组通过。双方无权、单独授权时另一方关闭或接口 404、双权限切换、撤销 SQL 保留监控、撤销监控保留 SQL。离开监控并等过刷新周期无后续监控请求、无 SQL 重发。见 fe-browser-cross.log。|
+|包内导航|`node --input-type=module - < "$LOGS/fe-dist-monitor.mjs"`|独立 Chromium 页面使用与原监控脚本相同的 3500 ms 上限，/admin/monitor 导航 load 用时 127 ms，打开数据库面板总用时 1074 ms。见 fe-browser-cross.log。|
+
+以上共 45 项仓内检查（原 35 项、已交付监控 2 项、选股 8 项），外加原 3 组和新 7 组权限检查、1 项独立打包导航。脚本重试及 npm run build 内置的 4 项模拟盘未重复计数。
+
+## 首次失败与复验
+
+两次原始监控脚本首个 database 场景在 `page.goto` 等待 load 时超过 3500ms，均退出 1，后续 6 项均通过。初次 Vite 报依赖重新优化，第二次移开缓存后仍超时，见 fe-browser-ops.log、fe-browser-ops2.log。失败日志和各次生成的缓存分开保留，未改测试源码、计时阈值或业务断言。
+
+第三次使用另一份新缓存，先 `node_modules/.bin/vite optimize` 离线预构建依赖（1.564 秒，此 CLI 有弃用提示），7 项监控均通过，见 fe-browser-ops3.log。最后在独占窗口 20:35:20 至 20:35:35 移开第三次生成的缓存，明确检查 node_modules/.vite 不存在，不做预处理，原脚本 3500 ms 时限 7 项均通过。两次初始失败的确切原因未被单独证明。打包版另有直接导航实测，不能据一次观测推断生产延迟。
+
+本批只使用回环本地站点、合成权限和模拟 HTTP。补测与权限脚本和截图均保存在本目录，截图的生产标识仅是测试样本。未验证真实 JWT、PG 数据正确性、SQL 解析与拦截、真实监控采集或生产环境，这些需按跨仓与后端证据分别判断。无推送、部署或负载测试。
+
+=== fe-supplement2.log · original SHA-256 536f637133ee32b61fa9542b19b36afe4ef5bd43057a9d375b05e2e816093c65 ===
+PASS anonymous []
+PASS reader ["access","open","catalog","query"]
+PASS production badge, keys, role, no auto-query on selection and 499/500/truncated display
+PASS safe SQL, unavailable and size errors clear old output, preserve input, permit manual retry
+PASS preview 0/1/99/100/101, per-row diff, cancellation and disabled expiry
+PASS auth failure clears the workspace
+PASS admin ["access","open","catalog","query","query","query","query","query","query","query","query","query","preview","preview","cancel","preview","cancel","preview","cancel","preview","preview","cancel","query","revoke"]
+
+=== fe-test-deps.log · original SHA-256 7200fa85fde8bd6dac724f0003df53715bb7a0278aed118823b5fd8483e92795 ===
++zsh:4> shasum -a 256 -c /private/tmp/ql-sql-reconcile-1228-2026/logs/fe-src.sha256
++zsh:5> pwd
+/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5
++zsh:6> test ! -d node_modules
++zsh:7> test ! -e .git
++zsh:8> test ! -e dist
++zsh:9> node --version
+v26.9.0
++zsh:10> npm --version
+11.19.1
++zsh:11> shasum -a 256 package-lock.json tsconfig.tsbuildinfo
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+6ef1e473810d05112d95514e897ceb1d0efb31e8b57961766ee305b24ecdb205  tsconfig.tsbuildinfo
++zsh:12> npm ci --offline --no-audit --no-fund
+
+added 291 packages in 4s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:13> node_modules/.bin/tsc --version
+Version 5.9.3
++zsh:14> node_modules/.bin/vite --version
+vite/7.3.5 darwin-arm64 node-v26.9.0
++zsh:15> node_modules/.bin/eslint --version
+v9.39.1
++zsh:16> node_modules/.bin/playwright --version
+Version 1.61.0
++zsh:17> set +x
+PASS test-deps
+
+=== fe-test-dist.sha256 · original SHA-256 be71d5a8e57fb7d4c9404594086015d4150497ac9d08e64d9ad1ca075e49600b ===
+8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8  dist/QuantLab_logo.jpg
+49e40b453c15ddee1f1a7abf232b4d8c99bb6a3ce29bd6443fc0bd25e6f903bd  dist/assets/AccessPage-yYgxa-Ni.js
+e73f196da05c318648ace95e3eca04121753e290d453fb4107209b8f4190939a  dist/assets/Admin-DL6ZF_UV.js
+cb0faf5aace0c508f5b298f1cf5507c0d82774b8e9d86eeaa76bb7f561c74a14  dist/assets/Authorize-CyFQIu-V.js
+e10c6fef8d60a9bc52c5aa292590a66d0d99b1be3d6fcdf5f312e9599b272db0  dist/assets/BacktestCreate-D4y-h7b7.js
+81a4c73002d7f06d4b6d4b87f2a253a7c8aafbc9cfb07b18721c85d3b93815de  dist/assets/BacktestDetail-Bv1GiUJ2.js
+2891b8b20d5532ce77de9e2b0389b37e9cde8846e79ced60294a14ee4332e3ac  dist/assets/BreadthTrend-ebJ5E9ct.js
+5dc083d7d65cc01391b98df795145483394092e67396f1494a621d503a84f672  dist/assets/ChartWorkspace-C6VHJTcb.js
+4387cc9cbce62f42574400bc7c2a4288bcb6355310fccd23dcf260fc188f0499  dist/assets/ChartWorkspace-Ujjozx_G.css
+5d792cf787a77dcca0ad2ce258981cdc5ba72671f79948f41dd0428282d7f0af  dist/assets/Community-DmEKpcD8.js
+487c94cabab6652cd7c7e6bbff7e3220ee453fe9a97d6e20df642f6d54164140  dist/assets/CommunityDetail-Mh-DRe7F.js
+9fa55f0912a26aa6589a5166dcde593a4bd12b2e094607a6f4b414b6d0963894  dist/assets/CommunityPublishModal-kjjdzqlQ.js
+40a8f031cb879592f7b6988cd856c61d572edd4f0965f415dd369dd01efa7f0d  dist/assets/Confirm-DSNuyeP0.js
+a1bea7483006c121e02ac55aef7f77778fbd1ecbad003e91218a76f2915b64fb  dist/assets/ConsolePage-B7Z6MJOF.css
+1ca005e212870f90ab14d54fe30cf28f000ca8e56492a9ba4bcab02254e13bee  dist/assets/ConsolePage-DRu1b6LO.js
+b5f7b9ed565979f9ef168431d56e4b50a6471827495e39d0b6f3a0caf354fc13  dist/assets/Dashboard-CjsCIvC5.js
+a93dd15dfe1c1f42f20b0a94906d99a7626bf33edf0d495f8f8db731ea2ea9a8  dist/assets/DslReferencePanel-DBb58457.js
+9b5809bdadd767414866fa7b602b25536dd549ecc0cb7988eaed1f6c50df187b  dist/assets/EquityChart-Cszw8jBV.js
+44159ce3f8a9ce45e7f0d93da1ad8e14f88a4e70640e556cb80161e29b1da0ce  dist/assets/FormulaDataNotices-4Jn3HLlN.js
+289c2535366d366c48a2b2db4b1837c52d6ba53b79ae31ffdd1623ebc942347a  dist/assets/FormulaEditor-C5OmLjhm.js
+454914215b5cecce21ef461f35180f2d23abf73144821e8ce45f817cfe0d260a  dist/assets/FormulaSandbox-CP7XF8If.js
+db23485533433c25a36c51b78a84d15bc66f626de43237fde6e6b3ecc96f7961  dist/assets/FormulaScreener-G8Gy_Ds3.js
+8cadf070a18468bbf81972234486544f1cd2ade9346fa8c24d1931119c545149  dist/assets/FormulaWorkshop-C2NYBoPy.js
+7be66c2c54bcf35746ab01f2d9ccf1e53a9f2cbe21b10e18a903103a6f799f36  dist/assets/Forward-6KjTbTu5.js
+fd16721c61ef361a44ab97af39ab1224cb00948be97f758f5d1c66ea4a1c4f00  dist/assets/Forward-BQbrsSUq.css
+6efdb366fe454df32b43f1fb5d767c24e610d46629540fdb7007a09fe6d59852  dist/assets/Grafana-CdNZCT98.js
+610b0ef52affb27f91bd25bf15b0b4fe9131bc8058c745560bd2cd301db74c52  dist/assets/Guide-C0lJj3gf.css
+e9a561cdcef038b9437f42b368ee7cf7f80b94efa1878722e7cd8b9af5697643  dist/assets/Guide-P2wVr9Gf.js
+544d11fbac43c14bb6db92cd9b8178b9dd16e8e79520f40b8ce603347d01a99b  dist/assets/Learn-BeZw-uMk.js
+342f17f02d4eeef4987442151c425eca168267d3c816c7f5e76044abddc98ad1  dist/assets/LessonCards-D-LayfTx.js
+dc485c9f2de9152eb8f378dd01ee04d55f463037c066fcd289bc984a6bb0063e  dist/assets/Logs-CSBQYM3W.js
+44b8ff70286b32b2977d63b1157e296363a463fa209e759cd19f2ce92e497147  dist/assets/MarketCenter-D4F6zfMg.js
+813cd6f413db487a3dd8987a247c5fec5c7ebbde5e042e2fb9cb918ae8168803  dist/assets/MarketCenter-DxKMDCZF.css
+9a850ecf9261bf074e8d6cc33fca7645bec637baaf44e31e5e47f33b2bb14a21  dist/assets/MetricCard-CnhpPVTW.js
+35e50113e57ddb8f464cfb5d50b419832866d8e53e3709a228a01f3b38c37813  dist/assets/MetricValue-1HIJ5M0k.js
+6e88aa5a6f9a613312a67f87f92fbd0179969fbd8ed381c8805f6cc84eb7a045  dist/assets/MobileSection-D7sUsweF.js
+be4ab6a754749bb670fad0290031866c352f679b2bccf81b38845056d6ab14b5  dist/assets/Monitor-Bb6ls2aE.css
+4546bb3657af3df860289350cf884ef06488adbe71141761ae9ef90f0d29f60e  dist/assets/Monitor-D3X_KmT2.js
+7f04acf571b12dc8b96503bb15c3b5d14ee621ba82428ca70b7cdb8b1f01aee2  dist/assets/NotFound-BpzAevkj.js
+e37c74cca135b97113534de5477b7bbca38841e9a498b09228576858a659ab61  dist/assets/PortfolioDetail-DnEiPzJT.js
+043c5cbde05432c3ce1120dc90015487e40d98cedb56b7862b25e9d4f3000b84  dist/assets/PortfolioEditor-DKq31zCL.js
+9958ee80ffdb92c668e7034e99b9de830f217ce17a318de67a6f95c83afcbae5  dist/assets/Profile-BQHwSYG2.js
+82ba5aaa4a059decb8d138eb1dc9ba0e0357c6fef49e49c49077b9d317074ba9  dist/assets/QuotaAdmin-PJlE_BZf.js
+69121b6e14604b0ada900734a98db63b09c9d81d88dd5e8788f1e6599c13e3f7  dist/assets/Rankings-UhSR3Aj2.js
+03227ebc34603a488a4ba81125301553a3b208eb0e62df0f9df60b07cd126ee1  dist/assets/ResearchActions-DyQqbFQK.js
+c52f4777da91e1f1d0633a0f12e80735f396e04517fc92467a9dbd32f75bee79  dist/assets/ResponsiveStatistic-DtRXTitt.js
+7fcc4106acf2be4d2459e74808dca507932816766a89d2a212ae64fcd5973dc4  dist/assets/RouteButton-CM7_S5_f.js
+3058dd6e2f0cf46fb9523bee174904edaefcb25406c4beba705176821bf8521c  dist/assets/Settings-BxZG1r38.js
+9538edd26f5af669455805486e8a93056db36722ccad36b9828d016a37ef5fff  dist/assets/Settings-CMKImr_N.css
+1dff0937851ef54f9129d41ac0e2a2d84ba1fbbeaca80b9f69bbae37f162e1e6  dist/assets/StockBoard-BUeIMWHC.css
+58400d658782cb994e3d60fbc922f5e78daa212abcafcc31ec57cc8807e86eb2  dist/assets/StockBoard-BXdy3x2q.js
+4ba6fbe1b48399fe623398815d54eb658559acf36401cbac5ba813255e317e45  dist/assets/StrategyDetail-BTAd3MP6.js
+ecb101726be4f17541e337ad82cb21dad97e90881b92093e9e248568ce2782ae  dist/assets/StrategyEditor-Bz37JH2X.js
+44d490d576dc8826f99144f4f86e5fbb9f53227dfa45e7733c7be975f88a1dc8  dist/assets/StrategyList-MoTXoVIq.js
+bd937f222dc97611ada4829400a4865205133a1dcff343e32ca79cec2dd0834e  dist/assets/TrainingIndicatorChart-B9Bf-HkQ.js
+209230b8a6540ce2cec855cff9213a0cf5005929bb1c2a56300e47673b6bd8ec  dist/assets/TrainingIndicatorChart-CoIFA1Zh.css
+6564d70268a17b67c7a3fec03cbcfc8627623d4c5e91a3c70eda4c0cc5dd12b2  dist/assets/TrainingKLineChart-QBan_RfG.js
+0b92e23fdf4aeaf59c68af1a2e64922dc24e3dd844bba40ee235289982346396  dist/assets/TrainingRecordDetail-a2S86P_4.js
+8df33a9deb4018ebb51ab22c398cd1f1127ca82119efb0426d30f35941322bcd  dist/assets/Trainings-BFj8iBUi.js
+005cda568b8106e2e5407092486560fe11343c471ed0e2b5cd59589512b839eb  dist/assets/Trainings-DgIl0G3p.css
+a587bea6af6c46aeb690b00b51fdc4299da233af3f7a4a6848577b7ef9b947cb  dist/assets/VersionReview-WgpA1Snj.js
+d53cfe477a024a09e950aa7c363609bbdfb3b29fdcf41c268e96bc652a73d4d0  dist/assets/Welcome-HDDSWtEN.js
+cc74f894b54af3c2b054cdbfcb9c043db7320ca60e5497d2cfdcce4e6fde43b2  dist/assets/WorkbenchCurve-DlCighbl.js
+2b510720de2e56c793c0499491cb37044d22a297eaeff321dffc3fb9cb891a1f  dist/assets/accessLabels-C90G_7vF.js
+6cbf5a5b1b6bc1084b51379c11496a42294c1bd9a300646129371d6beab469ae  dist/assets/accessLabels-DSEzS2lW.css
+876498db1ce3bfddd87613aec72ceead40e3a8c6b768417ff26f156dcd2a97d3  dist/assets/admin-zoRhUiCE.css
+1d67393f28be45c850ec5e99156b8169de2b901b21a598a2051c3f02fec96521  dist/assets/antd-WgdYpwYf.js
+13ef686f79cbc47f9f0e91d3c8a89a6d9469cadb43175b6a1b9e38094fba7b0f  dist/assets/backtest-C9wEGZ0q.js
+b93f2b7a393b628b2b2ead52b9e0a7fed8050a8d9af0be551dcd847cdfed258e  dist/assets/codemirror-sdmnuI_m.js
+593a3a1fb50666920c889ff9497e7aeb77787017d96c52ce1e468106cd8131b8  dist/assets/community-CLrr-z_C.js
+df7eb7b44450a2e8f17d96fb48ef565ec08277e283e6fc99705bb8bcd197f04c  dist/assets/echarts-o7EJltfS.js
+78add037d9ced5a350669f857e0d7460abf0d1397c2aef3961c3d6b52fa35ee6  dist/assets/formula-Bty2ByCV.js
+69ed5b79efb3fdd5296766cf59b52a04a55575ac738ecacce7169b9f620b009a  dist/assets/formula-DaDzXQw3.js
+451ef3e1590c6bbe9734cc05e1fe2b6897ab458b14b0af2b7504021e80b2ee63  dist/assets/hub-Ct8MU2Kd.css
+091bc0a6726c03c77e01d88116febf159b9b66a6fbc94cb59eae1daa2ed4d067  dist/assets/index-Bxl-CQFg.js
+59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20  dist/assets/index-CdDqX4ip.css
+4a171dea9c91d5845581ca64900a1929bf1d272c3448bab63e27ec540e674d2c  dist/assets/lightweight-charts.production-Cyin9Ist.js
+54e787fd2ad1ff0d61203d74d90dca04f2426fb682b1995c497fd8d1b8ed5068  dist/assets/maExample-Cm4nDvKQ.js
+0bfaf5e92ab7ec2261b8a439b08d29a75612755e0a12101aedb80200e22560f0  dist/assets/market-NDdB34yz.js
+d601a10011c5fac8c57d6595f916810e09e3635f32f8016b2d3ad6ad680d9415  dist/assets/marketDashboard-BtM_wSDo.js
+2e4169f7c268c5e88a4ef7761152b3629cd4c7bd5eae3378d0afcf0344a3ff5a  dist/assets/portfolio-B3Jj4gMu.js
+e64250e66650515ef3015467b67988e71c7f8370e0c619a00dc3483f6f6f925d  dist/assets/profile-Cn5BjgIJ.js
+399f637383013d8ee629faf678e1f60262485c643e1dc71d318ad0037cf852d4  dist/assets/ranking-D9J10zBt.js
+23fc1bf7e94430c34300218f0ff31ba7632676609e714372df6db14f26e070f4  dist/assets/replayMigration-oBZIh3Kj.js
+2bb1554b3cc4038a5db593d004f3d84726bff8d1bc30a9c660e1c6828163430d  dist/assets/research-BRZMT_nO.css
+a6688347f0191aa4813ef68f4f0a32330af5305df354312efc2aadc04d8647b2  dist/assets/research-CmTwCQvj.js
+6bf310921408038d4a4d7791eb962af4b6a0abe23fa8da9086dbd95bbf9f976d  dist/assets/researchHub-CDnkx0m8.js
+40169db43ff58ff39a2b7502887343956e3b57ad376b5281991f31b2218cc94f  dist/assets/ruleTypes-c8_52OZQ.js
+cf695a6a05d69e6cd1a80013596202db8440ed51ca08c576f4dec05b6b66d4c6  dist/assets/stocks-oQ3xXkSY.js
+1f67c54227f054622a83aaee105fbe959adfc6d23ebf2b791f3337a1bb191bcd  dist/assets/strategy-B4Dsb1xQ.js
+0dfcce3f344ce5f563261c9b342ac5b4ecec24b075e989747acca6a0b4cd6c9d  dist/assets/useInfiniteQuery-DgLKsNQB.js
+2a34d0890d519ce4dfdc36f90b7726f8a26646b4d6810191307fa059b7106c7c  dist/assets/useMutation-C5YvqHXk.js
+38958de6c937dc83a81fd344c7b636d5afa0585bd6748fcbd793e2a1c38afa5a  dist/assets/watchlist-Cn4M3_sw.js
+28e7e4e80e5ecda2bb33bfbba30fe03d15f4b7ada22b85daae950243bf93268f  dist/assets/workbench-BzGiU0gv.js
+fffd688654e31a71a0cc831ddee6d86f6638edb8341997c824c1f2a34b2e362a  dist/assets/workbench-U5qGTqtT.css
+61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  dist/icons.svg
+0c2c6041905f1c87ff95c7e2923e0a09d264461e86380230178a07f5cb2695ec  dist/index.html
+6fcf7105a580e5cdf7dae7c1a7072d4f99c5bcc196c07308e4b5eccf513a01b2  dist/skills/1.0.0-rc.1/SHA256SUMS
+2e03e69b5ec94172b624616858ad6d1e68f4b780f0a24a78798eeb9b01dc9e2b  dist/skills/1.0.0-rc.1/manifest.json
+e2f88e830d46b18ab69bfb37af98876669e906698f1391fada7a959dfc569f17  dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip
+3aa48f6ba3db7f3bdc55c31a97e3009def69ae1f2ad039054bb3000ab61ce021  dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip
+309383c229b1167c2f469bd892d71877beb1557c2888392045fccd5f770be3cc  dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip
+a89ae89a2ba5dcd95b2a41483352fb99cfa0802e32273f4c79cfd18f0454838a  dist/skills/1.0.0-rc.1/quantlab-skills.zip
+7809cef27e535b0eed9fa286c2c0818a5510835130f009991a4ac1ce667d77bf  dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip
+2b3ffebb5c7d0cd35ebf91bd524dabc6a60c46fe49feed0569338cf71f743f5b  dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip
+ec6c73e1c472b23bf3e03d1edc40a3c31963df209000de2efbeb36be1e32c705  dist/skills/1.0.0-rc.2/SHA256SUMS
+0fcac8f1562ebfe3eb71617ef92efc0470c85c9665b62a79b57dcab46e89529c  dist/skills/1.0.0-rc.2/manifest.json
+f3da4ce2b47ef48ab49c4c3cfccc0c74093e3a60e71da88bbb7fbd777771a04f  dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip
+3cb08eb01923346d14726dd43158d5decf5507703647ecb0be0cc5ed4a02777a  dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip
+b7eca095317b4aadd1381b82519e3beadca3a1d05413eb6440220ad837859421  dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip
+153a17edfdafdb8ac185adad84b2267a9e540c0e8a41712dc8bc9083915937f1  dist/skills/1.0.0-rc.2/quantlab-skills.zip
+347032ed87b531799a2ddf069d98cf7a5cd3a61cd5268ff6d4a61b1ec353a19f  dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip
+f5cba2af669e9153f8e2aa3902628e256cb06213ce0913fdb46cb8f46e71cdee  dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip
+b15b9a4525eb6002fed82564a65bc2610725b83d99e49beac0a4eba39bfaa1d6  dist/skills/releases.json
+

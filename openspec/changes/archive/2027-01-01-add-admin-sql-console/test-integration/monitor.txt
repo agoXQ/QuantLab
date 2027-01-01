@@ -1,0 +1,516 @@
+=== mon-amd64-20261228T123224Z.log · original SHA-256 d55882919a51414d7cebfc519a99f83bd9d5758d754d8b71eda79b5ef0fd08a5 ===
+UTC=20261228T123224Z phase=amd64 tag=ql-mon-8a0e0ad7adc8
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+BB=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-build-11 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py amd64
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+/private/tmp/ql-sql-reconcile-1228-2026/logs/mon-amd64-ohroc_8j//query/query: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=87d467ca5fe245a7aed2502362183dde6bdb529b, with debug_info, not stripped
+44a04b4a29bd2b7d09557a4db48eb801470faed9cbfbc5bf905a7a114d57552d  /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-amd64-ohroc_8j//query/query
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 316B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/postgres:16-alpine
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663
+#5 resolve docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 6.50kB 0.0s done
+#4 DONE 0.1s
+
+#6 [build 2/4] RUN apk add --no-cache gcc musl-dev
+#6 CACHED
+
+#7 [build 3/4] COPY monitor.c .
+#7 CACHED
+
+#8 [build 4/4] RUN gcc -Wall -Werror -O2 -fPIC -shared -I$(pg_config --includedir-server) monitor.c -o /monitor.so
+#8 CACHED
+
+#9 [stage-1 2/2] COPY --from=build /monitor.so /usr/local/lib/postgresql/monitor.so
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 exporting manifest sha256:e62ca25df5752985f8745dee39c6b13a802116a92952e8074aba4f8a3962e1be done
+#10 exporting config sha256:18aedf9afd9a5706f3f65aa8c5a5f44fb20fd0418918fef3d318821bf8331403 0.0s done
+#10 exporting attestation manifest sha256:0eb53f7f496dbe6ec46068a45eef2ce30a07b56fccfb12aae351c1e484d4a859
+#10 exporting attestation manifest sha256:0eb53f7f496dbe6ec46068a45eef2ce30a07b56fccfb12aae351c1e484d4a859 0.0s done
+#10 exporting manifest list sha256:b761a31c6594b6e69b7add11e3d88101cc9a8160b318d48d1c85b11a6a8a356e 0.1s done
+#10 naming to docker.io/library/ql-postgres:ql-mon-8a0e0ad7adc8-amd64
+#10 naming to docker.io/library/ql-postgres:ql-mon-8a0e0ad7adc8-amd64 done
+#10 DONE 0.6s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 213B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-alpine
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 29.59kB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+#5 resolve docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
+#5 resolve docker.io/library/python:3.12-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc 0.1s done
+#5 DONE 0.1s
+
+#6 [3/4] WORKDIR /app
+#6 CACHED
+
+#7 [2/4] RUN apk add --no-cache postgresql-client
+#7 CACHED
+
+#8 [4/4] COPY board.py monitor.py service.py ./
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:3723b66eb0027650b250070e9f5f97952849eabe1cb51aec4ffd2bc559098064 0.0s done
+#9 exporting config sha256:415bce3d72328878b118922cde3277d1cb7a1a3b689a37a98f85e24b833f4fba done
+#9 exporting attestation manifest sha256:c212c981566ee06443aa4f504a1400c5696498b8968cfa2e9c6ea320e82b5d59 0.0s done
+#9 exporting manifest list sha256:c9f822a5ea4af0534787b3dddac4489fe5b7fdaccc94cb0b11e2208876792eeb
+#9 exporting manifest list sha256:c9f822a5ea4af0534787b3dddac4489fe5b7fdaccc94cb0b11e2208876792eeb 0.1s done
+#9 naming to docker.io/library/ql-collector:ql-mon-8a0e0ad7adc8-amd64 done
+#9 DONE 0.3s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 90B 0.0s done
+#1 DONE 0.3s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 2B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load build context
+#3 transferring context: 9.59MB 0.5s done
+#3 DONE 0.6s
+
+#4 [1/1] COPY query /query
+#4 DONE 0.1s
+
+#5 exporting to image
+#5 exporting layers
+#5 exporting layers 1.2s done
+#5 exporting manifest sha256:f419b280db81e5ecbd2ad604e83048ed25b91a4e4591ffc46eaab6b6385747e4
+#5 exporting manifest sha256:f419b280db81e5ecbd2ad604e83048ed25b91a4e4591ffc46eaab6b6385747e4 0.1s done
+#5 exporting config sha256:51e57c71d35e3ff01344cc05aa1350ab4f5957b089ce98574769f5c2ec1c150c 0.1s done
+#5 exporting attestation manifest sha256:b931b390cd7c930dcbd634cc951c67cbdd56122b68ee97f419151466ee6ac3a8 0.1s done
+#5 exporting manifest list sha256:2ee78fe68f6262dfd95802a4b7c3ef1810be69d96b5f2e56559af81eef4d9571
+#5 exporting manifest list sha256:2ee78fe68f6262dfd95802a4b7c3ef1810be69d96b5f2e56559af81eef4d9571 0.0s done
+#5 naming to docker.io/library/ql-ops:ql-mon-8a0e0ad7adc8-amd64 done
+#5 DONE 1.7s
+sha256:b761a31c6594b6e69b7add11e3d88101cc9a8160b318d48d1c85b11a6a8a356e amd64
+sha256:c9f822a5ea4af0534787b3dddac4489fe5b7fdaccc94cb0b11e2208876792eeb amd64
+sha256:2ee78fe68f6262dfd95802a4b7c3ef1810be69d96b5f2e56559af81eef4d9571 amd64
+postgres (PostgreSQL) 16.16
+CREATE ROLE
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+COMMIT
+|14
+
+
+42
+
+
+PASS amd64 monitor collector, pg_stat_statements+monitor install and event checks
+PASS phase amd64
+duration=35.338 exit=0
+
+=== mon-bench-20261228T123017Z.log · original SHA-256 953831c8df5d7d0b31c18d4f9e43cea50cb116f194a9b94026aa771c11d36c2d ===
+UTC=20261228T123017Z phase=bench tag=ql-mon-dc152cf140d0
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py bench
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=0d2966238e1423c3a711bbab6e96dd88446e4a42055f63ac5052cd9d6f4cd61c
+tables 1000 minutes 1440 p95 0.6750431056500112 bytes 290491504
+PASS phase bench
+duration=88.704 exit=0
+
+=== mon-compose-20261228T123103Z.log · original SHA-256 804100adb16f428c280c8e0624f29064af6f79a9a6ab15ee34ae8a481e4545fc ===
+UTC=20261228T123103Z phase=compose tag=ql-mon-cddbea2d153b
+BB=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-build-11 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py compose
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+PASS pg16+monitor compose
+PASS logging+ops+monitor+grafana overlay compose
+PASS independent sql-console compose
+PASS phase compose
+duration=1.651 exit=0
+
+=== mon-go-20261228T123031Z.log · original SHA-256 f9454629116181d79776865017556a0a0aa64713bd7d109b38920ae798896333 ===
+UTC=20261228T123031Z phase=go tag=ql-mon-cc0e8adbabf8
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py go
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=0d2966238e1423c3a711bbab6e96dd88446e4a42055f63ac5052cd9d6f4cd61c
+go version go1.25.0 darwin/arm64
+# ./app/ops/...
+pattern ./app/ops/...: open ~/Library/Caches/go-build/a5/a55924217ef3d1da3ef612ee03135cc6dfcbd89b0a6908215f7b053bb91e855b-d: operation not permitted
+FAIL	./app/ops/... [setup failed]
+--- FAIL: TestDashboard (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered, repanicked]
+
+goroutine 21 [running]:
+testing.tRunner.func1.2({0x10498a120, 0x14000126db0})
+	~/sdk/go1.25.0/src/testing/testing.go:1872 +0x190
+testing.tRunner.func1()
+	~/sdk/go1.25.0/src/testing/testing.go:1875 +0x31c
+panic({0x10498a120?, 0x14000126db0?})
+	~/sdk/go1.25.0/src/runtime/panic.go:783 +0x120
+net/http/httptest.newLocalListener()
+	~/sdk/go1.25.0/src/net/http/httptest/server.go:71 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	~/sdk/go1.25.0/src/net/http/httptest/server.go:119
+net/http/httptest.NewServer({0x104a1cbe0, 0x104a18360})
+	~/sdk/go1.25.0/src/net/http/httptest/server.go:106 +0x28
+github.com/agoXQ/QuantLab/app/ops.TestDashboard(0x14000102e00)
+	/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10/app/ops/server_test.go:29 +0x3c
+testing.tRunner(0x14000102e00, 0x104a18270)
+	~/sdk/go1.25.0/src/testing/testing.go:1934 +0xc8
+created by testing.(*T).Run in goroutine 1
+	~/sdk/go1.25.0/src/testing/testing.go:1997 +0x364
+FAIL	github.com/agoXQ/QuantLab/app/ops	0.404s
+FAIL
+duration=0.852 exit=1
+
+=== mon-go-20261228T123056Z.log · original SHA-256 ccc1bd83bcb4b99bb42384d57bcb8ecceebdaa2b6c0b749dab3111e805931d6a ===
+UTC=20261228T123056Z phase=go tag=ql-mon-08257d57c7e6
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py go
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+go version go1.25.0 darwin/arm64
+ok  	github.com/agoXQ/QuantLab/app/ops	0.353s
+?   	github.com/agoXQ/QuantLab/app/ops/cmd	[no test files]
+PASS phase go
+duration=1.841 exit=0
+
+=== mon-grafana-20261228T123118Z.log · original SHA-256 ded4d56bccd19125cf4d27eb0bbc69a27eed79cf257170716c4d2aa5dec6aca2 ===
+UTC=20261228T123118Z phase=grafana tag=ql-mon-0ac38216974a
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+FT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5 package-lock.json sha256=0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9
+FB=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6 package-lock.json sha256=0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py grafana
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+$TMPDIR/tmp.u0wh6j3tRO ql-test-tmp.u0wh6j3tro
+Verified organization 2 editors 2
+ql-test-tmp.u0wh6j3tro-gf
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026/12/28 12:32:45 [notice] 53#53: signal process started
+443/tcp -> 127.0.0.1:49605
+   20 root      0:01 /fixture -test.run TestNativeStack -test.timeout 20m
+fixture 200
+404 /api/v1/admin/sql/access
+origin https://quantlab.localhost:49605 https://quantlab.localhost:49605
+native ql-ops-7 2
+403 /api/admin/settings
+403 /api/user/using/1
+404 /apis/userstorage.grafana.app/v0alpha1/namespaces/org-2/user-storage/grafana-page-history:
+PASS diagnostic log projection
+400 /api/dashboards/db
+100 checks p50/p95 ms 6.900000095367432 27.399999618530273
+PASS native stack
+ql-test-tmp.u0wh6j3tro-web 30.92MiB / 7.653GiB 1.04%
+ql-test-tmp.u0wh6j3tro-gf 280.2MiB / 7.653GiB 30.30%
+ql-test-tmp.u0wh6j3tro-gf
+404 /api/v1/admin/sql/access
+origin https://quantlab.localhost:49605 https://quantlab.localhost:49605
+native ql-ops-7 2
+403 /api/admin/settings
+403 /api/user/using/1
+404 /apis/userstorage.grafana.app/v0alpha1/namespaces/org-2/user-storage/grafana-page-history:
+PASS diagnostic log projection
+403 /api/dashboards/uid/quantlab-backtests
+401 /api/ds/query
+PASS persisted and revoked
+2026/12/28 12:33:50 [notice] 75#75: signal process started
+PASS route rollback and private admin
+PASS phase grafana
+duration=155.238 exit=0
+
+=== mon-ops-20261228T123013Z.log · original SHA-256 27a67cf97117da658d8b89f03e09a787c131aa528d3e67a31f25008037df7e3a ===
+UTC=20261228T123013Z phase=ops tag=ql-mon-7761f953b3b4
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+FT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5 package-lock.json sha256=0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py ops
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=0d2966238e1423c3a711bbab6e96dd88446e4a42055f63ac5052cd9d6f4cd61c
+=== RUN   TestLive
+    live_test.go:119: no match 5 2.267794458s
+    live_test.go:147: first p50 29.649958ms p95 77.813833ms
+    live_test.go:147: next p50 24.705291ms p95 46.076334ms
+    live_test.go:100: traffic &{State:error SampledAt:<nil> Values:map[] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:100: traffic &{State:error SampledAt:<nil> Values:map[] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:100: traffic &{State:ok SampledAt:2026-12-28 12:30:30.999 +0000 UTC Values:map[http5xx:100000] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:100: traffic &{State:error SampledAt:<nil> Values:map[] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:100: traffic &{State:error SampledAt:<nil> Values:map[] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:100: traffic &{State:error SampledAt:<nil> Values:map[] Series:map[] Rows:[] Reason:TIMEOUT}
+    live_test.go:147: dashboard p50 1.85921725s p95 4.52734075s
+    live_test.go:149: over budget
+--- FAIL: TestLive (116.63s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/ops	117.050s
+FAIL
+duration=137.642 exit=1
+
+=== mon-ops-20261228T123544Z.log · original SHA-256 f40e21c19b7a85f7538a50bddd4eb59a05f681f75083cde513d753b11468cf40 ===
+UTC=20261228T123544Z phase=ops tag=ql-mon-4955a2943828
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+FT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5 package-lock.json sha256=0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py ops
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+=== RUN   TestLive
+    live_test.go:119: no match 5 3.342360084s
+    live_test.go:147: first p50 37.111417ms p95 1.425318s
+    live_test.go:147: next p50 24.469291ms p95 45.440625ms
+    live_test.go:147: dashboard p50 1.154891167s p95 1.554457334s
+--- PASS: TestLive (78.79s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/ops	79.309s
+=== RUN   TestOpsBrowser
+    ops_browser_test.go:64: PASS browser → Gateway → socket → Loki
+
+--- PASS: TestOpsBrowser (4.05s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	5.102s
+PASS phase ops
+duration=114.783 exit=0
+
+=== mon-ops-proof.sha256 · original SHA-256 ba70d2db628d91f6ba84f8ad5a68135e3fb59d8f4e8e606ce7c6788f929e83a6 ===
+e3a5febd28e0de4c4d685194fbf6016da42e962e87a79498f2e9f41eaa337d5f  ../QuantLab-add-admin-sql-console-15dff84-test-10/app/ops/dashboard.go
+479c032244ea5d3355bc899cff050802933182dc63160941780860211700dfdf  ../QuantLab-add-admin-sql-console-15dff84-test-10/app/ops/live_test.go
+ecb4b89bcb156f5a7385a13bad3d38070f82364c7c8859c7e67c6c21acc79aac  ../QuantLab-add-admin-sql-console-15dff84-test-10/app/ops/isolated.sh
+e3a5febd28e0de4c4d685194fbf6016da42e962e87a79498f2e9f41eaa337d5f  ~/.codex/devflow-runs/add-database-monitoring/QuantLab-e8a86ea-5/app/ops/dashboard.go
+479c032244ea5d3355bc899cff050802933182dc63160941780860211700dfdf  ~/.codex/devflow-runs/add-database-monitoring/QuantLab-e8a86ea-5/app/ops/live_test.go
+ecb4b89bcb156f5a7385a13bad3d38070f82364c7c8859c7e67c6c21acc79aac  ~/.codex/devflow-runs/add-database-monitoring/QuantLab-e8a86ea-5/app/ops/isolated.sh
+
+=== mon-paths-compare.log · original SHA-256 0f6c282f0c2fcb9dd8490b66fa45c8dc84b876c9ca1a021cac0b588be1076813 ===
+app/dbmonitor identical
+app/ops identical
+app/gateway/interfaces/handler/ops_browser_test.go identical
+app/gateway/interfaces/handler/ops.go identical
+deploy/production/logging/loki.yaml identical
+deploy/production/logging/grafana-admin identical
+
+=== mon-pg-20261228T123023Z.log · original SHA-256 06d685b78380f93818ef431c589b51c424dc03ad60e9d5d5b23b3d026a69fe8d ===
+UTC=20261228T123023Z phase=pg tag=ql-mon-c2957ec24009
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py pg
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=0d2966238e1423c3a711bbab6e96dd88446e4a42055f63ac5052cd9d6f4cd61c
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 316B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/postgres:16-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [build 1/4] FROM docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663
+#4 resolve docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663 0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 6.50kB done
+#5 DONE 0.0s
+
+#6 [build 2/4] RUN apk add --no-cache gcc musl-dev
+#6 5.114 WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz: DNS: transient error (try again later)
+#6 10.11 WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/APKINDEX.tar.gz: DNS: transient error (try again later)
+#6 10.12 ERROR: unable to select packages:
+#6 10.12   gcc (no such package):
+#6 10.12     required by: world[gcc]
+#6 10.12   musl-dev (no such package):
+#6 10.12     required by: world[musl-dev]
+#6 ERROR: process "/bin/sh -c apk add --no-cache gcc musl-dev" did not complete successfully: exit code: 2
+------
+ > [build 2/4] RUN apk add --no-cache gcc musl-dev:
+5.114 WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz: DNS: transient error (try again later)
+10.11 WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/APKINDEX.tar.gz: DNS: transient error (try again later)
+10.12 ERROR: unable to select packages:
+10.12   gcc (no such package):
+10.12     required by: world[gcc]
+10.12   musl-dev (no such package):
+10.12     required by: world[musl-dev]
+------
+Dockerfile:2
+--------------------
+   1 |     FROM postgres:16-alpine AS build
+   2 | >>> RUN apk add --no-cache gcc musl-dev
+   3 |     COPY monitor.c .
+   4 |     RUN gcc -Wall -Werror -O2 -fPIC -shared -I$(pg_config --includedir-server) monitor.c -o /monitor.so
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apk add --no-cache gcc musl-dev" did not complete successfully: exit code: 2
+duration=11.330 exit=1
+
+=== mon-pg-20261228T123048Z.log · original SHA-256 6a54ac75548abf2e0818d3ca39259d963952460675e6fcda534fa050110e1635 ===
+UTC=20261228T123048Z phase=pg tag=ql-mon-0bfcb13e9c02
+BT=/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 go.sum sha256=a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44
+python3 -B /private/tmp/ql-sql-reconcile-1228-2026/logs/mon-run.py pg
+runner sha256=0fca7b1726a2a46dd8b95a0fc20cf98bf764fd69efe5b1177453fd76b6a11664
+mon-regression.sh sha256=245440550f025da8d8f35f0bd75b2ce63704b75d1bc00322b6bbb44fd5fe2cc3
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 316B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/postgres:16-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [build 1/4] FROM docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663
+#4 resolve docker.io/library/postgres:16-alpine@sha256:f377d590e5474681d4d7838635031a2b50647923b7abfa803ce9b5ff35d5c663 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 31B done
+#5 DONE 0.0s
+
+#6 [build 3/4] COPY monitor.c .
+#6 CACHED
+
+#7 [build 4/4] RUN gcc -Wall -Werror -O2 -fPIC -shared -I$(pg_config --includedir-server) monitor.c -o /monitor.so
+#7 CACHED
+
+#8 [build 2/4] RUN apk add --no-cache gcc musl-dev
+#8 CACHED
+
+#9 [stage-1 2/2] COPY --from=build /monitor.so /usr/local/lib/postgresql/monitor.so
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers 0.0s done
+#10 exporting manifest sha256:69b272f9ff1e2ecfc3c06e7af36d9720d99327a9ac2c2cd8408803ab3fb56fb6 done
+#10 exporting config sha256:b4c7831b70211bc814241337b9e64b35ede748013feea77af36b1af8713b0c72 done
+#10 exporting attestation manifest sha256:c424fa74fb6134be202ea3d263e7a2e9133f7f998b8ebb6e0b2d4b9c15072791
+#10 exporting attestation manifest sha256:c424fa74fb6134be202ea3d263e7a2e9133f7f998b8ebb6e0b2d4b9c15072791 0.1s done
+#10 exporting manifest list sha256:f19520482984ebe0f2750d9af49a37248fdeffd58dfc5bd27ee943d0b6a33155 0.0s done
+#10 naming to docker.io/library/ql-postgres:ql-mon-0bfcb13e9c02
+#10 naming to docker.io/library/ql-postgres:ql-mon-0bfcb13e9c02 done
+#10 unpacking to docker.io/library/ql-postgres:ql-mon-0bfcb13e9c02 0.0s done
+#10 DONE 0.4s
+42a0ae4f073476e3ef13667222704ce3fb4e2cf643e19a0c779ee81d54c696ae
+CREATE ROLE
+BEGIN
+CREATE FUNCTION
+REVOKE
+GRANT
+COMMIT
+|14
+
+
+42
+
+
+........................ pg_terminate_backend
+----------------------
+ t
+(1 row)
+
+.
+----------------------------------------------------------------------
+Ran 25 tests in 4.681s
+
+OK
+
+PASS original image, hook chain, rollback, data preserved
+PASS phase pg
+duration=45.876 exit=0
+
+=== mon-plan.md · original SHA-256 6b77b87b5a60b9cfbc8ee6c089fff8f27cb83105192930167598c0a8ca745bf5 ===
+# 合并监控后的独立回归
+
+来源为 add-database-monitoring/test-report.md 的第二代回归路径。保留第二代监控的范围，另测 Grafana 授权覆盖与独立 SQL 控制台 Compose。只使用本机临时数据、专用镜像标签、进程唯一名称和回环端口。所有容器端口限制在本机。PG、采集镜像的独立测试无容器网络。Compose 仅验证合成配置，不启动项目。当前不重复 90 分钟的监控专项压力，SQL D8 由主代理单独验证。
+
+启动条件为两仓 Test 准入、提交核验、分别导出全新的测试目录 BT / FT 和构建目录 BB / FB。FT 须已安装 Playwright，FB 须已构建 dist。仅在主代理通知后执行，长压测期间不并发。运行命令保存在各日志开头，辅助脚本使用随机 mon- 目录并在结束后回收专有容器、标签和临时文件。脚本中替换原始 ql-postgres:local 标记、防止并发覆盖，并指定禁止拉取运行镜像。保留 Bash、Python、日志及摘要，初始错误单独保留。
+
+```sh
+cd /private/tmp/ql-sql-reconcile-1228-2026/logs
+# 导出 BT、BB、FT、FB 后逐项执行
+for phase in go pg bench ops grafana compose amd64; do
+  python3 -B mon-run.py "$phase"
+done
+```
+
+|阶段|预期|
+|---|---|
+|go|ops Go 测试及 vet（Gateway 与回测由其他代理覆盖） 通过|
+|pg|独立 PG16 加载 monitor，权限、慢事件、游标批量、脱敏及 25 项 Python 采集、故障和恢复测试通过。专用全新卷上用原镜像切换扩展再恢复，保留 123 标记且事件函数不存在|
+|bench|本机合成数据 1000 表、1440 分钟、10 万条事件，20 次看板读取的分位统计及独立内容断言通过，p95 小于 2 秒|
+|ops|本机 Loki、Prometheus、Unix socket、网关、浏览器联调 TestLive 与 TestOpsBrowser 均通过。检查特征搜索词未见于采集目标日志|
+|grafana|静态代理规则、合成身份的 Grafana 原生联调、角色隔离、监控看板、持久化、撤权和回切通过|
+|compose|主 PG 叠加监控、日志叠加 ops 与监控、再叠加 Grafana 授权均能生成配置，若包含独立 SQL compose 则另行核验|
+|amd64|从独立 BB 编译Linux amd64 的 query 程序（gateway 由另一代理覆盖），三份新镜像均为 amd64。采集镜像模块可加载，x86-64 PG16 在 pg_stat_statements,monitor 下通过安装、权限、脱敏及慢事件测试|
+
+通过只覆盖隔离合成路径。不能据此推断生产主机状态、当前生产遥测记录、可用容量或回滚条件。
+
+=== mon-summary.md · original SHA-256 762911ef9740cfe7dae579d5d0cb40e59a100c2046c7960f84c92b7a0af57010 ===
+# 数据库监控与 SQL 控制台合入后的独立验证
+
+后端 15dff84b72618de8f84f25f7399dbd1510164832，测试导出 10，构建导出 11。前端 71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb，测试导出 5，构建导出 6。全程仅在本机使用隔离实例和合成数据。各项复现命令在 mon-plan.md，执行器为 mon-run.py 和 mon-regression.sh。原始 mon-regression-initial.sh 与后者仅有 PG 与 amd64 构建网络参数差异，其他阶段命令相同。输出文件名时间为 UTC。
+
+|范围|记录|实测|
+|---|---|---|
+|Go ops|mon-go-20261228T123056Z.log|单测通过，vet 通过。首次 123031Z 受沙箱回环监听和编译缓存限制，未计为有效行为结果。|
+|PG 扩展与故障|mon-pg-20261228T123048Z.log|25 项 Python 断言及 PG 慢事件、脱敏、权限、大小批量通过。切回原镜像后样本标记保留，扩展函数移除。首次 123023Z 构建网络配置导致本地镜像缓存不匹配并尝试下载包失败，按原构建模式重运行并命中缓存。执行实例始终无网络。|
+|看板短测|mon-bench-20261228T123017Z.log|1000 张表、24 小时、10 万事件、20 次读取，p95 675.0431 ms，290491504 字节。通过 2 秒要求。|
+|Compose|mon-compose-20261228T123103Z.log|PG 加监控、日志加 ops 和监控、有无 Grafana 授权覆盖及独立 SQL 配置均可生成。未执行生产部署。|
+|amd64|mon-amd64-20261228T123224Z.log|query 交叉编译、三镜像架构检查、采集模块导入和模拟 amd64 PostgreSQL 16.16 双扩展安装、权限、慢事件验证通过。|
+|Grafana|mon-grafana-20261228T123118Z.log|3 项策略测试，原生登录、授权、看板、脱敏、重启持久化、撤权及反代回切通过。100 次检查 p95 27.4 ms。该集成夹具未挂 SQL 路由，SQL 入口探测 404，原监控可用。|
+
+## TestLive 首次失败
+
+mon-ops-20261228T123013Z.log 记录了真实失败，加载 10 万条合成日志后的看板 100 次查询中 traffic 有 6 次 TIMEOUT，dashboard p95 4.52734075 秒超过 4 秒。另两项首页和翻页 p95 为 77.8 和 46.1 ms。该轮未执行后续 TestOpsBrowser。此轮与短测、PG 构建、原生监控栈和其他回归并行。单指标超时为 1500 ms，每个看板最多并行 3 个指标请求，测试用两并发。数据直接来自本机临时 Loki、Prometheus，不走新增 SQL 路由。
+
+mon-paths-compare.log 为本轮 test-10 对监控第二代 e8a86ea 测试导出 5 的逐文件 diff -qr 结果。app/ops、app/dbmonitor、ops.go、ops_browser_test.go、Loki 配置与 Grafana 目录无差异。mon-ops-proof.sha256 记录 dashboard.go、live_test.go、isolated.sh 两边的摘要。代码相同不能单独证明超时原因，保留并行失败及独立复测结果。
+
+## 同参数独立复测
+
+mon-ops-20261228T123544Z.log 记录独占窗口。重新创建专用网络、Loki 与 Prometheus 临时实例，其余阶段暂停。使用同一导出、同一脚本的 ops 分支和原参数、阈值，合成 10 万日志、每种情形两并发共 100 次。TestLive 的首页 p95 为 1.425318 秒，翻页 45.440625 ms，看板 1.554457334 秒，分别低于 2、2、4 秒阈值，无 TIMEOUT。后续 TestOpsBrowser 的浏览器 → Gateway → Unix socket → Loki 通过，脚本包含特征词日志泄露检查，完整退出码 0。独立通过表明本次未复现并发重负载中的超时。与资源竞争表现相符，未直接测量归因，不外推并发稳定性。
+
+本轮未重复监控专项 90 分钟压力，未操作真实服务和数据。独立 SQL D8 测试另行记录。前端本身的单测、权限和浏览器场景以 FE 独立记录为准。
+

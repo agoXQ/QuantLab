@@ -1,0 +1,48 @@
+[
+  {
+    "repo": "QuantLab",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    },
+    "commit": "4dda0fbfeddbdec5a9649ad304122d48c5b3387a",
+    "observedBase": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "action": "prepare-release",
+    "scope": "fd6584580a5b5c07fecbeb696d9ffbcf222ebaf7a271ba8fe39cdde1745ab0db",
+    "before": {
+      "exit": 3,
+      "missing": [
+        "prepare-release"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "allowed": true,
+      "missing": []
+    }
+  },
+  {
+    "repo": "QuantLab-FE",
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    },
+    "commit": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+    "observedBase": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "action": "prepare-release",
+    "scope": "a0168778e3ede8b7af86c2cec1291972fa1605e64e022b6c09a7353393497391",
+    "before": {
+      "exit": 3,
+      "missing": [
+        "prepare-release"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "allowed": true,
+      "missing": []
+    }
+  }
+]

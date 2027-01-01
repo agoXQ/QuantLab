@@ -1,0 +1,8 @@
+exit 0
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (1.78s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:182: 77 tables in 1.144617792s
+--- PASS: TestDirectLargeCatalog (2.36s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	4.471s

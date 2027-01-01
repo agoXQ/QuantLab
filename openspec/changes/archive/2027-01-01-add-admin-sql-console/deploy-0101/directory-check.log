@@ -1,0 +1,21 @@
+2027-01-01T14:38:32+08:00
+LOCKED
+PREPARED_82_VERIFIED
+ql_console_control PASS
+quantlab_backtest FAIL ['reviewed object, column or version mismatch']
+quantlab_community PASS
+quantlab_formula PASS
+quantlab_market_data FAIL ['reviewed object, column or version mismatch']
+quantlab_mcp PASS
+quantlab_notification PASS
+quantlab_platform PASS
+quantlab_portfolio PASS
+quantlab_strategy PASS
+quantlab_training PASS
+quantlab_user PASS
+live write set 5632139264 bytes
+administrator 1 active True
+web digest list (1752 items retained in QA)
+prior backup {'batch': 'targets-sql-b95e7d9-dd67624-03', 'archive_digest': 'a6d2ef039bcf2a067f6108a7f913e9a29a3d3452a3f2102a2ffdc09630436f4c', 'databases': 7, 'business_tables': 38, 'verified': True, 'snapshot': 'per-database', 'restore_performed': False}
+{"action": "check", "batch": "sql-b95e7d9-dd67624-01", "scope": "bab26036ccabc69a0ddec817ad1b913d66d5fdebf438d0ca3035da565b9ad8d5", "ok": true, "write_databases": 6, "endpoint": "ql-sql-primary", "executor": "172.31.253.3"}
+2027-01-01T14:39:04+08:00

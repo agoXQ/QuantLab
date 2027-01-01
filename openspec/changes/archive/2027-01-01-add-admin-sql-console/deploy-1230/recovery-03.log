@@ -1,0 +1,48 @@
+2026-12-30T22:36:19+08:00
+64514 145656 700 0:0
+2026-12-30T22:34:32+08:00 continuation sql-b95e7d9-dd67624-03 of sql-b95e7d9-dd67624-01
+2026-12-30T22:34:32+08:00 smoke old
+2026-12-30T22:34:33+08:00 pg check
+2026-12-30T22:34:36+08:00 gateway preflight
+2026-12-30T22:34:40+08:00 ready
+2026-12-30T22:34:42+08:00 verify
+2026-12-30T22:34:47+08:00 targets
+2026-12-30T22:35:57+08:00 ready
+2026-12-30T22:36:00+08:00 cold
+2026-12-30T22:36:05+08:00 STOP line=11
+/var/www/quantlab/releases/stock-directory-921a0dd1-2958332f-03-rollback
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b  /var/www/quantlab/current/index.html
+active
+active
+active
+true 1
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 40568549376 30160154624  58% /
+roles|19|0
+pending|0
+revision|
+on|0|2026-12-28 06:07:57.951184+00
+long or blocked|0
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS RPC services, MCP, nginx, health, dashboard
+PASS public web and deep links stock-directory-921a0dd1-2958332f-03-rollback 4 4bdda04e5ba810bdf9557139480984a0d0c7de593a4954b51bc32fe3326ec16b
+a6d2ef039bcf2a067f6108a7f913e9a29a3d3452a3f2102a2ffdc09630436f4c  /opt/quantlab/backups/targets-sql-b95e7d9-dd67624-03/index.enc
+/opt/quantlab/backups/targets-sql-b95e7d9-dd67624-03/complete 64 600 0:0
+/etc/quantlab/sql-console/config-cold.json 2359 600 10003:10010
+check.py 5882 600 0:0
+29.9.3
+"sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1" "linux" "amd64" ["quantlab-sql-console@sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1"] ["sha256:d8727c06f238fead5a8cece73c27b1e47a84376661a57ef28173ce6898088887"] ["/sqlconsole"] "10003:10010"
+Descriptor {'mediaType': 'application/vnd.docker.distribution.manifest.v2+json', 'digest': 'sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1', 'size': 502, 'annotations': {'config.digest': 'sha256:03e8890ccab6811867f4670250dbcbc96c6ff4e660c3f9db73ae09ffc01fff73', 'io.containerd.image.name': 'docker.io/library/quantlab-sql-console:b95e7d9-dca00a7d6368', 'org.opencontainers.image.ref.name': 'b95e7d9-dca00a7d6368'}} keys ['Architecture', 'Comment', 'Config', 'Created', 'Descriptor', 'Id', 'Metadata', 'Os', 'RepoDigests', 'RepoTags', 'RootFS', 'Size']
+ffa0fcb048a6e1a0a44cdb06e2b49324f70a8794361271a1c8afdd8e4bd5297d  check.py
+335e011285a381cd34f996c72a042fdec91d72ad39ef13107277c39a9ec79694  /etc/quantlab/sql-console/config-cold.json
+2026-12-30T22:36:20+08:00
+2026-12-30T22:36:50+08:00
+pg .Image=sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 {"annotations":{"io.containerd.image.name":"docker.io/library/quantlab-postgres-monitor:e8a86ea","org.opencontainers.image.ref.name":"e8a86ea"},"digest":"sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5","mediaType":"application/vnd.oci.image.index.v1+json","size":856}
+PASS runtime image bytes manifest, config, layer, executable 4281edc69ba1fe8acc963c49659dae67f98a3ab935375222db10fe34421626ac ['sha256:d8727c06f238fead5a8cece73c27b1e47a84376661a57ef28173ce6898088887']
+backup retest
+PASS 03 complete, authenticated, full readback and state checked 12 6
+2026-12-30T22:37:14+08:00

@@ -1,0 +1,49 @@
+2026-12-30T22:11:55+08:00
+/opt/quantlab/bin/gateway: OK
+/opt/quantlab/bin/user: OK
+/opt/quantlab/bin/market: OK
+/etc/nginx/conf.d/quantlab.conf: OK
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+live_baseline_verified
+      5 0:0 755
+quantlab-mcp.service
+quantlab@backtest.service
+quantlab@billing.service
+quantlab@community.service
+quantlab@formula.service
+quantlab@gateway.service
+quantlab@market.service
+quantlab@notification.service
+quantlab@portfolio.service
+quantlab@ranking.service
+quantlab@strategy.service
+quantlab@training.service
+quantlab@user.service
+/healthz 200 application/json; charset=utf-8
+/api/v1/dashboard/metrics 200 application/json; charset=utf-8
+/api/v1/admin/sql/access 404 text/plain
+/admin/sql 200 text/html
+/admin/monitor 200 text/html
+/.well-known/oauth-authorization-server 200 application/json
+drwxr-xr-x  2 root root 4096 Dec 19 03:08 /etc/tmpfiles.d
+drwxr-xr-x 21 root root 4096 Dec 30 21:32 /opt/quantlab
+drwxr-xr-x 35 root root 1280 Dec 30 22:11 /run
+2026-12-30T22:11:58+08:00
+2026-12-30T22:11:58+08:00
+2026-12-30T22:10:08+08:00
+/var/www/quantlab 0:0 755
+/var/www/quantlab/releases 0:0 755
+/var/www/quantlab/current 0:0 777
+/run/quantlab-ops/query.sock 10002:48192 660
+/etc/quantlab 0:0 700
+/opt/quantlab/bin/gateway 0:0 755
+/etc/quantlab-mcp/control-ca.crt 0:998 640
+/etc/quantlab-mcp/gateway.crt 0:998 640
+/etc/quantlab-mcp/gateway.key 0:998 640
+   1475 0:0 644 1
+1
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 39033348096 31695355904  56% /
+2026-12-30T22:10:08+08:00

@@ -1,0 +1,56 @@
+2026-12-28T22:16:27+08:00
+server|16.16|on|f|off|off|80|monitor
+connections,wait,txn_60s|25|0|0
+market space|/ql-market/space
+control, business dbs|0|11
+sql roles|0
+monitor rules|host|reject|1|1
+monitor rules|host|scram-sha-256|11|1
+monitor rules|local|reject|1|1
+hba errors|0
+delivery|1
+valid ready partial indexes|2
+backtest pending|7
+mcp pending|0
+/srv/quantlab-data/pg-market /ql-market /var/lib/docker/volumes/quantlab-production_postgres-data/_data /var/lib/postgresql/data 
+71b5900bb8d8d269a2763aa83fd4da3092dc05155a3e30aaac73c1c06eceed6b  /opt/quantlab/deploy/production/compose.db-monitor.yaml
+64bf7a2a6acce43d5796b0271a6a372b7f5c9174dab8bd4aac6a7375a6985686  /opt/quantlab/logging/compose.db-monitor.yaml
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+41678545773c7ab867148a03e1ff8f1c43776a40a781e1389445495081861fc9  /etc/nginx/conf.d/quantlab-grafana.conf
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  /etc/nginx/conf.d/quantlab-mcp.conf
+mcp targeted RPC locations: 2
+NGINX site routes
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name quantlab.wang www.quantlab.wang;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    root /var/www/quantlab/current;
+    location / { try_files $uri $uri/ /index.html; }
+    location /assets/ {
+    location /api/ {
+    location = /healthz { proxy_pass http://127.0.0.1:8000/healthz; }
+quantlab-alert-freshness.timer
+quantlab-observability-snapshot.timer
+quantlab-market-breadth.timer
+quantlab-external-factors.timer
+quantlab-chart-daily.timer
+quantlab-chart-history.timer
+quantlab-market-history.timer
+quantlab-chart-repair.timer
+quantlab-market-sync.timer
+quantlab-market-backfill.timer
+quantlab-verified.timer
+quantlab-external-securities.timer
+quantlab-backtests.timer
+quantlab-chart-daily.service Sun 2026-12-27 23:15:20 CST
+quantlab-formula-v2-cutover-12ac23bc-r2.service Mon 2026-12-14 01:12:18 CST
+quantlab-formula-v2-cutover-12ac23bc.service Mon 2026-12-14 01:10:54 CST
+quantlab-maintain@factors.service Fri 2026-11-20 01:47:02 CST
+quantlab-maintain@securities-L.service Fri 2026-11-20 01:39:32 CST
+quantlab-market-backfill.service Mon 2026-12-28 21:35:46 CST
+quantlab-market-history.service Mon 2026-12-28 01:19:02 CST
+quantlab-verified.service Mon 2026-12-28 21:56:03 CST
+quantlab-year-cyq-1215-a.service Tue 2026-12-15 01:13:34 CST
+quantlab-year-member-1215.service Tue 2026-12-15 01:46:00 CST
+2026-12-28T22:16:27+08:00

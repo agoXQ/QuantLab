@@ -1,0 +1,36 @@
+1:  0896218 ! 1:  f20429c feat(ops): collect PG16 table activity and redacted slow events for admin and Grafana
+    @@ Commit message
+         feat(ops): collect PG16 table activity and redacted slow events for admin and Grafana
+     
+         (cherry picked from commit a9e868630587b111814545d41b256bd6e0628029)
+    +    (cherry picked from commit 08962185628be69d08e3ae1a9c2f87f3a90ec34f)
+     
+      ## app/dbmonitor/Dockerfile (new) ##
+     @@
+2:  98d55df ! 2:  a547ca3 perf(dbmonitor): reuse read sessions and avoid repeated relation size reads
+    @@ Commit message
+         perf(dbmonitor): reuse read sessions and avoid repeated relation size reads
+     
+         (cherry picked from commit 3acd44c81f3c004de4eb4747cf0f14df6e876fec)
+    +    (cherry picked from commit 98d55df06cb9084b079bf817d3884293c2d05ba9)
+     
+      ## app/dbmonitor/README.md ##
+     @@
+3:  e996edb ! 3:  f4962ff perf(dbmonitor): avoid global catalog grouping and idle ring allocations
+    @@ Commit message
+         perf(dbmonitor): avoid global catalog grouping and idle ring allocations
+     
+         (cherry picked from commit d20d92e5468a7fb07e3b9605f8dc1d3b95b371fd)
+    +    (cherry picked from commit e996edb7054293a1d188d032a537d1b45d027b79)
+     
+      ## app/dbmonitor/README.md ##
+     @@
+4:  e8a86ea ! 4:  bfb589d test(dbmonitor): release the disposable PG container before its volume
+    @@ Commit message
+         test(dbmonitor): release the disposable PG container before its volume
+     
+         (cherry picked from commit 27a883fd3322f803582719a3f6eafb266d946e4c)
+    +    (cherry picked from commit e8a86eac36299a2edfae212b4d3c5996d24bb75a)
+     
+      ## app/dbmonitor/pg/rollback.sh ##
+     @@

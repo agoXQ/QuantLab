@@ -1,0 +1,50 @@
+{
+  "refs": [
+    {
+      "i": 0,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=4f11fc8147d4787628fc10ec57f3d1c09e42ee18 reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 1,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    },
+    {
+      "i": 2,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=4f11fc8147d4787628fc10ec57f3d1c09e42ee18 reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 3,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    }
+  ],
+  "test": {
+    "commit": "4f11fc8147d4787628fc10ec57f3d1c09e42ee18",
+    "tree": "0b3e1142e7404376e9a74bc92faff8497163e703",
+    "digest": "257b7ecf9b9d7c2c45744c904d4f49b097f9dc75ba9be8ded83c5ad8c88d38d5",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-1228-2345/QuantLab-add-admin-sql-console-4f11fc8-test-14",
+    "run": 14,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  },
+  "build": {
+    "commit": "4f11fc8147d4787628fc10ec57f3d1c09e42ee18",
+    "tree": "0b3e1142e7404376e9a74bc92faff8497163e703",
+    "digest": "257b7ecf9b9d7c2c45744c904d4f49b097f9dc75ba9be8ded83c5ad8c88d38d5",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-1228-2345/QuantLab-add-admin-sql-console-4f11fc8-build-15",
+    "run": 15,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  }
+}

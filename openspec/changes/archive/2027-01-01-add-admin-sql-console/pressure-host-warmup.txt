@@ -1,0 +1,5 @@
+=== RUN   TestSQLPressure
+QL_PRESSURE {"PeakLockWaiters":1,"ResidualTransactions":0,"MaxWaitSampleMS":165.557,"Mode":"write","Round":1,"WarmupSec":120,"DurationSec":600,"Requests":29653,"Errors":0,"P95MS":16.484083,"TPS":49.421620083330225,"ConsoleRequests":600,"ConsoleErrors":0,"Busy":2,"Commits":598,"ReceiptDiff":0,"PeakTarget":1,"PeakControl":1,"PeakHeapBytes":4554752,"MaxLockMS":311.814416,"P95LockMS":88.570166}
+    pressure_test.go:279: warm-up outside budget {PeakLockWaiters:1 ResidualTransactions:0 MaxWaitSampleMS:80.883 Mode:write Round:0 WarmupSec:0 DurationSec:120 Requests:5916 Errors:0 P95MS:18.146583 TPS:49.299540555396774 ConsoleRequests:120 ConsoleErrors:1 Busy:1 Commits:118 ReceiptDiff:0 PeakTarget:1 PeakControl:1 PeakHeapBytes:3945776 MaxLockMS:300.698208 P95LockMS:72.989708}
+--- FAIL: TestSQLPressure (720.69s)
+FAIL

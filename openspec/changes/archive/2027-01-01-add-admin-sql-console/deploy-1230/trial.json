@@ -1,0 +1,164 @@
+{
+  "QuantLab": {
+    "base": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "prior": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+    "commits": [
+      "a654d007311acd41ea37463303c74fb0bdbbdb70 Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests",
+      "7ee2231a9b9ebe96fa6c545bebc4a2fa69fbfed3 Reserve time for rollback within the SQL write lock budget",
+      "5507196d98d86d13977f495f63e28885ce4abc67 Run paired PostgreSQL pressure clients on isolated Linux loopback networks",
+      "cc8554147d1bf23f1668066144b066120f9b871d Invalidate unaccepted SQL previews on audit interruption and verify reader lock release",
+      "2b097de374e3b1ab5a2addb42bc5baf4801909db Check the full SQL response at the 2 MiB boundary before saving a preview",
+      "15dff84b72618de8f84f25f7399dbd1510164832 Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads",
+      "4dda0fbfeddbdec5a9649ad304122d48c5b3387a Keep the SQL writer deadline armed through rollback and distinguish pressure errors",
+      "4f11fc8147d4787628fc10ec57f3d1c09e42ee18 feat(sqlconsole): execute admin SQL with live PostgreSQL access checks and confirmed writes",
+      "107291fa1c62967ca0134b189e5db3361d8bfb6f fix(sqlconsole): drain cancelled readers and verify buffered changes in one keyed mutation",
+      "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f fix(sqlconsole): isolate operation lookups and preserve direct permissions across restarts"
+    ],
+    "paths": [
+      "app/gateway/gateway.go",
+      "app/gateway/sql_console.go",
+      "app/gateway/sql_console_stack_test.go",
+      "app/gateway/sql_console_test.go",
+      "app/sqlconsole/README.md",
+      "app/sqlconsole/cmd/sqlconsole/main.go",
+      "app/sqlconsole/cmd/sqlconsole/peer_linux.go",
+      "app/sqlconsole/cmd/sqlconsole/peer_other.go",
+      "app/sqlconsole/go.mod",
+      "app/sqlconsole/go.sum",
+      "app/sqlconsole/internal/console/api_test.go",
+      "app/sqlconsole/internal/console/audit.go",
+      "app/sqlconsole/internal/console/audit_recovery_test.go",
+      "app/sqlconsole/internal/console/browser_test.go",
+      "app/sqlconsole/internal/console/catalog.go",
+      "app/sqlconsole/internal/console/catalog_work_test.go",
+      "app/sqlconsole/internal/console/checkout_test.go",
+      "app/sqlconsole/internal/console/config.go",
+      "app/sqlconsole/internal/console/config_test.go",
+      "app/sqlconsole/internal/console/direct_multi_test.go",
+      "app/sqlconsole/internal/console/direct_policy_test.go",
+      "app/sqlconsole/internal/console/direct_test.go",
+      "app/sqlconsole/internal/console/fault_test.go",
+      "app/sqlconsole/internal/console/guard_test.go",
+      "app/sqlconsole/internal/console/history_test.go",
+      "app/sqlconsole/internal/console/http.go",
+      "app/sqlconsole/internal/console/intent.go",
+      "app/sqlconsole/internal/console/lab_test.go",
+      "app/sqlconsole/internal/console/limits.go",
+      "app/sqlconsole/internal/console/policy.go",
+      "app/sqlconsole/internal/console/pressure_test.go",
+      "app/sqlconsole/internal/console/recheck_test.go",
+      "app/sqlconsole/internal/console/recovery.go",
+      "app/sqlconsole/internal/console/recovery_test.go",
+      "app/sqlconsole/internal/console/response_size_test.go",
+      "app/sqlconsole/internal/console/rollback_test.go",
+      "app/sqlconsole/internal/console/run.go",
+      "app/sqlconsole/internal/console/target.go",
+      "app/sqlconsole/internal/console/window_test.go",
+      "app/sqlconsole/internal/engine/apply.go",
+      "app/sqlconsole/internal/engine/apply_test.go",
+      "app/sqlconsole/internal/engine/batch_test.go",
+      "app/sqlconsole/internal/engine/engine.go",
+      "app/sqlconsole/internal/engine/parse.go",
+      "app/sqlconsole/internal/engine/parse_test.go",
+      "app/sqlconsole/internal/engine/preview.go",
+      "app/sqlconsole/internal/engine/preview_test.go",
+      "app/sqlconsole/internal/engine/query.go",
+      "app/sqlconsole/internal/engine/query_test.go",
+      "app/sqlconsole/internal/engine/value.go",
+      "app/sqlconsole/internal/engine/write.go",
+      "app/sqlconsole/migrations/control.sql",
+      "app/sqlconsole/migrations/embed.go",
+      "app/sqlconsole/migrations/pins.sql",
+      "app/sqlconsole/migrations/target.sql",
+      "app/sqlconsole/scripts/Pressure.Dockerfile",
+      "app/sqlconsole/scripts/Pressure.Dockerfile.dockerignore",
+      "app/sqlconsole/scripts/browser.cjs",
+      "app/sqlconsole/scripts/check_local.py",
+      "app/sqlconsole/scripts/pressure.py",
+      "app/sqlconsole/scripts/test_pressure.py",
+      "app/user/infrastructure/token/identity_test.go",
+      "app/user/infrastructure/token/jwt.go",
+      "deploy/production/nginx.conf",
+      "deploy/production/sql-console/Dockerfile",
+      "deploy/production/sql-console/Dockerfile.dockerignore",
+      "deploy/production/sql-console/README.md",
+      "deploy/production/sql-console/check.py",
+      "deploy/production/sql-console/compose.yaml",
+      "deploy/production/sql-console/config.example.json",
+      "deploy/production/sql-console/control-grants.sql",
+      "deploy/production/sql-console/demo-grants.sql",
+      "deploy/production/sql-console/gateway.conf",
+      "deploy/production/sql-console/gateway.env.example",
+      "deploy/production/sql-console/isolated.py",
+      "deploy/production/sql-console/role-policy.sql",
+      "deploy/production/sql-console/test_deployment.py",
+      "deploy/production/sql-console/tmpfiles.conf"
+    ],
+    "checks": [
+      {
+        "other": "fef8283593d897fbf327042850d03415f945a758",
+        "tree": "fdd87e01c0d213e9c102459e4d19e891830cbc37",
+        "overlap": [],
+        "messages": []
+      },
+      {
+        "other": "921a0dd167cb8b65a88a8e9e3cb6e142b192c1cf",
+        "tree": "fb5da7b9f3299c86ac8132a46eb77e709a23daad",
+        "overlap": [],
+        "messages": []
+      }
+    ],
+    "duplicateMonitoring": {
+      "ancestor": "498467d7edb52282bb6ed084ab928792ad576554",
+      "equivalent": "9b496c389adbfc652bd3bed47db53b5ca7a160d4"
+    }
+  },
+  "QuantLab-FE": {
+    "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "prior": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+    "commits": [
+      "9013b9505725345cdd650a09527ca51fbd24d5a3 feat(admin): add permission-scoped SQL console with preview and receipt checks",
+      "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb fix(admin): keep uncertain SQL writes pending after audit failures"
+    ],
+    "paths": [
+      "package-lock.json",
+      "package.json",
+      "scripts/grafana.browser.mjs",
+      "scripts/ops.browser.mjs",
+      "scripts/sql-console.browser.mjs",
+      "src/App.tsx",
+      "src/components/AppLayout.tsx",
+      "src/features/sqlConsole/ConsolePage.tsx",
+      "src/features/sqlConsole/Editor.tsx",
+      "src/features/sqlConsole/Icon.tsx",
+      "src/features/sqlConsole/Operations.tsx",
+      "src/features/sqlConsole/Results.tsx",
+      "src/features/sqlConsole/Tree.tsx",
+      "src/features/sqlConsole/Workspace.tsx",
+      "src/features/sqlConsole/api.ts",
+      "src/features/sqlConsole/console.css",
+      "src/features/sqlConsole/schema.ts",
+      "src/pages/Admin.tsx"
+    ],
+    "checks": [
+      {
+        "other": "926455abf8874c4606466f4b774c7cb6608ce57d",
+        "tree": "3251b00989d2652b023286983ed3d923dc436252",
+        "overlap": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx"
+        ],
+        "messages": []
+      },
+      {
+        "other": "2958332f07acf0ffa26971f2553e660bfcb77f7b",
+        "tree": "e9de478af24179f5506fc2159840d2f3fc9fcfaa",
+        "overlap": [
+          "src/App.tsx",
+          "src/components/AppLayout.tsx"
+        ],
+        "messages": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+1:  97fb56a ! 1:  a654d00 Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+    @@ Metadata
+      ## Commit message ##
+         Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+     
+    +    (cherry picked from commit 97fb56a88cb0d1461fef9d81b5bc597b73dc3d28)
+    +
+      ## app/gateway/gateway.go ##
+     @@ app/gateway/gateway.go: func main() {
+      	sc := svc.NewServiceContext(c)
+2:  4e53a1a ! 2:  7ee2231 Reserve time for rollback within the SQL write lock budget
+    @@ Metadata
+      ## Commit message ##
+         Reserve time for rollback within the SQL write lock budget
+     
+    +    (cherry picked from commit 4e53a1adf07a10fc6d19d4cbdb8c7636e1bbb881)
+    +
+      ## app/sqlconsole/internal/console/target.go ##
+     @@ app/sqlconsole/internal/console/target.go: func (s *Service) applyTarget(parent context.Context, q request, t *target, i in
+      		return false, uncertain
+3:  f93d07d ! 3:  5507196 Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+    @@ Metadata
+      ## Commit message ##
+         Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+     
+    +    (cherry picked from commit f93d07d1af2a196eefd3b302311163255f4aa838)
+    +
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+      
+4:  09e5763 ! 4:  cc85541 Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+    @@ Metadata
+      ## Commit message ##
+         Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+     
+    +    (cherry picked from commit 09e5763a546d6229f6bc095b0da680f8cfabeb11)
+    +
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+      
+5:  a4b3736 ! 5:  2b097de Check the full SQL response at the 2 MiB boundary before saving a preview
+    @@ Metadata
+      ## Commit message ##
+         Check the full SQL response at the 2 MiB boundary before saving a preview
+     
+    +    (cherry picked from commit a4b37363ee90a7d32d131b4848c95bb69db61c65)
+    +
+      ## app/sqlconsole/internal/console/http.go ##
+     @@ app/sqlconsole/internal/console/http.go: func (t *target) public(actor string) object {
+      
+6:  e0f573f ! 6:  15dff84 Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+    @@ Metadata
+      ## Commit message ##
+         Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+     
+    +    (cherry picked from commit e0f573f997140cdf8bcd7644b3424e1f97f9d486)
+    +
+      ## app/sqlconsole/README.md ##
+     @@ app/sqlconsole/README.md: python3 -B scripts/check_local.py --frontend /path/to/QuantLab-FE
+      - `internal/console` 在只读事务生成预览。确认用单独的短事务复核工作会话、权限、表定义、主键集合和行版本。目标变更与成功回执同事务。失去提交答复时按原操作编号核实，禁止用重发 DML 探测结果。

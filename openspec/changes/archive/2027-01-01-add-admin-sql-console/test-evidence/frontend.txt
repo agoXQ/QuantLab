@@ -1,0 +1,805 @@
+=== fe-browser.log · SHA-256 daed55077d7ea03c66bec75937f41ad912cca7e8d6e7332f2cf47463999870c2 ===
++zsh:4> pwd
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1
++zsh:5> node '--input-type=module' -
+Chromium 149.0.7827.55
++zsh:10> node scripts/sql-console.browser.mjs
+PASS SQL 4.1
+PASS SQL 4.2
+PASS SQL 4.3
+PASS SQL 4.1-account
+PASS SQL 4.1-session
+PASS SQL 4.2-editor
+PASS SQL 4.3-status
+PASS SQL 4.3-uncertain
+PASS SQL 4.3-history
+PASS SQL 5.1
++zsh:11> SQL_TEST_DIST=1 node scripts/sql-console.browser.mjs
+PASS SQL 4.1
+PASS SQL 4.2
+PASS SQL 4.3
+PASS SQL 4.1-account
+PASS SQL 4.1-session
+PASS SQL 4.2-editor
+PASS SQL 4.3-status
+PASS SQL 4.3-uncertain
+PASS SQL 4.3-history
+PASS SQL 5.1
++zsh:12> node scripts/ops.browser.mjs
+4:48:56 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+PASS 3.1 roles
+PASS 3.2 panels
+PASS 3.3 keyword
+PASS 3.3 custom time and mobile
+PASS 4.1 drill and revoke
++zsh:13> node scripts/grafana.browser.mjs
+PASS 1.1 auto
+PASS 1.1 request budget
+PASS 1.2 fixed
+PASS 3.1 grafana
+PASS 3.2 switch
++zsh:14> node --test '--test-name-pattern=admin finds a quota' scripts/mcp.browser.mjs
+✔ admin finds a quota by email and confirms reset on mobile (3585.8715ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3873.633625
++zsh:15> node scripts/forward.browser.mjs --dist
+✔ 锁定版本 (1072.365208ms)
+✔ 账户明细 (1190.093208ms)
+✔ 历史入口 (2130.012084ms)
+✔ 公开赛 (2140.324833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6554.4885
++zsh:16> shasum -a 256 -c /private/tmp/ql-sql-test-20261228-1645/logs/fe-test-dist.sha256
++zsh:17> shasum -a 256 package-lock.json /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+cd69d5823cfc06f4fe1bbd1ab9ec639cc4f201cfa71c1a676816c842f62edaed  /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz
++zsh:18> set +x
+PASS browser
+
+=== fe-build-dist.sha256 · SHA-256 30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956 ===
+8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8  dist/QuantLab_logo.jpg
+39145f568a9429ce0a59b65ff80eed7508121bdf8fd3e41dde37a89bc7da61d4  dist/assets/AccessPage-DrMBH9DX.js
+e40bc4c34ab26cf7a9985bfa148de54e0a32d3a801e3e3b7d071318048c65e96  dist/assets/Admin-RxMqs0kk.js
+ec4276415e74aa646d11bf65607cde67e34025b26bf0fe97eff9e2031e473813  dist/assets/Authorize-DrpGiw35.js
+bdd01f389422136bc24887438be3e0e5b0f82a92885cc463ffdb9d2682e579ef  dist/assets/BacktestCreate-9nvoRVxC.js
+63e7f8aa3c57e7a1e66c5ccea9cae51865a5ea430c3ea9d9511dcb694cf5dfe5  dist/assets/BacktestDetail-yuyZ4vNr.js
+4e1fec5c3443529dd17b59d5a98543181944eede5119b19ee6b2c6dffc790a55  dist/assets/BreadthTrend-BXNPhgXG.js
+a79ed6db059d8837b0108bb01ccbcf1b09455493908c6696e521336c3cc982b8  dist/assets/ChartWorkspace-DqdYvO9q.js
+4387cc9cbce62f42574400bc7c2a4288bcb6355310fccd23dcf260fc188f0499  dist/assets/ChartWorkspace-Ujjozx_G.css
+73d69ff1ed204bc3ec0707fc6912f320458033a65b8dd219869f28b088a109ff  dist/assets/Community-Ma4nLJL2.js
+13663bcd5200f286c6a7f5a5338e3f78a1ebb00755235652cb2cae705ab0a88c  dist/assets/CommunityDetail-BwCWel02.js
+9f083f0b52cccf24262566948588c8398a88707bd09e69cf6888887aa3405ff9  dist/assets/CommunityPublishModal-D62-kmsd.js
+13c41b14bf7bdaaa134f28a7e08fee84c506fab22635fe6b54453ae60bd8d9db  dist/assets/Confirm-Df28R9ie.js
+5811686fdbcb30824289e4ec90f8c164f8677382c6909595128310f72182ab90  dist/assets/ConsolePage-3gTPDGS5.js
+a1bea7483006c121e02ac55aef7f77778fbd1ecbad003e91218a76f2915b64fb  dist/assets/ConsolePage-B7Z6MJOF.css
+109f6e242f519994a97b80c53297e4242a20cfbe45b75ca45dcab89f67be949c  dist/assets/Dashboard-BJw6U605.js
+2f397987ec43e3fc0763569f64a3d21e64755974d26347bf78f9b25d823b13f6  dist/assets/DslReferencePanel-B8i2WNqr.js
+9b5809bdadd767414866fa7b602b25536dd549ecc0cb7988eaed1f6c50df187b  dist/assets/EquityChart-Cszw8jBV.js
+44159ce3f8a9ce45e7f0d93da1ad8e14f88a4e70640e556cb80161e29b1da0ce  dist/assets/FormulaDataNotices-4Jn3HLlN.js
+9db47e8ff643daa86580dba3fe1512babca8e60fab19448a098738b7b9d9e6ca  dist/assets/FormulaEditor-CYTPloZz.js
+9461fab18c18f5ec229f7cd86dac34fce287fe2a8d9693fd7bf9a67103dac59a  dist/assets/FormulaSandbox-BtmrbXPi.js
+9654cf0bc2889e7ed793a7c7e7de865589f49a60d841bd789688cd5f102f1634  dist/assets/FormulaScreener-CpmUpl69.js
+c2fa43e898fd26742124b8cec1764a8db1709647df8babdd765bd04378e53881  dist/assets/FormulaWorkshop-CUZSUlLj.js
+fd16721c61ef361a44ab97af39ab1224cb00948be97f758f5d1c66ea4a1c4f00  dist/assets/Forward-BQbrsSUq.css
+a0a6e0efd517f5fae623fa6e0511e8f54592e72b32c62907f46b485615937ae4  dist/assets/Forward-BcB25ovq.js
+a46e39c8b481e75276266a3070f88a8513b8e72933a83e50c157f70371d62ad7  dist/assets/Grafana-clxOvj3q.js
+610b0ef52affb27f91bd25bf15b0b4fe9131bc8058c745560bd2cd301db74c52  dist/assets/Guide-C0lJj3gf.css
+55126cefc45897d3229397b2574c6ddbf922c381452f7212267c23785e39c70c  dist/assets/Guide-C_v8TePb.js
+94501a515fbd5b26e4ef201c44af86c8442bad7c584529a243a97dd73dac1f41  dist/assets/Learn-CHvoitAs.js
+8a4bbb7e76309f2a2ec4c8ca224680a5d166b9c3b319440565ffaf2213840f5a  dist/assets/LessonCards-DwilYpdf.js
+1aec9766a8c73144285837f6f6e7931eec130cd627c50ec58cb0a772ced4e29f  dist/assets/Logs-DLbKndH0.js
+813cd6f413db487a3dd8987a247c5fec5c7ebbde5e042e2fb9cb918ae8168803  dist/assets/MarketCenter-DxKMDCZF.css
+37d27a779a0da7a3bf6a06db8d8d4d6dee4d7800735e9beb98a14d669f8adfca  dist/assets/MarketCenter-jtnoIEqd.js
+9a850ecf9261bf074e8d6cc33fca7645bec637baaf44e31e5e47f33b2bb14a21  dist/assets/MetricCard-CnhpPVTW.js
+35e50113e57ddb8f464cfb5d50b419832866d8e53e3709a228a01f3b38c37813  dist/assets/MetricValue-1HIJ5M0k.js
+6e88aa5a6f9a613312a67f87f92fbd0179969fbd8ed381c8805f6cc84eb7a045  dist/assets/MobileSection-D7sUsweF.js
+ea168a32cdf9d5e95fb46b1a0fe9915a16fdeb0248dd952fcb87b4077b4136fa  dist/assets/Monitor-DGR3qd14.js
+d9ae91c189e78f4982a8faf87df4b608f72973eab455d877fa0552d98972f456  dist/assets/NotFound-DEWDxd8x.js
+cd0c40631d5e19c19c57613e53e5a58a656fd0aaa4e914f16827d0b37bbc373b  dist/assets/PortfolioDetail-CNXmYA28.js
+b2c26a4e0fca871497195624f0e4db4f797770454f1d1ec785a4c47c53b6e6fa  dist/assets/PortfolioEditor-BV7bqltC.js
+b623a3d4c1b89fcfe15f9b6a60ceceb5ac4002a5f4362e7bc3eacda8d5faef14  dist/assets/Profile-C1C1eU7K.js
+578b661196f45e2a830d0d4f368c36e3b3b070999b3cff44e584ef08176ce70e  dist/assets/QuotaAdmin-CWvvi5nf.js
+45732d66349aeda9c05bf0a2016cd5ef2ff7c28f16f27803786a0437d7525e07  dist/assets/Rankings-qgR__syI.js
+03227ebc34603a488a4ba81125301553a3b208eb0e62df0f9df60b07cd126ee1  dist/assets/ResearchActions-DyQqbFQK.js
+c52f4777da91e1f1d0633a0f12e80735f396e04517fc92467a9dbd32f75bee79  dist/assets/ResponsiveStatistic-DtRXTitt.js
+80bc7dc16dc783b8044222dd0c064bc5c70faf0f8f71d8a9c8d9df92637a2376  dist/assets/RouteButton-B3LAqa6T.js
+0f04870f496577cfdc796e59e99dd3a82cbde102e742a3f2940b3d9405242bb5  dist/assets/Settings-C3iSzMps.js
+9538edd26f5af669455805486e8a93056db36722ccad36b9828d016a37ef5fff  dist/assets/Settings-CMKImr_N.css
+460590d8264cebaf4789913d8e090f71b8fddc97bd454e49e6a45e5acd663ab0  dist/assets/StockBoard-55oixPxi.js
+1dff0937851ef54f9129d41ac0e2a2d84ba1fbbeaca80b9f69bbae37f162e1e6  dist/assets/StockBoard-BUeIMWHC.css
+c2ec6c68e2230d65b75fd7d24d8bf2207a42788baa370ba14db8a0db371b9418  dist/assets/StrategyDetail-DQu7hwXt.js
+4cd9a629a2c4b636dd4ab479ec7576eca4472250fb1b3255deb0a233c52cb899  dist/assets/StrategyEditor-EZmn2mPT.js
+160bcfcd6af863c8eccf7edeed168a2e73576e5ff58ef9887ede5ae5d452dc55  dist/assets/StrategyList-D2__3UU4.js
+8145d0ce9f7196703cd988ebb4dc6bbc309bcb00f91e660c08edb879c2586e42  dist/assets/TrainingIndicatorChart-CVIx_E9t.js
+209230b8a6540ce2cec855cff9213a0cf5005929bb1c2a56300e47673b6bd8ec  dist/assets/TrainingIndicatorChart-CoIFA1Zh.css
+6564d70268a17b67c7a3fec03cbcfc8627623d4c5e91a3c70eda4c0cc5dd12b2  dist/assets/TrainingKLineChart-QBan_RfG.js
+e25b7756a31b730da94cba14174b862edfe805cf28b3b87aa1e3bb458cb28db6  dist/assets/TrainingRecordDetail-D77cviKU.js
+005cda568b8106e2e5407092486560fe11343c471ed0e2b5cd59589512b839eb  dist/assets/Trainings-DgIl0G3p.css
+ca4ae38a66da156b230ed3b8cc0b2932ebfbfedacd6cee3d9fb22492e0aa0a2e  dist/assets/Trainings-hiYCGc2F.js
+54d9425a7a2919a989e0d326629c9fbf11383e77b91cfa9e1be83b161e22249a  dist/assets/VersionReview-C80xUVJD.js
+fd83db57957e86e4f8cb6c4d340bc6d0519affe203f371b944c0bba0adfaf9c7  dist/assets/Welcome-CN6ie6zz.js
+9d6d45b7192adad0e1290bd337968dc9d9a2b9100008e492023d2dcf4af4a9de  dist/assets/WorkbenchCurve-r_HY5xBc.js
+96a4a8a4d2a0fbac219910ff7fc5c9849c64007f5f830162fd319a64af9e1d3a  dist/assets/accessLabels-Cn6o3sW5.js
+6cbf5a5b1b6bc1084b51379c11496a42294c1bd9a300646129371d6beab469ae  dist/assets/accessLabels-DSEzS2lW.css
+876498db1ce3bfddd87613aec72ceead40e3a8c6b768417ff26f156dcd2a97d3  dist/assets/admin-zoRhUiCE.css
+1d67393f28be45c850ec5e99156b8169de2b901b21a598a2051c3f02fec96521  dist/assets/antd-WgdYpwYf.js
+1cc27a6e1fdaae12a88e9cc54d18966a4530dceedb65d43bac6971d4aa127dab  dist/assets/backtest-DTdfx2pn.js
+b93f2b7a393b628b2b2ead52b9e0a7fed8050a8d9af0be551dcd847cdfed258e  dist/assets/codemirror-sdmnuI_m.js
+e0680b2e21e0d0a84384dc5ea7cd8c0c938b668f4baeffc6d5f1ffc378738db6  dist/assets/community-BCGkWjda.js
+df7eb7b44450a2e8f17d96fb48ef565ec08277e283e6fc99705bb8bcd197f04c  dist/assets/echarts-o7EJltfS.js
+0c716ead7867287803552a586bd6426f2266a8d4cabfb71500be6f66780fb376  dist/assets/formula-BGpbKrSm.js
+0a72e47fcd70ba9779e0f7cd4c87d78b8d6789186dc05290e6397bd20171b8a1  dist/assets/formula-DXVdOTRe.js
+451ef3e1590c6bbe9734cc05e1fe2b6897ab458b14b0af2b7504021e80b2ee63  dist/assets/hub-Ct8MU2Kd.css
+f556f1c8730839d3cc550f9d1eecab953b018af9a72f8bdfac5f0e249a43451a  dist/assets/index-BehuggQG.js
+59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20  dist/assets/index-CdDqX4ip.css
+4a171dea9c91d5845581ca64900a1929bf1d272c3448bab63e27ec540e674d2c  dist/assets/lightweight-charts.production-Cyin9Ist.js
+54e787fd2ad1ff0d61203d74d90dca04f2426fb682b1995c497fd8d1b8ed5068  dist/assets/maExample-Cm4nDvKQ.js
+b9663df3f48b90db1538b73ca81d2e637eab1e2ba0158ac564c1347af9647440  dist/assets/market-Bb-nsR1c.js
+cd27b6c7155f989749929f1831517142e2bb7d11455b7ffbaf6a8f2396ccc186  dist/assets/marketDashboard-Bws5PDUY.js
+44545882a3f9c584fc720ae6d3798f34a4ed6fe799a8d0129ec427431a3bc1f0  dist/assets/portfolio-CrfhAeo1.js
+e64250e66650515ef3015467b67988e71c7f8370e0c619a00dc3483f6f6f925d  dist/assets/profile-Cn5BjgIJ.js
+f2e9dd584b02ad528252723e3abcfdce42dd1e421d1fa0e0e9077241c794ef5f  dist/assets/ranking-XNGuflMw.js
+23fc1bf7e94430c34300218f0ff31ba7632676609e714372df6db14f26e070f4  dist/assets/replayMigration-oBZIh3Kj.js
+2bb1554b3cc4038a5db593d004f3d84726bff8d1bc30a9c660e1c6828163430d  dist/assets/research-BRZMT_nO.css
+a059dbabe0e4173f98d8100776a84bb0487198a68dc84268c16a427462b1da63  dist/assets/research-DNnFM2aL.js
+b6ce4d147cbac60e114e502c819c3863f7792673e88c110e0a4951c96277f4b6  dist/assets/researchHub-BsKWyv06.js
+40169db43ff58ff39a2b7502887343956e3b57ad376b5281991f31b2218cc94f  dist/assets/ruleTypes-c8_52OZQ.js
+cf695a6a05d69e6cd1a80013596202db8440ed51ca08c576f4dec05b6b66d4c6  dist/assets/stocks-oQ3xXkSY.js
+0779f3a38168fe3f8ae69cae9168b61fb80cbdf00dc6504d0541265d8bd55093  dist/assets/strategy-B5twh37u.js
+452b1f8f31213a5cb71346d7c86eac405f7fd9f4ace7b99c6c2b3fe96bf6f84f  dist/assets/useInfiniteQuery-BlM-zJNu.js
+2c91bda45a06d67197eea4e3a6debf895ae51094e333778d86db259a8722ef75  dist/assets/useMutation-CpMHdq9Q.js
+4a5eb17431f0d2556af179d9f34e84b099fc8a2b66e8a9c15c705a0d4dcda4bb  dist/assets/watchlist-u4k5UfVA.js
+87e8dfce07c501ac64ceb116e57315b20ee4549d312374d2d5a666110d28203d  dist/assets/workbench-GockJ2Je.js
+fffd688654e31a71a0cc831ddee6d86f6638edb8341997c824c1f2a34b2e362a  dist/assets/workbench-U5qGTqtT.css
+61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  dist/icons.svg
+ce7e9bc884fce39bbf2c10a2f41e2be9191bf8a13f7273721941804bc9642e85  dist/index.html
+6fcf7105a580e5cdf7dae7c1a7072d4f99c5bcc196c07308e4b5eccf513a01b2  dist/skills/1.0.0-rc.1/SHA256SUMS
+2e03e69b5ec94172b624616858ad6d1e68f4b780f0a24a78798eeb9b01dc9e2b  dist/skills/1.0.0-rc.1/manifest.json
+e2f88e830d46b18ab69bfb37af98876669e906698f1391fada7a959dfc569f17  dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip
+3aa48f6ba3db7f3bdc55c31a97e3009def69ae1f2ad039054bb3000ab61ce021  dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip
+309383c229b1167c2f469bd892d71877beb1557c2888392045fccd5f770be3cc  dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip
+a89ae89a2ba5dcd95b2a41483352fb99cfa0802e32273f4c79cfd18f0454838a  dist/skills/1.0.0-rc.1/quantlab-skills.zip
+7809cef27e535b0eed9fa286c2c0818a5510835130f009991a4ac1ce667d77bf  dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip
+2b3ffebb5c7d0cd35ebf91bd524dabc6a60c46fe49feed0569338cf71f743f5b  dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip
+ec6c73e1c472b23bf3e03d1edc40a3c31963df209000de2efbeb36be1e32c705  dist/skills/1.0.0-rc.2/SHA256SUMS
+0fcac8f1562ebfe3eb71617ef92efc0470c85c9665b62a79b57dcab46e89529c  dist/skills/1.0.0-rc.2/manifest.json
+f3da4ce2b47ef48ab49c4c3cfccc0c74093e3a60e71da88bbb7fbd777771a04f  dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip
+3cb08eb01923346d14726dd43158d5decf5507703647ecb0be0cc5ed4a02777a  dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip
+b7eca095317b4aadd1381b82519e3beadca3a1d05413eb6440220ad837859421  dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip
+153a17edfdafdb8ac185adad84b2267a9e540c0e8a41712dc8bc9083915937f1  dist/skills/1.0.0-rc.2/quantlab-skills.zip
+347032ed87b531799a2ddf069d98cf7a5cd3a61cd5268ff6d4a61b1ec353a19f  dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip
+f5cba2af669e9153f8e2aa3902628e256cb06213ce0913fdb46cb8f46e71cdee  dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip
+b15b9a4525eb6002fed82564a65bc2610725b83d99e49beac0a4eba39bfaa1d6  dist/skills/releases.json
+
+=== fe-build.log · SHA-256 5a5641594e9765895c59111b23ff1cad2b94b1e1bfc203c5916a104a79c36487 ===
++zsh:4> pwd
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2
++zsh:5> test ! -d node_modules
++zsh:5> test ! -d dist
++zsh:5> test ! -e web.tar.gz
++zsh:6> test ! -e .git
++zsh:7> diff -qr . /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1
++zsh:8> node --version
+v26.9.0
++zsh:9> npm --version
+11.19.1
++zsh:10> shasum -a 256 package-lock.json
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
++zsh:11> npm ci --offline --no-audit --no-fund
+
+added 291 packages in 3s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:12> node_modules/.bin/tsc --version
+Version 5.9.3
++zsh:13> node_modules/.bin/vite --version
+vite/7.3.5 darwin-arm64 node-v26.9.0
++zsh:14> node_modules/.bin/playwright --version
+Version 1.61.0
++zsh:15> node_modules/.bin/tsc --noEmit
++zsh:16> VITE_FORWARD_ENABLED=true node_modules/.bin/vite build
+vite v7.3.5 building client environment for production...
+transforming...
+✓ 5642 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                            0.80 kB │ gzip:   0.46 kB
+dist/assets/Settings-CMKImr_N.css                          0.69 kB │ gzip:   0.40 kB
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css            0.77 kB │ gzip:   0.33 kB
+dist/assets/Guide-C0lJj3gf.css                             1.20 kB │ gzip:   0.57 kB
+dist/assets/ChartWorkspace-Ujjozx_G.css                    1.62 kB │ gzip:   0.74 kB
+dist/assets/Forward-BQbrsSUq.css                           2.54 kB │ gzip:   0.98 kB
+dist/assets/research-BRZMT_nO.css                          2.99 kB │ gzip:   1.06 kB
+dist/assets/hub-Ct8MU2Kd.css                               3.64 kB │ gzip:   1.24 kB
+dist/assets/admin-zoRhUiCE.css                             4.00 kB │ gzip:   1.41 kB
+dist/assets/accessLabels-DSEzS2lW.css                      4.30 kB │ gzip:   1.36 kB
+dist/assets/Trainings-DgIl0G3p.css                         8.44 kB │ gzip:   2.47 kB
+dist/assets/workbench-U5qGTqtT.css                        11.37 kB │ gzip:   3.14 kB
+dist/assets/MarketCenter-DxKMDCZF.css                     11.40 kB │ gzip:   2.89 kB
+dist/assets/StockBoard-BUeIMWHC.css                       12.29 kB │ gzip:   3.09 kB
+dist/assets/index-CdDqX4ip.css                            17.59 kB │ gzip:   4.05 kB
+dist/assets/ConsolePage-B7Z6MJOF.css                      24.58 kB │ gzip:   5.86 kB
+dist/assets/maExample-Cm4nDvKQ.js                          0.08 kB │ gzip:   0.10 kB
+dist/assets/RouteButton-B3LAqa6T.js                        0.25 kB │ gzip:   0.21 kB
+dist/assets/ranking-XNGuflMw.js                            0.28 kB │ gzip:   0.16 kB
+dist/assets/profile-Cn5BjgIJ.js                            0.29 kB │ gzip:   0.25 kB
+dist/assets/MetricValue-1HIJ5M0k.js                        0.38 kB │ gzip:   0.31 kB
+dist/assets/MobileSection-D7sUsweF.js                      0.45 kB │ gzip:   0.29 kB
+dist/assets/NotFound-DEWDxd8x.js                           0.49 kB │ gzip:   0.36 kB
+dist/assets/ResearchActions-DyQqbFQK.js                    0.51 kB │ gzip:   0.35 kB
+dist/assets/MetricCard-CnhpPVTW.js                         0.52 kB │ gzip:   0.35 kB
+dist/assets/researchHub-BsKWyv06.js                        0.55 kB │ gzip:   0.31 kB
+dist/assets/research-DNnFM2aL.js                           0.60 kB │ gzip:   0.32 kB
+dist/assets/FormulaDataNotices-4Jn3HLlN.js                 0.63 kB │ gzip:   0.46 kB
+dist/assets/AccessPage-DrMBH9DX.js                         0.72 kB │ gzip:   0.41 kB
+dist/assets/ResponsiveStatistic-DtRXTitt.js                0.78 kB │ gzip:   0.46 kB
+dist/assets/portfolio-CrfhAeo1.js                          0.82 kB │ gzip:   0.33 kB
+dist/assets/market-Bb-nsR1c.js                             0.89 kB │ gzip:   0.47 kB
+dist/assets/marketDashboard-Bws5PDUY.js                    0.96 kB │ gzip:   0.44 kB
+dist/assets/strategy-B5twh37u.js                           1.04 kB │ gzip:   0.37 kB
+dist/assets/stocks-oQ3xXkSY.js                             1.09 kB │ gzip:   0.65 kB
+dist/assets/useInfiniteQuery-BlM-zJNu.js                   1.12 kB │ gzip:   0.47 kB
+dist/assets/WorkbenchCurve-r_HY5xBc.js                     1.19 kB │ gzip:   0.80 kB
+dist/assets/Welcome-CN6ie6zz.js                            1.20 kB │ gzip:   0.73 kB
+dist/assets/backtest-DTdfx2pn.js                           1.20 kB │ gzip:   0.56 kB
+dist/assets/VersionReview-C80xUVJD.js                      1.20 kB │ gzip:   0.78 kB
+dist/assets/ruleTypes-c8_52OZQ.js                          1.33 kB │ gzip:   0.58 kB
+dist/assets/accessLabels-Cn6o3sW5.js                       1.38 kB │ gzip:   0.81 kB
+dist/assets/EquityChart-Cszw8jBV.js                        1.41 kB │ gzip:   0.77 kB
+dist/assets/LessonCards-DwilYpdf.js                        1.53 kB │ gzip:   0.97 kB
+dist/assets/formula-DXVdOTRe.js                            1.69 kB │ gzip:   0.81 kB
+dist/assets/community-BCGkWjda.js                          1.92 kB │ gzip:   0.76 kB
+dist/assets/useMutation-CpMHdq9Q.js                        2.24 kB │ gzip:   0.93 kB
+dist/assets/Grafana-clxOvj3q.js                            2.34 kB │ gzip:   1.42 kB
+dist/assets/watchlist-u4k5UfVA.js                          2.65 kB │ gzip:   1.34 kB
+dist/assets/BreadthTrend-BXNPhgXG.js                       2.94 kB │ gzip:   1.71 kB
+dist/assets/QuotaAdmin-CWvvi5nf.js                         3.18 kB │ gzip:   1.67 kB
+dist/assets/TrainingIndicatorChart-CVIx_E9t.js             3.26 kB │ gzip:   1.69 kB
+dist/assets/formula-BGpbKrSm.js                            3.37 kB │ gzip:   1.50 kB
+dist/assets/replayMigration-oBZIh3Kj.js                    3.39 kB │ gzip:   1.85 kB
+dist/assets/Admin-RxMqs0kk.js                              3.61 kB │ gzip:   1.78 kB
+dist/assets/Authorize-DrpGiw35.js                          3.63 kB │ gzip:   1.98 kB
+dist/assets/Profile-C1C1eU7K.js                            3.64 kB │ gzip:   1.83 kB
+dist/assets/Confirm-Df28R9ie.js                            4.38 kB │ gzip:   2.22 kB
+dist/assets/BacktestCreate-9nvoRVxC.js                     5.33 kB │ gzip:   2.66 kB
+dist/assets/Rankings-qgR__syI.js                           5.53 kB │ gzip:   2.15 kB
+dist/assets/Logs-DLbKndH0.js                               5.75 kB │ gzip:   2.53 kB
+dist/assets/DslReferencePanel-B8i2WNqr.js                  6.29 kB │ gzip:   2.92 kB
+dist/assets/CommunityDetail-BwCWel02.js                    6.50 kB │ gzip:   2.72 kB
+dist/assets/PortfolioDetail-CNXmYA28.js                    6.87 kB │ gzip:   3.17 kB
+dist/assets/Community-Ma4nLJL2.js                          6.93 kB │ gzip:   2.92 kB
+dist/assets/Learn-CHvoitAs.js                              6.97 kB │ gzip:   3.08 kB
+dist/assets/Guide-C_v8TePb.js                              6.98 kB │ gzip:   3.45 kB
+dist/assets/PortfolioEditor-BV7bqltC.js                    7.05 kB │ gzip:   3.33 kB
+dist/assets/FormulaSandbox-BtmrbXPi.js                     8.00 kB │ gzip:   3.41 kB
+dist/assets/Monitor-DGR3qd14.js                            8.08 kB │ gzip:   3.34 kB
+dist/assets/TrainingRecordDetail-D77cviKU.js               8.48 kB │ gzip:   3.23 kB
+dist/assets/CommunityPublishModal-D62-kmsd.js              9.79 kB │ gzip:   3.96 kB
+dist/assets/FormulaWorkshop-CUZSUlLj.js                   10.19 kB │ gzip:   4.38 kB
+dist/assets/Dashboard-BJw6U605.js                         10.26 kB │ gzip:   4.24 kB
+dist/assets/FormulaEditor-CYTPloZz.js                     11.87 kB │ gzip:   4.55 kB
+dist/assets/Settings-C3iSzMps.js                          12.80 kB │ gzip:   5.29 kB
+dist/assets/ChartWorkspace-DqdYvO9q.js                    14.22 kB │ gzip:   6.54 kB
+dist/assets/Forward-BcB25ovq.js                           16.14 kB │ gzip:   6.46 kB
+dist/assets/StrategyDetail-DQu7hwXt.js                    16.73 kB │ gzip:   6.19 kB
+dist/assets/StrategyList-D2__3UU4.js                      16.92 kB │ gzip:   7.19 kB
+dist/assets/BacktestDetail-yuyZ4vNr.js                    17.71 kB │ gzip:   6.10 kB
+dist/assets/TrainingKLineChart-QBan_RfG.js                19.89 kB │ gzip:   8.30 kB
+dist/assets/workbench-GockJ2Je.js                         24.75 kB │ gzip:   9.85 kB
+dist/assets/FormulaScreener-CpmUpl69.js                   29.07 kB │ gzip:  11.75 kB
+dist/assets/MarketCenter-jtnoIEqd.js                      33.05 kB │ gzip:  10.64 kB
+dist/assets/ConsolePage-3gTPDGS5.js                       34.04 kB │ gzip:  12.73 kB
+dist/assets/StockBoard-55oixPxi.js                        36.14 kB │ gzip:  13.65 kB
+dist/assets/StrategyEditor-EZmn2mPT.js                    38.11 kB │ gzip:  15.12 kB
+dist/assets/Trainings-hiYCGc2F.js                         46.17 kB │ gzip:  15.28 kB
+dist/assets/lightweight-charts.production-Cyin9Ist.js    181.67 kB │ gzip:  58.54 kB
+dist/assets/index-BehuggQG.js                            214.52 kB │ gzip:  75.31 kB
+dist/assets/codemirror-sdmnuI_m.js                       453.67 kB │ gzip: 149.42 kB
+dist/assets/echarts-o7EJltfS.js                        1,135.01 kB │ gzip: 380.52 kB
+dist/assets/antd-WgdYpwYf.js                           1,391.05 kB │ gzip: 427.41 kB
+✓ built in 4.53s
++zsh:17> COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .
++zsh:18> python3 -
++zsh:27> python3 -
+114 files match archive and dist
++zsh:38> shasum -a 256 package-lock.json web.tar.gz /private/tmp/ql-sql-test-20261228-1645/logs/fe-build-dist.sha256
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+cd69d5823cfc06f4fe1bbd1ab9ec639cc4f201cfa71c1a676816c842f62edaed  web.tar.gz
+30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956  /private/tmp/ql-sql-test-20261228-1645/logs/fe-build-dist.sha256
++zsh:39> wc -c web.tar.gz
+ 1392891 web.tar.gz
++zsh:40> set +x
+PASS build
+
+=== fe-evidence.sha256 · SHA-256 b8b9a323ed648f02612e0ef29189bfc964a79fd6b8e2612e0f33a0f230d2c84a ===
+daed55077d7ea03c66bec75937f41ad912cca7e8d6e7332f2cf47463999870c2  /private/tmp/ql-sql-test-20261228-1645/logs/fe-browser.log
+30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956  /private/tmp/ql-sql-test-20261228-1645/logs/fe-build-dist.sha256
+5a5641594e9765895c59111b23ff1cad2b94b1e1bfc203c5916a104a79c36487  /private/tmp/ql-sql-test-20261228-1645/logs/fe-build.log
+85c9ca54b2391e14f9441d5d93be4b2c19a2b891489d6e889e49b92fe2d32a3b  /private/tmp/ql-sql-test-20261228-1645/logs/fe-desktop.png
+cac0ae95c0ca4f542d60132b6543f2277526cbdba6993db8841c53fa6b97f58d  /private/tmp/ql-sql-test-20261228-1645/logs/fe-mobile.png
+d6b7ff59c7f306557d6196d667f46223f5529c77334e3155339388b798054cdf  /private/tmp/ql-sql-test-20261228-1645/logs/fe-post.browser.sha256.log
+ef7f94ab270f918b662bda89a8bcaceec65ebe95fd9fb2ae08f8169dc752be8f  /private/tmp/ql-sql-test-20261228-1645/logs/fe-preview.png
+68a33c51d59ebdd77d5024f4e0868f2b03a799381807fd5ab29df93f3a289c91  /private/tmp/ql-sql-test-20261228-1645/logs/fe-static.log
+f26efeb1501b4a3e5e9765ea1ef42b0ffdd8e1b79b42c59ea9df609467c565f3  /private/tmp/ql-sql-test-20261228-1645/logs/fe-summary.md
+59659b563d10e406ea11f60bfb9d528fbf9e84d7304abeb5a228b1b62d716905  /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement.log
+224077e44615398ef425eafb358bab378aed14d6a6d6b07c90d41bc7b70e5ec4  /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement.mjs
+2372f7e404a64416b6fa57f017d0f4d6db83e44c4b7eb2a41304147eff2e4d3c  /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement2.log
+3c6d6029201380c37188ebdde9ecbb3d529305f8f5f4a18347780ee1faff752f  /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement2.mjs
+d6b7ff59c7f306557d6196d667f46223f5529c77334e3155339388b798054cdf  /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement2.sha256.log
+30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956  /private/tmp/ql-sql-test-20261228-1645/logs/fe-test-dist.sha256
+
+=== fe-post.browser.sha256.log · SHA-256 d6b7ff59c7f306557d6196d667f46223f5529c77334e3155339388b798054cdf ===
+dist/QuantLab_logo.jpg: OK
+dist/assets/AccessPage-DrMBH9DX.js: OK
+dist/assets/Admin-RxMqs0kk.js: OK
+dist/assets/Authorize-DrpGiw35.js: OK
+dist/assets/BacktestCreate-9nvoRVxC.js: OK
+dist/assets/BacktestDetail-yuyZ4vNr.js: OK
+dist/assets/BreadthTrend-BXNPhgXG.js: OK
+dist/assets/ChartWorkspace-DqdYvO9q.js: OK
+dist/assets/ChartWorkspace-Ujjozx_G.css: OK
+dist/assets/Community-Ma4nLJL2.js: OK
+dist/assets/CommunityDetail-BwCWel02.js: OK
+dist/assets/CommunityPublishModal-D62-kmsd.js: OK
+dist/assets/Confirm-Df28R9ie.js: OK
+dist/assets/ConsolePage-3gTPDGS5.js: OK
+dist/assets/ConsolePage-B7Z6MJOF.css: OK
+dist/assets/Dashboard-BJw6U605.js: OK
+dist/assets/DslReferencePanel-B8i2WNqr.js: OK
+dist/assets/EquityChart-Cszw8jBV.js: OK
+dist/assets/FormulaDataNotices-4Jn3HLlN.js: OK
+dist/assets/FormulaEditor-CYTPloZz.js: OK
+dist/assets/FormulaSandbox-BtmrbXPi.js: OK
+dist/assets/FormulaScreener-CpmUpl69.js: OK
+dist/assets/FormulaWorkshop-CUZSUlLj.js: OK
+dist/assets/Forward-BQbrsSUq.css: OK
+dist/assets/Forward-BcB25ovq.js: OK
+dist/assets/Grafana-clxOvj3q.js: OK
+dist/assets/Guide-C0lJj3gf.css: OK
+dist/assets/Guide-C_v8TePb.js: OK
+dist/assets/Learn-CHvoitAs.js: OK
+dist/assets/LessonCards-DwilYpdf.js: OK
+dist/assets/Logs-DLbKndH0.js: OK
+dist/assets/MarketCenter-DxKMDCZF.css: OK
+dist/assets/MarketCenter-jtnoIEqd.js: OK
+dist/assets/MetricCard-CnhpPVTW.js: OK
+dist/assets/MetricValue-1HIJ5M0k.js: OK
+dist/assets/MobileSection-D7sUsweF.js: OK
+dist/assets/Monitor-DGR3qd14.js: OK
+dist/assets/NotFound-DEWDxd8x.js: OK
+dist/assets/PortfolioDetail-CNXmYA28.js: OK
+dist/assets/PortfolioEditor-BV7bqltC.js: OK
+dist/assets/Profile-C1C1eU7K.js: OK
+dist/assets/QuotaAdmin-CWvvi5nf.js: OK
+dist/assets/Rankings-qgR__syI.js: OK
+dist/assets/ResearchActions-DyQqbFQK.js: OK
+dist/assets/ResponsiveStatistic-DtRXTitt.js: OK
+dist/assets/RouteButton-B3LAqa6T.js: OK
+dist/assets/Settings-C3iSzMps.js: OK
+dist/assets/Settings-CMKImr_N.css: OK
+dist/assets/StockBoard-55oixPxi.js: OK
+dist/assets/StockBoard-BUeIMWHC.css: OK
+dist/assets/StrategyDetail-DQu7hwXt.js: OK
+dist/assets/StrategyEditor-EZmn2mPT.js: OK
+dist/assets/StrategyList-D2__3UU4.js: OK
+dist/assets/TrainingIndicatorChart-CVIx_E9t.js: OK
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css: OK
+dist/assets/TrainingKLineChart-QBan_RfG.js: OK
+dist/assets/TrainingRecordDetail-D77cviKU.js: OK
+dist/assets/Trainings-DgIl0G3p.css: OK
+dist/assets/Trainings-hiYCGc2F.js: OK
+dist/assets/VersionReview-C80xUVJD.js: OK
+dist/assets/Welcome-CN6ie6zz.js: OK
+dist/assets/WorkbenchCurve-r_HY5xBc.js: OK
+dist/assets/accessLabels-Cn6o3sW5.js: OK
+dist/assets/accessLabels-DSEzS2lW.css: OK
+dist/assets/admin-zoRhUiCE.css: OK
+dist/assets/antd-WgdYpwYf.js: OK
+dist/assets/backtest-DTdfx2pn.js: OK
+dist/assets/codemirror-sdmnuI_m.js: OK
+dist/assets/community-BCGkWjda.js: OK
+dist/assets/echarts-o7EJltfS.js: OK
+dist/assets/formula-BGpbKrSm.js: OK
+dist/assets/formula-DXVdOTRe.js: OK
+dist/assets/hub-Ct8MU2Kd.css: OK
+dist/assets/index-BehuggQG.js: OK
+dist/assets/index-CdDqX4ip.css: OK
+dist/assets/lightweight-charts.production-Cyin9Ist.js: OK
+dist/assets/maExample-Cm4nDvKQ.js: OK
+dist/assets/market-Bb-nsR1c.js: OK
+dist/assets/marketDashboard-Bws5PDUY.js: OK
+dist/assets/portfolio-CrfhAeo1.js: OK
+dist/assets/profile-Cn5BjgIJ.js: OK
+dist/assets/ranking-XNGuflMw.js: OK
+dist/assets/replayMigration-oBZIh3Kj.js: OK
+dist/assets/research-BRZMT_nO.css: OK
+dist/assets/research-DNnFM2aL.js: OK
+dist/assets/researchHub-BsKWyv06.js: OK
+dist/assets/ruleTypes-c8_52OZQ.js: OK
+dist/assets/stocks-oQ3xXkSY.js: OK
+dist/assets/strategy-B5twh37u.js: OK
+dist/assets/useInfiniteQuery-BlM-zJNu.js: OK
+dist/assets/useMutation-CpMHdq9Q.js: OK
+dist/assets/watchlist-u4k5UfVA.js: OK
+dist/assets/workbench-GockJ2Je.js: OK
+dist/assets/workbench-U5qGTqtT.css: OK
+dist/favicon.svg: OK
+dist/icons.svg: OK
+dist/index.html: OK
+dist/skills/1.0.0-rc.1/SHA256SUMS: OK
+dist/skills/1.0.0-rc.1/manifest.json: OK
+dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+dist/skills/1.0.0-rc.2/SHA256SUMS: OK
+dist/skills/1.0.0-rc.2/manifest.json: OK
+dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+dist/skills/releases.json: OK
+
+=== fe-static.log · SHA-256 68a33c51d59ebdd77d5024f4e0868f2b03a799381807fd5ab29df93f3a289c91 ===
++zsh:4> pwd
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1
++zsh:5> test ! -d node_modules
++zsh:6> test ! -e .git
++zsh:7> test ! -e dist
++zsh:8> node --version
+v26.9.0
++zsh:9> npm --version
+11.19.1
++zsh:10> shasum -a 256 package-lock.json
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
++zsh:11> npm ci --offline --no-audit --no-fund
+
+added 291 packages in 2s
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.7 (postinstall: node install.js)
+npm warn install-scripts   fsevents@2.3.3 (install: (install scripts present))
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++zsh:12> node_modules/.bin/tsc --version
+Version 5.9.3
++zsh:13> node_modules/.bin/vite --version
+vite/7.3.5 darwin-arm64 node-v26.9.0
++zsh:14> node_modules/.bin/eslint --version
+v9.39.1
++zsh:15> node_modules/.bin/playwright --version
+Version 1.61.0
++zsh:16> mkdir dist
++zsh:17> tar -xzf /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz -C dist
++zsh:18> python3 -
++zsh:27> cmp /private/tmp/ql-sql-test-20261228-1645/logs/fe-build-dist.sha256 /private/tmp/ql-sql-test-20261228-1645/logs/fe-test-dist.sha256
++zsh:28> diff -qr dist /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/dist
++zsh:29> shasum -a 256 package-lock.json /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz /private/tmp/ql-sql-test-20261228-1645/logs/fe-test-dist.sha256
+0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9  package-lock.json
+cd69d5823cfc06f4fe1bbd1ab9ec639cc4f201cfa71c1a676816c842f62edaed  /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz
+30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956  /private/tmp/ql-sql-test-20261228-1645/logs/fe-test-dist.sha256
++zsh:30> node_modules/.bin/tsc --noEmit
++zsh:31> node_modules/.bin/eslint src/features/sqlConsole scripts/sql-console.browser.mjs src/App.tsx src/pages/Admin.tsx src/components/AppLayout.tsx scripts/ops.browser.mjs scripts/grafana.browser.mjs
++zsh:32> set +x
+PASS static
+
+=== fe-summary.md · SHA-256 f26efeb1501b4a3e5e9765ea1ef42b0ffdd8e1b79b42c59ea9df609467c565f3 ===
+# QuantLab-FE 正式 Test 与 Build，2026-12-28
+
+两次 inspect 均取 retained-v1 v1.0.0 aec43e9，绑定目录 check test 通过。已先核对规格主仓独立验收预期、review、isolation 与 FE 当前提交。第 1 代候选 `c1922bc8d987130f995939c1caa9bfd0b813d6d3`，树 `3ce376f2d2d3ab2571b0850b810498bc2af6f4cc`，补丁摘要 `d35356c5a5f90a390c919b35f10ba2ab3afad492a3ce64461d1c6f82e7bca75d`。沿用已导出的 run 1 与 2。安装前 diff -qr 两份源码无差异，均不带 .git。未运行绑定工作树业务代码或改写主仓。
+
+- test-1 位于 `/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1`，build-2 位于 `/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2`。
+- macOS arm64，Node v26.9.0、npm 11.19.1、TypeScript 5.9.3、Vite 7.3.5、ESLint 9.39.1、Playwright 1.61.0、Chromium 149.0.7827.55。
+- 两目录各自 `npm ci --offline --no-audit --no-fund`，各安装 291 个包。npm 警告 esbuild 及两版 fsevents 的安装脚本未列入 allowScripts，命令成功且未改策略。锁文件 SHA-256 均为 `0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9`。
+
+|运行与证据|命令|结果|
+|---|---|---|
+|build-2 · fe-build.log|`node_modules/.bin/tsc --noEmit`、`VITE_FORWARD_ENABLED=true node_modules/.bin/vite build`、`COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .`|通过。仅在本目录打包，保留 dist、node_modules 和 web.tar.gz。包内 114 文件逐字节核对。|
+|test-1 · fe-static.log|`mkdir dist`、`tar -xzf <build-2>/web.tar.gz -C dist`、`node_modules/.bin/tsc --noEmit`、`node_modules/.bin/eslint src/features/sqlConsole scripts/sql-console.browser.mjs src/App.tsx src/pages/Admin.tsx src/components/AppLayout.tsx scripts/ops.browser.mjs scripts/grafana.browser.mjs`|通过。单独执行仓库构建脚本的类型检查、Vite 打包和模拟盘产物测试，以保持构建和浏览器回归独立。ESLint 仅覆盖变更代码和关联脚本。|
+|AC-01、02、03、05、06、07 · fe-browser.log|`node scripts/sql-console.browser.mjs` 与 `SQL_TEST_DIST=1 node scripts/sql-console.browser.mjs`|开发版与包内版各 10 组通过。入口、目录及切库、令牌与身份切换、读写模式、手动查询、预览、取消、确认防重、错误待核实、手动原编号恢复、停写与浏览器敏感标记检查。|
+|AC-07 · fe-browser.log|`node scripts/ops.browser.mjs`、`node scripts/grafana.browser.mjs`、`node --test --test-name-pattern='admin finds a quota' scripts/mcp.browser.mjs`、`node scripts/forward.browser.mjs --dist`|监控及日志 5、Grafana 5、移动额度 1、模拟盘 4 组通过。共计 35 组现有脚本用例。|
+|追加桌面与手机检查 · fe-supplement2.log|`FE_LOG_DIR=<logs> node --input-type=module - < <logs>/fe-supplement2.mjs`，从 test-1 下新目录 fe-accept-2 运行|匿名、只读与管理员三个 Chromium 流程通过。匿名跳登录不发 SQL 请求，只读能查不能写。管理员默认查询、生产标识、主键与类型、写范围、选表不自动运行，模拟 499/500/截断，语法错误、目标不可用与超限清空结果且可重试。0/1/99/100/101 预览、差异条数、取消、过期和鉴权丢失清空通过。|
+
+## 交付包与检查
+
+- build-2 相对文件 `web.tar.gz` 共 1,392,891 字节，SHA-256 `cd69d5823cfc06f4fe1bbd1ab9ec639cc4f201cfa71c1a676816c842f62edaed`。按候选部署脚本的目录结构压缩 dist 内容，未执行部署。两份清单 fe-build-dist.sha256 与 fe-test-dist.sha256 字节完全一致，SHA-256 均为 `30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956`。浏览器运行后 114 项重验见 fe-post.browser.sha256.log。
+- 两版脚本各测 1440×900、1366×768、1024×720、820×768、390×844、360×800、320×690，无页面水平溢出，运行按钮在可视范围内。另已查看 fe-desktop.png、fe-mobile.png 与 fe-preview.png，标记为生产的画面是模拟数据。
+- 附加脚本首次导航失败，见 fe-supplement.log、fe-supplement.mjs。Vite base URL 末尾带斜线，直接与 Origin 比较导致夹具主动拦截回环请求，报 `page.goto: net::ERR_FAILED`，未执行候选业务断言。仅将夹具改为比较两个 URL 的 Origin，在 test-1 下新目录重新从原始交付包解压、核对 114 文件后复测成功。新旧脚本和首次日志均保留，未沿用失败输出。
+- 本批使用回环站点与合成 HTTP，不证明真实 JWT、网关、SQL 解析拦截（AC-04）、PG 权限/锁/事务与数据正确性、线上监控链路或生产兼容性。前后端跨仓联调及后端专项另计。未启动压力测试或连接实际服务。浏览器仅测 Chromium。
+
+=== fe-supplement.log · SHA-256 59659b563d10e406ea11f60bfb9d528fbf9e84d7304abeb5a228b1b62d716905 ===
++zsh:4> pwd
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1
++zsh:5> FE_LOG_DIR=/private/tmp/ql-sql-test-20261228-1645/logs node '--input-type=module' -
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_FAILED at http://127.0.0.1:54516/admin/sql
+Call log:
+[2m  - navigating to "http://127.0.0.1:54516/admin/sql", waiting until "load"[22m
+
+    at scenario (/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1/[eval1]:59:15)
+    at async file:///private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1/[eval1]:68:2 {
+  log: [
+    '  - navigating to "http://127.0.0.1:54516/admin/sql", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v26.9.0
+
+=== fe-supplement2.log · SHA-256 2372f7e404a64416b6fa57f017d0f4d6db83e44c4b7eb2a41304147eff2e4d3c ===
++zsh:4> sed 's/url.origin!==baseURL/url.origin!==new URL(baseURL).origin/' /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement.mjs
++zsh:5> node --check /private/tmp/ql-sql-test-20261228-1645/logs/fe-supplement2.mjs
++zsh:6> mkdir fe-accept-2
++zsh:7> cd fe-accept-2
++zsh:8> pwd
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1/fe-accept-2
++zsh:9> mkdir dist
++zsh:10> tar -xzf /private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2/web.tar.gz -C dist
++zsh:11> shasum -a 256 -c /private/tmp/ql-sql-test-20261228-1645/logs/fe-build-dist.sha256
++zsh:12> FE_LOG_DIR=/private/tmp/ql-sql-test-20261228-1645/logs node '--input-type=module' -
+PASS anonymous []
+PASS reader ["access","open","catalog","query"]
+PASS production badge, keys, role, no auto-query on selection and 499/500/truncated display
+PASS safe SQL, unavailable and size errors clear old output, preserve input, permit manual retry
+PASS preview 0/1/99/100/101, per-row diff, cancellation and disabled expiry
+PASS auth failure clears the workspace
+PASS admin ["access","open","catalog","query","query","query","query","query","query","query","query","query","preview","preview","cancel","preview","cancel","preview","cancel","preview","preview","cancel","query","revoke"]
++zsh:13> set +x
+PASS supplement2
+
+=== fe-supplement2.sha256.log · SHA-256 d6b7ff59c7f306557d6196d667f46223f5529c77334e3155339388b798054cdf ===
+dist/QuantLab_logo.jpg: OK
+dist/assets/AccessPage-DrMBH9DX.js: OK
+dist/assets/Admin-RxMqs0kk.js: OK
+dist/assets/Authorize-DrpGiw35.js: OK
+dist/assets/BacktestCreate-9nvoRVxC.js: OK
+dist/assets/BacktestDetail-yuyZ4vNr.js: OK
+dist/assets/BreadthTrend-BXNPhgXG.js: OK
+dist/assets/ChartWorkspace-DqdYvO9q.js: OK
+dist/assets/ChartWorkspace-Ujjozx_G.css: OK
+dist/assets/Community-Ma4nLJL2.js: OK
+dist/assets/CommunityDetail-BwCWel02.js: OK
+dist/assets/CommunityPublishModal-D62-kmsd.js: OK
+dist/assets/Confirm-Df28R9ie.js: OK
+dist/assets/ConsolePage-3gTPDGS5.js: OK
+dist/assets/ConsolePage-B7Z6MJOF.css: OK
+dist/assets/Dashboard-BJw6U605.js: OK
+dist/assets/DslReferencePanel-B8i2WNqr.js: OK
+dist/assets/EquityChart-Cszw8jBV.js: OK
+dist/assets/FormulaDataNotices-4Jn3HLlN.js: OK
+dist/assets/FormulaEditor-CYTPloZz.js: OK
+dist/assets/FormulaSandbox-BtmrbXPi.js: OK
+dist/assets/FormulaScreener-CpmUpl69.js: OK
+dist/assets/FormulaWorkshop-CUZSUlLj.js: OK
+dist/assets/Forward-BQbrsSUq.css: OK
+dist/assets/Forward-BcB25ovq.js: OK
+dist/assets/Grafana-clxOvj3q.js: OK
+dist/assets/Guide-C0lJj3gf.css: OK
+dist/assets/Guide-C_v8TePb.js: OK
+dist/assets/Learn-CHvoitAs.js: OK
+dist/assets/LessonCards-DwilYpdf.js: OK
+dist/assets/Logs-DLbKndH0.js: OK
+dist/assets/MarketCenter-DxKMDCZF.css: OK
+dist/assets/MarketCenter-jtnoIEqd.js: OK
+dist/assets/MetricCard-CnhpPVTW.js: OK
+dist/assets/MetricValue-1HIJ5M0k.js: OK
+dist/assets/MobileSection-D7sUsweF.js: OK
+dist/assets/Monitor-DGR3qd14.js: OK
+dist/assets/NotFound-DEWDxd8x.js: OK
+dist/assets/PortfolioDetail-CNXmYA28.js: OK
+dist/assets/PortfolioEditor-BV7bqltC.js: OK
+dist/assets/Profile-C1C1eU7K.js: OK
+dist/assets/QuotaAdmin-CWvvi5nf.js: OK
+dist/assets/Rankings-qgR__syI.js: OK
+dist/assets/ResearchActions-DyQqbFQK.js: OK
+dist/assets/ResponsiveStatistic-DtRXTitt.js: OK
+dist/assets/RouteButton-B3LAqa6T.js: OK
+dist/assets/Settings-C3iSzMps.js: OK
+dist/assets/Settings-CMKImr_N.css: OK
+dist/assets/StockBoard-55oixPxi.js: OK
+dist/assets/StockBoard-BUeIMWHC.css: OK
+dist/assets/StrategyDetail-DQu7hwXt.js: OK
+dist/assets/StrategyEditor-EZmn2mPT.js: OK
+dist/assets/StrategyList-D2__3UU4.js: OK
+dist/assets/TrainingIndicatorChart-CVIx_E9t.js: OK
+dist/assets/TrainingIndicatorChart-CoIFA1Zh.css: OK
+dist/assets/TrainingKLineChart-QBan_RfG.js: OK
+dist/assets/TrainingRecordDetail-D77cviKU.js: OK
+dist/assets/Trainings-DgIl0G3p.css: OK
+dist/assets/Trainings-hiYCGc2F.js: OK
+dist/assets/VersionReview-C80xUVJD.js: OK
+dist/assets/Welcome-CN6ie6zz.js: OK
+dist/assets/WorkbenchCurve-r_HY5xBc.js: OK
+dist/assets/accessLabels-Cn6o3sW5.js: OK
+dist/assets/accessLabels-DSEzS2lW.css: OK
+dist/assets/admin-zoRhUiCE.css: OK
+dist/assets/antd-WgdYpwYf.js: OK
+dist/assets/backtest-DTdfx2pn.js: OK
+dist/assets/codemirror-sdmnuI_m.js: OK
+dist/assets/community-BCGkWjda.js: OK
+dist/assets/echarts-o7EJltfS.js: OK
+dist/assets/formula-BGpbKrSm.js: OK
+dist/assets/formula-DXVdOTRe.js: OK
+dist/assets/hub-Ct8MU2Kd.css: OK
+dist/assets/index-BehuggQG.js: OK
+dist/assets/index-CdDqX4ip.css: OK
+dist/assets/lightweight-charts.production-Cyin9Ist.js: OK
+dist/assets/maExample-Cm4nDvKQ.js: OK
+dist/assets/market-Bb-nsR1c.js: OK
+dist/assets/marketDashboard-Bws5PDUY.js: OK
+dist/assets/portfolio-CrfhAeo1.js: OK
+dist/assets/profile-Cn5BjgIJ.js: OK
+dist/assets/ranking-XNGuflMw.js: OK
+dist/assets/replayMigration-oBZIh3Kj.js: OK
+dist/assets/research-BRZMT_nO.css: OK
+dist/assets/research-DNnFM2aL.js: OK
+dist/assets/researchHub-BsKWyv06.js: OK
+dist/assets/ruleTypes-c8_52OZQ.js: OK
+dist/assets/stocks-oQ3xXkSY.js: OK
+dist/assets/strategy-B5twh37u.js: OK
+dist/assets/useInfiniteQuery-BlM-zJNu.js: OK
+dist/assets/useMutation-CpMHdq9Q.js: OK
+dist/assets/watchlist-u4k5UfVA.js: OK
+dist/assets/workbench-GockJ2Je.js: OK
+dist/assets/workbench-U5qGTqtT.css: OK
+dist/favicon.svg: OK
+dist/icons.svg: OK
+dist/index.html: OK
+dist/skills/1.0.0-rc.1/SHA256SUMS: OK
+dist/skills/1.0.0-rc.1/manifest.json: OK
+dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip: OK
+dist/skills/1.0.0-rc.2/SHA256SUMS: OK
+dist/skills/1.0.0-rc.2/manifest.json: OK
+dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-skills.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip: OK
+dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip: OK
+dist/skills/releases.json: OK
+
+=== fe-test-dist.sha256 · SHA-256 30d18cec3fb381c36b1e673ddc50e9475c12df441a4d4e36ee094d6d8c047956 ===
+8ebcf2aad0bed918feeb5bab5cf8dc8c2b08bf1dec60634abbc1be18270938a8  dist/QuantLab_logo.jpg
+39145f568a9429ce0a59b65ff80eed7508121bdf8fd3e41dde37a89bc7da61d4  dist/assets/AccessPage-DrMBH9DX.js
+e40bc4c34ab26cf7a9985bfa148de54e0a32d3a801e3e3b7d071318048c65e96  dist/assets/Admin-RxMqs0kk.js
+ec4276415e74aa646d11bf65607cde67e34025b26bf0fe97eff9e2031e473813  dist/assets/Authorize-DrpGiw35.js
+bdd01f389422136bc24887438be3e0e5b0f82a92885cc463ffdb9d2682e579ef  dist/assets/BacktestCreate-9nvoRVxC.js
+63e7f8aa3c57e7a1e66c5ccea9cae51865a5ea430c3ea9d9511dcb694cf5dfe5  dist/assets/BacktestDetail-yuyZ4vNr.js
+4e1fec5c3443529dd17b59d5a98543181944eede5119b19ee6b2c6dffc790a55  dist/assets/BreadthTrend-BXNPhgXG.js
+a79ed6db059d8837b0108bb01ccbcf1b09455493908c6696e521336c3cc982b8  dist/assets/ChartWorkspace-DqdYvO9q.js
+4387cc9cbce62f42574400bc7c2a4288bcb6355310fccd23dcf260fc188f0499  dist/assets/ChartWorkspace-Ujjozx_G.css
+73d69ff1ed204bc3ec0707fc6912f320458033a65b8dd219869f28b088a109ff  dist/assets/Community-Ma4nLJL2.js
+13663bcd5200f286c6a7f5a5338e3f78a1ebb00755235652cb2cae705ab0a88c  dist/assets/CommunityDetail-BwCWel02.js
+9f083f0b52cccf24262566948588c8398a88707bd09e69cf6888887aa3405ff9  dist/assets/CommunityPublishModal-D62-kmsd.js
+13c41b14bf7bdaaa134f28a7e08fee84c506fab22635fe6b54453ae60bd8d9db  dist/assets/Confirm-Df28R9ie.js
+5811686fdbcb30824289e4ec90f8c164f8677382c6909595128310f72182ab90  dist/assets/ConsolePage-3gTPDGS5.js
+a1bea7483006c121e02ac55aef7f77778fbd1ecbad003e91218a76f2915b64fb  dist/assets/ConsolePage-B7Z6MJOF.css
+109f6e242f519994a97b80c53297e4242a20cfbe45b75ca45dcab89f67be949c  dist/assets/Dashboard-BJw6U605.js
+2f397987ec43e3fc0763569f64a3d21e64755974d26347bf78f9b25d823b13f6  dist/assets/DslReferencePanel-B8i2WNqr.js
+9b5809bdadd767414866fa7b602b25536dd549ecc0cb7988eaed1f6c50df187b  dist/assets/EquityChart-Cszw8jBV.js
+44159ce3f8a9ce45e7f0d93da1ad8e14f88a4e70640e556cb80161e29b1da0ce  dist/assets/FormulaDataNotices-4Jn3HLlN.js
+9db47e8ff643daa86580dba3fe1512babca8e60fab19448a098738b7b9d9e6ca  dist/assets/FormulaEditor-CYTPloZz.js
+9461fab18c18f5ec229f7cd86dac34fce287fe2a8d9693fd7bf9a67103dac59a  dist/assets/FormulaSandbox-BtmrbXPi.js
+9654cf0bc2889e7ed793a7c7e7de865589f49a60d841bd789688cd5f102f1634  dist/assets/FormulaScreener-CpmUpl69.js
+c2fa43e898fd26742124b8cec1764a8db1709647df8babdd765bd04378e53881  dist/assets/FormulaWorkshop-CUZSUlLj.js
+fd16721c61ef361a44ab97af39ab1224cb00948be97f758f5d1c66ea4a1c4f00  dist/assets/Forward-BQbrsSUq.css
+a0a6e0efd517f5fae623fa6e0511e8f54592e72b32c62907f46b485615937ae4  dist/assets/Forward-BcB25ovq.js
+a46e39c8b481e75276266a3070f88a8513b8e72933a83e50c157f70371d62ad7  dist/assets/Grafana-clxOvj3q.js
+610b0ef52affb27f91bd25bf15b0b4fe9131bc8058c745560bd2cd301db74c52  dist/assets/Guide-C0lJj3gf.css
+55126cefc45897d3229397b2574c6ddbf922c381452f7212267c23785e39c70c  dist/assets/Guide-C_v8TePb.js
+94501a515fbd5b26e4ef201c44af86c8442bad7c584529a243a97dd73dac1f41  dist/assets/Learn-CHvoitAs.js
+8a4bbb7e76309f2a2ec4c8ca224680a5d166b9c3b319440565ffaf2213840f5a  dist/assets/LessonCards-DwilYpdf.js
+1aec9766a8c73144285837f6f6e7931eec130cd627c50ec58cb0a772ced4e29f  dist/assets/Logs-DLbKndH0.js
+813cd6f413db487a3dd8987a247c5fec5c7ebbde5e042e2fb9cb918ae8168803  dist/assets/MarketCenter-DxKMDCZF.css
+37d27a779a0da7a3bf6a06db8d8d4d6dee4d7800735e9beb98a14d669f8adfca  dist/assets/MarketCenter-jtnoIEqd.js
+9a850ecf9261bf074e8d6cc33fca7645bec637baaf44e31e5e47f33b2bb14a21  dist/assets/MetricCard-CnhpPVTW.js
+35e50113e57ddb8f464cfb5d50b419832866d8e53e3709a228a01f3b38c37813  dist/assets/MetricValue-1HIJ5M0k.js
+6e88aa5a6f9a613312a67f87f92fbd0179969fbd8ed381c8805f6cc84eb7a045  dist/assets/MobileSection-D7sUsweF.js
+ea168a32cdf9d5e95fb46b1a0fe9915a16fdeb0248dd952fcb87b4077b4136fa  dist/assets/Monitor-DGR3qd14.js
+d9ae91c189e78f4982a8faf87df4b608f72973eab455d877fa0552d98972f456  dist/assets/NotFound-DEWDxd8x.js
+cd0c40631d5e19c19c57613e53e5a58a656fd0aaa4e914f16827d0b37bbc373b  dist/assets/PortfolioDetail-CNXmYA28.js
+b2c26a4e0fca871497195624f0e4db4f797770454f1d1ec785a4c47c53b6e6fa  dist/assets/PortfolioEditor-BV7bqltC.js
+b623a3d4c1b89fcfe15f9b6a60ceceb5ac4002a5f4362e7bc3eacda8d5faef14  dist/assets/Profile-C1C1eU7K.js
+578b661196f45e2a830d0d4f368c36e3b3b070999b3cff44e584ef08176ce70e  dist/assets/QuotaAdmin-CWvvi5nf.js
+45732d66349aeda9c05bf0a2016cd5ef2ff7c28f16f27803786a0437d7525e07  dist/assets/Rankings-qgR__syI.js
+03227ebc34603a488a4ba81125301553a3b208eb0e62df0f9df60b07cd126ee1  dist/assets/ResearchActions-DyQqbFQK.js
+c52f4777da91e1f1d0633a0f12e80735f396e04517fc92467a9dbd32f75bee79  dist/assets/ResponsiveStatistic-DtRXTitt.js
+80bc7dc16dc783b8044222dd0c064bc5c70faf0f8f71d8a9c8d9df92637a2376  dist/assets/RouteButton-B3LAqa6T.js
+0f04870f496577cfdc796e59e99dd3a82cbde102e742a3f2940b3d9405242bb5  dist/assets/Settings-C3iSzMps.js
+9538edd26f5af669455805486e8a93056db36722ccad36b9828d016a37ef5fff  dist/assets/Settings-CMKImr_N.css
+460590d8264cebaf4789913d8e090f71b8fddc97bd454e49e6a45e5acd663ab0  dist/assets/StockBoard-55oixPxi.js
+1dff0937851ef54f9129d41ac0e2a2d84ba1fbbeaca80b9f69bbae37f162e1e6  dist/assets/StockBoard-BUeIMWHC.css
+c2ec6c68e2230d65b75fd7d24d8bf2207a42788baa370ba14db8a0db371b9418  dist/assets/StrategyDetail-DQu7hwXt.js
+4cd9a629a2c4b636dd4ab479ec7576eca4472250fb1b3255deb0a233c52cb899  dist/assets/StrategyEditor-EZmn2mPT.js
+160bcfcd6af863c8eccf7edeed168a2e73576e5ff58ef9887ede5ae5d452dc55  dist/assets/StrategyList-D2__3UU4.js
+8145d0ce9f7196703cd988ebb4dc6bbc309bcb00f91e660c08edb879c2586e42  dist/assets/TrainingIndicatorChart-CVIx_E9t.js
+209230b8a6540ce2cec855cff9213a0cf5005929bb1c2a56300e47673b6bd8ec  dist/assets/TrainingIndicatorChart-CoIFA1Zh.css
+6564d70268a17b67c7a3fec03cbcfc8627623d4c5e91a3c70eda4c0cc5dd12b2  dist/assets/TrainingKLineChart-QBan_RfG.js
+e25b7756a31b730da94cba14174b862edfe805cf28b3b87aa1e3bb458cb28db6  dist/assets/TrainingRecordDetail-D77cviKU.js
+005cda568b8106e2e5407092486560fe11343c471ed0e2b5cd59589512b839eb  dist/assets/Trainings-DgIl0G3p.css
+ca4ae38a66da156b230ed3b8cc0b2932ebfbfedacd6cee3d9fb22492e0aa0a2e  dist/assets/Trainings-hiYCGc2F.js
+54d9425a7a2919a989e0d326629c9fbf11383e77b91cfa9e1be83b161e22249a  dist/assets/VersionReview-C80xUVJD.js
+fd83db57957e86e4f8cb6c4d340bc6d0519affe203f371b944c0bba0adfaf9c7  dist/assets/Welcome-CN6ie6zz.js
+9d6d45b7192adad0e1290bd337968dc9d9a2b9100008e492023d2dcf4af4a9de  dist/assets/WorkbenchCurve-r_HY5xBc.js
+96a4a8a4d2a0fbac219910ff7fc5c9849c64007f5f830162fd319a64af9e1d3a  dist/assets/accessLabels-Cn6o3sW5.js
+6cbf5a5b1b6bc1084b51379c11496a42294c1bd9a300646129371d6beab469ae  dist/assets/accessLabels-DSEzS2lW.css
+876498db1ce3bfddd87613aec72ceead40e3a8c6b768417ff26f156dcd2a97d3  dist/assets/admin-zoRhUiCE.css
+1d67393f28be45c850ec5e99156b8169de2b901b21a598a2051c3f02fec96521  dist/assets/antd-WgdYpwYf.js
+1cc27a6e1fdaae12a88e9cc54d18966a4530dceedb65d43bac6971d4aa127dab  dist/assets/backtest-DTdfx2pn.js
+b93f2b7a393b628b2b2ead52b9e0a7fed8050a8d9af0be551dcd847cdfed258e  dist/assets/codemirror-sdmnuI_m.js
+e0680b2e21e0d0a84384dc5ea7cd8c0c938b668f4baeffc6d5f1ffc378738db6  dist/assets/community-BCGkWjda.js
+df7eb7b44450a2e8f17d96fb48ef565ec08277e283e6fc99705bb8bcd197f04c  dist/assets/echarts-o7EJltfS.js
+0c716ead7867287803552a586bd6426f2266a8d4cabfb71500be6f66780fb376  dist/assets/formula-BGpbKrSm.js
+0a72e47fcd70ba9779e0f7cd4c87d78b8d6789186dc05290e6397bd20171b8a1  dist/assets/formula-DXVdOTRe.js
+451ef3e1590c6bbe9734cc05e1fe2b6897ab458b14b0af2b7504021e80b2ee63  dist/assets/hub-Ct8MU2Kd.css
+f556f1c8730839d3cc550f9d1eecab953b018af9a72f8bdfac5f0e249a43451a  dist/assets/index-BehuggQG.js
+59816196e4d3bfe21b6687380bc31eac2aa7ddafd291b2210d90649a24fd9d20  dist/assets/index-CdDqX4ip.css
+4a171dea9c91d5845581ca64900a1929bf1d272c3448bab63e27ec540e674d2c  dist/assets/lightweight-charts.production-Cyin9Ist.js
+54e787fd2ad1ff0d61203d74d90dca04f2426fb682b1995c497fd8d1b8ed5068  dist/assets/maExample-Cm4nDvKQ.js
+b9663df3f48b90db1538b73ca81d2e637eab1e2ba0158ac564c1347af9647440  dist/assets/market-Bb-nsR1c.js
+cd27b6c7155f989749929f1831517142e2bb7d11455b7ffbaf6a8f2396ccc186  dist/assets/marketDashboard-Bws5PDUY.js
+44545882a3f9c584fc720ae6d3798f34a4ed6fe799a8d0129ec427431a3bc1f0  dist/assets/portfolio-CrfhAeo1.js
+e64250e66650515ef3015467b67988e71c7f8370e0c619a00dc3483f6f6f925d  dist/assets/profile-Cn5BjgIJ.js
+f2e9dd584b02ad528252723e3abcfdce42dd1e421d1fa0e0e9077241c794ef5f  dist/assets/ranking-XNGuflMw.js
+23fc1bf7e94430c34300218f0ff31ba7632676609e714372df6db14f26e070f4  dist/assets/replayMigration-oBZIh3Kj.js
+2bb1554b3cc4038a5db593d004f3d84726bff8d1bc30a9c660e1c6828163430d  dist/assets/research-BRZMT_nO.css
+a059dbabe0e4173f98d8100776a84bb0487198a68dc84268c16a427462b1da63  dist/assets/research-DNnFM2aL.js
+b6ce4d147cbac60e114e502c819c3863f7792673e88c110e0a4951c96277f4b6  dist/assets/researchHub-BsKWyv06.js
+40169db43ff58ff39a2b7502887343956e3b57ad376b5281991f31b2218cc94f  dist/assets/ruleTypes-c8_52OZQ.js
+cf695a6a05d69e6cd1a80013596202db8440ed51ca08c576f4dec05b6b66d4c6  dist/assets/stocks-oQ3xXkSY.js
+0779f3a38168fe3f8ae69cae9168b61fb80cbdf00dc6504d0541265d8bd55093  dist/assets/strategy-B5twh37u.js
+452b1f8f31213a5cb71346d7c86eac405f7fd9f4ace7b99c6c2b3fe96bf6f84f  dist/assets/useInfiniteQuery-BlM-zJNu.js
+2c91bda45a06d67197eea4e3a6debf895ae51094e333778d86db259a8722ef75  dist/assets/useMutation-CpMHdq9Q.js
+4a5eb17431f0d2556af179d9f34e84b099fc8a2b66e8a9c15c705a0d4dcda4bb  dist/assets/watchlist-u4k5UfVA.js
+87e8dfce07c501ac64ceb116e57315b20ee4549d312374d2d5a666110d28203d  dist/assets/workbench-GockJ2Je.js
+fffd688654e31a71a0cc831ddee6d86f6638edb8341997c824c1f2a34b2e362a  dist/assets/workbench-U5qGTqtT.css
+61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66  dist/favicon.svg
+b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a  dist/icons.svg
+ce7e9bc884fce39bbf2c10a2f41e2be9191bf8a13f7273721941804bc9642e85  dist/index.html
+6fcf7105a580e5cdf7dae7c1a7072d4f99c5bcc196c07308e4b5eccf513a01b2  dist/skills/1.0.0-rc.1/SHA256SUMS
+2e03e69b5ec94172b624616858ad6d1e68f4b780f0a24a78798eeb9b01dc9e2b  dist/skills/1.0.0-rc.1/manifest.json
+e2f88e830d46b18ab69bfb37af98876669e906698f1391fada7a959dfc569f17  dist/skills/1.0.0-rc.1/quantlab-backtest-analysis.zip
+3aa48f6ba3db7f3bdc55c31a97e3009def69ae1f2ad039054bb3000ab61ce021  dist/skills/1.0.0-rc.1/quantlab-formula-generation.zip
+309383c229b1167c2f469bd892d71877beb1557c2888392045fccd5f770be3cc  dist/skills/1.0.0-rc.1/quantlab-formula-optimization.zip
+a89ae89a2ba5dcd95b2a41483352fb99cfa0802e32273f4c79cfd18f0454838a  dist/skills/1.0.0-rc.1/quantlab-skills.zip
+7809cef27e535b0eed9fa286c2c0818a5510835130f009991a4ac1ce667d77bf  dist/skills/1.0.0-rc.1/quantlab-strategy-generation.zip
+2b3ffebb5c7d0cd35ebf91bd524dabc6a60c46fe49feed0569338cf71f743f5b  dist/skills/1.0.0-rc.1/quantlab-strategy-optimization.zip
+ec6c73e1c472b23bf3e03d1edc40a3c31963df209000de2efbeb36be1e32c705  dist/skills/1.0.0-rc.2/SHA256SUMS
+0fcac8f1562ebfe3eb71617ef92efc0470c85c9665b62a79b57dcab46e89529c  dist/skills/1.0.0-rc.2/manifest.json
+f3da4ce2b47ef48ab49c4c3cfccc0c74093e3a60e71da88bbb7fbd777771a04f  dist/skills/1.0.0-rc.2/quantlab-backtest-analysis.zip
+3cb08eb01923346d14726dd43158d5decf5507703647ecb0be0cc5ed4a02777a  dist/skills/1.0.0-rc.2/quantlab-formula-generation.zip
+b7eca095317b4aadd1381b82519e3beadca3a1d05413eb6440220ad837859421  dist/skills/1.0.0-rc.2/quantlab-formula-optimization.zip
+153a17edfdafdb8ac185adad84b2267a9e540c0e8a41712dc8bc9083915937f1  dist/skills/1.0.0-rc.2/quantlab-skills.zip
+347032ed87b531799a2ddf069d98cf7a5cd3a61cd5268ff6d4a61b1ec353a19f  dist/skills/1.0.0-rc.2/quantlab-strategy-generation.zip
+f5cba2af669e9153f8e2aa3902628e256cb06213ce0913fdb46cb8f46e71cdee  dist/skills/1.0.0-rc.2/quantlab-strategy-optimization.zip
+b15b9a4525eb6002fed82564a65bc2610725b83d99e49beac0a4eba39bfaa1d6  dist/skills/releases.json
+

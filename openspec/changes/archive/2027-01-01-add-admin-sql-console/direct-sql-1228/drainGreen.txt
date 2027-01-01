@@ -1,0 +1,33 @@
+exit 0
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 825.080042ms, lock gone by 840.275167ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (2.30s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.50s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.61s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 772.564084ms, lock gone by 793.429834ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.57s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 332.125584ms, lock gone by 336.142084ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.51s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.43s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.64s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 773.145458ms, lock gone by 798.276791ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.82s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 344.700542ms, lock gone by 348.351875ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.37s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.74s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.77s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 738.068375ms, lock gone by 744.030625ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.56s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	17.430s

@@ -1,0 +1,16 @@
+Historical rollout inputs only. No live queries.
+Backtest/MCP 02 0f4c6533c9bcd85ffc891c6a40222559aae4244d911d2ef5dd285e9b1f382c5c
+retained release 08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341 dist/backtest
+retained release 093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c dist/mcp
+retained release 3c00258a6d73c6020496fc3cfdbc605329860ae58e689376e51c677de31907e7 app/backtest/migrations/0006_preflight_delivery.sql
+retained release 30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877 deploy/production/mcp/internal.conf
+retained release 2b095cda60e74e73153b6c7e80d9264b37d255d99bd16456365ca35af84fcbbb dist/release-linux-amd64.tar
+monitor QuantLab e8a86eac36299a2edfae212b4d3c5996d24bb75a database-amd64.tar 667280a1267f436107d8b52a27b6b14fd20c9ee63e14cbdcd87ea25f58cf531c out/gateway 608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b
+monitor QuantLab-FE ba9bc15c476dbfdb407444ce79a18b2550cd921e database-ui.tgz 2080ffdcf3d1086d2791d66f0b2c9956c5758394b295e2c580b77f086a1891f7 dist/index.html b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55
+syntax checks passed on both FE exports
+local macOS /private/tmp/ql-sql-reconcile-1228-2026 device 16777234 inode 34380479
+local macOS /private/tmp/ql-sql-reconcile-1228-2026/logs device 16777234 inode 34380480
+local macOS /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10 device 16777234 inode 34395457
+local macOS /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-build-11 device 16777234 inode 34401813
+local macOS /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5 device 16777234 inode 34408170
+local macOS /private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6 device 16777234 inode 34408663

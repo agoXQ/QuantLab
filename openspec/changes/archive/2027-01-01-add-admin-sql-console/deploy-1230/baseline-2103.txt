@@ -1,0 +1,100 @@
+2026-12-30T21:00:53+08:00
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+held locks 0
+active jobs|0
+locks/over60|0|0
+2026-12-30T21:00:53+08:00
+
+2026-12-30T21:03:11+08:00
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+held locks 0
+active jobs|0
+locks/over60|0|0
+755 root:root directory /opt/quantlab/backups
+755 root:root directory /opt/quantlab
+755 root:root regular file /opt/quantlab/bin/gateway
+700 root:root directory /etc/quantlab
+644 root:root regular file /etc/nginx/conf.d/quantlab.conf
+777 root:root symbolic link /var/www/quantlab/current
+755 root:root directory /etc/systemd/system/quantlab@gateway.service.d
+sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5  quantlab-pg-monitor quantlab-production_default
+600 postgres:postgres regular file /var/lib/postgresql/data/pg_hba.conf
+600 postgres:postgres regular file /var/lib/postgresql/data/postgresql.conf
+600 postgres:postgres regular file /var/lib/postgresql/data/postgresql.auto.conf
+600 postgres:postgres regular file /var/lib/postgresql/data/pg_ident.conf
+EnvironmentFiles=/opt/quantlab/.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-forward/common.env (ignore_errors=no)
+EnvironmentFiles=/etc/quantlab-mcp/gateway.env (ignore_errors=no)
+User=quantlab
+Group=quantlab
+SupplementaryGroups=quantlab-ops
+FragmentPath=/etc/systemd/system/quantlab@.service
+DropInPaths=/etc/systemd/system/quantlab@gateway.service.d/forward.conf /etc/systemd/system/quantlab@gateway.service.d/grafana.conf /etc/systemd/system/quantlab@gateway.service.d/mcp.conf /etc/systemd/system/quantlab@gateway.service.d/ops-view.conf /etc/systemd/system/quantlab@gateway.service.d/quota-admin.conf
+quantlab-ops:48192
+quantlab-logging_db-query
+quantlab-logging_default
+quantlab-logging_loopback
+quantlab-pg-monitor
+quantlab-production_default
+/ 31G
+/srv/quantlab-data 20G
+2026-12-30T21:03:11+08:00
+
+2026-12-30T21:03:31+08:00
+regular file 2649 /opt/quantlab/deploy/production/compose.yml
+regular file 899 /opt/quantlab/config/gateway.yaml
+regular file 821 /opt/quantlab/config/user.yaml
+regular file 62255288 /opt/quantlab/bin/gateway
+regular file 98581127 /opt/quantlab/bin/user
+regular file 4702 /etc/quantlab-mcp/public.inc
+regular file 1447 /etc/nginx/nginx.conf
+regular file 1031 /etc/nginx/conf.d/quantlab.conf
+regular file 3730 /etc/nginx/conf.d/quantlab-mcp.conf
+regular file 517 /opt/quantlab/deploy/production/compose.db-monitor.yaml
+regular file 1154 /opt/quantlab/logging/compose.db-monitor.yaml
+web 1401 30658724
+quantlab-logging-ops-query-1
+quantlab-logging-db-monitor-1
+quantlab-logging-db-collector-1
+monitor
+quantlab_backtest
+quantlab_community
+quantlab_formula
+quantlab_market_data
+quantlab_mcp
+quantlab_notification
+quantlab_platform
+quantlab_portfolio
+quantlab_strategy
+quantlab_training
+quantlab_user
+/var/lib/postgresql/data/postgresql.conf
+ql_market|/ql-market/space
+PG settings|1|0|off|/var/lib/postgresql/data
+MemAvailable:    2016508 kB
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+held locks 0
+2026-12-30T21:03:31+08:00
+
+2026-12-30T21:03:46+08:00
+diagnostic|/var/lib/postgresql/data/postgresql.conf|65|max_connections|f|not applied
+changed|max_connections|command line|postmaster|t|f||
+TLS|hba_file|postmaster|f|override
+TLS|ssl|sighup|f|default
+TLS|ssl_ca_file|sighup|f|default
+TLS|ssl_cert_file|sighup|f|default
+TLS|ssl_key_file|sighup|f|default
+TLS|ssl_min_protocol_version|sighup|f|default
+restart count|1
+2026-12-30T21:03:46+08:00
+
+2026-12-30T21:04:01+08:00
+active|max_connections|80|command line|t|2026-12-28 06:07:57.951184+00|2026-12-28 06:08:29.862014+00
+file|max_connections|100|f|setting could not be applied
+db total|12|userdb|11
+max_connections=80
+5e123f7bccd795c0ae21b50aa87d95b0342aad94a7fe9f58b5ac8d46098cea32  /opt/quantlab/deploy/production/compose.yml
+29dd8cd0499b32101d16c4a05dba0922c9e67cd0cf2b1baa650f506215a382e7  /opt/quantlab/bin/gateway
+322de3d4677df3b5ecf0142cab105e395298610978d3f95ddcf7d4e5aa4779ee  /opt/quantlab/config/gateway.yaml
+/var/www/quantlab/releases/core-web-d6fe46c-926455a-02
+2026-12-30T21:04:01+08:00

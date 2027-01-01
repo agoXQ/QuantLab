@@ -1,0 +1,47 @@
+2026-12-28T22:17:11+08:00
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2:    listen 80 default_server;
+3:    listen [::]:80 default_server;
+4:    server_name quantlab.wang www.quantlab.wang;
+6:    listen 443 ssl;
+7:    listen [::]:443 ssl;
+11:    root /var/www/quantlab/current;
+15:    include /etc/quantlab-mcp/public.inc;
+legacy 891 non-assets 0 already exist in candidate 42
+files replaced at same URL 1
+non-index conflicts 0
+assets manifest sha256 a9751d97df4d09485588366afbf292cdfb4e05027d80de94a25e21e052ed58c6
+merged files 1077
+/assets/index-RENbpsnW.js 200 application/javascript
+/admin/sql 200 text/html
+/trainings 200 text/html
+/strategies 200 text/html
+/backtests 200 text/html
+backup inventory by type (count, last date and largest file only)
+/opt/quantlab/backups .dump 20 2026-12-28T16:52:58 3823262635
+/opt/quantlab/backups .gz 38 2026-12-26T00:45:18 79218226
+/opt/quantlab/backups .sql 5 2026-12-27T14:03:16 4000
+/opt/quantlab/backups .tar 8 2026-12-28T16:52:29 187364352
+/opt/quantlab/backups .tgz 21 2026-12-27T14:05:35 181996271
+/var/backups .gz 15 2026-11-21T00:00:01 175419
+/srv/quantlab-data/backups absent
+667280a1267f436107d8b52a27b6b14fd20c9ee63e14cbdcd87ea25f58cf531c  database-amd64.tar
+2080ffdcf3d1086d2791d66f0b2c9956c5758394b295e2c580b77f086a1891f7  database-ui.tgz
+old backup manifest OK
+bt backup manifest OK
+active jobs, due or leased, live previews|6|1|0
+named sql roles|0
+logical DB bytes|57994776852
+/run/quantlab-ops 10002 48192 750
+/etc/quantlab-mcp 0 998 750
+/opt/quantlab/config 998 998 700
+release locks held=0
+pending automatic maintenance (next ~2 hours)
+Mon 2026-12-28 22:17:29 CST quantlab-backtests.timer
+Mon 2026-12-28 22:18:00 CST quantlab-alert-freshness.timer
+Mon 2026-12-28 22:20:00 CST quantlab-observability-snapshot.timer
+Mon 2026-12-28 22:30:00 CST quantlab-market-breadth.timer
+Mon 2026-12-28 23:00:14 CST quantlab-external-factors.timer
+Mon 2026-12-28 23:15:00 CST quantlab-chart-daily.timer
+2026-12-28T22:17:17+08:00

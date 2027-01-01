@@ -1,0 +1,58 @@
+{
+  "baseline": [
+    {
+      "workdir": "/Users/agoxq/Documents/Project/QuantLab",
+      "exit": 0,
+      "body": "old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=27b86f468086b87ac7679790860e052c96be4487 reviewed=fef8283593d897fbf327042850d03415f945a758\n"
+    },
+    {
+      "workdir": "/Users/agoxq/Documents/Project/QuantLab-FE",
+      "exit": 0,
+      "body": "old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=dd67624d700c62cc665c360f60bd5bc19294ddf5 reviewed=926455abf8874c4606466f4b774c7cb6608ce57d\n"
+    },
+    {
+      "workdir": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab",
+      "exit": 0,
+      "body": "old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=27b86f468086b87ac7679790860e052c96be4487 reviewed=fef8283593d897fbf327042850d03415f945a758\n"
+    },
+    {
+      "workdir": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab-FE",
+      "exit": 0,
+      "body": "old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=dd67624d700c62cc665c360f60bd5bc19294ddf5 reviewed=926455abf8874c4606466f4b774c7cb6608ce57d\n"
+    }
+  ],
+  "coding": [
+    {
+      "action": "coding",
+      "i": 0,
+      "code": 0,
+      "allowed": true,
+      "missing": [],
+      "scope": "f9e5ee595c985f7ede6847e33aa9ef2ba38fc28095e5f828267a4606282fcb44"
+    },
+    {
+      "action": "coding",
+      "i": 1,
+      "code": 0,
+      "allowed": true,
+      "missing": [],
+      "scope": "f9e5ee595c985f7ede6847e33aa9ef2ba38fc28095e5f828267a4606282fcb44"
+    }
+  ],
+  "test": [
+    {
+      "action": "test",
+      "i": 0,
+      "code": 0,
+      "allowed": true,
+      "missing": []
+    },
+    {
+      "action": "test",
+      "i": 1,
+      "code": 0,
+      "allowed": true,
+      "missing": []
+    }
+  ]
+}

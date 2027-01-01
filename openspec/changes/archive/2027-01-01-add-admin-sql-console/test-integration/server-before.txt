@@ -1,0 +1,6 @@
+expected server e0f573f997140cdf8bcd7644b3424e1f97f9d486 dev files changed 2835 monitor files 31 sql files 73
+mismatched objects 2866 examples ['api/backtest/v1/backtest.proto', 'app/backtest/application/backtest/mean_shard_test.go', 'app/backtest/application/backtest/runner.go', 'app/backtest/application/backtest/runner_window_test.go', 'app/backtest/application/backtest/service.go', 'app/backtest/application/backtest/window.go']
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/test-integration/compare.py", line 61, in <module>
+    assert not wrong, 'the candidate must preserve the entire reviewed tree including object modes'
+AssertionError: the candidate must preserve the entire reviewed tree including object modes

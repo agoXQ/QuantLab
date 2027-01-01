@@ -1,0 +1,41 @@
+2026-12-28T23:08:26+08:00
+config|archive_mode|postmaster|default|f
+config|hba_file|postmaster|override|f
+config|shared_preload_libraries|postmaster|command line|f
+config|ssl|sighup|default|f
+config|ssl_cert_file|sighup|default|f
+config|ssl_key_file|sighup|default|f
+config|ssl_min_protocol_version|sighup|default|f
+config|wal_level|postmaster|default|f
+primary/tls/archiving/wal/preload/level|t|off|off|replica|monitor|TLSv1.2
+existing dedicated role count/control DB count|0|0
+logical total/max business db/number|57997775124|57171942423|12
+tablespace|pg_default|29261324090
+tablespace|pg_global|619024
+tablespace|ql_market|28752089088
+hba valid/monitor-scram|0|1
+/etc/quantlab/sql-console absent
+/etc/quantlab/gateway.env absent
+/run/quantlab-sql absent
+/run/quantlab-ops/query.sock 10002 48192 660
+/opt/quantlab/config/gateway.yaml 998 998 600
+/etc/quantlab-mcp 0 998 750
+unused 10001
+unused 10003
+group unused 10001
+group unused 10010
+quantlab-pg-monitor
+quantlab-production_default
+NRestarts=0
+User=quantlab
+Group=quantlab
+SupplementaryGroups=quantlab-ops
+setfacl absent
+/usr/bin/openssl
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+TLS site health 200 application/json; charset=utf-8
+Mounted on           1B-blocks       Avail
+/                  73859022848  9677840384
+/srv/quantlab-data 84358815744 47178432512
+2026-12-28T23:08:26+08:00

@@ -1,0 +1,20 @@
+1:  89dbd85 ! 1:  9013b95 feat(admin): add permission-scoped SQL console with preview and receipt checks
+    @@ Metadata
+      ## Commit message ##
+         feat(admin): add permission-scoped SQL console with preview and receipt checks
+     
+    +    (cherry picked from commit 89dbd85690eec15aed6691a7d4d544cde573b1f7)
+    +
+      ## package-lock.json ##
+     @@
+            "version": "0.1.0",
+2:  c1922bc ! 2:  71dcf72 fix(admin): keep uncertain SQL writes pending after audit failures
+    @@ Metadata
+      ## Commit message ##
+         fix(admin): keep uncertain SQL writes pending after audit failures
+     
+    +    (cherry picked from commit c1922bc8d987130f995939c1caa9bfd0b813d6d3)
+    +
+      ## scripts/sql-console.browser.mjs ##
+     @@ scripts/sql-console.browser.mjs: async function scenario(id, run) {
+            case 'history':

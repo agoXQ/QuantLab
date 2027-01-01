@@ -1,0 +1,55 @@
+Wed Dec 30 21:17:15 CST 2026
+/dev/disk3s5   482746452 445677016   3695216   100% 6318672 36952160   15%   /System/Volumes/Data
+No build observed, cleaning compiled cache only
+Wed Dec 30 21:17:51 CST 2026
+/dev/disk3s5   482746452 413293688  36078540    92% 6085007 360785400    2%   /System/Volumes/Data
+
+Wed Dec 30 21:18:21 CST 2026
+Name                Value
+Status              running
+
+bdf2ca80b650 ql-asd2-pg-921a0dd1 Up About an hour
+82b6f145424a quantlab-kafka-ui Up 6 weeks
+646584fdb059 quantlab-etcd Up 6 weeks (unhealthy)
+911ea5686312 quantlab-postgresql Up 6 weeks (unhealthy)
+52ba4ff2a9a5 quantlab-redis Up 6 weeks (unhealthy)
+5f98196e3c54 quantlab-kafka Up 25 hours (healthy)
+95fd1db00ae8 quantlab-minio Up 6 weeks (unhealthy)
+alpine:3.21
+c81e42ab: input/output error
+nginx:1.28-alpine
+cc87d236: input/output error
+quantlab-postgres-monitor:e8a86ea
+73f2f8b5: input/output error
+postgres:16-alpine
+35d5c663: input/output error
+/dev/disk3s5   460Gi   394Gi    34Gi    92%    6.1M  361M    2%   /System/Volumes/Data
+
+['bdf2ca80b650 ql-asd2-pg-921a0dd1', '82b6f145424a quantlab-kafka-ui', '646584fdb059 quantlab-etcd', '911ea5686312 quantlab-postgresql', '52ba4ff2a9a5 quantlab-redis', '5f98196e3c54 quantlab-kafka', '95fd1db00ae8 quantlab-minio']
+Parallel deployment attempt ended, local ports closed, persistent I/O error
+Wed Dec 30 21:19:36 CST 2026
+✓ Starting Docker Desktop
+Wed Dec 30 21:19:47 CST 2026
+Name                Value
+Status              starting
+
+
+Wed Dec 30 21:20:16 CST 2026
+Name                Value
+Status              running
+
+82b6f145424a quantlab-kafka-ui Up 27 seconds
+646584fdb059 quantlab-etcd Up 27 seconds (healthy)
+911ea5686312 quantlab-postgresql Up 27 seconds (healthy)
+52ba4ff2a9a5 quantlab-redis Up 27 seconds (healthy)
+5f98196e3c54 quantlab-kafka Up 27 seconds (healthy)
+95fd1db00ae8 quantlab-minio Up 27 seconds (healthy)
+alpine:3.21
+31968d64b617776d1f69c81e42ab
+nginx:1.28-alpine
+f759d50a171451b335cecc87d236
+quantlab-postgres-monitor:e8a86ea
+782dafbd825cb9478bd173f2f8b5
+postgres:16-alpine
+7923b7abfa803ce9b5ff35d5c663
+/dev/disk3s5   460Gi   380Gi    51Gi    89%    6.1M  534M    1%   /System/Volumes/Data

@@ -1,0 +1,10 @@
+round-1-slot-1-off: p95 +0.00%, TPS drop +0.0000%, PASS
+round-1-slot-2-read: p95 +25.06%, TPS drop +0.0267%, FAIL
+round-1-slot-3-write: p95 +14.70%, TPS drop +0.0134%, FAIL
+round-2-slot-1-read: p95 +0.52%, TPS drop -0.0298%, PASS
+round-2-slot-2-write: p95 +1.84%, TPS drop -0.0201%, PASS
+round-2-slot-3-off: p95 +0.00%, TPS drop +0.0000%, PASS
+round-3-slot-1-write: p95 +25.71%, TPS drop +0.0066%, FAIL
+round-3-slot-2-off: p95 +0.00%, TPS drop +0.0000%, PASS
+round-3-slot-3-read: p95 -0.75%, TPS drop -0.0002%, PASS
+Outside D8 budget: round-1-slot-2-read, round-1-slot-3-write, round-3-slot-1-write

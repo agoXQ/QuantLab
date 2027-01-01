@@ -1,0 +1,8 @@
+PASS manifest, config, architecture, os, user, entrypoint, layer identity and 7 negative tests
+38 business tables; 7 archives; no replay_pack
+PASS all 7 TOCs; reject extra table, omitted data, wrong OID, missing sequence values
+PASS 14 file digests, pinned modules, backup assembly, real backend and web packages, three config epochs
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/driver-test.py", line 79, in <module>
+    assert x.returncode==code,(x.returncode,x.stderr,x.stdout[-400:])
+AssertionError: (1, '/bin/bash: line 51: extra[@]: unbound variable\n', 'MOCK continuation sql-0b46dae-da55eb1-04 of sql-b95e7d9-dd67624-01\nMOCK smoke old\nMOCK pg check\nMOCK gateway preflight\nMOCK web stage\nMOCK ready\nMOCK verify\nMOCK checked\nMOCK ready\nMOCK cold\nMOCK pg check\nMOCK verify\nMOCK roles read\nMOCK read\nMOCK pg check\nMOCK ready\nMOCK gateway stage\nMOCK smoke closed\nMOCK web switch\nMOCK web check\nMOCK smoke closed\nMOCK ready\nMOCK gateway enable\n')

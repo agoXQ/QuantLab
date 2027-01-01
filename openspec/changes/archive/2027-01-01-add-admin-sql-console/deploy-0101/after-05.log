@@ -1,0 +1,69 @@
+2027-01-01T15:13:36+08:00
+/var/www/quantlab/releases/sql-0b46dae-da55eb1-04
+206c1cea684f9cfb63f582c919e29adb5f6ffe47dfddf2060c103d07baf9e2a4  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+640a4516c2d9398e328859e14ce7a5625baf70a5a74a2696216effee493b8a44  /opt/quantlab/bin/market
+04b2341348ea23ed4e48e4a9c57ec183eedb6838a1825d3daf6da5a37386b0ee  /etc/nginx/conf.d/quantlab.conf
+8b840c12ca705a6f7ce8bf38bb7d0903e5486c218a6a454c07ccc6e0db90ca7b  /var/www/quantlab/current/index.html
+active
+active
+active
+quantlab-sql-console Up 53 seconds
+true 2
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49307877376 21420826624  70% /
+64514 145656 700 0:0
+2026-12-30T22:36:00+08:00 cold
+2026-12-30T22:36:05+08:00 STOP line=11
+a6d2ef039bcf2a067f6108a7f913e9a29a3d3452a3f2102a2ffdc09630436f4c  /opt/quantlab/backups/targets-sql-b95e7d9-dd67624-03/index.enc
+roles|19|18
+pending|0
+revision|3
+on|0|2026-12-28 06:07:57.951184+00
+long or blocked|0
+0
+healthy
+2027-01-01T15:13:20+08:00 gateway status
+2027-01-01T15:13:23+08:00 smoke open
+2027-01-01T15:13:25+08:00 ready
+2027-01-01T15:13:27+08:00 success sql-0b46dae-da55eb1-05
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS RPC services, MCP, nginx, health, dashboard
+PASS public web and deep links sql-0b46dae-da55eb1-04 4 8b840c12ca705a6f7ce8bf38bb7d0903e5486c218a6a454c07ccc6e0db90ca7b
+PASS HTTP, anonymous, cache, POST, flag True
+PASS ID 1 only, direct SQL, 11 read and 6 write databases
+quantlab@backtest.service loaded active running
+quantlab@billing.service loaded active running
+quantlab@community.service loaded active running
+quantlab@formula.service loaded active running
+quantlab@gateway.service loaded active running
+quantlab@market.service loaded active running
+quantlab@notification.service loaded active running
+quantlab@portfolio.service loaded active running
+quantlab@ranking.service loaded active running
+quantlab@strategy.service loaded active running
+quantlab@training.service loaded active running
+quantlab@user.service loaded active running
+NEXT                        LEFT          LAST                        PASSED       UNIT                                  ACTIVATES
+Fri 2027-01-01 15:13:51 CST 12s left      Fri 2027-01-01 15:13:36 CST 2s ago       quantlab-backtests.timer              quantlab-backtests.service
+Fri 2027-01-01 15:14:00 CST 20s left      Fri 2027-01-01 15:12:01 CST 1min 37s ago quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Fri 2027-01-01 15:15:00 CST 1min 20s left Fri 2027-01-01 15:00:01 CST 13min ago    quantlab-market-breadth.timer         quantlab-market-breadth.service
+Fri 2027-01-01 15:15:00 CST 1min 20s left Fri 2027-01-01 15:10:01 CST 3min 37s ago quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Fri 2027-01-01 20:30:10 CST 5h 16min left Thu 2026-12-31 20:30:08 CST 18h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+Fri 2027-01-01 20:45:00 CST 5h 31min left Thu 2026-12-31 20:45:01 CST 18h ago      quantlab-market-backfill.timer        quantlab-market-backfill.service
+Fri 2027-01-01 21:41:15 CST 6h left       Thu 2026-12-31 21:41:18 CST 17h ago      quantlab-verified.timer               quantlab-verified.service
+Fri 2027-01-01 23:00:38 CST 7h left       Thu 2026-12-31 23:00:36 CST 16h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Fri 2027-01-01 23:15:00 CST 8h left       Thu 2026-12-31 23:15:01 CST 15h ago      quantlab-chart-daily.timer            quantlab-chart-daily.service
+Sat 2027-01-02 00:10:00 CST 8h left       Fri 2027-01-01 00:10:01 CST 15h ago      quantlab-chart-history.timer          quantlab-chart-history.service
+Sat 2027-01-02 01:15:00 CST 10h left      Fri 2027-01-01 01:15:01 CST 13h ago      quantlab-market-history.timer         quantlab-market-history.service
+Sat 2027-01-02 06:20:00 CST 15h left      Fri 2027-01-01 06:20:01 CST 8h ago       quantlab-forward-calendar.timer       quantlab-forward-calendar.service
+Sat 2027-01-02 15:00:00 CST 23h left      Fri 2027-01-01 15:00:01 CST 13min ago    quantlab-chart-repair.timer           quantlab-chart-repair.service
+Sun 2027-01-03 20:01:01 CST 2 days left   Sun 2026-12-27 20:01:56 CST 4 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+
+14 timers listed.
+excluded / accessible|5|0
+active connections / without TLS|1|0
+gateway or nginx start / connection errors 0
+executor start / connection errors 0
+2027-01-01T15:13:40+08:00

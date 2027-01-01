@@ -1,0 +1,123 @@
+exit 0
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (1.72s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 560.7555ms, lock gone by 572.855958ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.65s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.81s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.90s)
+=== RUN   TestReaderDrainReusedConnection
+--- PASS: TestReaderDrainReusedConnection (0.56s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (2.11s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.30s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.59s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (1.19s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (0.78s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 489.170167ms
+--- PASS: TestDirectLargeCatalog (1.08s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (2.10s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 784.773542ms, lock gone by 801.064042ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.60s)
+=== RUN   TestRollbackReplyDeadline
+--- PASS: TestRollbackReplyDeadline (1.25s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (0.92s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.48s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (1.53s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 429.708208ms, lock gone by 441.759333ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (1.49s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.72s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.64s)
+=== RUN   TestReaderDrainReusedConnection
+--- PASS: TestReaderDrainReusedConnection (0.57s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (2.08s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.49s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.53s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (1.36s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (0.83s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 630.18025ms
+--- PASS: TestDirectLargeCatalog (1.37s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (2.22s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 810.218916ms, lock gone by 821.555416ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.50s)
+=== RUN   TestRollbackReplyDeadline
+--- PASS: TestRollbackReplyDeadline (1.26s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (1.20s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.55s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	38.961s
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.10s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.06s)
+=== RUN   TestPGBatchStatements
+--- PASS: TestPGBatchStatements (0.06s)
+=== RUN   TestPGBatchRejectMismatch
+=== RUN   TestPGBatchRejectMismatch/duplicate_preview
+=== RUN   TestPGBatchRejectMismatch/missing_key
+=== RUN   TestPGBatchRejectMismatch/missing_row
+=== RUN   TestPGBatchRejectMismatch/unexpected_value
+=== RUN   TestPGBatchRejectMismatch/wrong_returned_key
+=== RUN   TestPGBatchRejectMismatch/extra_row
+=== RUN   TestPGBatchRejectMismatch/duplicate_replacing_missing
+--- PASS: TestPGBatchRejectMismatch (0.31s)
+    --- PASS: TestPGBatchRejectMismatch/duplicate_preview (0.06s)
+    --- PASS: TestPGBatchRejectMismatch/missing_key (0.05s)
+    --- PASS: TestPGBatchRejectMismatch/missing_row (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/unexpected_value (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/wrong_returned_key (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/extra_row (0.03s)
+    --- PASS: TestPGBatchRejectMismatch/duplicate_replacing_missing (0.04s)
+=== RUN   TestPGBatchCompositePrecision
+--- PASS: TestPGBatchCompositePrecision (0.05s)
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.05s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.04s)
+=== RUN   TestPGBatchStatements
+--- PASS: TestPGBatchStatements (0.06s)
+=== RUN   TestPGBatchRejectMismatch
+=== RUN   TestPGBatchRejectMismatch/duplicate_preview
+=== RUN   TestPGBatchRejectMismatch/missing_key
+=== RUN   TestPGBatchRejectMismatch/missing_row
+=== RUN   TestPGBatchRejectMismatch/unexpected_value
+=== RUN   TestPGBatchRejectMismatch/wrong_returned_key
+=== RUN   TestPGBatchRejectMismatch/extra_row
+=== RUN   TestPGBatchRejectMismatch/duplicate_replacing_missing
+--- PASS: TestPGBatchRejectMismatch (0.32s)
+    --- PASS: TestPGBatchRejectMismatch/duplicate_preview (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/missing_key (0.03s)
+    --- PASS: TestPGBatchRejectMismatch/missing_row (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/unexpected_value (0.04s)
+    --- PASS: TestPGBatchRejectMismatch/wrong_returned_key (0.06s)
+    --- PASS: TestPGBatchRejectMismatch/extra_row (0.05s)
+    --- PASS: TestPGBatchRejectMismatch/duplicate_replacing_missing (0.05s)
+=== RUN   TestPGBatchCompositePrecision
+--- PASS: TestPGBatchCompositePrecision (0.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	1.920s

@@ -1,0 +1,19 @@
+Before: Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/verify-scope-test.py", line 32, in <module>
+38 business tables; 7 archives; no replay_pack
+    check(toc)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/verify-scope-test.py", line 31, in <lambda>
+    check=lambda data:t.check_toc(data,db,names,p.get(db,[]))
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/targets-02.py", line 177, in check_toc
+    require(all(ids.get(x["schema"] + "." + x["table"]) == x["oid"]
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/backup-console.py", line 83, in require
+    raise Refused(reason)
+backup_console.Refused: archive table identity changed
+After: 38 business tables; 7 archives; no replay_pack
+PASS all 7 TOCs; reject extra table, omitted data, wrong OID, missing sequence values
+2026-12-30T22:31:38+08:00
+backup-console.py: OK
+plan.json: OK
+targets-02.py: OK
+Diagnostic only. No completion marker, not eligible for launch. {'batch': 'targets-sql-b95e7d9-dd67624-01', 'archive_digest': 'b72b039d036d4efe552d7bab953234963d2e2afe55cbb4346f75d59f3b5e77e1', 'databases': 7, 'business_tables': 38, 'verified': True, 'snapshot': 'per-database', 'restore_performed': False}
+2026-12-30T22:32:01+08:00

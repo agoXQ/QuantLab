@@ -1,0 +1,10 @@
+test_limits_unchanged (scripts.test_pressure.PressureComparison) ... ok
+test_missing_clock_is_not_a_pass (scripts.test_pressure.PressureComparison) ... ok
+test_rejects_different_start_times (scripts.test_pressure.PressureComparison) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+all modules verified
+vet passed

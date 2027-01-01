@@ -1,0 +1,63 @@
+2026-12-29T15:10:59+08:00
+/var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01
+b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55  index.html
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  /etc/nginx/conf.d/quantlab-mcp.conf
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /proc/3807076/exe
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /proc/3630698/exe
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+71b5900bb8d8d269a2763aa83fd4da3092dc05155a3e30aaac73c1c06eceed6b  /opt/quantlab/deploy/production/compose.db-monitor.yaml
+64bf7a2a6acce43d5796b0271a6a372b7f5c9174dab8bd4aac6a7375a6985686  /opt/quantlab/logging/compose.db-monitor.yaml
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55  -
+health 200
+SQL-related backup entries in designated locations 0
+/etc/quantlab/sql-console absent
+/etc/quantlab/gateway.env absent
+/run/quantlab-sql absent
+Mounted on               Avail
+/                   9982025728
+/srv/quantlab-data 47178432512
+failed services 12
+Tue 2026-12-29 15:11:08 quantlab-backtests.timer
+Tue 2026-12-29 15:12:00 quantlab-alert-freshness.timer
+Tue 2026-12-29 15:15:00 quantlab-market-breadth.timer
+Tue 2026-12-29 15:15:00 quantlab-observability-snapshot.timer
+Tue 2026-12-29 20:32:57 quantlab-market-sync.timer
+Tue 2026-12-29 20:45:00 quantlab-market-backfill.timer
+Tue 2026-12-29 21:41:19 quantlab-verified.timer
+Tue 2026-12-29 23:01:42 quantlab-external-factors.timer
+Tue 2026-12-29 23:15:00 quantlab-chart-daily.timer
+Wed 2026-12-30 00:10:00 quantlab-chart-history.timer
+Wed 2026-12-30 01:15:00 quantlab-market-history.timer
+Wed 2026-12-30 15:00:00 quantlab-chart-repair.timer
+Sun 2027-01-03 20:00:33 quantlab-external-securities.timer
+primary/tls/invalid-hba/control-db|t|off|0|0
+business db count|11
+2026-12-29T15:11:03+08:00
+2026-12-29T15:11:03+08:00
+verified 113/113, no symlinks
+1004
+a9751d97df4d09485588366afbf292cdfb4e05027d80de94a25e21e052ed58c6  -
+active
+active
+active
+active
+quantlab-chart-daily.service
+quantlab-chart-history.service
+quantlab-chart-repair.service
+quantlab-formula-v2-cutover-12ac23bc-r2.service
+quantlab-formula-v2-cutover-12ac23bc.service
+quantlab-maintain@factors.service
+quantlab-maintain@securities-L.service
+quantlab-market-backfill.service
+quantlab-market-history.service
+quantlab-verified.service
+quantlab-year-cyq-1215-a.service
+quantlab-year-member-1215.service
+2026-12-29T15:11:04+08:00

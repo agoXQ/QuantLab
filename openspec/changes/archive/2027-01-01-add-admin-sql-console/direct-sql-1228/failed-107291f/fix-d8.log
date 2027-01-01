@@ -1,0 +1,129 @@
+go test -v -overlay=/private/tmp/ql-direct-recheck-1228/logs/fix-d8.json -count=1 -run ^TestD8 ./internal/console
+=== RUN   TestD8Expiry
+=== RUN   TestD8Expiry/preview/delta-us=-1
+    d8-boundaries_test.go:124: session=900s preview=60s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/preview/delta-us=0
+    d8-boundaries_test.go:124: session=900s preview=60s delta=0 us HTTP=409 applied=0
+=== RUN   TestD8Expiry/preview/delta-us=1
+    d8-boundaries_test.go:124: session=900s preview=60s delta=1 us HTTP=409 applied=0
+=== RUN   TestD8Expiry/workspace/delta-us=-1
+    d8-boundaries_test.go:124: session=900s preview=20s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/workspace/delta-us=0
+    d8-boundaries_test.go:124: session=900s preview=20s delta=0 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/workspace/delta-us=1
+    d8-boundaries_test.go:124: session=900s preview=20s delta=1 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/token/delta-us=-1
+    d8-boundaries_test.go:124: session=30s preview=30s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/token/delta-us=0
+    d8-boundaries_test.go:124: session=30s preview=30s delta=0 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/token/delta-us=1
+    d8-boundaries_test.go:124: session=30s preview=30s delta=1 us HTTP=403 applied=0
+--- PASS: TestD8Expiry (8.43s)
+    --- PASS: TestD8Expiry/preview/delta-us=-1 (1.79s)
+    --- PASS: TestD8Expiry/preview/delta-us=0 (0.56s)
+    --- PASS: TestD8Expiry/preview/delta-us=1 (0.74s)
+    --- PASS: TestD8Expiry/workspace/delta-us=-1 (1.26s)
+    --- PASS: TestD8Expiry/workspace/delta-us=0 (0.75s)
+    --- PASS: TestD8Expiry/workspace/delta-us=1 (0.76s)
+    --- PASS: TestD8Expiry/token/delta-us=-1 (1.03s)
+    --- PASS: TestD8Expiry/token/delta-us=0 (0.76s)
+    --- PASS: TestD8Expiry/token/delta-us=1 (0.77s)
+=== RUN   TestD8InputBytes
+=== RUN   TestD8InputBytes/sql/delta=-1
+    d8-boundaries_test.go:157: body=16411 SQL=16383 SQL-runes=4718 HTTP=200
+=== RUN   TestD8InputBytes/sql/delta=0
+    d8-boundaries_test.go:157: body=16412 SQL=16384 SQL-runes=4719 HTTP=200
+=== RUN   TestD8InputBytes/sql/delta=1
+    d8-boundaries_test.go:157: body=16413 SQL=16385 SQL-runes=4720 HTTP=413
+=== RUN   TestD8InputBytes/body/delta=-1
+    d8-boundaries_test.go:157: body=131071 SQL=16383 SQL-runes=4718 HTTP=200
+=== RUN   TestD8InputBytes/body/delta=0
+    d8-boundaries_test.go:157: body=131072 SQL=16384 SQL-runes=4719 HTTP=200
+=== RUN   TestD8InputBytes/body/delta=1
+    d8-boundaries_test.go:157: body=131073 SQL=16384 SQL-runes=4719 HTTP=413
+--- PASS: TestD8InputBytes (0.87s)
+    --- PASS: TestD8InputBytes/sql/delta=-1 (0.06s)
+    --- PASS: TestD8InputBytes/sql/delta=0 (0.03s)
+    --- PASS: TestD8InputBytes/sql/delta=1 (0.00s)
+    --- PASS: TestD8InputBytes/body/delta=-1 (0.03s)
+    --- PASS: TestD8InputBytes/body/delta=0 (0.03s)
+    --- PASS: TestD8InputBytes/body/delta=1 (0.00s)
+=== RUN   TestD8Tree
+=== RUN   TestD8Tree/nodes/delta=-1
+    d8-boundaries_test.go:244: bytes=2030 nodes=1999 depth=7 parenthesis-pairs=1 accepted=true
+=== RUN   TestD8Tree/nodes/delta=0
+    d8-boundaries_test.go:244: bytes=2027 nodes=2000 depth=7 parenthesis-pairs=1 accepted=true
+=== RUN   TestD8Tree/nodes/delta=1
+    d8-boundaries_test.go:244: bytes=2032 nodes=2001 depth=7 parenthesis-pairs=1 accepted=false
+=== RUN   TestD8Tree/depth/delta=-1
+    d8-boundaries_test.go:244: bytes=324 nodes=188 depth=31 parenthesis-pairs=25 accepted=true
+=== RUN   TestD8Tree/depth/delta=0
+    d8-boundaries_test.go:244: bytes=335 nodes=195 depth=32 parenthesis-pairs=26 accepted=true
+=== RUN   TestD8Tree/depth/delta=1
+    d8-boundaries_test.go:244: bytes=347 nodes=202 depth=33 parenthesis-pairs=27 accepted=false
+=== RUN   TestD8Tree/parentheses/delta=-1
+    d8-boundaries_test.go:244: bytes=98 nodes=13 depth=6 parenthesis-pairs=31 accepted=true
+=== RUN   TestD8Tree/parentheses/delta=0
+    d8-boundaries_test.go:244: bytes=100 nodes=13 depth=6 parenthesis-pairs=32 accepted=true
+=== RUN   TestD8Tree/parentheses/delta=1
+    d8-boundaries_test.go:244: bytes=102 nodes=13 depth=6 parenthesis-pairs=33 accepted=false
+--- PASS: TestD8Tree (0.05s)
+    --- PASS: TestD8Tree/nodes/delta=-1 (0.01s)
+    --- PASS: TestD8Tree/nodes/delta=0 (0.01s)
+    --- PASS: TestD8Tree/nodes/delta=1 (0.01s)
+    --- PASS: TestD8Tree/depth/delta=-1 (0.00s)
+    --- PASS: TestD8Tree/depth/delta=0 (0.00s)
+    --- PASS: TestD8Tree/depth/delta=1 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=-1 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=0 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=1 (0.00s)
+=== RUN   TestD8ResponseWriter
+=== RUN   TestD8ResponseWriter/delta=-1
+    d8-boundaries_test.go:272: proposed bytes=2097151 actual=2097151 HTTP=200
+=== RUN   TestD8ResponseWriter/delta=0
+    d8-boundaries_test.go:272: proposed bytes=2097152 actual=2097152 HTTP=200
+=== RUN   TestD8ResponseWriter/delta=1
+    d8-boundaries_test.go:272: proposed bytes=2097153 actual=137 HTTP=413
+--- PASS: TestD8ResponseWriter (0.05s)
+    --- PASS: TestD8ResponseWriter/delta=-1 (0.02s)
+    --- PASS: TestD8ResponseWriter/delta=0 (0.02s)
+    --- PASS: TestD8ResponseWriter/delta=1 (0.01s)
+=== RUN   TestD8ResponsePG
+=== RUN   TestD8ResponsePG/preview
+=== RUN   TestD8ResponsePG/preview/delta=-1024
+    d8-boundaries_test.go:315: wire-size interval=[2096128,2096128] bytes actual=2096128 HTTP=200
+=== RUN   TestD8ResponsePG/preview/delta=-1
+    d8-boundaries_test.go:315: wire-size interval=[2097151,2097151] bytes actual=2097151 HTTP=200
+=== RUN   TestD8ResponsePG/preview/delta=0
+    d8-boundaries_test.go:315: wire-size interval=[2097152,2097152] bytes actual=2097152 HTTP=200
+=== RUN   TestD8ResponsePG/preview/delta=1
+    d8-boundaries_test.go:315: wire-size interval=[2097153,2097153] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/preview/delta=2048
+    d8-boundaries_test.go:315: wire-size interval=[2099200,2099200] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/preview/escape-expansion
+=== RUN   TestD8ResponsePG/query
+=== RUN   TestD8ResponsePG/query/delta=-1024
+    d8-boundaries_test.go:315: wire-size interval=[2096128,2096131] bytes actual=2096130 HTTP=200
+=== RUN   TestD8ResponsePG/query/delta=-64
+    d8-boundaries_test.go:315: wire-size interval=[2097088,2097091] bytes actual=2097089 HTTP=200
+=== RUN   TestD8ResponsePG/query/delta=1
+    d8-boundaries_test.go:315: wire-size interval=[2097153,2097156] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/query/delta=2048
+    d8-boundaries_test.go:315: wire-size interval=[2099200,2099203] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/query/escape-expansion
+--- PASS: TestD8ResponsePG (3.47s)
+    --- PASS: TestD8ResponsePG/preview (1.77s)
+        --- PASS: TestD8ResponsePG/preview/delta=-1024 (0.70s)
+        --- PASS: TestD8ResponsePG/preview/delta=-1 (0.25s)
+        --- PASS: TestD8ResponsePG/preview/delta=0 (0.37s)
+        --- PASS: TestD8ResponsePG/preview/delta=1 (0.14s)
+        --- PASS: TestD8ResponsePG/preview/delta=2048 (0.09s)
+        --- PASS: TestD8ResponsePG/preview/escape-expansion (0.06s)
+    --- PASS: TestD8ResponsePG/query (0.87s)
+        --- PASS: TestD8ResponsePG/query/delta=-1024 (0.25s)
+        --- PASS: TestD8ResponsePG/query/delta=-64 (0.17s)
+        --- PASS: TestD8ResponsePG/query/delta=1 (0.19s)
+        --- PASS: TestD8ResponsePG/query/delta=2048 (0.16s)
+        --- PASS: TestD8ResponsePG/query/escape-expansion (0.08s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	13.507s

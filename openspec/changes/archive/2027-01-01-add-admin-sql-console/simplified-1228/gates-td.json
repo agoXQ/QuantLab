@@ -1,0 +1,64 @@
+[
+  {
+    "repo": "QuantLab",
+    "observedBase": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "previousCandidate": "4dda0fbfeddbdec5a9649ad304122d48c5b3387a",
+    "td": {
+      "exit": 0,
+      "allowed": true,
+      "missing": [],
+      "scope": "4590a0766cdddc6944221d5592b6da70735c5801d39b6317039e1f4cc2f74ceb"
+    },
+    "coding": {
+      "exit": 3,
+      "allowed": false,
+      "missing": [
+        "coding"
+      ],
+      "scope": "595253ed10ecbd3f510ac4ab6850d23726c74e2e23fcb0f29135971be6b3d66b"
+    },
+    "prepare-release": {
+      "exit": 3,
+      "allowed": false,
+      "missing": [
+        "coding",
+        "TDD 6.1",
+        "TDD 6.2",
+        "required checks",
+        "prepare-release"
+      ],
+      "scope": "f2d4ea22b18ab3b421117dc093868e7eebaff42c096ec4df9ed83cb53150c4bc"
+    }
+  },
+  {
+    "repo": "QuantLab-FE",
+    "observedBase": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "previousCandidate": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+    "td": {
+      "exit": 0,
+      "allowed": true,
+      "missing": [],
+      "scope": "4590a0766cdddc6944221d5592b6da70735c5801d39b6317039e1f4cc2f74ceb"
+    },
+    "coding": {
+      "exit": 3,
+      "allowed": false,
+      "missing": [
+        "coding"
+      ],
+      "scope": "595253ed10ecbd3f510ac4ab6850d23726c74e2e23fcb0f29135971be6b3d66b"
+    },
+    "prepare-release": {
+      "exit": 3,
+      "allowed": false,
+      "missing": [
+        "coding",
+        "TDD 6.1",
+        "TDD 6.2",
+        "required checks",
+        "prepare-release"
+      ],
+      "scope": "e9f33d8208eeb09254fd247869243249b1bc76dc1048976505a4eb1f8c8db54e"
+    }
+  }
+]

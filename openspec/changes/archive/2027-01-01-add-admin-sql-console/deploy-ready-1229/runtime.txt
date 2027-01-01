@@ -1,0 +1,29 @@
+2026-12-29T13:53:04+08:00
+passwd 10001 unused
+passwd 10003 unused
+group 10001 unused
+group 10010 unused
+NRestarts=0
+User=quantlab
+ActiveState=active
+/quantlab-production-postgresql-1 sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 true restarts=0
+/quantlab-logging-db-monitor-1 sha256:7eb4f1db63453ae9ce36676116f9d8e55f8ca157f5e991d63f7fb697538a7c95 true restarts=0
+/quantlab-logging-db-collector-1 sha256:7eb4f1db63453ae9ce36676116f9d8e55f8ca157f5e991d63f7fb697538a7c95 true restarts=0
+/quantlab-logging-ops-query-1 sha256:24543a89e290c480c616687b30ba081cac759a95f1d46cec211be2f88b88173e true restarts=0
+sql network count 0
+matching recent rollback or SQL backup metadata count 0
+ID 1 existing / active|1|1
+dedicated SQL roles|0
+PG|160016|off|monitor|TLSv1.2
+ssl|sighup|f
+ssl_cert_file|sighup|f
+ssl_key_file|sighup|f
+ssl_min_protocol_version|sighup|f
+/ 200 text/html
+/trainings 200 text/html
+/strategies 200 text/html
+/backtests 200 text/html
+/admin/monitor 200 text/html
+/admin/sql 200 text/html
+/healthz 200 application/json; charset=utf-8
+2026-12-29T13:53:04+08:00

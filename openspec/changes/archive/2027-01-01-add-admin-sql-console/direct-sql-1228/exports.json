@@ -1,0 +1,50 @@
+{
+  "refs": [
+    {
+      "i": 0,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=d4f9c9fb04e15a0bacb4db539bf1b6b84544830f reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 1,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    },
+    {
+      "i": 2,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=d4f9c9fb04e15a0bacb4db539bf1b6b84544830f reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 3,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    }
+  ],
+  "test": {
+    "commit": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+    "tree": "9e737589523fa33ee2fea4ecf8bdf2e31c1262aa",
+    "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-final-1229-0006/QuantLab-add-admin-sql-console-d4f9c9f-test-18",
+    "run": 18,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  },
+  "build": {
+    "commit": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+    "tree": "9e737589523fa33ee2fea4ecf8bdf2e31c1262aa",
+    "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-final-1229-0006/QuantLab-add-admin-sql-console-d4f9c9f-build-19",
+    "run": 19,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  }
+}

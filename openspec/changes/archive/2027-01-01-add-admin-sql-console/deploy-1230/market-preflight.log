@@ -1,0 +1,8 @@
+2026-12-30T22:06:19+08:00
+locks-held
+2fd706b70d7eefd7b1fd3048d1e86ebdbe4f9610306b5dd7ccbb46c63d971ecf  -
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 39049281536 31679422464  56% /
+/dev/vdb       84358815744 58999787520 21047283712  74% /srv/quantlab-data
+{"action": "preflight", "authenticated_readback": false, "baseline_digest": "4f9650ccedf976a642667158738f8d84da2a9c98657d0c05719300f93772b68d", "batch": "sql-b95e7d9-dd67624-01", "business_data": false, "checked_locks": true, "live_comparison": false, "members": 1528, "ready_for_backup": true, "restore_performed": false, "source": "904c19f7ebf3915a8f1e44884301476c7650907774c0b51f422c9e1b16d9ee60"}
+2026-12-30T22:06:28+08:00

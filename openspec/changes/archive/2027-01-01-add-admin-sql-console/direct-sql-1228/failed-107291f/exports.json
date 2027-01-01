@@ -1,0 +1,50 @@
+{
+  "refs": [
+    {
+      "i": 0,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=107291fa1c62967ca0134b189e5db3361d8bfb6f reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 1,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    },
+    {
+      "i": 2,
+      "exit": 0,
+      "body": "old=498467d7edb52282bb6ed084ab928792ad576554 dev=498467d7edb52282bb6ed084ab928792ad576554 candidate=107291fa1c62967ca0134b189e5db3361d8bfb6f reviewed=498467d7edb52282bb6ed084ab928792ad576554\n"
+    },
+    {
+      "i": 3,
+      "exit": 0,
+      "body": "old=0db737b347b1c0406b416780186a6b2e79389b20 dev=0db737b347b1c0406b416780186a6b2e79389b20 candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=0db737b347b1c0406b416780186a6b2e79389b20\n"
+    }
+  ],
+  "test": {
+    "commit": "107291fa1c62967ca0134b189e5db3361d8bfb6f",
+    "tree": "f083b019bd5c27b0dd36b476229c59449ecd8d9f",
+    "digest": "de313d486157209f447b904e30a845fe812b5916dca550c03032531556eb52c7",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-recheck-1228/QuantLab-add-admin-sql-console-107291f-test-16",
+    "run": 16,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  },
+  "build": {
+    "commit": "107291fa1c62967ca0134b189e5db3361d8bfb6f",
+    "tree": "f083b019bd5c27b0dd36b476229c59449ecd8d9f",
+    "digest": "de313d486157209f447b904e30a845fe812b5916dca550c03032531556eb52c7",
+    "generation": 3,
+    "path": "/private/tmp/ql-direct-recheck-1228/QuantLab-add-admin-sql-console-107291f-build-17",
+    "run": 17,
+    "effective": {
+      "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+      "release": "v1.0.0",
+      "profile": "retained-v1"
+    }
+  }
+}

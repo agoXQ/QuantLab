@@ -1,0 +1,17 @@
+go test -v -tags browser -count=1 -run ^TestBrowser(Executor|Direct)PG$ ./internal/console
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 16.879625ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (2.56s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+    browser_test.go:57: write lock window 19.038167ms
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:84: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (1.89s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	4.971s

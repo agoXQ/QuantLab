@@ -1,0 +1,9 @@
+round-1-slot-1-off: p95 +0.00%, TPS drop +0.0000%, PASS
+round-1-slot-2-read: p95 -1.43%, TPS drop +0.0234%, PASS
+errors 0 console errors 0 max lock ms 96.422625
+round-1-slot-3-write: p95 -0.70%, TPS drop +0.0334%, PASS
+round-2-slot-1-read: p95 -0.57%, TPS drop +0.0535%, PASS
+errors 2 console errors 1 max lock ms 862.642917
+round-2-slot-2-write: p95 -2.40%, TPS drop +0.1906%, FAIL
+round-2-slot-3-off: p95 +0.00%, TPS drop +0.0000%, PASS
+Outside D8 budget: round-2-slot-2-write, incomplete run

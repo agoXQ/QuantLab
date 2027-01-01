@@ -1,0 +1,66 @@
+{
+  "logsSha256": "b94bc8c8df2692f472a125894b6da6f2b610215eb7dec92675c9724e9c57c377",
+  "labs": {
+    "verify-drafts": {
+      "finished": "2027-01-01T06:45:25.572149+00:00",
+      "log": "verify-drafts.log",
+      "sha256": "0090b99006a43ae6933e9ac06a5a149460028d7bc0ad403bde6af24aae2c2979"
+    },
+    "cold-start-lab": {
+      "finished": "2027-01-01T06:45:31.005754+00:00",
+      "log": "cold-start-lab.log",
+      "sha256": "d1c40efaf6a2d60e811e288e13bea697c78980920e19f58e0d0a62d392bc5e6a"
+    },
+    "gateway-lab": {
+      "finished": "2027-01-01T06:45:31.715096+00:00",
+      "log": "gateway-lab.log",
+      "sha256": "16d9cb167a14db02f5e05d3d567f2b5770033512e26e8517d2896375c3577e73"
+    },
+    "direct-lab": {
+      "finished": "2027-01-01T06:46:10.110547+00:00",
+      "log": "direct-lab.log",
+      "sha256": "07b67b54bc8b513c7c8ccb2fe4da5d4215d5e08205698a169fca9689b2556891"
+    },
+    "pg-lab": {
+      "finished": "2027-01-01T06:46:30.071047+00:00",
+      "log": "pg-lab.log",
+      "sha256": "8306325c8296b00c1093520a5fbdc301805c383d48f07b9d834558506e8f483b"
+    }
+  },
+  "packages": [
+    "fb9545cceb478f76d8ea2d8d857e13962c3a51f4876b8820d879400336c13dfd  quantlab-sql-0b46dae-linux-amd64.tar.gz",
+    "60273ce0f71ba26d19898a34de4312ae3c26d912c66b26db3d852db16b55ef72  web.tar.gz"
+  ],
+  "skips": [
+    "TestBreadthBrowser",
+    "TestChartWindowHTTP",
+    "TestCommunityReactionsHTTP",
+    "TestCommunityReactionsBrowser",
+    "TestForwardHTTP",
+    "TestFundRankingsBrowser",
+    "TestPatternHTTPFixture",
+    "TestSidebarDirectoryIntegration",
+    "TestPostgres_UserCRUD",
+    "TestPostgres_FollowFlow"
+  ],
+  "regressions": {
+    "live": {
+      "sidebar": 16,
+      "service": 39,
+      "adjacent": 2,
+      "vet_packages": 8,
+      "http_probes": 26,
+      "stock-browser": 73
+    },
+    "current": {
+      "stock-unit": 29,
+      "strategy-entry": 7,
+      "market-browser": 46,
+      "navigation": 9,
+      "loading": 14,
+      "screen-feedback": 12,
+      "second-feedback": 34
+    }
+  },
+  "stress": "waived by user"
+}

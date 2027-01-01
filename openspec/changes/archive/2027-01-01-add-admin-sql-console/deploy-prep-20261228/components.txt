@@ -1,0 +1,97 @@
+2026-12-28T22:15:23+08:00
+VM-0-11-ubuntu
+x86_64
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+/var/www/quantlab/releases/dbmon-e8a86ea-ba9bc15-01
+b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55  /var/www/quantlab/current/index.html
+quantlab@gateway.service 3807076 active
+/opt/quantlab/bin/gateway
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /proc/3807076/exe
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /opt/quantlab/bin/gateway
+quantlab@user.service 3630698 active
+/opt/quantlab/bin/user
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /proc/3630698/exe
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+quantlab@backtest.service 4014528 active
+/opt/quantlab/bin/backtest
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+quantlab-mcp.service 4014841 active
+/opt/quantlab/bin/mcp
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  /etc/nginx/conf.d/quantlab-mcp.conf
+quantlab-alert-freshness.service loaded inactive dead
+quantlab-backtests.service loaded inactive dead
+* quantlab-chart-daily.service loaded failed
+quantlab-chart-history.service loaded inactive dead
+quantlab-chart-repair.service loaded inactive dead
+quantlab-external@factors.service loaded inactive dead
+quantlab-external@securities.service loaded inactive dead
+* quantlab-formula-v2-cutover-12ac23bc-r2.service loaded failed
+* quantlab-formula-v2-cutover-12ac23bc.service loaded failed
+* quantlab-maintain@factors.service loaded failed
+* quantlab-maintain@securities-L.service loaded failed
+* quantlab-market-backfill.service loaded failed
+quantlab-market-breadth.service loaded inactive dead
+* quantlab-market-history.service loaded failed
+quantlab-market-sync.service loaded inactive dead
+quantlab-mcp.service loaded active running
+quantlab-observability-snapshot.service loaded inactive dead
+* quantlab-verified.service loaded failed
+* quantlab-year-cyq-1215-a.service loaded failed
+* quantlab-year-member-1215.service loaded failed
+quantlab@backtest.service loaded active running
+quantlab@billing.service loaded active running
+quantlab@community.service loaded active running
+quantlab@formula.service loaded active running
+quantlab@gateway.service loaded active running
+quantlab@market.service loaded active running
+quantlab@notification.service loaded active running
+quantlab@portfolio.service loaded active running
+quantlab@ranking.service loaded active running
+quantlab@strategy.service loaded active running
+quantlab@training.service loaded active running
+quantlab@user.service loaded active running
+13
+quantlab-logging-grafana-1 grafana/grafana:13.4.0 Up 8 hours
+quantlab-logging-ops-query-1 scratch-local/quantlab-ops:e8a86ea Up 8 hours
+quantlab-logging-db-monitor-1 quantlab-db-monitor:e8a86ea Up 8 hours
+quantlab-logging-db-collector-1 quantlab-db-monitor:e8a86ea Up 8 hours
+quantlab-production-postgresql-1 quantlab-postgres-monitor:e8a86ea Up 8 hours (healthy)
+quantlab-logging-backtest-window-1 python:3.13-alpine Up 7 days
+quantlab-logging-prometheus-1 prom/prometheus:v3.13.7 Up 2 weeks
+quantlab-logging-node-exporter-1 prom/node-exporter:v1.13.1 Up 2 weeks
+quantlab-logging-feishu-1 python:3.13-alpine Up 2 weeks
+quantlab-logging-alloy-1 grafana/alloy:v1.22.0 Up 2 weeks
+quantlab-logging-loki-1 grafana/loki:3.7.0 Up 2 weeks
+quantlab-production-redis-1 redis:7-alpine Up 6 weeks (healthy)
+quantlab-production-etcd-1 quay.io/coreos/etcd:v3.5.14 Up 6 weeks (healthy)
+Mounted on               Avail
+/                   9641553920
+/srv/quantlab-data 47178432512
+/                   9641553920
+MemAvailable:    1488516 kB
+SwapTotal:       4194300 kB
+SwapFree:        3557348 kB
+/opt/quantlab/backups/bt-3172430-20261228-02 root root 700 directory
+/opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01 root root 700 directory
+/run/quantlab-install.lock root root 600 regular empty file
+/run/quantlab-ops UNKNOWN quantlab-ops 750 directory
+/run/quantlab-release.lock root root 644 regular empty file
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+f5996c205cd4e01c91f356edb1b5826d5ea131b42f3254f6d594b840b1638c94  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/old.sha256
+NRestarts=0
+User=quantlab
+Group=quantlab
+SupplementaryGroups=quantlab-ops
+FragmentPath=/etc/systemd/system/quantlab@.service
+QUANTLAB_GRAFANA_ENABLED True
+QUANTLAB_OPS_ORIGIN True
+MCP_CONTROL_CA True
+owner-mode 0 998 0o640
+MCP_CONTROL_CERT True
+owner-mode 0 998 0o640
+MCP_CONTROL_KEY True
+owner-mode 0 998 0o640
+/opt/quantlab/config/gateway.yaml 998 998 600

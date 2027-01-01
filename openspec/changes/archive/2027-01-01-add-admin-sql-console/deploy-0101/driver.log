@@ -1,0 +1,7 @@
+PASS manifest, config, architecture, os, user, entrypoint, layer identity and 7 negative tests
+38 business tables; 7 archives; no replay_pack
+PASS all 7 TOCs; reject extra table, omitted data, wrong OID, missing sequence values
+PASS 14 file digests, pinned modules, backup assembly, real backend and web packages, three config epochs
+PASS simulated shell sequence success pending 0 rc 0
+PASS simulated shell sequence open pending 0 rc 1
+PASS simulated shell sequence open pending 1 rc 33

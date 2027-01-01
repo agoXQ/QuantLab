@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "change": "add-admin-sql-console",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "用户确认 PRD v1 和离线原型「这个原型可以，确认需求，进入技术设计阶段吧。」",
+      "scope": "a99f7165feb06007df73a58080d76212a4612aed22c6899b945eddf974e2393f"
+    },
+    {
+      "action": "coding",
+      "date": "2026-12-28",
+      "status": "approved",
+      "reference": "TD v1 用户「确认技术方案、开发任务和开发基线，进入 Coding 阶段吧。」",
+      "scope": "a91dcf04bb2fa462ad20923d52e874e675ba7b63ec228d8ae4df3dc6abe851f8"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "1.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.3 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项 与 Test 第二轮响应体边界修复"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项 与 Test 第二轮响应体边界修复"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项与原候选正式测试回归修复"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项与原候选正式测试回归修复"
+    },
+    "4.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.1 项"
+    },
+    "4.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.2 项"
+    },
+    "4.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 4.3 项"
+    },
+    "5.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 5.1 项"
+    },
+    "5.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "failed",
+      "evidence": "coding.md 5.2 与 Test 三轮性能回归，test-report.md D8 和 test-evidence/pressure-linux.json"
+    }
+  },
+  "checks": {
+    "AC-01": "pass",
+    "AC-02": "pass",
+    "AC-03": "pass",
+    "AC-04": "pass",
+    "AC-05": "pass",
+    "AC-06": "pass",
+    "AC-07": "pass",
+    "pressureRecovery": "pass",
+    "responseBytes": "pass",
+    "gateway": "pass",
+    "browser": "pass",
+    "race": "pass",
+    "artifacts": "pass",
+    "D8": "failed"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "commit": "a4b37363ee90a7d32d131b4848c95bb69db61c65",
+      "testRun": 6,
+      "buildRun": 7,
+      "testCommand": "sh ../logs/final-be-test.sh && python3 -B ../logs/final-be-verify.py && cd app/sqlconsole && sh \"$LOGS/final-console.sh\" && python3 -B scripts/pressure.py \"$QA/linux-a4b3736\"",
+      "buildCommand": "sh ../logs/final-be-build.sh && python3 -B ../logs/final-be-package.py",
+      "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+      "result": "failed",
+      "file": "dist/quantlab-sql-a4b3736-linux-amd64.tar.gz",
+      "artifact": "c896198ed71c262e7e5d2ffb768831d07c5f917b14881d15a6cae2f246d1b1ce"
+    },
+    "QuantLab-FE": {
+      "commit": "c1922bc8d987130f995939c1caa9bfd0b813d6d3",
+      "testRun": 1,
+      "buildRun": 2,
+      "testCommand": "npm ci --offline --no-audit --no-fund && node_modules/.bin/tsc --noEmit && node scripts/sql-console.browser.mjs && SQL_TEST_DIST=1 node scripts/sql-console.browser.mjs && node scripts/ops.browser.mjs && node scripts/grafana.browser.mjs && node --test --test-name-pattern=\"admin finds a quota\" scripts/mcp.browser.mjs && node scripts/forward.browser.mjs --dist",
+      "buildCommand": "npm ci --offline --no-audit --no-fund && node_modules/.bin/tsc --noEmit && VITE_FORWARD_ENABLED=true node_modules/.bin/vite build && COPYFILE_DISABLE=1 tar -czf web.tar.gz -C dist .",
+      "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+      "result": "pass",
+      "file": "web.tar.gz",
+      "artifact": "cd69d5823cfc06f4fe1bbd1ab9ec639cc4f201cfa71c1a676816c842f62edaed"
+    }
+  }
+}

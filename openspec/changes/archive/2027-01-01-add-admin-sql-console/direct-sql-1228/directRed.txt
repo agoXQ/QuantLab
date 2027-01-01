@@ -1,0 +1,13 @@
+exit 1
+=== RUN   TestDirectIDAndMode
+    direct_test.go:58: direct database configuration without table rules was rejected: invalid console configuration
+--- FAIL: TestDirectIDAndMode (1.39s)
+=== RUN   TestDirectDiscovery
+    direct_test.go:76: direct database configuration without table rules was rejected: invalid console configuration
+--- FAIL: TestDirectDiscovery (0.82s)
+=== RUN   TestDirectNativeWrites
+    direct_test.go:104: direct database configuration without table rules was rejected: invalid console configuration
+--- FAIL: TestDirectNativeWrites (0.83s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	3.668s
+FAIL

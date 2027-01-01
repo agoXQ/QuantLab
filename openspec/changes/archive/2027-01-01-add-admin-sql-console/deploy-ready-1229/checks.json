@@ -1,0 +1,42 @@
+[
+  {
+    "repository": "QuantLab",
+    "action": "prepare-release",
+    "observedBase": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "exit": 0,
+    "missing": [],
+    "allowed": true,
+    "scope": "93e8ac2ab2b66588f8260df3016991019cc0fbf22dd4501a6e91f9ba446ff942"
+  },
+  {
+    "repository": "QuantLab",
+    "action": "production",
+    "observedBase": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "exit": 3,
+    "missing": [
+      "production"
+    ],
+    "allowed": false,
+    "scope": "247ec6ad0940d783be1d68977e027ac607f531b72db804b4e040d1f032c5b77f"
+  },
+  {
+    "repository": "QuantLab-FE",
+    "action": "prepare-release",
+    "observedBase": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "exit": 0,
+    "missing": [],
+    "allowed": true,
+    "scope": "11576d25a336f2a5e6e7279afe331bcd65204394cdc8e3ba686eaea04175c480"
+  },
+  {
+    "repository": "QuantLab-FE",
+    "action": "production",
+    "observedBase": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "exit": 3,
+    "missing": [
+      "production"
+    ],
+    "allowed": false,
+    "scope": "e1b88b6542bd39e2b59715b632e77c3512544c3f367a7d5e33c88791f86f0228"
+  }
+]

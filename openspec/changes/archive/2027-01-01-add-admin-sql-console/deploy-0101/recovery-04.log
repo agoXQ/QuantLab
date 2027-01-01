@@ -1,0 +1,60 @@
+2027-01-01T15:05:09+08:00
+/var/www/quantlab/releases/stock-directory-c436ac7a-6be5dbe3-01
+332d6f73dec9383763ce84e33f0cc2bc03b1dd9a10f466fbf4dfcb766caa09b0  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+640a4516c2d9398e328859e14ce7a5625baf70a5a74a2696216effee493b8a44  /opt/quantlab/bin/market
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+687abf9c622400af0e5c2f1bdab2fdf3c8f6411f6b050ac922ef2a77070e5c37  /var/www/quantlab/current/index.html
+active
+active
+active
+true 1
+Filesystem       1B-blocks        Used   Available Use% Mounted on
+/dev/vda2      73859022848 49200422912 21528281088  70% /
+64514 145656 700 0:0
+2026-12-30T22:36:00+08:00 cold
+2026-12-30T22:36:05+08:00 STOP line=11
+a6d2ef039bcf2a067f6108a7f913e9a29a3d3452a3f2102a2ffdc09630436f4c  /opt/quantlab/backups/targets-sql-b95e7d9-dd67624-03/index.enc
+roles|19|0
+pending|0
+revision|
+on|0|2026-12-28 06:07:57.951184+00
+long or blocked|1
+0
+healthy
+2027-01-01T15:03:05+08:00 ready
+2027-01-01T15:03:08+08:00 verify
+2027-01-01T15:03:13+08:00 checked
+2027-01-01T15:04:42+08:00 ready
+2027-01-01T15:04:45+08:00 cold
+2027-01-01T15:04:46+08:00 STOP line=13
+4dfc42b9cd0d2e209512d70c4d997c61bfff15c0d3c963a7d0de6234f2662ae7  /opt/quantlab/backups/targets-sql-0b46dae-da55eb1-04/index.enc
+dispatch|0
+previews|0
+workers|2|0|00:00:09.491278
+activity|quantlab_market_data|active|Client|1|00:01:25.705706
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS RPC services, MCP, nginx, health, dashboard
+PASS public web and deep links stock-directory-c436ac7a-6be5dbe3-01 4 687abf9c622400af0e5c2f1bdab2fdf3c8f6411f6b050ac922ef2a77070e5c37
+2027-01-01T15:05:12+08:00
+2027-01-01T15:05:27+08:00
+NEXT                        LEFT          LAST                        PASSED       UNIT                                  ACTIVATES
+Fri 2027-01-01 15:05:27 CST 310ms left    Fri 2027-01-01 15:05:12 CST 14s ago      quantlab-backtests.timer              quantlab-backtests.service
+Fri 2027-01-01 15:06:00 CST 32s left      Fri 2027-01-01 15:04:00 CST 1min 27s ago quantlab-alert-freshness.timer        quantlab-alert-freshness.service
+Fri 2027-01-01 15:10:00 CST 4min 32s left Fri 2027-01-01 15:05:01 CST 25s ago      quantlab-observability-snapshot.timer quantlab-observability-snapshot.service
+Fri 2027-01-01 15:15:00 CST 9min left     Fri 2027-01-01 15:00:01 CST 5min ago     quantlab-market-breadth.timer         quantlab-market-breadth.service
+Fri 2027-01-01 20:34:06 CST 5h 28min left Thu 2026-12-31 20:30:08 CST 18h ago      quantlab-market-sync.timer            quantlab-market-sync.service
+Fri 2027-01-01 20:45:00 CST 5h 39min left Thu 2026-12-31 20:45:01 CST 18h ago      quantlab-market-backfill.timer        quantlab-market-backfill.service
+Fri 2027-01-01 21:41:57 CST 6h left       Thu 2026-12-31 21:41:18 CST 17h ago      quantlab-verified.timer               quantlab-verified.service
+Fri 2027-01-01 23:00:17 CST 7h left       Thu 2026-12-31 23:00:36 CST 16h ago      quantlab-external-factors.timer       quantlab-external@factors.service
+Fri 2027-01-01 23:15:00 CST 8h left       Thu 2026-12-31 23:15:01 CST 15h ago      quantlab-chart-daily.timer            quantlab-chart-daily.service
+Sat 2027-01-02 00:10:00 CST 9h left       Fri 2027-01-01 00:10:01 CST 14h ago      quantlab-chart-history.timer          quantlab-chart-history.service
+Sat 2027-01-02 01:15:00 CST 10h left      Fri 2027-01-01 01:15:01 CST 13h ago      quantlab-market-history.timer         quantlab-market-history.service
+Sat 2027-01-02 06:20:00 CST 15h left      Fri 2027-01-01 06:20:01 CST 8h ago       quantlab-forward-calendar.timer       quantlab-forward-calendar.service
+Sat 2027-01-02 15:00:00 CST 23h left      Fri 2027-01-01 15:00:01 CST 5min ago     quantlab-chart-repair.timer           quantlab-chart-repair.service
+Sun 2027-01-03 20:00:59 CST 2 days left   Sun 2026-12-27 20:01:56 CST 4 days ago   quantlab-external-securities.timer    quantlab-external@securities.service
+
+14 timers listed.
+market             23:03:37
+2027-01-01T15:05:27+08:00

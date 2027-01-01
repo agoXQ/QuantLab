@@ -1,0 +1,5 @@
+2026-12-30T22:26:06+08:00
+locks-held
+{"action": "check", "batch": "sql-b95e7d9-dd67624-01", "scope": "bab26036ccabc69a0ddec817ad1b913d66d5fdebf438d0ca3035da565b9ad8d5", "ok": true, "write_databases": 6, "endpoint": "ql-sql-primary", "executor": "172.31.253.3"}
+{"batch": "sql-b95e7d9-dd67624-01", "archive": "b47977a991d3998f0d8a3e481176cce8dbe172932f3f1db3aca0e9501bc103fc", "manifest": "a359327ccb46f6b90b04afe286e5af06f65baa1cb3963d995595c6a02f257826", "verified": true, "initialized": ["ql_console_control", "quantlab_backtest", "quantlab_community", "quantlab_formula"], "unchanged_business_databases": 8, "no_login_roles": 19, "separate_edge_and_four_grant_checks_required": true}
+2026-12-30T22:26:17+08:00

@@ -1,0 +1,389 @@
+=== audit-green.log · SHA-256 1f5e87f6441ebe01f47d48bf7a130dff674788e89bdf48000cc0a9b478d2b9ac ===
+go test -v -count=1 -run ^Test(AuditRecoveryNeedsNewPreview|LostCommitReply|Race|Interrupted|SingleUse|Audit)$ ./internal/console
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.30s)
+=== RUN   TestRace
+--- PASS: TestRace (0.24s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (0.60s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.37s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.23s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (2.08s)
+    --- PASS: TestLostCommitReply/admission-rollback (0.25s)
+    --- PASS: TestLostCommitReply/admission-commit (0.22s)
+    --- PASS: TestLostCommitReply/target-rollback (0.48s)
+    --- PASS: TestLostCommitReply/target-commit (0.47s)
+    --- PASS: TestLostCommitReply/report-rollback (0.33s)
+    --- PASS: TestLostCommitReply/report-commit (0.34s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.14s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.59s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	4.408s
+
+=== audit-red.log · SHA-256 a6e3da8283668895298c965227f9151627fbde6e1cf492e9943d67c608baecde ===
+go test -v -count=1 -run ^TestAuditRecoveryNeedsNewPreview$ ./internal/console
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+    audit_recovery_test.go:47: old preview after audit interruption: HTTP 200, APPLIED=1, changed=true
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+    audit_recovery_test.go:47: old preview after audit interruption: HTTP 200, APPLIED=1, changed=true
+--- FAIL: TestAuditRecoveryNeedsNewPreview (0.74s)
+    --- FAIL: TestAuditRecoveryNeedsNewPreview/reconnect (0.38s)
+    --- FAIL: TestAuditRecoveryNeedsNewPreview/restart (0.37s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	1.191s
+FAIL
+
+=== bytes-green.log · SHA-256 0ed6fb0142316fc5e0beba829f7a4964f5dfdfcdf417ebe0e9b71f3904610044 ===
+go test -v -count=1 -run ^Test(ResponseByteLimit|Preview|Read|AuditRecoveryNeedsNewPreview)$ ./internal/console
+=== RUN   TestRead
+--- PASS: TestRead (0.62s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.63s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (1.04s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.51s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.52s)
+=== RUN   TestResponseByteLimit
+=== RUN   TestResponseByteLimit/query
+=== RUN   TestResponseByteLimit/preview
+--- PASS: TestResponseByteLimit (1.23s)
+    --- PASS: TestResponseByteLimit/query (0.58s)
+    --- PASS: TestResponseByteLimit/preview (0.65s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	3.953s
+
+=== bytes-red.log · SHA-256 7f7dd8de1945edab3d7c9482454f10e16f32830f4c1a909ce92c201f951c4b3a ===
+go test -v -count=1 -run ^TestResponseByteLimit$ ./internal/console
+=== RUN   TestResponseByteLimit
+=== RUN   TestResponseByteLimit/query
+    response_size_test.go:55: target 2097136 bytes: HTTP 413, delivered 137
+=== RUN   TestResponseByteLimit/preview
+    response_size_test.go:55: target 2097151 bytes: HTTP 413, delivered 137
+    response_size_test.go:55: target 2097152 bytes: HTTP 413, delivered 137
+    response_size_test.go:61: expected only the three admitted previews: got 1, err=<nil>
+--- FAIL: TestResponseByteLimit (1.44s)
+    --- FAIL: TestResponseByteLimit/query (0.87s)
+    --- FAIL: TestResponseByteLimit/preview (0.57s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	1.896s
+FAIL
+
+=== bytes-regression.log · SHA-256 d10937532350685873d82a8b76c4d097fe810bfcf2fdc463afb0df03b2ad4247 ===
+go test -v -race -count=1 ./...
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole	[no test files]
+=== RUN   TestRead
+--- PASS: TestRead (0.87s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.89s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.45s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (1.14s)
+=== RUN   TestRace
+--- PASS: TestRace (0.60s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (1.37s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.81s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.55s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (3.64s)
+    --- PASS: TestLostCommitReply/admission-rollback (1.05s)
+    --- PASS: TestLostCommitReply/admission-commit (0.56s)
+    --- PASS: TestLostCommitReply/target-rollback (0.67s)
+    --- PASS: TestLostCommitReply/target-commit (0.45s)
+    --- PASS: TestLostCommitReply/report-rollback (0.42s)
+    --- PASS: TestLostCommitReply/report-commit (0.50s)
+=== RUN   TestCapacity
+--- PASS: TestCapacity (0.30s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.35s)
+=== RUN   TestPolicyInput
+--- PASS: TestPolicyInput (0.29s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.35s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.37s)
+=== RUN   TestUntrustedReceiptTable
+--- PASS: TestUntrustedReceiptTable (0.23s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.32s)
+=== RUN   TestConflictAndRetryLimit
+--- PASS: TestConflictAndRetryLimit (0.64s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.43s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.22s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestSQLPressure
+    pressure_test.go:254: opt in with scripts/pressure.py
+--- SKIP: TestSQLPressure (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.95s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 101.409375ms, lock gone by 107.146541ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.49s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (0.39s)
+=== RUN   TestUnverifiedPrimary
+--- PASS: TestUnverifiedPrimary (0.30s)
+=== RUN   TestSerialPreview
+--- PASS: TestSerialPreview (0.40s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.95s)
+=== RUN   TestResponseByteLimit
+=== RUN   TestResponseByteLimit/query
+=== RUN   TestResponseByteLimit/preview
+--- PASS: TestResponseByteLimit (2.62s)
+    --- PASS: TestResponseByteLimit/query (1.42s)
+    --- PASS: TestResponseByteLimit/preview (1.20s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (0.57s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.43s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	21.580s
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.08s)
+=== RUN   TestPGApplyChecked
+--- PASS: TestPGApplyChecked (0.05s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.03s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestDeny
+--- PASS: TestDeny (0.00s)
+=== RUN   TestPGPreview
+--- PASS: TestPGPreview (0.10s)
+=== RUN   TestPGCheckInsertAndTypes
+--- PASS: TestPGCheckInsertAndTypes (0.04s)
+=== RUN   TestPGPreviewSize
+--- PASS: TestPGPreviewSize (0.10s)
+=== RUN   TestPGQuery
+--- PASS: TestPGQuery (0.07s)
+=== RUN   TestPGSize
+--- PASS: TestPGSize (0.23s)
+=== RUN   TestDepthAndSize
+--- PASS: TestDepthAndSize (0.02s)
+=== RUN   FuzzParse
+=== RUN   FuzzParse/seed#0
+=== RUN   FuzzParse/seed#1
+=== RUN   FuzzParse/seed#2
+=== RUN   FuzzParse/seed#3
+=== RUN   FuzzParse/seed#4
+--- PASS: FuzzParse (0.00s)
+    --- PASS: FuzzParse/seed#0 (0.00s)
+    --- PASS: FuzzParse/seed#1 (0.00s)
+    --- PASS: FuzzParse/seed#2 (0.00s)
+    --- PASS: FuzzParse/seed#3 (0.00s)
+    --- PASS: FuzzParse/seed#4 (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	2.254s
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]
+
+=== coding-recovery.log · SHA-256 ac5d96109537e2949b4843b2a4eda4f150004599b7df9f8e6ba1ca55064c2c55 ===
+go test -v -count=12 -run ^Test(PressureRecovery|CancelledReaderReleasesTable)$ ./internal/console
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.51s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 9.891ms, lock gone by 10.913375ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.45s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.42s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 2.256208ms, lock gone by 3.28ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.22s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.50s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 10.228375ms, lock gone by 11.136375ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.24s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.52s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 2.928875ms, lock gone by 4.228541ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.23s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.40s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 4.955334ms, lock gone by 5.793ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.33s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.44s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 2.208917ms, lock gone by 3.412542ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.32s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.41s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 7.342583ms, lock gone by 8.349625ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.23s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.65s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 10.697958ms, lock gone by 11.732958ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.24s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.52s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 3.20725ms, lock gone by 4.534375ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.43s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.59s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 11.976625ms, lock gone by 13.056791ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.31s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.54s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 6.484ms, lock gone by 7.415875ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.35s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.50s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 15.422541ms, lock gone by 16.306166ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.23s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	10.090s
+
+=== coding-regression.log · SHA-256 9ba7b1accc605ca49d3fc2ddf6c9c35b8b017a9b7abaf561ffa63f48b3573f9d ===
+go test -v -race -count=1 ./...
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole	[no test files]
+=== RUN   TestRead
+--- PASS: TestRead (0.67s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.59s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.30s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (0.81s)
+=== RUN   TestRace
+--- PASS: TestRace (0.40s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (0.79s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.49s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.30s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (2.53s)
+    --- PASS: TestLostCommitReply/admission-rollback (0.37s)
+    --- PASS: TestLostCommitReply/admission-commit (0.26s)
+    --- PASS: TestLostCommitReply/target-rollback (0.56s)
+    --- PASS: TestLostCommitReply/target-commit (0.49s)
+    --- PASS: TestLostCommitReply/report-rollback (0.43s)
+    --- PASS: TestLostCommitReply/report-commit (0.43s)
+=== RUN   TestCapacity
+--- PASS: TestCapacity (0.40s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.30s)
+=== RUN   TestPolicyInput
+--- PASS: TestPolicyInput (0.28s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.37s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.33s)
+=== RUN   TestUntrustedReceiptTable
+--- PASS: TestUntrustedReceiptTable (0.33s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.18s)
+=== RUN   TestConflictAndRetryLimit
+--- PASS: TestConflictAndRetryLimit (0.57s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.25s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.17s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestSQLPressure
+    pressure_test.go:254: opt in with scripts/pressure.py
+--- SKIP: TestSQLPressure (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.50s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 2.639ms, lock gone by 3.562625ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.46s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (0.35s)
+=== RUN   TestUnverifiedPrimary
+--- PASS: TestUnverifiedPrimary (0.31s)
+=== RUN   TestSerialPreview
+--- PASS: TestSerialPreview (0.41s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.61s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (0.52s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.39s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	14.327s
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.04s)
+=== RUN   TestPGApplyChecked
+--- PASS: TestPGApplyChecked (0.03s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.02s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestDeny
+--- PASS: TestDeny (0.00s)
+=== RUN   TestPGPreview
+--- PASS: TestPGPreview (0.04s)
+=== RUN   TestPGCheckInsertAndTypes
+--- PASS: TestPGCheckInsertAndTypes (0.02s)
+=== RUN   TestPGPreviewSize
+--- PASS: TestPGPreviewSize (0.07s)
+=== RUN   TestPGQuery
+--- PASS: TestPGQuery (0.04s)
+=== RUN   TestPGSize
+--- PASS: TestPGSize (0.07s)
+=== RUN   TestDepthAndSize
+--- PASS: TestDepthAndSize (0.01s)
+=== RUN   FuzzParse
+=== RUN   FuzzParse/seed#0
+=== RUN   FuzzParse/seed#1
+=== RUN   FuzzParse/seed#2
+=== RUN   FuzzParse/seed#3
+=== RUN   FuzzParse/seed#4
+--- PASS: FuzzParse (0.00s)
+    --- PASS: FuzzParse/seed#0 (0.00s)
+    --- PASS: FuzzParse/seed#1 (0.00s)
+    --- PASS: FuzzParse/seed#2 (0.00s)
+    --- PASS: FuzzParse/seed#3 (0.00s)
+    --- PASS: FuzzParse/seed#4 (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	2.248s
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]
+

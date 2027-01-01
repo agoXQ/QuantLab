@@ -1,0 +1,68 @@
+2026-12-28T23:16:10+08:00
+ID 1: existing / active|1|1
+Result=exit-code
+ExecMainExitTimestamp=n/a
+Id=quantlab-chart-daily.service
+ActiveState=failed
+
+Result=success
+ExecMainExitTimestamp=Mon 2026-12-28 23:15:01 CST
+Id=quantlab-market-breadth.service
+ActiveState=inactive
+2026-12-28T23:16:10+08:00
+2026-12-28T23:15:16+08:00
+2026-12-28T23:15:16+08:00
+jobs/dispatch/previews|4|1|0
+state/dispatched/replay/count/progress/minutes|CREATED|f|f|1|0.0000|84
+state/dispatched/replay/count/progress/minutes|QUEUED|f|f|1|0.0000|93
+state/dispatched/replay/count/progress/minutes|RUNNING|f|f|1|0.0937|84
+state/dispatched/replay/count/progress/minutes|RUNNING|t|f|1|0.0247|4
+worker/configured/active|1|2|2
+tx>60s|quantlab_backtest|idle in transaction|Client|1|250
+connections/waits/over60|29|0|1
+mcp|0
+Mon 2026-12-28 23:15:23 quantlab-backtests.timer
+Mon 2026-12-28 23:16:00 quantlab-alert-freshness.timer
+Mon 2026-12-28 23:20:00 quantlab-observability-snapshot.timer
+Mon 2026-12-28 23:30:00 quantlab-market-breadth.timer
+Tue 2026-12-29 00:10:00 quantlab-chart-history.timer
+Tue 2026-12-29 01:15:00 quantlab-market-history.timer
+Tue 2026-12-29 15:00:00 quantlab-chart-repair.timer
+Tue 2026-12-29 20:32:57 quantlab-market-sync.timer
+Tue 2026-12-29 20:45:00 quantlab-market-backfill.timer
+Tue 2026-12-29 21:41:19 quantlab-verified.timer
+Tue 2026-12-29 23:01:42 quantlab-external-factors.timer
+Tue 2026-12-29 23:15:00 quantlab-chart-daily.timer
+Sun 2027-01-03 20:00:33 quantlab-external-securities.timer
+2026-12-28T23:15:17+08:00
+2026-12-28T23:18:12+08:00
+2026-12-28T23:18:12+08:00
+jobs/dispatch/previews|4|1|0
+state/dispatched/replay/count/progress/minutes|CREATED|f|f|1|0.0000|87
+state/dispatched/replay/count/progress/minutes|QUEUED|f|f|1|0.0000|96
+state/dispatched/replay/count/progress/minutes|RUNNING|f|f|1|0.1042|87
+state/dispatched/replay/count/progress/minutes|RUNNING|t|f|1|0.1856|7
+worker/configured/active|1|2|2
+tx>60s|quantlab_backtest|idle in transaction|Client|1|425
+connections/waits/over60|26|0|1
+mcp|0
+left-in-created log events (past 3 hours): 2
+Result=exit-code
+ExecMainExitTimestamp=n/a
+ExecMainStatus=0
+Id=quantlab-chart-daily.service
+ActiveState=failed
+
+Result=success
+ExecMainExitTimestamp=Mon 2026-12-28 23:15:01 CST
+ExecMainStatus=0
+Id=quantlab-market-breadth.service
+ActiveState=inactive
+failed 10
+core active 12
+TLS site health 200 application/json; charset=utf-8
+2026-12-28T23:18:12+08:00
+2026-12-28T23:18:40+08:00
+distinct failed submissions 2 remaining created without dispatch or replay 1 matched 1
+matching categories {'context deadline exceeded': 1}
+2026-12-28T23:18:40+08:00

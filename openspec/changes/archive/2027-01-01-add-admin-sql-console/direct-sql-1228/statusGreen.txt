@@ -1,0 +1,45 @@
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (4.52s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (3.08s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (3.16s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (1.65s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (1.51s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (10.64s)
+=== RUN   TestDirectStatusIsolated
+--- PASS: TestDirectStatusIsolated (4.80s)
+=== RUN   TestDirectScopeAcrossRestart
+--- PASS: TestDirectScopeAcrossRestart (2.11s)
+=== RUN   TestDirectProtectedEntitlements
+--- PASS: TestDirectProtectedEntitlements (0.91s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.74s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (1.54s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (2.07s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (1.22s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 1.222555333s
+--- PASS: TestDirectLargeCatalog (2.38s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.80s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.65s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.60s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.61s)
+=== RUN   TestPressureRecovery
+    pressure_test.go:405: leaked locks on demo_note <nil>
+--- FAIL: TestPressureRecovery (5.05s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (1.33s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	46.818s
+FAIL

@@ -1,0 +1,5 @@
+PASS original #23 fails at existing PUBLIC guard and rolls back all changes
+PASS prospective USAGE with implicit EXECUTE and inherited excluded access blocked
+PASS #23 and #24 preserve ordinary DML, no excluded privileges, inherited definer drift rejected
+PASS #45 revokes only the reduced grants, synthetic business data retained
+PASS pinned QA manifest, primary, role marker and full plan unchanged; only #23 #24 #45 differ

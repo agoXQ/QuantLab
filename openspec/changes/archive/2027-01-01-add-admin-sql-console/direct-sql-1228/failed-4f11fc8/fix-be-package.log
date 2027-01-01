@@ -1,0 +1,21 @@
+gateway 62238904 85c4625c1a46379b3821c0d88985491e1fa278d9cefe133d9f0e6e13c7832b63
+user 69353656 dda05dc360dabde30906e55387a284110827d39d1608e26e64fa7d93d2c8aaeb
+sqlconsole 14638408 dd7a366f9fa13d5f7a2a02dfd60efa59917ca751f04d3cb44e79241d08e91e1f
+{
+  "change": "add-admin-sql-console",
+  "commit": "4f11fc8147d4787628fc10ec57f3d1c09e42ee18",
+  "tree": "0b3e1142e7404376e9a74bc92faff8497163e703",
+  "buildRun": 15,
+  "platform": "linux/amd64",
+  "go": "1.25.0",
+  "dependencyLockSHA256": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+  "image": {
+    "tag": "quantlab-sql-console:4f11fc8-aca2093fb063",
+    "manifest": "sha256:91952a37150c365864377644682d7a200ff7ae514472002a3cdac67b52d00739",
+    "config": "sha256:57863e52397404b8bb38632d40342799b2f0a401579267406793a38f0a32cf1f",
+    "executableSHA256": "dd7a366f9fa13d5f7a2a02dfd60efa59917ca751f04d3cb44e79241d08e91e1f"
+  },
+  "enabledByDefault": false
+}
+Validated 20 files
+dist/quantlab-sql-4f11fc8-linux-amd64.tar.gz 45888011 8f1279b8c48b19b9aa468227767eb48d5b1966a31f915f48bab6798c328d1ffc

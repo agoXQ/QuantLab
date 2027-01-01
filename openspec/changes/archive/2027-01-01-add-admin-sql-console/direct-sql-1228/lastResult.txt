@@ -1,0 +1,49 @@
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:462: request returned at 721.087625ms, lock gone by 736.636916ms, positive samples after return 0
+--- PASS: TestDelayedCancelReleasesReader (2.10s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (0.58s)
+=== RUN   TestReaderDrainAfterSlowCancel
+--- PASS: TestReaderDrainAfterSlowCancel (1.59s)
+=== RUN   TestReaderDrainReusedConnection
+--- PASS: TestReaderDrainReusedConnection (0.33s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (4.59s)
+=== RUN   TestDirectStatusIsolated
+--- PASS: TestDirectStatusIsolated (1.33s)
+=== RUN   TestDirectScopeAcrossRestart
+--- PASS: TestDirectScopeAcrossRestart (1.05s)
+=== RUN   TestDirectProtectedEntitlements
+--- PASS: TestDirectProtectedEntitlements (0.40s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.32s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.42s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (1.19s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (0.88s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 514.275667ms
+--- PASS: TestDirectLargeCatalog (1.49s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.73s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.57s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.32s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.49s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.35s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (1.76s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:462: request returned at 791.990125ms, lock gone by 802.302084ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.48s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.89s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.57s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	23.896s

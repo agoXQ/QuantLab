@@ -1,0 +1,116 @@
+2026-12-30T21:21:48+08:00
+.env owner 998 998 0o600 regular True
+gateway.env owner 0 0 0o600 regular True
+common.env owner 0 0 0o600 regular True
+gateway.yaml owner 998 998 0o600 regular True
+query.sock owner 10002 48192 0o660 regular False
+public.inc owner 0 0 0o644 regular True
+/etc/nginx/conf.d/quantlab.conf
+1 server {
+2 listen 80 default_server;
+3 listen [::]:80 default_server;
+4 server_name quantlab.wang www.quantlab.wang;
+6 listen 443 ssl;
+7 listen [::]:443 ssl;
+11 root /var/www/quantlab/current;
+15 include /etc/quantlab-mcp/public.inc;
+16 location / { try_files $uri $uri/ /index.html; }
+17 location /assets/ {
+21 location /api/ {
+30 location = /healthz { proxy_pass http://127.0.0.1:8000/healthz; }
+/etc/nginx/conf.d/quantlab-mcp.conf
+1 server {
+2 listen 127.0.0.1:18101 ssl http2;
+3 server_name quantlab-user.internal;
+4 access_log off;
+5 error_log /dev/null;
+11 location = /user.UserService/GetUser { grpc_pass grpc://127.0.0.1:8086; }
+12 location / { return 403; }
+14 server {
+15 listen 127.0.0.1:18102 ssl http2;
+16 server_name quantlab-formula.internal;
+17 access_log off;
+18 error_log /dev/null;
+24 location = /formula.FormulaService/Compile { grpc_pass grpc://127.0.0.1:8098; }
+25 location = /formula.FormulaService/GetFunction { grpc_pass grpc://127.0.0.1:8098; }
+26 location = /formula.FormulaService/ListFunctions { grpc_pass grpc://127.0.0.1:8098; }
+27 location = /formula.FormulaService/Validate { grpc_pass grpc://127.0.0.1:8098; }
+28 location / { return 403; }
+30 server {
+31 listen 127.0.0.1:18103 ssl http2;
+32 server_name quantlab-strategy.internal;
+33 access_log off;
+34 error_log /dev/null;
+40 location = /strategy.StrategyService/GetStrategy { grpc_pass grpc://127.0.0.1:8084; }
+41 location = /strategy.StrategyService/GetVersion { grpc_pass grpc://127.0.0.1:8084; }
+42 location = /strategy.StrategyService/ListStrategies { grpc_pass grpc://127.0.0.1:8084; }
+43 location = /strategy.StrategyService/PreviewVersion { grpc_pass grpc://127.0.0.1:8084; }
+44 location = /strategy.StrategyService/CommitPrivateVersion { grpc_pass grpc://127.0.0.1:8084; }
+45 location = /strategy.StrategyService/GetCommandResult { grpc_pass grpc://127.0.0.1:8084; }
+46 location / { return 403; }
+48 server {
+49 listen 127.0.0.1:18104 ssl http2;
+50 server_name quantlab-backtest.internal;
+51 access_log off;
+52 error_log /dev/null;
+58 location = /backtest.BacktestService/CompareReports { grpc_pass grpc://127.0.0.1:8092; }
+59 location = /backtest.BacktestService/Preflight { grpc_read_timeout 180s; grpc_pass grpc://127.0.0.1:8092; }
+60 location = /backtest.BacktestService/PreflightBatch { grpc_read_timeout 180s; grpc_pass grpc://127.0.0.1:8092; }
+61 location = /backtest.BacktestService/AcknowledgePreview { grpc_pass grpc://127.0.0.1:8092; }
+62 location = /backtest.BacktestService/ReleaseUnusedPreview { grpc_pass grpc://127.0.0.1:8092; }
+63 location = /backtest.BacktestService/SettleResearch { grpc_pass grpc://127.0.0.1:8092; }
+64 location = /backtest.BacktestService/EvidencePermissions { grpc_pass grpc://127.0.0.1:8092; }
+65 location = /backtest.BacktestService/QueryEvidence { grpc_pass grpc://127.0.0.1:8092; }
+66 location = /backtest.BacktestService/ResearchJobs { grpc_pass grpc://127.0.0.1:8092; }
+67 location = /backtest.BacktestService/CreateFromPreview { grpc_read_timeout 180s; grpc_pass grpc://127.0.0.1:8092
+68 location = /backtest.BacktestService/CancelByCommand { grpc_pass grpc://127.0.0.1:8092; }
+69 location = /backtest.BacktestService/GetCommandResult { grpc_pass grpc://127.0.0.1:8092; }
+70 location / { return 403; }
+/etc/quantlab-mcp/public.inc
+1 location = /mcp {
+4 access_log off;
+5 error_log /dev/null;
+25 location ^~ /mcp/ {
+28 access_log off;
+29 error_log /dev/null;
+36 location ^~ /oauth/ {
+39 access_log off;
+40 error_log /dev/null;
+56 location = /.well-known/oauth-authorization-server {
+59 access_log off;
+60 error_log /dev/null;
+76 location = /.well-known/oauth-protected-resource/mcp {
+79 access_log off;
+80 error_log /dev/null;
+96 location ^~ /api/v1/mcp/ {
+99 access_log off;
+100 error_log /dev/null;
+116 location @mcp_html {
+119 access_log off;
+120 error_log /dev/null;
+quantlab@.service
+User quantlab
+Group quantlab
+WorkingDirectory /opt/quantlab
+EnvironmentFile /opt/quantlab/.env
+env keys ['QUANTLAB_HTTP_HOST']
+env keys ['GOMAXPROCS']
+env keys ['GOMEMLIMIT']
+ExecStart /opt/quantlab/bin/%i -f /opt/quantlab/config/%i.yaml
+ops-view.conf
+SupplementaryGroups quantlab-ops
+env keys ['QUANTLAB_OPS_VIEWER_IDS']
+mcp.conf
+EnvironmentFile /etc/quantlab-mcp/gateway.env
+forward.conf
+EnvironmentFile /etc/quantlab-forward/common.env
+grafana.conf
+env keys ['QUANTLAB_GRAFANA_ENABLED']
+env keys ['QUANTLAB_GRAFANA_EDITOR_IDS']
+env keys ['QUANTLAB_OPS_ORIGIN']
+quota-admin.conf
+env keys ['MCP_QUOTA_ADMIN_ID']
+2026-12-30T21:21:48+08:00
+2026-12-30T21:22:55+08:00
+Only in memory, sha256: 04b2341348ea23ed4e48e4a9c57ec183eedb6838a1825d3daf6da5a37386b0ee 076bb314bcf4e9dd0680ff0c1ff196ef038895af125fe63f2ed447d756dc84c6
+2026-12-30T21:22:55+08:00

@@ -1,0 +1,290 @@
+=== parallel-mcp.log · original SHA-256 d4f64e14e174451c3d94c2808acd13f7e28dfad5543cd2cb6352ca016584175d ===
+python3 -B -m unittest discover -s scripts/mcp -v
+test_cross_process (test_codex_fixture.RenewalTests) ... ok
+test_issuer_change (test_codex_fixture.RenewalTests) ... ok
+test_lost_write (test_codex_fixture.RenewalTests) ... ok
+test_missing_issuer (test_codex_fixture.RenewalTests) ... ok
+test_parallel_discovery (test_codex_fixture.RenewalTests) ... ok
+test_natural_expiry_and_new_process (test_renewal_check.CodexJourneyTest) ... ok
+test_confirmed (test_renewal_check.EvidenceTest) ... ok
+test_false_positives (test_renewal_check.EvidenceTest) ... ok
+test_first_success_only (test_renewal_check.EvidenceTest) ... ok
+test_missing_tracking_data (test_renewal_check.EvidenceTest) ... ok
+test_explicit_error_beats_payload (test_renewal_check.ProbeTest) ... ok
+test_one_thread_no_unscoped_listing (test_renewal_check.ProbeTest) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 153.301s
+
+OK
+
+=== parallel-renewal.log · original SHA-256 43768b79ab3e910defde798905a48b02aaf06f1d612a2db872c50447a4c9beca ===
+go test -race -count=1 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefresh
+=== RUN   TestRefreshAfterCommit
+    renewal_integration_test.go:102: want 503 with retry hint and no credentials, got status 400
+--- FAIL: TestRefreshAfterCommit (3.21s)
+=== RUN   TestRefreshReplayProtection
+=== RUN   TestRefreshReplayProtection/delayed
+=== RUN   TestRefreshReplayProtection/older-generation
+=== RUN   TestRefreshReplayProtection/tied-time
+=== RUN   TestRefreshReplayProtection/clock-reversal
+--- PASS: TestRefreshReplayProtection (2.41s)
+    --- PASS: TestRefreshReplayProtection/delayed (0.42s)
+    --- PASS: TestRefreshReplayProtection/older-generation (0.66s)
+    --- PASS: TestRefreshReplayProtection/tied-time (0.28s)
+    --- PASS: TestRefreshReplayProtection/clock-reversal (0.52s)
+=== RUN   TestRefreshConcurrentStores
+--- PASS: TestRefreshConcurrentStores (0.58s)
+=== RUN   TestRefreshInactiveGrant
+=== RUN   TestRefreshInactiveGrant/expires_at=clock_timestamp()
+=== RUN   TestRefreshInactiveGrant/revoked_at=clock_timestamp()
+--- PASS: TestRefreshInactiveGrant (2.52s)
+    --- PASS: TestRefreshInactiveGrant/expires_at=clock_timestamp() (1.48s)
+    --- PASS: TestRefreshInactiveGrant/revoked_at=clock_timestamp() (0.90s)
+=== RUN   TestRefreshGrantExpiresWhileWaitingForLock
+--- PASS: TestRefreshGrantExpiresWhileWaitingForLock (1.25s)
+=== RUN   TestRefreshConflictBoundary
+--- PASS: TestRefreshConflictBoundary (0.00s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth	10.769s
+FAIL
+
+=== parallel-routes.log · original SHA-256 8c3d52d47e7916ec19fde98fd6240acb9e74da87f4f57f7265c7a4615d3ff8bc ===
+python3 -B deploy/production/mcp/test_release.py -v
+test_bridge (__main__.Release) ... ok
+test_history_timeout (__main__.Release) ... ok
+test_preview_delivery_migration (__main__.Release) ... ok
+test_public (__main__.Release) ... ok
+test_unit (__main__.Release) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+
+=== parallel-run.log · original SHA-256 4857bcf93c166ae3f989a9951143966b5bb839b8f603d4acfcdcc93822b40e79 ===
+routes python3 -B deploy/production/mcp/test_release.py -v
+exit 0 go passed 0 skipped 0
+mcp python3 -B -m unittest discover -s scripts/mcp -v
+exit 0 go passed 0 skipped 0
+runner go test -count=1 -v ./app/backtest/application/backtest/... ./pkg/replaymetrics
+exit 0 go passed 42 skipped 0
+vet go vet ./app/backtest/application/backtest/... ./pkg/replaymetrics ./app/mcp/...
+exit 0 go passed 0 skipped 0
+renewal go test -race -count=1 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefresh
+exit 1 go passed 5 skipped 0
+
+=== parallel-runner.log · original SHA-256 0f81d9aaaef8898b6a6798523a26d92ebf9b0e30a40adfa7fa2e44b9fcc0a64e ===
+go test -count=1 -v ./app/backtest/application/backtest/... ./pkg/replaymetrics
+=== RUN   TestCycleFromFills
+--- PASS: TestCycleFromFills (0.00s)
+=== RUN   TestRepeatedClosingRead
+--- PASS: TestRepeatedClosingRead (0.00s)
+=== RUN   TestClosingAfterDelisting
+--- PASS: TestClosingAfterDelisting (0.00s)
+=== RUN   TestSplitBeforeAdditionalFill
+--- PASS: TestSplitBeforeAdditionalFill (0.00s)
+=== RUN   TestDecisionMatch
+--- PASS: TestDecisionMatch (0.00s)
+=== RUN   TestPlanFills
+--- PASS: TestPlanFills (0.00s)
+=== RUN   TestForwardPlan
+--- PASS: TestForwardPlan (0.00s)
+=== RUN   TestForwardOpen
+--- PASS: TestForwardOpen (0.00s)
+=== RUN   TestForwardResumedSchedule
+--- PASS: TestForwardResumedSchedule (0.00s)
+=== RUN   TestForwardSwapAndIdle
+--- PASS: TestForwardSwapAndIdle (0.00s)
+=== RUN   TestDailyMeanShardOwnership
+=== RUN   TestDailyMeanShardOwnership/4095
+=== RUN   TestDailyMeanShardOwnership/4096
+=== RUN   TestDailyMeanShardOwnership/4097
+--- PASS: TestDailyMeanShardOwnership (0.01s)
+    --- PASS: TestDailyMeanShardOwnership/4095 (0.00s)
+    --- PASS: TestDailyMeanShardOwnership/4096 (0.01s)
+    --- PASS: TestDailyMeanShardOwnership/4097 (0.00s)
+=== RUN   TestOpeningRestrictions
+--- PASS: TestOpeningRestrictions (0.00s)
+=== RUN   TestRetireZero
+--- PASS: TestRetireZero (0.00s)
+=== RUN   TestRetirementMerge
+--- PASS: TestRetirementMerge (0.00s)
+=== RUN   TestRetiredBook
+--- PASS: TestRetiredBook (0.00s)
+=== RUN   TestFrozenReuse
+--- PASS: TestFrozenReuse (0.00s)
+=== RUN   TestPureMarketSplit
+--- PASS: TestPureMarketSplit (0.00s)
+=== RUN   TestRankedBuySignalsMatchesFullSort
+--- PASS: TestRankedBuySignalsMatchesFullSort (0.06s)
+=== RUN   TestReplayPricesDoNotLeakAcrossDaysOrWindows
+--- PASS: TestReplayPricesDoNotLeakAcrossDaysOrWindows (0.00s)
+=== RUN   TestReplayCalendarNormalizesWithoutBars
+--- PASS: TestReplayCalendarNormalizesWithoutBars (0.00s)
+=== RUN   TestReplayHistoryRetainsPerStockBarsWithoutRetainingWindow
+--- PASS: TestReplayHistoryRetainsPerStockBarsWithoutRetainingWindow (0.00s)
+=== RUN   TestMatchingSnapshotIncludesOnlyRequestedOrders
+--- PASS: TestMatchingSnapshotIncludesOnlyRequestedOrders (0.00s)
+=== RUN   TestFlushExplainLogsReleasesPayloadsAfterSuccessfulWrite
+--- PASS: TestFlushExplainLogsReleasesPayloadsAfterSuccessfulWrite (0.00s)
+=== RUN   TestSignalsToExplainBoundsDiagnosticPayload
+--- PASS: TestSignalsToExplainBoundsDiagnosticPayload (0.00s)
+=== RUN   TestBarIndexReferencesSourceBarsWithoutCopyingValues
+--- PASS: TestBarIndexReferencesSourceBarsWithoutCopyingValues (0.00s)
+=== RUN   TestReplayWindowIndex
+--- PASS: TestReplayWindowIndex (0.00s)
+=== RUN   TestReplayWindowHistoryLength
+--- PASS: TestReplayWindowHistoryLength (0.00s)
+=== RUN   TestCreateLoadsDefaultUniverseFromSecuritySource
+--- PASS: TestCreateLoadsDefaultUniverseFromSecuritySource (0.00s)
+=== RUN   TestExecutionDateDuty
+--- PASS: TestExecutionDateDuty (0.00s)
+=== RUN   TestHistoricalSellOnlyDuty
+--- PASS: TestHistoricalSellOnlyDuty (0.00s)
+=== RUN   TestFrozenHalt
+--- PASS: TestFrozenHalt (0.00s)
+=== RUN   TestHistoryWindows
+--- PASS: TestHistoryWindows (0.00s)
+=== RUN   TestReplayWindowExactCapacity
+--- PASS: TestReplayWindowExactCapacity (0.00s)
+=== RUN   TestReplayWindowTemplate
+--- PASS: TestReplayWindowTemplate (0.00s)
+=== RUN   TestReplayWindowDenseIndexCounters
+--- PASS: TestReplayWindowDenseIndexCounters (0.46s)
+=== RUN   TestReplayWindowShardFailure
+--- PASS: TestReplayWindowShardFailure (0.00s)
+=== RUN   TestReplayWindowReference
+--- PASS: TestReplayWindowReference (1.58s)
+=== RUN   TestReplayWindowPrivateHistoryCapacity
+--- PASS: TestReplayWindowPrivateHistoryCapacity (0.02s)
+=== RUN   TestReplayWindowAliasMeter
+--- PASS: TestReplayWindowAliasMeter (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	3.140s
+=== RUN   TestObservation
+--- PASS: TestObservation (0.00s)
+=== RUN   TestReadPartition
+=== RUN   TestReadPartition/ok
+=== RUN   TestReadPartition/dup
+=== RUN   TestReadPartition/bad_tail
+=== RUN   TestReadPartition/empty
+=== RUN   TestReadPartition/failed
+--- PASS: TestReadPartition (0.00s)
+    --- PASS: TestReadPartition/ok (0.00s)
+    --- PASS: TestReadPartition/dup (0.00s)
+    --- PASS: TestReadPartition/bad_tail (0.00s)
+    --- PASS: TestReadPartition/empty (0.00s)
+    --- PASS: TestReadPartition/failed (0.00s)
+=== RUN   TestWindowSinkIsLocalAndSynchronous
+--- PASS: TestWindowSinkIsLocalAndSynchronous (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/pkg/replaymetrics	0.504s
+
+=== parallel-vet.log · original SHA-256 3696fbcc2077de83a8fdaf22f1022327bd50147386d89b6bba539439089e8643 ===
+go vet ./app/backtest/application/backtest/... ./pkg/replaymetrics ./app/mcp/...
+
+=== serial-adj-activation.log · original SHA-256 c57e2e1ddc3ddc641695212b043289c5ade5d47597d12e1ad618bdd6f7aa7c5c ===
+go test -race -count=1 -v -tags=integration ./app/mcp/interfaces/transport -run ^TestPreviewActivation$
+=== RUN   TestPreviewActivation
+--- PASS: TestPreviewActivation (0.30s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/interfaces/transport	1.897s
+
+=== serial-adj-claim.log · original SHA-256 6359f03dc239ce006b8f5dc09f7a518a9c35e6d1d617e7bd3197cc9a05cc653d ===
+go test -race -count=1 -v -tags=integration ./app/backtest/tests -run ^TestDecisionPostgresClaim$
+=== RUN   TestDecisionPostgresClaim
+--- PASS: TestDecisionPostgresClaim (0.24s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/tests	2.514s
+
+=== serial-adj-renewal.log · original SHA-256 dcbe7d70c6580d827232fb67910129040bdc0e74d4e38d8c74a1761667327d58 ===
+go test -race -count=1 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefresh
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.22s)
+=== RUN   TestRefreshReplayProtection
+=== RUN   TestRefreshReplayProtection/delayed
+=== RUN   TestRefreshReplayProtection/older-generation
+=== RUN   TestRefreshReplayProtection/tied-time
+=== RUN   TestRefreshReplayProtection/clock-reversal
+--- PASS: TestRefreshReplayProtection (0.18s)
+    --- PASS: TestRefreshReplayProtection/delayed (0.04s)
+    --- PASS: TestRefreshReplayProtection/older-generation (0.03s)
+    --- PASS: TestRefreshReplayProtection/tied-time (0.03s)
+    --- PASS: TestRefreshReplayProtection/clock-reversal (0.03s)
+=== RUN   TestRefreshConcurrentStores
+--- PASS: TestRefreshConcurrentStores (0.07s)
+=== RUN   TestRefreshInactiveGrant
+=== RUN   TestRefreshInactiveGrant/expires_at=clock_timestamp()
+=== RUN   TestRefreshInactiveGrant/revoked_at=clock_timestamp()
+--- PASS: TestRefreshInactiveGrant (0.12s)
+    --- PASS: TestRefreshInactiveGrant/expires_at=clock_timestamp() (0.06s)
+    --- PASS: TestRefreshInactiveGrant/revoked_at=clock_timestamp() (0.04s)
+=== RUN   TestRefreshGrantExpiresWhileWaitingForLock
+--- PASS: TestRefreshGrantExpiresWhileWaitingForLock (0.32s)
+=== RUN   TestRefreshConflictBoundary
+--- PASS: TestRefreshConflictBoundary (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth	2.514s
+
+=== serial-adj-repeat.log · original SHA-256 7d3d429f1342115b5c03340e4b0a7881bbb113bb446c26503425686a350c5b88 ===
+go test -race -count=5 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefreshAfterCommit$
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.20s)
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.11s)
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.09s)
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.09s)
+=== RUN   TestRefreshAfterCommit
+--- PASS: TestRefreshAfterCommit (0.08s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/mcp/infrastructure/oauth	1.934s
+
+=== serial-adj-run.log · original SHA-256 671c695c79be2e663bc42e2698607569996a1eaa8bda256f4d281b406b3efd29 ===
+  File "/private/tmp/ql-sql-reconcile-1228-2026/logs/serial-adj.py", line 31
+    check('repeat',['go','test','-race','-count=5','-v','-tags=integration','./app/mcp/infrastructure/oauth','-run','^TestRefreshAfterCommit,['go','test','-race','-count=1','-v','./app/backtest/application/backtest','./pkg/replaymetrics','-run','^Test(ReplayWindow|Window|PrivateWindow)'])
+                                                                                                                                               ^
+SyntaxError: invalid syntax
+
+=== serial-adj-windows.log · original SHA-256 bbd789c484f4889b8d4b0dec0a2f7001e3aaa254b2554470cf6c1477abfd191f ===
+go test -race -count=1 -v ./app/backtest/application/backtest ./pkg/replaymetrics -run ^Test(ReplayWindow|Window|PrivateWindow)
+=== RUN   TestReplayWindowIndex
+--- PASS: TestReplayWindowIndex (0.00s)
+=== RUN   TestReplayWindowHistoryLength
+--- PASS: TestReplayWindowHistoryLength (0.00s)
+=== RUN   TestReplayWindowExactCapacity
+--- PASS: TestReplayWindowExactCapacity (0.00s)
+=== RUN   TestReplayWindowTemplate
+--- PASS: TestReplayWindowTemplate (0.00s)
+=== RUN   TestReplayWindowDenseIndexCounters
+--- PASS: TestReplayWindowDenseIndexCounters (2.43s)
+=== RUN   TestReplayWindowShardFailure
+--- PASS: TestReplayWindowShardFailure (0.01s)
+=== RUN   TestReplayWindowReference
+--- PASS: TestReplayWindowReference (3.65s)
+=== RUN   TestReplayWindowPrivateHistoryCapacity
+--- PASS: TestReplayWindowPrivateHistoryCapacity (0.05s)
+=== RUN   TestReplayWindowAliasMeter
+--- PASS: TestReplayWindowAliasMeter (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/backtest/application/backtest	7.598s
+=== RUN   TestWindowSinkIsLocalAndSynchronous
+--- PASS: TestWindowSinkIsLocalAndSynchronous (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/pkg/replaymetrics	1.944s
+
+=== serial-adj2-run.log · original SHA-256 a775a7521e35b5ef079a4f8e3f0a87afd3854a5ba599a7f19809c7db305014aa ===
+renewal go test -race -count=1 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefresh
+exit 0 go passed 6 skipped 0
+activation go test -race -count=1 -v -tags=integration ./app/mcp/interfaces/transport -run ^TestPreviewActivation$
+exit 0 go passed 1 skipped 0
+claim go test -race -count=1 -v -tags=integration ./app/backtest/tests -run ^TestDecisionPostgresClaim$
+exit 0 go passed 1 skipped 0
+repeat go test -race -count=5 -v -tags=integration ./app/mcp/infrastructure/oauth -run ^TestRefreshAfterCommit$
+exit 0 go passed 5 skipped 0
+windows go test -race -count=1 -v ./app/backtest/application/backtest ./pkg/replaymetrics -run ^Test(ReplayWindow|Window|PrivateWindow)
+exit 0 go passed 10 skipped 0
+all adjacent checks passed
+

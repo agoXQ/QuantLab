@@ -1,0 +1,7 @@
+expected web c1922bc8d987130f995939c1caa9bfd0b813d6d3 dev files changed 0 monitor files 5 sql files 18
+non-overlapping ops test edits [(73, 73), (116, 116), (52, 53)]
+mismatched objects 5 examples ['scripts/ops.browser.mjs', 'src/features/ops/Database.tsx', 'src/features/ops/Monitor.tsx', 'src/features/ops/database.css', 'src/features/ops/useOverview.ts']
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/test-integration/compare.py", line 61, in <module>
+    assert not wrong, 'the candidate must preserve the entire reviewed tree including object modes'
+AssertionError: the candidate must preserve the entire reviewed tree including object modes

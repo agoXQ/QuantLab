@@ -1,0 +1,30 @@
+[codex/add-admin-sql-console-6 8fda31f9] Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+[codex/add-admin-sql-console-6 f99d3e7e] Reserve time for rollback within the SQL write lock budget
+[codex/add-admin-sql-console-6 72058d6c] Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+[codex/add-admin-sql-console-6 cf7c7f9d] Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+[codex/add-admin-sql-console-6 da9c1def] Check the full SQL response at the 2 MiB boundary before saving a preview
+[codex/add-admin-sql-console-6 4e82b38a] Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+[codex/add-admin-sql-console-6 bed2fcc3] Keep the SQL writer deadline armed through rollback and distinguish pressure errors
+[codex/add-admin-sql-console-6 0b6bdf7f] feat(sqlconsole): execute admin SQL with live PostgreSQL access checks and confirmed writes
+[codex/add-admin-sql-console-6 69cf8257] fix(sqlconsole): drain cancelled readers and verify buffered changes in one keyed mutation
+[codex/add-admin-sql-console-6 0b46dae0] fix(sqlconsole): isolate operation lookups and preserve direct permissions across restarts
+dbb3fedf8cd0ea46cd049c0c4f816082260bb5fae9f10321bc4cb1478b8bd4d7  -
+dbb3fedf8cd0ea46cd049c0c4f816082260bb5fae9f10321bc4cb1478b8bd4d7  -
+ 1:  85b82ac5 !  1:  8fda31f9 Add a guarded admin SQL console with transactional receipts and isolated PostgreSQL tests
+ 2:  a6e8c0a6 !  2:  f99d3e7e Reserve time for rollback within the SQL write lock budget
+ 3:  fc5f4405 !  3:  72058d6c Run paired PostgreSQL pressure clients on isolated Linux loopback networks
+ 4:  e97f65d5 !  4:  cf7c7f9d Invalidate unaccepted SQL previews on audit interruption and verify reader lock release
+ 5:  2a855bcd !  5:  da9c1def Check the full SQL response at the 2 MiB boundary before saving a preview
+ 6:  a2bc9a6a !  6:  4e82b38a Bound SQL console session reuse, resolve live grants on demand and drain cancelled reads
+ 7:  00f0bfa4 !  7:  bed2fcc3 Keep the SQL writer deadline armed through rollback and distinguish pressure errors
+ 8:  5aaa6348 !  8:  0b6bdf7f feat(sqlconsole): execute admin SQL with live PostgreSQL access checks and confirmed writes
+ 9:  7ca6b896 !  9:  69cf8257 fix(sqlconsole): drain cancelled readers and verify buffered changes in one keyed mutation
+10:  b95e7d91 ! 10:  0b46dae0 fix(sqlconsole): isolate operation lookups and preserve direct permissions across restarts
+0b46dae025350e5fdd473d9364a44a33961b19ad
+[codex/add-admin-sql-console-4 c3636ab] feat(admin): add permission-scoped SQL console with preview and receipt checks
+[codex/add-admin-sql-console-4 da55eb1] fix(admin): keep uncertain SQL writes pending after audit failures
+720a138589f0bcbf16942acfabda3dc6fdff09198b3ea42cd2a408239dbd0741  -
+720a138589f0bcbf16942acfabda3dc6fdff09198b3ea42cd2a408239dbd0741  -
+1:  d77eba4 ! 1:  c3636ab feat(admin): add permission-scoped SQL console with preview and receipt checks
+2:  dd67624 ! 2:  da55eb1 fix(admin): keep uncertain SQL writes pending after audit failures
+da55eb1bf177328e5d425777e4694ff3604eac66

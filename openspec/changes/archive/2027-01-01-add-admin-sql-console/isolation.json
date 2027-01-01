@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "change": "add-admin-sql-console",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 1,
+          "base": "62e483567c827f692e1efad228fa04eff9852fad",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sql-1228/QuantLab",
+          "branch": "codex/add-admin-sql-console-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 2,
+          "base": "498467d7edb52282bb6ed084ab928792ad576554",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sql-dbbase-1228/QuantLab",
+          "branch": "codex/add-admin-sql-console-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "reason": "2026-12-28 按用户决定保留已上线监控和回测增量，替换第一代工作树，复验新组合"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 3,
+          "base": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sql-integrate-1228/QuantLab",
+          "branch": "codex/add-admin-sql-console-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "reason": "2026-12-28 以已复核的第二代后端组合树为 SQL 重放基线，保持交付差异和 SQL 提交分别可查"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 4,
+          "base": "fef8283593d897fbf327042850d03415f945a758",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab",
+          "branch": "codex/add-admin-sql-console-4",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "selection": {
+            "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+            "profile": "retained-v1",
+            "release": "v1.0.0",
+            "source": "retained"
+          },
+          "reason": "SQL-1230-core-integrate"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 5,
+          "base": "0add5fac1b8d53e079023f3e52d281ad8282930b",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-market/QuantLab",
+          "branch": "codex/add-admin-sql-console-5",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "selection": {
+            "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+            "profile": "retained-v1",
+            "release": "v1.0.0",
+            "source": "retained"
+          },
+          "reason": "SQL-1230-market-integrate"
+        },
+        {
+          "repo": "QuantLab",
+          "change": "add-admin-sql-console",
+          "generation": 6,
+          "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-sql-0101-api/QuantLab",
+          "branch": "codex/add-admin-sql-console-6",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "selection": {
+            "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+            "profile": "retained-v1",
+            "release": "v1.0.0",
+            "source": "retained"
+          },
+          "reason": "SQL-0101-rebase"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "f93d07d1af2a196eefd3b302311163255f4aa838",
+          "tree": "c22c75a21f56cf5c3c54a7372ac8c488ff78114a",
+          "digest": "3dd754a6318b5bc5cdd46d1d47e38cb07a6e9952d129812cfb75280154bf566e",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-f93d07d-test-1",
+          "run": 1
+        },
+        {
+          "commit": "f93d07d1af2a196eefd3b302311163255f4aa838",
+          "tree": "c22c75a21f56cf5c3c54a7372ac8c488ff78114a",
+          "digest": "3dd754a6318b5bc5cdd46d1d47e38cb07a6e9952d129812cfb75280154bf566e",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-f93d07d-build-2",
+          "run": 2
+        },
+        {
+          "commit": "f93d07d1af2a196eefd3b302311163255f4aa838",
+          "tree": "c22c75a21f56cf5c3c54a7372ac8c488ff78114a",
+          "digest": "3dd754a6318b5bc5cdd46d1d47e38cb07a6e9952d129812cfb75280154bf566e",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-f93d07d-test-3",
+          "run": 3
+        },
+        {
+          "commit": "09e5763a546d6229f6bc095b0da680f8cfabeb11",
+          "tree": "8f8c55e0ff1a8b447eadf858046b1f2477fee35c",
+          "digest": "298376803e5092e9e057b9676846e539ee25ce0ea52c30a419a715a7afe8e9dc",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-test-4",
+          "run": 4
+        },
+        {
+          "commit": "09e5763a546d6229f6bc095b0da680f8cfabeb11",
+          "tree": "8f8c55e0ff1a8b447eadf858046b1f2477fee35c",
+          "digest": "298376803e5092e9e057b9676846e539ee25ce0ea52c30a419a715a7afe8e9dc",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-build-5",
+          "run": 5
+        },
+        {
+          "commit": "a4b37363ee90a7d32d131b4848c95bb69db61c65",
+          "tree": "39c2228276c23dc77f53f5fbc284e4700993f777",
+          "digest": "325e8eeec5edac1d02f1d6c7414690b1edf8bb99c24309e67d4e7864184c9b92",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-a4b3736-test-6",
+          "run": 6
+        },
+        {
+          "commit": "a4b37363ee90a7d32d131b4848c95bb69db61c65",
+          "tree": "39c2228276c23dc77f53f5fbc284e4700993f777",
+          "digest": "325e8eeec5edac1d02f1d6c7414690b1edf8bb99c24309e67d4e7864184c9b92",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-a4b3736-build-7",
+          "run": 7
+        },
+        {
+          "commit": "e0f573f997140cdf8bcd7644b3424e1f97f9d486",
+          "tree": "96f71cbfb5b5c3f037112ff83d1b2c8c5bb55162",
+          "digest": "ca833e86aee844032e56b3e98c5bb9e5aea0726af4a3fccc75a91ce10d27b551",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-perf-1228-1745/QuantLab-add-admin-sql-console-e0f573f-test-8",
+          "run": 8
+        },
+        {
+          "commit": "e0f573f997140cdf8bcd7644b3424e1f97f9d486",
+          "tree": "96f71cbfb5b5c3f037112ff83d1b2c8c5bb55162",
+          "digest": "ca833e86aee844032e56b3e98c5bb9e5aea0726af4a3fccc75a91ce10d27b551",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-perf-1228-1745/QuantLab-add-admin-sql-console-e0f573f-build-9",
+          "run": 9
+        },
+        {
+          "commit": "15dff84b72618de8f84f25f7399dbd1510164832",
+          "tree": "55dba3d2af3918a8177708a427558e0339ac8670",
+          "digest": "ca833e86aee844032e56b3e98c5bb9e5aea0726af4a3fccc75a91ce10d27b551",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-test-10",
+          "run": 10
+        },
+        {
+          "commit": "15dff84b72618de8f84f25f7399dbd1510164832",
+          "tree": "55dba3d2af3918a8177708a427558e0339ac8670",
+          "digest": "ca833e86aee844032e56b3e98c5bb9e5aea0726af4a3fccc75a91ce10d27b551",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-15dff84-build-11",
+          "run": 11
+        },
+        {
+          "commit": "4dda0fbfeddbdec5a9649ad304122d48c5b3387a",
+          "tree": "2ce04abc7484c2e14cb6ec999176fba15107f411",
+          "digest": "59f11f7e195a69a6d717b6331da1077b768aaa8bcbe2b0504159e46f23ae7254",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-4dda0fb-test-12",
+          "run": 12
+        },
+        {
+          "commit": "4dda0fbfeddbdec5a9649ad304122d48c5b3387a",
+          "tree": "2ce04abc7484c2e14cb6ec999176fba15107f411",
+          "digest": "59f11f7e195a69a6d717b6331da1077b768aaa8bcbe2b0504159e46f23ae7254",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-add-admin-sql-console-4dda0fb-build-13",
+          "run": 13
+        },
+        {
+          "commit": "4f11fc8147d4787628fc10ec57f3d1c09e42ee18",
+          "tree": "0b3e1142e7404376e9a74bc92faff8497163e703",
+          "digest": "257b7ecf9b9d7c2c45744c904d4f49b097f9dc75ba9be8ded83c5ad8c88d38d5",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-1228-2345/QuantLab-add-admin-sql-console-4f11fc8-test-14",
+          "run": 14
+        },
+        {
+          "commit": "4f11fc8147d4787628fc10ec57f3d1c09e42ee18",
+          "tree": "0b3e1142e7404376e9a74bc92faff8497163e703",
+          "digest": "257b7ecf9b9d7c2c45744c904d4f49b097f9dc75ba9be8ded83c5ad8c88d38d5",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-1228-2345/QuantLab-add-admin-sql-console-4f11fc8-build-15",
+          "run": 15
+        },
+        {
+          "commit": "107291fa1c62967ca0134b189e5db3361d8bfb6f",
+          "tree": "f083b019bd5c27b0dd36b476229c59449ecd8d9f",
+          "digest": "de313d486157209f447b904e30a845fe812b5916dca550c03032531556eb52c7",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-recheck-1228/QuantLab-add-admin-sql-console-107291f-test-16",
+          "run": 16
+        },
+        {
+          "commit": "107291fa1c62967ca0134b189e5db3361d8bfb6f",
+          "tree": "f083b019bd5c27b0dd36b476229c59449ecd8d9f",
+          "digest": "de313d486157209f447b904e30a845fe812b5916dca550c03032531556eb52c7",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-recheck-1228/QuantLab-add-admin-sql-console-107291f-build-17",
+          "run": 17
+        },
+        {
+          "commit": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+          "tree": "9e737589523fa33ee2fea4ecf8bdf2e31c1262aa",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-final-1229-0006/QuantLab-add-admin-sql-console-d4f9c9f-test-18",
+          "run": 18
+        },
+        {
+          "commit": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+          "tree": "9e737589523fa33ee2fea4ecf8bdf2e31c1262aa",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 3,
+          "path": "/private/tmp/ql-direct-final-1229-0006/QuantLab-add-admin-sql-console-d4f9c9f-build-19",
+          "run": 19
+        },
+        {
+          "commit": "27b86f468086b87ac7679790860e052c96be4487",
+          "tree": "fdd87e01c0d213e9c102459e4d19e891830cbc37",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 4,
+          "path": "/private/tmp/ql-sql-1230-2108/QuantLab-add-admin-sql-console-27b86f4-test-20",
+          "run": 20
+        },
+        {
+          "commit": "27b86f468086b87ac7679790860e052c96be4487",
+          "tree": "fdd87e01c0d213e9c102459e4d19e891830cbc37",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 4,
+          "path": "/private/tmp/ql-sql-1230-2108/QuantLab-add-admin-sql-console-27b86f4-build-21",
+          "run": 21
+        },
+        {
+          "commit": "b95e7d911dce5a107230235fe517467df36ac81b",
+          "tree": "56669b913f14f2f96591a63872749fa70d5e3959",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 5,
+          "path": "/private/tmp/ql-sql-1230-2202/QuantLab-add-admin-sql-console-b95e7d9-test-22",
+          "run": 22
+        },
+        {
+          "commit": "b95e7d911dce5a107230235fe517467df36ac81b",
+          "tree": "56669b913f14f2f96591a63872749fa70d5e3959",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 5,
+          "path": "/private/tmp/ql-sql-1230-2202/QuantLab-add-admin-sql-console-b95e7d9-build-23",
+          "run": 23
+        },
+        {
+          "commit": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+          "tree": "f213bb80719d1fa5a21092f27fa698f8e977eb24",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 6,
+          "path": "/private/tmp/ql-sql-0101-1435/QuantLab-add-admin-sql-console-0b46dae-test-24",
+          "run": 24
+        },
+        {
+          "commit": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+          "tree": "f213bb80719d1fa5a21092f27fa698f8e977eb24",
+          "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+          "generation": 6,
+          "path": "/private/tmp/ql-sql-0101-1435/QuantLab-add-admin-sql-console-0b46dae-build-25",
+          "run": 25
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "b95e7d911dce5a107230235fe517467df36ac81b",
+          "testRun": 22,
+          "buildRun": 23,
+          "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+          "file": "dist/quantlab-sql-b95e7d9-linux-amd64.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-console.sh && sh logs/be-service.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-build.sh",
+          "artifact": "7862771125f5e0e439d2ca3933248d8ea59342b88e34cf99d9959616ec1990be",
+          "base": "0add5fac1b8d53e079023f3e52d281ad8282930b",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-01",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-01.log",
+          "recovery": "deploy-1230/recovery-01.log"
+        },
+        {
+          "commit": "b95e7d911dce5a107230235fe517467df36ac81b",
+          "testRun": 22,
+          "buildRun": 23,
+          "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+          "file": "dist/quantlab-sql-b95e7d9-linux-amd64.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-console.sh && sh logs/be-service.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-build.sh",
+          "artifact": "7862771125f5e0e439d2ca3933248d8ea59342b88e34cf99d9959616ec1990be",
+          "base": "0add5fac1b8d53e079023f3e52d281ad8282930b",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-02",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-02.log",
+          "recovery": "deploy-1230/recovery-02.log"
+        },
+        {
+          "commit": "b95e7d911dce5a107230235fe517467df36ac81b",
+          "testRun": 22,
+          "buildRun": 23,
+          "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+          "file": "dist/quantlab-sql-b95e7d9-linux-amd64.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-console.sh && sh logs/be-service.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/be-build.sh",
+          "artifact": "7862771125f5e0e439d2ca3933248d8ea59342b88e34cf99d9959616ec1990be",
+          "base": "0add5fac1b8d53e079023f3e52d281ad8282930b",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-03",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-03.log",
+          "recovery": "deploy-1230/recovery-03.log"
+        },
+        {
+          "commit": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+          "testRun": 24,
+          "buildRun": 25,
+          "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+          "file": "dist/quantlab-sql-0b46dae-linux-amd64.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/be-console.sh && sh logs/be-service.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/be-build.sh",
+          "artifact": "fb9545cceb478f76d8ea2d8d857e13962c3a51f4876b8820d879400336c13dfd",
+          "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-0b46dae-da55eb1-04",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-0101/production-04.log",
+          "recovery": "deploy-0101/recovery-04.log"
+        },
+        {
+          "commit": "0b46dae025350e5fdd473d9364a44a33961b19ad",
+          "testRun": 24,
+          "buildRun": 25,
+          "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+          "file": "dist/quantlab-sql-0b46dae-linux-amd64.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/be-console.sh && sh logs/be-service.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/be-build.sh",
+          "artifact": "fb9545cceb478f76d8ea2d8d857e13962c3a51f4876b8820d879400336c13dfd",
+          "base": "2582ccb1bd1524de8ae847b321364ab304c06226",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-0b46dae-da55eb1-05",
+          "result": "pass",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "deploy-0101/production-05.log"
+        }
+      ]
+    },
+    "QuantLab-FE": {
+      "history": [
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-sql-console",
+          "generation": 1,
+          "base": "0db737b347b1c0406b416780186a6b2e79389b20",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sql-1228/QuantLab-FE",
+          "branch": "codex/add-admin-sql-console-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-sql-console",
+          "generation": 2,
+          "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+          "path": "/Users/agoxq/.codex/worktrees/ql-sql-integrate-1228/QuantLab-FE",
+          "branch": "codex/add-admin-sql-console-2",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "reason": "2026-12-28 按用户决定保留已上线监控和回测增量，替换第一代工作树，复验新组合"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-sql-console",
+          "generation": 3,
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-sql-1230-core/QuantLab-FE",
+          "branch": "codex/add-admin-sql-console-3",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "selection": {
+            "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+            "profile": "retained-v1",
+            "release": "v1.0.0",
+            "source": "retained"
+          },
+          "reason": "SQL-1230-core-integrate"
+        },
+        {
+          "repo": "QuantLab-FE",
+          "change": "add-admin-sql-console",
+          "generation": 4,
+          "base": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+          "path": "/Users/agoxq/.devflow/worktrees/ql-sql-0101-web/QuantLab-FE",
+          "branch": "codex/add-admin-sql-console-4",
+          "common": "/Users/agoxq/Documents/Project/QuantLab-FE/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console",
+          "selection": {
+            "commit": "aec43e9425fa97f872671ddb2550934c59af1e2c",
+            "profile": "retained-v1",
+            "release": "v1.0.0",
+            "source": "retained"
+          },
+          "reason": "SQL-0101-rebase"
+        }
+      ],
+      "exports": [
+        {
+          "commit": "c1922bc8d987130f995939c1caa9bfd0b813d6d3",
+          "tree": "3ce376f2d2d3ab2571b0850b810498bc2af6f4cc",
+          "digest": "d35356c5a5f90a390c919b35f10ba2ab3afad492a3ce64461d1c6f82e7bca75d",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-test-1",
+          "run": 1
+        },
+        {
+          "commit": "c1922bc8d987130f995939c1caa9bfd0b813d6d3",
+          "tree": "3ce376f2d2d3ab2571b0850b810498bc2af6f4cc",
+          "digest": "d35356c5a5f90a390c919b35f10ba2ab3afad492a3ce64461d1c6f82e7bca75d",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-test-20261228-1645/QuantLab-FE-add-admin-sql-console-c1922bc-build-2",
+          "run": 2
+        },
+        {
+          "commit": "c1922bc8d987130f995939c1caa9bfd0b813d6d3",
+          "tree": "3ce376f2d2d3ab2571b0850b810498bc2af6f4cc",
+          "digest": "d35356c5a5f90a390c919b35f10ba2ab3afad492a3ce64461d1c6f82e7bca75d",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-perf-1228-1745/QuantLab-FE-add-admin-sql-console-c1922bc-test-3",
+          "run": 3
+        },
+        {
+          "commit": "c1922bc8d987130f995939c1caa9bfd0b813d6d3",
+          "tree": "3ce376f2d2d3ab2571b0850b810498bc2af6f4cc",
+          "digest": "d35356c5a5f90a390c919b35f10ba2ab3afad492a3ce64461d1c6f82e7bca75d",
+          "generation": 1,
+          "path": "/private/tmp/ql-sql-perf-1228-1745/QuantLab-FE-add-admin-sql-console-c1922bc-build-4",
+          "run": 4
+        },
+        {
+          "commit": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+          "tree": "6ffe248c992bc718999b0d2e8fe49827f1b0daec",
+          "digest": "423f1caf52a2f211432bf9a1977e6559d6817debb567ca942a5cd8674fc0794f",
+          "generation": 2,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-test-5",
+          "run": 5
+        },
+        {
+          "commit": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+          "tree": "6ffe248c992bc718999b0d2e8fe49827f1b0daec",
+          "digest": "423f1caf52a2f211432bf9a1977e6559d6817debb567ca942a5cd8674fc0794f",
+          "generation": 2,
+          "path": "/private/tmp/ql-sql-reconcile-1228-2026/QuantLab-FE-add-admin-sql-console-71dcf72-build-6",
+          "run": 6
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "tree": "3251b00989d2652b023286983ed3d923dc436252",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-1230-2108/QuantLab-FE-add-admin-sql-console-dd67624-test-7",
+          "run": 7
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "tree": "3251b00989d2652b023286983ed3d923dc436252",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-1230-2108/QuantLab-FE-add-admin-sql-console-dd67624-build-8",
+          "run": 8
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "tree": "3251b00989d2652b023286983ed3d923dc436252",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-1230-2202/QuantLab-FE-add-admin-sql-console-dd67624-test-9",
+          "run": 9
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "tree": "3251b00989d2652b023286983ed3d923dc436252",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 3,
+          "path": "/private/tmp/ql-sql-1230-2202/QuantLab-FE-add-admin-sql-console-dd67624-build-10",
+          "run": 10
+        },
+        {
+          "commit": "da55eb1bf177328e5d425777e4694ff3604eac66",
+          "tree": "4eab4b3953aa0b0bc65bd1bb7951fe786aab35d1",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 4,
+          "path": "/private/tmp/ql-sql-0101-1435/QuantLab-FE-add-admin-sql-console-da55eb1-test-11",
+          "run": 11
+        },
+        {
+          "commit": "da55eb1bf177328e5d425777e4694ff3604eac66",
+          "tree": "4eab4b3953aa0b0bc65bd1bb7951fe786aab35d1",
+          "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+          "generation": 4,
+          "path": "/private/tmp/ql-sql-0101-1435/QuantLab-FE-add-admin-sql-console-da55eb1-build-12",
+          "run": 12
+        }
+      ],
+      "attempts": [
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "testRun": 9,
+          "buildRun": 10,
+          "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+          "file": "web.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-test.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-build.sh",
+          "artifact": "9202d496acd18ac6a6fd087faba342e0ecb4baef26f5c026c5c15612ad242d22",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-01",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-01.log",
+          "recovery": "deploy-1230/recovery-01.log"
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "testRun": 9,
+          "buildRun": 10,
+          "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+          "file": "web.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-test.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-build.sh",
+          "artifact": "9202d496acd18ac6a6fd087faba342e0ecb4baef26f5c026c5c15612ad242d22",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-02",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-02.log",
+          "recovery": "deploy-1230/recovery-02.log"
+        },
+        {
+          "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+          "testRun": 9,
+          "buildRun": 10,
+          "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+          "file": "web.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-test.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-1230-2202 && sh logs/fe-build.sh",
+          "artifact": "9202d496acd18ac6a6fd087faba342e0ecb4baef26f5c026c5c15612ad242d22",
+          "base": "926455abf8874c4606466f4b774c7cb6608ce57d",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-b95e7d9-dd67624-03",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-1230/production-attempt-03.log",
+          "recovery": "deploy-1230/recovery-03.log"
+        },
+        {
+          "commit": "da55eb1bf177328e5d425777e4694ff3604eac66",
+          "testRun": 11,
+          "buildRun": 12,
+          "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+          "file": "web.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/fe-test.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/fe-build.sh",
+          "artifact": "60273ce0f71ba26d19898a34de4312ae3c26d912c66b26db3d852db16b55ef72",
+          "base": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-0b46dae-da55eb1-04",
+          "result": "pass",
+          "status": "failed",
+          "smoke": "not_run",
+          "receipt": "deploy-0101/production-04.log",
+          "recovery": "deploy-0101/recovery-04.log"
+        },
+        {
+          "commit": "da55eb1bf177328e5d425777e4694ff3604eac66",
+          "testRun": 11,
+          "buildRun": 12,
+          "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+          "file": "web.tar.gz",
+          "testCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/fe-test.sh",
+          "buildCommand": "cd /private/tmp/ql-sql-0101-1435 && sh logs/fe-build.sh",
+          "artifact": "60273ce0f71ba26d19898a34de4312ae3c26d912c66b26db3d852db16b55ef72",
+          "base": "6be5dbe3f2c967cc936970b6f1044a4eae17c705",
+          "environment": "production",
+          "guard": "mutex",
+          "attempt": "sql-0b46dae-da55eb1-05",
+          "result": "pass",
+          "status": "success",
+          "smoke": "pass",
+          "receipt": "deploy-0101/production-05.log"
+        }
+      ]
+    }
+  }
+}

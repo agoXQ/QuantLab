@@ -1,0 +1,44 @@
+{
+  "initial": [
+    {
+      "workdir": "/Users/agoxq/Documents/Project/QuantLab",
+      "exit": 3,
+      "body": "old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=d4f9c9fb04e15a0bacb4db539bf1b6b84544830f reviewed=fef8283593d897fbf327042850d03415f945a758\nintegrate latest dev and repeat verification\n"
+    },
+    {
+      "workdir": "/Users/agoxq/Documents/Project/QuantLab-FE",
+      "exit": 3,
+      "body": "old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=926455abf8874c4606466f4b774c7cb6608ce57d\nintegrate latest dev and repeat verification\n"
+    },
+    {
+      "workdir": "/Users/agoxq/.codex/worktrees/ql-sql-integrate-1228/QuantLab",
+      "exit": 3,
+      "body": "old=fef8283593d897fbf327042850d03415f945a758 dev=fef8283593d897fbf327042850d03415f945a758 candidate=d4f9c9fb04e15a0bacb4db539bf1b6b84544830f reviewed=fef8283593d897fbf327042850d03415f945a758\nintegrate latest dev and repeat verification\n"
+    },
+    {
+      "workdir": "/Users/agoxq/.codex/worktrees/ql-sql-integrate-1228/QuantLab-FE",
+      "exit": 3,
+      "body": "old=926455abf8874c4606466f4b774c7cb6608ce57d dev=926455abf8874c4606466f4b774c7cb6608ce57d candidate=71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb reviewed=926455abf8874c4606466f4b774c7cb6608ce57d\nintegrate latest dev and repeat verification\n"
+    }
+  ],
+  "blocked": [
+    {
+      "action": "prepare-release",
+      "i": 0,
+      "code": 3,
+      "allowed": false,
+      "missing": [
+        "unknown or changed baseline: verify dependencies, replace and retest"
+      ]
+    },
+    {
+      "action": "prepare-release",
+      "i": 1,
+      "code": 3,
+      "allowed": false,
+      "missing": [
+        "unknown or changed baseline: verify dependencies, replace and retest"
+      ]
+    }
+  ]
+}

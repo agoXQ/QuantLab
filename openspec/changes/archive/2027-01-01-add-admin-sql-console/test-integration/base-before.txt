@@ -1,0 +1,6 @@
+expected base 498467d7edb52282bb6ed084ab928792ad576554 dev files changed 2835 monitor files 31 sql files 73
+mismatched objects 31 examples ['app/dbmonitor/Dockerfile', 'app/dbmonitor/README.md', 'app/dbmonitor/bench.py', 'app/dbmonitor/board.py', 'app/dbmonitor/load_sample.py', 'app/dbmonitor/monitor.py']
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/test-integration/compare.py", line 61, in <module>
+    assert not wrong, 'the candidate must preserve the entire reviewed tree including object modes'
+AssertionError: the candidate must preserve the entire reviewed tree including object modes

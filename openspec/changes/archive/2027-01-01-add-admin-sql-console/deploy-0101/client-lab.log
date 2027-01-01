@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/client-lab.py", line 99, in <module>
+    simulate(Path(temp),stack)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-0101/client-lab.py", line 80, in simulate
+    login.phase(mode,m,reads,writers,dirs,(os.getuid(),os.getgid()),lambda stmt:sql(ctl,stmt),lambda:None)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/login-03.py", line 236, in phase
+    with secret_directory(root, owner) as fd:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 117, in __enter__
+    return next(self.gen)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/login-03.py", line 85, in secret_directory
+    check(root.is_absolute() and root.resolve(strict=True) == root)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/add-admin-sql-console/deploy-1230/login-03.py", line 47, in check
+    raise ValueError("guard failed")
+ValueError: guard failed

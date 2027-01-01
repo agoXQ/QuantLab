@@ -1,0 +1,52 @@
+=== RUN   TestReleaseGuestProbe
+=== RUN   TestReleaseGuestProbe/false
+2027/01/01 14:38:50 [sql-console] request_id=14697e4a-a199-45a6-aaf9-f1f3ee050cbf action=access status=200 elapsed=58.083µs
+2027/01/01 14:38:50 [sql-console] request_id=c7874a59-8880-439b-affe-8b85923a8f1a action=open status=403 elapsed=18.291µs
+2027/01/01 14:38:50 [sql-console] request_id=22e2dbc9-26fb-4c94-9bc0-7b74178d0b68 action=open status=403 elapsed=6.459µs
+2027/01/01 14:38:50 [sql-console] request_id=95a4c7bc-89b4-4169-b8e3-11b012ea3344 action=catalog status=403 elapsed=3.375µs
+2027/01/01 14:38:50 [sql-console] request_id=8025b76d-c952-47c7-a460-0bc71a329262 action=catalog status=403 elapsed=6.875µs
+2027/01/01 14:38:50 [sql-console] request_id=0087b3a4-98b1-47f1-9009-b86175f0c027 action=query status=403 elapsed=3.458µs
+2027/01/01 14:38:50 [sql-console] request_id=43a1bcb3-8431-4586-8dea-df98ed983235 action=query status=403 elapsed=3.334µs
+2027/01/01 14:38:50 [sql-console] request_id=2606014c-8158-413f-9051-d77bfdde2cc0 action=preview status=403 elapsed=3.292µs
+2027/01/01 14:38:50 [sql-console] request_id=4f8014b3-02ff-4207-8a47-c8ac7d0b9c1c action=preview status=403 elapsed=3.25µs
+2027/01/01 14:38:50 [sql-console] request_id=e2ae7964-f274-4404-aa69-135ffe5cc10a action=confirm status=403 elapsed=2.625µs
+2027/01/01 14:38:50 [sql-console] request_id=bc198c45-4507-4e85-a2be-27ea5a696087 action=confirm status=403 elapsed=2.334µs
+2027/01/01 14:38:50 [sql-console] request_id=5d5ba617-d886-4d2f-9eb9-ff2650bdc3cc action=cancel status=403 elapsed=6.292µs
+2027/01/01 14:38:50 [sql-console] request_id=4f51aa1b-92a0-4dcd-84bf-371948e4001b action=cancel status=403 elapsed=2.583µs
+2027/01/01 14:38:50 [sql-console] request_id=769080e9-8f79-4142-901b-7a278eb05d5e action=status status=403 elapsed=5.625µs
+2027/01/01 14:38:50 [sql-console] request_id=b79feae1-11c4-4de7-bc5b-365bdbe33756 action=status status=403 elapsed=2.709µs
+2027/01/01 14:38:50 [sql-console] request_id=fb5d039a-6163-42c2-90bd-80ae2801cb62 action=history status=403 elapsed=2.292µs
+2027/01/01 14:38:50 [sql-console] request_id=6cf508a6-2ad6-4219-acd5-16bb828cebb1 action=history status=403 elapsed=2.458µs
+2027/01/01 14:38:50 [sql-console] request_id=4c98a1a3-b688-4195-8b1f-c6ef75881f90 action=revoke status=403 elapsed=2.208µs
+2027/01/01 14:38:50 [sql-console] request_id=5dbd1b1f-7a71-46a5-9c6f-1d88051b6cc0 action=revoke status=403 elapsed=2µs
+    guest_release_test.go:17: PASS HTTP, anonymous, cache, POST, flag False
+        [('access', False, 200), ('open', False, 403), ('open', True, 403), ('catalog', False, 403), ('catalog', True, 403), ('query', False, 403), ('query', True, 403), ('preview', False, 403), ('preview', True, 403), ('confirm', False, 403), ('confirm', True, 403), ('cancel', False, 403), ('cancel', True, 403), ('status', False, 403), ('status', True, 403), ('history', False, 403), ('history', True, 403), ('revoke', False, 403), ('revoke', True, 403)]
+        
+=== RUN   TestReleaseGuestProbe/true
+2027/01/01 14:38:50 [sql-console] request_id=e33a27a7-8bd9-4889-aa24-4b103b637a91 action=access status=401 elapsed=26.667µs
+2027/01/01 14:38:50 [sql-console] request_id=1ff193a2-3524-4d2c-b43e-115bc7390d9c action=open status=401 elapsed=9.208µs
+2027/01/01 14:38:50 [sql-console] request_id=c608db48-762c-4315-b193-3e8c4202c170 action=open status=403 elapsed=19.042µs
+2027/01/01 14:38:50 [sql-console] request_id=781d4963-6d78-4376-9706-4b1fc4414c03 action=catalog status=403 elapsed=5.375µs
+2027/01/01 14:38:50 [sql-console] request_id=b6c06fb0-dd28-45f5-b6b6-cbc56a2a4702 action=catalog status=401 elapsed=6.75µs
+2027/01/01 14:38:50 [sql-console] request_id=3aa4eb68-5791-4896-bcee-6eb7adb0e6b0 action=query status=403 elapsed=3.5µs
+2027/01/01 14:38:50 [sql-console] request_id=7de95f49-5660-49fe-913b-f3414208cfbd action=query status=401 elapsed=4.25µs
+2027/01/01 14:38:50 [sql-console] request_id=fec2811b-071e-4e91-a0dc-1bf9f6d29a19 action=preview status=403 elapsed=6.042µs
+2027/01/01 14:38:50 [sql-console] request_id=3c77cdd1-d8e9-4f67-b646-9771707f322a action=preview status=401 elapsed=15.291µs
+2027/01/01 14:38:50 [sql-console] request_id=db3bbd0f-a226-466a-a196-b9c52af8be67 action=confirm status=403 elapsed=2.667µs
+2027/01/01 14:38:50 [sql-console] request_id=430bfe21-a076-4e7c-b9e9-8e4a7251925e action=confirm status=401 elapsed=5.417µs
+2027/01/01 14:38:50 [sql-console] request_id=c50a5d7b-1eb3-4e68-9faf-e9a109f4360b action=cancel status=403 elapsed=13.541µs
+2027/01/01 14:38:50 [sql-console] request_id=87b2731f-a874-426a-ac05-3f9d7753b46c action=cancel status=401 elapsed=5µs
+2027/01/01 14:38:50 [sql-console] request_id=d151c986-c1df-4193-a279-20b96687e552 action=status status=403 elapsed=5.334µs
+2027/01/01 14:38:50 [sql-console] request_id=2dd29543-baea-4dcf-9874-ffbb8f1cf91a action=status status=401 elapsed=5.125µs
+2027/01/01 14:38:50 [sql-console] request_id=334cd63b-c153-4371-81b6-7ae19b410172 action=history status=403 elapsed=2.875µs
+2027/01/01 14:38:50 [sql-console] request_id=5325f9fe-89f3-4c34-b803-7ad352897e52 action=history status=401 elapsed=33.375µs
+2027/01/01 14:38:50 [sql-console] request_id=c955315f-dd57-4edb-8516-cb8a4ca33fb2 action=revoke status=403 elapsed=2.375µs
+2027/01/01 14:38:50 [sql-console] request_id=d9ec9af9-6091-48e5-a862-e79a6ec804c3 action=revoke status=401 elapsed=2.292µs
+    guest_release_test.go:17: PASS HTTP, anonymous, cache, POST, flag True
+        [('access', False, 401), ('open', False, 401), ('open', True, 403), ('catalog', False, 403), ('catalog', True, 401), ('query', False, 403), ('query', True, 401), ('preview', False, 403), ('preview', True, 401), ('confirm', False, 403), ('confirm', True, 401), ('cancel', False, 403), ('cancel', True, 401), ('status', False, 403), ('status', True, 401), ('history', False, 403), ('history', True, 401), ('revoke', False, 403), ('revoke', True, 401)]
+        
+--- PASS: TestReleaseGuestProbe (0.39s)
+    --- PASS: TestReleaseGuestProbe/false (0.24s)
+    --- PASS: TestReleaseGuestProbe/true (0.15s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.920s

@@ -1,0 +1,40 @@
+[
+  {
+    "repo": "QuantLab",
+    "base": "bfb589ddb37e7ed9ae2f6795723a691185ea3dfc",
+    "commit": "4dda0fbfeddbdec5a9649ad304122d48c5b3387a",
+    "prepare-release": {
+      "allowed": true,
+      "missing": [],
+      "exit": 0,
+      "scope": "fd6584580a5b5c07fecbeb696d9ffbcf222ebaf7a271ba8fe39cdde1745ab0db"
+    },
+    "production": {
+      "allowed": false,
+      "missing": [
+        "production"
+      ],
+      "exit": 3,
+      "scope": "13ec57145c0996b2d947025635a066c4593b73bdea8d5e7093bd5bcfcd9b88f5"
+    }
+  },
+  {
+    "repo": "QuantLab-FE",
+    "base": "ba9bc15c476dbfdb407444ce79a18b2550cd921e",
+    "commit": "71dcf7246290dfe8c2c2a1120f3d3a2100ab66eb",
+    "prepare-release": {
+      "allowed": true,
+      "missing": [],
+      "exit": 0,
+      "scope": "a0168778e3ede8b7af86c2cec1291972fa1605e64e022b6c09a7353393497391"
+    },
+    "production": {
+      "allowed": false,
+      "missing": [
+        "production"
+      ],
+      "exit": 3,
+      "scope": "9282dc4702f6d673b5cac2010308935f101e8753616025c40530826f2202e075"
+    }
+  }
+]

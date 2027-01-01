@@ -1,0 +1,15 @@
+2027-01-01T14:37:51+08:00
+LOCKED
+PREPARED_82_VERIFIED
+failed quantlab_backtest
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "commission-03.py", line 31, in sql
+    return docker('exec','-i','-e','PGOPTIONS='+opts,B.PG,
+  File "commission-03.py", line 26, in docker
+    return call('/usr/bin/docker', *args, **kw)
+  File "commission-03.py", line 22, in call
+    require(child.returncode==0, 'subcommand '+str(cmd[0])+' failed')
+  File "/opt/quantlab/sql-b95e7d9-dd67624-01/backup-console.py", line 83, in require
+    raise Refused(reason)
+<run_path>.Refused: subcommand /usr/bin/docker failed

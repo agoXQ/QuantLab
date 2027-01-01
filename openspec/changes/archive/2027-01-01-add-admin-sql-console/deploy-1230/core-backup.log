@@ -1,0 +1,18 @@
+test_bad_input_rejected_before_decryption (__main__.Synthetic) ... ok
+test_compare_authentication_and_drift (__main__.Synthetic) ... ok
+test_environment_digests_only (__main__.Synthetic) ... ok
+test_inventory_with_no_external_commands (__main__.Synthetic) ... ok
+test_known_startup_difference_only (__main__.Synthetic) ... ok
+test_manifest_mismatch (__main__.Synthetic) ... ok
+test_members (__main__.Synthetic) ... ok
+test_path_guards (__main__.Synthetic) ... ok
+test_pg_settings_and_guards (__main__.Synthetic) ... ok
+test_readback_requires_complete_authenticated_members (__main__.Synthetic) ... ok
+test_roundtrip (__main__.Synthetic) ... ok
+test_synthetic_metadata (__main__.Synthetic) ... ok
+test_volume_source_and_name (__main__.Synthetic) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.448s
+
+OK

@@ -1,0 +1,176 @@
+go test -v -cover -count=1 ./...
+	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole		coverage: 0.0% of statements
+=== RUN   TestRead
+--- PASS: TestRead (1.77s)
+=== RUN   TestPreview
+--- PASS: TestPreview (1.78s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (1.46s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (4.39s)
+=== RUN   TestRace
+--- PASS: TestRace (2.81s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (2.94s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (1.81s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (1.14s)
+=== RUN   TestCatalogWorkQueries
+--- PASS: TestCatalogWorkQueries (1.70s)
+=== RUN   TestCatalogWorkWrite
+--- PASS: TestCatalogWorkWrite (2.72s)
+=== RUN   TestCatalogWorkAmbiguity
+--- PASS: TestCatalogWorkAmbiguity (2.64s)
+=== RUN   TestCatalogWorkRecheck
+--- PASS: TestCatalogWorkRecheck (1.59s)
+=== RUN   TestTargetCheckout
+--- PASS: TestTargetCheckout (1.15s)
+=== RUN   TestDelayedCancelReleasesReader
+    pressure_test.go:461: request returned at 1.537167333s, lock gone by 1.721703291s, positive samples after return 5
+    pressure_test.go:463: reader PID 181 still held the table after response
+--- FAIL: TestDelayedCancelReleasesReader (3.34s)
+=== RUN   TestPooledLoginRevoked
+--- PASS: TestPooledLoginRevoked (1.77s)
+=== RUN   TestTargetPoolBudget
+--- PASS: TestTargetPoolBudget (1.21s)
+=== RUN   TestReaderLoginRevokedBeforeConfirm
+=== RUN   TestReaderLoginRevokedBeforeConfirm/disabled
+=== RUN   TestReaderLoginRevokedBeforeConfirm/expired
+=== RUN   TestReaderLoginRevokedBeforeConfirm/connect
+--- PASS: TestReaderLoginRevokedBeforeConfirm (3.12s)
+    --- PASS: TestReaderLoginRevokedBeforeConfirm/disabled (0.75s)
+    --- PASS: TestReaderLoginRevokedBeforeConfirm/expired (1.05s)
+    --- PASS: TestReaderLoginRevokedBeforeConfirm/connect (1.31s)
+=== RUN   TestReadPlansOnlyForFixedCatalog
+--- PASS: TestReadPlansOnlyForFixedCatalog (1.35s)
+=== RUN   TestReaderDrain
+--- PASS: TestReaderDrain (1.60s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (6.53s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (1.16s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (2.02s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (4.84s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (2.62s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 994.812833ms
+--- PASS: TestDirectLargeCatalog (3.56s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (13.19s)
+    --- PASS: TestLostCommitReply/admission-rollback (1.78s)
+    --- PASS: TestLostCommitReply/admission-commit (3.33s)
+    --- PASS: TestLostCommitReply/target-rollback (1.66s)
+    --- PASS: TestLostCommitReply/target-commit (2.01s)
+    --- PASS: TestLostCommitReply/report-rollback (2.47s)
+    --- PASS: TestLostCommitReply/report-commit (1.94s)
+=== RUN   TestCapacity
+--- PASS: TestCapacity (0.91s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (1.28s)
+=== RUN   TestPolicyInput
+--- PASS: TestPolicyInput (0.66s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.80s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.70s)
+=== RUN   TestUntrustedReceiptTable
+--- PASS: TestUntrustedReceiptTable (1.07s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (1.64s)
+=== RUN   TestConflictAndRetryLimit
+--- PASS: TestConflictAndRetryLimit (2.08s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (1.04s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.88s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestSQLPressure
+    pressure_test.go:294: opt in with scripts/pressure.py
+--- SKIP: TestSQLPressure (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (2.31s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:461: request returned at 803.931209ms, lock gone by 813.332125ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (1.75s)
+=== RUN   TestPressurePhaseBreakdown
+--- PASS: TestPressurePhaseBreakdown (1.93s)
+=== RUN   TestPressureWriteBreakdown
+--- PASS: TestPressureWriteBreakdown (0.00s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (1.07s)
+=== RUN   TestUnverifiedPrimary
+--- PASS: TestUnverifiedPrimary (0.97s)
+=== RUN   TestSerialPreview
+--- PASS: TestSerialPreview (1.70s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (2.18s)
+=== RUN   TestResponseByteLimit
+=== RUN   TestResponseByteLimit/query
+=== RUN   TestResponseByteLimit/preview
+--- PASS: TestResponseByteLimit (5.56s)
+    --- PASS: TestResponseByteLimit/query (2.90s)
+    --- PASS: TestResponseByteLimit/preview (2.66s)
+=== RUN   TestRollbackReplyDeadline
+--- PASS: TestRollbackReplyDeadline (3.08s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (1.83s)
+=== RUN   TestConfirmHundred
+    window_test.go:48: confirm want 200 got 504 {"code":504,"message":"操作未完成，请核对操作状态","reason":"TIMEOUT","request_id":"e093306c-2e3a-445f-80ed-e7c5ff1e59df"}
+--- FAIL: TestConfirmHundred (1.95s)
+FAIL
+coverage: 83.3% of statements
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	107.936s
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.22s)
+=== RUN   TestPGApplyChecked
+--- PASS: TestPGApplyChecked (0.16s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.11s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestExplicitInsertDefaults
+--- PASS: TestExplicitInsertDefaults (0.00s)
+=== RUN   TestDeny
+--- PASS: TestDeny (0.00s)
+=== RUN   TestPGPreview
+--- PASS: TestPGPreview (0.14s)
+=== RUN   TestPGCheckInsertAndTypes
+--- PASS: TestPGCheckInsertAndTypes (0.14s)
+=== RUN   TestPGPreviewSize
+--- PASS: TestPGPreviewSize (0.20s)
+=== RUN   TestPGQuery
+--- PASS: TestPGQuery (0.16s)
+=== RUN   TestPGSize
+--- PASS: TestPGSize (0.30s)
+=== RUN   TestDepthAndSize
+--- PASS: TestDepthAndSize (0.00s)
+=== RUN   FuzzParse
+=== RUN   FuzzParse/seed#0
+=== RUN   FuzzParse/seed#1
+=== RUN   FuzzParse/seed#2
+=== RUN   FuzzParse/seed#3
+=== RUN   FuzzParse/seed#4
+--- PASS: FuzzParse (0.00s)
+    --- PASS: FuzzParse/seed#0 (0.00s)
+    --- PASS: FuzzParse/seed#1 (0.00s)
+    --- PASS: FuzzParse/seed#2 (0.00s)
+    --- PASS: FuzzParse/seed#3 (0.00s)
+    --- PASS: FuzzParse/seed#4 (0.00s)
+PASS
+coverage: 89.5% of statements
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	2.098s	coverage: 89.5% of statements
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]
+FAIL

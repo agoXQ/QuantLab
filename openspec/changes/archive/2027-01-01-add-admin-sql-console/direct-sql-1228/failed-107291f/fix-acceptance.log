@@ -1,0 +1,139 @@
+go test -v -overlay=/private/tmp/ql-direct-recheck-1228/logs/fix-acceptance.json -count=1 -run ^Test(Verify|Extra) ./internal/console
+=== RUN   TestExtraAC01AC06Authorization
+    extra-acceptance_test.go:110: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:111: open refused HTTP 403 / DENIED
+    extra-acceptance_test.go:112: catalog refused HTTP 403 / DENIED
+    extra-acceptance_test.go:113: query refused HTTP 403 / DENIED
+    extra-acceptance_test.go:114: open refused HTTP 403 / DENIED
+    extra-acceptance_test.go:117: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/reader
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/other-admin
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/different-workspace
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/different-valid-target
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/missing-origin
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/changed-token
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/expired-token
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/missing-identity
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/revoked-workspace
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+--- PASS: TestExtraAC01AC06Authorization (2.70s)
+    --- PASS: TestExtraAC01AC06Authorization/reader (0.06s)
+    --- PASS: TestExtraAC01AC06Authorization/other-admin (0.06s)
+    --- PASS: TestExtraAC01AC06Authorization/different-workspace (0.05s)
+    --- PASS: TestExtraAC01AC06Authorization/different-valid-target (0.04s)
+    --- PASS: TestExtraAC01AC06Authorization/missing-origin (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/changed-token (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/expired-token (0.04s)
+    --- PASS: TestExtraAC01AC06Authorization/missing-identity (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/revoked-workspace (0.04s)
+=== RUN   TestExtraAC02AC04Rejected
+=== RUN   TestExtraAC02AC04Rejected/AC02-condition
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-join
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-table
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-cross-database
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-update
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-insert
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-delete
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-write-cte
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-function
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-batch
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-alter
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-truncate
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-grant
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-copy
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-transaction
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/update-unfiltered
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/update-true
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/delete-unfiltered
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/delete-true
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+--- PASS: TestExtraAC02AC04Rejected (1.52s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-condition (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-join (0.04s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-table (0.04s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-cross-database (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-update (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-insert (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-delete (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-write-cte (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-function (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-batch (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-alter (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-truncate (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-grant (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-copy (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-transaction (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/update-unfiltered (0.07s)
+    --- PASS: TestExtraAC02AC04Rejected/update-true (0.09s)
+    --- PASS: TestExtraAC02AC04Rejected/delete-unfiltered (0.07s)
+    --- PASS: TestExtraAC02AC04Rejected/delete-true (0.05s)
+=== RUN   TestExtraAC04SideEffects
+=== RUN   TestExtraAC04SideEffects/trigger
+    extra-acceptance_test.go:208: confirm refused HTTP 409 / PREVIEW_STALE
+    extra-acceptance_test.go:222: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:223: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC04SideEffects/cascade
+    extra-acceptance_test.go:208: confirm refused HTTP 409 / PREVIEW_STALE
+    extra-acceptance_test.go:222: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:223: confirm refused HTTP 403 / DENIED
+--- PASS: TestExtraAC04SideEffects (2.08s)
+    --- PASS: TestExtraAC04SideEffects/trigger (0.98s)
+    --- PASS: TestExtraAC04SideEffects/cascade (1.10s)
+=== RUN   TestExtraAC05AC06Independent
+=== RUN   TestExtraAC05AC06Independent/INSERT
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+=== RUN   TestExtraAC05AC06Independent/UPDATE
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+=== RUN   TestExtraAC05AC06Independent/DELETE
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+--- PASS: TestExtraAC05AC06Independent (2.38s)
+    --- PASS: TestExtraAC05AC06Independent/INSERT (0.76s)
+    --- PASS: TestExtraAC05AC06Independent/UPDATE (0.84s)
+    --- PASS: TestExtraAC05AC06Independent/DELETE (0.79s)
+=== RUN   TestVerifyRecoveryAfterAuditUnavailable
+    verifications_test.go:24: pre-admission audit outage correctly returned 503, original row unchanged
+--- PASS: TestVerifyRecoveryAfterAuditUnavailable (0.92s)
+=== RUN   TestVerifySelectBoundaries
+    verifications_test.go:54: matched=499 returned=499 truncated=false
+    verifications_test.go:54: matched=500 returned=500 truncated=false
+    verifications_test.go:54: matched=501 returned=500 truncated=true
+    verifications_test.go:60: redacted INVALID_SQL
+    verifications_test.go:60: redacted TIMEOUT
+    verifications_test.go:60: redacted TARGET_UNAVAILABLE
+    verifications_test.go:60: redacted TARGET_UNAVAILABLE
+--- PASS: TestVerifySelectBoundaries (3.91s)
+=== RUN   TestVerifyCancelledPID
+    verifications_test.go:120: request returned at 822.040292ms, lock gone by 863.870167ms, positive samples after return 0
+--- PASS: TestVerifyCancelledPID (1.97s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	16.063s

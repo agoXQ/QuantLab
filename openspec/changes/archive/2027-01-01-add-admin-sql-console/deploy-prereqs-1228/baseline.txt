@@ -1,0 +1,51 @@
+2026-12-28T23:06:23+08:00
+b849e33da9b4d61756305fbee1eb7b959baf9f060c6b5137f27c3d2508582f55  index.html
+17ab4b0f42b75805c7c59c2b75d307f6c3b36ffdf58b44984a759d71c72a55ac  /etc/nginx/conf.d/quantlab.conf
+30f69ed04de90abeedca5f12faea8813f4e4de780aabc926f18b5b9676fab877  /etc/nginx/conf.d/quantlab-mcp.conf
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /proc/3807076/exe
+608b67436306a281e80386d2fbeb363134b4fd2c84b6af42ea79bf82af4ca90b  /opt/quantlab/bin/gateway
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /proc/3630698/exe
+19460ae8b0aaa8b866377981e4a52b140f4d2e32b2589f5a4be9a73f57d5d931  /opt/quantlab/bin/user
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /proc/4014528/exe
+08ca9fa4e21ff8f158410b0c0410ecb454bb4895a976402b6a9f7ae3b0a3f341  /opt/quantlab/bin/backtest
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /proc/4014841/exe
+093ca87ec426a20e4851efeaa1690c734d52843bd5d6554e39c862757085de6c  /opt/quantlab/bin/mcp
+active jobs, due or leased, live previews|4|1|0
+connections,wait,txn_60s|29|0|1
+mcp pending|0
+core active 12
+failed 10
+71b5900bb8d8d269a2763aa83fd4da3092dc05155a3e30aaac73c1c06eceed6b  /opt/quantlab/deploy/production/compose.db-monitor.yaml
+64bf7a2a6acce43d5796b0271a6a372b7f5c9174dab8bd4aac6a7375a6985686  /opt/quantlab/logging/compose.db-monitor.yaml
+2d9ae3d7a7b267aa3c03dffbd350fcfa7ef7595f0015620e5d93cc9b62afeed8  /opt/quantlab/backups/dbmon-e8a86ea-ba9bc15-01/deployed.txt
+/quantlab-production-postgresql-1 sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5 true restarts=0
+/quantlab-logging-db-monitor-1 sha256:7eb4f1db63453ae9ce36676116f9d8e55f8ca157f5e991d63f7fb697538a7c95 true restarts=0
+/quantlab-logging-db-collector-1 sha256:7eb4f1db63453ae9ce36676116f9d8e55f8ca157f5e991d63f7fb697538a7c95 true restarts=0
+/quantlab-logging-ops-query-1 sha256:24543a89e290c480c616687b30ba081cac759a95f1d46cec211be2f88b88173e true restarts=0
+web verified 113/113
+Mounted on           1B-blocks       Avail
+/                  73859022848  9678598144
+/srv/quantlab-data 84358815744 47178432512
+loop1    74M loop
+loop2 116.7M loop
+loop3    74M loop
+loop4  63.8M loop
+loop6  32.5M loop
+sr0      19M rom
+vda      70G disk
+vdb      80G disk
+release locks not held
+/opt/quantlab/backups root 755 directory
+/var/backups root 755 directory
+Mon 2026-12-28 23:06:28 quantlab-backtests.timer
+Mon 2026-12-28 23:10:00 quantlab-observability-snapshot.timer
+Mon 2026-12-28 23:15:00 quantlab-chart-daily.timer
+Mon 2026-12-28 23:15:00 quantlab-market-breadth.timer
+Tue 2026-12-29 00:00:00 dpkg-db-backup.timer
+Tue 2026-12-29 00:10:00 quantlab-chart-history.timer
+Tue 2026-12-29 01:15:00 quantlab-market-history.timer
+Tue 2026-12-29 15:00:00 quantlab-chart-repair.timer
+Tue 2026-12-29 20:32:57 quantlab-market-sync.timer
+Tue 2026-12-29 20:45:00 quantlab-market-backfill.timer
+Tue 2026-12-29 21:41:19 quantlab-verified.timer
+2026-12-28T23:06:26+08:00

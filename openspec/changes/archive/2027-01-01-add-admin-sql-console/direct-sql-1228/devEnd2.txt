@@ -1,0 +1,54 @@
+exit 0
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole	[no test files]
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (1.20s)
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:56: server_version_num=160016
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:83: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (3.66s)
+=== RUN   TestBrowserDirectPG
+    browser_test.go:56: server_version_num=160016
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:83: database readback and single receipt verified
+--- PASS: TestBrowserDirectPG (3.23s)
+=== RUN   TestCatalogWorkQueries
+--- PASS: TestCatalogWorkQueries (0.61s)
+=== RUN   TestCatalogWorkWrite
+--- PASS: TestCatalogWorkWrite (0.67s)
+=== RUN   TestCatalogWorkAmbiguity
+--- PASS: TestCatalogWorkAmbiguity (0.45s)
+=== RUN   TestCatalogWorkRecheck
+--- PASS: TestCatalogWorkRecheck (0.38s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestDirectMultiDatabase
+--- PASS: TestDirectMultiDatabase (1.91s)
+=== RUN   TestDirectIDAndMode
+--- PASS: TestDirectIDAndMode (0.55s)
+=== RUN   TestDirectDiscovery
+--- PASS: TestDirectDiscovery (0.80s)
+=== RUN   TestDirectNativeWrites
+--- PASS: TestDirectNativeWrites (1.26s)
+=== RUN   TestDirectRecheck
+--- PASS: TestDirectRecheck (1.04s)
+=== RUN   TestDirectLargeCatalog
+    direct_test.go:183: 77 tables in 447.989417ms
+--- PASS: TestDirectLargeCatalog (1.25s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.61s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (1.89s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (0.67s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	20.775s
+=== RUN   TestExplicitInsertDefaults
+--- PASS: TestExplicitInsertDefaults (0.01s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	0.866s
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]

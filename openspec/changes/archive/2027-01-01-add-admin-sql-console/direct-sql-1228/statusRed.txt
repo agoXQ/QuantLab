@@ -1,0 +1,6 @@
+=== RUN   TestDirectStatusIsolated
+    direct_multi_test.go:152: status want 200 got 503 {"code":503,"message":"操作未完成，请核对操作状态","reason":"TARGET_UNAVAILABLE","request_id":"e093306c-2e3a-445f-80ed-e7c5ff1e59df"}
+--- FAIL: TestDirectStatusIsolated (3.57s)
+FAIL
+FAIL	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	4.230s
+FAIL

@@ -1,0 +1,35 @@
+{
+  "qa": "/private/tmp/ql-sql-1230-2108",
+  "go": "1.25.0",
+  "node": "v24.11.1",
+  "QuantLab": {
+    "commit": "27b86f468086b87ac7679790860e052c96be4487",
+    "tree": "fdd87e01c0d213e9c102459e4d19e891830cbc37",
+    "timestamp": 1798636006,
+    "generation": 4,
+    "digest": "069418a75dd9aa7087f36166d9756bfc909745521e7e727f79f275d49439740a",
+    "files": 6281,
+    "test": "/private/tmp/ql-sql-1230-2108/QuantLab-add-admin-sql-console-27b86f4-test-20",
+    "build": "/private/tmp/ql-sql-1230-2108/QuantLab-add-admin-sql-console-27b86f4-build-21",
+    "testRun": 20,
+    "buildRun": 21,
+    "dependencyLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+    "previousLock": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+    "file": "dist/quantlab-sql-27b86f4-linux-amd64.tar.gz"
+  },
+  "QuantLab-FE": {
+    "commit": "dd67624d700c62cc665c360f60bd5bc19294ddf5",
+    "tree": "3251b00989d2652b023286983ed3d923dc436252",
+    "timestamp": 1798636009,
+    "generation": 3,
+    "digest": "4089fe32ef4abe716818d0adc13d6b490be5613ad04d0a0155ef2d00607b0865",
+    "files": 435,
+    "test": "/private/tmp/ql-sql-1230-2108/QuantLab-FE-add-admin-sql-console-dd67624-test-7",
+    "build": "/private/tmp/ql-sql-1230-2108/QuantLab-FE-add-admin-sql-console-dd67624-build-8",
+    "testRun": 7,
+    "buildRun": 8,
+    "dependencyLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "previousLock": "0d38f6305b3baf52f5d7d1c94d44eb63d7951d6c4587683a2ecfd4239cb2f0d9",
+    "file": "web.tar.gz"
+  }
+}

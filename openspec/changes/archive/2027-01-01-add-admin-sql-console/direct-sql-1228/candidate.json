@@ -1,0 +1,16 @@
+{
+  "change": "add-admin-sql-console",
+  "commit": "d4f9c9fb04e15a0bacb4db539bf1b6b84544830f",
+  "tree": "9e737589523fa33ee2fea4ecf8bdf2e31c1262aa",
+  "buildRun": 19,
+  "platform": "linux/amd64",
+  "go": "1.25.0",
+  "dependencyLockSHA256": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+  "image": {
+    "tag": "quantlab-sql-console:d4f9c9f-9f3258495fd2",
+    "manifest": "sha256:06d583f5a007427099b424893bf5508af648addc970f9c715dc38a192fd0c7b1",
+    "config": "sha256:03e8890ccab6811867f4670250dbcbc96c6ff4e660c3f9db73ae09ffc01fff73",
+    "executableSHA256": "4281edc69ba1fe8acc963c49659dae67f98a3ab935375222db10fe34421626ac"
+  },
+  "enabledByDefault": false
+}

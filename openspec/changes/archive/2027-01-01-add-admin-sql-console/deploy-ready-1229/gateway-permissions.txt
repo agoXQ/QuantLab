@@ -1,0 +1,23 @@
+复演命令（规格主仓根目录）
+python3 -B openspec/changes/add-admin-sql-console/deploy-prereqs-1228/gateway-lab.py
+脚本 SHA256 70ae921453710da009524306e0d6fc53db91dcde0b7d9c8c0420ad4038878f4d
+本机缓存 python:3.12-alpine
+docker run --pull=never --network none --rm --read-only --tmpfs /lab:rw,nosuid,nodev,noexec,size=1m,mode=0755 --security-opt no-new-privileges --pids-limit 16 --memory 64m --cap-drop ALL --cap-add CHOWN --cap-add SETUID --cap-add SETGID --cap-add DAC_OVERRIDE -i sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc python -I -B -
+Alpine 3.25.1 aarch64
+仅合成文件。原配置 998:998 0700/0600，原 MCP 0:998 0750/0640。
+网关副本 0:10001 0750/0640，秘密 10003:10010 0700/0600，管理器环境 0:0 0600。
+ops 10002:48192、SQL 10003:10010，目录 0750，真实 Unix 套接字 0660。
+PASS gateway uid=10001 gid=10001 supplementary=[48192, 10010] legacy=False gatewayCopies=True sqlSecrets=False opsConnect=True sqlConnect=True sqlPeerMatch=True
+PASS without-ops uid=10001 gid=10001 supplementary=[10010] legacy=False gatewayCopies=True sqlSecrets=False opsConnect=False sqlConnect=True sqlPeerMatch=True
+PASS without-sql uid=10001 gid=10001 supplementary=[48192] legacy=False gatewayCopies=True sqlSecrets=False opsConnect=True sqlConnect=False sqlPeerMatch=False
+PASS legacy-even-with-ops uid=998 gid=998 supplementary=[48192] legacy=True gatewayCopies=False sqlSecrets=False opsConnect=True sqlConnect=False sqlPeerMatch=False
+PASS executor uid=10003 gid=10010 supplementary=[] legacy=False gatewayCopies=False sqlSecrets=True opsConnect=False sqlConnect=True sqlPeerMatch=False
+PASS wrong-uid-in-sql-group uid=10004 gid=10004 supplementary=[10010] legacy=False gatewayCopies=False sqlSecrets=False opsConnect=False sqlConnect=True sqlPeerMatch=False
+六组通过。逐文件尝试打开、检查目录穿越与套接字连接，拒绝项要求实际权限错误。
+所有测试身份均不能写网关副本、在副本目录创建文件或直接读取管理器环境。
+模板 gateway.conf 仅列 SQL 附加组并重置 EnvironmentFile。
+拟为专用网关补 ops 组并保留原业务环境。改用受限配置副本时，需另配
+ExecStart 的 -f 和 MCP_CONTROL_* 路径，或以服务专属只读映射保留原路径。
+旧共享账号仍可读取原配置与原 MCP 材料。若旧密钥仍有效，新副本不消除旧访问权。
+真实轮换、原件权限收口、systemd 装载、容器 UID 映射、证书内容及服务切换均未验证。
+只核对 Linux SO_PEERCRED 及 UID 条件，未启动网关、执行器或数据库。

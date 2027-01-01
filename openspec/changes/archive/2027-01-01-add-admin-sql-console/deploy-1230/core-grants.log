@@ -1,0 +1,7 @@
+PASS fresh native cluster, schema and isolated roles
+PASS public privileges, wrong database, wrong generation, old ACL and elevated role rejected
+PASS default PUBLIC preserved, partial sets, CREATE, dedicated TEMP and ACL drift rejected
+PASS protected tables and columns, incomplete and unsafe writes rejected
+PASS serial, identity, version columns, lock, DML, receipt, witness and ACL drift
+PASS empty read-only target and restricted control grants
+PASS real direct console rejects 10 TEMP / SELECT INTO / pg_temp statements on query and preview

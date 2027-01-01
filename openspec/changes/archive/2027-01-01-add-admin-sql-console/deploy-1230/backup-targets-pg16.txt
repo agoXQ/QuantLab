@@ -1,0 +1,29 @@
+PG16.16 专项备份隔离验收 · 首轮通过
+2026-12-30 21:29:19 CST
+8d148ef6289ea4d050e3836a13b50ad2acac945e97dc485363656cf832b39616  backup-targets-pg16-test.py
+703c6e81d0ddf7e8e8d9e3a9446559cb1e350ff6195db49783ca6bfecc35c296  backup-targets.py
+904c19f7ebf3915a8f1e44884301476c7650907774c0b51f422c9e1b16d9ee60  backup-console.py
+31a20fda696c2722754eca135060c79eb61558789a9429c3e94063a82cfad196  direct-grants.py
+
+python3 -I -B openspec/changes/add-admin-sql-console/deploy-1230/backup-targets-pg16-test.py
+exit 0
+Local test image sha256:f51ef2d1f65ca79c1226b226a86cc91768d1782dafbd825cb9478bd173f2f8b5
+PG 16.16, monitor preloaded, quantlab local socket, pg_dump/pg_restore 16.16
+11 reviewed database rows, 1 serial business target, 1 read-only table, 1 protected table
+Initial ACL/pin verification passed, starting two custom archives
+TOC TABLE / TABLE DATA / OID / serial / event_seq_seq verified
+Two pg_dump -Fc streams, two authenticated readback passes, four pg_restore -f /dev/null streams
+Business ciphertext parts 3 with a 64 KiB test block, 6000 synthetic rows unchanged
+Final ACL/pin checks passed, empty receipts, no database restore
+Temporary local files removed
+Private no-network container auto-removed
+
+演练边界
+使用本机已有 linux/amd64 镜像，--pull=never、--network=none、PGDATA tmpfs，禁用 TCP 监听。
+通过候选 migrations、direct-grants.py 生成 11 库计划，包含 kind=database 首行。
+全程仅访问本次专属的合成库。写库和控制库分别独立快照，不证明跨库原子性。
+保留实际 pg_dump、pg_restore 子命令和标准流。执行器处于未启动状态。
+将生产主机路径、root 权限校验、密钥和三把 Linux 部署锁替换为测试目录、
+本机用户私有权限校验、公开测试向量和测试专用锁。Docker Desktop 直连本机 Unix socket，
+省略 Linux timeout 包装。分块从 48 MiB 缩至 64 KiB 以覆盖多段解密。
+本次没有生产访问、正式备份、数据库还原、业务写入或 D8 压测。

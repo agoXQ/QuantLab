@@ -1,0 +1,72 @@
+{
+  "size": 5482569728,
+  "plan": "bab26036ccabc69a0ddec817ad1b913d66d5fdebf438d0ca3035da565b9ad8d5",
+  "counts": {
+    "quantlab_backtest": {
+      "read": 28,
+      "insert": 2,
+      "update": 2,
+      "delete": 2
+    },
+    "quantlab_community": {
+      "read": 4,
+      "insert": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "quantlab_formula": {
+      "read": 4,
+      "insert": 2,
+      "update": 2,
+      "delete": 2
+    },
+    "quantlab_market_data": {
+      "read": 69,
+      "insert": 28,
+      "update": 27,
+      "delete": 28
+    },
+    "quantlab_mcp": {
+      "read": 4,
+      "insert": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "quantlab_notification": {
+      "read": 3,
+      "insert": 3,
+      "update": 3,
+      "delete": 3
+    },
+    "quantlab_platform": {
+      "read": 0,
+      "insert": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "quantlab_portfolio": {
+      "read": 3,
+      "insert": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "quantlab_strategy": {
+      "read": 7,
+      "insert": 4,
+      "update": 4,
+      "delete": 4
+    },
+    "quantlab_training": {
+      "read": 9,
+      "insert": 0,
+      "update": 0,
+      "delete": 0
+    },
+    "quantlab_user": {
+      "read": 1,
+      "insert": 1,
+      "update": 1,
+      "delete": 1
+    }
+  }
+}

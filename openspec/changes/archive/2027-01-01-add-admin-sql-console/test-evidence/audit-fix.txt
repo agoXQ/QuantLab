@@ -1,0 +1,1374 @@
+=== d8-20261228T085714Z.log · SHA-256 ef02e053ccf59a35851cd1e79c2deb2d22b158c1a50f26e180e70c7e82f235e2 ===
+utc=20261228T085714Z test source 09e5763a546d6229f6bc095b0da680f8cfabeb11
+cd /private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-test-4/app/sqlconsole && python3 -B /private/tmp/ql-sql-test-20261228-1645/logs/d8-run.py
+GOWORK=off CGO_ENABLED=1 go test -mod=readonly -overlay=/private/tmp/ql-sql-test-20261228-1645/logs/d8-overlay.json -count=1 -run ^TestD8 -v ./internal/console
+go version go1.25.0 darwin/arm64
+e7e01171bcfcdfa44f6c458d1a92972edbfab73cf79b13872c2bbed695014caf  go.mod
+9ccf9d0cbb6891630abae90057ab08701a3b9a0859bb907363fc09781fd0096b  go.sum
+57f6545a8cd5e7222a204f933ae2149a5c1603a907d796e8fd2fb57afae780d9  d8-boundaries_test.go
+8346d56b500b20ce418f4aea4d04f6cf1f13ad896b09d18e1497dbb86e17202f  d8-overlay.json
+2ffa79597026c8990ddfe9b2f9bd12e2db61c42c9e0ad261eced62d505a186e5  d8-run.py
+postgres (PostgreSQL) 16.16
+=== RUN   TestD8Expiry
+=== RUN   TestD8Expiry/preview/delta-us=-1
+    d8_boundaries_test.go:124: session=900s preview=60s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/preview/delta-us=0
+    d8_boundaries_test.go:124: session=900s preview=60s delta=0 us HTTP=409 applied=0
+=== RUN   TestD8Expiry/preview/delta-us=1
+    d8_boundaries_test.go:124: session=900s preview=60s delta=1 us HTTP=409 applied=0
+=== RUN   TestD8Expiry/workspace/delta-us=-1
+    d8_boundaries_test.go:124: session=900s preview=20s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/workspace/delta-us=0
+    d8_boundaries_test.go:124: session=900s preview=20s delta=0 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/workspace/delta-us=1
+    d8_boundaries_test.go:124: session=900s preview=20s delta=1 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/token/delta-us=-1
+    d8_boundaries_test.go:124: session=30s preview=30s delta=-1 us HTTP=200 applied=1
+=== RUN   TestD8Expiry/token/delta-us=0
+    d8_boundaries_test.go:124: session=30s preview=30s delta=0 us HTTP=403 applied=0
+=== RUN   TestD8Expiry/token/delta-us=1
+    d8_boundaries_test.go:124: session=30s preview=30s delta=1 us HTTP=403 applied=0
+--- PASS: TestD8Expiry (2.83s)
+    --- PASS: TestD8Expiry/preview/delta-us=-1 (0.61s)
+    --- PASS: TestD8Expiry/preview/delta-us=0 (0.23s)
+    --- PASS: TestD8Expiry/preview/delta-us=1 (0.33s)
+    --- PASS: TestD8Expiry/workspace/delta-us=-1 (0.27s)
+    --- PASS: TestD8Expiry/workspace/delta-us=0 (0.28s)
+    --- PASS: TestD8Expiry/workspace/delta-us=1 (0.29s)
+    --- PASS: TestD8Expiry/token/delta-us=-1 (0.40s)
+    --- PASS: TestD8Expiry/token/delta-us=0 (0.17s)
+    --- PASS: TestD8Expiry/token/delta-us=1 (0.26s)
+=== RUN   TestD8InputBytes
+=== RUN   TestD8InputBytes/sql/delta=-1
+    d8_boundaries_test.go:157: body=16411 SQL=16383 SQL-runes=4718 HTTP=200
+=== RUN   TestD8InputBytes/sql/delta=0
+    d8_boundaries_test.go:157: body=16412 SQL=16384 SQL-runes=4719 HTTP=200
+=== RUN   TestD8InputBytes/sql/delta=1
+    d8_boundaries_test.go:157: body=16413 SQL=16385 SQL-runes=4720 HTTP=413
+=== RUN   TestD8InputBytes/body/delta=-1
+    d8_boundaries_test.go:157: body=131071 SQL=16383 SQL-runes=4718 HTTP=200
+=== RUN   TestD8InputBytes/body/delta=0
+    d8_boundaries_test.go:157: body=131072 SQL=16384 SQL-runes=4719 HTTP=200
+=== RUN   TestD8InputBytes/body/delta=1
+    d8_boundaries_test.go:157: body=131073 SQL=16384 SQL-runes=4719 HTTP=413
+--- PASS: TestD8InputBytes (0.24s)
+    --- PASS: TestD8InputBytes/sql/delta=-1 (0.03s)
+    --- PASS: TestD8InputBytes/sql/delta=0 (0.03s)
+    --- PASS: TestD8InputBytes/sql/delta=1 (0.00s)
+    --- PASS: TestD8InputBytes/body/delta=-1 (0.03s)
+    --- PASS: TestD8InputBytes/body/delta=0 (0.03s)
+    --- PASS: TestD8InputBytes/body/delta=1 (0.00s)
+=== RUN   TestD8Tree
+=== RUN   TestD8Tree/nodes/delta=-1
+    d8_boundaries_test.go:244: bytes=2030 nodes=1999 depth=7 parenthesis-pairs=1 accepted=true
+=== RUN   TestD8Tree/nodes/delta=0
+    d8_boundaries_test.go:244: bytes=2027 nodes=2000 depth=7 parenthesis-pairs=1 accepted=true
+=== RUN   TestD8Tree/nodes/delta=1
+    d8_boundaries_test.go:244: bytes=2032 nodes=2001 depth=7 parenthesis-pairs=1 accepted=false
+=== RUN   TestD8Tree/depth/delta=-1
+    d8_boundaries_test.go:244: bytes=324 nodes=188 depth=31 parenthesis-pairs=25 accepted=true
+=== RUN   TestD8Tree/depth/delta=0
+    d8_boundaries_test.go:244: bytes=335 nodes=195 depth=32 parenthesis-pairs=26 accepted=true
+=== RUN   TestD8Tree/depth/delta=1
+    d8_boundaries_test.go:244: bytes=347 nodes=202 depth=33 parenthesis-pairs=27 accepted=false
+=== RUN   TestD8Tree/parentheses/delta=-1
+    d8_boundaries_test.go:244: bytes=98 nodes=13 depth=6 parenthesis-pairs=31 accepted=true
+=== RUN   TestD8Tree/parentheses/delta=0
+    d8_boundaries_test.go:244: bytes=100 nodes=13 depth=6 parenthesis-pairs=32 accepted=true
+=== RUN   TestD8Tree/parentheses/delta=1
+    d8_boundaries_test.go:244: bytes=102 nodes=13 depth=6 parenthesis-pairs=33 accepted=false
+--- PASS: TestD8Tree (0.05s)
+    --- PASS: TestD8Tree/nodes/delta=-1 (0.02s)
+    --- PASS: TestD8Tree/nodes/delta=0 (0.01s)
+    --- PASS: TestD8Tree/nodes/delta=1 (0.01s)
+    --- PASS: TestD8Tree/depth/delta=-1 (0.00s)
+    --- PASS: TestD8Tree/depth/delta=0 (0.00s)
+    --- PASS: TestD8Tree/depth/delta=1 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=-1 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=0 (0.00s)
+    --- PASS: TestD8Tree/parentheses/delta=1 (0.00s)
+=== RUN   TestD8ResponseWriter
+=== RUN   TestD8ResponseWriter/delta=-1
+    d8_boundaries_test.go:272: proposed bytes=2097151 actual=2097151 HTTP=200
+=== RUN   TestD8ResponseWriter/delta=0
+    d8_boundaries_test.go:272: proposed bytes=2097152 actual=2097152 HTTP=200
+=== RUN   TestD8ResponseWriter/delta=1
+    d8_boundaries_test.go:272: proposed bytes=2097153 actual=137 HTTP=413
+--- PASS: TestD8ResponseWriter (0.03s)
+    --- PASS: TestD8ResponseWriter/delta=-1 (0.02s)
+    --- PASS: TestD8ResponseWriter/delta=0 (0.01s)
+    --- PASS: TestD8ResponseWriter/delta=1 (0.00s)
+=== RUN   TestD8ResponsePG
+=== RUN   TestD8ResponsePG/preview
+=== RUN   TestD8ResponsePG/preview/delta=-1024
+    d8_boundaries_test.go:315: wire-size interval=[2096128,2096128] bytes actual=2096128 HTTP=200
+=== RUN   TestD8ResponsePG/preview/delta=-1
+    d8_boundaries_test.go:315: wire-size interval=[2097151,2097151] bytes actual=137 HTTP=413
+    d8_boundaries_test.go:319: BELOW-OR-AT-CAP EARLY REJECTION: complete data withheld by conservative budget
+=== RUN   TestD8ResponsePG/preview/delta=0
+    d8_boundaries_test.go:315: wire-size interval=[2097152,2097152] bytes actual=137 HTTP=413
+    d8_boundaries_test.go:319: BELOW-OR-AT-CAP EARLY REJECTION: complete data withheld by conservative budget
+=== RUN   TestD8ResponsePG/preview/delta=1
+    d8_boundaries_test.go:315: wire-size interval=[2097153,2097153] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/preview/delta=2048
+    d8_boundaries_test.go:315: wire-size interval=[2099200,2099200] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/preview/escape-expansion
+=== RUN   TestD8ResponsePG/query
+=== RUN   TestD8ResponsePG/query/delta=-1024
+    d8_boundaries_test.go:315: wire-size interval=[2096128,2096131] bytes actual=2096129 HTTP=200
+=== RUN   TestD8ResponsePG/query/delta=-64
+    d8_boundaries_test.go:315: wire-size interval=[2097088,2097091] bytes actual=137 HTTP=413
+    d8_boundaries_test.go:319: BELOW-OR-AT-CAP EARLY REJECTION: complete data withheld by conservative budget
+=== RUN   TestD8ResponsePG/query/delta=1
+    d8_boundaries_test.go:315: wire-size interval=[2097153,2097156] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/query/delta=2048
+    d8_boundaries_test.go:315: wire-size interval=[2099200,2099203] bytes actual=137 HTTP=413
+=== RUN   TestD8ResponsePG/query/escape-expansion
+--- PASS: TestD8ResponsePG (1.16s)
+    --- PASS: TestD8ResponsePG/preview (0.59s)
+        --- PASS: TestD8ResponsePG/preview/delta=-1024 (0.18s)
+        --- PASS: TestD8ResponsePG/preview/delta=-1 (0.08s)
+        --- PASS: TestD8ResponsePG/preview/delta=0 (0.10s)
+        --- PASS: TestD8ResponsePG/preview/delta=1 (0.10s)
+        --- PASS: TestD8ResponsePG/preview/delta=2048 (0.05s)
+        --- PASS: TestD8ResponsePG/preview/escape-expansion (0.04s)
+    --- PASS: TestD8ResponsePG/query (0.43s)
+        --- PASS: TestD8ResponsePG/query/delta=-1024 (0.12s)
+        --- PASS: TestD8ResponsePG/query/delta=-64 (0.09s)
+        --- PASS: TestD8ResponsePG/query/delta=1 (0.10s)
+        --- PASS: TestD8ResponsePG/query/delta=2048 (0.05s)
+        --- PASS: TestD8ResponsePG/query/escape-expansion (0.04s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	4.892s
+exit=0
+
+=== d8-expectations.md · SHA-256 427ca3d89cd8bdbcef78cdaaa826e6f87668f645ac449fb3c9fc7e09d0ffa346 ===
+# D8 正式边界补测预期
+
+仅使用后端 09e5763a546d6229f6bc095b0da680f8cfabeb11 的 test-4 导出。通过 Go overlay 添加测试源，禁止改动候选。全程使用合成时钟和测试身份、回环专用临时 PG16。尚未运行，预期按设计 D2、D3、D7、D8 确定。
+
+- 会话创建后 15 分钟与令牌到期取较早时刻。预览 60 秒与会话到期取较早时刻。检查截止前、到期点、截止后，确认操作逐项独立。到期不提交，不出现业务变更和已应用回执。
+- 同一合法查询的 UTF-8 JSON 请求体在 131071 和 131072 字节时通过，131073 字节时 413。SQL 原文 16383、16384 字节可查，16385 字节拒绝。文字中含多字节中文或补充平面字符，计量基于字节。拒绝不返回原始数据。
+- 2 MiB 完整序列化响应体按 2097151、2097152、2097153 字节校验边界，前两种完整交付，最后一种 413，不交付部分单元格。独立检验最终响应编码及真实查询路径，标注实际是否因额外预算提前拒绝。大字段包含多字节文字，另覆盖 JSON 转义膨胀。
+- 语法树深度 31、32、33，节点 1999、2000、2001。前两种有效语法应通过，超过阈值拒绝。区分括号嵌套与解析树深度。独立计算样本数量与深度，在验证目标限制时排除其他限制干扰。
+
+## 重现命令
+
+```sh
+cd /private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-test-4/app/sqlconsole
+python3 -B /private/tmp/ql-sql-test-20261228-1645/logs/d8-run.py
+```
+
+命令待安排运行。已有 TestSingleUse、TestInterrupted 仅验到期后，TestDeny、TestDepthAndSize 覆盖超阈值样例，TestPGSize、TestPGPreviewSize、TestRead 验证部分超大响应。此组补充边界点。
+
+### 运行前澄清
+
+D8 约束为响应上限。最终 HTTP 编码仍按精确字节要求验证。完整 PG 请求按同库、同时间的空值样本校准响应。预览使用固定截止时间、大字段和固定长度操作标识，可准确计算，查询耗时宽度会变化，按 1 至 4 位给出区间。按负责人要求，应用层保守预算提前拒绝单独标注为「阈值内提前拒绝」，前提是 413、无数据、无待确认记录；不将此记为成功返回该大小，保留实测差异。充分低于阈值的完整交付、超限拒绝及 JSON 转义膨胀必须通过。
+
+=== d8-results.md · SHA-256 3fffdb626d28b35f1aa8f7fae22bf546b917e4d731570ee56ee1e1316f185e17 ===
+# D8 正式补测实测
+
+后端导出 test-4，09e5763a546d6229f6bc095b0da680f8cfabeb11。复现见 d8-expectations.md 及 d8-run.py，d8-overlay.json 只增加 d8-boundaries_test.go。Go 1.25.0 darwin/arm64，专用回环 PostgreSQL 16.16。2026-12-28 08:57:14 UTC 开始，Go 测试耗时 4.892 秒，退出 0，共 5 组 38 个末级断言用例。
+
+证据 d8-20261228T085714Z.log 的 SHA256 为 ef02e053ccf59a35851cd1e79c2deb2d22b158c1a50f26e180e70c7e82f235e2。日志含候选版本、工具版本、命令、依赖与测试源摘要。
+
+|用例|实测结果|
+|---|---|
+|TestD8Expiry|预览 60 秒，临近会话终点仅剩 20 秒，短令牌仅剩 30 秒。最长工作会话 900 秒。截止前 1 微秒可提交并有单笔 APPLIED。等于和晚 1 微秒时，预览超时 409，工作会话或令牌到期 403。均无业务行变化，0 APPLIED。合成业务时钟，非实时时长测量。|
+|TestD8InputBytes|多字节 SQL 16383、16384 字节成功，16385 字节 413。JSON 体 131071、131072 字节成功，131073 字节 413。|
+|TestD8Tree|语法树 1999、2000 节点通过，2001 拒绝。树深 31、32 通过，33 拒绝。单独检测括号深度 31、32 通过，33 拒绝。|
+|TestD8ResponseWriter|完整 JSON 编码 2097151、2097152 字节原样返回，2097153 字节改回 137 字节的 413。|
+|TestD8ResponsePG|预览实收 2096128 字节，查询实收 2096129 字节，和多字节原值完全相同。两种路径均拒绝超限以及 JSON 转义膨胀，无残缺值、待确认操作或回执。|
+
+**阈值内提前拒绝**。真实 PG 预览按固定元数据校准，预计最终体积 2097151 或 2097152 字节时已返回 413。真实查询按 elapsedMs 的 1 至 4 位数字区间校准，预计 2097088 至 2097091 字节时已返回 413。原因是应用层 fits 为元数据留出保守余量。完整响应上限得到执行，不能将结果解读为真实 PG 数据可填满 2 MiB。
+
+=== fix-be-build-env.log · SHA-256 9a375dffee60b1d0f5cebf01b96c7721229de53b004ea8b5e4efe5baa06da27b ===
+Mon Dec 28 16:54:52 CST 2026
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-build-5
+go version go1.25.0 darwin/arm64
+29.1.3 arm64
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+e7e01171bcfcdfa44f6c458d1a92972edbfab73cf79b13872c2bbed695014caf  app/sqlconsole/go.mod
+9ccf9d0cbb6891630abae90057ab08701a3b9a0859bb907363fc09781fd0096b  app/sqlconsole/go.sum
+5750f3eaa69e77855fca0b3839b1e16c169eaa784175ce0e8932bf7ed25ce446  deploy/production/sql-console/Dockerfile
+cdabe70bef3f97d27d275937f9a5738aef93dfe533801b802365d2db8ce178f1  deploy/production/sql-console/Dockerfile.dockerignore
+61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f  stage/dependency-lock.sha256
+
+=== fix-be-build-go.log · SHA-256 e1897335da8f96ac68a25da5a7d1c35c1205edb629e5e479540ef60aa743bfe3 ===
++ for service in gateway user
++ CGO_ENABLED=0
++ GOOS=linux
++ GOARCH=amd64
++ go build -trimpath '-ldflags=-s -w' -o stage/bin/gateway ./app/gateway
++ chmod 0755 stage/bin/gateway
++ file stage/bin/gateway
+stage/bin/gateway: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=16de91ca1b5a14936a8d931137f8b6f12ddc6be9, stripped
++ go version -m stage/bin/gateway
++ grep -E '^[^[:space:]]|[[:space:]](path|build)[[:space:]]'
+stage/bin/gateway: go1.25.0
+	path	github.com/agoXQ/QuantLab/app/gateway
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
++ for service in gateway user
++ CGO_ENABLED=0
++ GOOS=linux
++ GOARCH=amd64
++ go build -trimpath '-ldflags=-s -w' -o stage/bin/user ./app/user
++ chmod 0755 stage/bin/user
++ file stage/bin/user
+stage/bin/user: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=f6ce93e66bffda45df53feb9f061f4adba760205, stripped
++ go version -m stage/bin/user
++ grep -E '^[^[:space:]]|[[:space:]](path|build)[[:space:]]'
+stage/bin/user: go1.25.0
+	path	github.com/agoXQ/QuantLab/app/user
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1
++ mkdir -p stage/app/sqlconsole/migrations stage/deploy/production/sql-console
++ cp app/sqlconsole/migrations/control.sql app/sqlconsole/migrations/pins.sql app/sqlconsole/migrations/target.sql stage/app/sqlconsole/migrations/
++ cp deploy/production/nginx.conf stage/deploy/production/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/README.md stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/check.py stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/compose.yaml stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/config.example.json stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/control-grants.sql stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/demo-grants.sql stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/gateway.conf stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/gateway.env.example stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/role-policy.sql stage/deploy/production/sql-console/
++ for item in README.md check.py compose.yaml config.example.json control-grants.sql demo-grants.sql gateway.conf gateway.env.example role-policy.sql tmpfiles.conf
++ cp deploy/production/sql-console/tmpfiles.conf stage/deploy/production/sql-console/
++ shasum -a 256 -c stage/dependency-lock.sha256
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK
+app/sqlconsole/go.mod: OK
+app/sqlconsole/go.sum: OK
+deploy/production/sql-console/Dockerfile: OK
+deploy/production/sql-console/Dockerfile.dockerignore: OK
++ date
+Mon Dec 28 16:55:04 CST 2026
+
+=== fix-be-build-image.log · SHA-256 5cf65eec20a870e12c71dc8db1ff356caaf777ddb52ed3414cdd7777866b1a19 ===
+++ openssl rand -hex 6
++ img=quantlab-sql-console:09e5763-336b4c0c9afe
++ docker build --platform linux/amd64 --provenance=false --metadata-file ../logs/fix-be-build-image-metadata.json -t quantlab-sql-console:09e5763-336b4c0c9afe -f deploy/production/sql-console/Dockerfile app/sqlconsole
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.10kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437
+#2 DONE 0.0s
+
+#3 [build 1/8] FROM docker.io/library/golang:1.25-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437
+#3 resolve docker.io/library/golang:1.25-bookworm@sha256:3b4a11519ad929d1e1d261a12cff056f0c85b735253d7d861346b9c6f8b36437 done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 91.29kB done
+#4 DONE 0.0s
+
+#5 [build 3/8] COPY go.mod go.sum ./
+#5 CACHED
+
+#6 [build 4/8] RUN go mod download && go mod verify
+#6 CACHED
+
+#7 [build 2/8] WORKDIR /src
+#7 CACHED
+
+#8 [build 5/8] COPY cmd/sqlconsole/ cmd/sqlconsole/
+#8 CACHED
+
+#9 [build 6/8] COPY internal/ internal/
+#9 DONE 0.0s
+
+#10 [build 7/8] COPY migrations/ migrations/
+#10 DONE 0.0s
+
+#11 [build 8/8] RUN --network=none --mount=type=cache,id=quantlab-sql-linux,target=/root/.cache/go-build go build -trimpath -mod=readonly -tags netgo,osusergo     -ldflags="-s -w -linkmode external -extldflags -static" -o /sqlconsole ./cmd/sqlconsole
+#11 DONE 2.9s
+
+#12 [stage-1 1/1] COPY --from=build /sqlconsole /sqlconsole
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 0.6s done
+#13 exporting manifest sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a done
+#13 exporting config sha256:759d6634ba3d0fc6e710d0eafffdb4c3ae43ebfcd857e6a47077006ec49100e8 done
+#13 naming to docker.io/library/quantlab-sql-console:09e5763-336b4c0c9afe done
+#13 DONE 0.7s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
++ docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{.Config.User}} {{.Config.Entrypoint}}' quantlab-sql-console:09e5763-336b4c0c9afe
+sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a linux/amd64 10003:10010 [/sqlconsole]
++ docker image inspect --format '{{.Id}}' quantlab-sql-console:09e5763-336b4c0c9afe
++ docker image save -o stage/images/sqlconsole-linux-amd64.tar quantlab-sql-console:09e5763-336b4c0c9afe
++ date
+Mon Dec 28 16:54:58 CST 2026
+
+=== fix-be-build-stage.log · SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ===
+
+=== fix-be-config.log · SHA-256 4f0479fdaeba96666b9237757acc2fa4c275be20c785c3cf43353367e54ebbc0 ===
++ python3 -B deploy/production/sql-console/test_deployment.py -v
+test_closed_templates_and_build_boundary (__main__.DeploymentTest) ... ok
+test_invalid_deployment_not_enabled (__main__.DeploymentTest) ... ok
+test_no_sql_on_generic_proxy (__main__.DeploymentTest) ... ok
+test_primary_witness_is_not_owned_by_writer (__main__.DeploymentTest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.277s
+
+OK
++ python3 -B -m unittest discover -s deploy/production -p test_configure.py -v
+test_release_keeps_two_workers_and_small_host_limits (test_configure.ProductionQueueTest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+OK
++ SQL_CONSOLE_VERSION=09e5763
++ docker compose -f deploy/production/sql-console/compose.yaml config -q
++ date
+Mon Dec 28 16:54:56 CST 2026
+
+=== fix-be-extra-pg.log · SHA-256 c7882276be50b7d6b9b91e7599af48dc4ea6ab8009587a0e528c784ea109476d ===
+PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+user ^TestPostgres_(UserCRUD|FollowFlow)$
+=== RUN   TestPostgres_UserCRUD
+--- PASS: TestPostgres_UserCRUD (0.02s)
+=== RUN   TestPostgres_FollowFlow
+--- PASS: TestPostgres_FollowFlow (0.01s)
+PASS
+
+gateway ^TestForwardHTTP$
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=preview stage=version elapsed=278.291µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=preview stage=calendar elapsed=12.125µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=preview stage=finish elapsed=450.291µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=replay elapsed=569.458µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=version elapsed=13.708µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=calendar elapsed=4µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=begin elapsed=121.5µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=idempotency elapsed=251µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=account elapsed=727.917µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=snapshot elapsed=445.167µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=write elapsed=245µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=commit elapsed=77.833µs result=ok
+2026/12/28 08:55:16 forward trace=00000000000000000000000000000000 op=create stage=finish elapsed=208ns result=ok
+=== RUN   TestForwardHTTP
+--- PASS: TestForwardHTTP (0.04s)
+PASS
+
+
+=== fix-be-gateway.log · SHA-256 c846d396f367b29c4f4226919ee0c153301e4683051cffc5f8cbd57b69b0be3d ===
++ go test -count=1 -v ./app/gateway/... ./app/user/...
+=== RUN   TestSQLConsoleGateway
+2026/12/28 16:55:04 [sql-console] request_id=aabab388-3d92-4424-a46f-6b07c4213510 action=access status=200 elapsed=637.917µs
+2026/12/28 16:55:04 [sql-console] request_id=e1e31dc5-5236-488f-b96d-0292524f2bbb action=access status=200 elapsed=835.833µs
+2026/12/28 16:55:04 [sql-console] request_id=ccdbb15a-7408-47b0-ad0a-1fc2336e75d5 actor=9 action=query status=403 elapsed=323.375µs
+2026/12/28 16:55:04 [sql-console] request_id=72c730ee-66fb-4cd2-acb8-17a21a1fac17 actor=7 action=preview status=403 elapsed=208.625µs
+2026/12/28 16:55:04 [sql-console] request_id=10cc1554-c33f-4955-8cbd-dcade2610edf actor=8 action=preview status=403 elapsed=150.25µs
+2026/12/28 16:55:04 [sql-console] request_id=6141f9ad-b7ff-437d-b685-44640871bb49 actor=8 action=confirm status=403 elapsed=110.666µs
+2026/12/28 16:55:04 [sql-console] request_id=ccf5c2ae-2674-49c9-b85e-ebe619ed5bca action=open status=200 elapsed=102.167µs
+2026/12/28 16:55:04 [sql-console] request_id=1e023e28-8948-430c-8c23-bbcafecf47e4 action=catalog status=200 elapsed=130.75µs
+2026/12/28 16:55:04 [sql-console] request_id=2d116b24-3965-45e5-ac40-a9591333c835 action=query status=200 elapsed=142.875µs
+2026/12/28 16:55:04 [sql-console] request_id=c2e063e7-8638-4842-aa3f-37bfa3158881 action=cancel status=200 elapsed=89.834µs
+2026/12/28 16:55:04 [sql-console] request_id=6b0dba2d-8f85-4ea4-93f4-8634de4a3e4d action=status status=200 elapsed=113.583µs
+2026/12/28 16:55:04 [sql-console] request_id=3d6f11cb-ea6c-4d7c-acc3-c18bb46f15c6 action=history status=200 elapsed=101.916µs
+2026/12/28 16:55:04 [sql-console] request_id=4dbfd748-e3a2-4c76-bbf8-8491507e061a action=revoke status=200 elapsed=101.542µs
+2026/12/28 16:55:04 [sql-console] request_id=fd907a25-ffe3-4ffb-a6d4-9fabfce15055 actor=7 action=confirm status=403 elapsed=23.875µs
+2026/12/28 16:55:04 [sql-console] request_id=4ac019f0-1600-4c4e-99fb-748073bcdd40 actor=7 action=confirm status=403 elapsed=17.125µs
+2026/12/28 16:55:04 [sql-console] request_id=b127977a-b82d-435f-b2ee-135b5a3e9bca actor=7 action=confirm status=503 elapsed=14.583µs
+2026/12/28 16:55:04 [sql-console] request_id=30ce636c-8be8-45a8-9f59-7aa4cededec6 actor=7 action=confirm status=503 elapsed=16.125µs
+2026/12/28 16:55:04 [sql-console] request_id=0f5ff2e9-437d-4c34-bf64-73d335a21760 action=query status=401 elapsed=3.791µs
+2026/12/28 16:55:04 [sql-console] request_id=da8f461b-ffa7-4321-a05c-233f6086aa75 action=query status=401 elapsed=2.708µs
+2026/12/28 16:55:04 [sql-console] request_id=22c1658f-1a22-4b90-a3a3-6c553ba13863 action=query status=401 elapsed=15.375µs
+2026/12/28 16:55:04 [sql-console] request_id=780c1686-8497-4427-b462-63a78977be86 action=query status=401 elapsed=7.333µs
+2026/12/28 16:55:04 [sql-console] request_id=5bc52b03-2891-4c77-8593-48b7093edd2a action=query status=401 elapsed=9µs
+2026/12/28 16:55:04 [sql-console] request_id=bac4fc6f-bade-466c-b62e-38e6f19d348a action=query status=403 elapsed=4µs
+2026/12/28 16:55:04 [sql-console] request_id=6e0528b8-e66d-434a-9a57-dc57a2883354 action=query status=401 elapsed=2.25µs
+2026/12/28 16:55:04 [sql-console] request_id=8a881f8b-166b-44ee-a7ed-95e8609b7781 action=query status=403 elapsed=1.917µs
+2026/12/28 16:55:04 [sql-console] request_id=476b71a5-7847-477e-89e1-db7c216c0fb9 action=query status=403 elapsed=2.25µs
+2026/12/28 16:55:04 [sql-console] request_id=7a5a4f55-8af8-453b-9eed-7dd4851bfa62 action=query status=403 elapsed=1.791µs
+2026/12/28 16:55:04 [sql-console] request_id=0722d191-0260-4be0-9993-db54775c84b6 action=query status=403 elapsed=12.709µs
+2026/12/28 16:55:04 [sql-console] request_id=f84432c4-a0e8-4009-83a7-6c6263d5d33c action=query status=403 elapsed=7.959µs
+2026/12/28 16:55:04 [sql-console] request_id=20fe39ec-0fab-4d95-9957-9e2cdc2c5f80 action=query status=403 elapsed=7.125µs
+2026/12/28 16:55:04 [sql-console] request_id=949fc45a-d1f5-43e5-8939-80247f611688 action=query status=403 elapsed=3.208µs
+2026/12/28 16:55:04 [sql-console] request_id=9b8b1cc0-2fd3-4a0b-a7bc-aadb57146e97 action= status=403 elapsed=2.875µs
+2026/12/28 16:55:04 [sql-console] request_id=9553aaf4-b2ad-4112-b76e-538955e99f8d action= status=403 elapsed=2.834µs
+2026/12/28 16:55:04 [sql-console] request_id=60de59cb-14e1-445e-ba0b-870fc201f059 action= status=403 elapsed=3.041µs
+2026/12/28 16:55:04 [sql-console] request_id=078d8bc9-ddd1-4658-b738-efd1d9f049c9 actor=7 action=query status=400 elapsed=18.75µs
+2026/12/28 16:55:04 [sql-console] request_id=d83713aa-e1b3-4e35-b87c-9d246a910803 actor=7 action=query status=413 elapsed=122.417µs
+2026/12/28 16:55:04 [sql-console] request_id=82215dd8-9163-4a12-b9d4-49b9167ac30b action=access status=200 elapsed=6.5µs
+2026/12/28 16:55:04 [sql-console] request_id=e7e81aa7-e8e1-4b4b-b8fc-4a55ef8d7e56 action=confirm status=403 elapsed=3.334µs
+2026/12/28 16:55:04 [gateway] GET /healthz 200 21.709µs
+--- PASS: TestSQLConsoleGateway (0.01s)
+=== RUN   TestSQLConsolePrivateFailures
+--- PASS: TestSQLConsolePrivateFailures (0.01s)
+=== RUN   TestSQLConsoleLogScope
+--- PASS: TestSQLConsoleLogScope (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway	0.828s
+=== RUN   TestAccountFormulaRoutesUseAuthenticatedCaller
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func4 (2 handlers)
+[GIN-debug] PUT    /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func5 (2 handlers)
+[GIN-debug] DELETE /api/v1/watchlist/formula-data --> github.com/agoXQ/QuantLab/app/gateway/interfaces/handler.(*Handler).registerAccountFormula.(*Handler).accountFormulaRoute.func6 (2 handlers)
+--- PASS: TestAccountFormulaRoutesUseAuthenticatedCaller (0.00s)
+=== RUN   TestBacktestListWhenServiceIsUnconfigured
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/anonymous
+=== RUN   TestBacktestListWhenServiceIsUnconfigured/authenticated
+--- PASS: TestBacktestListWhenServiceIsUnconfigured (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/anonymous (0.00s)
+    --- PASS: TestBacktestListWhenServiceIsUnconfigured/authenticated (0.00s)
+=== RUN   TestBreadthBrowser
+    breadth_fixture_test.go:18: opt-in browser integration
+--- SKIP: TestBreadthBrowser (0.00s)
+=== RUN   TestBreadthRoutes
+--- PASS: TestBreadthRoutes (0.00s)
+=== RUN   TestChartWindowHTTP
+    chart_window_test.go:22: requires local fixture RPC
+--- SKIP: TestChartWindowHTTP (0.00s)
+=== RUN   TestCommunityCommentsIncludeOnlyPublicAuthorFields
+--- PASS: TestCommunityCommentsIncludeOnlyPublicAuthorFields (0.00s)
+=== RUN   TestDashboardMetrics
+--- PASS: TestDashboardMetrics (0.00s)
+=== RUN   TestDashboardWindowUsesShanghaiCalendarDay
+--- PASS: TestDashboardWindowUsesShanghaiCalendarDay (0.00s)
+=== RUN   TestDashboardMetricsUnavailableIsNotZero
+--- PASS: TestDashboardMetricsUnavailableIsNotZero (0.00s)
+=== RUN   TestDecisionGateway
+--- PASS: TestDecisionGateway (0.00s)
+=== RUN   TestDeletionRequiresLogin
+--- PASS: TestDeletionRequiresLogin (0.00s)
+=== RUN   TestDeletionRoutes
+--- PASS: TestDeletionRoutes (0.00s)
+=== RUN   TestFormulaCallerUsesAuthenticatedIdentity
+--- PASS: TestFormulaCallerUsesAuthenticatedIdentity (0.00s)
+=== RUN   TestForwardHTTP
+    forward_integration_test.go:40: dedicated PostgreSQL required
+--- SKIP: TestForwardHTTP (0.00s)
+=== RUN   TestForwardRoutes
+--- PASS: TestForwardRoutes (0.00s)
+=== RUN   TestForwardOff
+--- PASS: TestForwardOff (0.00s)
+=== RUN   TestGrafanaPermissions
+=== RUN   TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS
+=== RUN   TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED
+--- PASS: TestGrafanaPermissions (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_OPS_VIEWER_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_EDITOR_IDS (0.00s)
+    --- PASS: TestGrafanaPermissions/QUANTLAB_GRAFANA_ENABLED (0.00s)
+=== RUN   TestGrafanaSingleUse
+--- PASS: TestGrafanaSingleUse (0.00s)
+=== RUN   TestGrafanaExpiryAndCapacity
+--- PASS: TestGrafanaExpiryAndCapacity (0.00s)
+=== RUN   TestGrafanaSessionBounds
+--- PASS: TestGrafanaSessionBounds (0.00s)
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/default
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/daily
+=== RUN   TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile
+--- PASS: TestSaveSignalsChecksTheStoredFormulaProfile (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/default (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/daily (0.00s)
+    --- PASS: TestSaveSignalsChecksTheStoredFormulaProfile/wrong_profile (0.00s)
+=== RUN   TestMCPRequiresWebsiteSession
+--- PASS: TestMCPRequiresWebsiteSession (0.00s)
+=== RUN   TestMCPIntentRequiresSession
+--- PASS: TestMCPIntentRequiresSession (0.00s)
+=== RUN   TestQuotaAdminLogin
+--- PASS: TestQuotaAdminLogin (0.00s)
+=== RUN   TestOpsAccess
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=15.75µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.625µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.333µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.208µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.166µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.167µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.334µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.375µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.125µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.125µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=8.208µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=2.042µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=1.292µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/access status=200 elapsed=1.333µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.542µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/dashboard status=403 elapsed=2.25µs
+--- PASS: TestOpsAccess (0.00s)
+=== RUN   TestOpsSocketRollback
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=581.5µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=200 elapsed=384.792µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=413 elapsed=46.708µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=502 elapsed=31.916µs
+2026/12/28 16:55:04 INFO ops read actor=7 action=/admin/observability/logs/search status=403 elapsed=2µs
+--- PASS: TestOpsSocketRollback (0.00s)
+=== RUN   TestPatternEndpoints
+--- PASS: TestPatternEndpoints (0.00s)
+=== RUN   TestPatternWatchlistInput
+--- PASS: TestPatternWatchlistInput (0.00s)
+=== RUN   TestPatternCallBudget
+--- PASS: TestPatternCallBudget (0.00s)
+=== RUN   TestPatternHTTPFixture
+    pattern_test.go:98: manual browser fixture
+--- SKIP: TestPatternHTTPFixture (0.00s)
+=== RUN   TestQuotaAdminBoundaries
+--- PASS: TestQuotaAdminBoundaries (0.00s)
+=== RUN   TestMyQuota
+--- PASS: TestMyQuota (0.00s)
+=== RUN   TestWorkspaceRankingUnavailable
+--- PASS: TestWorkspaceRankingUnavailable (0.00s)
+=== RUN   TestResearchRoutes
+--- PASS: TestResearchRoutes (0.00s)
+=== RUN   TestResearchGlobalSort
+--- PASS: TestResearchGlobalSort (0.00s)
+=== RUN   TestSidebarPageGateway
+--- PASS: TestSidebarPageGateway (0.00s)
+=== RUN   TestStrategyVersionPayloadHidesFormulaForNonOwner
+--- PASS: TestStrategyVersionPayloadHidesFormulaForNonOwner (0.00s)
+=== RUN   TestCanViewStrategyFormulaAllowsPublicAndOwner
+--- PASS: TestCanViewStrategyFormulaAllowsPublicAndOwner (0.00s)
+=== RUN   TestStrategyGetRecordsAuthorizedPublicView
+--- PASS: TestStrategyGetRecordsAuthorizedPublicView (0.00s)
+=== RUN   TestStrategyGetDoesNotRecordForbiddenView
+--- PASS: TestStrategyGetDoesNotRecordForbiddenView (0.00s)
+=== RUN   TestStrategyVersionPayloadIncludesCalculationProfile
+--- PASS: TestStrategyVersionPayloadIncludesCalculationProfile (0.00s)
+=== RUN   TestRequireTrainingRejectsAnonymousBeforeServiceLookup
+--- PASS: TestRequireTrainingRejectsAnonymousBeforeServiceLookup (0.00s)
+=== RUN   TestRequireTrainingReportsMissingServiceForLoggedInUser
+--- PASS: TestRequireTrainingReportsMissingServiceForLoggedInUser (0.00s)
+=== RUN   TestUserProfileUsesLiveSourceCounts
+--- PASS: TestUserProfileUsesLiveSourceCounts (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/gateway/interfaces/handler	1.415s
+?   	github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/config	[no test files]
+?   	github.com/agoXQ/QuantLab/app/gateway/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/strategysync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/application/user	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/errors	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/follow	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/domain/strategysync	[no test files]
+=== RUN   TestValidateUsername
+=== RUN   TestValidateUsername/happy
+=== RUN   TestValidateUsername/with-dash
+=== RUN   TestValidateUsername/too-short
+=== RUN   TestValidateUsername/with-space
+=== RUN   TestValidateUsername/with-symbol
+--- PASS: TestValidateUsername (0.00s)
+    --- PASS: TestValidateUsername/happy (0.00s)
+    --- PASS: TestValidateUsername/with-dash (0.00s)
+    --- PASS: TestValidateUsername/too-short (0.00s)
+    --- PASS: TestValidateUsername/with-space (0.00s)
+    --- PASS: TestValidateUsername/with-symbol (0.00s)
+=== RUN   TestValidateEmail
+--- PASS: TestValidateEmail (0.00s)
+=== RUN   TestValidateAvatarURL
+=== RUN   TestValidateAvatarURL/empty_clears_avatar
+=== RUN   TestValidateAvatarURL/public_HTTPS
+=== RUN   TestValidateAvatarURL/explicit_HTTPS_port
+=== RUN   TestValidateAvatarURL/HTTP
+=== RUN   TestValidateAvatarURL/credentials
+=== RUN   TestValidateAvatarURL/localhost
+=== RUN   TestValidateAvatarURL/localhost_subdomain
+=== RUN   TestValidateAvatarURL/single-label_intranet
+=== RUN   TestValidateAvatarURL/local_domain
+=== RUN   TestValidateAvatarURL/IPv4_literal
+=== RUN   TestValidateAvatarURL/IPv6_literal
+=== RUN   TestValidateAvatarURL/short_IPv4_literal
+=== RUN   TestValidateAvatarURL/hex_IPv4_literal
+=== RUN   TestValidateAvatarURL/nonstandard_port
+=== RUN   TestValidateAvatarURL/relative_URL
+=== RUN   TestValidateAvatarURL/too_long
+--- PASS: TestValidateAvatarURL (0.00s)
+    --- PASS: TestValidateAvatarURL/empty_clears_avatar (0.00s)
+    --- PASS: TestValidateAvatarURL/public_HTTPS (0.00s)
+    --- PASS: TestValidateAvatarURL/explicit_HTTPS_port (0.00s)
+    --- PASS: TestValidateAvatarURL/HTTP (0.00s)
+    --- PASS: TestValidateAvatarURL/credentials (0.00s)
+    --- PASS: TestValidateAvatarURL/localhost (0.00s)
+    --- PASS: TestValidateAvatarURL/localhost_subdomain (0.00s)
+    --- PASS: TestValidateAvatarURL/single-label_intranet (0.00s)
+    --- PASS: TestValidateAvatarURL/local_domain (0.00s)
+    --- PASS: TestValidateAvatarURL/IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/IPv6_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/short_IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/hex_IPv4_literal (0.00s)
+    --- PASS: TestValidateAvatarURL/nonstandard_port (0.00s)
+    --- PASS: TestValidateAvatarURL/relative_URL (0.00s)
+    --- PASS: TestValidateAvatarURL/too_long (0.00s)
+=== RUN   TestUserValidate
+--- PASS: TestUserValidate (0.00s)
+=== RUN   TestApplyProfilePatch
+--- PASS: TestApplyProfilePatch (0.00s)
+=== RUN   TestEnsureLoginable
+=== RUN   TestEnsureLoginable/active
+=== RUN   TestEnsureLoginable/suspended
+=== RUN   TestEnsureLoginable/banned
+=== RUN   TestEnsureLoginable/deleted
+--- PASS: TestEnsureLoginable (0.00s)
+    --- PASS: TestEnsureLoginable/active (0.00s)
+    --- PASS: TestEnsureLoginable/suspended (0.00s)
+    --- PASS: TestEnsureLoginable/banned (0.00s)
+    --- PASS: TestEnsureLoginable/deleted (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/domain/user	1.567s
+?   	github.com/agoXQ/QuantLab/app/user/domain/valueobject	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/backtestsync	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/event	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/password	[no test files]
+=== RUN   TestCountCreatorsOnlyActiveCreatorAccounts
+--- PASS: TestCountCreatorsOnlyActiveCreatorAccounts (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/memory	1.905s
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/repository/postgres	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/infrastructure/strategysync	[no test files]
+=== RUN   TestAccessIdentityIncludesVerifiedTokenGeneration
+--- PASS: TestAccessIdentityIncludesVerifiedTokenGeneration (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/infrastructure/token	2.168s
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/http	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/interfaces/middleware	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/internal/config	[no test files]
+=== RUN   TestRefreshTokenMapsAuthenticationErrors
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/invalid_token
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/expired_token
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/suspended_account
+=== RUN   TestRefreshTokenMapsAuthenticationErrors/backend_failure
+--- PASS: TestRefreshTokenMapsAuthenticationErrors (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/invalid_token (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/expired_token (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/suspended_account (0.00s)
+    --- PASS: TestRefreshTokenMapsAuthenticationErrors/backend_failure (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/internal/logic	1.009s
+?   	github.com/agoXQ/QuantLab/app/user/internal/server	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/internal/svc	[no test files]
+?   	github.com/agoXQ/QuantLab/app/user/pb	[no test files]
+=== RUN   TestChangePassword
+--- PASS: TestChangePassword (0.00s)
+=== RUN   TestRefreshTokenHappyPath
+--- PASS: TestRefreshTokenHappyPath (0.00s)
+=== RUN   TestUpdateAccount
+--- PASS: TestUpdateAccount (0.00s)
+=== RUN   TestStrategyAndBacktestCounters
+--- PASS: TestStrategyAndBacktestCounters (0.00s)
+=== RUN   TestHTTP_RegisterLoginFollow
+--- PASS: TestHTTP_RegisterLoginFollow (0.00s)
+=== RUN   TestHTTP_DuplicateRegisterConflicts
+--- PASS: TestHTTP_DuplicateRegisterConflicts (0.00s)
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/private_address
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/numeric_host
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_URL
+=== RUN   TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_request_body
+--- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/private_address (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/numeric_host (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_URL (0.00s)
+    --- PASS: TestHTTP_UpdateProfileRejectsUnsafeAvatarAndLargeBody/oversized_request_body (0.00s)
+=== RUN   TestAuthMiddleware_BearerAndSelfEdit
+--- PASS: TestAuthMiddleware_BearerAndSelfEdit (0.00s)
+=== RUN   TestAuthMiddleware_AccessRejectsRefreshToken
+--- PASS: TestAuthMiddleware_AccessRejectsRefreshToken (0.00s)
+=== RUN   TestGRPCAuthInterceptor_StampsUserID
+--- PASS: TestGRPCAuthInterceptor_StampsUserID (0.00s)
+=== RUN   TestPostgres_UserCRUD
+    postgres_test.go:53: USER_TEST_DSN not set; skipping postgres repo tests
+--- SKIP: TestPostgres_UserCRUD (0.00s)
+=== RUN   TestPostgres_FollowFlow
+    postgres_test.go:113: USER_TEST_DSN not set; skipping postgres repo tests
+--- SKIP: TestPostgres_FollowFlow (0.00s)
+=== RUN   TestRegisterLoginUpdate
+--- PASS: TestRegisterLoginUpdate (0.00s)
+=== RUN   TestUpdateProfileRejectsUnsafeAvatarURL
+--- PASS: TestUpdateProfileRejectsUnsafeAvatarURL (0.00s)
+=== RUN   TestRegisterRejectsDuplicates
+--- PASS: TestRegisterRejectsDuplicates (0.00s)
+=== RUN   TestLoginInvalidPassword
+--- PASS: TestLoginInvalidPassword (0.00s)
+=== RUN   TestFollowUnfollow
+--- PASS: TestFollowUnfollow (0.00s)
+=== RUN   TestStrategySync_DispatchEnvelope
+2026/12/28 16:55:07 [strategysync] user=1 strategy_count +1
+2026/12/28 16:55:07 [strategysync] user=1 strategy_count -1
+--- PASS: TestStrategySync_DispatchEnvelope (0.00s)
+=== RUN   TestBacktestSync_DispatchEnvelope
+2026/12/28 16:55:07 [backtestsync] user=1 backtest_count +1 job=101
+--- PASS: TestBacktestSync_DispatchEnvelope (0.00s)
+=== RUN   TestNewJWTIssuer_RejectsShortSecret
+--- PASS: TestNewJWTIssuer_RejectsShortSecret (0.00s)
+=== RUN   TestKeyRotation_VerifyHonoursPreviousKey
+--- PASS: TestKeyRotation_VerifyHonoursPreviousKey (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/user/tests	1.491s
+?   	github.com/agoXQ/QuantLab/app/user/userservice	[no test files]
++ go vet ./app/gateway/... ./app/user/...
++ date
+Mon Dec 28 16:55:08 CST 2026
+
+=== fix-be-package.log · SHA-256 d6e90dea02898a75ecfe476a93f4d3bdd4d4669257f448e38c51c528e47b6357 ===
+gateway 62148792 6a46a9c6a72387c00f817fd9a37a056ab18d26a59bc9f0ee76278305e9de175e
+user 69353656 dda05dc360dabde30906e55387a284110827d39d1608e26e64fa7d93d2c8aaeb
+sqlconsole 14613800 484129c898c15adb854864632062b79e2b90e62daaa615a53b983946c025e027
+{
+  "change": "add-admin-sql-console",
+  "commit": "09e5763a546d6229f6bc095b0da680f8cfabeb11",
+  "tree": "8f8c55e0ff1a8b447eadf858046b1f2477fee35c",
+  "buildRun": 5,
+  "platform": "linux/amd64",
+  "go": "1.25.0",
+  "dependencyLockSHA256": "61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f",
+  "image": {
+    "tag": "quantlab-sql-console:09e5763-336b4c0c9afe",
+    "manifest": "sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a",
+    "config": "sha256:759d6634ba3d0fc6e710d0eafffdb4c3ae43ebfcd857e6a47077006ec49100e8",
+    "executableSHA256": "484129c898c15adb854864632062b79e2b90e62daaa615a53b983946c025e027"
+  },
+  "enabledByDefault": false
+}
+Validated 20 files
+dist/quantlab-sql-09e5763-linux-amd64.tar.gz 45859833 6244364b8b7add231a5e8f412af1ba37ad9a8248ba7b3687340ac09427c4b0bb
+
+=== fix-be-package.sha256 · SHA-256 60ebf85dd443f3127b3abfeea849e2f001f515d2f279aa2bfc4ea0d898ee585d ===
+6244364b8b7add231a5e8f412af1ba37ad9a8248ba7b3687340ac09427c4b0bb  dist/quantlab-sql-09e5763-linux-amd64.tar.gz
+
+=== fix-be-report.md · SHA-256 524f5a7b307d81f900321fb29d7b9bb26ccecf64e76d7cb5e9b83073aebe9f35 ===
+# 修复候选 09e5763 后端网关复验与构建
+
+2026-12-28 16:54 起，已核对 retained-v1、devflow-test、主仓 Review、既定验收预期和修复原因。OpenSpec strict 与绑定工作树 check test 通过，工作树干净。复核通过的提交为 09e5763a546d6229f6bc095b0da680f8cfabeb11，树为 8f8c55e0ff1a8b447eadf858046b1f2477fee35c。新版本专用日志均以 fix-be- 开头，原版首次失败及上次结果保留在 be-*。未访问真实业务库、生产网络或原有服务，未部署或推送。
+
+## 测试运行 4
+
+在 QuantLab-add-admin-sql-console-09e5763-test-4 执行 `sh ../logs/fix-be-test.sh`。脚本、原始日志和独立比对脚本均在同级 logs 目录。以下核对 AC-01、AC-07 及相关读写路径，审计恢复专项和压力测试由独立 PG 用例提供证据。
+
+- `go test -count=1 -v ./app/gateway/... ./app/user/...` 与 `go vet ./app/gateway/... ./app/user/...` 通过。71 个顶层用例通过，6 项跳过。覆盖登录失效、来源与伪造头、撤权、默认关闭、重放保护、日志、原监控、Grafana 和额度。详见 fix-be-gateway.log。
+- `python3 -B ../logs/fix-be-extra-pg.py` 在断网、单独创建的 PostgreSQL 16.16 上通过 TestPostgres_UserCRUD、TestPostgres_FollowFlow、TestForwardHTTP。合计实际 74 个顶层用例通过。另 3 项 TestBreadthBrowser、TestChartWindowHTTP、TestPatternHTTPFixture 是无关行情与浏览器专用夹具，未运行，不计通过。
+- `python3 -B deploy/production/sql-console/test_deployment.py -v` 4/4、`python3 -B -m unittest discover -s deploy/production -p 'test_configure.py' -v` 1/1、`SQL_CONSOLE_VERSION=09e5763 docker compose -f deploy/production/sql-console/compose.yaml config -q` 通过，见 fix-be-config.log。
+- `python3 -B deploy/production/sql-console/isolated.py` 原生 Linux arm64 与 `sh ../logs/fix-be-test-amd64.sh` 的 Linux amd64 执行器栈均通过。AMD64 运行器仅为 Docker 构建命令指定平台、临时标签和清单 ID，未改变测试源码与断言。网关为 Linux arm64 测试进程，使用真实登录令牌和临时凭据，User RPC 为替身。Nginx 1.28 TLS、独立 UDS、执行器、PG16 verify-full 和已交付监控扩展为真实临时环境，无端口发布。
+- 两套环境均验证专用 UID、关写与查询角色、主库代次只读保护、预览取消、提交与重查、唯一约束冲突、撤销关联列后历史与状态隐藏、停写后未决回执核实、停服回退、旧健康页、代理和日志敏感标记。慢语句和超时由测试账号直接在临时 PG 触发。没有访问真实采集器、真实 User RPC 或线上 Grafana。见 fix-be-stack-native.log、fix-be-stack-amd64.log。
+
+## 独立构建运行 5
+
+在 QuantLab-add-admin-sql-console-09e5763-build-5 执行 `sh ../logs/fix-be-build.sh` 和 `python3 -B ../logs/fix-be-package.py`。Gateway 和 User 使用 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags='-s -w'`。执行器使用 `docker build --platform linux/amd64 --provenance=false` 及候选 Dockerfile、独立 SQL 模块、专有本地标签和元数据，随后 docker image save。脚本未执行原发布或安装流程。
+
+Go 1.25.0、Docker 29.1.3、Python 3.9.6、Compose 2.40.3。依赖摘要清单包含根目录 go.mod、go.sum、go.work、go.work.sum，SQL 模块 go.mod 与 go.sum、Dockerfile 和 Dockerfile.dockerignore。两个导出逐字节相同，清单 SHA256 为 `61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f`。
+
+实际制品为 `dist/quantlab-sql-09e5763-linux-amd64.tar.gz`，45,859,833 字节，SHA256 为 `6244364b8b7add231a5e8f412af1ba37ad9a8248ba7b3687340ac09427c4b0bb`。20 个归档文件包含双服务二进制、独立执行器镜像、Nginx、迁移与结构核对 SQL、授权与停用模板、说明、检查程序和摘要。已逐项验证归档、镜像配置、层、入口及 ELF 架构。没有真实密钥。见 fix-be-package.log。
+
+在测试目录执行 `python3 -B ../logs/fix-be-verify.py`。隔离实跑的 amd64 执行器与独立包内的可运行清单均为 `sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a`，配置摘要相同。执行器 ELF SHA256 为 `484129c898c15adb854864632062b79e2b90e62daaa615a53b983946c025e027`，与上次候选不同。见 fix-be-verify.log。
+
+
+=== fix-be-stack-amd64.log · SHA-256 834543acb30800ff075b624772a56b2765c27302a2e0898990b9ddb6b81bd39d ===
+quantlab-sql-console-lab:09e5763-74d34aff4074
+Mon Dec 28 16:55:46 CST 2026
+Built isolated Linux Gateway fixture and SQL executor sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a
+Verified read-only primary witness and restricted grants
+Verified PG16 monitor slow event and timeout log policy
+Verified phase: peer
+Verified phase: closed
+Verified phase: reader
+Verified phase: write
+Verified phase: revoked
+Verified pending operation resolution with writes disabled
+Verified phase: offline
+Verified phase: disabled
+Verified sanitized proxy, gateway, executor, control DB, PG and monitor outputs
+sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a linux/amd64 10003:10010 [/sqlconsole]
+Mon Dec 28 16:56:17 CST 2026
+
+=== fix-be-stack-native.log · SHA-256 311edee759028668ab42d99e989f5b124ca389bcda904e8738f07fbea6d970d3 ===
+Built isolated Linux Gateway fixture and SQL executor sha256:5a02fa1fda52f0018ba2c83c6b7dc09211da189a90ece66ca2de322f0fea5ba8
+Verified read-only primary witness and restricted grants
+Verified PG16 monitor slow event and timeout log policy
+Verified phase: peer
+Verified phase: closed
+Verified phase: reader
+Verified phase: write
+Verified phase: revoked
+Verified pending operation resolution with writes disabled
+Verified phase: offline
+Verified phase: disabled
+Verified sanitized proxy, gateway, executor, control DB, PG and monitor outputs
+
+=== fix-be-test-dependency-lock.sha256 · SHA-256 61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f ===
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+e7e01171bcfcdfa44f6c458d1a92972edbfab73cf79b13872c2bbed695014caf  app/sqlconsole/go.mod
+9ccf9d0cbb6891630abae90057ab08701a3b9a0859bb907363fc09781fd0096b  app/sqlconsole/go.sum
+5750f3eaa69e77855fca0b3839b1e16c169eaa784175ce0e8932bf7ed25ce446  deploy/production/sql-console/Dockerfile
+cdabe70bef3f97d27d275937f9a5738aef93dfe533801b802365d2db8ce178f1  deploy/production/sql-console/Dockerfile.dockerignore
+
+=== fix-be-test-env.log · SHA-256 fdbe143248f6ac74cee6d301a25afa71fdd26d51506bbd279b84fbae3ef2b728 ===
+Mon Dec 28 16:54:55 CST 2026
+/private/tmp/ql-sql-test-20261228-1645/QuantLab-add-admin-sql-console-09e5763-test-4
+go version go1.25.0 darwin/arm64
+Python 3.9.6
+29.1.3 arm64
+Docker Compose version v2.40.3-desktop.1
+a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod
+a4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum
+4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work
+195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum
+e7e01171bcfcdfa44f6c458d1a92972edbfab73cf79b13872c2bbed695014caf  app/sqlconsole/go.mod
+9ccf9d0cbb6891630abae90057ab08701a3b9a0859bb907363fc09781fd0096b  app/sqlconsole/go.sum
+5750f3eaa69e77855fca0b3839b1e16c169eaa784175ce0e8932bf7ed25ce446  deploy/production/sql-console/Dockerfile
+cdabe70bef3f97d27d275937f9a5738aef93dfe533801b802365d2db8ce178f1  deploy/production/sql-console/Dockerfile.dockerignore
+61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f  ../logs/fix-be-test-dependency-lock.sha256
+
+=== fix-be-test-stage.log · SHA-256 b6bc621227ba73225c827096555102d50c129a12c18ffa7105b063a921457ef9 ===
++ python3 -B ../logs/fix-be-extra-pg.py
++ python3 -B deploy/production/sql-console/isolated.py
++ sh ../logs/fix-be-test-amd64.sh
++ shasum -a 256 -c ../logs/fix-be-test-dependency-lock.sha256
+go.mod: OK
+go.sum: OK
+go.work: OK
+go.work.sum: OK
+app/sqlconsole/go.mod: OK
+app/sqlconsole/go.sum: OK
+deploy/production/sql-console/Dockerfile: OK
+deploy/production/sql-console/Dockerfile.dockerignore: OK
+
+=== fix-be-verify.log · SHA-256 c79e012d853ea25cbc1bd0c91af46e512fdc1d432a8f2ba9ea39456b857f29a8 ===
+containerimage.digest sha256:e30f4562dcac09d941bfa162b7740167b6b9d724173f60083f7e1ffa6602a01a
+containerimage.config.digest sha256:759d6634ba3d0fc6e710d0eafffdb4c3ae43ebfcd857e6a47077006ec49100e8
+新版本同架构联调镜像与构建镜像一致，和上一候选不同
+native 7 phases plus receipt and log checks
+amd64 7 phases plus receipt and log checks
+fix-be-gateway.log PASS 71 SKIP 6 FAIL 0
+fix-be-extra-pg.log PASS 3 SKIP 0 FAIL 0
+fix-be-test-dependency-lock.sha256 61439c3460cb32cbf5ab1693ea1f06b6bb5792bce9f840254c80796313d0972f
+fix-be-gateway.log c846d396f367b29c4f4226919ee0c153301e4683051cffc5f8cbd57b69b0be3d
+fix-be-stack-native.log 311edee759028668ab42d99e989f5b124ca389bcda904e8738f07fbea6d970d3
+fix-be-stack-amd64.log 834543acb30800ff075b624772a56b2765c27302a2e0898990b9ddb6b81bd39d
+
+=== fixed-acceptance.log · SHA-256 4eef952f18583e78d5c8dbbfd7527c99ff92e21eb0e6f486b2ce66f7872b344a ===
+go test -v -overlay=/private/tmp/ql-sql-test-20261228-1645/logs/fixed-acceptance.json -count=1 -run ^Test(Verify|Extra) ./internal/console
+=== RUN   TestExtraAC01AC06Authorization
+    extra-acceptance_test.go:110: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:111: open refused HTTP 403 / DENIED
+    extra-acceptance_test.go:112: catalog refused HTTP 403 / DENIED
+    extra-acceptance_test.go:113: query refused HTTP 403 / DENIED
+    extra-acceptance_test.go:114: open refused HTTP 403 / DENIED
+    extra-acceptance_test.go:117: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/reader
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/other-admin
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/different-workspace
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/different-valid-target
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/missing-origin
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/changed-token
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/expired-token
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/missing-identity
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC01AC06Authorization/revoked-workspace
+    extra-acceptance_test.go:145: confirm refused HTTP 403 / DENIED
+--- PASS: TestExtraAC01AC06Authorization (1.16s)
+    --- PASS: TestExtraAC01AC06Authorization/reader (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/other-admin (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/different-workspace (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/different-valid-target (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/missing-origin (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/changed-token (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/expired-token (0.06s)
+    --- PASS: TestExtraAC01AC06Authorization/missing-identity (0.03s)
+    --- PASS: TestExtraAC01AC06Authorization/revoked-workspace (0.03s)
+=== RUN   TestExtraAC02AC04Rejected
+=== RUN   TestExtraAC02AC04Rejected/AC02-condition
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-join
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-table
+    extra-acceptance_test.go:177: query refused HTTP 403 / DENIED
+=== RUN   TestExtraAC02AC04Rejected/AC02-cross-database
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-update
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-insert
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-delete
+    extra-acceptance_test.go:177: query refused HTTP 422 / UNSAFE_WRITE
+=== RUN   TestExtraAC02AC04Rejected/AC04-write-cte
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-function
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-batch
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-alter
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-truncate
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-grant
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-copy
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/AC04-transaction
+    extra-acceptance_test.go:177: query refused HTTP 400 / UNSUPPORTED
+=== RUN   TestExtraAC02AC04Rejected/update-unfiltered
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/update-true
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/delete-unfiltered
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+=== RUN   TestExtraAC02AC04Rejected/delete-true
+    extra-acceptance_test.go:190: preview refused HTTP 422 / UNSAFE_WRITE
+    extra-acceptance_test.go:193: confirm refused HTTP 409 / PREVIEW_STALE
+--- PASS: TestExtraAC02AC04Rejected (1.19s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-condition (0.02s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-join (0.04s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-table (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC02-cross-database (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-update (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-insert (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-delete (0.03s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-write-cte (0.04s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-function (0.04s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-batch (0.05s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-alter (0.05s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-truncate (0.07s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-grant (0.10s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-copy (0.08s)
+    --- PASS: TestExtraAC02AC04Rejected/AC04-transaction (0.08s)
+    --- PASS: TestExtraAC02AC04Rejected/update-unfiltered (0.09s)
+    --- PASS: TestExtraAC02AC04Rejected/update-true (0.06s)
+    --- PASS: TestExtraAC02AC04Rejected/delete-unfiltered (0.06s)
+    --- PASS: TestExtraAC02AC04Rejected/delete-true (0.10s)
+=== RUN   TestExtraAC04SideEffects
+=== RUN   TestExtraAC04SideEffects/trigger
+    extra-acceptance_test.go:208: confirm refused HTTP 409 / PREVIEW_STALE
+    extra-acceptance_test.go:222: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:223: confirm refused HTTP 403 / DENIED
+=== RUN   TestExtraAC04SideEffects/cascade
+    extra-acceptance_test.go:208: confirm refused HTTP 409 / PREVIEW_STALE
+    extra-acceptance_test.go:222: preview refused HTTP 403 / DENIED
+    extra-acceptance_test.go:223: confirm refused HTTP 403 / DENIED
+--- PASS: TestExtraAC04SideEffects (0.63s)
+    --- PASS: TestExtraAC04SideEffects/trigger (0.39s)
+    --- PASS: TestExtraAC04SideEffects/cascade (0.24s)
+=== RUN   TestExtraAC05AC06Independent
+=== RUN   TestExtraAC05AC06Independent/INSERT
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+=== RUN   TestExtraAC05AC06Independent/UPDATE
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+=== RUN   TestExtraAC05AC06Independent/DELETE
+    extra-acceptance_test.go:310: preview exact and side-effect free, matching COMMITTED response, primary-key and independent full readback, other rows unchanged, one matching APPLIED receipt
+--- PASS: TestExtraAC05AC06Independent (1.13s)
+    --- PASS: TestExtraAC05AC06Independent/INSERT (0.32s)
+    --- PASS: TestExtraAC05AC06Independent/UPDATE (0.34s)
+    --- PASS: TestExtraAC05AC06Independent/DELETE (0.47s)
+=== RUN   TestVerifyRecoveryAfterAuditUnavailable
+    verifications_test.go:24: pre-admission audit outage correctly returned 503, original row unchanged
+--- PASS: TestVerifyRecoveryAfterAuditUnavailable (0.45s)
+=== RUN   TestVerifySelectBoundaries
+    verifications_test.go:54: matched=499 returned=499 truncated=false
+    verifications_test.go:54: matched=500 returned=500 truncated=false
+    verifications_test.go:54: matched=501 returned=500 truncated=true
+    verifications_test.go:60: redacted INVALID_SQL
+    verifications_test.go:60: redacted TIMEOUT
+    verifications_test.go:60: redacted TARGET_UNAVAILABLE
+    verifications_test.go:60: redacted TARGET_UNAVAILABLE
+--- PASS: TestVerifySelectBoundaries (3.55s)
+=== RUN   TestVerifyCancelledPID
+    verifications_test.go:120: request returned at 38.528167ms, lock gone by 39.587458ms, positive samples after return 0
+--- PASS: TestVerifyCancelledPID (0.42s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	10.047s
+
+=== fixed-browser.log · SHA-256 3b4dd26ac64a0f06894e87e218ba6d184ab2b3b6773df1f843c37be5080309c9 ===
+go test -v -tags browser -count=1 -run ^TestBrowserExecutorPG$ ./internal/console
+=== RUN   TestBrowserExecutorPG
+    browser_test.go:40: server_version_num=160016
+PASS catalog, query, update diff, confirmation and primary-key verification
+PASS cancelled deletion and redacted operation history
+    browser_test.go:67: database readback and single receipt verified
+--- PASS: TestBrowserExecutorPG (2.86s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	3.316s
+
+=== fixed-fuzz.log · SHA-256 4d8e1c82ff49f91f48926055dde7ca251c3eeb50f354248aa1b7318a42bd4282 ===
+fuzz: elapsed: 0s, gathering baseline coverage: 0/140 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 140/140 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 74595 (24864/sec), new interesting: 5 (total: 145)
+fuzz: elapsed: 6s, execs: 151218 (25540/sec), new interesting: 6 (total: 146)
+fuzz: elapsed: 9s, execs: 224626 (24463/sec), new interesting: 13 (total: 153)
+fuzz: elapsed: 12s, execs: 313898 (29758/sec), new interesting: 15 (total: 155)
+fuzz: elapsed: 15s, execs: 404538 (30222/sec), new interesting: 17 (total: 157)
+fuzz: elapsed: 18s, execs: 456553 (17334/sec), new interesting: 20 (total: 160)
+fuzz: elapsed: 21s, execs: 496587 (13344/sec), new interesting: 20 (total: 160)
+fuzz: elapsed: 24s, execs: 537902 (13772/sec), new interesting: 20 (total: 160)
+fuzz: elapsed: 26s, execs: 549919 (5994/sec), new interesting: 20 (total: 160)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	26.480s
+
+=== fixed-pg.log · SHA-256 4773622ff854076823a66bee0f68cd5cff5188da2afc5bebc3d7a49d2d607fa8 ===
+go test -v -cover -count=1 ./...
+	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole		coverage: 0.0% of statements
+=== RUN   TestRead
+--- PASS: TestRead (0.46s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.61s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.26s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (0.96s)
+=== RUN   TestRace
+--- PASS: TestRace (0.49s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (0.63s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.30s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.33s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (1.58s)
+    --- PASS: TestLostCommitReply/admission-rollback (0.22s)
+    --- PASS: TestLostCommitReply/admission-commit (0.24s)
+    --- PASS: TestLostCommitReply/target-rollback (0.28s)
+    --- PASS: TestLostCommitReply/target-commit (0.36s)
+    --- PASS: TestLostCommitReply/report-rollback (0.25s)
+    --- PASS: TestLostCommitReply/report-commit (0.24s)
+=== RUN   TestCapacity
+--- PASS: TestCapacity (0.30s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.33s)
+=== RUN   TestPolicyInput
+--- PASS: TestPolicyInput (0.13s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.38s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.27s)
+=== RUN   TestUntrustedReceiptTable
+--- PASS: TestUntrustedReceiptTable (0.15s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.35s)
+=== RUN   TestConflictAndRetryLimit
+--- PASS: TestConflictAndRetryLimit (0.37s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.80s)
+=== RUN   TestAudit
+--- PASS: TestAudit (1.21s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestSQLPressure
+    pressure_test.go:254: opt in with scripts/pressure.py
+--- SKIP: TestSQLPressure (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.84s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 21.639625ms, lock gone by 22.927292ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.42s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (0.21s)
+=== RUN   TestUnverifiedPrimary
+--- PASS: TestUnverifiedPrimary (0.21s)
+=== RUN   TestSerialPreview
+--- PASS: TestSerialPreview (0.22s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.38s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (0.66s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.36s)
+PASS
+coverage: 81.7% of statements
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	13.412s	coverage: 81.7% of statements
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.08s)
+=== RUN   TestPGApplyChecked
+--- PASS: TestPGApplyChecked (0.03s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.02s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestDeny
+--- PASS: TestDeny (0.00s)
+=== RUN   TestPGPreview
+--- PASS: TestPGPreview (0.03s)
+=== RUN   TestPGCheckInsertAndTypes
+--- PASS: TestPGCheckInsertAndTypes (0.02s)
+=== RUN   TestPGPreviewSize
+--- PASS: TestPGPreviewSize (0.03s)
+=== RUN   TestPGQuery
+--- PASS: TestPGQuery (0.03s)
+=== RUN   TestPGSize
+--- PASS: TestPGSize (0.05s)
+=== RUN   TestDepthAndSize
+--- PASS: TestDepthAndSize (0.00s)
+=== RUN   FuzzParse
+=== RUN   FuzzParse/seed#0
+=== RUN   FuzzParse/seed#1
+=== RUN   FuzzParse/seed#2
+=== RUN   FuzzParse/seed#3
+=== RUN   FuzzParse/seed#4
+--- PASS: FuzzParse (0.00s)
+    --- PASS: FuzzParse/seed#0 (0.00s)
+    --- PASS: FuzzParse/seed#1 (0.00s)
+    --- PASS: FuzzParse/seed#2 (0.00s)
+    --- PASS: FuzzParse/seed#3 (0.00s)
+    --- PASS: FuzzParse/seed#4 (0.00s)
+PASS
+coverage: 89.4% of statements
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	0.724s	coverage: 89.4% of statements
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]
+
+=== fixed-race.log · SHA-256 a8260b86909ac213cc936b66765823ab5452622a92f1ee1dfc57b0092d3bc6f5 ===
+go test -v -race -count=1 ./...
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/cmd/sqlconsole	[no test files]
+=== RUN   TestRead
+--- PASS: TestRead (0.93s)
+=== RUN   TestPreview
+--- PASS: TestPreview (0.72s)
+=== RUN   TestSingleUse
+--- PASS: TestSingleUse (0.43s)
+=== RUN   TestApplyAtomic
+--- PASS: TestApplyAtomic (0.82s)
+=== RUN   TestRace
+--- PASS: TestRace (0.42s)
+=== RUN   TestAuditRecoveryNeedsNewPreview
+=== RUN   TestAuditRecoveryNeedsNewPreview/reconnect
+=== RUN   TestAuditRecoveryNeedsNewPreview/restart
+--- PASS: TestAuditRecoveryNeedsNewPreview (1.04s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/reconnect (0.43s)
+    --- PASS: TestAuditRecoveryNeedsNewPreview/restart (0.61s)
+=== RUN   TestAccess
+--- PASS: TestAccess (0.00s)
+=== RUN   TestLostCommitReply
+=== RUN   TestLostCommitReply/admission-rollback
+=== RUN   TestLostCommitReply/admission-commit
+=== RUN   TestLostCommitReply/target-rollback
+=== RUN   TestLostCommitReply/target-commit
+=== RUN   TestLostCommitReply/report-rollback
+=== RUN   TestLostCommitReply/report-commit
+--- PASS: TestLostCommitReply (3.01s)
+    --- PASS: TestLostCommitReply/admission-rollback (0.55s)
+    --- PASS: TestLostCommitReply/admission-commit (0.51s)
+    --- PASS: TestLostCommitReply/target-rollback (0.57s)
+    --- PASS: TestLostCommitReply/target-commit (0.45s)
+    --- PASS: TestLostCommitReply/report-rollback (0.39s)
+    --- PASS: TestLostCommitReply/report-commit (0.54s)
+=== RUN   TestCapacity
+--- PASS: TestCapacity (0.34s)
+=== RUN   TestRevokedJoin
+--- PASS: TestRevokedJoin (0.37s)
+=== RUN   TestPolicyInput
+--- PASS: TestPolicyInput (0.13s)
+=== RUN   TestDriftAndEpoch
+--- PASS: TestDriftAndEpoch (0.36s)
+=== RUN   TestHistoryOrdering
+--- PASS: TestHistoryOrdering (0.37s)
+=== RUN   TestUntrustedReceiptTable
+--- PASS: TestUntrustedReceiptTable (0.32s)
+=== RUN   TestRevokedWorkspace
+--- PASS: TestRevokedWorkspace (0.21s)
+=== RUN   TestConflictAndRetryLimit
+--- PASS: TestConflictAndRetryLimit (0.45s)
+=== RUN   TestCatalog
+--- PASS: TestCatalog (0.34s)
+=== RUN   TestAudit
+--- PASS: TestAudit (0.31s)
+=== RUN   TestPressureBudget
+--- PASS: TestPressureBudget (0.00s)
+=== RUN   TestSQLPressure
+    pressure_test.go:254: opt in with scripts/pressure.py
+--- SKIP: TestSQLPressure (0.00s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.61s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 2.490125ms, lock gone by 3.305583ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.36s)
+=== RUN   TestReaderRevokedBetweenPreviewAndConfirm
+--- PASS: TestReaderRevokedBetweenPreviewAndConfirm (0.34s)
+=== RUN   TestUnverifiedPrimary
+--- PASS: TestUnverifiedPrimary (0.33s)
+=== RUN   TestSerialPreview
+--- PASS: TestSerialPreview (0.40s)
+=== RUN   TestInterrupted
+--- PASS: TestInterrupted (0.50s)
+=== RUN   TestLockReserve
+--- PASS: TestLockReserve (0.52s)
+=== RUN   TestConfirmHundred
+--- PASS: TestConfirmHundred (0.30s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	15.424s
+=== RUN   TestPGApply
+--- PASS: TestPGApply (0.06s)
+=== RUN   TestPGApplyChecked
+--- PASS: TestPGApplyChecked (0.03s)
+=== RUN   TestPGComposite
+--- PASS: TestPGComposite (0.03s)
+=== RUN   TestParse
+--- PASS: TestParse (0.00s)
+=== RUN   TestDeny
+--- PASS: TestDeny (0.00s)
+=== RUN   TestPGPreview
+--- PASS: TestPGPreview (0.06s)
+=== RUN   TestPGCheckInsertAndTypes
+--- PASS: TestPGCheckInsertAndTypes (0.02s)
+=== RUN   TestPGPreviewSize
+--- PASS: TestPGPreviewSize (0.08s)
+=== RUN   TestPGQuery
+--- PASS: TestPGQuery (0.07s)
+=== RUN   TestPGSize
+--- PASS: TestPGSize (0.10s)
+=== RUN   TestDepthAndSize
+--- PASS: TestDepthAndSize (0.01s)
+=== RUN   FuzzParse
+=== RUN   FuzzParse/seed#0
+=== RUN   FuzzParse/seed#1
+=== RUN   FuzzParse/seed#2
+=== RUN   FuzzParse/seed#3
+=== RUN   FuzzParse/seed#4
+--- PASS: FuzzParse (0.00s)
+    --- PASS: FuzzParse/seed#0 (0.00s)
+    --- PASS: FuzzParse/seed#1 (0.00s)
+    --- PASS: FuzzParse/seed#2 (0.00s)
+    --- PASS: FuzzParse/seed#3 (0.00s)
+    --- PASS: FuzzParse/seed#4 (0.00s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/engine	2.401s
+?   	github.com/agoXQ/QuantLab/app/sqlconsole/migrations	[no test files]
+
+=== fixed-recovery.log · SHA-256 7cf2de66958a8ac845c37ac2fdf7ba0639232b9b0cd00e340bd8b8e2bdf5219f ===
+go test -v -count=10 -run ^Test(PressureRecovery|CancelledReaderReleasesTable)$ ./internal/console
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.46s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 8.015042ms, lock gone by 8.885833ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.24s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.52s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 6.311625ms, lock gone by 7.164917ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.26s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.83s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 64.224292ms, lock gone by 65.837292ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.42s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.62s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 16.462917ms, lock gone by 17.573625ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.40s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.52s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 10.648667ms, lock gone by 11.870042ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.29s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.54s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 33.591708ms, lock gone by 34.638708ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.39s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.46s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 10.835958ms, lock gone by 12.002666ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.36s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.64s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 24.442584ms, lock gone by 26.382959ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.40s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (1.05s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 32.304166ms, lock gone by 33.721166ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.49s)
+=== RUN   TestPressureRecovery
+--- PASS: TestPressureRecovery (0.80s)
+=== RUN   TestCancelledReaderReleasesTable
+    pressure_test.go:409: request returned at 14.557792ms, lock gone by 15.878417ms, positive samples after return 0
+--- PASS: TestCancelledReaderReleasesTable (0.29s)
+PASS
+ok  	github.com/agoXQ/QuantLab/app/sqlconsole/internal/console	10.407s
+
+=== fixed-static.log · SHA-256 5493e54822dfb75055ba1bf939d973c9b9e08a1fe45a420e003d4eb5c292a4fb ===
+all modules verified
+vet passed
+
