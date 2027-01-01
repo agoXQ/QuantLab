@@ -77,6 +77,7 @@ func (sc *ServiceContext) startForward(m matching.Engine, versions interface {
 		return nil
 	}
 	f.Inputs = forwardInputs(sc.MarketDataDB, sc.Executor)
+	f.FiniteInputs = finiteInputs(sc.MarketDataDB, sc.Executor)
 	sc.Forward = f
 	if os.Getenv("FORWARD_WORKER_ENABLED") == "true" {
 		ctx, cancel := context.WithCancel(context.Background())
@@ -145,13 +146,13 @@ func (f forwardMarket) loadDays(ctx context.Context, start time.Time) ([]time.Ti
 
 // Only complete published daily batches enter the warm-up window. Restrict the
 // projection to OHLCVA so intraday processing cannot see later daily fields.
-func (f forwardMarket) window(ctx context.Context, at time.Time, n int) (map[string][]marketdata.Bar, string, error) {
+func (f forwardMarket) window(ctx context.Context, at time.Time, n int, symbols map[string]string) (map[string][]marketdata.Bar, string, error) {
 	rows, e := f.db.QueryContext(ctx, `with sessions as (select trade_date from market_ingest.session where source='daoshare' and is_open and trade_date<=$1 order by trade_date desc limit $2)
- select p.trade_date,split_part(p.ts_code,'.',1),p.open,p.high,p.low,p.close,p.pre_close,p.vol,p.amount,b.last_success_at,false
+ select p.trade_date,p.ts_code,p.open,p.high,p.low,p.close,p.pre_close,p.vol,p.amount,b.last_success_at,false
  from sessions s join market_ingest.batch b on b.trade_date=s.trade_date and b.dataset='daily' and b.source='daoshare' and b.status='complete'
  join market_ingest.daily_price p on p.source=b.source and p.dataset=b.dataset and p.trade_date=s.trade_date
  union all
- select distinct h.trade_date,split_part(h.ts_code,'.',1),prior.close,prior.close,prior.close,prior.close,prior.close,0,0,b.last_success_at,true
+ select distinct h.trade_date,h.ts_code,prior.close,prior.close,prior.close,prior.close,prior.close,0,0,b.last_success_at,true
  from sessions s join market_ingest.batch b on b.trade_date=s.trade_date and b.dataset='suspend_d' and b.source='daoshare' and b.status='complete'
  join market_ingest.stock_suspension h on h.trade_date=s.trade_date and h.source=b.source
  join lateral (select close from market_ingest.daily_price where source=h.source and dataset='daily' and ts_code=h.ts_code and trade_date<h.trade_date order by trade_date desc limit 1) prior on true
@@ -173,10 +174,20 @@ func (f forwardMarket) window(ctx context.Context, at time.Time, n int) (map[str
 		if e = rows.Scan(&b.TradeDate, &b.StockCode, &b.Open, &b.High, &b.Low, &b.Close, &b.PreClose, &vol, &b.Amount, &seen, &b.Halted); e != nil {
 			return nil, "", e
 		}
+		symbol := b.StockCode
+		b.StockCode, _, _ = strings.Cut(symbol, ".")
+		if symbols != nil {
+			if old := symbols[b.StockCode]; old != "" && old != symbol {
+				return nil, "", forward.MissingInput{Dependency: "证券身份"}
+			}
+			symbols[b.StockCode] = symbol
+		}
 		if seen.After(version) {
 			version = seen
 		}
-		days[b.TradeDate.Format(time.DateOnly)] = true
+		if symbols == nil || !b.Halted {
+			days[b.TradeDate.Format(time.DateOnly)] = true
+		}
 		b.TradeDate = time.Date(b.TradeDate.Year(), b.TradeDate.Month(), b.TradeDate.Day(), 0, 0, 0, 0, time.UTC)
 		b.Volume = int64(vol * 100)
 		b.Amount *= 1000
@@ -253,6 +264,7 @@ func (f forwardMarket) benchmark(ctx context.Context, first, day time.Time) (flo
 // Keep only the most recent raw window. Reference series are separately
 // resolved inside the same transaction and never cached across revisions.
 type publishedWindow struct {
+	symbols  map[string]string
 	first    string
 	short    []string
 	mu       sync.Mutex
@@ -261,7 +273,13 @@ type publishedWindow struct {
 	evidence string
 }
 
-func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Time, n int) (map[string][]marketdata.Bar, string, error) {
+func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Time, n int) (historyBars, string, error) {
+	return w.fetch(ctx, f, at, n, nil)
+}
+
+// A non-nil symbol map requests raw finite-window facts. Each adapter
+// owns its cache. Never cache the eligibility of a particular account.
+func (w *publishedWindow) fetch(ctx context.Context, f forwardMarket, at time.Time, n int, symbols map[string]string) (historyBars, string, error) {
 	var batches string
 	err := f.db.QueryRowContext(ctx, `with days as (
  select trade_date from market_ingest.session where source='daoshare' and is_open and trade_date<=$1 order by trade_date desc limit $2)
@@ -270,7 +288,7 @@ func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Tim
 	if err != nil {
 		return nil, "", err
 	}
-	raw, err := json.Marshal([]any{at.Format(time.DateOnly), n, batches})
+	raw, err := json.Marshal([]any{at.Format(time.DateOnly), n, batches, symbols != nil})
 	if err != nil {
 		return nil, "", err
 	}
@@ -278,9 +296,13 @@ func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Tim
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if w.data == nil || w.key != key {
-		data, version, err := f.window(ctx, at, n)
+		data, version, err := f.window(ctx, at, n, symbols)
 		if err != nil {
 			return nil, "", err
+		}
+		if symbols != nil {
+			w.key, w.evidence, w.data, w.symbols = key, fmt.Sprintf("%s/batches/%x", version, key), data, symbols
+			return data, w.evidence, nil
 		}
 		last := at.Format(time.DateOnly)
 		first := last
@@ -298,6 +320,12 @@ func (w *publishedWindow) read(ctx context.Context, f forwardMarket, at time.Tim
 		sort.Strings(short)
 		w.first, w.short = first, short
 		w.key, w.evidence, w.data = key, fmt.Sprintf("%s/batches/%x", version, key), data
+	}
+	if symbols != nil {
+		for code, symbol := range w.symbols {
+			symbols[code] = symbol
+		}
+		return w.data, w.evidence, nil
 	}
 	// Listing corrections are independent of daily batch revisions. Recheck
 	// every excluded current symbol even when the underlying bars are cached.
