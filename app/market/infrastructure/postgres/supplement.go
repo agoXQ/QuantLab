@@ -192,7 +192,10 @@ func addArchivedHalts(ctx context.Context, tx *sql.Tx, q *pb.CoverageRequest, st
  FROM market_ingest.daily_revision_row WHERE revision_id=v.id AND object_code=c.obj) e ON e.n=1 AND e.ok
  JOIN LATERAL (SELECT max(trade_date) prev FROM trading_calendar WHERE is_open AND trade_date<c.d) p ON p.prev IS NOT NULL
  LEFT JOIN market_bar b ON b.stock_code=c.code AND b.period='day' AND b.trade_date=p.prev AND b.data_version=$7
- LEFT JOIN bao_history_v1.latest h ON h.symbol=c.symbol AND h.trade_date=c.d
+ -- Keep the lookup inside the indexed security-day, even when the planner
+ -- underestimates the number of matched suspensions.
+ LEFT JOIN LATERAL (SELECT id,trading,verdict,bar FROM bao_history_v1.latest
+ WHERE symbol=c.symbol AND trade_date=c.d LIMIT 1) h ON true
  LEFT JOIN bao_history_v1.listings l ON l.symbol=c.symbol
  WHERE (l.ipo IS NULL OR l.ipo=c.ipo)
  AND (h.id IS NULL OR (NOT h.trading AND h.verdict='HALT_OBSERVED' AND (h.bar->>3)::numeric=c.price))
