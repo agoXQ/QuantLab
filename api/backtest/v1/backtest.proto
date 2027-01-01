@@ -34,6 +34,7 @@ service BacktestService {
   rpc ListBacktests(ListBacktestsRequest) returns (ListBacktestsResponse);
   rpc CountBacktests(CountBacktestsRequest) returns (CountBacktestsResponse);
   rpc GetDashboardMetrics(GetDashboardMetricsRequest) returns (GetDashboardMetricsResponse);
+  rpc GetBenchmark(GetBenchmarkRequest) returns (GetBenchmarkResponse);
 }
 
 message BacktestJob {
@@ -507,4 +508,24 @@ message PreviewAcknowledgement {
 }
 message PreviewAcknowledged {
   bool acknowledged = 1;
+}
+
+// Display-only reference series, bounded by the authenticated owner's job.
+message GetBenchmarkRequest {
+  int64 job_id = 1;
+}
+
+message BenchmarkPoint {
+  string trade_date = 1;
+  double close = 2;
+}
+
+message GetBenchmarkResponse {
+  int64 job_id = 1;
+  int64 strategy_id = 2;
+  int64 version_id = 3;
+  string code = 4;
+  double initial_capital = 5;
+  string status = 6;
+  repeated BenchmarkPoint points = 7;
 }

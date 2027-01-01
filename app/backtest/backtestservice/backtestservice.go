@@ -14,6 +14,9 @@ import (
 )
 
 type (
+	GetBenchmarkRequest     = pb.GetBenchmarkRequest
+	GetBenchmarkResponse    = pb.GetBenchmarkResponse
+	BenchmarkPoint          = pb.BenchmarkPoint
 	BacktestConfig          = pb.BacktestConfig
 	BacktestJob             = pb.BacktestJob
 	CancelBacktestRequest   = pb.CancelBacktestRequest
@@ -49,6 +52,7 @@ type (
 	Trade                   = pb.Trade
 
 	BacktestService interface {
+		GetBenchmark(ctx context.Context, in *GetBenchmarkRequest, opts ...grpc.CallOption) (*GetBenchmarkResponse, error)
 		CreateBacktest(ctx context.Context, in *CreateBacktestRequest, opts ...grpc.CallOption) (*CreateBacktestResponse, error)
 		GetBacktest(ctx context.Context, in *GetBacktestRequest, opts ...grpc.CallOption) (*GetBacktestResponse, error)
 		CancelBacktest(ctx context.Context, in *CancelBacktestRequest, opts ...grpc.CallOption) (*CancelBacktestResponse, error)
@@ -126,4 +130,8 @@ func (m *defaultBacktestService) ListBacktests(ctx context.Context, in *ListBack
 func (m *defaultBacktestService) CountBacktests(ctx context.Context, in *CountBacktestsRequest, opts ...grpc.CallOption) (*CountBacktestsResponse, error) {
 	client := pb.NewBacktestServiceClient(m.cli.Conn())
 	return client.CountBacktests(ctx, in, opts...)
+}
+
+func (m *defaultBacktestService) GetBenchmark(ctx context.Context, in *GetBenchmarkRequest, opts ...grpc.CallOption) (*GetBenchmarkResponse, error) {
+	return pb.NewBacktestServiceClient(m.cli.Conn()).GetBenchmark(ctx, in, opts...)
 }
