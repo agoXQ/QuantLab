@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"github.com/lib/pq"
 	"strconv"
 	"time"
 
@@ -142,6 +143,10 @@ func (r *Repository) List(ctx context.Context, q domainLibrary.ListQuery) ([]*do
 SELECT id, owner_id, name, rule_type, expression, description, visibility, created_at, updated_at, COALESCE(NULLIF(formula_profile, ''), 'quantlab_v1')
 FROM saved_formula
 WHERE 1 = 1`
+	if len(q.IDs) > 0 {
+		stmt += " AND id=ANY($1)"
+		args = append(args, pq.Array(q.IDs))
+	}
 	if q.PublicOnly {
 		stmt += fmt.Sprintf(` AND visibility = $%d`, len(args)+1)
 		args = append(args, domainLibrary.VisibilityPublic)

@@ -23,7 +23,7 @@ func NewTrainingLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Training
 }
 
 func (l *TrainingLogic) CreateTraining(in *pb.CreateTrainingRequest) (*pb.CreateTrainingResponse, error) {
-	res, err := l.svcCtx.Service.CreateTraining(l.ctx, appTraining.CreateTrainingRequest{UserID: userIDFromContext(l.ctx), Mode: modeFromProto(in.Mode), FormulaID: in.FormulaId, FormulaText: in.FormulaText, Market: in.Market, Exchange: in.Exchange, SelectedDate: in.SelectedDate, AdjustmentType: in.AdjustmentType, BarCount: int(in.BarCount), FilterConfig: filterConfig(in.FilterConfig), FeeConfig: feeConfig(in.FeeConfig), OrderConfig: orderConfig(in.OrderConfig), MarginConfig: marginConfig(in.MarginConfig), ClientRequestID: in.ClientRequestId, SourceStrategyID: in.SourceStrategyId, SourceVersionID: in.SourceVersionId})
+	res, err := l.svcCtx.Service.CreateTraining(l.ctx, appTraining.CreateTrainingRequest{UserID: userIDFromContext(l.ctx), Mode: modeFromProto(in.Mode), FormulaID: in.FormulaId, FormulaText: in.FormulaText, FormulaProfile: in.FormulaProfile, Market: in.Market, Exchange: in.Exchange, SelectedDate: in.SelectedDate, AdjustmentType: in.AdjustmentType, BarCount: int(in.BarCount), FilterConfig: filterConfig(in.FilterConfig), FeeConfig: feeConfig(in.FeeConfig), OrderConfig: orderConfig(in.OrderConfig), MarginConfig: marginConfig(in.MarginConfig), ClientRequestID: in.ClientRequestId, SourceStrategyID: in.SourceStrategyId, SourceVersionID: in.SourceVersionId})
 	if err != nil {
 		return nil, err
 	}

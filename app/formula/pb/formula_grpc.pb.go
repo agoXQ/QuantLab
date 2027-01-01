@@ -19,17 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	FormulaService_Validate_FullMethodName      = "/formula.FormulaService/Validate"
-	FormulaService_Compile_FullMethodName       = "/formula.FormulaService/Compile"
-	FormulaService_GetAST_FullMethodName        = "/formula.FormulaService/GetAST"
-	FormulaService_ListFunctions_FullMethodName = "/formula.FormulaService/ListFunctions"
-	FormulaService_GetFunction_FullMethodName   = "/formula.FormulaService/GetFunction"
+	FormulaService_BatchPublicFormulas_FullMethodName = "/formula.FormulaService/BatchPublicFormulas"
+	FormulaService_Validate_FullMethodName            = "/formula.FormulaService/Validate"
+	FormulaService_Compile_FullMethodName             = "/formula.FormulaService/Compile"
+	FormulaService_GetAST_FullMethodName              = "/formula.FormulaService/GetAST"
+	FormulaService_ListFunctions_FullMethodName       = "/formula.FormulaService/ListFunctions"
+	FormulaService_GetFunction_FullMethodName         = "/formula.FormulaService/GetFunction"
 )
 
 // FormulaServiceClient is the client API for FormulaService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type FormulaServiceClient interface {
+	BatchPublicFormulas(ctx context.Context, in *PublicFormulaIDs, opts ...grpc.CallOption) (*PublicFormulas, error)
 	Validate(ctx context.Context, in *ValidateRequest, opts ...grpc.CallOption) (*ValidateResponse, error)
 	Compile(ctx context.Context, in *CompileRequest, opts ...grpc.CallOption) (*CompileResponse, error)
 	GetAST(ctx context.Context, in *GetASTRequest, opts ...grpc.CallOption) (*GetASTResponse, error)
@@ -43,6 +45,16 @@ type formulaServiceClient struct {
 
 func NewFormulaServiceClient(cc grpc.ClientConnInterface) FormulaServiceClient {
 	return &formulaServiceClient{cc}
+}
+
+func (c *formulaServiceClient) BatchPublicFormulas(ctx context.Context, in *PublicFormulaIDs, opts ...grpc.CallOption) (*PublicFormulas, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublicFormulas)
+	err := c.cc.Invoke(ctx, FormulaService_BatchPublicFormulas_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *formulaServiceClient) Validate(ctx context.Context, in *ValidateRequest, opts ...grpc.CallOption) (*ValidateResponse, error) {
@@ -99,6 +111,7 @@ func (c *formulaServiceClient) GetFunction(ctx context.Context, in *GetFunctionR
 // All implementations must embed UnimplementedFormulaServiceServer
 // for forward compatibility.
 type FormulaServiceServer interface {
+	BatchPublicFormulas(context.Context, *PublicFormulaIDs) (*PublicFormulas, error)
 	Validate(context.Context, *ValidateRequest) (*ValidateResponse, error)
 	Compile(context.Context, *CompileRequest) (*CompileResponse, error)
 	GetAST(context.Context, *GetASTRequest) (*GetASTResponse, error)
@@ -114,6 +127,9 @@ type FormulaServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedFormulaServiceServer struct{}
 
+func (UnimplementedFormulaServiceServer) BatchPublicFormulas(context.Context, *PublicFormulaIDs) (*PublicFormulas, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchPublicFormulas not implemented")
+}
 func (UnimplementedFormulaServiceServer) Validate(context.Context, *ValidateRequest) (*ValidateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Validate not implemented")
 }
@@ -148,6 +164,24 @@ func RegisterFormulaServiceServer(s grpc.ServiceRegistrar, srv FormulaServiceSer
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&FormulaService_ServiceDesc, srv)
+}
+
+func _FormulaService_BatchPublicFormulas_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublicFormulaIDs)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FormulaServiceServer).BatchPublicFormulas(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FormulaService_BatchPublicFormulas_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FormulaServiceServer).BatchPublicFormulas(ctx, req.(*PublicFormulaIDs))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _FormulaService_Validate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -247,6 +281,10 @@ var FormulaService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "formula.FormulaService",
 	HandlerType: (*FormulaServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BatchPublicFormulas",
+			Handler:    _FormulaService_BatchPublicFormulas_Handler,
+		},
 		{
 			MethodName: "Validate",
 			Handler:    _FormulaService_Validate_Handler,

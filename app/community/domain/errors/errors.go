@@ -13,3 +13,6 @@ var (
 	ErrCommentNotFound  = errors.New("comment not found")
 	ErrForbidden        = errors.New("forbidden")
 )
+
+var ErrRemoved = errors.New("SHARE_REMOVED")
+var ErrClosed = errors.New("POLL_CLOSED")

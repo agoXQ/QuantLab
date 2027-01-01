@@ -718,6 +718,186 @@ func (x *GetFunctionResponse) GetFormulaProfile() string {
 	return ""
 }
 
+type PublicFormulaIDs struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []int64                `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicFormulaIDs) Reset() {
+	*x = PublicFormulaIDs{}
+	mi := &file_api_formula_v1_formula_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicFormulaIDs) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicFormulaIDs) ProtoMessage() {}
+
+func (x *PublicFormulaIDs) ProtoReflect() protoreflect.Message {
+	mi := &file_api_formula_v1_formula_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicFormulaIDs.ProtoReflect.Descriptor instead.
+func (*PublicFormulaIDs) Descriptor() ([]byte, []int) {
+	return file_api_formula_v1_formula_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *PublicFormulaIDs) GetIds() []int64 {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type PublicFormula struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	OwnerId        int64                  `protobuf:"varint,2,opt,name=owner_id,json=ownerId,proto3" json:"owner_id,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Expression     string                 `protobuf:"bytes,4,opt,name=expression,proto3" json:"expression,omitempty"`
+	RuleType       string                 `protobuf:"bytes,5,opt,name=rule_type,json=ruleType,proto3" json:"rule_type,omitempty"`
+	FormulaProfile string                 `protobuf:"bytes,6,opt,name=formula_profile,json=formulaProfile,proto3" json:"formula_profile,omitempty"`
+	UpdatedAt      int64                  `protobuf:"varint,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PublicFormula) Reset() {
+	*x = PublicFormula{}
+	mi := &file_api_formula_v1_formula_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicFormula) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicFormula) ProtoMessage() {}
+
+func (x *PublicFormula) ProtoReflect() protoreflect.Message {
+	mi := &file_api_formula_v1_formula_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicFormula.ProtoReflect.Descriptor instead.
+func (*PublicFormula) Descriptor() ([]byte, []int) {
+	return file_api_formula_v1_formula_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PublicFormula) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PublicFormula) GetOwnerId() int64 {
+	if x != nil {
+		return x.OwnerId
+	}
+	return 0
+}
+
+func (x *PublicFormula) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PublicFormula) GetExpression() string {
+	if x != nil {
+		return x.Expression
+	}
+	return ""
+}
+
+func (x *PublicFormula) GetRuleType() string {
+	if x != nil {
+		return x.RuleType
+	}
+	return ""
+}
+
+func (x *PublicFormula) GetFormulaProfile() string {
+	if x != nil {
+		return x.FormulaProfile
+	}
+	return ""
+}
+
+func (x *PublicFormula) GetUpdatedAt() int64 {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return 0
+}
+
+type PublicFormulas struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*PublicFormula       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicFormulas) Reset() {
+	*x = PublicFormulas{}
+	mi := &file_api_formula_v1_formula_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicFormulas) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicFormulas) ProtoMessage() {}
+
+func (x *PublicFormulas) ProtoReflect() protoreflect.Message {
+	mi := &file_api_formula_v1_formula_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicFormulas.ProtoReflect.Descriptor instead.
+func (*PublicFormulas) Descriptor() ([]byte, []int) {
+	return file_api_formula_v1_formula_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *PublicFormulas) GetItems() []*PublicFormula {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_api_formula_v1_formula_proto protoreflect.FileDescriptor
 
 const file_api_formula_v1_formula_proto_rawDesc = "" +
@@ -771,8 +951,24 @@ const file_api_formula_v1_formula_proto_rawDesc = "" +
 	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"w\n" +
 	"\x13GetFunctionResponse\x127\n" +
 	"\bfunction\x18\x01 \x01(\v2\x1b.formula.FunctionDefinitionR\bfunction\x12'\n" +
-	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile2\xe4\x02\n" +
-	"\x0eFormulaService\x12?\n" +
+	"\x0fformula_profile\x18\x02 \x01(\tR\x0eformulaProfile\"$\n" +
+	"\x10PublicFormulaIDs\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\x03R\x03ids\"\xd3\x01\n" +
+	"\rPublicFormula\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x19\n" +
+	"\bowner_id\x18\x02 \x01(\x03R\aownerId\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1e\n" +
+	"\n" +
+	"expression\x18\x04 \x01(\tR\n" +
+	"expression\x12\x1b\n" +
+	"\trule_type\x18\x05 \x01(\tR\bruleType\x12'\n" +
+	"\x0fformula_profile\x18\x06 \x01(\tR\x0eformulaProfile\x12\x1d\n" +
+	"\n" +
+	"updated_at\x18\a \x01(\x03R\tupdatedAt\">\n" +
+	"\x0ePublicFormulas\x12,\n" +
+	"\x05items\x18\x01 \x03(\v2\x16.formula.PublicFormulaR\x05items2\xaf\x03\n" +
+	"\x0eFormulaService\x12I\n" +
+	"\x13BatchPublicFormulas\x12\x19.formula.PublicFormulaIDs\x1a\x17.formula.PublicFormulas\x12?\n" +
 	"\bValidate\x12\x18.formula.ValidateRequest\x1a\x19.formula.ValidateResponse\x12<\n" +
 	"\aCompile\x12\x17.formula.CompileRequest\x1a\x18.formula.CompileResponse\x129\n" +
 	"\x06GetAST\x12\x16.formula.GetASTRequest\x1a\x17.formula.GetASTResponse\x12N\n" +
@@ -791,7 +987,7 @@ func file_api_formula_v1_formula_proto_rawDescGZIP() []byte {
 	return file_api_formula_v1_formula_proto_rawDescData
 }
 
-var file_api_formula_v1_formula_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_api_formula_v1_formula_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_api_formula_v1_formula_proto_goTypes = []any{
 	(*ValidateRequest)(nil),       // 0: formula.ValidateRequest
 	(*ValidateResponse)(nil),      // 1: formula.ValidateResponse
@@ -805,26 +1001,32 @@ var file_api_formula_v1_formula_proto_goTypes = []any{
 	(*ListFunctionsResponse)(nil), // 9: formula.ListFunctionsResponse
 	(*GetFunctionRequest)(nil),    // 10: formula.GetFunctionRequest
 	(*GetFunctionResponse)(nil),   // 11: formula.GetFunctionResponse
+	(*PublicFormulaIDs)(nil),      // 12: formula.PublicFormulaIDs
+	(*PublicFormula)(nil),         // 13: formula.PublicFormula
+	(*PublicFormulas)(nil),        // 14: formula.PublicFormulas
 }
 var file_api_formula_v1_formula_proto_depIdxs = []int32{
 	7,  // 0: formula.FunctionDefinition.params:type_name -> formula.FunctionParam
 	6,  // 1: formula.ListFunctionsResponse.functions:type_name -> formula.FunctionDefinition
 	6,  // 2: formula.GetFunctionResponse.function:type_name -> formula.FunctionDefinition
-	0,  // 3: formula.FormulaService.Validate:input_type -> formula.ValidateRequest
-	2,  // 4: formula.FormulaService.Compile:input_type -> formula.CompileRequest
-	4,  // 5: formula.FormulaService.GetAST:input_type -> formula.GetASTRequest
-	8,  // 6: formula.FormulaService.ListFunctions:input_type -> formula.ListFunctionsRequest
-	10, // 7: formula.FormulaService.GetFunction:input_type -> formula.GetFunctionRequest
-	1,  // 8: formula.FormulaService.Validate:output_type -> formula.ValidateResponse
-	3,  // 9: formula.FormulaService.Compile:output_type -> formula.CompileResponse
-	5,  // 10: formula.FormulaService.GetAST:output_type -> formula.GetASTResponse
-	9,  // 11: formula.FormulaService.ListFunctions:output_type -> formula.ListFunctionsResponse
-	11, // 12: formula.FormulaService.GetFunction:output_type -> formula.GetFunctionResponse
-	8,  // [8:13] is the sub-list for method output_type
-	3,  // [3:8] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	13, // 3: formula.PublicFormulas.items:type_name -> formula.PublicFormula
+	12, // 4: formula.FormulaService.BatchPublicFormulas:input_type -> formula.PublicFormulaIDs
+	0,  // 5: formula.FormulaService.Validate:input_type -> formula.ValidateRequest
+	2,  // 6: formula.FormulaService.Compile:input_type -> formula.CompileRequest
+	4,  // 7: formula.FormulaService.GetAST:input_type -> formula.GetASTRequest
+	8,  // 8: formula.FormulaService.ListFunctions:input_type -> formula.ListFunctionsRequest
+	10, // 9: formula.FormulaService.GetFunction:input_type -> formula.GetFunctionRequest
+	14, // 10: formula.FormulaService.BatchPublicFormulas:output_type -> formula.PublicFormulas
+	1,  // 11: formula.FormulaService.Validate:output_type -> formula.ValidateResponse
+	3,  // 12: formula.FormulaService.Compile:output_type -> formula.CompileResponse
+	5,  // 13: formula.FormulaService.GetAST:output_type -> formula.GetASTResponse
+	9,  // 14: formula.FormulaService.ListFunctions:output_type -> formula.ListFunctionsResponse
+	11, // 15: formula.FormulaService.GetFunction:output_type -> formula.GetFunctionResponse
+	10, // [10:16] is the sub-list for method output_type
+	4,  // [4:10] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_api_formula_v1_formula_proto_init() }
@@ -838,7 +1040,7 @@ func file_api_formula_v1_formula_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_formula_v1_formula_proto_rawDesc), len(file_api_formula_v1_formula_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -7,6 +7,7 @@ option go_package = "github.com/agoXQ/QuantLab/app/formula/pb";
 import "api/common/v1/common.proto";
 
 service FormulaService {
+  rpc BatchPublicFormulas(PublicFormulaIDs) returns (PublicFormulas);
   rpc Validate(ValidateRequest) returns (ValidateResponse);
   rpc Compile(CompileRequest) returns (CompileResponse);
   rpc GetAST(GetASTRequest) returns (GetASTResponse);
@@ -78,3 +79,7 @@ message GetFunctionResponse {
   FunctionDefinition function = 1;
   string formula_profile = 2;
 }
+
+message PublicFormulaIDs { repeated int64 ids = 1; }
+message PublicFormula { int64 id = 1; int64 owner_id = 2; string name = 3; string expression = 4; string rule_type = 5; string formula_profile = 6; int64 updated_at = 7; }
+message PublicFormulas { repeated PublicFormula items = 1; }

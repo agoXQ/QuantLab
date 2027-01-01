@@ -36,12 +36,13 @@ type TrainedSampleChecker interface {
 }
 
 type ScreenRequest struct {
-	Formula    string
-	AsOfDate   time.Time
-	Market     string
-	Exchange   string
-	Limit      int
-	StockCodes []string
+	FormulaProfile string
+	Formula        string
+	AsOfDate       time.Time
+	Market         string
+	Exchange       string
+	Limit          int
+	StockCodes     []string
 }
 
 type ScreenItem struct {
@@ -336,8 +337,11 @@ func (p *Provider) latestAvailableDate(ctx context.Context) (time.Time, error) {
 }
 
 func (p *Provider) loadCandidates(ctx context.Context, req dom.CreateTrainingInput, selectedDate time.Time, barCount int, market string, formula string) ([]ScreenItem, error) {
-	if formula != "" && p.screener != nil {
-		items, err := p.screener.Screen(ctx, ScreenRequest{Formula: formula, AsOfDate: selectedDate, Market: market, Exchange: req.Exchange, Limit: maxUniverseLimit})
+	if formula != "" {
+		if p.screener == nil {
+			return nil, fmt.Errorf("formula screener unavailable")
+		}
+		items, err := p.screener.Screen(ctx, ScreenRequest{Formula: formula, FormulaProfile: req.FormulaProfile, AsOfDate: selectedDate, Market: market, Exchange: req.Exchange, Limit: maxUniverseLimit})
 		if err != nil {
 			return nil, err
 		}

@@ -43,7 +43,7 @@ func (s *HTTPScreener) Screen(ctx context.Context, req infraMarket.ScreenRequest
 		return nil, fmt.Errorf("formula screener is not configured")
 	}
 	body := screenRequest{
-		Formula:      req.Formula,
+		Formula: req.Formula, FormulaProfile: req.FormulaProfile,
 		AsOfDate:     req.AsOfDate.Format("2006-01-02"),
 		LookbackBars: 120,
 		Limit:        req.Limit,
@@ -76,6 +76,9 @@ func (s *HTTPScreener) Screen(ctx context.Context, req infraMarket.ScreenRequest
 	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
 		return nil, fmt.Errorf("decode formula screen response: %w", err)
 	}
+	if req.FormulaProfile != "" && req.FormulaProfile != out.FormulaProfile {
+		return nil, fmt.Errorf("formula profile mismatch")
+	}
 	items := make([]infraMarket.ScreenItem, 0, len(out.Items))
 	for _, item := range out.Items {
 		if !item.Selected {
@@ -87,6 +90,7 @@ func (s *HTTPScreener) Screen(ctx context.Context, req infraMarket.ScreenRequest
 }
 
 type screenRequest struct {
+	FormulaProfile string         `json:"formula_profile,omitempty"`
 	Formula        string         `json:"formula"`
 	AsOfDate       string         `json:"as_of_date"`
 	LookbackBars   int            `json:"lookback_bars"`
@@ -103,7 +107,8 @@ type universeFilter struct {
 }
 
 type screenResponse struct {
-	Items []screenItem `json:"items"`
+	FormulaProfile string       `json:"formula_profile"`
+	Items          []screenItem `json:"items"`
 }
 
 type screenItem struct {

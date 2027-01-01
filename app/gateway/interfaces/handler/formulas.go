@@ -142,6 +142,9 @@ func (h *Handler) formulaEvaluate(c *gin.Context) {
 }
 
 func (h *Handler) formulaScreen(c *gin.Context) {
+	if !h.verifyScreen(c) {
+		return
+	}
 	setFormulaCaller(c)
 	h.proxyFormulaHTTP(c, "/api/v1/formula/screen")
 }

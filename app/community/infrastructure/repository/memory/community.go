@@ -3,8 +3,10 @@ package memory
 
 import (
 	"context"
+	"slices"
 	"sort"
 	"sync"
+	"time"
 
 	commonv1 "github.com/agoXQ/QuantLab/api/common/v1"
 	domComment "github.com/agoXQ/QuantLab/app/community/domain/comment"
@@ -62,6 +64,9 @@ func (r *Repository) Create(_ context.Context, c *domContent.Content) error {
 	if c.ContentType == domContent.PredictionType || c.ContentType == domContent.StockPredictionType {
 		for _, row := range r.contents {
 			if row.ContentType == c.ContentType && row.AuthorID == c.AuthorID && row.ObjectID == c.ObjectID {
+				if row.Status == commonv1.Status_DELETED {
+					return communityErr.ErrRemoved
+				}
 				c.ID = row.ID
 				return nil
 			}
@@ -102,7 +107,7 @@ func (r *Repository) ListByAuthor(_ context.Context, filter domContent.ListFilte
 	defer r.mu.RUnlock()
 	rows := make([]*domContent.Content, 0)
 	for _, row := range r.contents {
-		if row.AuthorID != filter.AuthorID || row.Status == commonv1.Status_DELETED {
+		if row.AuthorID != filter.AuthorID || !row.Visible() {
 			continue
 		}
 		rows = append(rows, cloneContent(row))
@@ -116,17 +121,11 @@ func (r *Repository) CountByAuthor(_ context.Context, authorID int64) (int64, er
 	defer r.mu.RUnlock()
 	var count int64
 	for _, row := range r.contents {
-		if row.AuthorID == authorID && row.Status != commonv1.Status_DELETED {
+		if row.AuthorID == authorID && row.Visible() {
 			count++
 		}
 	}
 	return count, nil
-}
-
-func (r *Repository) AddCommentCount(_ context.Context, id int64, delta int64) error {
-	return r.addContentCount(id, func(row *domContent.Content) {
-		row.CommentCount = addNonNegative(row.CommentCount, delta)
-	})
 }
 
 func (r *Repository) CreateComment(_ context.Context, c *domComment.Comment) error {
@@ -135,6 +134,17 @@ func (r *Repository) CreateComment(_ context.Context, c *domComment.Comment) err
 	}
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	root := r.contents[c.ContentID]
+	if !root.Visible() {
+		return communityErr.ErrContentNotFound
+	}
+	if c.ParentID != 0 {
+		p := r.comments[c.ParentID]
+		if p == nil || p.ContentID != root.ID || p.Status == domComment.StatusDeleted {
+			return communityErr.ErrInvalidComment
+		}
+	}
+	root.CommentCount++
 	r.nextCommentID++
 	c.ID = r.nextCommentID
 	r.comments[c.ID] = cloneComment(c)
@@ -154,6 +164,9 @@ func (r *Repository) GetComment(_ context.Context, id int64) (*domComment.Commen
 func (r *Repository) ListByContent(_ context.Context, filter domComment.ListFilter) ([]*domComment.Comment, error) {
 	r.mu.RLock()
 	defer r.mu.RUnlock()
+	if !r.contents[filter.ContentID].Visible() {
+		return nil, communityErr.ErrContentNotFound
+	}
 	rows := make([]*domComment.Comment, 0)
 	for _, row := range r.comments {
 		if row.ContentID != filter.ContentID || row.Status == domComment.StatusDeleted {
@@ -170,13 +183,21 @@ func (r *Repository) ListByContent(_ context.Context, filter domComment.ListFilt
 	return sliceComments(rows, filter.Offset, filter.Limit), nil
 }
 
-func (r *Repository) DeleteComment(_ context.Context, id int64) error {
+func (r *Repository) DeleteComment(_ context.Context, id, user int64) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	row, ok := r.comments[id]
 	if !ok || row.Status == domComment.StatusDeleted {
 		return communityErr.ErrCommentNotFound
 	}
+	if row.UserID != user {
+		return communityErr.ErrForbidden
+	}
+	root := r.contents[row.ContentID]
+	if !root.Visible() {
+		return communityErr.ErrContentNotFound
+	}
+	root.CommentCount = addNonNegative(root.CommentCount, -1)
 	row.Status = domComment.StatusDeleted
 	return nil
 }
@@ -210,17 +231,6 @@ func (r *Repository) SetReaction(_ context.Context, userID, contentID int64, kin
 		delete(set, key)
 		*count--
 	}
-	return nil
-}
-
-func (r *Repository) addContentCount(id int64, apply func(*domContent.Content)) error {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	row, ok := r.contents[id]
-	if !ok || row.Status == commonv1.Status_DELETED {
-		return communityErr.ErrContentNotFound
-	}
-	apply(row)
 	return nil
 }
 
@@ -290,4 +300,50 @@ func (r *Repository) States(_ context.Context, userID int64, ids []int64) (map[i
 		result[id] = reaction.State{Liked: liked, Favorited: favorited, LikeCount: row.LikeCount, FavoriteCount: row.FavoriteCount}
 	}
 	return result, nil
+}
+
+func (r *Repository) ListBoard(_ context.Context, f domContent.BoardFilter) ([]*domContent.Content, error) {
+	r.mu.RLock()
+	defer r.mu.RUnlock()
+	var out []*domContent.Content
+	for _, c := range r.contents {
+		if !c.Visible() || f.Author > 0 && f.Author != c.AuthorID || len(f.Types) > 0 && slices.Contains(f.Types, c.ContentType) == f.Exclude || len(f.IDs) > 0 && !slices.Contains(f.IDs, c.ID) {
+			continue
+		}
+		x := cloneContent(c)
+		x.CreatedAt = x.CreatedAt.Truncate(time.Microsecond)
+		if f.ID > 0 && (x.CreatedAt.After(f.Before) || x.CreatedAt.Equal(f.Before) && x.ID >= f.ID) {
+			continue
+		}
+		out = append(out, x)
+	}
+	sortContents(out)
+	return sliceContents(out, 0, f.Limit), nil
+}
+func (r *Repository) ContentState(_ context.Context, user, id, object int64, remove bool) (domContent.State, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	var state domContent.State
+	c := r.contents[id]
+	if object > 0 {
+		for _, x := range r.contents {
+			if x.AuthorID == user && x.ContentType == domContent.StockPredictionType && x.ObjectID == object {
+				c = x
+				break
+			}
+		}
+		if c == nil {
+			return state, nil
+		}
+	}
+	if c != nil && remove && c.AuthorID != user {
+		return state, communityErr.ErrForbidden
+	}
+	if c == nil || c.AuthorID != user || !c.Visible() && c.Status != commonv1.Status_DELETED {
+		return state, communityErr.ErrContentNotFound
+	}
+	if remove {
+		c.Status = commonv1.Status_DELETED
+	}
+	return domContent.State{ID: c.ID, Deleted: c.Status == commonv1.Status_DELETED}, nil
 }

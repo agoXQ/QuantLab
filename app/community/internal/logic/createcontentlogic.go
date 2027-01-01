@@ -26,7 +26,7 @@ func NewCreateContentLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Cre
 
 func (l *CreateContentLogic) CreateContent(in *pb.CreateContentRequest) (*pb.CreateContentResponse, error) {
 	content, err := l.svcCtx.CommunitySvc.CreateContent(l.ctx, appCommunity.CreateContentRequest{
-		AuthorID:    userIDFromContext(l.ctx),
+		AuthorID: userIDFromContext(l.ctx), ExtraJSON: in.ExtraJson,
 		ContentType: in.ContentType,
 		ObjectID:    in.ObjectId,
 		Title:       in.Title,

@@ -21,6 +21,7 @@ type SavedFormula struct {
 }
 
 type ListQuery struct {
+	IDs     []int64
 	Keyword string
 	Total   *int
 	// Accept filters unsupported public expressions before counting and paging.

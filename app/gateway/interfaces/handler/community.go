@@ -5,8 +5,6 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
-	"sync"
-	"time"
 
 	domContent "github.com/agoXQ/QuantLab/app/community/domain/content"
 	"github.com/agoXQ/QuantLab/app/community/domain/reaction"
@@ -16,7 +14,7 @@ import (
 	commonpb "github.com/agoXQ/QuantLab/api/common/v1"
 	communitypb "github.com/agoXQ/QuantLab/app/community/pb"
 	"github.com/agoXQ/QuantLab/app/gateway/interfaces/middleware"
-	userpb "github.com/agoXQ/QuantLab/app/user/pb"
+
 	"github.com/agoXQ/QuantLab/pkg/errors"
 	"github.com/agoXQ/QuantLab/pkg/response"
 )
@@ -27,6 +25,12 @@ func (h *Handler) registerCommunity(rg *gin.RouterGroup) {
 	co.POST("/contents", h.communityCreateContent)
 	co.GET("/contents/:id", h.communityGetContent)
 	co.GET("/feed", h.communityFeed)
+	co.GET("/boards/feed", h.boardFeed)
+	co.GET("/contents/:id/deletion-state", h.managePost)
+	co.DELETE("/contents/:id", h.managePost)
+	co.GET("/contents/:id/formula-source", h.formulaSource)
+	co.GET("/prediction-polls", h.predictionPolls)
+	co.POST("/contents/:id/vote", h.postVote)
 	co.GET("/reactions", h.communityReactions)
 	co.POST("/contents/:id/likes", h.communityLike)
 	co.DELETE("/contents/:id/likes", h.communityUnlike)
@@ -44,10 +48,12 @@ func (h *Handler) communityCreateContent(c *gin.Context) {
 		return
 	}
 	var req struct {
-		ContentType string `json:"content_type" binding:"required"`
-		ObjectID    int64  `json:"object_id"`
-		Title       string `json:"title"`
-		Summary     string `json:"summary"`
+		ContentType string                 `json:"content_type" binding:"required"`
+		ObjectID    int64                  `json:"object_id"`
+		Title       string                 `json:"title"`
+		Summary     string                 `json:"summary"`
+		Tags        []string               `json:"tags"`
+		Source      *domContent.FormulaRef `json:"formula_source"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
@@ -58,8 +64,13 @@ func (h *Handler) communityCreateContent(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
+	req.ContentType = strings.ToLower(strings.TrimSpace(req.ContentType))
+	extra := domContent.Extra{V: 1, Tags: req.Tags}
+	if !h.prepareFormula(c, &extra, req.Source, req.ContentType, req.ObjectID, req.Title, req.Summary) {
+		return
+	}
 	out, err := h.svc.Community.CreateContent(middleware.Outgoing(c), &communitypb.CreateContentRequest{
-		ContentType: req.ContentType, ObjectId: req.ObjectID, Title: req.Title, Summary: req.Summary,
+		ExtraJson: extra.Encode(), ContentType: req.ContentType, ObjectId: req.ObjectID, Title: req.Title, Summary: req.Summary,
 	})
 	if err != nil {
 		grpcErr(c, err)
@@ -78,7 +89,7 @@ func (h *Handler) communityGetContent(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OK(c, gin.H{"content": out.Content})
+	response.OK(c, gin.H{"content": h.decorate(c.Request.Context(), []*communitypb.Content{out.Content})[0]})
 }
 
 func (h *Handler) communityFeed(c *gin.Context) {
@@ -89,7 +100,7 @@ func (h *Handler) communityFeed(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Items}, out.Cursor)
+	response.OKWithMeta(c, gin.H{"items": h.feedItems(c.Request.Context(), out.Items)}, out.Cursor)
 }
 
 func (h *Handler) communityLike(c *gin.Context) {
@@ -208,51 +219,16 @@ func (h *Handler) communityCommentItems(ctx context.Context, comments []*communi
 	for i, comment := range comments {
 		items[i].Comment = comment
 	}
-	if h.svc.User == nil || len(items) == 0 {
-		return items
+	ids := make([]int64, len(items))
+	for i, item := range items {
+		ids[i] = item.GetUserId()
 	}
-	ctx, cancel := context.WithTimeout(ctx, 750*time.Millisecond)
-	defer cancel()
-	var lookups sync.WaitGroup
-	slots := make(chan struct{}, 6)
-	var mu sync.Mutex
-	authors := make(map[int64]*communityAuthor)
-	seen := make(map[int64]bool)
-	for _, comment := range comments {
-		id := comment.GetUserId()
-		if id <= 0 || seen[id] {
-			continue
-		}
-		if ctx.Err() != nil {
-			break
-		}
-		seen[id] = true
-		slots <- struct{}{}
-		lookups.Add(1)
-		go func() {
-			defer lookups.Done()
-			defer func() { <-slots }()
-			out, err := h.svc.User.GetUser(ctx, &userpb.GetUserRequest{UserId: id})
-			if err != nil || out.GetUser() == nil {
-				return
-			}
-			user := out.GetUser()
-			name := strings.TrimSpace(user.GetNickname())
-			if name == "" {
-				name = strings.TrimSpace(user.GetUsername())
-			}
-			mu.Lock()
-			authors[id] = &communityAuthor{Name: name, Avatar: user.GetAvatar()}
-			mu.Unlock()
-		}()
-	}
-	lookups.Wait()
-	for i := range items {
-		items[i].Author = authors[items[i].GetUserId()]
+	authors := h.authors(ctx, ids)
+	for i, id := range ids {
+		items[i].Author = authors[id]
 	}
 	return items
 }
-
 func (h *Handler) communityDeleteComment(c *gin.Context) {
 	if _, ok := requireLogin(c); !ok {
 		return
@@ -293,7 +269,7 @@ func (h *Handler) communityUserContents(c *gin.Context) {
 		grpcErr(c, err)
 		return
 	}
-	response.OKWithMeta(c, gin.H{"items": out.Contents}, out.Cursor)
+	response.OKWithMeta(c, gin.H{"items": h.decorate(c.Request.Context(), out.Contents)}, out.Cursor)
 }
 
 var _ = http.StatusOK

@@ -45,8 +45,15 @@ func (h *Handler) trainingCreate(c *gin.Context) {
 		response.Error(c, http.StatusBadRequest, errors.ErrInvalidParam)
 		return
 	}
+	if req.Community != nil && req.FormulaID != "" {
+		response.Error(c, 400, errors.ErrInvalidParam)
+		return
+	}
+	if !h.verifySource(c, req.Community, req.FormulaText, req.FormulaProfile, req.SourceStrategyID, req.SourceVersionID) {
+		return
+	}
 	out, err := h.svc.Training.CreateTraining(middleware.Outgoing(c), &trainingpb.CreateTrainingRequest{
-		Mode: modeFromString(req.Mode), FormulaId: req.FormulaID, FormulaText: req.FormulaText, Market: req.Market, Exchange: req.Exchange,
+		Mode: modeFromString(req.Mode), FormulaId: req.FormulaID, FormulaText: req.FormulaText, FormulaProfile: req.FormulaProfile, Market: req.Market, Exchange: req.Exchange,
 		SelectedDate: req.SelectedDate, AdjustmentType: req.AdjustmentType, BarCount: int32(req.BarCount),
 		FilterConfig: req.FilterConfig, FeeConfig: req.FeeConfig, OrderConfig: req.OrderConfig.toProto(), MarginConfig: req.MarginConfig,
 		ClientRequestId: req.ClientRequestID, SourceStrategyId: req.SourceStrategyID, SourceVersionId: req.SourceVersionID,
@@ -303,6 +310,8 @@ func (h *Handler) requireTraining(c *gin.Context) bool {
 type trainingCreateRequest struct {
 	Mode             string                   `json:"mode"`
 	FormulaID        string                   `json:"formula_id"`
+	FormulaProfile   string                   `json:"formula_profile"`
+	Community        *communitySource         `json:"community_source"`
 	FormulaText      string                   `json:"formula_text"`
 	Market           string                   `json:"market"`
 	Exchange         string                   `json:"exchange"`

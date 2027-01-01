@@ -19,25 +19,35 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	CommunityService_CreateContent_FullMethodName     = "/community.CommunityService/CreateContent"
-	CommunityService_GetContent_FullMethodName        = "/community.CommunityService/GetContent"
-	CommunityService_GetFeed_FullMethodName           = "/community.CommunityService/GetFeed"
-	CommunityService_LikeContent_FullMethodName       = "/community.CommunityService/LikeContent"
-	CommunityService_UnlikeContent_FullMethodName     = "/community.CommunityService/UnlikeContent"
-	CommunityService_FavoriteContent_FullMethodName   = "/community.CommunityService/FavoriteContent"
-	CommunityService_UnfavoriteContent_FullMethodName = "/community.CommunityService/UnfavoriteContent"
-	CommunityService_CreateComment_FullMethodName     = "/community.CommunityService/CreateComment"
-	CommunityService_ListComments_FullMethodName      = "/community.CommunityService/ListComments"
-	CommunityService_DeleteComment_FullMethodName     = "/community.CommunityService/DeleteComment"
-	CommunityService_GetProfile_FullMethodName        = "/community.CommunityService/GetProfile"
-	CommunityService_ListUserContents_FullMethodName  = "/community.CommunityService/ListUserContents"
-	CommunityService_BatchGetReactions_FullMethodName = "/community.CommunityService/BatchGetReactions"
+	CommunityService_ListBoardFeed_FullMethodName           = "/community.CommunityService/ListBoardFeed"
+	CommunityService_BatchGetVisibleContents_FullMethodName = "/community.CommunityService/BatchGetVisibleContents"
+	CommunityService_DeleteContent_FullMethodName           = "/community.CommunityService/DeleteContent"
+	CommunityService_DeletionState_FullMethodName           = "/community.CommunityService/DeletionState"
+	CommunityService_StockShareState_FullMethodName         = "/community.CommunityService/StockShareState"
+	CommunityService_CreateContent_FullMethodName           = "/community.CommunityService/CreateContent"
+	CommunityService_GetContent_FullMethodName              = "/community.CommunityService/GetContent"
+	CommunityService_GetFeed_FullMethodName                 = "/community.CommunityService/GetFeed"
+	CommunityService_LikeContent_FullMethodName             = "/community.CommunityService/LikeContent"
+	CommunityService_UnlikeContent_FullMethodName           = "/community.CommunityService/UnlikeContent"
+	CommunityService_FavoriteContent_FullMethodName         = "/community.CommunityService/FavoriteContent"
+	CommunityService_UnfavoriteContent_FullMethodName       = "/community.CommunityService/UnfavoriteContent"
+	CommunityService_CreateComment_FullMethodName           = "/community.CommunityService/CreateComment"
+	CommunityService_ListComments_FullMethodName            = "/community.CommunityService/ListComments"
+	CommunityService_DeleteComment_FullMethodName           = "/community.CommunityService/DeleteComment"
+	CommunityService_GetProfile_FullMethodName              = "/community.CommunityService/GetProfile"
+	CommunityService_ListUserContents_FullMethodName        = "/community.CommunityService/ListUserContents"
+	CommunityService_BatchGetReactions_FullMethodName       = "/community.CommunityService/BatchGetReactions"
 )
 
 // CommunityServiceClient is the client API for CommunityService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type CommunityServiceClient interface {
+	ListBoardFeed(ctx context.Context, in *BoardRequest, opts ...grpc.CallOption) (*GetFeedResponse, error)
+	BatchGetVisibleContents(ctx context.Context, in *BatchContentsRequest, opts ...grpc.CallOption) (*ListUserContentsResponse, error)
+	DeleteContent(ctx context.Context, in *GetContentRequest, opts ...grpc.CallOption) (*DeleteCommentResponse, error)
+	DeletionState(ctx context.Context, in *GetContentRequest, opts ...grpc.CallOption) (*ContentState, error)
+	StockShareState(ctx context.Context, in *StockShareRequest, opts ...grpc.CallOption) (*ContentState, error)
 	CreateContent(ctx context.Context, in *CreateContentRequest, opts ...grpc.CallOption) (*CreateContentResponse, error)
 	GetContent(ctx context.Context, in *GetContentRequest, opts ...grpc.CallOption) (*GetContentResponse, error)
 	GetFeed(ctx context.Context, in *GetFeedRequest, opts ...grpc.CallOption) (*GetFeedResponse, error)
@@ -59,6 +69,56 @@ type communityServiceClient struct {
 
 func NewCommunityServiceClient(cc grpc.ClientConnInterface) CommunityServiceClient {
 	return &communityServiceClient{cc}
+}
+
+func (c *communityServiceClient) ListBoardFeed(ctx context.Context, in *BoardRequest, opts ...grpc.CallOption) (*GetFeedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetFeedResponse)
+	err := c.cc.Invoke(ctx, CommunityService_ListBoardFeed_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) BatchGetVisibleContents(ctx context.Context, in *BatchContentsRequest, opts ...grpc.CallOption) (*ListUserContentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListUserContentsResponse)
+	err := c.cc.Invoke(ctx, CommunityService_BatchGetVisibleContents_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) DeleteContent(ctx context.Context, in *GetContentRequest, opts ...grpc.CallOption) (*DeleteCommentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeleteCommentResponse)
+	err := c.cc.Invoke(ctx, CommunityService_DeleteContent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) DeletionState(ctx context.Context, in *GetContentRequest, opts ...grpc.CallOption) (*ContentState, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ContentState)
+	err := c.cc.Invoke(ctx, CommunityService_DeletionState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *communityServiceClient) StockShareState(ctx context.Context, in *StockShareRequest, opts ...grpc.CallOption) (*ContentState, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ContentState)
+	err := c.cc.Invoke(ctx, CommunityService_StockShareState_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *communityServiceClient) CreateContent(ctx context.Context, in *CreateContentRequest, opts ...grpc.CallOption) (*CreateContentResponse, error) {
@@ -195,6 +255,11 @@ func (c *communityServiceClient) BatchGetReactions(ctx context.Context, in *Batc
 // All implementations must embed UnimplementedCommunityServiceServer
 // for forward compatibility.
 type CommunityServiceServer interface {
+	ListBoardFeed(context.Context, *BoardRequest) (*GetFeedResponse, error)
+	BatchGetVisibleContents(context.Context, *BatchContentsRequest) (*ListUserContentsResponse, error)
+	DeleteContent(context.Context, *GetContentRequest) (*DeleteCommentResponse, error)
+	DeletionState(context.Context, *GetContentRequest) (*ContentState, error)
+	StockShareState(context.Context, *StockShareRequest) (*ContentState, error)
 	CreateContent(context.Context, *CreateContentRequest) (*CreateContentResponse, error)
 	GetContent(context.Context, *GetContentRequest) (*GetContentResponse, error)
 	GetFeed(context.Context, *GetFeedRequest) (*GetFeedResponse, error)
@@ -218,6 +283,21 @@ type CommunityServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedCommunityServiceServer struct{}
 
+func (UnimplementedCommunityServiceServer) ListBoardFeed(context.Context, *BoardRequest) (*GetFeedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBoardFeed not implemented")
+}
+func (UnimplementedCommunityServiceServer) BatchGetVisibleContents(context.Context, *BatchContentsRequest) (*ListUserContentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetVisibleContents not implemented")
+}
+func (UnimplementedCommunityServiceServer) DeleteContent(context.Context, *GetContentRequest) (*DeleteCommentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteContent not implemented")
+}
+func (UnimplementedCommunityServiceServer) DeletionState(context.Context, *GetContentRequest) (*ContentState, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletionState not implemented")
+}
+func (UnimplementedCommunityServiceServer) StockShareState(context.Context, *StockShareRequest) (*ContentState, error) {
+	return nil, status.Error(codes.Unimplemented, "method StockShareState not implemented")
+}
 func (UnimplementedCommunityServiceServer) CreateContent(context.Context, *CreateContentRequest) (*CreateContentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateContent not implemented")
 }
@@ -276,6 +356,96 @@ func RegisterCommunityServiceServer(s grpc.ServiceRegistrar, srv CommunityServic
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&CommunityService_ServiceDesc, srv)
+}
+
+func _CommunityService_ListBoardFeed_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).ListBoardFeed(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_ListBoardFeed_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).ListBoardFeed(ctx, req.(*BoardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_BatchGetVisibleContents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchContentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).BatchGetVisibleContents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_BatchGetVisibleContents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).BatchGetVisibleContents(ctx, req.(*BatchContentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_DeleteContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).DeleteContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_DeleteContent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).DeleteContent(ctx, req.(*GetContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_DeletionState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).DeletionState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_DeletionState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).DeletionState(ctx, req.(*GetContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CommunityService_StockShareState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StockShareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CommunityServiceServer).StockShareState(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CommunityService_StockShareState_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CommunityServiceServer).StockShareState(ctx, req.(*StockShareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _CommunityService_CreateContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -519,6 +689,26 @@ var CommunityService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "community.CommunityService",
 	HandlerType: (*CommunityServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListBoardFeed",
+			Handler:    _CommunityService_ListBoardFeed_Handler,
+		},
+		{
+			MethodName: "BatchGetVisibleContents",
+			Handler:    _CommunityService_BatchGetVisibleContents_Handler,
+		},
+		{
+			MethodName: "DeleteContent",
+			Handler:    _CommunityService_DeleteContent_Handler,
+		},
+		{
+			MethodName: "DeletionState",
+			Handler:    _CommunityService_DeletionState_Handler,
+		},
+		{
+			MethodName: "StockShareState",
+			Handler:    _CommunityService_StockShareState_Handler,
+		},
 		{
 			MethodName: "CreateContent",
 			Handler:    _CommunityService_CreateContent_Handler,

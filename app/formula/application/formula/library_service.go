@@ -107,7 +107,7 @@ func (s *libraryService) GetFormula(ctx context.Context, ownerID, id int64) (*do
 }
 
 func (s *libraryService) ListFormulas(ctx context.Context, q domainLibrary.ListQuery) ([]*domainLibrary.SavedFormula, error) {
-	if q.OwnerID <= 0 {
+	if q.OwnerID <= 0 && !(q.PublicOnly && len(q.IDs) > 0) {
 		return nil, fmt.Errorf("owner id is required")
 	}
 	q.RuleType = domainLibrary.NormalizeRuleType(q.RuleType)

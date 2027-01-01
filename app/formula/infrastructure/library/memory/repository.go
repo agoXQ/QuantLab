@@ -3,6 +3,7 @@ package memory
 import (
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -89,6 +90,9 @@ func (r *Repository) List(_ context.Context, q domainLibrary.ListQuery) ([]*doma
 	defer r.mu.RUnlock()
 	items := make([]*domainLibrary.SavedFormula, 0)
 	for _, current := range r.data {
+		if len(q.IDs) > 0 && !slices.Contains(q.IDs, current.ID) {
+			continue
+		}
 		if q.PublicOnly {
 			if current.Visibility != domainLibrary.VisibilityPublic {
 				continue

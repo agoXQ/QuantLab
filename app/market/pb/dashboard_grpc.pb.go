@@ -20,6 +20,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	MarketDashboardService_BatchStockPolls_FullMethodName     = "/market.MarketDashboardService/BatchStockPolls"
+	MarketDashboardService_CastDailyVote_FullMethodName       = "/market.MarketDashboardService/CastDailyVote"
 	MarketDashboardService_Breadth_FullMethodName             = "/market.MarketDashboardService/Breadth"
 	MarketDashboardService_BreadthDetails_FullMethodName      = "/market.MarketDashboardService/BreadthDetails"
 	MarketDashboardService_ChartContext_FullMethodName        = "/market.MarketDashboardService/ChartContext"
@@ -43,6 +45,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MarketDashboardServiceClient interface {
+	BatchStockPolls(ctx context.Context, in *PollBatch, opts ...grpc.CallOption) (*PollResults, error)
+	CastDailyVote(ctx context.Context, in *DailyVote, opts ...grpc.CallOption) (*StockPoll, error)
 	Breadth(ctx context.Context, in *BreadthRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	BreadthDetails(ctx context.Context, in *BreadthRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	ChartContext(ctx context.Context, in *ChartContextRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
@@ -68,6 +72,26 @@ type marketDashboardServiceClient struct {
 
 func NewMarketDashboardServiceClient(cc grpc.ClientConnInterface) MarketDashboardServiceClient {
 	return &marketDashboardServiceClient{cc}
+}
+
+func (c *marketDashboardServiceClient) BatchStockPolls(ctx context.Context, in *PollBatch, opts ...grpc.CallOption) (*PollResults, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PollResults)
+	err := c.cc.Invoke(ctx, MarketDashboardService_BatchStockPolls_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *marketDashboardServiceClient) CastDailyVote(ctx context.Context, in *DailyVote, opts ...grpc.CallOption) (*StockPoll, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StockPoll)
+	err := c.cc.Invoke(ctx, MarketDashboardService_CastDailyVote_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *marketDashboardServiceClient) Breadth(ctx context.Context, in *BreadthRequest, opts ...grpc.CallOption) (*structpb.Struct, error) {
@@ -244,6 +268,8 @@ func (c *marketDashboardServiceClient) FundRankings(ctx context.Context, in *Das
 // All implementations must embed UnimplementedMarketDashboardServiceServer
 // for forward compatibility.
 type MarketDashboardServiceServer interface {
+	BatchStockPolls(context.Context, *PollBatch) (*PollResults, error)
+	CastDailyVote(context.Context, *DailyVote) (*StockPoll, error)
 	Breadth(context.Context, *BreadthRequest) (*structpb.Struct, error)
 	BreadthDetails(context.Context, *BreadthRequest) (*structpb.Struct, error)
 	ChartContext(context.Context, *ChartContextRequest) (*structpb.Struct, error)
@@ -271,6 +297,12 @@ type MarketDashboardServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedMarketDashboardServiceServer struct{}
 
+func (UnimplementedMarketDashboardServiceServer) BatchStockPolls(context.Context, *PollBatch) (*PollResults, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchStockPolls not implemented")
+}
+func (UnimplementedMarketDashboardServiceServer) CastDailyVote(context.Context, *DailyVote) (*StockPoll, error) {
+	return nil, status.Error(codes.Unimplemented, "method CastDailyVote not implemented")
+}
 func (UnimplementedMarketDashboardServiceServer) Breadth(context.Context, *BreadthRequest) (*structpb.Struct, error) {
 	return nil, status.Error(codes.Unimplemented, "method Breadth not implemented")
 }
@@ -342,6 +374,42 @@ func RegisterMarketDashboardServiceServer(s grpc.ServiceRegistrar, srv MarketDas
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&MarketDashboardService_ServiceDesc, srv)
+}
+
+func _MarketDashboardService_BatchStockPolls_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PollBatch)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketDashboardServiceServer).BatchStockPolls(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketDashboardService_BatchStockPolls_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketDashboardServiceServer).BatchStockPolls(ctx, req.(*PollBatch))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MarketDashboardService_CastDailyVote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DailyVote)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MarketDashboardServiceServer).CastDailyVote(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MarketDashboardService_CastDailyVote_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MarketDashboardServiceServer).CastDailyVote(ctx, req.(*DailyVote))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _MarketDashboardService_Breadth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -657,6 +725,14 @@ var MarketDashboardService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "market.MarketDashboardService",
 	HandlerType: (*MarketDashboardServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BatchStockPolls",
+			Handler:    _MarketDashboardService_BatchStockPolls_Handler,
+		},
+		{
+			MethodName: "CastDailyVote",
+			Handler:    _MarketDashboardService_CastDailyVote_Handler,
+		},
 		{
 			MethodName: "Breadth",
 			Handler:    _MarketDashboardService_Breadth_Handler,

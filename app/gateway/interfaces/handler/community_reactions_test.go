@@ -35,6 +35,9 @@ func reactionFixture(t *testing.T) (http.Handler, [3]string) {
     FROM generate_series(1,99) AS i`, common.Status_PUBLISHED, common.Visibility_PRIVATE, common.Visibility_PUBLIC); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := db.Exec("SELECT setval('community_content_id_seq',99)"); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := db.Exec("UPDATE community_content SET created_at=now()+interval '1 minute' WHERE id=1"); err != nil {
 		t.Fatal(err)
 	}
