@@ -52,7 +52,10 @@ func (s *ForwardServer) call(ctx context.Context, in *pb.ForwardRequest, op stri
 		}
 	}
 	out, e := s.Backend.Call(ctx, owner, op, in.Key, p)
-	if e != nil && (op == "preview" || op == "create") {
+	if errors.Is(e, forward.Forbidden) {
+		return nil, status.Error(codes.PermissionDenied, "无赛事管理权限")
+	}
+	if e != nil && (op == "preview" || op == "create" || op == "preview_season" || op == "create_season" || op == "remove") {
 		problem := forward.ProblemFor(e)
 		if problem != nil {
 			kind := codes.InvalidArgument
@@ -125,4 +128,19 @@ func (s *ForwardServer) Board(ctx context.Context, in *pb.ForwardRequest) (*pb.F
 
 func (s *ForwardServer) Entry(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
 	return s.call(ctx, in, "entry")
+}
+func (s *ForwardServer) Remove(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "remove")
+}
+func (s *ForwardServer) AdminSeasons(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "admin_seasons")
+}
+func (s *ForwardServer) PreviewSeason(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "preview_season")
+}
+func (s *ForwardServer) CreateSeason(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "create_season")
+}
+func (s *ForwardServer) SeasonRequest(ctx context.Context, in *pb.ForwardRequest) (*pb.ForwardResult, error) {
+	return s.call(ctx, in, "season_request")
 }

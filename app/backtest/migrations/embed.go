@@ -20,7 +20,12 @@ func Schema() string {
 var visibility string
 
 //go:embed 0004_forward.sql
-var Forward string
+var forwardBase string
+
+//go:embed 0009_forward_tracking.sql
+var tracking string
+
+var Forward = forwardBase + "\n" + tracking
 
 //go:embed 0006_preflight_delivery.sql
 var delivery string

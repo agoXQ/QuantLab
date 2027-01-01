@@ -19,6 +19,7 @@ import (
 
 type M = map[string]any
 type Service struct {
+	CalendarRange func(context.Context, time.Time, time.Time) (map[string]bool, error)
 	PublishedDays func(context.Context, time.Time) ([]time.Time, bool, error)
 	Runtime
 	versions, analyses, calendars preparationCache
@@ -103,6 +104,10 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 	if owner <= 0 {
 		return nil, Invalid
 	}
+	switch op {
+	case "admin_seasons", "season_request", "preview_season", "create_season":
+		return s.admin(ctx, owner, op, key, p)
+	}
 	if op == "preview" || op == "create" {
 		timer := newStageTimer(ctx, op)
 		var digest string
@@ -129,7 +134,7 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 		}
 		return out, e
 	}
-	write := op == "stop"
+	write := op == "stop" || op == "remove"
 	opts := &sql.TxOptions{}
 	if !write {
 		opts.ReadOnly = true
@@ -160,11 +165,16 @@ func (s *Service) Call(ctx context.Context, owner int64, op, key string, p M) (M
 		if cached != nil {
 			var m M
 			e = json.Unmarshal(cached, &m)
+			if e == nil && op == "stop" {
+				return replayAccount(ctx, tx, owner, m)
+			}
 			return m, e
 		}
 	}
 	var out M
 	switch op {
+	case "remove":
+		out, e = removeAccount(ctx, tx, owner, id(p, "account_id"))
 	case "stop":
 		out, e = stop(ctx, tx, owner, id(p, "account_id"))
 	case "list", "daily", "orders":
@@ -215,6 +225,7 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	}
 	capital, startDate, end := str(p, "capital"), str(p, "start_date"), ""
 	season := id(p, "season_id")
+	var seasonTitle string
 	if mode == "contest" {
 		if season == 0 || capital != "" || startDate != "" || str(p, "account_id") != "" || op == "create" && p["public_consent"] != true {
 			return nil, issue(46012)
@@ -224,8 +235,8 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 				return nil, issue(46012)
 			}
 		}
-		query := "select capital::text,starts::text,ends::text from forward_seasons where id=$1 and rules_version=$2"
-		if e := s.DB.QueryRowContext(ctx, query, season, engine).Scan(&capital, &startDate, &end); e != nil {
+		query := "select capital::text,starts::text,ends::text,title from forward_seasons where id=$1 and rules_version=$2 and closed_at is null and published is distinct from ends"
+		if e := s.DB.QueryRowContext(ctx, query, season, engine).Scan(&capital, &startDate, &end, &seasonTitle); e != nil {
 			if errors.Is(e, sql.ErrNoRows) {
 				return nil, issue(46012)
 			}
@@ -332,6 +343,15 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if e != nil {
 		return nil, e
 	}
+	if season > 0 && s.CalendarRange != nil {
+		days, _, err := s.calendarWindow(ctx, start, parseDay(end))
+		if err != nil {
+			return nil, issue(46010)
+		}
+		if len(days) < 2 || date(days[0]) != startDate || date(days[len(days)-1]) != end {
+			return nil, issue(46012)
+		}
+	}
 	if season > 0 && !now.Before(start.Add(570*time.Minute)) {
 		return nil, issue(46006)
 	}
@@ -386,6 +406,11 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	}
 	sum := hash(b)
 	out := M{"version_no": v.VersionNo, "version_id": str(p, "version_id"), "first_close": stamp(f.First), "earliest_open": stamp(f.Open), "capital": capital, "digest": sum, "rules": "A 股（满足预热窗口）· 佣金 0.03%（最低 5 元）· 卖出印花税 0.05% · 滑点 0.1%"}
+	if season > 0 {
+		out["season_title"] = seasonTitle
+		out["season_id"] = str(p, "season_id")
+		out["deadline"] = stamp(start.Add(570 * time.Minute))
+	}
 	if f.Config.FilterMode != "" {
 		out["filter_mode"] = f.Config.FilterMode
 		out["filter_start"] = f.Config.FilterStart
@@ -401,7 +426,7 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if str(p, "digest") != sum {
 		return nil, Conflict
 	}
-	tx, err := s.DB.BeginTx(ctx, nil)
+	tx, err := s.DB.BeginTx(ctx, &sql.TxOptions{Isolation: sql.LevelReadCommitted})
 	timer.record("begin", err)
 	if err != nil {
 		return nil, err
@@ -420,6 +445,9 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if raw != nil {
 		var m M
 		err = json.Unmarshal(raw, &m)
+		if err == nil {
+			return replayAccount(ctx, tx, owner, m)
+		}
 		return m, err
 	}
 	if err = lockStrategy(ctx, tx, sid); err != nil {
@@ -428,15 +456,28 @@ func (s *Service) create(ctx context.Context, owner int64, op, key, digest strin
 	if err = s.available(ctx, sid); err != nil {
 		return nil, err
 	}
+	if err = lockOwner(ctx, tx, owner); err != nil {
+		return nil, err
+	}
 	if season > 0 {
 		var c, d, last string
-		err = tx.QueryRowContext(ctx, "select capital::text,starts::text,ends::text from forward_seasons where id=$1 and rules_version=$2 for update", season, engine).Scan(&c, &d, &last)
+		var unavailable bool
+		err = tx.QueryRowContext(ctx, "select capital::text,starts::text,ends::text,calendar_gap is not null from forward_seasons where id=$1 and rules_version=$2 and closed_at is null and published is distinct from ends for update", season, engine).Scan(&c, &d, &last, &unavailable)
+		if err == sql.ErrNoRows {
+			return nil, issue(46006)
+		}
+		if unavailable {
+			return nil, issue(46010)
+		}
 		if err != nil {
 			return nil, err
 		}
 		if c != capital || d != startDate || last != end {
 			return nil, Conflict
 		}
+	}
+	if err = admit(ctx, tx, owner, season, sid); err != nil {
+		return nil, err
 	}
 	accepted, err := s.now(ctx, tx)
 	if err != nil {

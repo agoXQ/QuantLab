@@ -7,9 +7,12 @@ import (
 )
 
 func stop(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
+	if err := visible(ctx, tx, owner, a); err != nil {
+		return nil, err
+	}
 	var season int64
 	var frozen bool
-	e := tx.QueryRowContext(ctx, `select s.id,coalesce(s.published=s.ends,false) from forward_seasons s join forward_entries v on v.season_id=s.id where account_id=$1 and owner_id=$2 for update of s`, a, owner).Scan(&season, &frozen)
+	e := tx.QueryRowContext(ctx, `select s.id,s.closed_at is not null or coalesce(s.published=s.ends,false) from forward_seasons s join forward_entries v on v.season_id=s.id where account_id=$1 and owner_id=$2 for update of s`, a, owner).Scan(&season, &frozen)
 	if e != nil && e != sql.ErrNoRows {
 		return nil, e
 	}
@@ -17,7 +20,7 @@ func stop(ctx context.Context, tx *sql.Tx, owner, a int64) (M, error) {
 		return nil, Conflict
 	}
 	var status string
-	e = tx.QueryRowContext(ctx, "select status from forward_accounts where id=$1 and owner_id=$2 for update", a, owner).Scan(&status)
+	e = tx.QueryRowContext(ctx, "select status from forward_accounts where id=$1 and owner_id=$2 and removed_at is null for update", a, owner).Scan(&status)
 	if e != nil {
 		return nil, e
 	}
@@ -54,6 +57,13 @@ func board(ctx context.Context, tx *sql.Tx, sid int64, advance bool) error {
 			return e
 		}
 		if d.Valid {
+			var missing bool
+			if e := tx.QueryRowContext(ctx, `select exists(select from forward_entries e where season_id=$1 and not withdrawn and not exists(select from forward_daily where account_id=e.account_id and day=$2))`, sid, d.Time.Format(time.DateOnly)).Scan(&missing); e != nil {
+				return e
+			}
+			if missing {
+				return nil
+			}
 			if _, e = tx.ExecContext(ctx, "update forward_seasons set published=$2 where id=$1 and (published is null or published<$2)", sid, d.Time.Format(time.DateOnly)); e != nil {
 				return e
 			}
@@ -73,42 +83,113 @@ func board(ctx context.Context, tx *sql.Tx, sid int64, advance bool) error {
 }
 
 func (s *Service) publish(ctx context.Context) error {
+	var first error
+	var cursor int64
+	for {
+		rows, e := s.DB.QueryContext(ctx, "select id from forward_seasons where id>$1 and closed_at is null and published is distinct from ends order by id limit 50", cursor)
+		if e != nil {
+			return e
+		}
+		var ids []int64
+		for rows.Next() {
+			if e = rows.Scan(&cursor); e != nil {
+				rows.Close()
+				return e
+			}
+			ids = append(ids, cursor)
+		}
+		if e = rows.Err(); e != nil {
+			return e
+		}
+		for _, sid := range ids {
+			if e = s.publishOne(ctx, sid); e != nil && first == nil {
+				first = e
+			}
+		}
+		if len(ids) < 50 {
+			return first
+		}
+	}
+}
+
+func (s *Service) publishOne(ctx context.Context, sid int64) error {
 	tx, e := s.DB.BeginTx(ctx, nil)
 	if e != nil {
 		return e
 	}
 	defer tx.Rollback()
-	rows, e := tx.QueryContext(ctx, "select id from forward_seasons where published is distinct from ends order by id for update skip locked")
+	var last string
+	e = tx.QueryRowContext(ctx, "select ends::text from forward_seasons where id=$1 and closed_at is null and published is distinct from ends for update skip locked", sid).Scan(&last)
+	if e == sql.ErrNoRows {
+		return nil
+	}
 	if e != nil {
 		return e
 	}
-	var ids []int64
-	for rows.Next() {
-		var id int64
-		if e = rows.Scan(&id); e != nil {
-			rows.Close()
-			return e
-		}
-		ids = append(ids, id)
-	}
-	if e = rows.Err(); e != nil {
+	if e = board(ctx, tx, sid, true); e != nil {
 		return e
 	}
-	for _, id := range ids {
-		if e = board(ctx, tx, id, true); e != nil {
+	now, e := s.now(ctx, tx)
+	if e != nil {
+		return e
+	}
+	if !now.Before(parseDay(last).Add(15 * time.Hour)) {
+		_, e = tx.ExecContext(ctx, `update forward_seasons s set closed_at=$2,close_reason=case
+ when published=ends then 'completed'
+ when exists(select from forward_entries where season_id=s.id) then 'all_withdrawn'
+ else 'empty' end where id=$1 and (published=ends or not exists(select from forward_entries where season_id=s.id and not withdrawn))`, sid, now)
+		if e != nil {
 			return e
 		}
 	}
 	return tx.Commit()
 }
 
+const seasonRules = "A 股 · 佣金万三（最低 5 元）· 印花税万五 · 滑点千一"
+const phaseSQL = `case when closed_at is not null or published=ends then 'finished'
+ when $1::timestamptz<(starts+time '09:30') at time zone 'Asia/Shanghai' then 'registration'
+ when $1::timestamptz>=(ends+time '15:00') at time zone 'Asia/Shanghai' then 'settling'
+ else 'active' end`
+
+func seasonProjection(admin bool) string {
+	extra := ""
+	if admin {
+		extra = ",s.opened_at,s.created_by::text"
+	}
+	return `select s.id::text season_id,title,starts start_date,ends end_date,capital::text,'` + seasonRules + `' rules,kind,
+ (starts+time '09:30') at time zone 'Asia/Shanghai' deadline,
+ case phase when 'finished' then 'finished' when 'registration' then 'scheduled' else 'active' end status,
+ phase,phase='registration' and calendar_gap is null can_register,coalesce(close_reason,case when published=ends then 'completed' end) close_reason` + extra + `
+ from (select *,` + phaseSQL + ` phase from forward_seasons) s`
+}
+func (s *Service) seasons(ctx context.Context, admin bool) (M, error) {
+	now, e := s.now(ctx, s.DB)
+	if e != nil {
+		return nil, e
+	}
+	extra := ""
+	if admin {
+		extra = ",'checked_at',checked_at,'missing_day',missing_day,'problem',problem"
+	}
+	return decode(s.DB.QueryRowContext(ctx, `select json_build_object('items',
+ (select coalesce(json_agg(v order by start_date desc,season_id::bigint desc),'[]') from (`+seasonProjection(admin)+` where rules_version='daily-v1')v),
+ 'server_time',$1::timestamptz,'schedule_state',case when checked_at is null then 'disabled'
+ when problem is not null or checked_at<$1::timestamptz-interval '2 minutes' then 'pending' else 'ready' end`+extra+`) from forward_schedule_state`, now))
+}
+
 func (s *Service) public(ctx context.Context, op string, p M) (M, error) {
 	sid := id(p, "season_id")
 	switch op {
 	case "seasons":
-		return decode(s.DB.QueryRowContext(ctx, `select json_build_object('items',coalesce(json_agg(v),'[]')) from (select id::text season_id,title,starts start_date,ends end_date,capital::text,'A 股 · 佣金万三（最低 5 元）· 印花税万五 · 滑点千一' rules,case when published=ends then 'finished' when clock_timestamp()<(starts+time '09:30') at time zone 'Asia/Shanghai' then 'scheduled' else 'active' end status from forward_seasons where rules_version='daily-v1' order by starts desc)v`))
+		return s.seasons(ctx, false)
 	case "board":
-		return decode(s.DB.QueryRowContext(ctx, `select json_build_object('date',published,'items',coalesce(items,'[]'),'waiting',published is null or exists(select 1 from forward_entries v join forward_daily d using(account_id) where season_id=s.id and not withdrawn and d.day>published)) from forward_seasons s left join forward_boards b on b.season_id=s.id and b.day=s.published where s.id=$1`, sid))
+		now, e := s.now(ctx, s.DB)
+		if e != nil {
+			return nil, e
+		}
+		return decode(s.DB.QueryRowContext(ctx, `select json_build_object('date',published,'items',coalesce(items,'[]'),'phase',phase,'close_reason',coalesce(close_reason,case when published=ends then 'completed' end),
+'waiting',phase<>'finished' and (phase='settling' or published is null or exists(select from forward_entries v join forward_daily d using(account_id) where season_id=s.id and not withdrawn and d.day>published)))
+from (select *,`+phaseSQL+` phase from forward_seasons)s left join forward_boards b on b.season_id=s.id and b.day=s.published where s.id=$2`, now, sid))
 	default:
 		return decode(s.DB.QueryRowContext(ctx, `select x||jsonb_build_object('curve',coalesce((select jsonb_agg(jsonb_build_object('date',d.day,'nav',d.nav::text) order by d.day) from forward_daily d where d.account_id=v.account_id and d.day<=s.published),'[]')) from forward_seasons s join forward_boards b on b.season_id=s.id and b.day=s.published join forward_entries v on v.season_id=s.id cross join lateral jsonb_array_elements(b.items) x where s.id=$1 and v.id=$2 and x->>'entry_id'=v.id::text`, sid, id(p, "entry_id")))
 	}

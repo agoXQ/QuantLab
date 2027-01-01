@@ -14,7 +14,7 @@ func TestForwardRoutes(t *testing.T) {
 	r := gin.New()
 	h := NewHandler(&svc.ServiceContext{})
 	h.RegisterAll(r.Group("/api/v1"))
-	for path, code := range map[string]int{"accounts": 401, "accounts/1/orders": 401, "seasons": 503, "seasons/1/board": 503} {
+	for path, code := range map[string]int{"admin/seasons": 401, "admin/seasons/request": 401, "accounts": 401, "accounts/1/orders": 401, "seasons": 503, "seasons/1/board": 503} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", "/api/v1/forward/"+path, nil))
 		if w.Code != code {

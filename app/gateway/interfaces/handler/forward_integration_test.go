@@ -15,6 +15,7 @@ import (
 	"time"
 
 	st "github.com/agoXQ/QuantLab/app/strategy/pb"
+	user "github.com/agoXQ/QuantLab/app/user/pb"
 	"github.com/gin-gonic/gin"
 	_ "github.com/lib/pq"
 	"google.golang.org/grpc"
@@ -28,6 +29,12 @@ import (
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 	"github.com/agoXQ/QuantLab/app/gateway/internal/svc"
 )
+
+type contestUser struct{ user.UserServiceClient }
+
+func (contestUser) GetUser(_ context.Context, in *user.GetUserRequest, _ ...grpc.CallOption) (*user.GetUserResponse, error) {
+	return &user.GetUserResponse{User: &user.User{Id: in.UserId, Status: 1}}, nil
+}
 
 type versionSource struct{}
 
@@ -70,6 +77,19 @@ func TestForwardHTTP(t *testing.T) {
 	s := &forward.Service{DB: pool, Resolver: versionSource{}, Days: func(_ context.Context, t time.Time) ([]time.Time, error) {
 		return []time.Time{t, t.AddDate(0, 0, 1), t.AddDate(0, 0, 2)}, nil
 	}}
+	s.CalendarRange = func(_ context.Context, from, to time.Time) (map[string]bool, error) {
+		days := map[string]bool{}
+		for d := from; !d.After(to); d = d.AddDate(0, 0, 1) {
+			days[d.Format(time.DateOnly)] = true
+		}
+		return days, nil
+	}
+	if _, e = pool.Exec("insert into forward_contest_admins values(71,true)"); e != nil {
+		t.Fatal(e)
+	}
+	if e = s.Schedule(context.Background()); e != nil {
+		t.Fatal(e)
+	}
 	l := bufconn.Listen(1 << 20)
 	defer l.Close()
 	rpc := grpc.NewServer()
@@ -93,7 +113,7 @@ func TestForwardHTTP(t *testing.T) {
 		}
 		c.Set("gateway_caller_id", id)
 	})
-	h := NewHandler(&svc.ServiceContext{Forward: client, Strategy: &livePicker{strategyViewClient{strategy: &st.Strategy{Id: 1, AuthorId: 71, Title: "低估值趋势策略"}}}})
+	h := NewHandler(&svc.ServiceContext{User: contestUser{}, Forward: client, Strategy: &livePicker{strategyViewClient{strategy: &st.Strategy{Id: 1, AuthorId: 71, Title: "低估值趋势策略"}}}})
 	h.registerForward(r.Group("/api/v1"))
 	h.registerStrategies(r.Group("/api/v1"))
 	send := func(method, path string, p forward.M, other bool, want int) forward.M {
@@ -122,6 +142,12 @@ func TestForwardHTTP(t *testing.T) {
 			return forward.M{"code": v.Code, "message": v.Message}
 		}
 		return v.Data
+	}
+	send("GET", "admin/seasons", nil, true, 403)
+	send("POST", "admin/seasons", forward.M{}, true, 403)
+	send("GET", "admin/seasons/request", nil, true, 403)
+	if data := send("GET", "admin/seasons", nil, false, 200); len(data["items"].([]any)) != 2 {
+		t.Fatal("missing monthly seasons", data)
 	}
 	p := forward.M{"strategy_id": "1", "version_id": "2", "capital": "100000", "start_date": time.Now().AddDate(0, 0, 5).Format(time.DateOnly)}
 	for _, tc := range []struct {
@@ -152,7 +178,24 @@ func TestForwardHTTP(t *testing.T) {
 	if send("GET", path, nil, false, 200)["version_no"] != "V3" {
 		t.Fatal(a)
 	}
+	if v := send("GET", "accounts?group=tracking", nil, false, 200); v["quota"] == nil {
+		t.Error("missing usage")
+	}
+	if os.Getenv("FORWARD_BROWSER_TEST") == "" {
+		send("POST", path+"/remove", nil, false, 409)
+		send("POST", path+"/stop", nil, false, 200)
+		send("POST", path+"/remove", nil, true, 404)
+		send("POST", path+"/remove", nil, false, 200)
+		send("GET", path, nil, false, 404)
+		send("GET", "accounts?group=bad", nil, false, 400)
+	}
 	if script := os.Getenv("FORWARD_BROWSER_TEST"); script != "" {
+		// Existing account + seven more, then two distinct contest entries reach the shared limit.
+		for i := range 7 {
+			if _, err := s.Call(context.Background(), 71, "create", fmt.Sprintf("seed-%d", i), p); err != nil {
+				t.Fatal(err)
+			}
+		}
 		web := httptest.NewServer(r)
 		defer web.Close()
 		cmd := exec.Command("node", "--test", script)
@@ -161,6 +204,13 @@ func TestForwardHTTP(t *testing.T) {
 		t.Log(string(out))
 		if e != nil {
 			t.Fatal(e)
+		}
+		var ok bool
+		if err := pool.QueryRow("select count(*)=2 and count(distinct season_id)=2 and count(*) filter(where withdrawn)=1 from forward_entries").Scan(&ok); err != nil || !ok {
+			t.Fatal("expected independent entries including retained withdrawal", err)
+		}
+		if err := pool.QueryRow("select count(*)=1 from forward_season_audit").Scan(&ok); err != nil || !ok {
+			t.Fatal("manual audit", err)
 		}
 	}
 }

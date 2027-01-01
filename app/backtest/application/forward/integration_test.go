@@ -237,8 +237,18 @@ func TestMarkLoad(t *testing.T) {
 	now := s.Now()
 	s.Now = func() time.Time { return now }
 	const size = 32
+	// Keep the 32-account load across four independent authors.
 	for i := 0; i < size; i++ {
-		create(t, s, p)
+		owner := int64(7 + i/8)
+		s.Resolver.(*source).v.AuthorID = owner
+		v, e := s.Call(ctx, owner, "preview", "", p)
+		if e != nil {
+			t.Fatal(e)
+		}
+		p["digest"] = v["digest"]
+		if _, e = s.Call(ctx, owner, "create", time.Now().String(), p); e != nil {
+			t.Fatal(e)
+		}
 	}
 	now = now.Add(time.Minute)
 	for i := 0; i < size; i++ {
