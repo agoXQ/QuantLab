@@ -208,6 +208,20 @@ func (s *BacktestServiceServer) resolvePreview(ctx context.Context, owner int64,
 	return nil, nil
 }
 
+func discloseExclusions(summary map[string]any, j *job.BacktestJob, requested []string) {
+	if b := j.Config.BacktestExclusion; b != nil {
+		summary["backtest_exclusion"] = b.Summary()
+		summary["requested_universe_count"] = b.CandidateCount
+		summary["requested_universe_digest"] = b.CandidateDigest
+		if len(requested) > 0 {
+			summary["requested_universe"] = requested
+		}
+		if len(b.Excluded) > 0 {
+			summary["coverage_scope"] = "checked_pool"
+		}
+	}
+}
+
 func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResult, error) {
 	j, q, mode, cfg, optionSources, report := p.job, p.item.Preview, p.mode, p.config, p.sources, p.report
 	j.Config.Sessions = cov.SessionsProof
@@ -285,7 +299,7 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 			summary["sample_warning"] = "沪深按事后上市退市区间动态纳入，其他证券沿用数据库边界。缺失样本排除，原价成交，补充因子仅用于核验。"
 		}
 		if o := s.Opening; o != nil {
-			summary["opening_limits"] = openingSummary(o)
+			summary["opening_limits"] = openingFields(o, fingerprint(o), j.Config.BacktestExclusion != nil && len(j.Config.BacktestExclusion.Excluded) > 0)
 			if sampled {
 				summary["effective_opening_limits"] = openingCounts(o, sampled)
 			}
@@ -300,6 +314,7 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 	}
 	summary["market_data_warnings"] = marketWarnings(j.Config.Sessions, j.Config.Adjustment, sampled)
 	publicConfig.Sample = nil
+	publicConfig.BacktestExclusion = nil
 	publicConfig.ReplayData = nil
 	summary["config"] = publicConfig
 	if j.Config.ReplayData != nil {
@@ -330,6 +345,7 @@ func (p *previewPlan) summarize(cov *market.CoverageDetails) (*pb.PreflightResul
 		summary["universe"] = j.Universe
 		summary["sample_warning"] = "指定股票池，结果仅适用于所选样本"
 	}
+	discloseExclusions(summary, j, q.Universe)
 	raw, e := json.Marshal(summary)
 	if e != nil {
 		return nil, unavailable
@@ -551,6 +567,20 @@ func (s *BacktestServiceServer) create(ctx context.Context, tx *sql.Tx, owner in
 			return reject("SNAPSHOT_UNAVAILABLE")
 		}
 	} else {
+		if j.Config.RetryOfJobID == 0 {
+			view, e := sc.MarketDataDB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+			if e != nil {
+				return nil, unavailable
+			}
+			ok, e := svc.RecheckExclusions(ctx, view, j)
+			view.Rollback()
+			if e != nil {
+				return nil, unavailable
+			}
+			if !ok {
+				return reject("PREVIEW_CHANGED")
+			}
+		}
 		if j.Config.DependencyDigest != "" {
 			candidate := *j
 			candidate.Universe = svc.OriginalPool(j)
@@ -758,6 +788,9 @@ func recheckPreview(ctx context.Context, sc *svc.ServiceContext, j *job.Backtest
 		return false, err
 	}
 	defer view.Rollback()
+	if ok, e := svc.RecheckExclusions(ctx, view, j); e != nil || !ok {
+		return false, e
+	}
 	candidate := *j
 	candidate.Universe = svc.OriginalPool(j)
 	if j.Config.ReplayData != nil && j.DailySnapshotID != "" && j.DailySnapshotID != "0" {

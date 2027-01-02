@@ -169,6 +169,7 @@ type BacktestJob struct {
 	MaxPositionCount   int32                  `protobuf:"varint,31,opt,name=max_position_count,json=maxPositionCount,proto3" json:"max_position_count,omitempty"`
 	FilterMode         string                 `protobuf:"bytes,32,opt,name=filter_mode,json=filterMode,proto3" json:"filter_mode,omitempty"`
 	FilterStart        string                 `protobuf:"bytes,33,opt,name=filter_start,json=filterStart,proto3" json:"filter_start,omitempty"`
+	BacktestExclusion  *BacktestExclusion     `protobuf:"bytes,34,opt,name=backtest_exclusion,json=backtestExclusion,proto3" json:"backtest_exclusion,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -432,6 +433,13 @@ func (x *BacktestJob) GetFilterStart() string {
 		return x.FilterStart
 	}
 	return ""
+}
+
+func (x *BacktestJob) GetBacktestExclusion() *BacktestExclusion {
+	if x != nil {
+		return x.BacktestExclusion
+	}
+	return nil
 }
 
 type ReplayMigration struct {
@@ -5594,11 +5602,104 @@ func (x *GetBenchmarkResponse) GetPoints() []*BenchmarkPoint {
 	return nil
 }
 
+type BacktestExclusion struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Version          int32                  `protobuf:"varint,1,opt,name=version,proto3" json:"version,omitempty"`
+	CandidateCount   int32                  `protobuf:"varint,2,opt,name=candidate_count,json=candidateCount,proto3" json:"candidate_count,omitempty"`
+	CandidateDigest  string                 `protobuf:"bytes,3,opt,name=candidate_digest,json=candidateDigest,proto3" json:"candidate_digest,omitempty"`
+	ExcludedCount    int32                  `protobuf:"varint,4,opt,name=excluded_count,json=excludedCount,proto3" json:"excluded_count,omitempty"`
+	ExcludedSymbols  []string               `protobuf:"bytes,5,rep,name=excluded_symbols,json=excludedSymbols,proto3" json:"excluded_symbols,omitempty"`
+	CheckedPoolCount int32                  `protobuf:"varint,6,opt,name=checked_pool_count,json=checkedPoolCount,proto3" json:"checked_pool_count,omitempty"`
+	Warning          string                 `protobuf:"bytes,7,opt,name=warning,proto3" json:"warning,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *BacktestExclusion) Reset() {
+	*x = BacktestExclusion{}
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BacktestExclusion) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BacktestExclusion) ProtoMessage() {}
+
+func (x *BacktestExclusion) ProtoReflect() protoreflect.Message {
+	mi := &file_api_backtest_v1_backtest_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BacktestExclusion.ProtoReflect.Descriptor instead.
+func (*BacktestExclusion) Descriptor() ([]byte, []int) {
+	return file_api_backtest_v1_backtest_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *BacktestExclusion) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *BacktestExclusion) GetCandidateCount() int32 {
+	if x != nil {
+		return x.CandidateCount
+	}
+	return 0
+}
+
+func (x *BacktestExclusion) GetCandidateDigest() string {
+	if x != nil {
+		return x.CandidateDigest
+	}
+	return ""
+}
+
+func (x *BacktestExclusion) GetExcludedCount() int32 {
+	if x != nil {
+		return x.ExcludedCount
+	}
+	return 0
+}
+
+func (x *BacktestExclusion) GetExcludedSymbols() []string {
+	if x != nil {
+		return x.ExcludedSymbols
+	}
+	return nil
+}
+
+func (x *BacktestExclusion) GetCheckedPoolCount() int32 {
+	if x != nil {
+		return x.CheckedPoolCount
+	}
+	return 0
+}
+
+func (x *BacktestExclusion) GetWarning() string {
+	if x != nil {
+		return x.Warning
+	}
+	return ""
+}
+
 var File_api_backtest_v1_backtest_proto protoreflect.FileDescriptor
 
 const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\n" +
-	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1dapi/tradingplan/v1/plan.proto\x1a\x1aapi/common/v1/common.proto\"\xe7\t\n" +
+	"\x1eapi/backtest/v1/backtest.proto\x12\bbacktest\x1a\x1dapi/tradingplan/v1/plan.proto\x1a\x1aapi/common/v1/common.proto\"\xb3\n" +
+	"\n" +
 	"\vBacktestJob\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
 	"\vstrategy_id\x18\x02 \x01(\x03R\n" +
@@ -5643,7 +5744,8 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x12max_position_count\x18\x1f \x01(\x05R\x10maxPositionCount\x12\x1f\n" +
 	"\vfilter_mode\x18  \x01(\tR\n" +
 	"filterMode\x12!\n" +
-	"\ffilter_start\x18! \x01(\tR\vfilterStartB\f\n" +
+	"\ffilter_start\x18! \x01(\tR\vfilterStart\x12J\n" +
+	"\x12backtest_exclusion\x18\" \x01(\v2\x1b.backtest.BacktestExclusionR\x11backtestExclusionB\f\n" +
 	"\n" +
 	"_retryableB\x17\n" +
 	"\x15_requires_new_preview\"\x89\x01\n" +
@@ -6144,7 +6246,15 @@ const file_api_backtest_v1_backtest_proto_rawDesc = "" +
 	"\x04code\x18\x04 \x01(\tR\x04code\x12'\n" +
 	"\x0finitial_capital\x18\x05 \x01(\x01R\x0einitialCapital\x12\x16\n" +
 	"\x06status\x18\x06 \x01(\tR\x06status\x120\n" +
-	"\x06points\x18\a \x03(\v2\x18.backtest.BenchmarkPointR\x06points*b\n" +
+	"\x06points\x18\a \x03(\v2\x18.backtest.BenchmarkPointR\x06points\"\x9b\x02\n" +
+	"\x11BacktestExclusion\x12\x18\n" +
+	"\aversion\x18\x01 \x01(\x05R\aversion\x12'\n" +
+	"\x0fcandidate_count\x18\x02 \x01(\x05R\x0ecandidateCount\x12)\n" +
+	"\x10candidate_digest\x18\x03 \x01(\tR\x0fcandidateDigest\x12%\n" +
+	"\x0eexcluded_count\x18\x04 \x01(\x05R\rexcludedCount\x12)\n" +
+	"\x10excluded_symbols\x18\x05 \x03(\tR\x0fexcludedSymbols\x12,\n" +
+	"\x12checked_pool_count\x18\x06 \x01(\x05R\x10checkedPoolCount\x12\x18\n" +
+	"\awarning\x18\a \x01(\tR\awarning*b\n" +
 	"\x0ePreflightPhase\x12\x15\n" +
 	"\x11PHASE_UNSPECIFIED\x10\x00\x12\r\n" +
 	"\tRESOLVING\x10\x01\x12\r\n" +
@@ -6200,7 +6310,7 @@ func file_api_backtest_v1_backtest_proto_rawDescGZIP() []byte {
 }
 
 var file_api_backtest_v1_backtest_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 72)
+var file_api_backtest_v1_backtest_proto_msgTypes = make([]protoimpl.MessageInfo, 73)
 var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(PreflightPhase)(0),                 // 0: backtest.PreflightPhase
 	(PreflightError)(0),                 // 1: backtest.PreflightError
@@ -6275,113 +6385,115 @@ var file_api_backtest_v1_backtest_proto_goTypes = []any{
 	(*GetBenchmarkRequest)(nil),         // 70: backtest.GetBenchmarkRequest
 	(*BenchmarkPoint)(nil),              // 71: backtest.BenchmarkPoint
 	(*GetBenchmarkResponse)(nil),        // 72: backtest.GetBenchmarkResponse
-	nil,                                 // 73: backtest.PerformanceReport.CycleMetricsEntry
-	(*tradingplan.Plan)(nil),            // 74: tradingplan.Plan
-	(*v1.Cursor)(nil),                   // 75: common.Cursor
+	(*BacktestExclusion)(nil),           // 73: backtest.BacktestExclusion
+	nil,                                 // 74: backtest.PerformanceReport.CycleMetricsEntry
+	(*tradingplan.Plan)(nil),            // 75: tradingplan.Plan
+	(*v1.Cursor)(nil),                   // 76: common.Cursor
 }
 var file_api_backtest_v1_backtest_proto_depIdxs = []int32{
 	3,  // 0: backtest.BacktestJob.replay_migration:type_name -> backtest.ReplayMigration
 	59, // 1: backtest.BacktestJob.differences:type_name -> backtest.InputDifference
 	60, // 2: backtest.BacktestJob.scheduling:type_name -> backtest.QueueSample
-	74, // 3: backtest.BacktestConfig.trading_plan:type_name -> tradingplan.Plan
-	4,  // 4: backtest.BacktestConfig.decision_policy:type_name -> backtest.DecisionPolicy
-	7,  // 5: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
-	73, // 6: backtest.PerformanceReport.cycle_metrics:type_name -> backtest.PerformanceReport.CycleMetricsEntry
-	10, // 7: backtest.Order.settlement:type_name -> backtest.Settlement
-	4,  // 8: backtest.CreateBacktestRequest.decision_policy:type_name -> backtest.DecisionPolicy
-	2,  // 9: backtest.GetBacktestResponse.job:type_name -> backtest.BacktestJob
-	5,  // 10: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
-	2,  // 11: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
-	6,  // 12: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
-	75, // 13: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
-	75, // 14: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
-	9,  // 15: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
-	75, // 16: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
-	8,  // 17: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
-	75, // 18: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
-	11, // 19: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
-	28, // 20: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
-	28, // 21: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
-	28, // 22: backtest.BacktestExplanation.ranking_signals:type_name -> backtest.ExplanationSignal
-	29, // 23: backtest.BacktestExplanation.submitted_orders:type_name -> backtest.ExplanationOrder
-	29, // 24: backtest.BacktestExplanation.matched_orders:type_name -> backtest.ExplanationOrder
-	30, // 25: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
-	31, // 26: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
-	32, // 27: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
-	75, // 28: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
-	41, // 29: backtest.ListBacktestsResponse.summaries:type_name -> backtest.RunSummary
-	2,  // 30: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
-	75, // 31: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
-	44, // 32: backtest.ResearchPreview.run_options:type_name -> backtest.ResearchRunOptions
-	42, // 33: backtest.ResearchPreview.warmup_peers:type_name -> backtest.WarmupPeer
-	60, // 34: backtest.ResearchRow.scheduling:type_name -> backtest.QueueSample
-	59, // 35: backtest.ResearchRow.differences:type_name -> backtest.InputDifference
-	52, // 36: backtest.ResearchPage.jobs:type_name -> backtest.ResearchRow
-	66, // 37: backtest.PreflightBatchRequest.items:type_name -> backtest.PreflightItem
-	43, // 38: backtest.PreflightItem.preview:type_name -> backtest.ResearchPreview
-	0,  // 39: backtest.PreflightEvent.phase:type_name -> backtest.PreflightPhase
-	45, // 40: backtest.PreflightEvent.result:type_name -> backtest.PreflightResult
-	1,  // 41: backtest.PreflightEvent.error_code:type_name -> backtest.PreflightError
-	71, // 42: backtest.GetBenchmarkResponse.points:type_name -> backtest.BenchmarkPoint
-	63, // 43: backtest.BacktestService.HideBacktest:input_type -> backtest.HideBacktestRequest
-	61, // 44: backtest.BacktestService.EvidencePermissions:input_type -> backtest.EvidencePermissionsRequest
-	54, // 45: backtest.BacktestService.QueryEvidence:input_type -> backtest.EvidenceQuery
-	55, // 46: backtest.BacktestService.WebComparison:input_type -> backtest.ComparisonQuery
-	55, // 47: backtest.BacktestService.CompareReports:input_type -> backtest.ComparisonQuery
-	57, // 48: backtest.BacktestService.ReleaseUnusedPreview:input_type -> backtest.ExpiredPreview
-	43, // 49: backtest.BacktestService.Preflight:input_type -> backtest.ResearchPreview
-	65, // 50: backtest.BacktestService.PreflightBatch:input_type -> backtest.PreflightBatchRequest
-	68, // 51: backtest.BacktestService.AcknowledgePreview:input_type -> backtest.PreviewAcknowledgement
-	46, // 52: backtest.BacktestService.CreateFromPreview:input_type -> backtest.ResearchCommand
-	46, // 53: backtest.BacktestService.CancelByCommand:input_type -> backtest.ResearchCommand
-	47, // 54: backtest.BacktestService.SettleResearch:input_type -> backtest.ResearchSettlement
-	49, // 55: backtest.BacktestService.GetCommandResult:input_type -> backtest.ReceiptQuery
-	51, // 56: backtest.BacktestService.ResearchJobs:input_type -> backtest.ResearchFilter
-	12, // 57: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
-	14, // 58: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
-	16, // 59: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
-	18, // 60: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
-	20, // 61: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
-	23, // 62: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
-	22, // 63: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
-	26, // 64: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
-	33, // 65: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
-	35, // 66: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
-	37, // 67: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
-	39, // 68: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
-	70, // 69: backtest.BacktestService.GetBenchmark:input_type -> backtest.GetBenchmarkRequest
-	64, // 70: backtest.BacktestService.HideBacktest:output_type -> backtest.HideBacktestResponse
-	62, // 71: backtest.BacktestService.EvidencePermissions:output_type -> backtest.EvidencePermissionsResponse
-	56, // 72: backtest.BacktestService.QueryEvidence:output_type -> backtest.EvidenceResult
-	56, // 73: backtest.BacktestService.WebComparison:output_type -> backtest.EvidenceResult
-	56, // 74: backtest.BacktestService.CompareReports:output_type -> backtest.EvidenceResult
-	58, // 75: backtest.BacktestService.ReleaseUnusedPreview:output_type -> backtest.PreviewRelease
-	45, // 76: backtest.BacktestService.Preflight:output_type -> backtest.PreflightResult
-	67, // 77: backtest.BacktestService.PreflightBatch:output_type -> backtest.PreflightEvent
-	69, // 78: backtest.BacktestService.AcknowledgePreview:output_type -> backtest.PreviewAcknowledged
-	50, // 79: backtest.BacktestService.CreateFromPreview:output_type -> backtest.ResearchReceipt
-	50, // 80: backtest.BacktestService.CancelByCommand:output_type -> backtest.ResearchReceipt
-	48, // 81: backtest.BacktestService.SettleResearch:output_type -> backtest.TerminalReceipt
-	50, // 82: backtest.BacktestService.GetCommandResult:output_type -> backtest.ResearchReceipt
-	53, // 83: backtest.BacktestService.ResearchJobs:output_type -> backtest.ResearchPage
-	13, // 84: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
-	15, // 85: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
-	17, // 86: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
-	19, // 87: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
-	21, // 88: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
-	24, // 89: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
-	25, // 90: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
-	27, // 91: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
-	34, // 92: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
-	36, // 93: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
-	38, // 94: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
-	40, // 95: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
-	72, // 96: backtest.BacktestService.GetBenchmark:output_type -> backtest.GetBenchmarkResponse
-	70, // [70:97] is the sub-list for method output_type
-	43, // [43:70] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	73, // 3: backtest.BacktestJob.backtest_exclusion:type_name -> backtest.BacktestExclusion
+	75, // 4: backtest.BacktestConfig.trading_plan:type_name -> tradingplan.Plan
+	4,  // 5: backtest.BacktestConfig.decision_policy:type_name -> backtest.DecisionPolicy
+	7,  // 6: backtest.PerformanceReport.equity_curve:type_name -> backtest.EquityPoint
+	74, // 7: backtest.PerformanceReport.cycle_metrics:type_name -> backtest.PerformanceReport.CycleMetricsEntry
+	10, // 8: backtest.Order.settlement:type_name -> backtest.Settlement
+	4,  // 9: backtest.CreateBacktestRequest.decision_policy:type_name -> backtest.DecisionPolicy
+	2,  // 10: backtest.GetBacktestResponse.job:type_name -> backtest.BacktestJob
+	5,  // 11: backtest.GetBacktestResponse.config:type_name -> backtest.BacktestConfig
+	2,  // 12: backtest.RetryBacktestResponse.job:type_name -> backtest.BacktestJob
+	6,  // 13: backtest.GetReportResponse.report:type_name -> backtest.PerformanceReport
+	76, // 14: backtest.GetTradesRequest.cursor:type_name -> common.Cursor
+	76, // 15: backtest.GetOrdersRequest.cursor:type_name -> common.Cursor
+	9,  // 16: backtest.GetOrdersResponse.orders:type_name -> backtest.Order
+	76, // 17: backtest.GetOrdersResponse.cursor:type_name -> common.Cursor
+	8,  // 18: backtest.GetTradesResponse.trades:type_name -> backtest.Trade
+	76, // 19: backtest.GetTradesResponse.cursor:type_name -> common.Cursor
+	11, // 20: backtest.GetPositionsResponse.positions:type_name -> backtest.Position
+	28, // 21: backtest.BacktestExplanation.buy_signals:type_name -> backtest.ExplanationSignal
+	28, // 22: backtest.BacktestExplanation.sell_signals:type_name -> backtest.ExplanationSignal
+	28, // 23: backtest.BacktestExplanation.ranking_signals:type_name -> backtest.ExplanationSignal
+	29, // 24: backtest.BacktestExplanation.submitted_orders:type_name -> backtest.ExplanationOrder
+	29, // 25: backtest.BacktestExplanation.matched_orders:type_name -> backtest.ExplanationOrder
+	30, // 26: backtest.BacktestExplanation.trades:type_name -> backtest.ExplanationTrade
+	31, // 27: backtest.BacktestExplanation.portfolio_snapshot:type_name -> backtest.ExplanationPortfolio
+	32, // 28: backtest.GetExplanationsResponse.items:type_name -> backtest.BacktestExplanation
+	76, // 29: backtest.ListBacktestsRequest.cursor:type_name -> common.Cursor
+	41, // 30: backtest.ListBacktestsResponse.summaries:type_name -> backtest.RunSummary
+	2,  // 31: backtest.ListBacktestsResponse.jobs:type_name -> backtest.BacktestJob
+	76, // 32: backtest.ListBacktestsResponse.cursor:type_name -> common.Cursor
+	44, // 33: backtest.ResearchPreview.run_options:type_name -> backtest.ResearchRunOptions
+	42, // 34: backtest.ResearchPreview.warmup_peers:type_name -> backtest.WarmupPeer
+	60, // 35: backtest.ResearchRow.scheduling:type_name -> backtest.QueueSample
+	59, // 36: backtest.ResearchRow.differences:type_name -> backtest.InputDifference
+	52, // 37: backtest.ResearchPage.jobs:type_name -> backtest.ResearchRow
+	66, // 38: backtest.PreflightBatchRequest.items:type_name -> backtest.PreflightItem
+	43, // 39: backtest.PreflightItem.preview:type_name -> backtest.ResearchPreview
+	0,  // 40: backtest.PreflightEvent.phase:type_name -> backtest.PreflightPhase
+	45, // 41: backtest.PreflightEvent.result:type_name -> backtest.PreflightResult
+	1,  // 42: backtest.PreflightEvent.error_code:type_name -> backtest.PreflightError
+	71, // 43: backtest.GetBenchmarkResponse.points:type_name -> backtest.BenchmarkPoint
+	63, // 44: backtest.BacktestService.HideBacktest:input_type -> backtest.HideBacktestRequest
+	61, // 45: backtest.BacktestService.EvidencePermissions:input_type -> backtest.EvidencePermissionsRequest
+	54, // 46: backtest.BacktestService.QueryEvidence:input_type -> backtest.EvidenceQuery
+	55, // 47: backtest.BacktestService.WebComparison:input_type -> backtest.ComparisonQuery
+	55, // 48: backtest.BacktestService.CompareReports:input_type -> backtest.ComparisonQuery
+	57, // 49: backtest.BacktestService.ReleaseUnusedPreview:input_type -> backtest.ExpiredPreview
+	43, // 50: backtest.BacktestService.Preflight:input_type -> backtest.ResearchPreview
+	65, // 51: backtest.BacktestService.PreflightBatch:input_type -> backtest.PreflightBatchRequest
+	68, // 52: backtest.BacktestService.AcknowledgePreview:input_type -> backtest.PreviewAcknowledgement
+	46, // 53: backtest.BacktestService.CreateFromPreview:input_type -> backtest.ResearchCommand
+	46, // 54: backtest.BacktestService.CancelByCommand:input_type -> backtest.ResearchCommand
+	47, // 55: backtest.BacktestService.SettleResearch:input_type -> backtest.ResearchSettlement
+	49, // 56: backtest.BacktestService.GetCommandResult:input_type -> backtest.ReceiptQuery
+	51, // 57: backtest.BacktestService.ResearchJobs:input_type -> backtest.ResearchFilter
+	12, // 58: backtest.BacktestService.CreateBacktest:input_type -> backtest.CreateBacktestRequest
+	14, // 59: backtest.BacktestService.GetBacktest:input_type -> backtest.GetBacktestRequest
+	16, // 60: backtest.BacktestService.CancelBacktest:input_type -> backtest.CancelBacktestRequest
+	18, // 61: backtest.BacktestService.RetryBacktest:input_type -> backtest.RetryBacktestRequest
+	20, // 62: backtest.BacktestService.GetReport:input_type -> backtest.GetReportRequest
+	23, // 63: backtest.BacktestService.GetOrders:input_type -> backtest.GetOrdersRequest
+	22, // 64: backtest.BacktestService.GetTrades:input_type -> backtest.GetTradesRequest
+	26, // 65: backtest.BacktestService.GetPositions:input_type -> backtest.GetPositionsRequest
+	33, // 66: backtest.BacktestService.GetExplanations:input_type -> backtest.GetExplanationsRequest
+	35, // 67: backtest.BacktestService.ListBacktests:input_type -> backtest.ListBacktestsRequest
+	37, // 68: backtest.BacktestService.CountBacktests:input_type -> backtest.CountBacktestsRequest
+	39, // 69: backtest.BacktestService.GetDashboardMetrics:input_type -> backtest.GetDashboardMetricsRequest
+	70, // 70: backtest.BacktestService.GetBenchmark:input_type -> backtest.GetBenchmarkRequest
+	64, // 71: backtest.BacktestService.HideBacktest:output_type -> backtest.HideBacktestResponse
+	62, // 72: backtest.BacktestService.EvidencePermissions:output_type -> backtest.EvidencePermissionsResponse
+	56, // 73: backtest.BacktestService.QueryEvidence:output_type -> backtest.EvidenceResult
+	56, // 74: backtest.BacktestService.WebComparison:output_type -> backtest.EvidenceResult
+	56, // 75: backtest.BacktestService.CompareReports:output_type -> backtest.EvidenceResult
+	58, // 76: backtest.BacktestService.ReleaseUnusedPreview:output_type -> backtest.PreviewRelease
+	45, // 77: backtest.BacktestService.Preflight:output_type -> backtest.PreflightResult
+	67, // 78: backtest.BacktestService.PreflightBatch:output_type -> backtest.PreflightEvent
+	69, // 79: backtest.BacktestService.AcknowledgePreview:output_type -> backtest.PreviewAcknowledged
+	50, // 80: backtest.BacktestService.CreateFromPreview:output_type -> backtest.ResearchReceipt
+	50, // 81: backtest.BacktestService.CancelByCommand:output_type -> backtest.ResearchReceipt
+	48, // 82: backtest.BacktestService.SettleResearch:output_type -> backtest.TerminalReceipt
+	50, // 83: backtest.BacktestService.GetCommandResult:output_type -> backtest.ResearchReceipt
+	53, // 84: backtest.BacktestService.ResearchJobs:output_type -> backtest.ResearchPage
+	13, // 85: backtest.BacktestService.CreateBacktest:output_type -> backtest.CreateBacktestResponse
+	15, // 86: backtest.BacktestService.GetBacktest:output_type -> backtest.GetBacktestResponse
+	17, // 87: backtest.BacktestService.CancelBacktest:output_type -> backtest.CancelBacktestResponse
+	19, // 88: backtest.BacktestService.RetryBacktest:output_type -> backtest.RetryBacktestResponse
+	21, // 89: backtest.BacktestService.GetReport:output_type -> backtest.GetReportResponse
+	24, // 90: backtest.BacktestService.GetOrders:output_type -> backtest.GetOrdersResponse
+	25, // 91: backtest.BacktestService.GetTrades:output_type -> backtest.GetTradesResponse
+	27, // 92: backtest.BacktestService.GetPositions:output_type -> backtest.GetPositionsResponse
+	34, // 93: backtest.BacktestService.GetExplanations:output_type -> backtest.GetExplanationsResponse
+	36, // 94: backtest.BacktestService.ListBacktests:output_type -> backtest.ListBacktestsResponse
+	38, // 95: backtest.BacktestService.CountBacktests:output_type -> backtest.CountBacktestsResponse
+	40, // 96: backtest.BacktestService.GetDashboardMetrics:output_type -> backtest.GetDashboardMetricsResponse
+	72, // 97: backtest.BacktestService.GetBenchmark:output_type -> backtest.GetBenchmarkResponse
+	71, // [71:98] is the sub-list for method output_type
+	44, // [44:71] is the sub-list for method input_type
+	44, // [44:44] is the sub-list for extension type_name
+	44, // [44:44] is the sub-list for extension extendee
+	0,  // [0:44] is the sub-list for field type_name
 }
 
 func init() { file_api_backtest_v1_backtest_proto_init() }
@@ -6404,7 +6516,7 @@ func file_api_backtest_v1_backtest_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_backtest_v1_backtest_proto_rawDesc), len(file_api_backtest_v1_backtest_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   72,
+			NumMessages:   73,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

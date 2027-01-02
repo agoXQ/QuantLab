@@ -39,7 +39,6 @@ import (
 	infraStrategySync "github.com/agoXQ/QuantLab/app/backtest/infrastructure/strategysync"
 	infraWorker "github.com/agoXQ/QuantLab/app/backtest/infrastructure/worker"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/config"
-	marketpg "github.com/agoXQ/QuantLab/app/market/infrastructure/postgres"
 
 	"github.com/zeromicro/go-zero/core/discov"
 	"github.com/zeromicro/go-zero/zrpc"
@@ -182,14 +181,7 @@ func NewServiceContext(c config.Config) *ServiceContext {
 			return VerifyAccount(ctx, stack.db, j, false)
 		},
 		PinDelistings: func(ctx context.Context, j *backtestjob.BacktestJob) error {
-			if stack.db == nil {
-				return nil
-			}
-			sessions, e := marketpg.WithDelistings(ctx, stack.db, Coverage(j), nil)
-			if e == nil {
-				j.Config.Sessions = sessions
-			}
-			return e
+			return pinDirect(ctx, stack.db, j)
 		},
 		CreateVerified:    verifiedCreator(stack.db, db, c.MarketData.Adjustment, indicatorSource),
 		VerifyCoverage:    VerifyCoverage(stack.db, c.MarketData.Adjustment, db),

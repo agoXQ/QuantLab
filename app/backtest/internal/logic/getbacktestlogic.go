@@ -3,6 +3,7 @@ package logic
 import (
 	"context"
 
+	"github.com/agoXQ/QuantLab/app/backtest/domain/backtestjob"
 	"github.com/agoXQ/QuantLab/app/backtest/internal/svc"
 	"github.com/agoXQ/QuantLab/app/backtest/pb"
 
@@ -30,6 +31,15 @@ func (l *GetBacktestLogic) GetBacktest(in *pb.GetBacktestRequest) (*pb.GetBackte
 		return nil, err
 	}
 	detail := jobToProto(job)
+	if b := job.Config.BacktestExclusion; b != nil {
+		detail.BacktestExclusion = &pb.BacktestExclusion{
+			Version: int32(b.Version), CandidateCount: int32(b.CandidateCount), CandidateDigest: b.CandidateDigest,
+			ExcludedCount: int32(len(b.Excluded)), ExcludedSymbols: b.Excluded, CheckedPoolCount: int32(b.CandidateCount - len(b.Excluded)),
+		}
+		if len(b.Excluded) > 0 {
+			detail.BacktestExclusion.Warning = backtestjob.ExclusionWarning
+		}
+	}
 	detail.Scheduling = Scheduling(l.ctx, l.svcCtx.DB, job.UserID, []int64{job.ID})[job.ID]
 	projectQuota(l.ctx, l.svcCtx.DB, job.UserID, []*pb.BacktestJob{detail})
 	return &pb.GetBacktestResponse{

@@ -45,7 +45,7 @@ func newBatchFixture(t *testing.T) (*BacktestServiceServer, *sql.DB, func(string
 	t.Setenv("MCP_BACKTEST_SECRET", strings.Repeat("k", 32))
 	dst, _ := previewDatabase(t)
 	src, seed := previewDatabase(t)
-	seed(`CREATE TABLE security(id bigint,stock_code text,listing_date date,delisting_date date,exchange text);
+	seed(`CREATE TABLE security(id bigint,stock_code text,listing_date date,delisting_date date,exchange text,backtest_excluded boolean not null default false);
  INSERT INTO security VALUES(1,'000001','2021-01-01',NULL,'SZSE');
  CREATE TABLE trading_calendar(trade_date date,is_open bool);
  INSERT INTO trading_calendar SELECT d,true FROM generate_series(date '2023-01-01',date '2024-04-12',interval '1 day') d;

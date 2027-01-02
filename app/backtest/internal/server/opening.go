@@ -18,11 +18,12 @@ func hasOpeningProof(s *replaydata.Sessions, sampled bool) bool {
 	return counts.Checked > 0 && counts.Unknown == 0
 }
 
-func openingSummary(o *replaydata.Opening) fields {
-	return openingFields(o, fingerprint(o))
-}
-func openingFields(o *replaydata.Opening, digest string) fields {
-	result := fields{"source": "daoshare.stk_limit", "mode": "historical_open", "verified_bars": o.Checked, "unverified_bars": o.Unknown, "limit_up_opens": o.Up, "limit_down_opens": o.Down, "revision_digest": digest, "warning": "按历史限价与开盘报价重建，非开盘时已发布证明。未核实的证券日不推定涨跌停。计数基于原始请求池。"}
+func openingFields(o *replaydata.Opening, digest string, filtered bool) fields {
+	scope := "计数基于原始请求池。"
+	if filtered {
+		scope = "计数基于名单过滤后进入行情检查的股票池。"
+	}
+	result := fields{"source": "daoshare.stk_limit", "mode": "historical_open", "verified_bars": o.Checked, "unverified_bars": o.Unknown, "limit_up_opens": o.Up, "limit_down_opens": o.Down, "revision_digest": digest, "warning": "按历史限价与开盘报价重建，非开盘时已发布证明。未核实的证券日不推定涨跌停。" + scope}
 	if o.HistorySHA != "" {
 		result["history_sha256"] = o.HistorySHA
 	}

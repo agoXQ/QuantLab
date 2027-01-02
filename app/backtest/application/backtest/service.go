@@ -173,6 +173,9 @@ func (s *service) resolveUniverse(ctx context.Context, requested []string) ([]st
 	if universe := normaliseUniverse(requested); len(universe) > 0 {
 		return universe, nil
 	}
+	if len(requested) > 0 {
+		return nil, bterr.ErrInvalidUniverse
+	}
 	if s.deps.Securities == nil {
 		return nil, bterr.ErrInvalidJob
 	}
@@ -334,6 +337,7 @@ func (s *service) ResolveInputs(ctx context.Context, req CreateBacktestRequest) 
 		return nil, bterr.ErrInvalidInitialCapital
 	}
 	cfg.SettlementVersion = "cash_v1"
+	cfg.BacktestExclusion = nil
 	cfg.Sample = nil // Only the signed preflight can narrow a frozen pool.
 	cfg.Sessions = nil
 	cfg.Evidence = nil

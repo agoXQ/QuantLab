@@ -87,7 +87,11 @@ func (p *Prepared) Close() {
 // They are validated by preflight and bound by proof(job) on each publication.
 func blockInputs(job *j.BacktestJob) (string, error) {
 	c := job.Config
-	raw, e := json.Marshal([]any{job.UserID, job.Universe, job.Range, job.DataVersion, job.DailySnapshotID, job.AccountSnapshotID, job.IndicatorRevision, c.Adjustment, c.CoverageDigest, c.WarmupStart, c.LookbackBars, c.Sample, c.Sessions, c.ResearchIndex, c.RequiresAmount})
+	values := []any{job.UserID, job.Universe, job.Range, job.DataVersion, job.DailySnapshotID, job.AccountSnapshotID, job.IndicatorRevision, c.Adjustment, c.CoverageDigest, c.WarmupStart, c.LookbackBars, c.Sample, c.Sessions, c.ResearchIndex, c.RequiresAmount}
+	if c.BacktestExclusion != nil {
+		values = append(values, c.BacktestExclusion)
+	}
+	raw, e := json.Marshal(values)
 	return digest(raw), e
 }
 
@@ -97,6 +101,9 @@ func (p *Prepared) matches(job *j.BacktestJob) bool {
 	c := job.Config
 	if job.DataVersion != p.version || job.Range.Start.Format(time.DateOnly) != p.start || job.Range.End.Format(time.DateOnly) != p.end ||
 		c.CoverageDigest != p.Coverage.Fingerprint || c.WarmupStart != p.Coverage.WarmupStart || !reflect.DeepEqual(c.Sessions, p.Coverage.SessionsProof) {
+		return false
+	}
+	if _, ok := c.BacktestExclusion.Candidates(p.raw.codes); !ok {
 		return false
 	}
 	if p.strict {

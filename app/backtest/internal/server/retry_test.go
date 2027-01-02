@@ -92,7 +92,8 @@ func rejectChangedPreview(t *testing.T, changedInputs bool) {
 	q := &pb.ResearchPreview{ClientId: "c", GrantId: uuid.NewString()}
 	d, _ := vo.ParseDate("2025-01-02")
 	j := &job.BacktestJob{UserID: 7, StrategyID: 1, VersionID: 2, Range: vo.DateRange{Start: d, End: d}, Formula: "WMA(C,5)>0", FormulaProfile: "tdx_daily_v1", Universe: []string{"000001"}, InitialCapital: 100000, Config: job.Config{SnapshotFormat: 2, SnapshotID: "A", Adjustment: svc.Adjustment(""), DependencyDigest: "obsolete", SettlementVersion: "cash_v1"}}
-	market, _ := previewDatabase(t)
+	market, create := previewDatabase(t)
+	create("create temp table security(id bigint,stock_code text,listing_date date,delisting_date date,backtest_excluded boolean not null default false);")
 	sc := &svc.ServiceContext{DB: db, MarketDataDB: market}
 	if changedInputs {
 		if _, reason := svc.PrepareResearch(ctx, j, ""); reason != "" {
@@ -101,7 +102,6 @@ func rejectChangedPreview(t *testing.T, changedInputs bool) {
 		j.DataVersion = "prices"
 		if _, err := market.Exec(`create temp table trading_calendar(trade_date date,is_open bool);
  insert into trading_calendar select date '2025-01-02'-i,true from generate_series(0,9)i;
- create temp table security(id bigint,stock_code text,listing_date date,delisting_date date);
  insert into security values(1,'000001','2020-01-01',null);
  create temp table market_bar(stock_code text,trade_date date,period text,data_version text,open_price numeric,high_price numeric,low_price numeric,close_price numeric,volume bigint,amount numeric,adj_factor numeric);
  insert into market_bar select '000001',trade_date,'day','prices',9,11,8,10,100,1000,1 from trading_calendar`); err != nil {

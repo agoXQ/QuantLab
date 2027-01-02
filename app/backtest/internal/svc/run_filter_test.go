@@ -95,7 +95,8 @@ func TestDirectFrozenFilter(t *testing.T) {
 		if _, err := db.Exec(migrations.Schema()); err != nil {
 			t.Fatal(err)
 		}
-		_, err := db.Exec(`alter table security add column id bigint default 1;
+		_, err := db.Exec(`alter table security add column id bigint default 1,add column backtest_excluded boolean default false;
+ insert into security(stock_code,exchange,asset_type,id,backtest_excluded) values('000792','SZSE','STOCK',2,true);
  update market_bar set data_version='tushare-daily-raw-v1';
  insert into market_ingest.daily_revision select 1000+id,source,'stk_limit',trade_date,visible_at,false,'full' from market_ingest.daily_revision;
  insert into market_ingest.daily_revision_row select id,'600001.SH',jsonb_build_object('ts_code','600001.SH','trade_date',to_char(trade_date,'YYYYMMDD'),'up_limit',12,'down_limit',9) from market_ingest.daily_revision where dataset='stk_limit'`)
@@ -108,7 +109,7 @@ func TestDirectFrozenFilter(t *testing.T) {
 		}
 		j.UserID = 7
 		j.InitialCapital = 100000
-		j.Universe = []string{"600001"}
+		j.Universe = []string{"000792", "600001"}
 		j.Range.Start = j.Range.End.AddDate(0, 0, -2)
 		j.Config = job.DefaultConfig()
 		j.Config.SettlementVersion = "cash_v1"
@@ -117,6 +118,9 @@ func TestDirectFrozenFilter(t *testing.T) {
 		creator := verifiedCreator(db, db, "none", nil)
 		if err = creator(t.Context(), j); err != nil {
 			t.Fatal(err)
+		}
+		if len(j.Universe) != 1 || j.Universe[0] != "600001" {
+			t.Fatal("direct creation retained excluded stock")
 		}
 		if proof := j.Config.Sessions; proof == nil || proof.VenueVersion != 0 || proof.Opening == nil || proof.Opening.Effective != nil {
 			t.Fatal("direct strict job used research-only evidence")

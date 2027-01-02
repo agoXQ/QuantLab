@@ -71,6 +71,7 @@ message BacktestJob {
   int32 max_position_count = 31;
   string filter_mode = 32;
   string filter_start = 33;
+  BacktestExclusion backtest_exclusion = 34;
 }
 
 message ReplayMigration {
@@ -528,4 +529,14 @@ message GetBenchmarkResponse {
   double initial_capital = 5;
   string status = 6;
   repeated BenchmarkPoint points = 7;
+}
+
+message BacktestExclusion {
+  int32 version = 1;
+  int32 candidate_count = 2;
+  string candidate_digest = 3;
+  int32 excluded_count = 4;
+  repeated string excluded_symbols = 5;
+  int32 checked_pool_count = 6;
+  string warning = 7;
 }

@@ -94,6 +94,14 @@ func (s *BacktestServiceServer) prepareItems(ctx context.Context, owner int64, i
 	return nil
 }
 
+// One per sameMarket group and read transaction. Every item starts with
+// the same candidates, historical policy and mode. Never reuse across views.
+type sharedSelection struct {
+	proof *job.BacktestExclusion
+	pool  []string
+	err   error
+}
+
 type sharedInput struct {
 	shareable  bool
 	request    *mp.CoverageRequest
@@ -108,6 +116,7 @@ type sharedInput struct {
 func (s *BacktestServiceServer) prepareGroup(ctx context.Context, group []*previewPlan, out previews) error {
 	sc := s.svcCtx
 	var inputs []*sharedInput
+	var selection sharedSelection
 	defer func() {
 		for _, in := range inputs {
 			if in.prepared != nil {
@@ -123,7 +132,7 @@ func (s *BacktestServiceServer) prepareGroup(ctx context.Context, group []*previ
 				break
 			}
 			p.err = out.run(p.item.Slot, pb.PreflightPhase_PREPARING, func(c context.Context) error {
-				return p.prepareSource(c, sc, view, &inputs)
+				return p.prepareSource(c, sc, view, &inputs, &selection)
 			})
 			if p.err != nil {
 				if _, sourceErr = view.ExecContext(ctx, "ROLLBACK TO SAVEPOINT preview_item"); sourceErr != nil {
@@ -159,7 +168,7 @@ func (s *BacktestServiceServer) prepareGroup(ctx context.Context, group []*previ
 	return nil
 }
 
-func (p *previewPlan) prepareSource(ctx context.Context, sc *svc.ServiceContext, view *sql.Tx, inputs *[]*sharedInput) error {
+func (p *previewPlan) prepareSource(ctx context.Context, sc *svc.ServiceContext, view *sql.Tx, inputs *[]*sharedInput, selection *sharedSelection) error {
 	j, q := p.job, p.item.Preview
 	var err error
 	if p.historical {
@@ -167,6 +176,29 @@ func (p *previewPlan) prepareSource(ctx context.Context, sc *svc.ServiceContext,
 		if err != nil {
 			return unavailable
 		}
+	}
+	if selection.err != nil {
+		return selection.err
+	}
+	if selection.proof == nil {
+		selection.err = sharedSourceError(ctx, svc.SelectCandidates(ctx, view, j))
+		if selection.err != nil {
+			return selection.err
+		}
+		selection.proof, selection.pool = j.Config.BacktestExclusion, j.Universe
+	} else {
+		j.Config.BacktestExclusion = selection.proof
+		j.Universe = slices.Clone(selection.pool)
+	}
+	if len(j.Universe) == 0 {
+		summary := map[string]any{"data_status": "restricted", "backtest_ready": false, "universe_count": 0}
+		discloseExclusions(summary, j, q.Universe)
+		raw, e := json.Marshal(summary)
+		if e != nil {
+			return unavailable
+		}
+		p.result = &pb.PreflightResult{Reason: svc.AllExcluded, SummaryJson: string(raw)}
+		return nil
 	}
 	var reason string
 	p.report, reason, err = svc.PrepareSnapshot(ctx, view, j, sc.Config.MarketData.Adjustment, sc.IndicatorSource)
@@ -179,6 +211,7 @@ func (p *previewPlan) prepareSource(ctx context.Context, sc *svc.ServiceContext,
 	}
 	if reason != "" {
 		summary := map[string]any{}
+		discloseExclusions(summary, j, q.Universe)
 		if reason == "ACCOUNT_UNAVAILABLE" {
 			summary["account_warning"] = "请在本人账户中保存配置并确认授权。MY. 引用还需对应日期的历史记录。"
 		}
