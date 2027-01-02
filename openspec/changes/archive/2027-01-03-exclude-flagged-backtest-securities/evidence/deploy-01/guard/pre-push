@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+read -r src head ref before
+test "$ref" = refs/heads/dev && test "$head" = "70e8455775c44e334682fab01f9fc004ba4e51de" && test "$before" = "93349de76a73c919148d665c92d80ecc8868bb41" && git merge-base --is-ancestor "$before" "$head" && ! read -r more

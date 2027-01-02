@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "70e8455775c44e334682fab01f9fc004ba4e51de",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "revision": "research-8b3308a9-0102-01",
+    "mainProof": "evidence/deploy-01/merged.log，2027-01-03 01:21:37 两工作目录重新 fetch 均为 70e84557",
+    "baseProof": "evidence/deploy-02/production.log，生产实装 8b3308a9 与 93349de7 仅相差规格归档"
+  },
+  "verification": {
+    "testRun": "bfbfb840a8df476080545f00e5bd68f3",
+    "buildRun": "fd618acb0e4648fd89a847a7133a0c58",
+    "testCommand": "go test -count=1 -p 1 -json ./app/backtest/... ./app/market/... ./app/mcp/interfaces/transport ./app/gateway/interfaces/handler，专项命令见 test-report.md",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags='-s -w' -o artifacts/ ./app/backtest ./app/mcp ./app/gateway ./app/market ./app/market/cmd/backtest-exclusions ./app/backtest/cmd/exclusion-audit",
+    "dependencyLock": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod\na4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum\n4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work\n195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum\n",
+    "log": "evidence/test-01/tests.log、migration.log、files.sha256，见 test-report.md",
+    "result": "pass",
+    "report": "test-report.md",
+    "checks": {
+      "exclude-flagged-backtest-securities": {
+        "AC-7.1": "pass",
+        "AC-7.2": "pass",
+        "AC-7.3": "pass",
+        "AC-03": "pass",
+        "AC-2.2": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "deploy",
+    "operationId": "exclusions-70e84557-0103-02",
+    "attempt": "exclusions-70e84557-0103-02",
+    "permission": "用户原文「确认继续部署 70e84557，执行第 02 次生产尝试。」同一验收包，目标 prod/quantlab.wang/backend，首次失败后已隔离复核依赖、还原及迁移。",
+    "expectedBase": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "expectedRevision": "research-8b3308a9-0102-01",
+    "guard": "mutex",
+    "file": "quantlab-exclusions-70e84557.tar.gz",
+    "artifact": "a6e3c666ee4d616d0055d6ac2f1ddd79b715eff66ae45dd0d02a863dee0e1aca",
+    "backup": "联合锁内 /opt/quantlab/backups/exclusions-70e84557-0103-02 保存四项程序、配置、单元、定时器、security 全表和原值、研究刷新触发器依赖。先行断网隔离恢复比对 5853 行、索引和触发器后再切换。",
+    "rollback": "按 release.md 第 7 步，在无新任务及并发变动时核验并恢复本次标记及四个原程序，保留新增列和批次，状态不明停止核查。"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "revision": "research-8b3308a9-0102-01",
+    "mainProof": "evidence/test-01/observed.txt 远端 dev",
+    "baseProof": "evidence/test-01/observed.txt 线上回执、运行文件，实装 8b3308a9941bbb140443e82dfcf1cf44cab67c4e 至 93349de7 仅 openspec 归档，业务零差异"
+  },
+  "associations": [],
+  "source": {
+    "change": "exclude-flagged-backtest-securities",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "commit": "e3d184457713d8b8aeee075b3767bbb93c7c8a9a",
+    "diff": "7e85de6226397c3e627af366bd4b799cb79f7e049875150fe663a423e9566edf",
+    "review": "reviewed QuantLab 1 e3d184457713d8b8aeee075b3767bbb93c7c8a9a 7e85de6226397c3e627af366bd4b799cb79f7e049875150fe663a423e9566edf 已核对基线至开发提交共 35 个文件，含批准清单、增量迁移、维护命令、回测分池和证明、详情投影、MCP 校验、只读对照及回归用例。生成代码与 proto 同版，无主目录改动、其他分支提交或部署操作。",
+    "generation": 1
+  },
+  "dependencies": [],
+  "plan": "a62294656d8b3d845efab9d58325188cbcf7ea7bac4b0ff01c50586ef33b519c"
+}

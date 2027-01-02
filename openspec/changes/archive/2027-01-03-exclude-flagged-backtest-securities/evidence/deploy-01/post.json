@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "70e8455775c44e334682fab01f9fc004ba4e51de",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "revision": "research-8b3308a9-0102-01",
+    "mainProof": "evidence/deploy-01/merged.log",
+    "baseProof": "evidence/test-01/observed.txt 线上回执、运行文件，实装 8b3308a9941bbb140443e82dfcf1cf44cab67c4e 至 93349de7 仅 openspec 归档，业务零差异"
+  },
+  "associations": []
+}

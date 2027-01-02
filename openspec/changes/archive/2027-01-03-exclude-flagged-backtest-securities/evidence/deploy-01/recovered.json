@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "exclusions-70e84557-0103-01",
+    "attempt": "exclusions-70e84557-0103-01",
+    "status": "failed",
+    "proof": "evidence/deploy-01/switch.log，正式备份后隔离 pg_restore 失败，结束状态 1。尚未停服、迁移、初始化或切换。",
+    "recovery": {
+      "authorization": "用户授权部署和 release.md 的失败停止核查。仅只读验证，不需回切或修改数据。",
+      "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+      "result": "pass",
+      "proof": "evidence/deploy-01/recovery.log 核对修订 research-8b3308a9-0102-01 对应原基线，服务和配置未变，5853 行原值完全一致，列和批次表仍不存在，临时容器已自动移除。"
+    }
+  }
+}

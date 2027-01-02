@@ -1,0 +1,58 @@
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+sending verified package and read-only checker to memory
+2027-01-02T17:33:38.393347+00:00 package 7/7 and probe hashes OK
+2027-01-02T17:33:38.688660+00:00 market 1309149 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:33:38.990473+00:00 backtest 1309183 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:33:39.246763+00:00 gateway 1312593 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:33:39.390320+00:00 mcp 1309264 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:33:40.329096+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+LOCKED
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+2027-01-02T17:33:47.044501+00:00 market 1309149 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:33:47.298182+00:00 backtest 1309183 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:33:47.530083+00:00 gateway 1312593 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:33:47.645960+00:00 mcp 1309264 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:33:48.594723+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+research_refresh trigger and 260 exact identity activation in disposable DB OK
+restore passed 5853 rows and unique index 2f931961d4e71a2cf296283d7cfb28776bef0bf360a0e81db99f7e2bd1748728 b3b97f8f46a3632e330114a8fb1241a07880c9d090ae88ac3d0be8589591999f
+2027-01-02T17:33:53.345424+00:00 backup verified /opt/quantlab/backups/exclusions-70e84557-0103-03
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+2027-01-02T17:33:58.910268+00:00 reinstated 260 exact matches, batch unchanged
+2027-01-02T17:33:59.750154+00:00 market 1320758 cc132f571ee46300ff4c5c03db7e94fd1c7e3caf1a8378496dfd25606277c881 ports PASS restarts=0
+2027-01-02T17:33:59.750202+00:00 market ready, running read-only coverage before reopening backtests
+2027-01-02T17:33:59.816549+00:00 pool=000792,600000 kept="600000" excluded="000792" empty=false
+2027-01-02T17:33:59.817165+00:00 pool=000792,600145 kept="" excluded="000792,600145" empty=true
+2027-01-02T17:33:59.817662+00:00 pool=600000 kept="600000" excluded="" empty=false
+2027-01-02T17:34:46.737370+00:00 start=2021-01-01 end=2022-12-31 strict=false candidates=5200 flags=172 checked_pool=5028 daily_removed=0 remaining=5028 coverage="" gaps=0 verified=2208314 unknown=0 disclosure_bytes=1839 elapsed=46.911715412s
+2027-01-02T17:34:59.801868+00:00 {"@timestamp":"2027-01-03T01:34:59.801+08:00","caller":"stat/usage.go:61","content":"CPU: 337m, MEMORY: Alloc=415.8Mi, TotalAlloc=5054.7Mi, Sys=775.9Mi, NumGC=84","level":"stat"}
+2027-01-02T17:35:26.175893+00:00 start=2023-01-01 end=2024-12-31 strict=false candidates=5550 flags=241 checked_pool=5309 daily_removed=0 remaining=5309 coverage="" gaps=0 verified=2450119 unknown=0 disclosure_bytes=2460 elapsed=39.374655954s
+2027-01-02T17:35:57.507279+00:00 start=2025-01-01 end=2025-12-31 strict=false candidates=5569 flags=241 checked_pool=5328 daily_removed=1 remaining=5327 coverage="PRICE_GAP" gaps=1 verified=1255768 unknown=0 disclosure_bytes=2460 elapsed=31.265657844s
+2027-01-02T17:35:59.802394+00:00 {"@timestamp":"2027-01-03T01:35:59.801+08:00","caller":"stat/usage.go:61","content":"CPU: 239m, MEMORY: Alloc=92.6Mi, TotalAlloc=6290.4Mi, Sys=793.3Mi, NumGC=92","level":"stat"}
+2027-01-02T17:36:25.258369+00:00 start=2026-01-01 end=2026-12-31 strict=false candidates=5588 flags=241 checked_pool=5347 daily_removed=401 remaining=4946 coverage="PRICE_GAP" gaps=1691 verified=1180498 unknown=0 disclosure_bytes=2460 elapsed=27.709935579s
+2027-01-02T17:36:48.728410+00:00 start=2021-01-01 end=2022-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=820 opening=not_evaluated elapsed=23.424437696s
+2027-01-02T17:36:59.802469+00:00 {"@timestamp":"2027-01-03T01:36:59.802+08:00","caller":"stat/usage.go:61","content":"CPU: 210m, MEMORY: Alloc=95.8Mi, TotalAlloc=7242.0Mi, Sys=793.3Mi, NumGC=101","level":"stat"}
+2027-01-02T17:37:12.353270+00:00 start=2023-01-01 end=2024-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=97 opening=not_evaluated elapsed=23.61216515s
+2027-01-02T17:37:33.855424+00:00 start=2025-01-01 end=2025-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=31 opening=not_evaluated elapsed=21.483982165s
+2027-01-02T17:37:51.165454+00:00 start=2026-01-01 end=2026-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=1691 opening=not_evaluated elapsed=17.296648657s
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+2027-01-02T17:37:53.213239+00:00 backtest 1325693 f911dae8c796c332e29ff01467085b76eedf77b6570444ff933ec593db3ba0cc ports PASS restarts=0
+2027-01-02T17:37:54.174992+00:00 gateway 1325747 0e821f4ecc397b19eb49fa100ada8242749ebfa62db8dc9d0300388bfe8be253 ports PASS restarts=0
+2027-01-02T17:37:54.825278+00:00 mcp 1325770 388e351a658f692f7f4f8973e105faa5cca051942e75b6e37ac69907e2b55d45 ports PASS restarts=0
+2027-01-02T17:37:59.148991+00:00 market 1320758 cc132f571ee46300ff4c5c03db7e94fd1c7e3caf1a8378496dfd25606277c881 ports PASS restarts=0
+2027-01-02T17:37:59.394086+00:00 backtest 1325693 f911dae8c796c332e29ff01467085b76eedf77b6570444ff933ec593db3ba0cc ports PASS restarts=0
+2027-01-02T17:37:59.622806+00:00 gateway 1325747 0e821f4ecc397b19eb49fa100ada8242749ebfa62db8dc9d0300388bfe8be253 ports PASS restarts=0
+2027-01-02T17:37:59.747844+00:00 mcp 1325770 388e351a658f692f7f4f8973e105faa5cca051942e75b6e37ac69907e2b55d45 ports PASS restarts=0
+2027-01-02T17:38:00.129864+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+journal PASS
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+timers=15 reports=388 jobs/previews unchanged before reopening, cfg identical
+SUCCESS b7f9b474785e7ebf99b79f1a20c189e7c2f3f00813480c6ba98dc007acb86a54 2027-01-02T17:38:00.941148+00:00

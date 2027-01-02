@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "revision": "research-8b3308a9-0102-01",
+    "mainProof": "evidence/test-01/observed.txt 远端 dev",
+    "baseProof": "evidence/test-01/observed.txt 线上回执、运行文件，实装 8b3308a9941bbb140443e82dfcf1cf44cab67c4e 至 93349de7 仅 openspec 归档，业务零差异"
+  },
+  "verification": {
+    "testRun": "bfbfb840a8df476080545f00e5bd68f3",
+    "buildRun": "fd618acb0e4648fd89a847a7133a0c58",
+    "testCommand": "go test -count=1 -p 1 -json ./app/backtest/... ./app/market/... ./app/mcp/interfaces/transport ./app/gateway/interfaces/handler，专项命令见 test-report.md",
+    "buildCommand": "CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags='-s -w' -o artifacts/ ./app/backtest ./app/mcp ./app/gateway ./app/market ./app/market/cmd/backtest-exclusions ./app/backtest/cmd/exclusion-audit",
+    "dependencyLock": "a89e380ce25c63ab5051539c6039df1a0403e2b985849c52aee62924f77e8110  go.mod\na4a05f77d4f65d917b8f7bc4c426392f9c6b74a3048982dce7ddd875add72c44  go.sum\n4998b46e8cd6b405ebfe00cc8f295e6b5997b1423d2700d12af68e58424d03cb  go.work\n195d7f5ee62a71af4f042b67dfd31aa1a06b04379abccc133fd53b1fa0f80c8a  go.work.sum\n",
+    "log": "evidence/test-01/tests.log、migration.log、files.sha256，见 test-report.md",
+    "result": "pass",
+    "report": "test-report.md",
+    "checks": {
+      "exclude-flagged-backtest-securities": {
+        "AC-7.1": "pass",
+        "AC-7.2": "pass",
+        "AC-7.3": "pass",
+        "AC-03": "pass",
+        "AC-2.2": "pass"
+      }
+    }
+  },
+  "execution": {
+    "op": "merge",
+    "operationId": "merge-exclusions-70e84557-0103-01",
+    "permission": "用户明确确认将 70e84557 快进合入 dev，然后部署。GitHub 已复核 push 权限及 dev 分支。"
+  }
+}

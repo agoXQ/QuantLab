@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "observed": {
+    "main": "70e8455775c44e334682fab01f9fc004ba4e51de",
+    "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+    "revision": "4d869cba177fe5997b5d08f38a0bed1a4159ac84e8c6b5cc04dd224ce12e1d27",
+    "mainProof": "evidence/deploy-03/production.log 远端和锁前重新 fetch",
+    "baseProof": "evidence/deploy-02/recovery.log 和 evidence/deploy-03/production.log，四程序已恢复 research-8b3308a9-0102-01（至 93349de7 仅归档），额外保留兼容列与 opening-v1。修订为旧服务回切凭据 SHA-256。"
+  },
+  "associations": [],
+  "source": null,
+  "dependencies": []
+}

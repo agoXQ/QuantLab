@@ -1,0 +1,49 @@
+                                            version                                             
+------------------------------------------------------------------------------------------------
+ PostgreSQL 16.16 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+CREATE TABLE
+INSERT 0 1
+BEGIN
+SET
+SET
+ALTER TABLE
+CREATE TABLE
+COMMIT
+BEGIN
+SET
+SET
+NOTICE:  column "backtest_excluded" of relation "security" already exists, skipping
+ALTER TABLE
+CREATE TABLE
+NOTICE:  relation "backtest_exclusion_seed" already exists, skipping
+COMMIT
+COPY 260
+UPDATE 1
+2027/01/02 16:55:42 missing or conflicting identities: 600145
+ count 
+-------
+     0
+(1 row)
+
+ count 
+-------
+     0
+(1 row)
+
+UPDATE 1
+opening-v1 matched=260 changed=260
+000792.SZ backtest_excluded true -> false
+already initialized, currently released: 000792
+ count | count 
+-------+-------
+   259 |     0
+(1 row)
+
+000792.SZ backtest_excluded false -> true
+ count 
+-------
+   260
+(1 row)
+

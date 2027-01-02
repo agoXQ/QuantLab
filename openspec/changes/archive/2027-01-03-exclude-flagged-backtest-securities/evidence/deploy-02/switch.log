@@ -1,0 +1,76 @@
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+sending verified package and read-only checker to memory
+2027-01-02T17:25:22.084652+00:00 package 7/7 and probe hashes OK
+2027-01-02T17:25:22.438542+00:00 market 3327589 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:25:22.762900+00:00 backtest 3704994 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:25:23.041760+00:00 gateway 3437588 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:25:23.200410+00:00 mcp 3705048 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:25:23.986781+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+LOCKED
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+2027-01-02T17:25:30.798349+00:00 market 3327589 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:25:31.055536+00:00 backtest 3704994 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:25:31.288122+00:00 gateway 3437588 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:25:31.408475+00:00 mcp 3705048 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:25:32.035494+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+research_refresh trigger execution OK
+restore passed 5853 rows and unique index 9bb6d5bced6c53735c07165f338a60d8349f69ac120a3fe153d46f8b892e51d6 b3b97f8f46a3632e330114a8fb1241a07880c9d090ae88ac3d0be8589591999f
+2027-01-02T17:25:36.567659+00:00 backup verified /opt/quantlab/backups/exclusions-70e84557-0103-02
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:25:40.718693+00:00 opening-v1 matched=260 changed=260
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+2027-01-02T17:25:42.205864+00:00 market 1303839 cc132f571ee46300ff4c5c03db7e94fd1c7e3caf1a8378496dfd25606277c881 ports PASS restarts=0
+2027-01-02T17:25:42.206273+00:00 market ready, running read-only coverage before reopening backtests
+2027-01-02T17:25:42.262416+00:00 pool=000792,600000 kept="600000" excluded="000792" empty=false
+2027-01-02T17:25:42.263247+00:00 pool=000792,600145 kept="" excluded="000792,600145" empty=true
+2027-01-02T17:25:42.263855+00:00 pool=600000 kept="600000" excluded="" empty=false
+2027-01-02T17:26:29.367574+00:00 start=2021-01-01 end=2022-12-31 strict=false candidates=5200 flags=172 checked_pool=5028 daily_removed=0 remaining=5028 coverage="" gaps=0 verified=2208314 unknown=0 disclosure_bytes=1839 elapsed=47.101313093s
+2027-01-02T17:26:42.248560+00:00 {"@timestamp":"2027-01-03T01:26:42.248+08:00","caller":"stat/usage.go:61","content":"CPU: 343m, MEMORY: Alloc=408.4Mi, TotalAlloc=5047.3Mi, Sys=739.0Mi, NumGC=84","level":"stat"}
+2027-01-02T17:27:08.566539+00:00 start=2023-01-01 end=2024-12-31 strict=false candidates=5550 flags=241 checked_pool=5309 daily_removed=0 remaining=5309 coverage="" gaps=0 verified=2450119 unknown=0 disclosure_bytes=2460 elapsed=39.13047833s
+2027-01-02T17:27:39.948426+00:00 start=2025-01-01 end=2025-12-31 strict=false candidates=5569 flags=241 checked_pool=5328 daily_removed=1 remaining=5327 coverage="PRICE_GAP" gaps=1 verified=1255768 unknown=0 disclosure_bytes=2460 elapsed=31.313112526s
+2027-01-02T17:27:42.249619+00:00 {"@timestamp":"2027-01-03T01:27:42.249+08:00","caller":"stat/usage.go:61","content":"CPU: 255m, MEMORY: Alloc=92.1Mi, TotalAlloc=6289.8Mi, Sys=793.3Mi, NumGC=92","level":"stat"}
+2027-01-02T17:28:07.773783+00:00 start=2026-01-01 end=2026-12-31 strict=false candidates=5588 flags=241 checked_pool=5347 daily_removed=401 remaining=4946 coverage="PRICE_GAP" gaps=1691 verified=1180498 unknown=0 disclosure_bytes=2460 elapsed=27.780027077s
+2027-01-02T17:28:31.352410+00:00 start=2021-01-01 end=2022-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=820 opening=not_evaluated elapsed=23.541585637s
+2027-01-02T17:28:42.249563+00:00 {"@timestamp":"2027-01-03T01:28:42.249+08:00","caller":"stat/usage.go:61","content":"CPU: 207m, MEMORY: Alloc=95.7Mi, TotalAlloc=7241.6Mi, Sys=793.3Mi, NumGC=101","level":"stat"}
+2027-01-02T17:28:55.395083+00:00 start=2023-01-01 end=2024-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=97 opening=not_evaluated elapsed=24.025199829s
+2027-01-02T17:29:17.315022+00:00 start=2025-01-01 end=2025-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=31 opening=not_evaluated elapsed=21.900029634s
+2027-01-02T17:29:35.271673+00:00 start=2026-01-01 end=2026-12-31 strict=true candidates=5588 flags=241 checked_pool=5347 coverage=PRICE_GAP gaps=1691 opening=not_evaluated elapsed=17.939766569s
+2027-01-02T17:29:35.307394+00:00 STOP verify recovery prerequisites
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+opening-v1 identities=260 other=5593 original_fields_unchanged=true
+2027-01-02T17:29:39.829105+00:00 market 1309149 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:29:40.073616+00:00 market 1309149 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:29:41.267140+00:00 backtest 1309183 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:29:41.536586+00:00 backtest 1309183 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:29:41.856649+00:00 gateway 3437588 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:29:42.391906+00:00 mcp 1309264 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+2027-01-02T17:29:42.514067+00:00 mcp 1309264 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+Traceback (most recent call last):
+  File "<string>", line 348, in promote
+  File "<string>", line 270, in smoke
+  File "<string>", line 17, in need
+RuntimeError: window count
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 421, in <module>
+  File "<string>", line 381, in promote
+  File "<string>", line 67, in health
+  File "<string>", line 64, in get
+  File "<string>", line 20, in run
+  File "<string>", line 17, in need
+RuntimeError: curl exit 22
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/exclude-flagged-backtest-securities/evidence/deploy-02/driver.py", line 50, in <module>
+    check(p.wait()==0 and success)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/exclude-flagged-backtest-securities/evidence/deploy-02/driver.py", line 11, in check
+    if not ok:raise RuntimeError('abort, verify release state')
+RuntimeError: abort, verify release state

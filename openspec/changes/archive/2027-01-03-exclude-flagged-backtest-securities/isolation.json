@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "change": "exclude-flagged-backtest-securities",
+  "repos": {
+    "QuantLab": {
+      "history": [
+        {
+          "repo": "QuantLab",
+          "change": "exclude-flagged-backtest-securities",
+          "generation": 1,
+          "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+          "path": "/Users/agoxq/.devflow/worktrees/009d1c864100035511a5a743/QuantLab",
+          "branch": "codex/exclude-flagged-backtest-securities-1",
+          "common": "/Users/agoxq/Documents/Project/QuantLab/.git",
+          "changeRoot": "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/exclude-flagged-backtest-securities",
+          "selection": {
+            "commit": "6aff86d29d63b9fce0ba5d10b5f851d7bd053126",
+            "profile": "retained-v2",
+            "release": null,
+            "source": "default"
+          }
+        }
+      ],
+      "exports": [],
+      "attempts": []
+    }
+  }
+}

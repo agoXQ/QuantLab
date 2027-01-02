@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "merge-exclusions-70e84557-0103-01",
+    "status": "not-executed",
+    "proof": "Git HTTPS 默认认证在发送前失败，exit 128。ls-remote 核实 dev 仍在 93349de76a73c919148d665c92d80ecc8868bb41"
+  }
+}

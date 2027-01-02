@@ -1,0 +1,41 @@
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+sending verified package and read-only checker to memory
+2027-01-02T17:16:14.950344+00:00 package 7/7 and probe hashes OK
+2027-01-02T17:18:55.550940+00:00 market 3327589 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:18:55.910092+00:00 backtest 3704994 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:18:56.211451+00:00 gateway 3437588 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:18:56.371709+00:00 mcp 3705048 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:18:57.340072+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+LOCKED
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+old=70e8455775c44e334682fab01f9fc004ba4e51de dev=70e8455775c44e334682fab01f9fc004ba4e51de candidate=70e8455775c44e334682fab01f9fc004ba4e51de reviewed=70e8455775c44e334682fab01f9fc004ba4e51de
+2027-01-02T17:19:03.781907+00:00 market 3327589 254c26bb002cbf9986a7e83154fad299398fb6d81d4657e526345af7d432587f ports PASS restarts=0
+2027-01-02T17:19:04.027926+00:00 backtest 3704994 f55eb84df0f9f1a9ba76e6001f37d6e63872f86f329ddc254e331abe267d82c9 ports PASS restarts=0
+2027-01-02T17:19:04.246636+00:00 gateway 3437588 0710a6b0b426f285c4936ae041efdfd90c5d82d7f759494a1e4ea6eac79dba47 ports PASS restarts=0
+2027-01-02T17:19:04.365472+00:00 mcp 3705048 ad4114b38ad82fda283994bfb974ddc6a7126f0891e03dfd5632e71933ed0b48 ports PASS restarts=0
+initial public.security rows=5853 match=260 timers=15 jobs=0 dispatch=0 forward=0 previews=0 terminal_held=6
+2027-01-02T17:19:04.999984+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+baseline and idle PASS
+Traceback (most recent call last):
+  File "<string>", line 175, in restore_test
+  File "<string>", line 17, in need
+RuntimeError: restore failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 391, in <module>
+  File "<string>", line 291, in promote
+  File "<string>", line 188, in backup
+  File "<string>", line 181, in restore_test
+  File "<string>", line 17, in need
+RuntimeError: container cleanup
+Traceback (most recent call last):
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/exclude-flagged-backtest-securities/evidence/deploy-01/driver.py", line 50, in <module>
+    check(p.wait()==0 and success)
+  File "/Users/agoxq/Documents/Project/QuantLab/openspec/changes/exclude-flagged-backtest-securities/evidence/deploy-01/driver.py", line 11, in check
+    if not ok:raise RuntimeError('abort, verify release state')
+RuntimeError: abort, verify release state

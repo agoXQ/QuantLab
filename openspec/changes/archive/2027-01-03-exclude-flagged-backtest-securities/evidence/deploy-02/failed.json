@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "exclusions-70e84557-0103-02",
+    "attempt": "exclusions-70e84557-0103-02",
+    "status": "failed",
+    "proof": "evidence/deploy-02/switch.log，3 行资源统计触发 window count 误报，自动回切。网关连接退避导致看板 503。"
+  }
+}

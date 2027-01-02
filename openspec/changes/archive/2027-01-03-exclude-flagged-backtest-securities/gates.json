@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "change": "exclude-flagged-backtest-securities",
+  "approvals": [
+    {
+      "action": "td",
+      "date": "2027-01-03",
+      "reference": "用户答复「260 只，全时段排除，手动解除」「确认，严格模式和研究模式都过滤」",
+      "status": "approved",
+      "scope": "1b6e92304e0d8017246bfc322a81e278e8bbfcc4b6495c8636746e036aa26f9d"
+    },
+    {
+      "action": "coding",
+      "date": "2027-01-03",
+      "reference": "确认 TD v1 和 9 项开发任务，开始编码吧",
+      "status": "approved",
+      "scope": "bc37be000695e3039b7fcbfe6adb794e9345ef849f3e3c440c07acac3011ca4d"
+    },
+    {
+      "action": "prepare-release",
+      "date": "2027-01-03",
+      "reference": "确认验收 70e84557 版本，进入发布准备阶段。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "c1cf84b9f5e5051371310cf5c4fb68a264b5d567625090737456649c4270397a",
+      "scope": "0388cf4e339f2b174340eda1010be11569f6c815ae6072abff725a88b0cf121f"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-03",
+      "reference": "确认将 70e84557 快进合入 dev，然后部署",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "3d878f276ed0164335edf14e27266eb29304ddc189cdb4cc7d8b3f76f45cd51e",
+      "scope": "748f836c5ea407eda8ff7a8dd7278209f9fb41e925888ad4b9e898b28354b22c"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-03",
+      "reference": "确认继续部署 70e84557，执行第 02 次生产尝试。",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "c8022366cf1bf2b91a6b84528596d5a7ea7c6255979d567d9cbe127ffb496ce8",
+      "scope": "f1851f16c88f9f4bcb514ac4963899f82e20e60a3d4ad8b2e7e31c3bfa8cb7e9"
+    },
+    {
+      "action": "production",
+      "date": "2027-01-03",
+      "reference": "确认，满足上述条件后执行第 03 次",
+      "status": "approved",
+      "repo": "QuantLab",
+      "targetId": "prod/quantlab.wang/backend",
+      "group": "eb50e5cb0a6ea9a7e3e9ab7b8e3c20a34ac6980030e99dd0685c174c92d41a59",
+      "scope": "33ad3be9c5e7475844a49a67fdd10723f6bfdc0d8d045c8ed76912dd0bba12df"
+    }
+  ],
+  "tasks": {
+    "1.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.1 项"
+    },
+    "1.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 1.2 项"
+    },
+    "2.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.1 项"
+    },
+    "2.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.2 项"
+    },
+    "2.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 2.3 项"
+    },
+    "3.1": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.1 项"
+    },
+    "3.2": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.2 项"
+    },
+    "3.3": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.3 项"
+    },
+    "3.4": {
+      "red": "assertion",
+      "green": "pass",
+      "regression": "pass",
+      "evidence": "coding.md 第 3.4 项"
+    }
+  },
+  "checks": {
+    "AC-7.1": "pass",
+    "AC-7.2": "pass",
+    "AC-7.3": "pass",
+    "AC-03": "pass",
+    "AC-2.2": "pass"
+  },
+  "deliveries": {
+    "QuantLab": {
+      "targets": {
+        "prod/quantlab.wang/backend": {
+          "releaseId": "d96e6ec3e3e3e80af2d666d5430eeb8a6459a7d810fcf23c623c144db00637ba",
+          "operationId": "exclusions-70e84557-0103-03",
+          "digest": "7a41cebd131710e2cd4c6d0ae8ef4c419d93ba7f5080dc112a49900f20a8844e"
+        }
+      }
+    }
+  }
+}

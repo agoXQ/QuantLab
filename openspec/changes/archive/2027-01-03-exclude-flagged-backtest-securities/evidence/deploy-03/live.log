@@ -1,0 +1,14 @@
+2027-01-02T17:38:10.368257+00:00 receipt b7f9b474785e7ebf99b79f1a20c189e7c2f3f00813480c6ba98dc007acb86a54 {"artifact": "a6e3c666ee4d616d0055d6ac2f1ddd79b715eff66ae45dd0d02a863dee0e1aca", "at": "2027-01-02T17:38:00.934157+00:00", "attempt": "exclusions-70e84557-0103-03", "backup": "/opt/quantlab/backups/exclusions-70e84557-0103-03", "backupDigest": "2f931961d4e71a2cf296283d7cfb28776bef0bf360a0e81db99f7e2bd1748728", "commit": "70e8455775c44e334682fab01f9fc004ba4e51de", "flags": 260, "previous": "research-8b3308a9-0102-01", "seed": "8e6b1bed59fdd068f6fb3f728c584d1b63a61f8dccd2ff28eb50519064a5b35f", "services": {"backtest": "f911dae8c796c332e29ff01467085b76eedf77b6570444ff933ec593db3ba0cc", "gateway": "0e821f4ecc397b19eb49fa100ada8242749ebfa62db8dc9d0300388bfe8be253", "market": "cc132f571ee46300ff4c5c03db7e94fd1c7e3caf1a8378496dfd25606277c881", "mcp": "388e351a658f692f7f4f8973e105faa5cca051942e75b6e37ac69907e2b55d45"}, "since": 1798911235, "smoke": "pass", "targetId": "prod/quantlab.wang/backend", "windows": 8}
+2027-01-02T17:38:10.605877+00:00 market 1320758 cc132f571ee46300ff4c5c03db7e94fd1c7e3caf1a8378496dfd25606277c881 ports PASS restarts=0
+2027-01-02T17:38:11.068335+00:00 backtest 1325693 f911dae8c796c332e29ff01467085b76eedf77b6570444ff933ec593db3ba0cc ports PASS restarts=0
+2027-01-02T17:38:11.506520+00:00 gateway 1325747 0e821f4ecc397b19eb49fa100ada8242749ebfa62db8dc9d0300388bfe8be253 ports PASS restarts=0
+2027-01-02T17:38:11.839016+00:00 mcp 1325770 388e351a658f692f7f4f8973e105faa5cca051942e75b6e37ac69907e2b55d45 ports PASS restarts=0
+2027-01-02T17:38:12.026979+00:00 nginx health dashboard discovery auth=401 schedule web gateway market PASS
+journal PASS
+security_count and flags: 5853|260|241
+examples: 000792|SZSE|t
+600000|SSE|f
+600145|SSE|t
+old report count 388
+timer count 15
+health after switch PASS

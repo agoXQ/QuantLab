@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "target": {
+    "repoId": "github.com/agoXQ/QuantLab",
+    "repo": "QuantLab",
+    "ref": "refs/heads/dev",
+    "environment": "prod",
+    "targetId": "prod/quantlab.wang/backend",
+    "trigger": "manual"
+  },
+  "outcome": {
+    "operationId": "exclusions-70e84557-0103-02",
+    "attempt": "exclusions-70e84557-0103-02",
+    "status": "failed",
+    "proof": "evidence/deploy-02/switch.log，3 行资源统计触发 window count 误报，自动回切。网关连接退避导致看板 503。",
+    "recovery": {
+      "authorization": "第 02 次部署授权覆盖 release.md 第 7 步，恢复本次 260 个值与原程序。原版网关重启恢复 RPC。",
+      "base": "93349de76a73c919148d665c92d80ecc8868bb41",
+      "result": "pass",
+      "proof": "evidence/deploy-02/recovery.log，rollback.json SHA256 4d869cba177fe5997b5d08f38a0bed1a4159ac84e8c6b5cc04dd224ce12e1d27。旧程序、配置、5853 行、零标记、保留批次、网关及看板正常，windows.log 核对全部八组结果。"
+    }
+  }
+}
