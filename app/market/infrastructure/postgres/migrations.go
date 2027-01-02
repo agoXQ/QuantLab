@@ -37,6 +37,13 @@ CREATE TABLE IF NOT EXISTS security (
     updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE security ADD COLUMN IF NOT EXISTS backtest_excluded boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS backtest_exclusion_seed (
+    batch text PRIMARY KEY,
+    digest text NOT NULL,
+    applied_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE UNIQUE INDEX IF NOT EXISTS uq_security_code ON security (stock_code);
 CREATE INDEX IF NOT EXISTS idx_security_market ON security (market, asset_type);
 

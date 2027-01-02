@@ -181,6 +181,10 @@ func (a Access) previewResponse(ctx context.Context, q *bt.ResearchPreview, w *p
 		if !researchPoolConfirmed(data, q.Universe) {
 			return failure("", "UNIVERSE_MISMATCH", 0)
 		}
+	} else if r.Reason == "" && q.RetryOfJobId == 0 && data["backtest_exclusion"] != nil {
+		if !poolConfirmed(data, q.Universe, nil) {
+			return failure("", "UNIVERSE_MISMATCH", 0)
+		}
 	} else if len(q.Universe) > 0 && r.Reason == "" {
 		var echoed []string
 		if decode(data["universe"], &echoed) != nil || !slices.Equal(q.Universe, echoed) {
@@ -204,6 +208,7 @@ func (a Access) previewResponse(ctx context.Context, q *bt.ResearchPreview, w *p
 	}
 	if r.Reason != "" {
 		data["next_action"] = map[string]string{
+			"ALL_SECURITIES_EXCLUDED":  "所选证券全部被回测名单排除，请更换股票池或联系维护人员核实后重新预检",
 			"OPENING_EVIDENCE_MISSING": "请核对有效股票池的历史开盘价与涨跌停限价，补齐证据后重新预检",
 			"IDENTITY_CONFLICT":        "请核对证券交易所和上市日期，修正冲突后重新预检",
 			"REFERENCE_GAP":            "核对引用证券与指数的缺失行情", "REFERENCE_WARMUP_GAP": "检查引用行情预热区间", "NO_COMPLETE_SAMPLE": "当前区间没有可交易的完整样本，调整股票池或日期后重新预检",

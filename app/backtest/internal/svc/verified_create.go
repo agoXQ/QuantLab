@@ -30,6 +30,9 @@ func verifiedCreator(market, dst *sql.DB, adjustment string, source library.Indi
 			return err
 		}
 		defer view.Rollback()
+		if err = filterDirect(ctx, view, j); err != nil {
+			return err
+		}
 		r, why, err := PrepareSnapshot(ctx, view, j, adjustment, source)
 		if err != nil {
 			return err

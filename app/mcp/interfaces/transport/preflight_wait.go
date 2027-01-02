@@ -243,8 +243,34 @@ func researchPoolConfirmed(data object, requested []string) bool {
 		return false
 	}
 	var excluded []string
-	var total, n, used int
-	if decode(data["excluded_symbols"], &excluded) != nil || decode(data["excluded_count"], &n) != nil || decode(data["requested_universe_count"], &total) != nil || decode(data["universe_count"], &used) != nil || total <= 0 || used <= 0 || n != len(excluded) || total-used != n {
+	var n int
+	if decode(data["excluded_symbols"], &excluded) != nil || decode(data["excluded_count"], &n) != nil || n != len(excluded) {
+		return false
+	}
+	return poolConfirmed(data, requested, excluded)
+}
+
+// The candidate set is partitioned into manual exclusions, missing daily
+// bars (research only), and executable symbols. Never trust a smaller echo.
+func poolConfirmed(data object, requested, excluded []string) bool {
+	var total, used int
+	if decode(data["requested_universe_count"], &total) != nil || decode(data["universe_count"], &used) != nil || used <= 0 || total < used {
+		return false
+	}
+	if raw, exists := data["backtest_exclusion"]; exists {
+		var b struct {
+			Version    int      `json:"version"`
+			Candidates int      `json:"candidate_count"`
+			Checked    int      `json:"checked_pool_count"`
+			Count      int      `json:"excluded_count"`
+			Codes      []string `json:"excluded_symbols"`
+		}
+		if decode(raw, &b) != nil || b.Version != 1 || b.Candidates != total || b.Codes == nil || b.Count != len(b.Codes) || b.Checked != total-b.Count || !slices.IsSorted(b.Codes) {
+			return false
+		}
+		excluded = append(excluded, b.Codes...)
+	}
+	if total-used != len(excluded) {
 		return false
 	}
 	seen := make(map[string]bool)

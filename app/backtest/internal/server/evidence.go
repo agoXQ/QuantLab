@@ -132,7 +132,7 @@ func (x *evidence) summary() fields {
 		config["market_data_warnings"] = marketWarnings(summarySessions, c.Adjustment, c.Sample != nil)
 		if p.HasSessions {
 			if p.Opening != nil {
-				config["opening_limits"] = openingFields(p.Opening, p.OpeningDigest)
+				config["opening_limits"] = openingFields(p.Opening, p.OpeningDigest, c.BacktestExclusion != nil && len(c.BacktestExclusion.Excluded) > 0)
 				if c.Sample != nil && p.Opening.Effective != nil {
 					config["effective_opening_limits"] = p.Opening.Effective
 				}
@@ -159,6 +159,7 @@ func (x *evidence) summary() fields {
 			config["missing_security_days"] = s.Missing
 			config["quality_warning"] = svc.QualityWarning
 		}
+		discloseExclusions(config, j, nil)
 		config["adjustment"] = c.Adjustment
 		config["coverage_digest"] = c.CoverageDigest
 		config["warmup_start"] = c.WarmupStart

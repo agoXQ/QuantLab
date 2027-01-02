@@ -83,6 +83,9 @@ func inputProof(job *j.BacktestJob, includeRules bool) (string, error) {
 	if c.FilterMode != "" || c.FilterStart != "" {
 		values = append(values, c.FilterMode, c.FilterStart, c.FilterBars)
 	}
+	if c.BacktestExclusion != nil {
+		values = append(values, c.BacktestExclusion)
+	}
 	if includeRules {
 		values = append(values, job.FormulaProfile, job.Formula, c.BuyRule, c.SellRule, c.RiskRule, c.PositionRule, c.RankingRule, c.RebalanceRule, c.TradingPlan)
 	}

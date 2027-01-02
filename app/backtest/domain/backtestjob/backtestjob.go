@@ -81,6 +81,7 @@ type Config struct {
 	RequiredBars       int                            `json:"required_bars,omitempty"`
 	Sessions           *replaydata.Sessions           `json:"verified_sessions,omitempty"`
 	ResearchIndex      bool                           `json:"research_index,omitempty"`
+	BacktestExclusion  *BacktestExclusion             `json:"backtest_exclusion,omitempty"`
 	Sample             *SampleSelection               `json:"sample_selection,omitempty"`
 	ReplayData         *replaydata.Snapshot           `json:"replay_data,omitempty"`
 	WarmupStart        string                         `json:"warmup_start,omitempty"`
